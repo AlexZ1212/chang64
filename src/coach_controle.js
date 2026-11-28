@@ -7,6 +7,9 @@
      node coach_controle.js --bilan                            les chiffres
      node coach_controle.js --bilan --exemples=8               avec des phrases tirees au sort, par cas
      node coach_controle.js --bilan --faux                     le detail de chaque phrase fausse
+     node coach_controle.js --bilan --fragiles                 les suites dont le gain ne tient pas plus loin
+     node coach_controle.js --exercices                        le clouage des coups silencieux de la banque
+                                                               (28/11 : toute la banque, quelques minutes)
 
    Pourquoi. Le 21/11, 28 761 phrases d'explication d'exercices sur 161 675
    etaient fausses (verif_explications.js). Le coach ne doit dire que des
@@ -33,7 +36,8 @@
       conseille ? Et combien de fautes expliquees donnent un exercice avec
       l'exigence stricte (COACH.net). */
 const fs = require("fs"), path = require("path"), os = require("os");
-const COACH = require(path.join(__dirname, "coach.js"));
+/* pourquoi.js (28/11) rend COACH avec ses nouveaux cas : suites, promotion permise, mat en trois, clouage. */
+const COACH = require(path.join(__dirname, "pourquoi.js"));
 const ARGS = process.argv.slice(2);
 const opt = (n, d) => { const a = ARGS.find(x => x.startsWith("--" + n + "=")); return a ? a.split("=")[1] : d; };
 const journalDe = i => path.join(__dirname, "coach-controle-" + i + ".jsonl");
@@ -193,6 +197,63 @@ async function matEnDeuxPar(S, fen, coups, premier) {
   }
   return true;
 }
+/* Mat force en trois par ce premier coup, et pas plus court (28/11). Ici le
+   temoin est la recherche de Stockfish elle-meme, a profondeur 16 : coach.js
+   essaie toutes les defenses avec les regles du site, Stockfish cherche de
+   son cote. Apres le premier coup, le camp au trait est mat en deux ; avant
+   lui, le mat le plus court est en trois. */
+async function matEnTroisPar(S, fen, coups, premier) {
+  const racine = await S.evaluer(fen, 16, coups);
+  if (racine.mate !== 3) return "Stockfish n'annonce pas un mat en 3 (" + racine.mate + ")";
+  const ap = await S.evaluer(fen, 16, coups.concat([premier]));
+  return ap.mate === -2 ? null : "apres le coup cite, pas de mat en 2 (" + ap.mate + ")";
+}
+/* Pieces d'un camp dans un FEN, par lettre (sans le roi). */
+function compte(fen, blancs) {
+  const o = {};
+  for (const ch of fen.split(" ")[0]) { if (!/[pnbrq]/i.test(ch) || blanc(ch) !== blancs) continue; const k = ch.toLowerCase(); o[k] = (o[k] || 0) + 1; }
+  return o;
+}
+const enMoins = (av, ap) => { const o = {}; for (const k of "pnbrq") { const d = (av[k] || 0) - (ap[k] || 0); if (d > 0) o[k] = d; } return o; };
+const pts = o => Object.keys(o).reduce((n, k) => n + V[k] * o[k], 0);
+const pareil = (a, b) => "pnbrq".split("").every(k => (a[k] || 0) === (b[k] || 0));
+/* Mesure a part, comme le « conseil confirme plus profond » : le gain d'une
+   suite tient-il quand on regarde plus loin que la relecture ? La phrase
+   reste exacte dans tous les cas (la suite se joue, les pieces sont bien
+   comptees : c'est verifier() qui le dit) ; ici on demande plus. Rend null
+   si le gain tient, sinon la raison. */
+async function suiteTient(S, fen, coup, e) {
+  const joueurBlanc = fen.split(" ")[1] === "w";
+  const gagnantBlanc = e.cas === "suite_manquee" ? joueurBlanc : !joueurBlanc;
+  const base = e.de === "avant" ? [] : [coup], joues = base.concat(e.ligne);
+  const debut = (await S.voir(fen, base)).fen;
+  /* Le gain tient-il ? On prolonge par les meilleurs coups de Stockfish
+     (profondeur 14, plus profond que la relecture) : quatre demi-coups au
+     moins, puis jusqu'a un moment ou le coup suivant n'est pas une prise
+     (dix au plus). Le camp qui a gagne doit garder au moins deux points
+     d'avance sur le compte du debut, ou bien mater. */
+  const ici = joues.slice();
+  for (let k = 0; k < 10; k++) {
+    const ev = await S.evaluer(fen, 14, ici);
+    if (!ev.best) break;
+    if (k >= 4) {
+      const tk = plateau((await S.voir(fen, ici)).fen), a = ev.best.slice(0, 2), b = ev.best.slice(2, 4);
+      const prise = !!tk[b] || (tk[a] && tk[a].toLowerCase() === "p" && a[0] !== b[0]);
+      if (!prise) break;
+    }
+    ici.push(ev.best);
+  }
+  const fin = (await S.voir(fen, ici)).fen;
+  const total = f => pts(compte(f, gagnantBlanc)) - pts(compte(f, !gagnantBlanc));
+  if (total(fin) - total(debut) < 2) {
+    const mat = (await S.legaux(fen, ici)).length === 0 && (await S.voir(fen, ici)).echec;
+    const ev = mat ? null : await S.evaluer(fen, 10, ici);
+    const traitGagnant = (fin.split(" ")[1] === "w") === gagnantBlanc;
+    const mateGagnant = mat ? !traitGagnant : (ev.mate != null && (ev.mate > 0) === traitGagnant);
+    if (!mateGagnant) return ici.slice(joues.length).join(" ");
+  }
+  return null;
+}
 /* Rend null si tout ce que la phrase affirme est vrai, sinon la raison.
    fen : position avant le coup du joueur ; coup : son coup ; e : le cas. */
 async function verifier(S, fen, coup, e) {
@@ -271,6 +332,39 @@ async function verifier(S, fen, coup, e) {
       } else if (!(V[e.preneur.p] < V[e.piece.p]) || e.preneur.p === "k") return "la piece qui prend ne vaut pas moins";
       return null;
     }
+    case "mat3_manque":
+      return matEnTroisPar(S, fen, [], e.coup);
+    case "mat3_permis":
+      return matEnTroisPar(S, fen, [coup], e.coup);
+    case "promo_permise": {
+      if (!/q$/.test(e.coup) || !est(apres, { p: "p", sq: de }, !joueurBlanc)) return "pas une promotion en dame de l'adversaire";
+      const t = plateau((await S.voir(fen, [coup, e.coup])).fen);
+      if (attaquantsDe(t, vers, joueurBlanc).length) return "la dame peut etre prise";
+      return (await S.legaux(fen, [coup, e.coup])).some(x => x.slice(2, 4) === vers) ? "un coup legal prend la dame" : null;
+    }
+    case "suite_permise":
+    case "suite_manquee": {
+      /* La suite se joue, et le compte des pieces est celui de la phrase. */
+      const gagnantBlanc = e.cas === "suite_manquee" ? joueurBlanc : !joueurBlanc;
+      if (!e.ligne || !e.ligne.length || e.ligne.length > 3 || e.ligne[0] !== e.coup) return "suite absente ou trop longue";
+      const joues = base.slice();
+      for (const u of e.ligne) { if ((await S.legaux(fen, joues)).indexOf(u) < 0) return "le coup " + u + " de la suite n'est pas legal"; joues.push(u); }
+      const debut = (await S.voir(fen, base)).fen, bout = (await S.voir(fen, joues)).fen;
+      const gagne = enMoins(compte(debut, !gagnantBlanc), compte(bout, !gagnantBlanc)), perdu = enMoins(compte(debut, gagnantBlanc), compte(bout, gagnantBlanc));
+      if (!pareil(gagne, e.gagne || {}) || !pareil(perdu, e.perdu || {})) return "le compte des pieces n'est pas celui de la phrase : " + JSON.stringify([gagne, perdu]);
+      const avance = pts(gagne) - pts(perdu);
+      if (avance < 2) return "la suite ne gagne pas deux points";
+      /* Au bout de la suite, si c'est au perdant de jouer, aucune prise
+         immediate ne ramene l'avance sous deux points. */
+      if ((bout.split(" ")[1] === "w") !== gagnantBlanc) {
+        const tb = plateau(bout);
+        for (const u of await S.legaux(fen, joues)) {
+          const c = tb[u.slice(2, 4)];
+          if (c && avance - V[c.toLowerCase()] < 2) return "une prise immediate reprend le gain : " + u;
+        }
+      }
+      return null;
+    }
     case "fourchette_manquee":
     case "fourchette_permise": {
       const campBlanc = e.cas === "fourchette_manquee" ? joueurBlanc : !joueurBlanc;
@@ -315,6 +409,7 @@ async function traiter(SITE, S, ucis, joueurBlanc) {
     const f = { pli: i, fen: fens[i], coup: ucis[i], tag: p.tag, perte: p.loss, meilleur: p.best, e: x.e || null };
     if (x.e) {
       f.faux = await verifier(S, fens[i], ucis[i], x.e);
+      if (!f.faux && /^suite_/.test(x.e.cas)) f.neTientPas = await suiteTient(S, fens[i], ucis[i], x.e);
       /* Le conseil tient-il plus profond ? Coup joue contre coup conseille. */
       if (p.best && p.best !== ucis[i]) {
         const a = await S.evaluer(fens[i], PROF_CONSEIL, [p.best]), b = await S.evaluer(fens[i], PROF_CONSEIL, [ucis[i]]);
@@ -349,8 +444,8 @@ function lireJournaux() {
 }
 function bilan() {
   const P = lireJournaux(), pc = (a, b) => b ? (100 * a / b).toFixed(1) + " %" : "-";
-  let fautes = 0, dites = 0, fausses = 0, gaffes = 0, gaffesDites = 0, comp = 0, compFaux = 0, exoCand = 0, exos = 0, exosProfondOk = 0, exosProfond = 0, conseilMesure = 0, conseilFaible = 0, tA = 0, tC = 0, pos = 0;
-  const parCas = {}, parProfil = {}, exemples = {}, faux = [];
+  let fautes = 0, dites = 0, fausses = 0, gaffes = 0, gaffesDites = 0, comp = 0, compFaux = 0, exoCand = 0, exos = 0, exosProfondOk = 0, exosProfond = 0, suites = 0, suitesFragiles = 0, conseilMesure = 0, conseilFaible = 0, tA = 0, tC = 0, pos = 0;
+  const parCas = {}, parProfil = {}, exemples = {}, faux = [], fragiles = [];
   for (const p of P) {
     tA += p.tAnalyse; tC += p.tCoach; pos += p.positions;
     const pr = parProfil[p.profil] = parProfil[p.profil] || { parties: 0, fautes: 0, dites: 0 };
@@ -363,6 +458,7 @@ function bilan() {
       const k = f.e.cas + (f.e.variante ? "/" + f.e.variante : "") + (f.e.deja ? "/deja" : "");
       parCas[k] = parCas[k] || { n: 0, faux: 0, exo: 0 }; parCas[k].n++;
       if (f.faux) { fausses++; parCas[k].faux++; faux.push(Object.assign({ partie: p.id }, f)); }
+      if (f.neTientPas !== undefined) { suites++; if (f.neTientPas) { suitesFragiles++; fragiles.push(f); } }
       if (f.ecartProfond != null) { conseilMesure++; if (f.ecartProfond < 50) conseilFaible++; }
       if (f.exo) { exoCand++; if (f.exo.net) { exos++; parCas[k].exo++; if (f.exo.profond !== undefined) { exosProfond++; if (f.exo.profond) exosProfondOk++; } } }
       (exemples[k] = exemples[k] || []).push({ fen: f.fen, coup: f.coup, e: f.e });
@@ -376,19 +472,81 @@ function bilan() {
   dire("  PHRASES FAUSSES         : " + fausses + " sur " + dites + " (" + pc(fausses, dites) + ")");
   dire("Compliments               : " + comp + ", faux : " + compFaux);
   dire("Conseil confirme plus profond (profondeur " + PROF_CONSEIL + ", au moins 50 centipions d'ecart) : " + (conseilMesure - conseilFaible) + " sur " + conseilMesure + " (" + pc(conseilMesure - conseilFaible, conseilMesure) + ")");
+  dire("Gain d'une suite qui tient plus loin (profondeur 14, jusqu'a un moment calme) : " + (suites - suitesFragiles) + " sur " + suites + " (" + pc(suites - suitesFragiles, suites) + ")");
   dire("Exercices : " + exos + " pour " + dites + " fautes expliquees (" + pc(exos, dites) + "), soit " + (exos / Math.max(1, P.length)).toFixed(2) + " par partie ; solution encore unique plus profond : " + exosProfondOk + " sur " + exosProfond);
   dire("\nPar cas :");
   for (const [k, v] of Object.entries(parCas).sort((a, b) => b[1].n - a[1].n)) dire("  " + k.padEnd(28) + String(v.n).padStart(6) + "  fausses " + String(v.faux).padStart(4) + "  exercices " + String(v.exo).padStart(5));
   if (ARGS.includes("--faux")) { dire("\nPhrases fausses :"); for (const f of faux) dire("  " + f.partie + " pli " + f.pli + " | " + f.fen + " | " + f.coup + " | " + JSON.stringify(f.e) + "\n      -> " + f.faux); }
+  if (ARGS.includes("--fragiles")) { dire("\nSuites dont le gain ne tient pas plus loin :"); for (const f of fragiles) dire("  " + f.fen + " | " + f.coup + " | " + JSON.stringify(f.e) + "\n      -> " + f.neTientPas); }
   const nEx = +opt("exemples", 0);
   if (nEx) for (const [k, l] of Object.entries(exemples)) { dire("\n== " + k); for (let i = 0; i < nEx && l.length; i++) { const x = l.splice(Math.floor(Math.random() * l.length), 1)[0]; dire("  " + x.fen + " | " + x.coup + " | " + JSON.stringify(x.e)); } }
   return fausses + compFaux;
 }
 
+/* ============ 5 bis. Le clouage des coups silencieux (28/11) ============ */
+/* Pour chaque exercice « Coup silencieux » de la banque ou COACH.clouage
+   trouve un clouage, on recontrole tout sans rien partager avec lui : la
+   position apres le coup et les coups legaux viennent de Stockfish, la
+   geometrie est recalculee ici. Une piece est clouee si, d'apres Stockfish,
+   aucun de ses coups legaux ne quitte la ligne entre la piece qui cloue et le
+   roi. */
+async function verifierClouage(S, p, c) {
+  const coup = p.sol[0], campBlanc = p.fen.split(" ")[1] === "w";
+  const apresFen = (await S.voir(p.fen, [coup])).fen;
+  if (!apresFen) return "position apres le coup introuvable";
+  const t = plateau(apresFen), av = plateau(p.fen);
+  const X = c.piece.sq, Sq = c.par.sq;
+  if (!t[X] || blanc(t[X]) === campBlanc || t[X].toLowerCase() !== c.piece.p || /[pk]/.test(c.piece.p)) return "la piece clouee n'est pas la";
+  if (!t[Sq] || blanc(t[Sq]) !== campBlanc || t[Sq].toLowerCase() !== c.par.p || !/[brq]/.test(c.par.p)) return "la piece qui cloue n'est pas la";
+  const roi = Object.keys(t).find(s => t[s] === (campBlanc ? "k" : "K"));
+  if (!attaque(t, Sq, X)) return "la piece qui cloue ne vise pas la piece clouee";
+  const sans = Object.assign({}, t); delete sans[X];
+  if (attaque(t, Sq, roi) || !attaque(sans, Sq, roi)) return "la piece clouee n'est pas seule entre la piece qui cloue et le roi";
+  /* Les cases de la ligne, de la piece qui cloue (comprise) au roi (exclu). */
+  const [x1, y1] = xy(Sq), [x2, y2] = xy(roi), sx = Math.sign(x2 - x1), sy = Math.sign(y2 - y1), ligne = [];
+  for (let x = x1, y = y1; x !== x2 || y !== y2; x += sx, y += sy) ligne.push(nomXY(x, y));
+  const sortis = (await S.legaux(p.fen, [coup])).filter(u => u.slice(0, 2) === X && ligne.indexOf(u.slice(2, 4)) < 0);
+  if (sortis.length) return "la piece clouee peut legalement quitter la ligne : " + sortis.join(",");
+  /* Nouveau : avant le coup, cette piece n'etait pas clouee par cette meme piece. */
+  if (av[X] === t[X] && av[Sq] === t[Sq] && av[roi] === t[roi]) {
+    const sansAv = Object.assign({}, av); delete sansAv[X];
+    if (attaque(av, Sq, X) && !attaque(av, Sq, roi) && attaque(sansAv, Sq, roi)) return "le clouage existait deja";
+  }
+  if (c.n != null) {
+    const att = attaquantsDe(t, X, campBlanc), def = attaquantsDe(t, X, !campBlanc);
+    if (att.length !== c.n) return "attaques : " + att.length + " et non " + c.n;
+    if (def.length !== c.m) return "defenses : " + def.length + " et non " + c.m;
+    /* Chaque piece comptee peut legalement prendre (trait rendu au camp qui cloue). */
+    const f = apresFen.split(" "); f[1] = campBlanc ? "w" : "b"; f[3] = "-";
+    const prises = (await S.legaux(f.join(" "), [])).filter(u => u.slice(2, 4) === X).map(u => u.slice(0, 2));
+    for (const a of att) if (prises.indexOf(a) < 0) return "la piece en " + a + " ne peut pas legalement prendre";
+  }
+  return null;
+}
+async function exercices() {
+  const SITE = chargerSite(), S = await ouvrirStockfish("exos");
+  const B = require(path.join(__dirname, "banque.js")).charger().filter(p => p.theme === "Quiet move" && p.fen && p.sol && p.sol.length);
+  let n = 0, avecCompte = 0, sansDefense = 0, faux = 0;
+  await S.nouvelle();
+  for (const p of B) {
+    let c = null;
+    try { c = COACH.clouage(SITE.Game, p.fen, p.sol[0]); } catch (e) { c = null; }
+    if (!c) continue;
+    n++;
+    if (c.n != null && c.n > c.m) { avecCompte++; if (c.m === 0) sansDefense++; }
+    const pb = await verifierClouage(S, p, c);
+    if (pb) { faux++; dire("FAUX " + (p.code || p.id) + " | " + p.fen + " | " + p.sol[0] + " | " + JSON.stringify(c) + " -> " + pb); }
+    if (n % 1000 === 0) dire(n + " clouages controles, " + faux + " faux");
+  }
+  dire(B.length + " coups silencieux dans la banque ; " + n + " clouages trouves, dont " + avecCompte + " avec le compte des attaques (" + sansDefense + " « rien ne defend ») ; FAUX : " + faux);
+  return faux;
+}
+
 /* ============ 6. Lancement ============ */
-module.exports = { verifier, plateau, attaque, attaquantsDe, ouvrirStockfish, chargerSite, traiter };
+module.exports = { verifier, suiteTient, verifierClouage, plateau, attaque, attaquantsDe, ouvrirStockfish, chargerSite, traiter };
 if (require.main === module) {
   if (ARGS.includes("--bilan")) process.exit(bilan() ? 1 : 0);
+  if (ARGS.includes("--exercices")) { exercices().then(f => process.exit(f ? 1 : 0)).catch(e => { dire("ERREUR " + (e && e.stack || e)); process.exit(1); }); return; }
   if (!ARGS.includes("--jouer")) { dire("voir l'en-tete du fichier pour l'usage"); process.exit(0); }
   (async () => {
     const [part, parts] = opt("part", "1/1").split("/").map(Number), N = +opt("parties", 100);

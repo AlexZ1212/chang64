@@ -42,7 +42,12 @@
      fourchette_permise r attaque deux pieces a la fois, et la suite du moteur
                         en prend une avec la piece qui fourchette, gain net.
      fourchette_manquee pareil pour b.
-   Valeurs : pion 1, cavalier 3, fou 3, tour 5, dame 9. */
+   Valeurs : pion 1, cavalier 3, fou 3, tour 5, dame 9.
+
+   D'AUTRES CAS vivent dans pourquoi.js (28/11, fichier a part : ce script
+   est plein) : suite_permise, suite_manquee, promo_permise, mat3_manque,
+   mat3_permis, et le clouage des coups silencieux. Il enveloppe
+   COACH.expliquer ; relire() passe par API.expliquer pour les recevoir. */
 const COACH=(function(){
   const VAL={1:1,2:3,3:3,4:5,5:9,6:0};
   const LET={1:"p",2:"n",3:"b",4:"r",5:"q",6:"k"};
@@ -391,7 +396,7 @@ const COACH=(function(){
         const d={fen:fen,coup:ucis[i],meilleur:p.best,reponse:p.rep,pv:p.pv,pvr:p.pvr};
         if("mateAvant" in p)d.mateAvant=p.mateAvant;
         if("mateApres" in p)d.mateApres=p.mateApres;
-        try{e=expliquer(G,d);}catch(err){e=null;}
+        try{e=API.expliquer(G,d);}catch(err){e=null;}
       }
       if(p.mover===joueur){
         if(!faute&&advPrec){try{c=compliment(G,{fen:fen,coup:ucis[i],adv:advPrec});}catch(err){c=null;}}
@@ -401,8 +406,10 @@ const COACH=(function(){
     }
     return out;
   }
-  return {expliquer:expliquer,compliment:compliment,exercice:exercice,net:net,classer:classer,plis:plis,relire:relire,
+  /* relire passe par API.expliquer : pourquoi.js y ajoute ses cas (28/11). */
+  const API={expliquer:expliquer,compliment:compliment,exercice:exercice,net:net,classer:classer,plis:plis,relire:relire,
     attaquants:attaquants,ciblesDe:ciblesDe,matsEn1:matsEn1,matsEn2:matsEn2,forceMat:forceMat,fourchette:fourchette,VAL:VAL};
+  return API;
 })();
 
 /* ==========================================================
@@ -566,7 +573,7 @@ function coachEnregistrer(cands){
     ids.push(id);
     if(prog.mistakeQueue.some(m=>m.id===id))continue;
     const e={};
-    for(const k of ["cas","de","coup","mieux","variante","deja","piece","preneur","attaquant","cibles"])if(c.e[k]!==undefined)e[k]=c.e[k];
+    for(const k of ["cas","de","coup","mieux","variante","deja","piece","preneur","attaquant","cibles","ligne","gagne","perdu"])if(c.e[k]!==undefined)e[k]=c.e[k];
     prog.mistakeQueue.push({id:id,theme:c.ex.theme,code:"",ts:now,box:1,due:now,
       pj:{f:c.fen,s:c.ex.sol[0],y:c.ex.type==="mate"?"m":"g",n:c.ex.n,j:c.joue,e:e,d:quand,k:Math.floor(c.i/2)+1}});
     ajout=true;

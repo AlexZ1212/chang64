@@ -63,8 +63,10 @@ T("liste de langues de duel.js = registre", !!m && JSON.stringify(JSON.parse(m[1
 }
 
 /* ---------- 3. le classement ---------- */
+/* Abonne du point "exercice:fini" (aiguillage.js, 2026-11-28) : son « avant »
+   passe avant le coeur de finishPuzzle, donc avant le calcul de la note. */
 T("fin d'exercice : la note est neutralisee avant le calcul",
-  /if\(ici\)puzzle\.eloNote=true;\s*const r=av\.apply\(this,arguments\);/.test(src));
+  /abonner\("exercice:fini","duel",\{\s*avant\(\)\{[^}]*if\(ici\)puzzle\.eloNote=true;/.test(src));
 T("premiere erreur : eloEchec saute pendant un defi",
   /eloEchec=function\(\)\{if\(duelIci\(\)\)return;return av\.apply\(this,arguments\);\}/.test(src));
 {

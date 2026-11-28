@@ -705,13 +705,10 @@ function coachAfficher(){
 if(typeof document!=="undefined"&&typeof loadPuzzleById==="function"&&typeof finishPuzzle==="function"){
   {const av=loadPuzzleById;loadPuzzleById=function(id,pret){const p=coachPuzzle(id);if(p){pret(p);return;}return av.apply(this,arguments);};}
   {const av=loadPuzzle;loadPuzzle=function(){const r=av.apply(this,arguments);if(puzzle&&puzzle.pj)coachHabillerExo();return r;};}
-  {const av=finishPuzzle;finishPuzzle=function(won){
-    const ici=!!(puzzle&&puzzle.pj);
-    if(ici)puzzle.eloNote=true;
-    const r=av.apply(this,arguments);
-    if(ici)coachApresExo(won);
-    return r;
-  };}
+  abonner("exercice:fini","coach",{
+    avant(){const ici=!!(puzzle&&puzzle.pj);if(ici)puzzle.eloNote=true;return ici;},
+    apres(e,ici){if(ici)coachApresExo(e.args[0]);}
+  });
   /* Ni montee ni descente de palier sur une position tiree d'une partie,
      comme pour le Duel d'exercices (duelSansEchelle, duel.js). */
   const coachSansEchelle=function(av){

@@ -120,19 +120,17 @@ function duelBandeau(){
     return r;
   };
 }
-{
-  const av=finishPuzzle;
-  finishPuzzle=function(won){
+abonner("exercice:fini","duel",{
+  avant(){
     const ici=duelIci(),essais=typeof puzzleTries==="number"?puzzleTries:0;
     /* Un exercice de defi compte pour l'objectif du jour et les exercices
        resolus, pas pour le classement (decision d'Alexandre, 2026-11-17) :
        les cinq exercices sont imposes par un autre joueur. */
     if(ici)puzzle.eloNote=true;
-    const r=av.apply(this,arguments);
-    if(ici)duelNoter(won?(essais===0&&!duel.faute?2:1):0);
-    return r;
-  };
-}
+    return {ici:ici,essais:essais};
+  },
+  apres(e,g){if(g.ici)duelNoter(e.args[0]?(g.essais===0&&!duel.faute?2:1):0);}
+});
 if(typeof eloEchec==="function"){const av=eloEchec;eloEchec=function(){if(duelIci())return;return av.apply(this,arguments);};}
 /* Le palier de l'echelle ne bouge pas non plus pendant un duel (2026-11-22,
    decision d'Alexandre) : ni montee, ni descente, et les suites de reussites

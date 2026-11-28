@@ -91,20 +91,19 @@ function defiJour(cle,type){
   defiNoter(type,1);
 }
 /* ---------- Branchements ---------- */
-{
-  const av=finishPuzzle;
-  finishPuzzle=function(won){
-    const pz=puzzle,rejoue=won&&typeof exoRejoue==="function"&&exoRejoue(),r=av.apply(this,arguments);
-    if(won&&!rejoue){
+abonner("exercice:fini","defis",{
+  avant(e){return {pz:puzzle,rejoue:e.args[0]&&typeof exoRejoue==="function"&&exoRejoue()};},
+  apres(e,g){
+    const won=e.args[0],pz=g.pz;
+    if(won&&!g.rejoue){
       defiNoter("resoudre",1);
       if(pz&&pz.theme)defiNoter("motif",pz.theme);
       defiNoter("sansfaute",bxEtat().c.sansErreur||0);
       if(pz&&pz.daily&&!pz.dailyCatchupKey)defiJour("jourJours","jour");
       defiJour("jours","jours");
     }
-    return r;
-  };
-}
+  }
+});
 {const av=rushEnd;rushEnd=function(){const sc=rush?rush.score:0,r=av.apply(this,arguments);if(sc>0){defiNoter("sprint",sc);defiJour("jours","jours");}return r;};}
 {const av=stopCoord;stopCoord=function(){const sc=coord?coord.score:0,r=av.apply(this,arguments);if(sc>0){defiNoter("coord",sc);defiJour("jours","jours");}return r;};}
 /* Une meme finale ne compte qu'une fois par jour pour le defi "Reussis N

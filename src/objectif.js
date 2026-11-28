@@ -35,10 +35,10 @@ function objMaj(pulse){
 }
 /* Exercice reussi : l'objectif est-il atteint a l'instant ? Alors serie
    d'objectifs (pour les gels), carillon, badge. */
-{
-  const av=finishPuzzle;
-  finishPuzzle=function(won){
-    const avant=objFaits(),r=av.apply(this,arguments);
+abonner("exercice:fini","objectif",{
+  avant(){return objFaits();},
+  apres(e,avant){
+    const won=e.args[0];
     if(won){
       const c=objEtat(),apres=objFaits();
       if(avant<c.objectif&&apres>=c.objectif){
@@ -59,9 +59,8 @@ function objMaj(pulse){
       }
       objMaj(true);
     }
-    return r;
-  };
-}
+  }
+});
 /* Serie de l'exercice du jour (bumpStreak, ui2.js) : des jours manques
    depuis le dernier jour joue ? Un gel par jour manque, si on en a assez ;
    la serie continue alors comme si on avait joue hier. */

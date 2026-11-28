@@ -7,6 +7,7 @@
    Usage :
      node mesure_aiguillage.js <dossier d'avant> marche  [graines] [pas]
      node mesure_aiguillage.js <dossier d'avant> matrice
+     node mesure_aiguillage.js <dossier d'avant> exercices
      node mesure_aiguillage.js <dossier d'avant> visite  [dossier des captures]
      node mesure_aiguillage.js <dossier d'avant> anomalies [avant|apres]
      node mesure_aiguillage.js <dossier d'avant> scenes <dossier des captures> [avant|apres]
@@ -33,6 +34,8 @@
      changements d'ecran directs, cases de l'echiquier, bouton Retour, liens
      a diese, exercices resolus ou rates), la meme des deux cotes.
    - matrice : chaque passage d'un ecran a un autre (14 x 14).
+   - exercices : une longue seance d'exercices (reussis, rates, exercice du
+     jour, duel, sprint, motif), pour finishPuzzle et ses abonnes.
    - visite  : dans les 10 langues, a 360 px, chaque onglet, le menu, une
      partie, un exercice reussi, la revue d'une partie ; captures comparees
      au pixel pres.
@@ -210,6 +213,12 @@ const A = {
     return ${A.bouton(k)}})()`
 };
 
+/* L'exercice a l'ecran, sans repli : un coup de la solution, ou un mauvais coup. */
+A.exo = (bon, k) => `(function(){try{if(typeof puzzle==="undefined"||!puzzle||puzzleDone||busy)return "exercice : rien a jouer";
+  const l=game.moves(),sol=currentSolutions().map(x=>game.uci(x));
+  const m=${bon}?l.find(x=>sol.includes(game.uci(x))):l.filter(x=>!sol.includes(game.uci(x)))[${k}%Math.max(1,l.length-sol.length)];
+  if(!m)return "exercice : pas de coup";
+  tryPuzzleMove(m);return "exercice ${bon ? "bon coup" : "mauvais coup"} ("+puzzle.id+")";}catch(e){return "exercice : "+e.message}})()`;
 const PORT = 8291 + (+process.env.PORT_PLUS || 0);
 /* TEMOIN=1 : les deux cotes jouent le programme d'avant. Tout ecart vient
    alors de l'outil lui-meme (une action dont l'effet depend de l'instant). */
@@ -400,6 +409,48 @@ async function visite(lang, capt) {
   return res;
 }
 
+/* ---------- Le parcours des exercices (finishPuzzle) ----------
+   Une longue seance, la meme des deux cotes : trente exercices (reussis du
+   premier coup, apres une faute, apres trois fautes), l'exercice du jour puis
+   le meme rejoue, un duel de cinq exercices, un sprint mene jusqu'a ses trois
+   erreurs, un motif. A chaque pas, l'etat complet est compare : progression,
+   badges, objectif du jour, defis de la semaine, bilan de seance, stockage. */
+function parcoursExercices() {
+  const P = [];
+  const resoudre = fautes => { for (let i = 0; i < fautes; i++) P.push(["mauvais coup", A.exo(false, 7 * i + 3)]); for (let i = 0; i < 4; i++) P.push(["bon coup", A.exo(true, 0)]); P.push(["fenetres fermees", FERMER]); };
+  P.push(["Resoudre, les exercices", A.ecran("puzzles", { screen: "puzzles" })]);
+  for (let i = 0; i < 30; i++) { resoudre(i % 4 === 1 ? 1 : i % 7 === 3 ? 3 : 0); P.push(["exercice suivant", A.clic("#btnNext")]); }
+  P.push(["exercice du jour", A.ecran("puzzles", { screen: "daily" })]); resoudre(0);
+  P.push(["exercice du jour, rejoue", A.ecran("puzzles", { screen: "daily" })]); resoudre(1);
+  P.push(["Resoudre, le menu", A.ecran("puzzles")]); P.push(["carte du duel", A.clic("#cardSolveDuel")]);
+  for (let i = 0; i < 5; i++) { resoudre(i === 2 ? 1 : 0); P.push(["exercice suivant", A.clic("#btnNext")]); }
+  P.push(["fenetres fermees", FERMER]);
+  P.push(["Resoudre, le menu", A.ecran("puzzles")]); P.push(["carte du sprint", A.clic("#cardSolveSprint")]); P.push(["depart du sprint", A.clic("#readyStart")]);
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) P.push(["sprint, bon coup", A.exo(true, 0)]);
+  for (let i = 0; i < 4; i++) P.push(["sprint, mauvais coup", A.exo(false, 5 * i + 1)]);
+  P.push(["fenetres fermees", FERMER]);
+  P.push(["un motif par son lien", A.diese("#theme=pin")]); resoudre(0); P.push(["exercice suivant", A.clic("#btnNext")]); resoudre(2);
+  P.push(["retour a l'accueil", A.ecran("home")]);
+  return P;
+}
+async function exercices(lang) {
+  const T0 = 1795780800000;
+  const [P, Q] = await Promise.all([page("avant", lang, T0, { anim: true }), page(SECOND, lang, T0, { anim: true })]);
+  const pas = parcoursExercices(), ecarts = [];
+  let joues = 0, finis = 0;
+  try {
+    for (let i = 0; i < pas.length && ecarts.length < 3; i++) {
+      const [nom, js] = pas[i];
+      const [ra, rb] = await Promise.all([P.agir(js, 2500), Q.agir(js, 2500)]);
+      const [ea, eb] = await Promise.all([P.empreinte(), Q.empreinte()]);
+      if (/bon coup|mauvais coup/.test(ra)) joues++;
+      if (ra !== rb || ea !== eb) { const [da, db] = await Promise.all([P.detail(), Q.detail()]); ecarts.push({ pas: i, nom, action: ra + (ra !== rb ? " / apres : " + rb : ""), details: ecartDe(da, db) }); }
+    }
+    finis = JSON.parse(await Q.c.js(`JSON.stringify({resolus:prog.solved,note:prog.rating,badges:prog.badges.length,sprint:prog.rushBest,erreurs:window.__aig.erreurs})`));
+  } finally { await P.fermer(); await Q.fermer(); }
+  return { pas: pas.length, joues, finis, ecarts };
+}
+
 /* ---------- Les bizarreries d'origine, en images ---------- */
 const SCENES = [
   ["lecon-puis-analyser", "Dans une lecon, appui sur l'onglet Analyser", [A.ecran("debut"), A.clic("#tab-edit")]],
@@ -430,7 +481,14 @@ async function scenes(cote, capt) {
   const sA = await serveur(PORT);
   let ko = 0, ok = 0;
   try {
-    if (QUOI === "scenes") {
+    if (QUOI === "exercices") {
+      for (const lang of process.env.LANGUES ? process.env.LANGUES.split(",") : ["fr", "en"]) {
+        const r = await exercices(lang);
+        if (!r.ecarts.length) { ok++; console.log("OK    " + lang + " : " + r.pas + " pas identiques, dont " + r.joues + " coups d'exercice ; a la fin " + JSON.stringify(r.finis)); }
+        else { ko++; for (const e of r.ecarts) console.log("ECART " + lang + " au pas " + e.pas + " « " + e.nom + " » : " + e.action + String.fromCharCode(10) + "    " + e.details.join(String.fromCharCode(10) + "    ")); }
+      }
+      console.log(String.fromCharCode(10) + "Exercices : " + ok + " parcours identiques, " + ko + " avec ecart");
+    } else if (QUOI === "scenes") {
       const capt = path.resolve(process.argv[4] || "."); fs.mkdirSync(capt, { recursive: true });
       await scenes(process.argv[5] || "avant", capt);
     } else if (QUOI === "anomalies") {

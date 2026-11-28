@@ -173,10 +173,9 @@
     const id = pz.id;
     quandPret(() => { if (typeof puzzle !== "undefined" && puzzle && puzzle.id === id && puzzleDone && !exoHors()) poser(h, motifHtml(pz.theme)); });
   }
-  if (typeof finishPuzzle === "function") {
-    const av = finishPuzzle;
-    finishPuzzle = function () { const r = av.apply(this, arguments); try { exoLecon(); } catch (e) {} return r; };
-  }
+  /* Abonne du point "exercice:fini" (aiguillage.js), le plus a l'exterieur :
+     tout est compte et affiche quand la ligne de lecon se pose. */
+  if (typeof abonner === "function") abonner("exercice:fini", "lecons", () => { try { exoLecon(); } catch (e) {} });
   if (typeof loadPuzzle === "function") {
     const av = loadPuzzle;
     loadPuzzle = function () { poser($i("exLecon"), ""); return av.apply(this, arguments); };

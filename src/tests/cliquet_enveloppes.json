@@ -7,15 +7,16 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 136,
+ "total": 126,
  "migrees": [
-  "setMode"
+  "setMode",
+  "finishPuzzle"
  ],
  "points": {
-  "setMode": "ecran"
+  "setMode": "ecran",
+  "finishPuzzle": "exercice:fini"
  },
  "enveloppes": {
-  "finishPuzzle": 10,
   "menuVue": 6,
   "registerWrong": 5,
   "saveFinishedGame": 5,

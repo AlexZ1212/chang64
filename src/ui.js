@@ -2704,7 +2704,13 @@ function exoGagnes(){
   return prog.gagnes.ids;
 }
 function exoRejoue(){return !!(puzzle&&puzzle.id!==undefined&&exoGagnes().includes(puzzle.id));}
-function finishPuzzle(won,msg){
+/* finishPuzzle passe par l'aiguillage (aiguillage.js, etape 1B, 2026-11-28).
+   Dix enveloppes le remplacaient tour a tour (ui2.js, ui3.js, badges,
+   objectif, defis, bilan, duel, compte, coach, lecons) : ce sont maintenant
+   dix abonnes du point "exercice:fini", dans l'ordre ecrit dans AIG_ORDRE.
+   Le coeur est exerciceFini. */
+function finishPuzzle(won,msg){return aiguiller("exercice:fini",this,arguments,exerciceFini);}
+function exerciceFini(won,msg){
   const rejoue=won&&exoRejoue();
   puzzleDone=true;majBoutonSuivant();
   if(won)SON.reussite();

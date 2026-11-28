@@ -16,21 +16,20 @@ function bilanSeance(){
     bilanS={debut:now,dernier:now,faits:0,reussis:0,premier:0,suite:0,meilleure:0,note:prog.rating||800,badges:prog.badges.length,depuis:0};
   return bilanS;
 }
-{
-  const av=finishPuzzle;
-  finishPuzzle=function(won){
-    const enSprint=!!rush,essais=typeof puzzleTries==="number"?puzzleTries:0;
-    const rejoue=won&&typeof exoRejoue==="function"&&exoRejoue();
-    const r=av.apply(this,arguments);
-    if(enSprint||mode!=="puzzles"||rejoue)return r;
+abonner("exercice:fini","bilan",{
+  avant(e){
+    return {enSprint:!!rush,essais:typeof puzzleTries==="number"?puzzleTries:0,rejoue:e.args[0]&&typeof exoRejoue==="function"&&exoRejoue()};
+  },
+  apres(e,g){
+    const won=e.args[0],essais=g.essais;
+    if(g.enSprint||mode!=="puzzles"||g.rejoue)return;
     const s=bilanSeance();
     s.dernier=Date.now();s.faits++;s.depuis++;
     if(won){s.reussis++;if(essais===0){s.premier++;s.suite++;s.meilleure=Math.max(s.meilleure,s.suite);}else s.suite=0;}
     else s.suite=0;
     if(s.depuis>=BILAN_TOUS){s.depuis=0;bilanAttente=true;setTimeout(bilanTenter,1200);}
-    return r;
-  };
-}
+  }
+});
 {const av=registerWrong;registerWrong=function(){if(bilanS)bilanS.suite=0;return av.apply(this,arguments);};}
 /* Medaille du haut des fenetres hors badges (2026-11-18) : un element
    <span class="popin-medaille" data-medaille="identifiant"> recoit le dessin

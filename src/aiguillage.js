@@ -87,7 +87,13 @@
 const AIG_ORDRE = {
   /* Changement d'ecran (setMode, ui.js). avant = on va quitter l'ecran
      courant (mode n'a pas encore change) ; apres = le nouvel ecran est ouvert. */
-  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "arrivee"]
+  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "arrivee"],
+  /* Exercice fini, reussi ou non (finishPuzzle, ui.js ; e.args = [reussi,
+     message]). avant = rien n'est encore compte (essais, sprint en cours,
+     exercice deja reussi aujourd'hui) ; apres = tout est compte et affiche.
+     Le coeur s'arrete tot pendant un sprint (onPuzzleResult) : les « apres »
+     passent quand meme, comme autrefois. */
+  "exercice:fini": ["lecons", "coach", "compte", "duel", "bilan", "defis", "objectif", "badges", "compagnon", "partage"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

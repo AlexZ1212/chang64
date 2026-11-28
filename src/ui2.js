@@ -1863,7 +1863,7 @@ function exoPartageMaj(won){
   res.classList.toggle("hide",!duJour);
   if(won&&!duJour&&!rush&&/^p\d+$/.test(String(puzzle.id))&&!(typeof duel!=="undefined"&&duel))bloc.classList.remove("hide");
 }
-{const av=finishPuzzle;finishPuzzle=function(won){const r=av.apply(this,arguments);exoPartageMaj(won);return r;};}
+abonner("exercice:fini","partage",e=>{exoPartageMaj(e.args[0]);});
 if($("btnChallengeDaily"))$("btnChallengeDaily").onclick=openDailyChallenge;
 /* Partage du resultat de l'exercice du jour (2026-11-01, demande
    d'Alexandre). Rien de la solution ne transparait, on peut le poster sans

@@ -215,11 +215,12 @@ let bxIndice=false;
 if(typeof hintPuzzle==="function"){const av=hintPuzzle;hintPuzzle=function(){bxIndice=true;return av.apply(this,arguments);};}
 if(typeof loadPuzzle==="function"){const av=loadPuzzle;loadPuzzle=function(){bxIndice=false;return av.apply(this,arguments);};}
 if(typeof registerWrong==="function"){const av=registerWrong;registerWrong=function(){bxEtat().c.sansErreur=0;return av.apply(this,arguments);};}
-{
-  const av=finishPuzzle;
-  finishPuzzle=function(won){
-    /* Un exercice deja reussi aujourd'hui ne compte pas deux fois (exoRejoue, ui.js). */
-    if(won&&typeof exoRejoue==="function"&&exoRejoue())return av.apply(this,arguments);
+abonner("exercice:fini","badges",{
+  /* Rend vrai si l'exercice compte : un exercice deja reussi aujourd'hui ne
+     compte pas deux fois (exoRejoue, ui.js). */
+  avant(e){
+    const won=e.args[0];
+    if(won&&typeof exoRejoue==="function"&&exoRejoue())return false;
     if(won){
       const b=bxEtat(),h=new Date().getHours(),cle=bxCle(new Date());
       bxActivite();
@@ -233,11 +234,10 @@ if(typeof registerWrong==="function"){const av=registerWrong;registerWrong=funct
       if(b.c.jour!==cle){b.c.jour=cle;b.c.jourN=0;}
       if(++b.c.jourN>=50)bxMarquer("ex_marathon");
     }
-    const r=av.apply(this,arguments);
-    if(won)bxVerifier();
-    return r;
-  };
-}
+    return true;
+  },
+  apres(e,compte){if(compte&&e.args[0])bxVerifier();}
+});
 /* Finales : chaque finale gagnee, et le pat par megarde. */
 {
   const av=endEndgame;

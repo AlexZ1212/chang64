@@ -1251,7 +1251,7 @@ function cpiProposer(){
   if(cpiAttente||!cpiDue())return;
   cpiAttente=true;setTimeout(()=>cpiTenter(0),2500);
 }
-if(typeof finishPuzzle==="function"){const av=finishPuzzle;finishPuzzle=function(won){const r=av.apply(this,arguments);if(won&&typeof prog!=="undefined"&&cpNombre(prog.solved)>=CPI_EXERCICES)cpiProposer();return r;};}
+abonner("exercice:fini","compte",e=>{if(e.args[0]&&typeof prog!=="undefined"&&cpNombre(prog.solved)>=CPI_EXERCICES)cpiProposer();});
 if(typeof saveFinishedGame==="function"){const av=saveFinishedGame;saveFinishedGame=function(){const avant=typeof gameSaved!=="undefined"&&gameSaved,r=av.apply(this,arguments);if(!avant&&typeof gameSaved!=="undefined"&&gameSaved)cpiProposer();return r;};}
 document.addEventListener("click",e=>{
   const f=$("cpInvite");if(!f||f.hidden)return;

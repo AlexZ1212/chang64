@@ -12,8 +12,12 @@
  * La version du cache est calculee a la construction : chaque build invalide
  * automatiquement le cache des visiteurs. Ne pas figer cette valeur.
  */
-const CACHE="chang64-202611281510";
-const DATA_CACHE="chang64-data-524c1c4a2037";
+/* Le nom porte aussi l'empreinte des fichiers du programme (2026-11-28) :
+   une page gardee ici cite ses fichiers /prog/, et deux publications faites
+   dans la meme minute ne doivent pas garder une page d'une version dont les
+   fichiers ont ete retires depuis (voir PROG_CACHE). */
+const CACHE="chang64-202611281721-bf61dc4697";
+const DATA_CACHE="chang64-data-1dbc39350b97";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -55,11 +59,30 @@ function ranger(c,r,resp){
    redirige en 308 vers "/", et une reponse redirigee servie a une navigation
    est refusee par le navigateur. Le repli tombait donc en erreur. */
 const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192.png","/icon-512.png","/openings/"];
+/* Le programme hors de la page (2026-11-28) : ses fichiers (/prog/) portent
+   l'empreinte de leur contenu dans leur nom, ils ne changent donc jamais.
+   Cache a part, au nom fixe, qui survit aux publications : un fichier qui
+   n'a pas change n'est pas retelecharge. A l'installation on y range ceux
+   de cette version (la page doit marcher hors ligne des la premiere
+   visite suivante). A l'activation on ne retire que ceux qui ne servent
+   plus : ni a cette version, ni a la precedente. La precedente reste, pour
+   une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
+   jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
+const PROG_CACHE="chang64-prog";
+const PROG=["/prog/app-fonctions-socle.3288192f57.js","/prog/app-fonctions-ecrans.86ad318e9a.js","/prog/app-fonctions-membres.7393578ccf.js","/prog/app-demarrage.9f1e31fd43.js","/prog/pourquoi.0cee719892.js","/prog/lecons.46eb323553.js"];
+const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()).catch(()=>{}));
+  e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
 });
+function rangerProgramme(){
+  return caches.open(PROG_CACHE).then(c=>c.match(PROG_LISTE).then(r=>r?r.json():[]).catch(()=>[]).then(avant=>{
+    const garder=new Set(PROG.concat(Array.isArray(avant)?avant:[]));
+    return c.keys().then(ks=>Promise.all(ks.filter(k=>{const p=new URL(k.url).pathname;return p!==PROG_LISTE&&!garder.has(p);}).map(k=>c.delete(k))))
+      .then(()=>c.put(PROG_LISTE,new Response(JSON.stringify(PROG),{headers:{"content-type":"application/json"}})));
+  })).catch(()=>{});
+}
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",e=>{
   const r=e.request;
@@ -83,6 +106,16 @@ self.addEventListener("fetch",e=>{
      du probleme iOS, qui etait le volume, pas la mise en cache elle-meme.
      Ne pas remettre ces fichiers dans CACHE : c'est ce melange qui faisait
      tomber la coquille avec les donnees. */
+  /* Programme (2026-11-28) : d'abord le cache du programme, sinon le reseau,
+     range seulement si la reponse est bonne (jamais une page d'erreur a la
+     place d'un script). */
+  if(url.pathname.startsWith("/prog/")){
+    e.respondWith(caches.open(PROG_CACHE).then(c=>c.match(r).then(hit=>hit||fetch(r).then(resp=>{
+      if(resp&&resp.ok)c.put(r,resp.clone()).catch(()=>{});
+      return resp;
+    }))));
+    return;
+  }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
       caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{

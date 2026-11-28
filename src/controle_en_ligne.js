@@ -110,7 +110,12 @@ const correspond = (motif, u) => new RegExp("^" + motif.split("*").map(s => s.re
   /* lecons.js et pourquoi.js n'ont plus besoin de cette regle depuis le
      28/11 : avec le programme, ils vivent sous /prog/ et l'empreinte est dans
      le nom du fichier lui-meme, que ce controle lit tel quel. */
-  const indexPublie = fs.readFileSync(path.join(REF, "index.html"), "utf8");
+  /* Depuis le 28/11, l'appel a makruk.js?v=... est dans le programme
+     (/prog/app-demarrage.*.js), plus dans la page : on lit les deux. */
+  const dossierProg = path.join(REF, "prog");
+  const indexPublie = fs.readFileSync(path.join(REF, "index.html"), "utf8") +
+    (fs.existsSync(dossierProg) ? fs.readdirSync(dossierProg).filter(f => f.endsWith(".js"))
+      .map(f => fs.readFileSync(path.join(dossierProg, f), "utf8")).join("\n") : "");
   const VERSIONNES = {};
   for (const [nom, re] of [["makruk.js", /makruk\.js\?v=([a-z0-9]+)/]]) {
     const m = re.exec(indexPublie); if (m) VERSIONNES[nom] = m[1];

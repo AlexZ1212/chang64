@@ -187,7 +187,7 @@ const VISIBLES = `(function(){
   const onglets=[...document.querySelectorAll('#tabsNav button[aria-current="page"]')].map(b=>b.id+(b.hidden?"(cache)":""));
   let m=null,r=null,c=null;try{m=mode;r=!!rush;c=!!coord;}catch(e){}
   return JSON.stringify({mode:m,corps:document.body.dataset.mode,plateau:vu(document.getElementById("appLayout"))?document.getElementById("appLayout").dataset.mode:null,blocs,onglets,sprint:r,coord:c,
-    pret:vu(document.getElementById("readyBanner")),erreurs:window.__aig.erreurs.slice()});
+    pret:vu(document.getElementById("readyBanner")),fin:vu(document.getElementById("resultBanner")),erreurs:window.__aig.erreurs.slice()});
 })()`;
 
 /* ---------- Actions ---------- */
@@ -453,6 +453,7 @@ async function exercices(lang) {
 
 /* ---------- Les bizarreries d'origine, en images ---------- */
 const SCENES = [
+  ["partie-finie-puis-analyser", "Une partie finie (bandeau de fin a l'ecran), appui sur l'onglet Analyser", [`(function(){skipReady=true;setMode("play",{fresh:true});return "partie"})()`, `(function(){if(game.turn===myColor)playUser(game.moves()[0]);return "coup"})()`, `(function(){resignGame();resignGame();return "abandon "+(resigned!==null)})()`, FERMER, A.clic("#tab-edit")]],
   ["lecon-puis-analyser", "Dans une lecon, appui sur l'onglet Analyser", [A.ecran("debut"), A.clic("#tab-edit")]],
   ["sprint-puis-analyser", "Un sprint tourne, appui sur l'onglet Analyser", [A.ecran("puzzles"), A.clic("#cardSolveSprint"), A.clic("#readyStart"), A.clic("#tab-edit")]],
   ["coordonnees-puis-analyser", "Une seance de coordonnees tourne, appui sur l'onglet Analyser", [A.ecran("puzzles"), A.clic("#cardSolveCoord"), A.clic("#readyStart"), A.clic("#tab-edit")]],
@@ -471,7 +472,7 @@ async function scenes(cote, capt) {
       await P.c.capture(f);
       console.log([titre, "    actions : " + res.join(" ; "),
         "    ecran « " + v.mode + " », blocs a l'ecran : " + v.blocs.join(", ") + " ; onglets allumes : " + v.onglets.join(", ") +
-        " ; sprint en cours : " + (v.sprint ? "oui" : "non") + " ; coordonnees en cours : " + (v.coord ? "oui" : "non") + " ; mise en page : " + v.plateau,
+        " ; sprint en cours : " + (v.sprint ? "oui" : "non") + " ; coordonnees en cours : " + (v.coord ? "oui" : "non") + " ; mise en page : " + v.plateau + " ; bandeau de fin a l'ecran : " + (v.fin ? "oui" : "non"),
         "    capture : " + f].join(String.fromCharCode(10)));
     } finally { await P.fermer(); }
   }

@@ -1,0 +1,143 @@
+/* chang64 - l'aiguillage central (2026-11-28, etape 1B du plan « capacite a
+ * grandir », design/capacite/etat-des-lieux.md)
+ *
+ * Copyright (C) 2026 AlexZ1212 - GNU GPL v3 ou ulterieure, voir /LICENSE
+ *
+ * AVANT. Un fichier qui voulait reagir a un evenement (on change d'ecran, un
+ * exercice est fini) remplacait la fonction d'origine par la sienne, qui
+ * appelait l'ancienne : `const av=setMode; setMode=function(){...av()...}`.
+ * 78 fonctions enveloppees 149 fois ; l'ordre de chargement des fichiers
+ * faisait partie du comportement sans que rien ne le dise ni ne le verifie.
+ *
+ * MAINTENANT. Deux outils, et plus aucune fonction remplacee.
+ *
+ * 1. LES POINTS D'AIGUILLAGE. Une fonction du socle qui a des abonnes passe
+ *    par aiguiller() :
+ *
+ *      function finishPuzzle(won,msg){return aiguiller("exercice:fini",this,arguments,exerciceFini);}
+ *
+ *    et chaque fichier s'abonne par son nom :
+ *
+ *      abonner("exercice:fini","defis",{
+ *        avant(e){ return { pz: puzzle }; },        // avant le coeur ; ce qu'il rend...
+ *        apres(e,g){ if(e.args[0]) ...g.pz... }     // ...lui revient apres le coeur
+ *      });
+ *
+ *    L'ORDRE est ecrit ici, dans AIG_ORDRE, et nulle part ailleurs : pour
+ *    chaque point, la liste des abonnes de l'exterieur vers l'interieur. Le
+ *    premier de la liste passe son « avant » en premier et son « apres » en
+ *    dernier, exactement comme la derniere enveloppe posee autrefois. L'ordre
+ *    ne depend donc plus de l'ordre de chargement : un fichier charge plus
+ *    tard (etape 1C) prend sa place dans la liste au moment ou il s'abonne.
+ *    Un abonne absent de la liste est signale dans la console et range tout a
+ *    l'interieur ; le test check_aiguillage.js le refuse.
+ *
+ *    Les trois sortes d'enveloppes d'autrefois :
+ *    - AJOUTER : avant(e) et/ou apres(e,g). Une simple fonction vaut « apres ».
+ *    - MODIFIER : avant(e) peut changer e.args (ce que recevront les suivants
+ *      et le coeur) ; apres(e,g) peut changer e.resultat (ce que recoit
+ *      l'appelant).
+ *    - REMPLACER : avant(e) appelle e.remplacer(valeur). Ni les abonnes plus a
+ *      l'interieur ni le coeur ne tournent ; les « apres » des abonnes plus a
+ *      l'exterieur tournent, pas celui de l'abonne qui remplace.
+ *    Et une quatrieme, pour les enveloppes en try/finally (un etat pose avant
+ *    et remis quoi qu'il arrive, comme duelSansEchelle) :
+ *    - ENFIN : enfin(e,g) passe apres « apres », et passe aussi quand le coeur
+ *      ou un abonne plus a l'interieur a leve une erreur (les « apres », eux,
+ *      ne passent pas ; l'erreur continue ensuite son chemin vers l'appelant).
+ *    e = { point, args, resultat, remplace, remplacer(v) }.
+ *
+ * 2. LE REGISTRE DES ECRANS. Chaque ecran se declare, dans le fichier qui le
+ *    dessine :
+ *
+ *      ecranDeclarer("explore",{
+ *        onglets:["tab-explore"],   // les onglets allumes (aucun : [])
+ *        blocs:["pane-explore"],    // les blocs montres ; tous les autres sont masques
+ *        plateau:false,             // vit dans #appLayout, avec l'echiquier partage
+ *        habille:"corps",           // qui recoit data-mode : "tout" (body et #appLayout), "corps", "non"
+ *        ouvrir(opts,de,m){...},    // ce qu'il fait en s'ouvrant (de : l'ecran d'avant)
+ *        fermer(vers){...},         // ce qu'il fait quand on le quitte pour un autre
+ *        fichier:null               // reserve a l'etape 1C : le fichier a charger s'il n'est
+ *      });                          // pas encore la. Rien ne lit encore ce champ.
+ *
+ *    setMode (ui.js) ne fait plus que consulter ce registre : lui seul allume
+ *    un onglet et montre un bloc. Jouer et Apprendre n'empruntent plus l'ecran
+ *    d'Explorer. Champs plus rares, lus par ecranOuvrir (ui.js) :
+ *        commun:true         un des cinq ecrans d'origine (accueil, ordinateur,
+ *                            exercices, lecon, ami) : menage du plateau avant,
+ *                            statistiques apres
+ *        libere:true         remet « busy » a faux en s'ouvrant
+ *        sprint:true         y arriver n'arrete pas un sprint en cours
+ *        laisseTourner, garde   bizarreries d'origine conservees a l'identique
+ *                            (voir ui2.js et ui3.js) : a retirer, pas a imiter
+ *
+ * REGLES POUR LA SUITE.
+ * - Ne plus jamais ecrire `x=function(){...av()...}` sur une fonction du
+ *   programme : tests/check_cliquet_enveloppes.js compte les enveloppes et
+ *   echoue si leur nombre remonte.
+ * - Faire migrer une fonction : son corps devient le coeur (nouveau nom), son
+ *   nom d'origine appelle aiguiller(), chaque enveloppe devient un abonne, et
+ *   la liste de AIG_ORDRE reprend l'ordre des enveloppes, la derniere posee en
+ *   premier. Comportement identique a chaque pas (mesure_aiguillage.js).
+ *
+ * Ce fichier est le premier morceau du programme : ses declarations existent
+ * avant toute ligne de ui.js. Rien ici ne touche a la page. */
+
+/* De l'exterieur vers l'interieur. */
+const AIG_ORDRE = {
+  /* Changement d'ecran (setMode, ui.js). avant = on va quitter l'ecran
+     courant (mode n'a pas encore change) ; apres = le nouvel ecran est ouvert. */
+  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "arrivee"]
+};
+const AIG_COUCHES = {};
+const AIG_ECRANS = {};
+let AIG_ONGLETS = [], AIG_BLOCS = [];
+
+function abonner(point, nom, couche) {
+  if (typeof couche === "function") couche = { apres: couche };
+  let rang = (AIG_ORDRE[point] || []).indexOf(nom);
+  if (rang < 0) {
+    rang = 1e6;
+    try { console.error("aiguillage : l'abonne « " + nom + " » n'a pas de rang pour « " + point + " » (AIG_ORDRE, aiguillage.js)"); } catch (e) {}
+  }
+  const l = (AIG_COUCHES[point] || []).filter(c => c.nom !== nom);
+  l.push({ nom: nom, rang: rang, avant: couche.avant || null, apres: couche.apres || null, enfin: couche.enfin || null });
+  /* Tri stable : a rang egal (abonnes sans rang), l'ordre d'arrivee. */
+  l.sort((a, b) => a.rang - b.rang);
+  AIG_COUCHES[point] = l;
+}
+
+function aiguiller(point, soi, args, coeur) {
+  const couches = AIG_COUCHES[point] || [];
+  const e = { point: point, args: Array.prototype.slice.call(args), resultat: undefined, remplace: false,
+    remplacer: function (v) { e.remplace = true; e.resultat = v; } };
+  const gardes = [];
+  /* n : le nombre d'abonnes dont l'« avant » est alle au bout sans remplacer.
+     Eux seuls ont un « apres » et un « enfin », de l'interieur vers l'exterieur. */
+  let n = 0, leve = false, erreur;
+  try {
+    for (; n < couches.length; n++) {
+      const c = couches[n];
+      gardes[n] = c.avant ? c.avant.call(soi, e) : undefined;
+      if (e.remplace) break;
+    }
+    if (!e.remplace) e.resultat = coeur.apply(soi, e.args);
+  } catch (x) { leve = true; erreur = x; }
+  for (let i = n - 1; i >= 0; i--) {
+    const c = couches[i];
+    if (c.apres && !leve) { try { c.apres.call(soi, e, gardes[i]); } catch (x) { leve = true; erreur = x; } }
+    if (c.enfin) { try { c.enfin.call(soi, e, gardes[i]); } catch (x) { leve = true; erreur = x; } }
+  }
+  if (leve) throw erreur;
+  return e.resultat;
+}
+
+/* ---------- Le registre des ecrans ---------- */
+function ecranDeclarer(nom, fiche) {
+  const f = Object.assign({ nom: nom, onglets: [], blocs: [], plateau: false, habille: "tout", ouvrir: null, fermer: null, fichier: null }, fiche);
+  AIG_ECRANS[nom] = f;
+  for (const id of f.onglets) if (!AIG_ONGLETS.includes(id)) AIG_ONGLETS.push(id);
+  for (const id of f.blocs) if (!AIG_BLOCS.includes(id)) AIG_BLOCS.push(id);
+  return f;
+}
+function ecranConnu(nom) { return Object.prototype.hasOwnProperty.call(AIG_ECRANS, nom); }

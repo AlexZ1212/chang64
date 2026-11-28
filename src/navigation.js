@@ -16,8 +16,8 @@
  *    partie » en haut des Preferences, de l'Accessibilite et des pages legales.
  *
  * La pendule ne s'arrete jamais quand on quitte l'ecran (decision d'Alexandre).
- * Colle en dernier dans le lot (badges_build.js) : il enveloppe setMode apres
- * tous les autres. */
+ * Abonne du point "ecran" (aiguillage.js), presque le plus a l'exterieur : il
+ * voit l'ecran d'avant avant tout le monde et l'ecran d'apres apres tout le monde. */
 let navRetour = false;   /* on obeit a un Retour : ne rien empiler */
 
 /* L'ecran ou une partie attend son joueur ("play", "friend"), ou "". Une
@@ -43,11 +43,10 @@ function navRepere() {
   for (const el of document.querySelectorAll(".retour-jeu")) el.hidden = !ailleurs;
   navRetourMaj();
 }
-{
-  const avant = setMode;
-  setMode = function (m, opts) {
-    const d = mode, place = navPlace();
-    const r = avant.apply(this, arguments);
+abonner("ecran", "navigation", {
+  avant() { return { d: mode, place: navPlace() }; },
+  apres(e, g) {
+    const d = g.d, place = g.place;
     /* Preferences, Accessibilite, pages legales : on retient d'ou l'on vient,
        pour y revenir exactement (2026-11-24). */
     if (NAV_PAGES.includes(mode) && !NAV_PAGES.includes(d) && mode !== d) navDepuis = place;
@@ -61,9 +60,8 @@ function navRepere() {
       }
     } catch (e) {}
     navRepere();
-    return r;
-  };
-}
+  }
+});
 window.addEventListener("popstate", e => {
   const s = e.state && e.state.c64;
   if (typeof s !== "string" || s === mode) return;

@@ -48,10 +48,7 @@ if (typeof majBoutonSuivant === "function") {
   const av = majBoutonSuivant;
   majBoutonSuivant = function () { const r = av.apply(this, arguments); try { signalerMaj(); } catch (e) {} return r; };
 }
-if (typeof setMode === "function") {
-  const av = setMode;
-  setMode = function () { const r = av.apply(this, arguments); try { signalerMaj(); } catch (e) {} return r; };
-}
+abonner("ecran", "signaler", () => { try { signalerMaj(); } catch (e) {} });
 if ($("btnSignaler")) $("btnSignaler").onclick = () => {
   const c = $("signalerChoix"), ouvert = c.classList.contains("hide");
   if (ouvert) {

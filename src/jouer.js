@@ -57,29 +57,13 @@ function jouerRendre() {
   }
 }
 
-{
-  const avant = setMode;
-  setMode = function (m, opts) {
-    const pj = $("pane-jouer");
-    if (m === "jouer" && pj) {
-      /* On passe par l'ecran Explorer, qui sait deja tout masquer (echiquier,
-         pendules, panneaux), puis on met le choix a sa place. */
-      avant.call(this, "explore");
-      const pe = $("pane-explore"); if (pe) pe.classList.add("hide");
-      mode = "jouer";
-      document.body.dataset.mode = "jouer";
-      pj.classList.remove("hide");
-      markTab($("tab-explore"), false);
-      markTab($("tab-jouer"), true);
-      jouerRendre();
-      return;
-    }
-    const r = avant.apply(this, arguments);
-    if (pj) pj.classList.add("hide");
-    markTab($("tab-jouer"), mode === "play" || mode === "friend");
-    return r;
-  };
-}
+/* L'ecran du choix (2026-11-28, registre des ecrans, aiguillage.js). Il
+   passait par l'ecran Explorer pour tout masquer, puis rallumait son onglet a
+   la main ; il se declare maintenant comme les autres. L'onglet Jouer reste
+   allume sur les ecrans « play » et « friend » : c'est ecrit dans leurs
+   fiches (ui.js). Comme les autres pages hors plateau, il ne touche pas aux
+   blocs du plateau (ECRAN_GARDE_PAGE, ui2.js). */
+if ($("pane-jouer")) ecranDeclarer("jouer", { onglets: ["tab-jouer"], blocs: ["pane-jouer"], habille: "corps", garde: ECRAN_GARDE_PAGE, ouvrir() { jouerRendre(); } });
 
 if ($("tab-jouer")) {
   $("tab-jouer").onclick = () => {

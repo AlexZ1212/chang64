@@ -3120,43 +3120,18 @@ function applyEvalPref(){
 /* ==========================================================
    13. NAVIGATION EXTENSIONS
    ========================================================== */
-const baseSetMode=setMode;
-setMode=function(m,opts){
-  /* Le sprint ne peut plus demarrer que depuis Defis (btnGoRush) : comparer
-     a l'onglet courant, plutot qu'a un nom d'onglet fige ("train"), reste
-     la version la plus sure si un futur point d'entree ou un renommage
-     d'onglet est ajoute, et n'arrete le sprint que lors d'un vrai
-     changement d'onglet. */
-  if(rush&&m!==mode)rushEnd(t("Stopped."));
-  if(m==="legal"||m==="prefs"||m==="explore"||m==="calendar"){
-    if(mode==="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
-    mode=m;
-    /* Ces ecrans ne passent pas par setMode (ui.js) : sans cette ligne,
-       body garderait "play" et l'en-tete resterait compact hors partie. */
-    document.body.dataset.mode=m;
-    const tabs={play:"tab-play",puzzles:"tab-puzzles",train:"tab-train",edit:"tab-edit",friend:"tab-friend",explore:"tab-explore"};
-    for(const k in tabs)markTab($(tabs[k]),k===m);
-    $("pane-home").classList.add("hide");
-    $("appLayout").classList.add("hide");
-    $("pane-legal").classList.toggle("hide",m!=="legal");
-    const pp=$("pane-prefs"); if(pp)pp.classList.toggle("hide",m!=="prefs");
-    const pe=$("pane-explore"); if(pe)pe.classList.toggle("hide",m!=="explore");
-    const pc=$("pane-calendar"); if(pc)pc.classList.toggle("hide",m!=="calendar");
-    if(m==="prefs"){if(typeof renderPrefs==="function")renderPrefs();}
-    else if(m==="explore"){if(typeof renderExplore==="function")renderExplore();}
-    else if(m==="calendar"){calFullOffset=0;if(typeof renderFullCalendar==="function")renderFullCalendar();}
-    else renderLegal();
-    return;
-  }
-  $("pane-legal").classList.add("hide");
-  { const pp=$("pane-prefs"); if(pp)pp.classList.add("hide"); }
-  { const pe=$("pane-explore"); if(pe)pe.classList.add("hide"); }
-  { const pc=$("pane-calendar"); if(pc)pc.classList.add("hide"); }
-  markTab($("tab-explore"),false);
-  baseSetMode(m,opts);
-  renderExtraStats();applyEvalPref();
-  if(m==="play"){renderOpening();renderSheetPlay();}
-};
+/* Les ecrans hors du plateau (2026-11-28, registre des ecrans, aiguillage.js) :
+   pages legales, preferences, Explorer, calendrier. Ils masquent le plateau
+   entier et ne touchent donc pas a ses blocs (ECRAN_GARDE_PAGE), ni a son
+   data-mode : body seul le recoit ("corps"), sans quoi l'en-tete resterait
+   compact hors partie. L'ancienne enveloppe arretait aussi le sprint au
+   changement d'ecran et redessinait les statistiques apres l'ouverture d'un
+   ecran du plateau : c'est dans ecranOuvrir et ecranPlateauFin (ui.js). */
+const ECRAN_GARDE_PAGE=["pane-play","pane-puzzles","pane-friend","pane-debut"];
+ecranDeclarer("legal",{blocs:["pane-legal"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){renderLegal();}});
+ecranDeclarer("prefs",{blocs:["pane-prefs"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){if(typeof renderPrefs==="function")renderPrefs();}});
+ecranDeclarer("explore",{onglets:["tab-explore"],blocs:["pane-explore"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){if(typeof renderExplore==="function")renderExplore();}});
+ecranDeclarer("calendar",{blocs:["pane-calendar"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){calFullOffset=0;if(typeof renderFullCalendar==="function")renderFullCalendar();}});
 /* Chang Sprint se joue sur l'echiquier des exercices : on y bascule puis on
    lance le mode, plutot que de dupliquer la logique dans l'onglet Defis. */
 /* Le sprint se joue desormais sans quitter Defis : on y deplace le bloc de

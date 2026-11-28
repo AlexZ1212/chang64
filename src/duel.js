@@ -151,7 +151,7 @@ registerSolved=duelSansEchelle(registerSolved);
 registerPartial=duelSansEchelle(registerPartial);
 {const av=duelSansEchelle(registerWrong);registerWrong=function(){if(duelIci())duel.faute=true;return av.apply(this,arguments);};}
 if(typeof noterPremierEssai==="function"){const av=noterPremierEssai;noterPremierEssai=function(ok){if(!ok&&duelIci())duel.faute=true;return av.apply(this,arguments);};}
-{const av=setMode;setMode=function(m,o){if(duel&&m!=="puzzles")duelAbandonner();return av.apply(this,arguments);};}
+abonner("ecran","duel",{avant(e){if(duel&&e.args[0]!=="puzzles")duelAbandonner();}});
 {const av=showSolveScreen;showSolveScreen=function(s){if(duel&&s!=="puzzles")duelAbandonner();return av.apply(this,arguments);};}
 /* btnNext garde la fonction d'origine (onclick pose avant ce script). */
 {

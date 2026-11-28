@@ -930,36 +930,30 @@ if ($("heroDebut")) $("heroDebut").onclick = () => {
 
 /* ---------- Ecran ---------- */
 if (typeof ORDRE_ONGLETS !== "undefined") { ORDRE_ONGLETS.apprendre = 1.5; ORDRE_ONGLETS.debut = 1.5; ORDRE_ONGLETS.play = 1; ORDRE_ONGLETS.jouer = 1; }
-{
-  const avant = setMode;
-  setMode = function (m, opts) {
-    const pa = $("pane-apprendre"), d = mode;
-    if (mode === "debut" && m !== "debut" && test.actif) testArreter();
-    if (mode === "apprendre" && m !== "apprendre") apPartiesRanger();
-    if (m === "apprendre" && pa) {
-      /* Par l'ecran Explorer, qui sait deja tout masquer (comme jouer.js). */
-      avant.call(this, "explore");
-      const pe = $("pane-explore"); if (pe) { pe.classList.add("hide"); pe.classList.remove("arrivee", "arrivee-d", "arrivee-g"); }
-      mode = "apprendre";
-      document.body.dataset.mode = "apprendre";
-      pa.classList.remove("hide");
-      markTab($("tab-explore"), false);
-      markTab($("tab-apprendre"), true);
-      apRendre();
-      cheminPret(true).then(() => { fichesCharger().then(() => { if (mode === "apprendre") apRendre(); }); if (mode === "apprendre") apRendre(); });
-      if (d !== "apprendre" && typeof arriveePrete !== "undefined" && arriveePrete && !mouvementCalme() && pa.animate) {
-        const a = ORDRE_ONGLETS[d], sens = a === undefined || a === 1.5 ? 0 : a < 1.5 ? 1 : -1;
-        pa.animate([{ opacity: 0, transform: "translateX(" + (24 * sens) + "px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,.7,.3,1)" });
-      }
-      return;
-    }
-    const r = avant.apply(this, arguments);
-    if (pa) pa.classList.add("hide");
-    markTab($("tab-apprendre"), mode === "debut");
-    if (d === "debut" && mode !== "debut") leconAjuster(true);
-    return r;
-  };
-}
+/* L'ecran du chemin (2026-11-28, registre des ecrans, aiguillage.js). Il
+   passait par l'ecran Explorer, comme jouer.js ; il se declare maintenant
+   comme les autres. L'onglet Apprendre reste allume pendant une lecon : c'est
+   ecrit dans la fiche de « debut » (ui.js). */
+if ($("pane-apprendre")) ecranDeclarer("apprendre", { onglets: ["tab-apprendre"], blocs: ["pane-apprendre"], habille: "corps", garde: ECRAN_GARDE_PAGE, ouvrir(opts, d) {
+  const pa = $("pane-apprendre");
+  apRendre();
+  cheminPret(true).then(() => { fichesCharger().then(() => { if (mode === "apprendre") apRendre(); }); if (mode === "apprendre") apRendre(); });
+  if (d !== "apprendre" && typeof arriveePrete !== "undefined" && arriveePrete && !mouvementCalme() && pa.animate) {
+    const a = ORDRE_ONGLETS[d], sens = a === undefined || a === 1.5 ? 0 : a < 1.5 ? 1 : -1;
+    pa.animate([{ opacity: 0, transform: "translateX(" + (24 * sens) + "px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,.7,.3,1)" });
+  }
+} });
+/* Quitter une lecon arrete le test de placement ; quitter le chemin range
+   « Revoir tes parties ». */
+abonner("ecran", "apprendre", {
+  avant(e) {
+    const m = e.args[0], d = mode;
+    if (d === "debut" && m !== "debut" && test.actif) testArreter();
+    if (d === "apprendre" && m !== "apprendre") apPartiesRanger();
+    return d;
+  },
+  apres(e, d) { if (e.args[0] !== "apprendre" && d === "debut" && mode !== "debut") leconAjuster(true); }
+});
 if ($("tab-apprendre")) {
   $("tab-apprendre").onclick = () => { setMode("apprendre"); goTop(); };
   $("apTestGo").onclick = () => testLancer();

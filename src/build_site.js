@@ -265,7 +265,10 @@ const pourquoi = minifyJs(fs.readFileSync(path.join(__dirname, "pourquoi.js"), "
 const BADGES_BUILD = require("./badges_build.js");
 const ui3 = minifyJs(fs.readFileSync(path.join(__dirname, "ui3.js"), "utf8").split("__MAKRUK_V__").join(makrukV), "ui3.js");
 /* Le programme, morceau par morceau, dans l'ordre de chargement. */
-const UNITES_PROGRAMME = [["engine", engine], ["pieces", pieces], ["ui", ui], ["ui2", ui2], ["ui3", ui3],
+/* L'aiguillage central (2026-11-28, etape 1B) : premier morceau, pour que ses
+   listes existent avant la premiere ligne de ui.js, qui declare des ecrans. */
+const aiguillage = minifyJs(fs.readFileSync(path.join(__dirname, "aiguillage.js"), "utf8"), "aiguillage.js");
+const UNITES_PROGRAMME = [["aiguillage", aiguillage], ["engine", engine], ["pieces", pieces], ["ui", ui], ["ui2", ui2], ["ui3", ui3],
   ...BADGES_BUILD.morceaux().map(([n, c]) => [n, minifyJs(c.split("__MAKRUK_V__").join(makrukV), n + ".js")])];
 /* Variantes anglaises des reactions de l'app (ton.json, 2026-11-15) : voir
    TON_EN dans i18n.js. Les autres langues ont les leurs dans leur app.js. */
@@ -641,7 +644,7 @@ const NL = String(OP.o.split("\n").filter(Boolean).length);
    l'ancien plafond du bloc unique, qui ne sera plus releve. */
 const PROG = require("./programme_build.js");
 const GROUPES_PROGRAMME = [
-  ["fonctions-socle", ["engine", "pieces", "ui", "ui2"]],
+  ["fonctions-socle", ["aiguillage", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "bilan", "duel", "themes", "webapp"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "premove", "badges_membres", "coach",
     "pictos", "jouer", "apprendre", "signaler", "navigation", "reglages_rapides"]]

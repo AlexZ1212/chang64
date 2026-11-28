@@ -3562,8 +3562,54 @@ function markTab(el,actif){
   if(actif)el.setAttribute("aria-current","page");
   else el.removeAttribute("aria-current");
 }
-function setMode(m,opts){
+/* setMode ne fait plus que consulter le registre des ecrans (aiguillage.js,
+   etape 1B, 2026-11-28). Treize enveloppes le remplacaient tour a tour
+   (ui2.js, ui3.js quatre fois, duel, corr, premove, jouer, apprendre,
+   signaler, navigation, reglages_rapides) : celles qui ajoutaient un geste
+   sont devenues des abonnes du point "ecran" (leur ordre est ecrit dans
+   AIG_ORDRE), celles qui prenaient la place de l'original sont devenues des
+   ecrans declares. Le coeur est ecranOuvrir. */
+function setMode(m,opts){return aiguiller("ecran",this,arguments,ecranOuvrir);}
+/* Un nom inconnu (etat d'historique d'une ancienne version...) s'ouvrait par
+   la derniere branche de l'ancien setMode, celle de « Contre un ami », sans
+   bloc ni onglet : c'est garde tel quel. */
+function ecranFiche(m){
+  if(ecranConnu(m))return AIG_ECRANS[m];
+  return Object.assign({},AIG_ECRANS.friend,{nom:m,onglets:[],blocs:[]});
+}
+function ecranOuvrir(m,opts){
   opts=opts||{};
+  const f=ecranFiche(m),de=mode;
+  /* L'ecran « Pret ? » (readyBanner) n'appartient qu'a Jouer, mais il vit
+     dans .board-wrap, que tous les autres ecrans du plateau gardent visible :
+     sans ceci, quitter Jouer panneau ouvert le laissait colle par-dessus
+     l'ecran d'arrivee (ancienne enveloppe de ui3.js, la plus exterieure). */
+  if(m!=="play"){const rb=$("readyBanner");if(rb)rb.classList.add("hide");}
+  /* 1. L'ecran quitte range ses affaires. */
+  if(de!==m&&ecranConnu(de)&&AIG_ECRANS[de].fermer)AIG_ECRANS[de].fermer(m);
+  /* 2. Ce qui tournait s'arrete : les coordonnees toujours, le sprint sauf
+     si l'on va sur son propre ecran. Il ne peut demarrer que depuis Defis :
+     comparer a l'ecran courant n'arrete le sprint que lors d'un vrai
+     changement d'ecran. laisseTourner : bizarrerie d'origine conservee,
+     voir les fiches d'Analyser (ui3.js). */
+  if(!f.laisseTourner){
+    if(coord)stopCoord();
+    if(rush&&m!==de&&!f.sprint)rushEnd(t("Stopped."));
+  }
+  /* 3. Menage du plateau commun (les cinq ecrans d'origine). */
+  if(f.commun)ecranMenage(m);
+  /* 4. La partie contre l'ordinateur est mise de cote. */
+  if(de==="play"&&m!=="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
+  mode=m;
+  if(f.commun||f.libere)busy=false;
+  /* 5. Onglets, blocs, habillage : ici et nulle part ailleurs. */
+  ecranMontrer(f,m);
+  /* 6. L'ecran s'ouvre. */
+  if(f.commun)ecranPlateau(m);
+  if(f.ouvrir)f.ouvrir(opts,de,m);
+  if(f.commun)ecranPlateauFin(m);
+}
+function ecranMenage(m){
   /* Voir noterFragment : un # nouvellement arrive differe de celui note,
      il n'est donc pas efface par le setMode qui l'ouvre. replaceState ne
      declenche pas hashchange. window.history et non history : ui2.js
@@ -3586,24 +3632,30 @@ function setMode(m,opts){
     const nr=$("navRow"); if(nr)nr.classList.add("hide");
     const pi=$("plyInfo"); if(pi)pi.className="plyinfo hide";
   }
-  if(mode==="play"&&m!=="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
-  mode=m;busy=false;
-  const tabs={play:"tab-play",puzzles:"tab-puzzles",friend:"tab-friend"};
-  for(const k in tabs)markTab($(tabs[k]),k===m);
-  $("pane-home").classList.toggle("hide",m!=="home");
-  $("appLayout").classList.toggle("hide",m==="home");
+}
+/* Un seul endroit allume les onglets et montre les blocs. Les onglets caches
+   (tab-play, tab-friend) gardent leur marque : du code s'en sert encore. */
+function ecranMontrer(f,m){
+  for(const id of AIG_ONGLETS)if(!f.onglets.includes(id))markTab($(id),false);
+  for(const id of f.onglets)markTab($(id),true);
+  $("appLayout").classList.toggle("hide",!f.plateau);
+  for(const id of AIG_BLOCS){
+    const b=$(id); if(!b)continue;
+    if(f.blocs.includes(id))b.classList.remove("hide");
+    else if(!(f.garde&&f.garde.includes(id)))b.classList.add("hide");
+  }
   /* Le CSS dimensionne l'echiquier et place la barre d'actions selon
      l'ecran (audit UX du 2026-10-24) : il lui faut savoir lequel. */
-  $("appLayout").dataset.mode=m;
   /* Et sur body, pour l'en-tete qui est hors de #appLayout (en-tete compact
      pendant une partie sur petit telephone, 2026-10-25). */
-  document.body.dataset.mode=m;
-  $("pane-play").classList.toggle("hide",m!=="play");
-  $("pane-puzzles").classList.toggle("hide",m!=="puzzles");
-  $("pane-friend").classList.toggle("hide",m!=="friend");
+  if(f.habille==="tout")$("appLayout").dataset.mode=m;
+  if(f.habille!=="non")document.body.dataset.mode=m;
+}
+/* Le plateau commun aux cinq ecrans d'origine (accueil, ordinateur,
+   exercices, lecons, ami) : avant l'ouverture de l'ecran... */
+function ecranPlateau(m){
   /* Un seul bloc « Tes parties », pose sous l'ecran ou l'on est (ui2.js). */
   if(typeof placerHistorique==="function")placerHistorique(m);
-  $("pane-debut").classList.toggle("hide",m!=="debut");
   $("evalwrap").classList.toggle("hide",m!=="play");
   /* Bouton de retournement : visible en Jouer et Entre amis (les deux
      modes ou #board, partage par tout le site, affiche une vraie partie
@@ -3628,29 +3680,42 @@ function setMode(m,opts){
      mais rien ne l'appelait au changement d'onglet : elles restaient donc
      affichees au-dessus de l'echiquier des exercices. */
   if(typeof renderClocks==="function")renderClocks();
-  if(m==="home"){renderProgress();syncTC();return;}
-  if(m==="play"){
-    if(opts.fresh)newGame();
-    else if(mainGame&&mainStarted){game=mainGame;sanList=mainSan;lastMove=mainLast;gameStarted=true;flipped=mainFlipped;selected=-1;marks={};refreshGame();
+}
+/* ... et apres (anciennes enveloppes de ui2.js et de ui3.js). */
+function ecranPlateauFin(m){
+  renderExtraStats();applyEvalPref();
+  if(m!=="play")return;
+  renderOpening();renderSheetPlay();
+  /* Bug signale le 27/11 : quitter une nouvelle partie pendant que la fenetre
+     « Pret » etait ouverte la masquait (ecranOuvrir), mais la partie restait en
+     attente du depart ; au retour, plus de bouton et une pendule figee. On
+     rouvre donc la fenetre tant que la partie n'a pas ete lancee. */
+  if(awaitingStart&&game&&typeof showReady==="function"){const rb=$("readyBanner");if(rb&&rb.classList.contains("hide"))showReady(readyTc);}
+}
+ecranDeclarer("home",{blocs:["pane-home"],commun:true,ouvrir(){renderProgress();syncTC();}});
+ecranDeclarer("play",{onglets:["tab-play","tab-jouer"],blocs:["pane-play"],plateau:true,commun:true,ouvrir(opts){
+  if(opts.fresh)newGame();
+  else if(mainGame&&mainStarted){game=mainGame;sanList=mainSan;lastMove=mainLast;gameStarted=true;flipped=mainFlipped;selected=-1;marks={};refreshGame();
       /* Coup de l'ordinateur interrompu par le changement d'onglet (lancerOrdi). */
-      if(ordiEnSuspens===game&&game.turn!==myColor&&!gameOver()){ordiEnSuspens=null;lancerOrdi();}}
-    else if(pendingPlaySave&&typeof showResumeChoice==="function")showResumeChoice();
-    else setupGame();
-    syncTC();
-  } else if(m==="puzzles"){
+    if(ordiEnSuspens===game&&game.turn!==myColor&&!gameOver()){ordiEnSuspens=null;lancerOrdi();}}
+  else if(pendingPlaySave&&typeof showResumeChoice==="function")showResumeChoice();
+  else setupGame();
+  syncTC();
+}});
+ecranDeclarer("puzzles",{onglets:["tab-puzzles"],blocs:["pane-puzzles"],plateau:true,commun:true,ouvrir(opts){
     /* Si un sprint tournait dans Defis, le bloc de l'exercice y est encore :
        on le ramene avant d'afficher l'onglet, sinon il serait vide. */
-    if(typeof rushRestore==="function")rushRestore();
-    renderProgress();
+  if(typeof rushRestore==="function")rushRestore();
+  renderProgress();
     /* Les finales sont dans cet onglet depuis la reorganisation : sans cet
        appel, la liste des cinq positions restait vide. Elles vivaient
        auparavant dans l'onglet "train", qui les preparait de son cote. */
-    if(typeof renderEgChips==="function")renderEgChips();
+  if(typeof renderEgChips==="function")renderEgChips();
     /* renderEgChips() ne redessine que les puces ; le statut d'une tentative
        en cours (ou son message de fin) ne suivait donc pas un changement de
        langue fait pendant qu'on etait sur un autre onglet, puisque rien ne
        rappelait renderEndgame() au retour sur Exercices. */
-    if(typeof renderEndgame==="function")renderEndgame();
+  if(typeof renderEndgame==="function")renderEndgame();
     /* Menu a 5 cartes (discussion UX du 2026-09-03) : par defaut, un clic
        sur l'onglet "Resoudre" (aucun opts.screen precise) montre le menu,
        pas un plateau directement -- seul un choix explicite (clic sur une
@@ -3658,15 +3723,14 @@ function setMode(m,opts){
        (qui passent opts.screen eux-memes) va droit au contenu.
        opts.daily est garde pour compatibilite avec les appels existants
        (deep-link #puzzle=, etc.) qui ne connaissaient pas encore "screen". */
-    const screen=opts.screen||(opts.daily?"daily":"menu");
-    if(typeof showSolveScreen==="function")showSolveScreen(screen);
-  } else if(m==="debut"){
-    debutOuvrir();
-  } else {
-    renderDailyChips();rebuildAmi();showAmi();
-    if(typeof renderAmiHistory==="function")renderAmiHistory();
-  }
-}
+  const screen=opts.screen||(opts.daily?"daily":"menu");
+  if(typeof showSolveScreen==="function")showSolveScreen(screen);
+}});
+ecranDeclarer("debut",{onglets:["tab-apprendre"],blocs:["pane-debut"],plateau:true,commun:true,ouvrir(){debutOuvrir();}});
+ecranDeclarer("friend",{onglets:["tab-friend","tab-jouer"],blocs:["pane-friend"],plateau:true,commun:true,ouvrir(){
+  renderDailyChips();rebuildAmi();showAmi();
+  if(typeof renderAmiHistory==="function")renderAmiHistory();
+}});
 
 /* ---------- listeners ---------- */
 $("brand").onclick=()=>{setMode("home");goTop();};

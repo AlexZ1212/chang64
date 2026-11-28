@@ -67,8 +67,7 @@ if ($("btnReglages") && $("reglagesRapides")) {
   }, true);
   /* Changer d'ecran (onglet, menu, bouton Retour) referme la feuille, pour que
      les blocs soient revenus dans les Preferences si on y va. */
-  const avant = setMode;
-  setMode = function () { rrFermer(); return avant.apply(this, arguments); };
+  abonner("ecran", "reglages_rapides", { avant() { rrFermer(); } });
   /* Choisir un theme redessine les couleurs de l'echiquier : themes.js ne le
      fait que si les Preferences sont a l'ecran, on le fait ici pour la feuille. */
   $("reglagesRapides").addEventListener("click", e => {

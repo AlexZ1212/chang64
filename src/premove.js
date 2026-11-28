@@ -195,7 +195,7 @@ if (typeof boardEl !== "undefined" && boardEl) {
   /* Entre membres : l'etat recu du serveur donne (ou non) le trait. */
   if (typeof directRecu === "function") { const avant = directRecu; directRecu = function () { const r = avant.apply(this, arguments); if (premoves.length) preJouer(); return r; }; }
   /* Changer d'ecran : la file et les dessins ne suivent pas. */
-  { const avant = setMode; setMode = function () { premoves = []; preDrag = null; fleches = []; cercles = []; const r = avant.apply(this, arguments); flechesRendre(); return r; }; }
+  abonner("ecran", "premove", { avant() { premoves = []; preDrag = null; fleches = []; cercles = []; }, apres() { flechesRendre(); } });
   /* Clavier : Entree ou Espace sur une case passe par onSquare. */
   { const avant = onSquare; onSquare = function (e) {
     if (e && e.type === "keydown" && !pendingPromo && preContexte()) { preClic(idxToSq(Array.prototype.indexOf.call(boardEl.children, e.currentTarget))); return; }

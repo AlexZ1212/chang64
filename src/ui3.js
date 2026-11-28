@@ -939,79 +939,65 @@ document.addEventListener("keydown",e=>{
    Defaut "sprint" : au cas ou quelque chose appellerait setMode("train")
    sans etre passe par une carte du menu (lien profond, etc.). */
 let trainView="sprint";
-const prevSetMode=setMode;
-setMode=function(m,opts){
-  if(coord)stopCoord();
-  if(m==="train"){
-    if(mode==="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
-    mode="train";
-    const tabs={play:"tab-play",puzzles:"tab-puzzles",edit:"tab-edit",friend:"tab-friend",explore:"tab-explore"};
-    /* "Resoudre" reste surligne pendant Chang Sprint/Coordonnees (bug
-       trouve en verifiant les autres endroits touches par la disparition
-       de l'onglet "S'entrainer") : ce tableau ne referencait plus "train"
-       du tout depuis que tab-train a ete retire du HTML (2026-09-03,
-       remplace par le menu a 5 cartes) -- aucune cle ne valait jamais m
-       ("train"), donc AUCUN onglet ne restait marque selectionne des
-       qu'on lancait un sprint ou une seance de coordonnees. Or les deux
-       s'atteignent desormais depuis les cartes du menu de "Resoudre"
-       (cardSolveSprint/cardSolveCoord, voir ui2.js) : tab-puzzles doit
-       donc rester actif tant que mode==="train", pas seulement quand
-       m==="puzzles" a la lettre. */
-    for(const k in tabs)markTab($(tabs[k]),k==="puzzles"?(m===k||m==="train"):k===m);
-    $("pane-home").classList.add("hide");
-    
-    { const pex=$("pane-explore"); if(pex)pex.classList.add("hide"); }
-    { const pcal=$("pane-calendar"); if(pcal)pcal.classList.add("hide"); }
-    $("pane-legal").classList.add("hide");
-    $("appLayout").classList.remove("hide");
-    $("pane-play").classList.add("hide");
-    $("pane-puzzles").classList.add("hide");
-    $("pane-friend").classList.add("hide");
-    $("pane-train").classList.remove("hide");
-    /* Un seul des deux lanceurs visible a la fois : Sprint et Coordonnees
-       sont deux cartes distinctes du menu desormais (2026-09-03), plus
-       une paire toujours affichee ensemble comme du temps de l'onglet
-       "Entrainement". */
-    { const rl=$("rushLauncher"); if(rl)rl.classList.toggle("hide",trainView!=="sprint"); }
-    { const cl=$("coordLauncher"); if(cl)cl.classList.toggle("hide",trainView!=="coord"); }
-    /* Resynchronise l'etat (visible/cache, texte, couleur) du bouton
-       "Start Chang Sprint" a chaque entree sur Defis (item 5) : couvre le
-       tout premier arrivage (avant meme un clic sur la carte), et evite
-       tout residu visuel d'un etat precedent si on revient ici entre deux
-       ecrans sans etre passe par rushEnd()/beginRushFlow(). */
-    if(typeof desarmerRush==="function")desarmerRush();
-    /* Le plateau reste cache tant que la partie Jouer n'a pas demarre (voir
-       updatePlayBoardVisibility) : cette branche gerant elle-meme son
-       propre mode, sans jamais redescendre vers la logique centrale de
-       setMode() (ui.js) qui s'en charge d'habitude, cet etat "cache"
-       restait colle en arrivant ici depuis l'ecran de reglages de Jouer --
-       alors que Chang Sprint/coordonnees en ont besoin des l'entree. */
-    { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
-    if(typeof majLayoutSolo==="function")majLayoutSolo();
-    $("evalwrap").classList.add("hide");
-    $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
-    $("coordHud").classList.add("hide");
-    renderCoordHud();
-    $("coordBest").textContent=prog.coordBest||0;
-    /* Les finales ont demenage dans Exercices (voir refreshCurrentMode et
-       setMode("puzzles") dans ui.js), et ont depuis leur propre ecran dans
-       le menu a 5 cartes (2026-09-03) : elles ne vivent plus ici. Ce bloc
-       appelait auparavant startEndgame("kq") a chaque arrivee sur Defis,
-       ce qui ecrasait silencieusement l'echiquier partage avec une
-       position Dame+Roi generee au hasard, sans aucune puce ni statut
-       visible pour l'expliquer. On ne touche plus a l'echiquier ici (ni
-       startEndgame, ni reassignation de game) : il garde son dernier
-       contenu jusqu'a ce que Sprint ou Coordonnees le remplacent
-       explicitement au demarrage. render() reste necessaire quand Defis
-       est le tout premier ecran visite dans la session (avant Jouer ou
-       Resoudre) : sans lui, l'echiquier serait construit mais jamais
-       peint. */
-    render();
-    return;
-  }
-  $("pane-train").classList.add("hide");
-  prevSetMode(m,opts);
-};
+/* L'ecran du sprint et des coordonnees (2026-11-28, registre des ecrans,
+   aiguillage.js). */
+/* "Resoudre" reste surligne pendant Chang Sprint/Coordonnees (bug
+   trouve en verifiant les autres endroits touches par la disparition
+   de l'onglet "S'entrainer") : ce tableau ne referencait plus "train"
+   du tout depuis que tab-train a ete retire du HTML (2026-09-03,
+   remplace par le menu a 5 cartes) -- aucune cle ne valait jamais m
+   ("train"), donc AUCUN onglet ne restait marque selectionne des
+   qu'on lancait un sprint ou une seance de coordonnees. Or les deux
+   s'atteignent desormais depuis les cartes du menu de "Resoudre"
+   (cardSolveSprint/cardSolveCoord, voir ui2.js) : tab-puzzles doit
+   donc rester actif tant que mode==="train", pas seulement quand
+   m==="puzzles" a la lettre. */
+/* sprint : y arriver n'arrete pas un sprint en cours (ecranOuvrir, ui.js).
+   Bizarreries d'origine conservees telles quelles a cette etape :
+   - habille "non" : ni body ni #appLayout ne recoivent data-mode, l'ecran
+     garde la mise en page de celui d'ou l'on vient (Resoudre, en pratique) ;
+   - garde : les blocs des lecons et des preferences ne sont pas masques. */
+ecranDeclarer("train",{onglets:["tab-puzzles"],blocs:["pane-train"],plateau:true,habille:"non",sprint:true,garde:["pane-debut","pane-prefs"],ouvrir(){
+  /* Un seul des deux lanceurs visible a la fois : Sprint et Coordonnees
+     sont deux cartes distinctes du menu desormais (2026-09-03), plus
+     une paire toujours affichee ensemble comme du temps de l'onglet
+     "Entrainement". */
+  { const rl=$("rushLauncher"); if(rl)rl.classList.toggle("hide",trainView!=="sprint"); }
+  { const cl=$("coordLauncher"); if(cl)cl.classList.toggle("hide",trainView!=="coord"); }
+  /* Resynchronise l'etat (visible/cache, texte, couleur) du bouton
+     "Start Chang Sprint" a chaque entree sur Defis (item 5) : couvre le
+     tout premier arrivage (avant meme un clic sur la carte), et evite
+     tout residu visuel d'un etat precedent si on revient ici entre deux
+     ecrans sans etre passe par rushEnd()/beginRushFlow(). */
+  if(typeof desarmerRush==="function")desarmerRush();
+  /* Le plateau reste cache tant que la partie Jouer n'a pas demarre (voir
+     updatePlayBoardVisibility) : cette branche gerant elle-meme son
+     propre mode, sans jamais redescendre vers la logique centrale de
+     setMode() (ui.js) qui s'en charge d'habitude, cet etat "cache"
+     restait colle en arrivant ici depuis l'ecran de reglages de Jouer --
+     alors que Chang Sprint/coordonnees en ont besoin des l'entree. */
+  { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
+  if(typeof majLayoutSolo==="function")majLayoutSolo();
+  $("evalwrap").classList.add("hide");
+  $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
+  $("coordHud").classList.add("hide");
+  renderCoordHud();
+  $("coordBest").textContent=prog.coordBest||0;
+  /* Les finales ont demenage dans Exercices (voir refreshCurrentMode et
+     setMode("puzzles") dans ui.js), et ont depuis leur propre ecran dans
+     le menu a 5 cartes (2026-09-03) : elles ne vivent plus ici. Ce bloc
+     appelait auparavant startEndgame("kq") a chaque arrivee sur Defis,
+     ce qui ecrasait silencieusement l'echiquier partage avec une
+     position Dame+Roi generee au hasard, sans aucune puce ni statut
+     visible pour l'expliquer. On ne touche plus a l'echiquier ici (ni
+     startEndgame, ni reassignation de game) : il garde son dernier
+     contenu jusqu'a ce que Sprint ou Coordonnees le remplacent
+     explicitement au demarrage. render() reste necessaire quand Defis
+     est le tout premier ecran visite dans la session (avant Jouer ou
+     Resoudre) : sans lui, l'echiquier serait construit mais jamais
+     peint. */
+  render();
+}});
 
 /* clics du plateau : router vers l'entraînement, et ignorer le clic issu d'un glisser */
 const baseOnSquare=onSquare;
@@ -1712,59 +1698,40 @@ if($("editPlay"))$("editPlay").onclick=()=>{
   markTab(te,true);
 };
 
-const prevSetModeEdit=setMode;
-setMode=function(m,opts){
-  if(m==="edit"){
-    if(mode==="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
-    mode="edit";busy=false;
-    /* 2026-11-18 : sans ces deux lignes, la mise en page gardait le mode de
-       l'onglet d'avant (taille d'echiquier et marges de Resoudre ou de
-       Jouer, selon d'ou l'on venait). */
-    $("appLayout").dataset.mode="edit";
-    document.body.dataset.mode="edit";
-    const tabs={play:"tab-play",edit:"tab-edit",puzzles:"tab-puzzles",train:"tab-train",friend:"tab-friend",explore:"tab-explore"};
-    for(const k in tabs)markTab($(tabs[k]),k===m);
-    $("pane-home").classList.add("hide");
-    
-    { const pex=$("pane-explore"); if(pex)pex.classList.add("hide"); }
-    { const pcal=$("pane-calendar"); if(pcal)pcal.classList.add("hide"); }
-    const pl=$("pane-legal"); if(pl)pl.classList.add("hide");
-    const pp=$("pane-prefs"); if(pp)pp.classList.add("hide");
-    $("appLayout").classList.remove("hide");
-    $("pane-play").classList.add("hide");
-    $("pane-puzzles").classList.add("hide");
-    $("pane-friend").classList.add("hide");
-    const pt=$("pane-train"); if(pt)pt.classList.add("hide");
-    $("pane-edit").classList.remove("hide");
-    { const ei=$("editIntro"); if(ei)ei.classList.remove("hide"); }
-    /* Meme garde-fou que pour Train (voir plus haut) : sans lui, arriver
-       ici depuis l'ecran de reglages de Jouer (plateau cache tant que la
-       partie n'a pas demarre) laissait l'editeur sans echiquier du tout. */
-    { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
-    if(typeof majLayoutSolo==="function")majLayoutSolo();
-    $("evalwrap").classList.add("hide");
-    $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
-    /* 2026-11-22 (retour d'Alexandre) : le bouton de retournement reste en
-       bas a droite de l'echiquier, comme partout ailleurs, a cote de la roue
-       dentee des reglages rapides. Il montait auparavant dans la bande
-       « Editeur de position », pour ne pas occuper une ligne a lui seul : ce
-       n'est plus le cas depuis que la roue dentee l'accompagne. */
-    { const bt=$("boardTools"),fb=$("btnFlip"); if(bt&&fb){ if(fb.parentElement!==bt)bt.appendChild(fb); fb.hidden=false; bt.classList.remove("hide"); } }
-    { const nr=$("navRow"); if(nr)nr.classList.add("hide"); }
-    game=editGame||new Game();
-    editTurnVal=editGame?editGameTurn:"w";
-    editGame=null;
-    editSyncTurnSeg();
-    editRefresh();
-    if(typeof editForceSync==="function")requestAnimationFrame(editForceSync);
-    return;
-  }
-  const pe=$("pane-edit"); if(pe)pe.classList.add("hide");
-  { const ei=$("editIntro"); if(ei)ei.classList.add("hide"); }
-  markTab($("tab-edit"),false);
-  if(mode==="edit"&&game){editGame=game;editGameTurn=editTurnVal;}
-  prevSetModeEdit(m,opts);
-};
+/* L'editeur de position (2026-11-28, registre des ecrans, aiguillage.js).
+   habille "tout" depuis le 2026-11-18 : sans data-mode, la mise en page
+   gardait le mode de l'onglet d'avant (taille d'echiquier et marges de
+   Resoudre ou de Jouer, selon d'ou l'on venait).
+   fermer : la position composee est gardee pour le retour, sauf vers
+   l'exploration, qui la fige elle-meme (ouvrirExploration).
+   Bizarreries d'origine conservees telles quelles a cette etape :
+   - laisseTourner : arriver ici (ou dans l'exploration) n'arrete ni une
+     seance de coordonnees ni un sprint en cours ;
+   - garde : le bloc des lecons n'est pas masque. */
+ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plateau:true,libere:true,laisseTourner:true,garde:["pane-debut"],
+  fermer(vers){if(vers!=="analyse"&&game){editGame=game;editGameTurn=editTurnVal;}},
+  ouvrir(){
+  /* Meme garde-fou que pour Train (voir plus haut) : sans lui, arriver
+     ici depuis l'ecran de reglages de Jouer (plateau cache tant que la
+     partie n'a pas demarre) laissait l'editeur sans echiquier du tout. */
+  { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
+  if(typeof majLayoutSolo==="function")majLayoutSolo();
+  $("evalwrap").classList.add("hide");
+  $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
+  /* 2026-11-22 (retour d'Alexandre) : le bouton de retournement reste en
+     bas a droite de l'echiquier, comme partout ailleurs, a cote de la roue
+     dentee des reglages rapides. Il montait auparavant dans la bande
+     « Editeur de position », pour ne pas occuper une ligne a lui seul : ce
+     n'est plus le cas depuis que la roue dentee l'accompagne. */
+  { const bt=$("boardTools"),fb=$("btnFlip"); if(bt&&fb){ if(fb.parentElement!==bt)bt.appendChild(fb); fb.hidden=false; bt.classList.remove("hide"); } }
+  { const nr=$("navRow"); if(nr)nr.classList.add("hide"); }
+  game=editGame||new Game();
+  editTurnVal=editGame?editGameTurn:"w";
+  editGame=null;
+  editSyncTurnSeg();
+  editRefresh();
+  if(typeof editForceSync==="function")requestAnimationFrame(editForceSync);
+}});
 if($("tab-edit"))$("tab-edit").onclick=()=>{setMode("edit");goTop();};
 
 /* ==========================================================
@@ -1902,59 +1869,22 @@ if($("editAnalyse"))$("editAnalyse").onclick=()=>{ouvrirExploration();};
 if($("analyseBack"))$("analyseBack").onclick=()=>setMode("edit");
 
 
-const prevSetModeAnalyse=setMode;
-setMode=function(m,opts){
-  /* L'ecran "Ready when you are" (readyBanner) n'appartient qu'au flux
-     Jouer (clic sur Start game avant confirmation, ou reprise d'une partie
-     sauvegardee) : il vit dans .board-wrap, que Train/Editeur/Analyse/
-     Exercices/Entre amis/Regarder forcent tous a rester visible pour leur
-     propre plateau (voir plus bas et plus haut : "meme garde-fou"). Sans
-     ceci, quitter Jouer alors que ce panneau etait affiche le laissait
-     colle par-dessus l'ecran de destination, quel qu'il soit -- verifie
-     sur les 6 autres onglets, pas seulement Analyser. Point d'entree unique
-     choisi ici car c'est la couche la plus externe : tout appel a
-     setMode(), quelle que soit sa cible, passe par cette fonction en
-     premier avant de redescendre eventuellement vers prevSetModeAnalyse. */
-  if(m!=="play"){const rb=$("readyBanner"); if(rb)rb.classList.add("hide");}
-  if(m==="analyse"){
-    if(mode==="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
-    mode="analyse";busy=false;
-    const tabs={play:"tab-play",edit:"tab-edit",puzzles:"tab-puzzles",train:"tab-train",friend:"tab-friend",explore:"tab-explore"};
-    for(const k in tabs)markTab($(tabs[k]),k==="edit");
-    $("pane-home").classList.add("hide");
-    
-    { const pex=$("pane-explore"); if(pex)pex.classList.add("hide"); }
-    { const pcal=$("pane-calendar"); if(pcal)pcal.classList.add("hide"); }
-    const pl=$("pane-legal"); if(pl)pl.classList.add("hide");
-    const pp=$("pane-prefs"); if(pp)pp.classList.add("hide");
-    $("appLayout").classList.remove("hide");
-    $("pane-play").classList.add("hide");
-    $("pane-puzzles").classList.add("hide");
-    $("pane-friend").classList.add("hide");
-    const pt=$("pane-train"); if(pt)pt.classList.add("hide");
-    $("pane-edit").classList.add("hide");
-    { const ei=$("editIntro"); if(ei)ei.classList.add("hide"); }
-    $("pane-analyse").classList.remove("hide");
-    /* Meme garde-fou que pour Train/Analyse-editeur (voir plus haut). */
-    { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
-    if(typeof majLayoutSolo==="function")majLayoutSolo();
-    $("evalwrap").classList.remove("hide");
-    $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
-    { const bt=$("boardTools"); if(bt)bt.classList.remove("hide"); }
-    legalCache=game.moves();selected=-1;marks={};
-    render();
-    renderAnalyseNav();
-    queueAnalyseEval();
-    return;
-  }
-  const pa=$("pane-analyse"); if(pa)pa.classList.add("hide");
-  prevSetModeAnalyse(m,opts);
-  /* Bug signale le 27/11 : quitter une nouvelle partie pendant que la fenetre
-     « Pret » etait ouverte la masquait (plus haut), mais la partie restait en
-     attente du depart ; au retour, plus de bouton et une pendule figee. On
-     rouvre donc la fenetre tant que la partie n'a pas ete lancee. */
-  if(m==="play"&&awaitingStart&&game&&typeof showReady==="function"){const rb=$("readyBanner");if(rb&&rb.classList.contains("hide"))showReady(readyTc);}
-};
+/* L'exploration libre (2026-11-28, registre des ecrans, aiguillage.js).
+   L'onglet Analyser reste allume. Memes bizarreries conservees que l'editeur
+   (laisseTourner, garde), et pas de data-mode (habille "non") : la mise en
+   page reste celle de l'editeur, d'ou l'on vient. */
+ecranDeclarer("analyse",{onglets:["tab-edit"],blocs:["pane-analyse"],plateau:true,habille:"non",libere:true,laisseTourner:true,garde:["pane-debut"],ouvrir(){
+  /* Meme garde-fou que pour Train/Analyse-editeur (voir plus haut). */
+  { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
+  if(typeof majLayoutSolo==="function")majLayoutSolo();
+  $("evalwrap").classList.remove("hide");
+  $("clockTop").classList.add("hide");$("clockBottom").classList.add("hide");
+  { const bt=$("boardTools"); if(bt)bt.classList.remove("hide"); }
+  legalCache=game.moves();selected=-1;marks={};
+  render();
+  renderAnalyseNav();
+  queueAnalyseEval();
+}});
 
 /* ==========================================================
    GLISSER-DEPOSER DANS L'EDITEUR DE POSITION
@@ -2551,9 +2481,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
    ========================================================== */
 /* Au changement d'onglet, le panneau qui apparait glisse depuis le cote de
    l'onglet choisi : de la droite si l'on va vers la droite de la barre, de
-   la gauche sinon, en simple fondu entre deux ecrans du meme onglet. Ce
-   dernier habillage de setMode passe apres tous les autres (ui.js, ui2.js,
-   et les deux plus haut dans ce fichier), quel que soit l'ecran demande.
+   la gauche sinon, en simple fondu entre deux ecrans du meme onglet. Abonne
+   du point "ecran" (aiguillage.js) : il passe juste apres l'ouverture de
+   l'ecran, quel que soit l'ecran demande.
    Rien au premier affichage (lien profond, reprise) : arriveePrete n'est
    vrai qu'une fois la page chargee. Rien non plus en mouvement reduit ou
    animations coupees. */
@@ -2562,16 +2492,15 @@ const ORDRE_ONGLETS={home:0,debut:0,play:1,puzzles:2,train:2,calendar:2,edit:3,f
 const PANNEAUX_ARRIVEE=["pane-home","appLayout","pane-prefs","pane-explore","pane-legal","pane-calendar"];
 let arriveePrete=false;
 window.addEventListener("load",()=>setTimeout(()=>{arriveePrete=true;},300));
-const setModeSansArrivee=setMode;
-setMode=function(m,opts){
-  const avant=mode;
-  const r=setModeSansArrivee(m,opts);
-  /* Retour a l'accueil : les chiffres de Ma progression rejoueront leur
-     arrivee quand la bande reviendra a l'ecran (lot 3, plus bas). */
-  if(mode==="home"&&avant!=="home")chiffresAJouer=true;
-  if(arriveePrete&&avant!==mode&&!mouvementCalme())arriverPanneau(avant,mode);
-  return r;
-};
+abonner("ecran","arrivee",{
+  avant(){return mode;},
+  apres(e,avant){
+    /* Retour a l'accueil : les chiffres de Ma progression rejoueront leur
+       arrivee quand la bande reviendra a l'ecran (lot 3, plus bas). */
+    if(mode==="home"&&avant!=="home")chiffresAJouer=true;
+    if(arriveePrete&&avant!==mode&&!mouvementCalme())arriverPanneau(avant,mode);
+  }
+});
 function arriverPanneau(avant,apres){
   let p=null;
   for(const id of PANNEAUX_ARRIVEE){const e=$(id);if(e&&!e.classList.contains("hide")){p=e;break;}}

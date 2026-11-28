@@ -12,7 +12,7 @@
   ],
 
   "lance_tout": [
-    "src/ui.js", "src/ui2.js", "src/ui3.js",
+    "src/aiguillage.js", "src/ui.js", "src/ui2.js", "src/ui3.js",
     "src/template.html", "src/build_site.js",
     "src/programme_build.js", "src/programme_secours.js",
     "src/engine.js", "src/engine_browser.js", "src/i18n.js",
@@ -36,10 +36,10 @@
       "tests": [
         "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker",
         "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
-        "check_domaines_tests", "uitest"
+        "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "uitest"
       ],
       "sources": [
-        "src/run_tests.js", "src/tests/domaines.json",
+        "src/run_tests.js", "src/tests/domaines.json", "src/tests/cliquet_enveloppes.json",
         "src/webapp.js", "src/fonts/**", "src/ds/icones/**"
       ]
     },

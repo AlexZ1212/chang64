@@ -169,7 +169,7 @@ const ECRANS = [
   console.log("\n--- renvoi depuis la page anglaise ---");
   /* Le script de tete de "/" est rejoue dans un bac a sable, avec un
      stockage, une langue de navigateur et un location.replace factices. */
-  const html = fs.readFileSync(PATH.join(SITE, "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(PATH.join(SITE, "index.html"));
   const script = (html.match(/<head>[\s\S]*?<script>([\s\S]*?)<\/script>/) || [])[1] || "";
   T("script de renvoi present en tete de la page anglaise", /location\.replace/.test(script));
   const essai = (stocke, nav, hash) => {
@@ -189,7 +189,7 @@ const ECRANS = [
   T("langue hors registre : reste sur /", essai(null, "ja-JP") === null);
   T("navigateur italien (deuxieme vague) : /it/", essai(null, "it-IT") === "/it/");
   for (const l of LANGUES.filter(x => x.code !== "en")) {
-    const h = fs.readFileSync(PATH.join(SITE, l.code, "index.html"), "utf8");
+    const h = require("./outils/page_langue.js").lire(PATH.join(SITE, l.code, "index.html"));
     T("pas de renvoi sur " + l.accueil, !/location\.replace/.test((h.match(/<head>[\s\S]*?<\/head>/) || [""])[0]));
   }
 

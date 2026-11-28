@@ -7,7 +7,7 @@ let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n) } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")) } };
 
 function chargePage(fichier) {
-  const html = fs.readFileSync(path.join(SITE, fichier), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, fichier));
   return new Promise(resolve => {
     const dom = new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/", virtualConsole: new jd.VirtualConsole() });
     setTimeout(() => resolve(dom.window), 400);

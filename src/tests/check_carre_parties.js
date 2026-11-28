@@ -25,7 +25,7 @@ const LISTE = [
 ];
 
 (async () => {
-  const page = fs.readFileSync(path.join(__dirname, "..", "site", "fr", "index.html"), "utf8");
+  const page = require("./outils/page_langue.js").lire(path.join(__dirname, "..", "site", "fr", "index.html"));
   const regle = sel => { const i = page.indexOf(sel + "{"); return i < 0 ? "" : page.slice(i, page.indexOf("}", i) + 1); };
 
   console.log("--- La forme ---");

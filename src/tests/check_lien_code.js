@@ -13,7 +13,7 @@
 const path = require("path");
 const fs = require("fs"), jd = require("jsdom");
 const SITE = path.join(__dirname, "..", "site");
-const html = fs.readFileSync(SITE + "/fr/index.html", "utf8");
+const html = require("./outils/page_langue.js").lire(SITE + "/fr/index.html");
 const banque = require(path.join(__dirname, "..", "banque.js")).charger();
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")); } };

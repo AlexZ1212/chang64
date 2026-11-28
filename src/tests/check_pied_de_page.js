@@ -16,7 +16,7 @@ const en=fs.readFileSync(S+"/openings/sicilian-defense.html","utf8");
 
 console.log("\n--- Meme pied de page que l'application, meme ordre ---");
 {
-  const app=fs.readFileSync(S+"/index.html","utf8");
+  const app=require("./outils/page_langue.js").lire(S+"/index.html");
   /* La date de mise a jour (2026-10-18) est retiree de la comparaison :
      sur les pages de contenu elle vit hors du menu, dans p.pagedate. */
   const fa=((app.match(/<footer>([\s\S]*?)<\/footer>/)||[])[1]||"")
@@ -52,7 +52,7 @@ console.log("\n--- Meme forme que les composants de l'application ---");
   T("langue courante surlignee", /\.langsw summary\{[^}]*background-color:var\(--raise\)/.test(css));
   T("langue active marquee dans la liste", /\.langmenu a\[aria-current="true"\]\{[^}]*background-color:var\(--raise\)/.test(css));
   /* la meme forme dans l'application, pour verifier qu'elles ne divergent pas */
-  const app=fs.readFileSync(S+"/index.html","utf8");
+  const app=require("./outils/page_langue.js").lire(S+"/index.html");
   const cssApp=(app.match(/<style>([\s\S]*?)<\/style>/)||[])[1]||"";
   /* Le defilement horizontal exige flex:1 1 100% : avec "auto", la rangee
      reste sur la ligne du logo et s'etire au lieu de defiler. Et la regle
@@ -166,7 +166,7 @@ console.log("\n--- Le dernier lien n'est jamais seul sur sa ligne ---");
    deux cotes du site. Les deux derniers liens sont regroupes dans un
    .foot-pair insecable : ils passent a la ligne ensemble ou pas du tout. */
 {
-  const app=fs.readFileSync(S+"/index.html","utf8");
+  const app=require("./outils/page_langue.js").lire(S+"/index.html");
   const fa=(app.match(/<footer>([\s\S]*?)<\/footer>/)||[])[1]||"";
   const pied=(fr.match(/<nav class="footnav"[^>]*>([\s\S]*?)<\/nav>/)||[])[1]||"";
   const paire=t=>(t.match(/<span class="foot-pair">([\s\S]*?)<\/span>/)||[])[1]||"";

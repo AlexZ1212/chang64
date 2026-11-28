@@ -50,7 +50,7 @@ const MEMBRE = w => w.localStorage.setItem("chang64:compte", JSON.stringify({ ps
 
   console.log("--- Meilleurs joueurs ---");
   w.eval("cpApi=async(m,r)=>/^membres/.test(r)?{s:200,j:{membres:['Lea','Leandre']}}:{s:404,j:{}}");
-  const page = fs.readFileSync(path.join(__dirname, "..", "site", "fr", "index.html"), "utf8");
+  const page = require("./outils/page_langue.js").lire(path.join(__dirname, "..", "site", "fr", "index.html"));
   T("« Chercher un membre » affiche deja ses resultats a l'ecran (liste cpjTrouves)", /cpjCherche/.test(page) && /cpjTrouves/.test(page) && /cpj-joueur/.test(page));
   T("une seule facon de chercher : la meme fonction pour les trois champs", (page.match(/membres\?q=/g) || []).length === 1);
   w.close();

@@ -53,7 +53,7 @@ T("chaque page FR indexable est au sitemap", missing.length===0, missing.slice(0
 T("aucune page FR en noindex n'est au sitemap", enTrop.length===0, enTrop.slice(0,5).join(", "));
 
 console.log("\n--- Index des ouvertures ---");
-const idxFr=fs.readFileSync(S+"/fr/ouvertures/index.html","utf8");
+const idxFr=require("./outils/page_langue.js").lire(S+"/fr/ouvertures/index.html");
 const orph=fr.filter(f=>!idxFr.includes('href="/fr/ouvertures/'+f.replace(/\.html$/,"")+'"'));
 T("l'index FR liste toutes les pages", orph.length===0, orph.slice(0,5).join(", "));
 

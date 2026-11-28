@@ -16,7 +16,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 const PARTIES = Array.from({ length: 8 }, (x, i) => ({ m: "e2e4 e7e5", r: "w", c: "w", t: Date.now() - i * 1000 }));
 
 function ouvrir(connecte) {
-  const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "index.html"));
   return new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
     virtualConsole: new jd.VirtualConsole(),
     beforeParse(w) {

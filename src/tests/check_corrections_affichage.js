@@ -23,7 +23,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 const SITE = path.join(__dirname, "..", "site");
 
 (async () => {
-  const page = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const page = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const regle = sel => { const i = page.indexOf(sel + "{"); return i < 0 ? "" : page.slice(i, page.indexOf("}", i) + 1); };
 
   console.log("--- Reglages rapides : l'en-tete reste en place ---");

@@ -15,7 +15,7 @@
    comparaison des deux sorties pouvait les faire apparaitre. */
 const SITE = require("path").join(__dirname, "..", "site");
 const fs=require("fs"),jd=require("jsdom");
-const html=fs.readFileSync(""+SITE+"/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(""+SITE+"/index.html");
 let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 const dom=new jd.JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://chang64.com/",virtualConsole:new jd.VirtualConsole()});

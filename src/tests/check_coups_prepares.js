@@ -24,7 +24,7 @@ const net = s => String(s).replace(/[  ]/g, " ");
 
 function ouvrirLocal() {
   const { JSDOM, VirtualConsole } = require("jsdom");
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const s = { fils: [] };
   return new Promise(res => {
     const dom = new JSDOM(html, {
@@ -188,7 +188,7 @@ function ouvrirLocal() {
   droit("e2", "e4");
   T("refaire la meme fleche l'efface", (calque().match(/<line/g) || []).length === 1);
   {
-    const css = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8"), regle = css.match(/\.fleches\{[^}]*\}/)[0];
+    const css = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html")), regle = css.match(/\.fleches\{[^}]*\}/)[0];
     const zPiece = +css.match(/\.piece\{[^}]*z-index:(\d+)/)[1], z = +(regle.match(/z-index:(\d+)/) || [0, 0])[1], op = +(regle.match(/opacity:([\d.]+)/) || [0, 1])[1];
     T("le calque ne prend aucun clic", /pointer-events:none/.test(regle));
     T("les fleches passent au-dessus des pieces, avec de la transparence", z > zPiece && op >= 0.5 && op <= 0.8, z + " / " + zPiece + " / " + op);

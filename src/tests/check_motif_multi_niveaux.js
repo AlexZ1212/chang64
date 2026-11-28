@@ -23,7 +23,7 @@
    etre justes pendant que le mode tourne en rond sur un seul niveau. */
 const SITE = require("path").join(__dirname, "..", "site");
 const fs = require("fs"), jd = require("jsdom");
-const html = fs.readFileSync(SITE + "/index.html", "utf8");
+const html = require("./outils/page_langue.js").lire(SITE + "/index.html");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n) } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")) } };
 const wait = ms => new Promise(r => setTimeout(r, ms));

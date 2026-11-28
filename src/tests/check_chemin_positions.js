@@ -185,7 +185,7 @@ async function controlerExo(sf, ex, nom) {
       T("site " + l + " : tous les chapitres et toutes les positions, boss en derniere etape", j.chapitres.length === D.chapitres.length && j.placement.length === P.length &&
         j.chapitres.slice(1).every(c => c.etapes[c.etapes.length - 1].boss && c.etapes[c.etapes.length - 1].exos.length === 0));
     }
-    const plan = /const CHEMIN_PLAN=(\[[^\]]*\])/.exec(fs.readFileSync(path.join(SRC, "site", "index.html"), "utf8"));
+    const plan = /const CHEMIN_PLAN=(\[[^\]]*\])/.exec(require("./outils/page_langue.js").lire(path.join(SRC, "site", "index.html")));
     /* Le motif propose apres le boss doit exister dans Resoudre. */
     const motifs = JSON.parse(fs.readFileSync(path.join(site, "theme-levels.json"), "utf8"));
     for (const c of D.chapitres) if (c.theme) T("site : le motif du chapitre " + c.id + " existe dans Resoudre (" + c.theme + ")", Object.prototype.hasOwnProperty.call(motifs, c.theme));

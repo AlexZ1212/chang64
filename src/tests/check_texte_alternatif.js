@@ -15,7 +15,7 @@ const fs=require("fs"),jd=require("jsdom");
 let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 
-const dom=new jd.JSDOM(fs.readFileSync(SITE+"/index.html","utf8"),{runScripts:"dangerously",pretendToBeVisual:true,
+const dom=new jd.JSDOM(require("./outils/page_langue.js").lire(SITE+"/index.html"),{runScripts:"dangerously",pretendToBeVisual:true,
   url:"https://chang64.com/",virtualConsole:new jd.VirtualConsole(),
   beforeParse(w){w.fetch=u=>{const p=SITE+String(u).replace(/^https?:\/\/[^/]+/,"");
     return fs.existsSync(p)?Promise.resolve({ok:true,status:200,json:()=>Promise.resolve(JSON.parse(fs.readFileSync(p,"utf8")))})

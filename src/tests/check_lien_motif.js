@@ -30,7 +30,7 @@ let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 
 function ouvrir(hash,cb){
-  const dom=new jd.JSDOM(fs.readFileSync(SITE+"/index.html","utf8"),
+  const dom=new jd.JSDOM(require("./outils/page_langue.js").lire(SITE+"/index.html"),
     {runScripts:"dangerously",pretendToBeVisual:true,url:"https://chang64.com/"+hash,
      virtualConsole:new jd.VirtualConsole(),
      beforeParse(w){w.fetch=u=>{const p=SITE+String(u).replace(/^https?:\/\/[^/]+/,"");

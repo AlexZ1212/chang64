@@ -12,7 +12,7 @@
    4. Un bouton verrouille reagissait encore au clic et changeait de couleur,
       donc il semblait fonctionner. */
 const fs=require("fs"),jd=require("jsdom");
-const html=fs.readFileSync(require("path").join(__dirname,"..","site","index.html"),"utf8");
+const html=require("./outils/page_langue.js").lire(require("path").join(__dirname,"..","site","index.html"));
 let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 /* Aucune requete n'aboutit : fetch reste en attente pour toujours. Le

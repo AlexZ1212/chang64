@@ -128,7 +128,7 @@ const EF = { b: { r: 1012, n: 12 }, r: { r: 980, n: 1 }, c: null, k: { r: 1104, 
   T("l'entree de nouveautes existe, dans les 10 langues, titre et texte", !!e && CODES.every(l => Array.isArray(e[l]) && e[l].length === 2 && e[l][0].length > 10 && e[l][1].length > 80), e ? CODES.filter(l => !Array.isArray(e[l])).join() : "absente");
   T("elle dit que le total ne change pas et que le detail part d'aujourd'hui", !!e && /total ne change pas/.test(e.fr[1]) && /à partir d'aujourd'hui/.test(e.fr[1]));
   T("elle tutoie, sans point median ni tiret long", !!e && /\btes parties\b/i.test(e.fr[0]) && !/[·—]/.test(e.fr[0] + e.fr[1]) && !/\bvous\b|\bvotre\b/i.test(e.fr[1]));
-  const css = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const css = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   T("le style de la rangee et de la phrase est dans la page", /\.stats-cadences\{/.test(css) && /\.stats-vide\{[^}]*text-align:center/.test(css));
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

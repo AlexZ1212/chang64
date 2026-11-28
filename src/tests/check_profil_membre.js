@@ -27,7 +27,7 @@ let AMIS = [], amisPleins = false;
 const appelsAmis = [];
 
 function ouvrir(page) {
-  const html = fs.readFileSync(path.join(SITE, page), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, page));
   return new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
     virtualConsole: new jd.VirtualConsole(),
     beforeParse(w) {

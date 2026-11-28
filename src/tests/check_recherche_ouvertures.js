@@ -12,7 +12,7 @@ const fs=require("fs"),jd=require("jsdom");
 const S=require("path").join(__dirname,"..","site");
 let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
-const html=fs.readFileSync(S+"/fr/ouvertures/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(S+"/fr/ouvertures/index.html");
 
 console.log("\n--- Sans JavaScript, rien ne change ---");
 {

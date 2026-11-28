@@ -76,7 +76,7 @@ const compte = (w, racine, re) => (racine.textContent.match(re) || []).length;
   T("anglais, pied des pages d'ouvertures : « chang64: free chess », sans espace devant les deux-points", /chang64: free chess, no account required/.test(ouverture) && !/chang64 : free chess/.test(ouverture));
   for (const l of ["de", "es", "pl"]) {
     const lg = LANGUES.find(x => x.code === l), dir = path.join(SITE, lg.dirs.openings);
-    const page = fs.readFileSync(path.join(dir, fs.readdirSync(dir).filter(x => x.endsWith(".html") && x !== "index.html")[0]), "utf8");
+    const page = require("./outils/page_langue.js").lire(path.join(dir, fs.readdirSync(dir).filter(x => x.endsWith(".html") && x !== "index.html")[0]));
     T(l + " : le pied des pages d'ouvertures reste traduit", /chang64: /.test(page) && !/free chess, no account required/.test(page));
   }
 

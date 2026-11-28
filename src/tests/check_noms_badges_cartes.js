@@ -23,7 +23,7 @@ const COUPES = { de: { theme_pin_100: "Schmetterlingssammlung", sprint_30: "Lich
 (async () => {
   console.log("--- La regle de style ---");
   for (const l of CODES) {
-    const html = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
+    const html = require("./outils/page_langue.js").lire(path.join(SITE, l === "en" ? "" : l, "index.html"));
     const r = html.match(/\.bx-carte \.bx-nom\{([^}]*)\}/);
     T(l + " : le nom d'un badge ne peut pas sortir de sa carte", !!r && /overflow-wrap:anywhere/.test(r[1]) && /max-width:100%/.test(r[1]), r ? r[1] : "regle absente");
   }

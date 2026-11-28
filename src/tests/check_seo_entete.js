@@ -26,7 +26,7 @@ const SITE = path.join(__dirname, "..", "site");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")); } };
 
-const home = fs.readFileSync(SITE + "/index.html", "utf8");
+const home = require("./outils/page_langue.js").lire(SITE + "/index.html");
 const get = (h, rx) => (h.match(rx) || [])[1] || null;
 
 console.log("\n--- Accueil : les quatre manques sont combles ---");

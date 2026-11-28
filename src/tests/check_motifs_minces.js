@@ -18,7 +18,7 @@ let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-const html=fs.readFileSync(SITE+"/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(SITE+"/index.html");
 const counts=JSON.parse(fs.readFileSync(SITE+"/data/theme-counts.json","utf8"));
 const UI=fs.readFileSync(path.join(__dirname,"..","ui.js"),"utf8");
 const SEUIL=+((UI.match(/const SEUIL_MOTIF=(\d+)[;,]/)||[])[1]||0);

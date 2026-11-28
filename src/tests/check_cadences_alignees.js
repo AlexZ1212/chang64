@@ -73,7 +73,7 @@ const MEMBRE = w => w.localStorage.setItem("chang64:compte", JSON.stringify({ ps
   w.close();
 
   console.log("--- Sur telephone, rien ne se tire de haut en bas ---");
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const css = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
   T("rangee des familles de cadences : defile de cote, jamais en hauteur", /\.tc-cats\{[^}]*overflow-x:auto;overflow-y:hidden\}/.test(css));
   T("barre d'onglets : de meme", /\.tabs\{overflow-x:auto;overflow-y:hidden;/.test(css));

@@ -5,7 +5,7 @@ const path=require("path");
 const SITE = path.join(__dirname, "..", "site");
 const BASE = process.env.CHANG64_BASELINE || "";   /* site deja en ligne, facultatif */
 const fs=require("fs"),jd=require("jsdom");
-const html=fs.readFileSync(""+SITE+"/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(""+SITE+"/index.html");
 const BANQUE=require(require("path").join(__dirname,"..","banque.js")).charger();
 const NPUZ=BANQUE.length;
 let ok=0,ko=0;

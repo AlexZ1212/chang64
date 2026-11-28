@@ -89,7 +89,7 @@ const taille = fs.statSync(path.join(SRC, "pieces_browser.js")).size;
 T("module des pieces sous 10 Ko", taille < 10240, Math.round(taille / 1024 * 10) / 10 + " Ko");
 
 console.log("\n--- L'application utilise le meme set ---");
-const app = fs.readFileSync(SITE + "/index.html", "utf8");
+const app = require("./outils/page_langue.js").lire(SITE + "/index.html");
 T("remplissage blanc", /"#eceae3"/.test(app));
 T("remplissage noir", /"#232b28"/.test(app));
 T("ancien jeu retire", !/#F7F4EC/.test(app));

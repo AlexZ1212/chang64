@@ -90,7 +90,7 @@ console.log("\n--- L'application affiche aussi la marque sans JavaScript ---");
    voyaient un entete sans logo. Elle est desormais dans le HTML genere,
    comme sur les pages claires, aux deux emplacements ou elle apparait. */
 {
-  const app=fs.readFileSync(S+"/index.html","utf8");
+  const app=require("./outils/page_langue.js").lire(S+"/index.html");
   const glyph=(app.match(/<span class="glyph" id="brandmark">([\s\S]*?)<\/span>/)||[])[1]||"";
   T("marque presente dans l'entete sans script", /<svg class="brandmark"/.test(glyph), glyph.slice(0,60));
   const origin=(app.match(/<span class="origin-mark" id="originMark"[^>]*>([\s\S]*?)<\/span>/)||[])[1]||"";

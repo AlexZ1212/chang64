@@ -23,7 +23,8 @@ function espionSons(w) {
 }
 function ouvrirDirect(reponseCreer) {
   const { JSDOM, VirtualConsole } = require("jsdom");
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  /* Programme recolle dans la page (2026-11-28, voir page_langue.js). */
+  const html = require("./page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const fils = [], appels = [];
   return new Promise(res => {
     const dom = new JSDOM(html, {

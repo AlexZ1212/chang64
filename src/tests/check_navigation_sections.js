@@ -35,7 +35,7 @@ for(const liste of Object.values(attendu))
 T("aucun lien mort", casses.length===0, casses.join(", "));
 
 console.log("\n--- La page en cours n'est pas un lien vers elle-meme ---");
-const idxOp=fs.readFileSync(S+"/openings/index.html","utf8");
+const idxOp=require("./outils/page_langue.js").lire(S+"/openings/index.html");
 const navOp=(idxOp.match(/<nav class="sitenav">[\s\S]*?<\/nav>/)||[""])[0];
 T("Openings signale comme page courante", /aria-current="page"[^>]*>Openings|<span aria-current="page">Openings/.test(navOp), navOp.slice(0,150));
 T("et n'est plus cliquable", !navOp.includes('href="/openings/"'));
@@ -100,12 +100,12 @@ console.log("\n--- Le menu signale la section sur les pages de detail ---");
   T("aucune page ne marque deux entrees", multi.length===0, multi.slice(0,3).join(", "));
 
   /* le lien reste cliquable sur une fiche : il ramene a l'index */
-  const fiche=fsx.readFileSync(S+"/fr/finales/"+
-    fsx.readdirSync(S+"/fr/finales").find(f=>f.endsWith(".html")&&f!=="index.html"),"utf8");
+  const fiche=require("./outils/page_langue.js").lire(S+"/fr/finales/"+
+    fsx.readdirSync(S+"/fr/finales").find(f=>f.endsWith(".html")&&f!=="index.html"));
   const nav=(fiche.match(/<nav class="sitenav">[\s\S]*?<\/nav>/)||[""])[0];
   T("sur une fiche, le lien reste cliquable",
     /<a href="\/fr\/finales\/" aria-current="page"/.test(nav));
-  const idx=fsx.readFileSync(S+"/fr/finales/index.html","utf8");
+  const idx=require("./outils/page_langue.js").lire(S+"/fr/finales/index.html");
   const navIdx=(idx.match(/<nav class="sitenav">[\s\S]*?<\/nav>/)||[""])[0];
   T("sur l'index, c'est un simple texte", /<span aria-current="page"/.test(navIdx)&&!/<a[^>]*aria-current/.test(navIdx));
 }

@@ -10,7 +10,7 @@
    La regle ne change pas : une phrase n'est dite que si son fait est vrai
    sur l'echiquier. Chaque cas a donc ici sa position temoin, ou il doit etre
    reconnu, et des positions voisines ou il ne doit PAS l'etre.
-   Le code vit dans site/pourquoi.js, a part du script principal : jsdom ne
+   Le code vit dans site/prog/pourquoi.<empreinte>.js, a part du programme : jsdom ne
    charge pas les scripts externes, on l'evalue a la main apres l'ouverture
    de la page (comme check_liens_pedagogiques.js pour lecons.js). */
 const fs = require("fs"), path = require("path");
@@ -141,14 +141,15 @@ console.log("--- Exercices tires des parties : les nouveaux cas donnent « trouv
 }
 
 (async () => {
-  const POURQUOI_JS = fs.readFileSync(path.join(SITE, "pourquoi.js"), "utf8");
+  /* Depuis le 2026-11-28, sous /prog/ avec l'empreinte dans le nom (programme_build.js). */
+  const POURQUOI_JS = require("./outils/page_langue.js").fichierProg("pourquoi");
   console.log("--- Socle : fichier a part ---");
   for (const l of CODES) {
     const h = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
-    T(l + " : la page appelle /pourquoi.js avec son empreinte, en defer, avant /lecons.js",
-      /<script src="\/pourquoi\.js\?v=[0-9a-f]{10}" defer><\/script>/.test(h) && h.indexOf("/pourquoi.js?v=") < h.indexOf("/lecons.js?v="));
+    T(l + " : la page appelle pourquoi.js avec son empreinte, en defer, apres le programme et avant lecons.js",
+      /<script src="\/prog\/pourquoi\.[0-9a-f]{10}\.js" defer><\/script>/.test(h) && h.indexOf("/prog/app-demarrage.") < h.indexOf("/prog/pourquoi.") && h.indexOf("/prog/pourquoi.") < h.indexOf("/prog/lecons."));
   }
-  T("_headers : /pourquoi.js est servi en JavaScript, cache long", /\/pourquoi\.js\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
+  T("_headers : /prog/ (dont pourquoi.js) est servi en JavaScript, cache long", /\/prog\/\*\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
   T("le fichier livre pese moins de 12 Ko", POURQUOI_JS.length < 12000, POURQUOI_JS.length);
   {
     const N = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8"));

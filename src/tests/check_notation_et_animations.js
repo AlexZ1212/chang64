@@ -45,7 +45,7 @@ T(avec+" pages animees", avec===282, avec);
 T("aucune page sans animation (repli non declenche)", sans.length===0, sans.slice(0,4).join(", "));
 
 console.log("\n--- Fondu au demarrage de partie ---");
-const idx=fs.readFileSync(S+"/index.html","utf8");
+const idx=require("./outils/page_langue.js").lire(S+"/index.html");
 T("keyframes dealIn presente", idx.includes("@keyframes dealIn"));
 T("classe posee au demarrage", idx.includes('classList.add("dealt")'));
 T("retiree apres l'animation", idx.includes('classList.remove("dealt")'));

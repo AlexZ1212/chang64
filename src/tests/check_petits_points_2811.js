@@ -132,7 +132,7 @@ const bravoOuvert = w => !w.document.getElementById("bravo").hidden;
   w.close();
 
   console.log("--- « Comment marche cet Elo ? » : FIDE-Wertung reste entier ---");
-  const css = fs.readFileSync(path.join(SITE, "de", "index.html"), "utf8");
+  const css = require("./outils/page_langue.js").lire(path.join(SITE, "de", "index.html"));
   T("la regle insecable des explications est dans la page", /\.menu-explication \.sans-coupure\{white-space:nowrap\}/.test(css));
   for (const [l, mots] of [["de", ["FIDE-Wertung"]], ["id", ["teka-teki", "Elo-mu"]], ["fr", []]]) {
     w = await ouvrir(l, Object.assign(avec({ "chang64:progress": PROG() }), { attente: 2000 }));

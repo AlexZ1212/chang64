@@ -63,7 +63,7 @@ const SITE = path.join(__dirname, "..", "site");
     const h = fs.readFileSync(path.join(SITE, f), "utf8");
     T(f + " : la marge suit l'en-tete colle (script), 150 px restant le repli de la feuille de style", /scrollPaddingTop=Math\.round\(x\+12\)\+"px"/.test(h) && /getComputedStyle\(eh\)\.position!=="sticky"/.test(h) && /scroll-padding-top:150px/.test(h));
   }
-  const app = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const app = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   T("application : 145 px reste le repli sans JavaScript", /scroll-padding-top:145px/.test(app));
   /* 2026-11-23 : l'ecran qui arrive en glissant (.arrivee-d, 18 px) elargissait
      la page sur telephone le temps de l'animation, et un defilement lance a

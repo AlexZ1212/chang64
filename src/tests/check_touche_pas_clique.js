@@ -48,7 +48,7 @@ for (const l of CODES.filter(c => c !== "en")) {
 
 console.log("--- Le site construit ---");
 for (const l of ["en", "fr", "de"]) {
-  const h = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
+  const h = require("./outils/page_langue.js").lire(path.join(SITE, l === "en" ? "" : l, "index.html"));
   T(l + " : la page ne porte plus les anciennes phrases", ANCIENNES.every(k => !h.includes(k)));
   T(l + " : elle porte les nouvelles", CLES.every(k => h.includes(k) || h.includes(JSON.stringify(k).slice(1, -1))));
 }

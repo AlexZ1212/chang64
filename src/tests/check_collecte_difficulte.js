@@ -90,7 +90,7 @@ function fausseBase() {
   T("le service worker laisse /api/ au reseau", /startsWith\("\/api\/"\)\)return;/.test(sw));
 
   console.log("\n--- Site : ce qui part ---");
-  const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "index.html"));
   const envois = [];
   const dom = new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
     virtualConsole: new jd.VirtualConsole(),
@@ -164,7 +164,7 @@ function fausseBase() {
     ["de", /Messung der Aufgabenschwierigkeit[\s\S]*im ersten Versuch gelöst[\s\S]*ohne IP-Adresse/],
     ["ru", /Измерение сложности задач[\s\S]*решена с первой попытки[\s\S]*без IP-адреса/]]) {
     const rep = langue === "en" ? "" : langue + "/";
-    const dom2 = new jd.JSDOM(fs.readFileSync(path.join(SITE, rep, "index.html"), "utf8"), { runScripts: "dangerously", pretendToBeVisual: true,
+    const dom2 = new jd.JSDOM(require("./outils/page_langue.js").lire(path.join(SITE, rep, "index.html")), { runScripts: "dangerously", pretendToBeVisual: true,
       url: "https://chang64.com/" + rep, virtualConsole: new jd.VirtualConsole(),
       beforeParse(w2) { w2.fetch = () => new Promise(() => {}); } });
     await attendre(800);

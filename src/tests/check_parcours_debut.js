@@ -180,7 +180,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   croix.click(); await attendre(50);
   T("la croix ramene a l'accueil", w2.eval("mode") === "home", w2.eval("mode"));
   T("l'accueil est visible apres la croix", !w2.document.getElementById("pane-home").classList.contains("hide"));
-  const css = require("fs").readFileSync(path.join(__dirname, "..", "site", "index.html"), "utf8").replace(/\s+/g, " ");
+  const css = require("./outils/page_langue.js").lire(path.join(__dirname, "..", "site", "index.html")).replace(/\s+/g, " ");
   const tel = css.search(/@media ?\(max-width:599px\) ?\{ ?body\[data-mode="debut"\] header/);
   const bloc = tel >= 0 ? css.slice(tel, css.indexOf(".sq.prenable", tel)) : "";
   T("telephone : en-tete et pied de page masques", /body\[data-mode="debut"\] header,body\[data-mode="debut"\] footer\{display:none\}/.test(bloc));

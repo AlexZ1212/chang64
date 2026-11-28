@@ -21,7 +21,7 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 /* Le site pose des espaces insecables et des apostrophes typographiques en francais. */
 const net = x => String(x).replace(/\s+/g, " ").replace(/\u2019/g, "'").trim();
-const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+const html = require("./outils/page_langue.js").lire(path.join(SITE, "index.html"));
 const MEMBRE = w => w.localStorage.setItem("chang64:compte", JSON.stringify({ pseudo: "Moi", cle: "moi", version: 1, dev: "abc123", n: 0, sync: 0 }));
 /* Le serveur des parties est remplace : on note ce que l'ecran lui demande. */
 const ESPION = "window.__appels=[];directCreer=async(cad,pseudo,coul)=>{window.__appels.push(['creer',cad,pseudo===undefined?null:pseudo,coul]);return {erreur:'reseau'};};" +

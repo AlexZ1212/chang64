@@ -5,7 +5,7 @@ const T=(l,ok,x)=>console.log((ok?"  ok  ":" FAIL ")+l+(x?" — "+x:""));
    directement la page de la langue a verifier, au lieu de cliquer sur un
    bouton FR dans la page anglaise. */
 function ouvrir(rep){
-  const html=fs.readFileSync("./site/"+rep+"index.html","utf8");
+  const html=require("./tests/outils/page_langue.js").lire(require("path").join(__dirname,"site",rep,"index.html"));
   return new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://chang64.com/"+rep});
 }
 (async()=>{

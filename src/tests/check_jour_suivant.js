@@ -19,7 +19,7 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 
 function ouvrir(page) {
-  const html = fs.readFileSync(path.join(SITE, page), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, page));
   return new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
     virtualConsole: new jd.VirtualConsole(),
     beforeParse(w) {

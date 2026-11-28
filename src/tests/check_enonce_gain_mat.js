@@ -13,7 +13,7 @@
 const path = require("path");
 const fs = require("fs"), jd = require("jsdom");
 const SITE = path.join(__dirname, "..", "site");
-const html = fs.readFileSync(SITE + "/index.html", "utf8");
+const html = require("./outils/page_langue.js").lire(SITE + "/index.html");
 const { Game } = require(path.join(__dirname, "..", "engine.js"));
 const banque = require(path.join(__dirname, "..", "banque.js")).charger();
 let ok = 0, ko = 0;
@@ -35,7 +35,7 @@ const blancs = avecMat.find(p => p.fen.split(" ")[1] === "w");
 /* Une page par langue depuis le 2026-10-25 : le francais vit sous /fr/. */
 function ouvrir(langue, id) {
   const rep = /^fr/.test(langue) ? "fr/" : "";
-  const dom = new jd.JSDOM(rep ? fs.readFileSync(SITE + "/fr/index.html", "utf8") : html, { runScripts: "dangerously", pretendToBeVisual: true,
+  const dom = new jd.JSDOM(rep ? require("./outils/page_langue.js").lire(SITE + "/fr/index.html") : html, { runScripts: "dangerously", pretendToBeVisual: true,
     url: "https://chang64.com/" + rep + "#puzzle=" + id,
     virtualConsole: new jd.VirtualConsole(),
     beforeParse(w) {

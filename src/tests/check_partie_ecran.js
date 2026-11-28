@@ -20,7 +20,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
 function ouvrirLocal(reponseCreer) {
   const { JSDOM, VirtualConsole } = require("jsdom");
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const fils = [], appels = [], refus = [], invitations = { liste: [] };
   return new Promise(res => {
     const dom = new JSDOM(html, {

@@ -19,7 +19,7 @@ const fs = require("fs");
 const path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const SRC = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+const html = require("./outils/page_langue.js").lire(path.join(SITE, "index.html"));
 const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
 
 let ok = 0, ko = 0;

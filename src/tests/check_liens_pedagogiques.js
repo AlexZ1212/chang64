@@ -5,7 +5,7 @@
    Liens vers le contenu pedagogique (choix d'Alexandre par QCM le 28/11 :
    toutes les pistes, la lecon s'ouvre sur place dans un volet). Une section
    par lien, chacune avec au moins une garde qui echoue sans le lien.
-   Le code vit dans site/lecons.js, a part du script principal (garde-fou de
+   Le code vit dans site/prog/lecons.<empreinte>.js, a part du programme (garde-fou de
    600 000 caracteres) : jsdom ne charge pas les scripts externes, on
    l'evalue donc a la main apres l'ouverture de la page.
    Les mesures a 360 px sont faites dans un vrai navigateur par
@@ -18,7 +18,8 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 const propre = s => String(s).replace(/[  ]/g, " ").replace(/\s+/g, " ").trim();
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
-const LECONS_JS = fs.readFileSync(path.join(SITE, "lecons.js"), "utf8");
+/* Depuis le 2026-11-28, sous /prog/ avec l'empreinte dans le nom (programme_build.js). */
+const LECONS_JS = require("./outils/page_langue.js").fichierProg("lecons");
 async function page(lang) {
   const w = await ouvrir(lang, { attente: 2200, fetch: true });
   w.eval(LECONS_JS);
@@ -35,7 +36,7 @@ const poserAnalyse = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stri
   console.log("--- Socle : fichier a part, donnees ---");
   for (const l of LANGUES) {
     const h = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
-    T(l + " : la page appelle /lecons.js avec son empreinte, en defer", /<script src="\/lecons\.js\?v=[0-9a-f]{10}" defer><\/script>/.test(h));
+    T(l + " : la page appelle lecons.js avec son empreinte, en defer, apres le programme", /<script src="\/prog\/lecons\.[0-9a-f]{10}\.js" defer><\/script>/.test(h) && h.indexOf("/prog/app-demarrage.") < h.indexOf("/prog/lecons."));
     const d = JSON.parse(fs.readFileSync(path.join(SITE, "data", "lecons-" + l + ".json"), "utf8"));
     T(l + " : les 9 lecons de motifs ont titre, paragraphe, position et adresse",
       ["spotting-a-hanging-piece", "knight-fork", "pawn-fork", "double-attack", "the-pin", "the-skewer", "back-rank-mate", "deflection"]
@@ -49,7 +50,7 @@ const poserAnalyse = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stri
     T("fr : espace insecable avant « : » dans le texte des lecons", !/ :/.test(fr.l["knight-fork"].p) && / :/.test(fr.l["knight-fork"].p));
     T("le motif a s'entrainer est donne (Knight fork)", fr.l["knight-fork"].m === "Knight fork");
   }
-  T("_headers : /lecons.js est servi en JavaScript, cache long", /\/lecons\.js\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
+  T("_headers : /prog/ (dont lecons.js) est servi en JavaScript, cache long", /\/prog\/\*\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
 
   const w = await page("fr");
   const d = w.document, $ = id => d.getElementById(id), ev = x => w.eval(x);

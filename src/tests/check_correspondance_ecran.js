@@ -24,7 +24,7 @@ const HEURE = 3600e3, JOUR = 24 * HEURE;
 
 function ouvrirLocal() {
   const { JSDOM, VirtualConsole } = require("jsdom");
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const s = { fils: [], appels: [], corr: [], reponses: {} };
   return new Promise(res => {
     const dom = new JSDOM(html, {

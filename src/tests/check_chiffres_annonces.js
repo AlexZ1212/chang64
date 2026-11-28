@@ -30,9 +30,9 @@ const NL = OP.o.split("\n").filter(Boolean).length;
 console.log("\n--- Donnees reelles ---");
 console.log("  exercices : " + NP + "   familles : " + NF + "   lignes : " + NL);
 
-const idx = fs.readFileSync(SITE + "/index.html", "utf8");
+const idx = require("./outils/page_langue.js").lire(SITE + "/index.html");
 /* Le dictionnaire francais vit dans la page /fr/ depuis le 2026-10-25. */
-const idxFr = fs.readFileSync(SITE + "/fr/index.html", "utf8");
+const idxFr = require("./outils/page_langue.js").lire(SITE + "/fr/index.html");
 
 console.log("\n--- Aucun chiffre perime ne subsiste ---");
 /* 489 etait le nombre d'exercices avant le premier enrichissement (a 777) ;

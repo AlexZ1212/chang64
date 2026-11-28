@@ -19,7 +19,7 @@ const IDS = ["kq", "kr", "krr", "kbn", "kp"];
 (async () => {
   console.log("--- Les adresses, dans les dix langues ---");
   for (const l of LANGUES) {
-    const page = fs.readFileSync(path.join(SITE, l.accueil, "index.html"), "utf8");
+    const page = require("./outils/page_langue.js").lire(path.join(SITE, l.accueil, "index.html"));
     const m = /<script[^>]*id="langue"[^>]*>([\s\S]*?)<\/script>/.exec(page);
     let f = null; try { f = JSON.parse(m[1]).finales; } catch (e) {}
     const manque = !f ? ["bloc de langue illisible"] : IDS.filter(id => !f[id] || !f[id].startsWith("/" + l.dirs.endgames + "/") || !fs.existsSync(path.join(SITE, f[id] + ".html")));

@@ -76,7 +76,7 @@ const abs=en.filter(f=>!locs.has("/puzzles/"+sansExt(f))).concat(fr.filter(f=>!l
 T("aucune page d'exercice absente du sitemap", abs.length===0, abs.length+" absentes");
 
 console.log("\n--- Index des exercices ---");
-const idxEn=fs.readFileSync(S+"/puzzles/index.html","utf8");
+const idxEn=require("./outils/page_langue.js").lire(S+"/puzzles/index.html");
 const orph=en.filter(f=>!idxEn.includes('href="/puzzles/'+f.replace(/\.html$/,"")+'"'));
 T("l'index EN liste toutes les pages", orph.length===0, orph.length+" orphelines");
 

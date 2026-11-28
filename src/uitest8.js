@@ -1,5 +1,5 @@
 const fs=require("fs");const {JSDOM}=require("jsdom");
-const html=fs.readFileSync("./site/index.html","utf8");
+const html=require("./tests/outils/page_langue.js").lire(require("path").join(__dirname,"site","index.html"));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const T=(l,ok,x)=>console.log((ok?"  ok  ":" FAIL ")+l+(x?" — "+x:""));
 (async()=>{

@@ -17,7 +17,7 @@ const MECHANT = '<img src=x onerror="window.pirate=1">';
 let LIGUE = { ouvert: false, seuil: 50, actifs: 12 }, statut = 200, appels = 0;
 
 function ouvrir(page) {
-  const html = fs.readFileSync(path.join(SITE, page), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, page));
   return new jd.JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
     virtualConsole: new jd.VirtualConsole(),
     beforeParse(w) {

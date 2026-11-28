@@ -33,48 +33,56 @@ function listeOrdonnee() {
   const rang = f => { const i = ORDRE_FAMILLES.indexOf(f); if (i < 0) throw new Error("Famille de badges sans rang : " + f); return i; };
   return CATALOGUE.map((b, i) => [b[0], b[1], i]).sort((a, b) => rang(a[1]) - rang(b[1]) || a[2] - b[2]).map(([id, f]) => [id, f]);
 }
-function code() {
+/* Le lot colle apres ui3.js, morceau par morceau et dans l'ordre de chargement
+   (2026-11-28) : [nom, source]. Depuis que le programme sort de la page,
+   build_site.js regroupe ces morceaux en fichiers a part. L'ordre reste
+   celui-ci : il fait partie du comportement (enveloppes de setMode,
+   finishPuzzle...). */
+function morceaux() {
   const liste = listeOrdonnee();
-  return fs.readFileSync(path.join(__dirname, "badges.js"), "utf8").replace("__BADGES_LISTE__", JSON.stringify(liste)) + "\n" +
-    fs.readFileSync(path.join(__dirname, "menu.js"), "utf8").replace("__NOUVEAUTES_NOMBRE__", String(NOUVEAUTES.length)) + "\n" +
-    fs.readFileSync(path.join(__dirname, "objectif.js"), "utf8") + "\n" +
-    fs.readFileSync(path.join(__dirname, "defis.js"), "utf8") + "\n" +
-    fs.readFileSync(path.join(__dirname, "bilan.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1]) + "\n" +
-    fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1]) + "\n" +
-    fs.readFileSync(path.join(__dirname, "themes.js"), "utf8") + "\n" +
-    fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8") + "\n" +
+  return [
+    ["badges", fs.readFileSync(path.join(__dirname, "badges.js"), "utf8").replace("__BADGES_LISTE__", JSON.stringify(liste))],
+    ["menu", fs.readFileSync(path.join(__dirname, "menu.js"), "utf8").replace("__NOUVEAUTES_NOMBRE__", String(NOUVEAUTES.length))],
+    ["objectif", fs.readFileSync(path.join(__dirname, "objectif.js"), "utf8")],
+    ["defis", fs.readFileSync(path.join(__dirname, "defis.js"), "utf8")],
+    ["bilan", fs.readFileSync(path.join(__dirname, "bilan.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
+    ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
+    ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
+    ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
     /* Compte (2026-11-16) : l'adresse de la page "Ton compte" par langue. */
-    fs.readFileSync(path.join(__dirname, "compte.js"), "utf8").replace("__COMPTE_PAGES__", JSON.stringify(COMPTE_PAGES)) + "\n" +
+    ["compte", fs.readFileSync(path.join(__dirname, "compte.js"), "utf8").replace("__COMPTE_PAGES__", JSON.stringify(COMPTE_PAGES))],
     /* Elo du joueur contre l'ordinateur (2026-11-21). */
-    fs.readFileSync(path.join(__dirname, "elo.js"), "utf8") + "\n" +
+    ["elo", fs.readFileSync(path.join(__dirname, "elo.js"), "utf8")],
     /* Partie en direct (2026-11-19) : le fil, puis l'ecran. Le fil sert aussi
        aux tests dans node, d'ou son export final, sans effet dans une page. */
-    fs.readFileSync(path.join(__dirname, "direct.js"), "utf8") + "\n" +
-    fs.readFileSync(path.join(__dirname, "direct_ecran.js"), "utf8") + "\n" +
+    ["direct", fs.readFileSync(path.join(__dirname, "direct.js"), "utf8")],
+    ["direct_ecran", fs.readFileSync(path.join(__dirname, "direct_ecran.js"), "utf8")],
     /* Parties par correspondance (2026-11-21) : la liste et la pastille. */
-    fs.readFileSync(path.join(__dirname, "corr.js"), "utf8") + "\n" +
+    ["corr", fs.readFileSync(path.join(__dirname, "corr.js"), "utf8")],
     /* Coups prepares a l'avance et fleches au clic droit (2026-11-21). */
-    fs.readFileSync(path.join(__dirname, "premove.js"), "utf8") + "\n" +
+    ["premove", fs.readFileSync(path.join(__dirname, "premove.js"), "utf8")],
     /* Badges des parties entre membres et des nouvelles fonctions (2026-11-22). */
-    fs.readFileSync(path.join(__dirname, "badges_membres.js"), "utf8") + "\n" +
+    ["badges_membres", fs.readFileSync(path.join(__dirname, "badges_membres.js"), "utf8")],
     /* Coach de relecture et exercices tires des parties (2026-11-22). Apres
        duel.js : il enveloppe a son tour finishPuzzle et registerSolved. */
-    fs.readFileSync(path.join(__dirname, "coach.js"), "utf8") + "\n" +
+    ["coach", fs.readFileSync(path.join(__dirname, "coach.js"), "utf8")],
     /* Onglet Jouer et pictogrammes des cartes (2026-11-19). */
-    require("./pictos_build.js").pictosSource() + "\n" +
-    fs.readFileSync(path.join(__dirname, "jouer.js"), "utf8") + "\n" +
+    ["pictos", require("./pictos_build.js").pictosSource()],
+    ["jouer", fs.readFileSync(path.join(__dirname, "jouer.js"), "utf8")],
     /* Onglet Apprendre : chemin de chapitres, test de placement (2026-11-22).
        Apres jouer.js (il enveloppe setMode a son tour), avant navigation.js. */
-    fs.readFileSync(path.join(__dirname, "apprendre.js"), "utf8").replace("__CHEMIN_PLAN__", require("./chemin_build.js").plan())
-      .replace("__CHEMIN_TEST__", String(require("./chemin_build.js").positionsTest())) + "\n" +
+    ["apprendre", fs.readFileSync(path.join(__dirname, "apprendre.js"), "utf8").replace("__CHEMIN_PLAN__", require("./chemin_build.js").plan())
+      .replace("__CHEMIN_TEST__", String(require("./chemin_build.js").positionsTest()))],
     /* Signaler un exercice une fois fini (2026-11-24). */
-    fs.readFileSync(path.join(__dirname, "signaler.js"), "utf8") + "\n" +
+    ["signaler", fs.readFileSync(path.join(__dirname, "signaler.js"), "utf8")],
     /* Bouton Retour du navigateur et repere de la partie en cours (2026-11-21) :
        en dernier, il enveloppe setMode apres tous les autres. */
-    fs.readFileSync(path.join(__dirname, "navigation.js"), "utf8") + "\n" +
+    ["navigation", fs.readFileSync(path.join(__dirname, "navigation.js"), "utf8")],
     /* Reglages rapides pendant une partie (2026-11-21). */
-    fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8");
+    ["reglages_rapides", fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8")]
+  ];
 }
+function code() { return morceaux().map(m => m[1]).join("\n"); }
 /* Conditions qui citent un nom deja traduit ailleurs dans le site (motif,
    niveau, finale, etape de Je debute) : elles sont recomposees ici a partir
    du dictionnaire de la langue, pour reprendre exactement les memes mots que
@@ -162,4 +170,4 @@ function ecrire(OUT) {
   console.log("Badges illustres  : " + CATALOGUE.length + " badges, " + CODES.length + " langues" +
     (manques.length ? " ; textes manquants : " + manques.join(", ") : ", textes complets"));
 }
-module.exports = { code, ecrire, listeOrdonnee, ORDRE_FAMILLES };
+module.exports = { code, morceaux, ecrire, listeOrdonnee, ORDRE_FAMILLES };

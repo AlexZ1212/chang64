@@ -17,7 +17,7 @@ let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 
 const reg=JSON.parse(fs.readFileSync(path.join(__dirname,"..","content-dates.json"),"utf8"))["/"];
-const html=fs.readFileSync(SITE+"/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(SITE+"/index.html");
 
 console.log("\n--- Le registre et la page servie ---");
 T("le registre connait l'application",!!reg&&/^\d{4}-\d\d-\d\d$/.test(reg.publiee)&&/^\d{4}-\d\d-\d\d$/.test(reg.modifiee));
@@ -44,7 +44,7 @@ const nb=s=>String(s).replace(/ /g," ");
 (async()=>{
   for(const l of LANGUES){
     console.log("\n--- "+l.accueil+" ---");
-    const page=fs.readFileSync(path.join(SITE,l.code==="en"?"":l.code,"index.html"),"utf8");
+    const page=require("./outils/page_langue.js").lire(path.join(SITE,l.code==="en"?"":l.code,"index.html"));
     const statique=nb((page.match(/id="footDate"[^>]*>([^<]*)</)||[])[1]||"");
     T("sans JavaScript, date dans la langue",FORME[l.code][0].test(statique),statique);
     const w=await ouvrir(l.code,{fetch:true,attente:2500});

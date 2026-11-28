@@ -17,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const SRC = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+const html = require("./outils/page_langue.js").lire(path.join(SITE, "index.html"));
 
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")); } };

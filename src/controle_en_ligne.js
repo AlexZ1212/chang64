@@ -107,10 +107,12 @@ const correspond = (motif, u) => new RegExp("^" + motif.split("*").map(s => s.re
      an. L'adresse nue /makruk.js, que personne ne charge, gardait donc une
      ancienne copie dans le cache de Cloudflare et le controle la signalait a
      chaque publication. On controle l'adresse que les visiteurs chargent. */
-  /* Meme regle pour lecons.js et pourquoi.js (28/11), charges de la meme facon. */
+  /* lecons.js et pourquoi.js n'ont plus besoin de cette regle depuis le
+     28/11 : avec le programme, ils vivent sous /prog/ et l'empreinte est dans
+     le nom du fichier lui-meme, que ce controle lit tel quel. */
   const indexPublie = fs.readFileSync(path.join(REF, "index.html"), "utf8");
   const VERSIONNES = {};
-  for (const [nom, re] of [["makruk.js", /makruk\.js\?v=([a-z0-9]+)/], ["lecons.js", /lecons\.js\?v=([a-z0-9]+)/], ["pourquoi.js", /pourquoi\.js\?v=([a-z0-9]+)/]]) {
+  for (const [nom, re] of [["makruk.js", /makruk\.js\?v=([a-z0-9]+)/]]) {
     const m = re.exec(indexPublie); if (m) VERSIONNES[nom] = m[1];
   }
   await parLots(fichiers, async rel => {

@@ -248,20 +248,25 @@ let ui2 = minifyJs(fs.readFileSync(path.join(__dirname, "ui2.js"), "utf8"), "ui2
 const makruk = minifyJs(fs.readFileSync(path.join(__dirname, "makruk.js"), "utf8"), "makruk.js");
 const makrukV = require("crypto").createHash("sha1").update(makruk, "utf8").digest("hex").slice(0, 10);
 /* Liens vers les lecons (2026-11-28) : fichier a part, appele en defer par la
-   page. Le script principal est trop pres de son garde-fou de 600 000
-   caracteres (check_poids_script.js) pour les porter. Meme empreinte que le
-   Makruk (voir /lecons.js dans _headers). */
+   page, apres le programme. Depuis la sortie du programme hors de la page
+   (meme jour), il est range avec lui sous /prog/, a une adresse qui porte
+   l'empreinte de son contenu (voir PROGRAMME plus bas et /prog/* dans
+   _headers) : une page gardee en cache ne peut plus recevoir une version
+   plus recente que son programme. */
 const lecons = minifyJs(fs.readFileSync(path.join(__dirname, "lecons.js"), "utf8"), "lecons.js");
-const leconsV = require("crypto").createHash("sha1").update(lecons, "utf8").digest("hex").slice(0, 10);
 /* Le coach qui dit pourquoi (2026-11-28) : nouveaux cas du coach et clouage
-   des coups silencieux, a part pour la meme raison que lecons.js (voir
-   /pourquoi.js dans _headers). */
+   des coups silencieux, a part pour la meme raison que lecons.js. */
 const pourquoi = minifyJs(fs.readFileSync(path.join(__dirname, "pourquoi.js"), "utf8"), "pourquoi.js");
-const pourquoiV = require("crypto").createHash("sha1").update(pourquoi, "utf8").digest("hex").slice(0, 10);
-/* Badges illustres (2026-11-15) : leur moteur (badges.js) suit ui3.js dans
-   le meme script ; medailles et textes partent dans data/ (voir badges_build.js). */
+/* Badges illustres (2026-11-15) : leur moteur (badges.js) suit ui3.js ;
+   medailles et textes partent dans data/ (voir badges_build.js). Depuis le
+   2026-11-28, chaque morceau du lot est minifie a part : le programme est
+   ensuite redecoupe en fichiers (programme_build.js). Les noms de premier
+   niveau ne sont pas raccourcis, les morceaux se parlent par eux. */
 const BADGES_BUILD = require("./badges_build.js");
-let ui3 = minifyJs((fs.readFileSync(path.join(__dirname, "ui3.js"), "utf8") + "\n" + BADGES_BUILD.code()).split("__MAKRUK_V__").join(makrukV), "ui3.js");
+const ui3 = minifyJs(fs.readFileSync(path.join(__dirname, "ui3.js"), "utf8").split("__MAKRUK_V__").join(makrukV), "ui3.js");
+/* Le programme, morceau par morceau, dans l'ordre de chargement. */
+const UNITES_PROGRAMME = [["engine", engine], ["pieces", pieces], ["ui", ui], ["ui2", ui2], ["ui3", ui3],
+  ...BADGES_BUILD.morceaux().map(([n, c]) => [n, minifyJs(c.split("__MAKRUK_V__").join(makrukV), n + ".js")])];
 /* Variantes anglaises des reactions de l'app (ton.json, 2026-11-15) : voir
    TON_EN dans i18n.js. Les autres langues ont les leurs dans leur app.js. */
 const i18n = minifyJs(fs.readFileSync(path.join(__dirname, "i18n.js"), "utf8"), "i18n.js");
@@ -286,11 +291,8 @@ app = app.replace(/<style>[\s\S]*?<\/style>/, m => "<style>" + minifyCss(m.slice
 app = app
   .replace("/*__GRAMMAIRE__*/", grammaire)
   .replace("/*__I18N__*/", i18n)
-  .replace("/*__ENGINE__*/", engine).replace("/*__PIECES__*/", pieces)
-  .replace("/*__UI__*/", ui).replace("/*__UI2__*/", ui2).replace("/*__UI3__*/", ui3)
-  .replace("<!--__AUDIENCE__-->", BALISE_AUDIENCE)
-  .replace("__LECONS_V__", leconsV)
-  .replace("__POURQUOI_V__", pourquoiV);
+  .replace("/*__SECOURS__*/", minifyJs(fs.readFileSync(path.join(__dirname, "programme_secours.js"), "utf8"), "programme_secours.js"))
+  .replace("<!--__AUDIENCE__-->", BALISE_AUDIENCE);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT + "/openings", { recursive: true });
@@ -302,8 +304,6 @@ BADGES_BUILD.ecrire(OUT);
    seulement quand une partie commence (voir loadOpeningBook dans ui2.js). */
 fs.writeFileSync(OUT + "/openings-book.json", fs.readFileSync(path.join(__dirname, "openings.json"), "utf8"));
 fs.writeFileSync(OUT + "/makruk.js", makruk);
-fs.writeFileSync(OUT + "/lecons.js", lecons);
-fs.writeFileSync(OUT + "/pourquoi.js", pourquoi);
 /* Meme principe applique a la banque d'exercices, a bien plus grande
    echelle (voir loadLevel/loadPuzzleById/loadRushPool/loadThemeCounts dans
    ui.js et ui2.js) : plus aucun exercice n'est embarque dans index.html,
@@ -626,6 +626,36 @@ const OP = JSON.parse(fs.readFileSync(path.join(__dirname, "openings.json"), "ut
    enrichissait le contenu. */
 const NF = String(OP.f.length);
 const NL = String(OP.o.split("\n").filter(Boolean).length);
+
+/* ---------- 3bis. le programme hors de la page (2026-11-28) ----------
+   Etape 1A du plan « capacite a grandir » : le programme n'est plus ecrit
+   dans les dix pages, il est servi a part sous /prog/ (voir le pourquoi du
+   decoupage dans programme_build.js). Ici, apres NF et NL : ui2.js porte
+   leurs jetons, que la page remplacait quand le programme y vivait.
+   Fichiers « fonctions » : les fonctions de premier niveau, rangees par
+   domaine pour qu'une modification ne change qu'un fichier (socle, ecrans et
+   badges, compte et parties entre membres). Fichier « demarrage » : tout le
+   reste, dans l'ordre, charge en dernier. Puis pourquoi.js et lecons.js, qui
+   enveloppent des fonctions du programme et doivent passer apres lui.
+   Chaque fichier a son plafond (check_poids_script.js) : 600 000 caracteres,
+   l'ancien plafond du bloc unique, qui ne sera plus releve. */
+const PROG = require("./programme_build.js");
+const GROUPES_PROGRAMME = [
+  ["fonctions-socle", ["engine", "pieces", "ui", "ui2"]],
+  ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "bilan", "duel", "themes", "webapp"]],
+  ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "premove", "badges_membres", "coach",
+    "pictos", "jouer", "apprendre", "signaler", "navigation", "reglages_rapides"]]
+];
+const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
+for (const [nom, code] of [["pourquoi", pourquoi], ["lecons", lecons]])
+  PROGRAMME.push({ nom, code, chemin: "/prog/" + nom + "." + PROG.empreinte(code) + ".js", apres: true });
+fs.mkdirSync(OUT + "/prog", { recursive: true });
+for (const f of PROGRAMME) fs.writeFileSync(OUT + f.chemin, f.code);
+app = app.replace("<!--__PROGRAMME__-->\n", PROG.balises(PROGRAMME.filter(f => !f.apres)))
+  .replace("__POURQUOI__", PROGRAMME.find(f => f.nom === "pourquoi").chemin)
+  .replace("__LECONS__", PROGRAMME.find(f => f.nom === "lecons").chemin);
+console.log("Programme          : " + PROGRAMME.map(f => f.chemin.replace("/prog/", "") + " " + Math.round(f.code.length / 1024) + " Ko").join(", "));
+
 const lines = OP.o.split("\n").map(l => {
   const p = l.split("\t");
   return { moves: p[0], family: OP.f[+p[1]], variation: p[2], eco: p[3] };
@@ -2284,11 +2314,30 @@ function ranger(c,r,resp){
    redirige en 308 vers "/", et une reponse redirigee servie a une navigation
    est refusee par le navigateur. Le repli tombait donc en erreur. */
 const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192.png","/icon-512.png","/openings/"];
+/* Le programme hors de la page (2026-11-28) : ses fichiers (/prog/) portent
+   l'empreinte de leur contenu dans leur nom, ils ne changent donc jamais.
+   Cache a part, au nom fixe, qui survit aux publications : un fichier qui
+   n'a pas change n'est pas retelecharge. A l'installation on y range ceux
+   de cette version (la page doit marcher hors ligne des la premiere
+   visite suivante). A l'activation on ne retire que ceux qui ne servent
+   plus : ni a cette version, ni a la precedente. La precedente reste, pour
+   une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
+   jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
+const PROG_CACHE="chang64-prog";
+const PROG=${JSON.stringify(PROGRAMME.map(f => f.chemin))};
+const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()).catch(()=>{}));
+  e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
 });
+function rangerProgramme(){
+  return caches.open(PROG_CACHE).then(c=>c.match(PROG_LISTE).then(r=>r?r.json():[]).catch(()=>[]).then(avant=>{
+    const garder=new Set(PROG.concat(Array.isArray(avant)?avant:[]));
+    return c.keys().then(ks=>Promise.all(ks.filter(k=>{const p=new URL(k.url).pathname;return p!==PROG_LISTE&&!garder.has(p);}).map(k=>c.delete(k))))
+      .then(()=>c.put(PROG_LISTE,new Response(JSON.stringify(PROG),{headers:{"content-type":"application/json"}})));
+  })).catch(()=>{});
+}
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",e=>{
   const r=e.request;
@@ -2312,6 +2361,16 @@ self.addEventListener("fetch",e=>{
      du probleme iOS, qui etait le volume, pas la mise en cache elle-meme.
      Ne pas remettre ces fichiers dans CACHE : c'est ce melange qui faisait
      tomber la coquille avec les donnees. */
+  /* Programme (2026-11-28) : d'abord le cache du programme, sinon le reseau,
+     range seulement si la reponse est bonne (jamais une page d'erreur a la
+     place d'un script). */
+  if(url.pathname.startsWith("/prog/")){
+    e.respondWith(caches.open(PROG_CACHE).then(c=>c.match(r).then(hit=>hit||fetch(r).then(resp=>{
+      if(resp&&resp.ok)c.put(r,resp.clone()).catch(()=>{});
+      return resp;
+    }))));
+    return;
+  }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
       caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{
@@ -2361,7 +2420,9 @@ if (!DATES["/"]) {
   const premiere = Object.values(DATES).map(d => d.publiee).sort()[0] || BUILD_DATE;
   DATES["/"] = { sceau: "", publiee: premiere, modifiee: premiere };
 }
-const datesApp = datesDe("/", app + require(path.join(__dirname, "banque.js")).texte());
+/* Le programme sorti de la page (2026-11-28) compte toujours : la page ne
+   porte plus que ses adresses, on ajoute son code. */
+const datesApp = datesDe("/", app + PROGRAMME.map(f => f.code).join("") + require(path.join(__dirname, "banque.js")).texte());
 
 /* ---------- 4bis. une page d'accueil de l'application par langue ----------
    Decision d'Alexandre du 25/10 : "/" reste l'anglais, et chaque autre langue
@@ -2445,7 +2506,11 @@ for (const l of LANGUES) {
   const h = pageApplication(l.code);
   fs.mkdirSync(path.join(OUT, l.accueil), { recursive: true });
   fs.writeFileSync(path.join(OUT, l.accueil, "index.html"), h);
-  if (l.code === "en") fs.writeFileSync(path.join(__dirname, "site-index.html"), h);
+  /* Les suites uitest*.js lisent cette page avec jsdom, qui ne charge pas
+     les scripts externes : on y recolle le programme dans le bloc en ligne
+     (programme_build.js, recoller), comme tests/outils/page_langue.js. */
+  if (l.code === "en") fs.writeFileSync(path.join(__dirname, "site-index.html"),
+    PROG.recoller(h, chemin => PROGRAMME.find(f => f.chemin === chemin).code));
 }
 
 /* ---------- images de partage (Open Graph) ---------- */
@@ -2551,11 +2616,7 @@ fs.writeFileSync(OUT + "/_headers", `/*
   Content-Type: text/javascript; charset=utf-8
   Cache-Control: public, max-age=31536000, immutable
 
-/lecons.js
-  Content-Type: text/javascript; charset=utf-8
-  Cache-Control: public, max-age=31536000, immutable
-
-/pourquoi.js
+/prog/*
   Content-Type: text/javascript; charset=utf-8
   Cache-Control: public, max-age=31536000, immutable
 

@@ -16,7 +16,7 @@ const path = require("path");
 const fs = require("fs"), jd = require("jsdom");
 const SRC = path.join(__dirname, "..");
 const SITE = path.join(SRC, "site");
-const html = fs.readFileSync(SITE + "/index.html", "utf8");
+const html = require("./outils/page_langue.js").lire(SITE + "/index.html");
 const banque = require(path.join(SRC, "banque.js")).charger();
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")); } };

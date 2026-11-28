@@ -18,7 +18,7 @@ const NP = require(path.join(__dirname, "..", "banque.js")).charger().length;
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d ? "  -> " + d : "")); } };
 const attendre = ms => new Promise(r => setTimeout(r, ms));
-const pageDe = l => fs.readFileSync(path.join(SITE, l.code === "en" ? "" : l.code, "index.html"), "utf8");
+const pageDe = l => require("./outils/page_langue.js").lire(path.join(SITE, l.code === "en" ? "" : l.code, "index.html"));
 
 function ouvrir(l) {
   const dom = new jd.JSDOM(pageDe(l), { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com" + l.accueil,

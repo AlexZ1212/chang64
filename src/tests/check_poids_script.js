@@ -19,7 +19,20 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 const SRC = path.join(__dirname, ".."), SITE = path.join(SRC, "site");
 const { CODES } = require("../langues/registre.js");
 const page = l => fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
-const script = h => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].sort((a, b) => b[1].length - a[1].length)[0][1];
+/* Programme hors de la page (2026-11-28) : la page ne porte plus que le
+   theme, la langue et la traduction ; le programme vit dans des fichiers a
+   part sous /prog/ (programme_build.js). Le garde-fou devient :
+   - un plafond par fichier du programme, 600 000 caracteres, l'ancien
+     plafond du bloc unique, qui ne sera plus releve ;
+   - un plafond du « poids du premier affichage » : la page elle-meme, dans
+     chaque langue (HTML, styles, scripts en ligne, dictionnaire), 500 000
+     caracteres (444 047 pour la plus lourde, l'allemande, le 2026-11-28).
+   script(h) rend le code en ligne de la page suivi des fichiers du
+   programme, pour les controles de contenu qui suivent. */
+const fichiersProg = h => [...h.matchAll(/<script src="(\/prog\/[^"]+)" defer><\/script>/g)].map(m => m[1]);
+const lireProg = src => fs.readFileSync(path.join(SITE, src), "utf8");
+const enLigne = h => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const script = h => enLigne(h).join("\n") + "\n" + fichiersProg(h).filter(f => f.startsWith("/prog/app-")).map(lireProg).join("\n");
 const bloc = h => JSON.parse(h.match(/<script type="application\/json" id="langue">([\s\S]*?)<\/script>/)[1]);
 const TON = JSON.parse(fs.readFileSync(path.join(SRC, "ton_en.json"), "utf8"));
 const LEGAL = JSON.parse(fs.readFileSync(path.join(SRC, "legal_en.json"), "utf8"));
@@ -27,10 +40,17 @@ const LEGAL = JSON.parse(fs.readFileSync(path.join(SRC, "legal_en.json"), "utf8"
 (async () => {
   console.log("--- Le poids ---");
   const en = page("en"), sEn = script(en);
-  /* Meme plafond que le garde-fou de check_sante_du_site : un seul seuil a
-     suivre. Le script fait 560 130 caracteres le 2026-11-23 (605 510 avant). */
-  T("le script principal fait moins de 600 000 caracteres (605 510 avant l'allegement)", sEn.length < 600000, sEn.length);
-  T("le meme script dans les dix langues", CODES.every(l => script(page(l)) === sEn));
+  /* Memes plafonds que check_sante_du_site : un seul jeu de seuils a suivre. */
+  const prog = fichiersProg(en);
+  T("la page charge le programme depuis /prog/ : trois fichiers de fonctions, le demarrage, puis pourquoi et lecons",
+    prog.length === 6 && prog.slice(0, 3).every(f => /\/prog\/app-fonctions-/.test(f)) && /\/prog\/app-demarrage\./.test(prog[3]) && /\/prog\/pourquoi\./.test(prog[4]) && /\/prog\/lecons\./.test(prog[5]), prog.join(" "));
+  for (const f of prog) T("plafond par fichier : " + f + " fait moins de 600 000 caracteres", lireProg(f).length < 600000, lireProg(f).length);
+  for (const l of CODES) T("premier affichage : la page " + l + " fait moins de 500 000 caracteres", page(l).length < 500000, page(l).length);
+  T("le programme n'est plus dans la page : aucun bloc en ligne de plus de 20 000 caracteres", CODES.every(l => enLigne(page(l)).every(x => x.length < 20000)),
+    CODES.map(l => Math.max(...enLigne(page(l)).map(x => x.length))).join(" "));
+  T("les memes fichiers du programme dans les dix langues", CODES.every(l => fichiersProg(page(l)).join() === prog.join()));
+  /* La page anglaise a en plus son court script de renvoi vers la langue retenue. */
+  T("le meme script dans les dix langues", CODES.every(l => script(page(l)) === sEn || sEn.endsWith(script(page(l)))));
   T("les noms de premier niveau sont intacts (setMode, menuStats, statsBilan, cpVue)", ["function setMode(", "function menuStats(", "function statsBilan(", "function cpVue("].every(x => sEn.includes(x)));
   T("les noms locaux sont raccourcis (statsBilan n'a plus ses parametres v, n, d en clair)", /function statsBilan\(\w,\w,\w\)\{/.test(sEn) && !/function goToSection\(id\)/.test(sEn), (sEn.match(/function statsBilan\([^)]*\)/) || [""])[0]);
 

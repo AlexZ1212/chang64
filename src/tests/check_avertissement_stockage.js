@@ -12,7 +12,7 @@
    ne se declenche pas quand tout va bien. */
 const SITE = require("path").join(__dirname, "..", "site");
 const fs=require("fs"),jd=require("jsdom");
-const html=fs.readFileSync(""+SITE+"/index.html","utf8");
+const html=require("./outils/page_langue.js").lire(""+SITE+"/index.html");
 let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -21,7 +21,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    langue depuis le 2026-10-25). */
 function ouvrir(localStorageCasse,rep){
   rep=rep||"";
-  const dom=new jd.JSDOM(rep?fs.readFileSync(SITE+"/"+rep+"index.html","utf8"):html,{runScripts:"dangerously",pretendToBeVisual:true,
+  const dom=new jd.JSDOM(rep?require("./outils/page_langue.js").lire(SITE+"/"+rep+"index.html"):html,{runScripts:"dangerously",pretendToBeVisual:true,
     url:"https://chang64.com/"+rep,virtualConsole:new jd.VirtualConsole(),
     beforeParse(w){
       if(!localStorageCasse)return;

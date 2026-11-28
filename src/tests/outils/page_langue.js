@@ -12,14 +12,34 @@
    - fetch : true pour servir site/... aux fetch() de la page (sinon fetch
      reste en attente, comme hors ligne) ;
    - avant(window) : appele avant l'analyse du HTML ;
-   - console : VirtualConsole a utiliser. */
+   - console : VirtualConsole a utiliser.
+
+   Programme hors de la page (2026-11-28) : la page ne porte plus le
+   programme, elle le charge depuis /prog/ (programme_build.js), et jsdom ne
+   charge pas les scripts externes. lire(chemin) rend donc le HTML d'une page
+   du site avec le programme recolle dans son bloc en ligne, comme il l'etait
+   avant ; ouvrir() passe par lui. Sur une page sans programme (ouvertures,
+   glossaire...), lire() rend le fichier tel quel. Les tests qui lisent une
+   page d'accueil pour la donner a jsdom passent par lire(). Ceux qui
+   controlent la page telle qu'elle est servie (CSP, poids) la lisent
+   directement. fichierProg(nom) rend le code d'un fichier de /prog/ par son
+   nom sans empreinte (« lecons », « pourquoi », « app-demarrage »...). */
 const fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "..", "site");
+const { recoller } = require(path.join(__dirname, "..", "..", "programme_build.js"));
+function lire(chemin) {
+  return recoller(fs.readFileSync(chemin, "utf8"), src => fs.readFileSync(path.join(SITE, src), "utf8"));
+}
+function fichierProg(nom) {
+  const f = fs.readdirSync(path.join(SITE, "prog")).find(x => x.startsWith(nom + ".") && x.endsWith(".js"));
+  if (!f) throw new Error("Aucun fichier /prog/" + nom + ".*.js : relancez node build_site.js");
+  return fs.readFileSync(path.join(SITE, "prog", f), "utf8");
+}
 function ouvrir(lang, o) {
   o = o || {};
   const { JSDOM, VirtualConsole } = require("jsdom");
   const rep = lang === "en" ? "" : lang + "/";
-  const html = fs.readFileSync(path.join(SITE, rep, "index.html"), "utf8");
+  const html = lire(path.join(SITE, rep, "index.html"));
   return new Promise(res => {
     const dom = new JSDOM(html, {
       runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/" + rep,
@@ -38,4 +58,4 @@ function ouvrir(lang, o) {
     setTimeout(() => res(dom.window), o.attente == null ? 1500 : o.attente);
   });
 }
-module.exports = { ouvrir, SITE };
+module.exports = { ouvrir, lire, fichierProg, SITE };

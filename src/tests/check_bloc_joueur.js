@@ -20,7 +20,7 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const html = fs.readFileSync(path.join(SITE, "fr", "index.html"), "utf8");
+  const html = require("./outils/page_langue.js").lire(path.join(SITE, "fr", "index.html"));
   const css = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
   const regle = sel => { const i = css.indexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i) + 1); };
 

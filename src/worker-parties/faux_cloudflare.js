@@ -51,7 +51,9 @@ function fauxCloudflare(Classe, env) {
         },
         acceptWebSocket(ws) { o.sockets.push(ws); },
         getWebSockets() { return o.sockets.filter(ws => !ws.ferme); },
-        setWebSocketAutoResponse() {}
+        setWebSocketAutoResponse() {},
+        /* Heure du dernier "ping" d'un fil (notifications) : ici, jamais. */
+        getWebSocketAutoResponseTimestamp() { return null; }
       };
       faux.objets.set(nom, o);
     }

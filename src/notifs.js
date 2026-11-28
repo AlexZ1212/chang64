@@ -1,0 +1,265 @@
+/* chang64 - notifications de la correspondance, cote page (2026-11-28)
+ *
+ * Copyright (C) 2026 AlexZ1212 - GNU GPL v3 ou ulterieure, voir /LICENSE
+ *
+ * Un membre peut demander a etre prevenu sur son appareil quand c'est a lui
+ * de jouer dans une partie par correspondance (rappel avant la fin du delai,
+ * invitation recue, partie finie). Le serveur des parties envoie
+ * (worker-parties/notifs.js), le service worker affiche (sw.js, ecrit par
+ * build_site.js) ; ce fichier-ci ne fait que proposer et abonner l'appareil.
+ *
+ * Decisions d'Alexandre (QCM du 28/11) :
+ * - jamais demande d'office : la fenetre du navigateur ne s'ouvre que si le
+ *   membre touche « Me prevenir » ou l'interrupteur ;
+ * - une carte, une seule fois, apres son coup dans une partie par
+ *   correspondance ; « Non merci » : on ne redemande plus ;
+ * - l'interrupteur reste sous la liste « Tes parties en cours » ;
+ * - sur iPhone sans l'application installee, les notifications n'existent
+ *   pas : on l'explique et on mene au mode d'emploi de l'installation.
+ *
+ * Rien ne s'affiche tant que le serveur n'a pas donne sa cle publique
+ * (notifsCle, appele avec la liste des parties) : sans les notifications en
+ * place cote serveur, la page est exactement celle d'avant.
+ *
+ * Ce que l'appareil retient (localStorage, chang64:notifs) : le choix (oui ou
+ * non), si la carte a deja ete montree, et le pseudo qui a choisi. Un autre
+ * compte sur le meme appareil repart de zero.
+ */
+const NOTIFS_GARDE = "chang64:notifs";
+let notifsServeur = "";       /* la cle publique du site ; vide = pas de notifications */
+let notifsOccupe = false;
+let notifsMessage = "";       /* dit sous l'interrupteur, apres un geste */
+let notifsSuivi = false;      /* l'abonnement a ete remis d'accord avec le serveur */
+
+function notifsPseudo() {
+  try { if (cp && cp.pseudo) return cp.pseudo; } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem("chang64:compte")); return c && typeof c.pseudo === "string" ? c.pseudo : ""; } catch (e) { return ""; }
+}
+/* Le choix fait sur cet appareil par le membre connecte : { v, carte, sync, sig }. */
+function notifsChoix() {
+  try {
+    const o = JSON.parse(localStorage.getItem(NOTIFS_GARDE) || "{}");
+    return o && typeof o === "object" && o.qui === notifsPseudo() ? o : {};
+  } catch (e) { return {}; }
+}
+function notifsGarder(o) {
+  o.qui = notifsPseudo();
+  try { localStorage.setItem(NOTIFS_GARDE, JSON.stringify(o)); } catch (e) {}
+}
+function notifsSait() {
+  try { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; } catch (e) { return false; }
+}
+function notifsIosSansApp() {
+  return typeof appPlateforme === "function" && appPlateforme() === "ios" && !(typeof estDejaInstallee === "function" && estDejaInstallee());
+}
+/* "non" : rien a montrer ; "ios" : expliquer l'installation ; "bloque" : le
+   membre a refuse dans son navigateur ; "pret". */
+function notifsCas() {
+  if (!notifsServeur || !(typeof estMembre === "function" && estMembre())) return "non";
+  if (notifsIosSansApp()) return "ios";
+  if (!notifsSait()) return "non";
+  return Notification.permission === "denied" ? "bloque" : "pret";
+}
+function notifsAllumees() {
+  return notifsCas() === "pret" && Notification.permission === "granted" && notifsChoix().v === "oui";
+}
+
+/* ---------- L'abonnement de l'appareil ---------- */
+function notifsOctets(cle) {
+  const b = atob(cle.replace(/-/g, "+").replace(/_/g, "/")), o = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i);
+  return o;
+}
+function notifsTexte(octets) {
+  let s = "";
+  for (const o of new Uint8Array(octets)) s += String.fromCharCode(o);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+/* Le service worker, ou rien au bout de quatre secondes (il n'y en a pas hors https). */
+function notifsService() {
+  return Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 4000))]);
+}
+/* L'abonnement de cet appareil ; pris avec une autre cle (cle du site
+   changee), il est refait. creer : en prendre un s'il n'y en a pas. */
+async function notifsAbonnement(creer) {
+  const reg = await notifsService();
+  if (!reg || !reg.pushManager) return null;
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && sub.options && sub.options.applicationServerKey && notifsTexte(sub.options.applicationServerKey) !== notifsServeur) {
+    try { await sub.unsubscribe(); } catch (e) {}
+    sub = null;
+  }
+  if (!sub && creer) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: notifsOctets(notifsServeur) });
+  return sub;
+}
+function notifsFuseau() { return -new Date().getTimezoneOffset(); }
+async function notifsEnvoyer(sub) {
+  const j = sub.toJSON ? sub.toJSON() : {};
+  if (!j.endpoint || !j.keys) return false;
+  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau() } });
+  return !!(r && r.ok);
+}
+/* Le membre le demande : c'est ici, et seulement ici, que le navigateur pose
+   sa question. */
+async function notifsActiver() {
+  if (notifsOccupe || notifsCas() !== "pret") return false;
+  notifsOccupe = true; notifsMessage = "";
+  let fait = false;
+  try {
+    let p = Notification.permission;
+    if (p === "default") p = await new Promise(r => { const x = Notification.requestPermission(r); if (x && x.then) x.then(r, () => r("default")); });
+    if (p === "granted") {
+      const sub = await notifsAbonnement(true);
+      if (!sub || !(await notifsEnvoyer(sub))) throw new Error("abonnement");
+      const o = notifsChoix();
+      o.v = "oui"; o.carte = 1;
+      notifsSuivi = true;   /* le serveur vient de le recevoir */
+      notifsGarder(o);
+      fait = true;
+    } else if (p === "denied") { const o = notifsChoix(); o.carte = 1; notifsGarder(o); }
+  } catch (e) { notifsMessage = t("Notifications could not be turned on. Try again later."); }
+  notifsOccupe = false;
+  notifsRendre();
+  return fait;
+}
+async function notifsCouper() {
+  if (notifsOccupe) return;
+  notifsOccupe = true; notifsMessage = "";
+  try {
+    const sub = await notifsAbonnement(false);
+    if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
+  } catch (e) {}
+  const o = notifsChoix();
+  o.v = "non"; o.carte = 1;
+  notifsGarder(o);
+  notifsOccupe = false;
+  notifsRendre();
+}
+/* A chaque visite d'un membre qui a dit oui : l'abonnement existe toujours
+   (sinon il est repris, sans rien demander puisque la permission est donnee)
+   et le serveur le connait avec la bonne langue, la bonne heure et la
+   session en cours (apres une reconnexion, l'ancienne session ne vaut plus :
+   la page ne peut pas le savoir, elle redit donc l'abonnement une fois par
+   chargement). Le serveur n'ecrit que si quelque chose a change. */
+async function notifsSuivre() {
+  if (notifsSuivi || notifsOccupe || !notifsAllumees()) return;
+  notifsSuivi = true;
+  try {
+    const sub = await notifsAbonnement(true);
+    if (!sub) return;
+    await notifsEnvoyer(sub);
+  } catch (e) {}
+}
+
+/* ---------- L'interrupteur, sous la liste des parties ---------- */
+function notifsRendre() {
+  const ligne = $("notifsLigne");
+  if (ligne) {
+    const cas = notifsCas(), parties = typeof corrParties !== "undefined" && corrParties.length > 0;
+    ligne.classList.toggle("hide", cas === "non" || !parties);
+    const b = $("notifsBascule"), note = $("notifsNote"), ios = $("notifsIos");
+    if (b && note && ios) {
+      const on = notifsAllumees();
+      b.classList.toggle("hide", cas === "ios");
+      ios.classList.toggle("hide", cas !== "ios");
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.disabled = notifsOccupe;
+      const tx = $("notifsBasculeTexte"); if (tx) tx.textContent = t("Notify me when it's my turn");
+      if (cas === "ios") { $("notifsIosTexte").textContent = t("On iPhone and iPad, install chang64 to be notified when it's your turn."); $("notifsIosVoir").textContent = t("See how"); }
+      const dit = cas === "bloque" ? t("Notifications are blocked for chang64 in your browser settings.") : notifsMessage || (on ? t("On this device, never between 10 pm and 8 am.") : "");
+      note.textContent = dit;
+      note.classList.toggle("hide", !dit || cas === "ios");
+    }
+  }
+  notifsCarte();
+}
+/* ---------- La carte, une fois, apres son coup ---------- */
+function notifsCarteDue() {
+  try {
+    if (typeof directE === "undefined" || !directE || !directId || !directEstCorr()) return "";
+    const e = directE, trait = e.coups.length % 2 ? "n" : "b";
+    if ((e.phase !== "debut" && e.phase !== "jeu") || trait === e.moi || e.coups.length < (e.moi === "b" ? 1 : 2)) return "";
+    if (notifsChoix().carte || notifsOccupe) return "";
+    const cas = notifsCas();
+    if (cas === "ios") return "ios";
+    return cas === "pret" && Notification.permission === "default" ? "pret" : "";
+  } catch (x) { return ""; }
+}
+function notifsCarte() {
+  const c = $("notifsCarte"); if (!c) return;
+  const due = notifsCarteDue();
+  /* Une seule fois : la carte vue puis laissee sans reponse (le membre a
+     quitte la partie) ne revient pas ; l'interrupteur reste dans la liste. */
+  if (!due && c.dataset.cas && !(typeof directId !== "undefined" && directId)) { const o = notifsChoix(); if (!o.carte) { o.carte = 1; notifsGarder(o); } }
+  if (c.dataset.cas === due) return;
+  c.dataset.cas = due;
+  c.classList.toggle("hide", !due);
+  if (!due) { c.textContent = ""; return; }
+  poserHtml(c, "<b>" + echapper(t(due === "ios" ? "On iPhone and iPad, install chang64 to be notified when it's your turn." : "Do you want to be notified when it's your turn?")) + "</b>" +
+    (due === "ios" ? "" : "<span>" + echapper(t("On this device, never between 10 pm and 8 am.")) + "</span>") +
+    '<span class="notifs-boutons"><button type="button" class="btn primary" data-notifs="' + (due === "ios" ? "voir" : "oui") + '">' + echapper(t(due === "ios" ? "See how" : "Notify me")) +
+    '</button><button type="button" class="btn" data-notifs="non">' + echapper(t("No thanks")) + "</button></span>");
+}
+function notifsInstaller() {
+  if (typeof menuOuvrir === "function" && typeof menuVue === "function") { menuOuvrir(); menuVue("app"); }
+}
+
+/* ---------- Appels venus du reste de la page ---------- */
+/* Avec la liste des parties : la cle publique du site (ou rien). */
+function notifsCle(cle) {
+  const v = typeof cle === "string" && /^[A-Za-z0-9_-]{80,100}$/.test(cle) ? cle : "";
+  if (v === notifsServeur) { if (v) notifsSuivre(); return; }
+  notifsServeur = v;
+  notifsRendre();
+  if (v) notifsSuivre();
+}
+/* Un etat de partie vient d'arriver a l'ecran : la carte suit, et les
+   notifications de cette partie encore affichees sur l'appareil s'effacent. */
+function notifsPartie(e) {
+  notifsCarte();
+  try {
+    if (!e || !e.id || !notifsSait() || Notification.permission !== "granted") return;
+    notifsService().then(reg => reg && reg.getNotifications ? reg.getNotifications({ tag: "c64-" + e.id }) : []).then(l => { for (const n of l || []) n.close(); }).catch(() => {});
+  } catch (x) {}
+}
+/* Un toucher sur une notification, page deja ouverte (message du service worker). */
+function notifsToucher(d) {
+  if (!d || d.c64 !== "notif") return;
+  try {
+    if (typeof corrEnPartie === "function" && corrEnPartie()) { if (typeof corrActualiser === "function") corrActualiser(); return; }
+    if (typeof d.id === "string" && /^[a-z2-9]{12}$/.test(d.id) && d.g !== "invite" && typeof corrOuvrir === "function") corrOuvrir(d.id);
+    else { setMode("jouer"); if (typeof corrActualiser === "function") corrActualiser(); if (typeof goTop === "function") goTop(); }
+  } catch (x) {}
+}
+
+if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElementById("notifsLigne")) {
+  $("notifsBascule").addEventListener("click", () => {
+    if (notifsCas() === "bloque") { notifsRendre(); return; }
+    if (notifsAllumees()) notifsCouper(); else notifsActiver();
+  });
+  $("notifsIosVoir").addEventListener("click", notifsInstaller);
+  if ($("notifsCarte")) $("notifsCarte").addEventListener("click", e => {
+    const b = e.target.closest("button[data-notifs]"); if (!b) return;
+    const quoi = b.dataset.notifs;
+    if (quoi === "oui") { notifsActiver(); return; }
+    const o = notifsChoix();
+    o.carte = 1; if (quoi === "non") o.v = "non";
+    notifsGarder(o);
+    notifsCarte();
+    if (quoi === "voir") notifsInstaller();
+  });
+  try { if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => notifsToucher(e.data)); } catch (e) {}
+  /* La page se cache ou revient : le serveur le sait, pour prevenir celui
+     qui a laisse la partie ouverte derriere une autre application. */
+  document.addEventListener("visibilitychange", () => {
+    try { if (directF && directF.loin) directF.loin(document.hidden); } catch (e) {}
+  });
+  /* Notification touchee, application fermee : elle s'ouvre sur #parties. */
+  const versParties = () => {
+    if (location.hash !== "#parties") return;
+    try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    setMode("jouer"); if (typeof goTop === "function") goTop();
+  };
+  if (document.readyState === "complete") setTimeout(versParties, 0);
+  else window.addEventListener("load", () => setTimeout(versParties, 0));
+}

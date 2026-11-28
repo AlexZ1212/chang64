@@ -51,13 +51,24 @@
  *   alarme qui sonne trop tot se repose toute seule. Une partie coute ainsi
  *   une ligne par coup et une poignee d'alarmes, au lieu de deux par coup.
  *
+ * Notifications (2026-11-28, notifs.js) : un membre peut demander a etre
+ * prevenu sur son appareil quand c'est a lui de jouer par correspondance.
+ *   POST /api/partie/notifs {abonner: {...}} ou {retirer: adresse}
+ *   GET  /api/partie/invitations rend aussi push: la cle publique du site,
+ *        quand les notifications sont en place (sinon le champ manque et la
+ *        page ne propose rien).
+ *   L'objet envoie « a toi de jouer » et « partie terminee » (avis), le
+ *   balayage de chaque heure les rappels et ce qui a attendu la fin de la nuit.
+ *
  * Messages recus (JSON) : {t:"coup", c:"e2e4"} {t:"abandon"} {t:"nulle"}
- *   {t:"nulle-non"} {t:"revanche"} ; le texte "ping" recoit "pong" sans
+ *   {t:"nulle-non"} {t:"revanche"} {t:"loin"} {t:"la"} (la page est cachee, ou
+ *   revenue : sert seulement a savoir s'il faut prevenir) ; le texte "ping" recoit "pong" sans
  *   reveiller l'objet.
  * Message envoye : {t:"etat", ...} a chaque changement (voir vue()), ou
  *   {t:"erreur", e:"limite"|"coup"}.
  */
 import moteur from "../engine.js";
+import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -148,7 +159,7 @@ async function sessionLire(request, env, now) {
   const m = (request.headers.get("Cookie") || "").match(new RegExp("(?:^|;\\s*)" + COOKIE + "=([A-Za-z0-9_-]{43})(?:;|$)"));
   if (!m) return null;
   const c = await env.DB.prepare(
-    "SELECT c.id, c.pseudo, j.vu AS jvu FROM jetons j JOIN comptes c ON c.id = j.compte_id WHERE j.hash = ?1"
+    "SELECT c.id, c.pseudo, j.vu AS jvu, j.hash AS jeton FROM jetons j JOIN comptes c ON c.id = j.compte_id WHERE j.hash = ?1"
   ).bind(await sha256(m[1])).first();
   return c && c.jvu >= now - DUREE_JETON ? c : null;
 }
@@ -272,7 +283,9 @@ async function balayer(env, now) {
 }
 
 /* ---------- Entree du Worker ---------- */
-async function repondre(request, env) {
+async function repondre(request, env, ctx) {
+  /* Un avis part sans retenir la reponse (waitUntil) ; sans lui (essais), on l'attend. */
+  const apres = p => (ctx && typeof ctx.waitUntil === "function" ? ctx.waitUntil(p) : p);
   const url = new URL(request.url);
   const route = url.pathname.replace(/^\/api\/partie\/?/, "").replace(/\/$/, "");
   if (!env.DB || !env.PARTIES) return erreur("indisponible", 503);
@@ -338,6 +351,18 @@ async function repondre(request, env) {
     if (!r.ok) {
       if (corr(d.cad)) { try { await env.DB.prepare("DELETE FROM correspondances WHERE partie = ?1").bind(id).run(); } catch (e) {} }
       return erreur("indisponible", 503);
+    }
+    /* Invitation par correspondance : l'invite est prevenu sur ses appareils,
+       une fois toutes les trois heures au plus pour un meme membre qui invite
+       (retirer puis renvoyer une invitation ne fait pas sonner en boucle). */
+    if (adv && corr(d.cad)) {
+      await apres((async () => {
+        try {
+          if (!(await cleSiPret(env, now))) return;
+          if ((await objet("membre-" + s.id).fetch("https://partie/avis-invite?a=" + adv.id)).status !== 204) return;
+          await prevenir(env, adv.id, "invite", { adv: s.pseudo, cad: d.cad, partie: id, ech: now + CORR_ATTENTE }, now);
+        } catch (e) {}
+      })());
     }
     return json(adv ? { id, adv: adv.pseudo } : { id });
   }
@@ -431,7 +456,22 @@ async function repondre(request, env) {
     liste = liste.map(x => ({ id: x.id, p: x.p, cad: x.cad % 16, coul: x.cad >= 32 ? "n" : x.cad >= 16 ? "b" : null, cree: x.cree }));
     /* Dans la meme reponse, pour ne pas doubler les requetes de la page : les
        parties par correspondance du membre (liste et pastille « a toi »). */
-    return json({ liste, corr: await corrListe(env, s.id, now, objet) });
+    const rep = { liste, corr: await corrListe(env, s.id, now, objet) };
+    /* Notifications en place : la cle publique du site, pour l'interrupteur. */
+    const cle = await cleSiPret(env, now);
+    if (cle) rep.push = cle;
+    return json(rep);
+  }
+
+  /* Notifications : cet appareil s'abonne, ou se retire (notifs.js). */
+  if (m === "POST" && route === "notifs") {
+    if (!memeOrigine(request)) return erreur("origine", 403);
+    const s = await sessionLire(request, env, now);
+    if (!s) return erreur("session", 401);
+    let d = null;
+    try { d = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) {}
+    const r = await notifsEcrire(env, s, d, now);
+    return r.ok ? json({ ok: true }) : erreur(r.erreur, r.statut);
   }
 
   /* Correspondance : l'invite accepte. Il s'assoit sans ouvrir de fil, la
@@ -495,8 +535,8 @@ async function repondre(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    try { return await repondre(request, env); }
+  async fetch(request, env, ctx) {
+    try { return await repondre(request, env, ctx); }
     catch (e) {
       /* Limite du jour atteinte, ou panne : la partie en direct s'arrete, le
          reste du site (pages statiques, compte) n'en depend pas. */
@@ -507,6 +547,15 @@ export default {
   async scheduled(evenement, env) {
     let traitees = 0;
     try { traitees = await balayer(env, Date.now()); } catch (e) {}
+    /* Notifications (2026-11-28) : les rappels et les avis qui ont attendu la
+       fin de la nuit, pour ce qui est tombe depuis le passage precedent
+       (lu AVANT que le temoin ci-dessous soit reecrit ; une heure sinon). */
+    try {
+      const now = Date.now();
+      let dernier = now - HEURE;
+      try { const l = await env.DB.prepare("SELECT dernier FROM balayages WHERE id = 1").first(); if (l && l.dernier > 0) dernier = l.dernier; } catch (e) {}
+      await rattraper(env, dernier, now);
+    } catch (e) {}
     /* Temoin (2026-11-22) : l'heure du dernier passage, dans la table
        balayages (une seule ligne). Cloudflare n'affichait aucune execution du
        declencheur : c'est le moyen de savoir s'il tourne. Rien de personnel.
@@ -602,6 +651,48 @@ export class Partie {
       if (c) v |= c === "b" ? 1 : 2;
     }
     return v;
+  }
+  /* Qui regarde vraiment la partie, pour ne pas le deranger par une
+     notification : comme presents(), sans les pages cachees (message "loin")
+     ni les fils qui ne donnent plus signe de vie (une page envoie "ping"
+     toutes les 25 secondes ; un telephone verrouille se tait). */
+  attentifs(now) {
+    let v = 0;
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws === this.sortant || ws.readyState > 1) continue;
+      const a = ws.deserializeAttachment() || {};
+      if (a.loin) continue;
+      if (a.t) {
+        let signe = a.t;
+        try { const d = this.ctx.getWebSocketAutoResponseTimestamp && this.ctx.getWebSocketAutoResponseTimestamp(ws); if (d && +d > signe) signe = +d; } catch (e) {}
+        if (now - signe > 150e3) continue;
+      }
+      const c = this.couleur(a.j);
+      if (c) v |= c === "b" ? 1 : 2;
+    }
+    return v;
+  }
+  /* Notifications de la correspondance (notifs.js). genre : "tour" (un coup
+     vient d'etre joue), "debut" (l'adversaire vient de s'asseoir), "fin".
+     acteur : la couleur de celui qui vient d'agir, jamais prevenu. On ne
+     previent pas non plus celui qui a la partie sous les yeux. Jamais
+     d'erreur vers la partie ; l'envoi ne retient pas la reponse au joueur. */
+  avis(genre, now, acteur) {
+    const p = this.p, env = this.env;
+    if (!p || !env || !env.DB || !corr(p.cad)) return;
+    const enJeu = p.phase === "debut" || p.phase === "jeu";
+    if (genre === "fin" ? p.phase !== "fin" || p.fin.m === "refusee" : !enJeu) return;
+    const vus = this.attentifs(now), ech = this.echeance();
+    const taches = [];
+    for (const c of genre === "fin" ? ["b", "n"] : [this.trait()]) {
+      const moi = p.j[c], lui = p.j[autre(c)];
+      if (c === acteur || !moi || !moi.id || !lui || !lui.p || (vus & (c === "b" ? 1 : 2))) continue;
+      taches.push(prevenir(env, moi.id, genre, { adv: lui.p, cad: p.cad, partie: p.id, ech: genre === "fin" ? 0 : ech }, now));
+    }
+    if (!taches.length) return;
+    const tout = Promise.all(taches).catch(() => {});
+    if (typeof this.ctx.waitUntil === "function") { try { this.ctx.waitUntil(tout); return; } catch (e) {} }
+    return tout;
   }
   /* Correspondance : la ligne de l'annuaire suit la partie (qui joue, a qui le
      tour, jusqu'a quand, resultat, qui a vu la fin). Ecrite seulement quand
@@ -813,6 +904,18 @@ export class Partie {
       return new Response(null, { status: 204 });
     }
 
+    /* Objet d'un membre : une invitation par correspondance vers un meme
+       membre ne le fait prevenir qu'une fois toutes les trois heures. */
+    if (url.pathname === "/avis-invite") {
+      const a = String(+url.searchParams.get("a") || 0);
+      const vus = (await this.ctx.storage.get("ai")) || {};
+      for (const k of Object.keys(vus)) if (vus[k] < now - 3 * HEURE) delete vus[k];
+      if (vus[a]) return new Response(null, { status: 429 });
+      vus[a] = now;
+      await this.ctx.storage.put("ai", vus);
+      return new Response(null, { status: 204 });
+    }
+
     if (url.pathname === "/quota") {
       const q = ((await this.ctx.storage.get("q")) || []).filter(x => x > now - HEURE);
       if (q.length >= CREATIONS_PAR_HEURE) return new Response(null, { status: 429 });
@@ -844,6 +947,7 @@ export class Partie {
         await this.asseoir(d.j, d.p, now);
         this.diffuser(now);
         await this.suivre();
+        await this.avis("debut", now, this.couleur(d.j));
       }
       return new Response(null, { status: 204 });
     }
@@ -897,14 +1001,15 @@ export class Partie {
       if (!p) return new Response(null, { status: 404 });
       const j = +request.headers.get("X-Joueur"), pseudo = decodeURIComponent(request.headers.get("X-Pseudo") || "");
       let change = false;   /* l'annuaire de la correspondance est a mettre a jour */
+      let assis = false;    /* il vient de s'asseoir : la partie commence */
       if (!this.couleur(j)) {
         if (p.phase !== "attente" || (p.pour && p.pour !== j)) return new Response(null, { status: 403 });
         await this.asseoir(j, pseudo, now);
-        change = true;
+        change = true; assis = true;
       }
       const paire = new WebSocketPair();
       this.ctx.acceptWebSocket(paire[1]);
-      paire[1].serializeAttachment({ j });
+      paire[1].serializeAttachment({ j, t: now });
       /* Correspondance : ouvrir une partie finie, c'est en avoir vu la fin. */
       if (corr(p.cad) && p.phase === "fin") {
         const bit = this.couleur(j) === "b" ? 1 : 2;
@@ -912,6 +1017,7 @@ export class Partie {
       }
       if (change) await this.suivre(true);
       this.diffuser(now);
+      if (assis) await this.avis("debut", now, this.couleur(j));
       return new Response(null, { status: 101, webSocket: paire[0] });
     }
     return new Response(null, { status: 404 });
@@ -927,6 +1033,14 @@ export class Partie {
       if (!p || !d) return;
       const moi = this.couleur((ws.deserializeAttachment() || {}).j);
       if (!moi) return;
+      /* La page se cache ou revient : note sur le fil, rien d'autre (aucune
+         ecriture, personne n'est prevenu de quoi que ce soit). */
+      if (d.t === "loin" || d.t === "la") {
+        const a = ws.deserializeAttachment() || {};
+        a.loin = d.t === "loin"; a.t = now;
+        ws.serializeAttachment(a);
+        return;
+      }
       const enCours = p.phase === "debut" || p.phase === "jeu";
 
       if (d.t === "coup") {
@@ -982,6 +1096,8 @@ export class Partie {
       this.diffuser(now);
       await this.suivre();
       await this.compter();
+      if (p.phase === "fin") { if (enCours) await this.avis("fin", now, moi); }
+      else if (d.t === "coup") await this.avis("tour", now, moi);
     } catch (e) {
       /* Ecriture refusee (limite du jour) : l'etat en memoire n'est plus sur. */
       this.p = undefined; this.jeu = null;
@@ -1003,6 +1119,7 @@ export class Partie {
     this.diffuser(now);
     await this.suivre();
     await this.compter();
+    await this.avis("fin", now, null);
   }
 
   async alarm() {

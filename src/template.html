@@ -1213,6 +1213,18 @@ div.corr-item:hover{border-color:var(--rule)}
 .history-item .meta .corr-urgent{color:var(--brick)}
 .corr-boutons{display:flex;gap:6px;flex:none;margin-left:auto}
 .corr-boutons .btn{padding:8px 12px;min-height:44px;white-space:nowrap}
+/* Notifications de la correspondance (2026-11-28, notifs.js). */
+.notifs-ligne{margin-top:8px}
+.notifs-ligne.hide,.notifs-ligne .hide,.notifs-carte.hide{display:none}
+.notifs-ligne .adapte{margin-top:0}
+.notifs-ligne .note{margin:2px 4px 0 52px}
+.notifs-ios{margin:0;padding:6px 4px;font-size:13px;color:var(--sage);line-height:1.5}
+.notifs-ios .linkbtn{font-size:13px;color:var(--brass);min-height:44px;padding:6px 4px}
+.notifs-carte{margin-top:12px;padding:12px;background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);display:flex;flex-direction:column;gap:4px}
+.notifs-carte b{font-size:14px;font-weight:600;line-height:1.4}
+.notifs-carte>span{font-size:12.5px;color:var(--sage);line-height:1.5}
+.notifs-carte .notifs-boutons{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.notifs-carte .btn{min-height:44px}
 .corr-fleche{color:var(--sage);flex:none}
 /* Coups prepares a l'avance et fleches (2026-11-21, premove.js). Les cases
    d'un coup prepare sont teintees en bleu, pour ne se confondre ni avec le
@@ -4316,6 +4328,8 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <input class="linkbox" id="directAdresse" readonly aria-label="Game link">
             <div class="shareRow" id="directPartage"></div>
           </div>
+          <!-- Notifications : proposee une fois, apres un coup par correspondance (notifs.js). -->
+          <div class="notifs-carte hide" id="notifsCarte" role="group"></div>
           <div class="btnrow" style="margin-top:10px">
             <button class="btn hide" id="btnDirectNulle">Offer a draw</button>
             <button class="btn primary hide" id="btnDirectAccepter">Accept the draw</button>
@@ -4424,6 +4438,13 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <div class="eyebrow">Your games in progress</div>
       <div class="status hide" id="corrMessage" role="status"></div>
       <div id="corrListe"></div>
+      <!-- Notifications (2026-11-28, notifs.js) : visible seulement quand le
+           serveur les propose et que le membre a une partie par correspondance. -->
+      <div class="notifs-ligne hide" id="notifsLigne">
+        <button type="button" class="adapte" id="notifsBascule" role="switch" aria-checked="false" aria-describedby="notifsNote"><span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte" id="notifsBasculeTexte"></span></button>
+        <p class="notifs-ios hide" id="notifsIos"><span id="notifsIosTexte"></span> <button type="button" class="linkbtn" id="notifsIosVoir"></button></p>
+        <p class="note hide" id="notifsNote" role="status"></p>
+      </div>
     </div>
     <div class="jouer-cartes">
       <button type="button" class="jouer-carte" id="jouerOrdi">

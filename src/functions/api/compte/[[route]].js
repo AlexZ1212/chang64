@@ -519,6 +519,8 @@ async function nettoyer(env, now) {
   try { await env.DB.prepare("DELETE FROM demandes_amis WHERE cree < ?1 OR de NOT IN (SELECT id FROM comptes) OR a NOT IN (SELECT id FROM comptes)").bind(now - 60 * JOUR).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM stats WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
+  /* Notifications (2026-11-28) : les abonnements d'un compte disparu, ou d'une session qui n'existe plus. */
+  try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id NOT IN (SELECT id FROM comptes) OR jeton NOT IN (SELECT hash FROM jetons)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM creations WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM essais WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM pseudos_quittes WHERE jusqu < ?1").bind(now).run(); } catch (e) {}
@@ -744,6 +746,10 @@ async function rExporter(s, env) {
   try { amis = (await env.DB.prepare("SELECT c.pseudo AS p FROM amis a JOIN comptes c ON c.id = a.ami_id WHERE a.compte_id = ?1 ORDER BY a.cree DESC").bind(s.id).all()).results || []; } catch (e) {}
   let ligue = null;
   try { ligue = await env.DB.prepare("SELECT sem, ligue, points, mouv FROM ligues WHERE compte_id = ?1").bind(s.id).first(); } catch (e) {}
+  /* Notifications (2026-11-28) : ce qui est garde pour chaque appareil
+     abonne, sans les deux cles de chiffrement (elles ne disent rien de lui). */
+  let notifs = [];
+  try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; } catch (e) {}
   const export_ = {
     site: "chang64.com",
     a_propos: "Tout ce que chang64 garde sur ce compte. Le code et le code de secours ne sont gardes que sous forme d'empreintes, illisibles : ils ne figurent pas ici. Aucune adresse IP, aucun e-mail, aucun nom n'est enregistre.",
@@ -765,6 +771,7 @@ async function rExporter(s, env) {
     version: l.version,
     ligue: ligue ? { semaine: ligue.sem, ligue: ["Pion", "Cavalier", "Fou", "Tour", "Dame"][ligue.ligue] || "Pion", exercices_de_la_semaine: ligue.points, dernier_mouvement: ligue.mouv } : null,
     autres_compteurs: await statsLire(env, s.id),
+    notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau })),
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
     reponses_aux_enquetes: enquetes.map(x => ({ le: new Date(x.cree).toISOString(), question: x.question, note: x.note, commentaire: x.commentaire, langue: x.langue })),
@@ -792,6 +799,8 @@ async function effacer(env, id, now) {
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM invitations WHERE de = ?1 OR a = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM stats WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
+  /* Notifications (2026-11-28) : plus aucun appareil n'est prevenu. */
+  try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   /* Parties par correspondance (2026-11-21) : invitations, recherches et
      parties finies partent tout de suite. Une partie en cours reste le temps
      que l'adversaire revienne : le serveur des parties la lui donne gagnee,

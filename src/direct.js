@@ -101,13 +101,15 @@ async function directInvitations() {
     const d = r.ok ? await r.json().catch(() => null) : null;
     const liste = d && Array.isArray(d.liste) ? d.liste : [];
     if (d && Array.isArray(d.corr)) liste.corr = d.corr;
+    /* Notifications (2026-11-28) : la cle publique du site, quand elles sont en place. */
+    if (d && Array.isArray(d.corr)) liste.push_cle = typeof d.push === "string" ? d.push : "";
     return liste;
   } catch (e) { return []; }
 }
 /* Invitations du direct ET parties par correspondance, en une seule requete. */
 async function directNouvelles() {
   const liste = await directInvitations();
-  return { liste, corr: liste && liste.corr || [], ok: !!(liste && liste.corr) };
+  return { liste, corr: liste && liste.corr || [], ok: !!(liste && liste.corr), push: liste && liste.push_cle || "" };
 }
 async function directPoster(route, corps) {
   try {
@@ -142,6 +144,8 @@ function directOuvrir(id, sur) {
     moi.onopen = () => {
       fil.ouvert = true;
       battement = setInterval(() => { try { moi.send("ping"); } catch (e) {} }, 25000);
+      /* Fil rouvert derriere une page cachee : le serveur le sait (notifications). */
+      try { if (typeof document !== "undefined" && document.hidden) moi.send(JSON.stringify({ t: "loin" })); } catch (e) {}
       if (battement.unref) battement.unref();
     };
     moi.onmessage = m => {
@@ -177,6 +181,8 @@ function directOuvrir(id, sur) {
   fil.nulle = () => envoyer({ t: "nulle" });
   fil.nulleNon = () => envoyer({ t: "nulle-non" });
   fil.revanche = () => envoyer({ t: "revanche" });
+  /* La page se cache (vrai) ou revient (faux) : sert aux notifications. */
+  fil.loin = cachee => envoyer({ t: cachee ? "loin" : "la" });
   fil.fermer = () => {
     voulu = false;
     clearTimeout(minuteur); clearInterval(battement);

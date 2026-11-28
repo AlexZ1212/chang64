@@ -2,6 +2,49 @@
  {
   "d": "2026-11-28",
   "en": [
+   "Know when it's your move",
+   "In a correspondence game, chang64 can now notify you on your phone or computer: when your opponent has moved, before your time runs out, when a member invites you and when a game ends. Never between 10 pm and 8 am. Turn it on under Play, below your games in progress. On iPhone and iPad, install the app first."
+  ],
+  "fr": [
+   "Sois prévenu quand c'est à toi",
+   "Dans une partie par correspondance, chang64 peut maintenant te prévenir sur ton téléphone ou ton ordinateur : quand ton adversaire a joué, avant la fin de ton délai, quand un membre t'invite et quand une partie se termine. Jamais entre 22 h et 8 h. Ça s'allume dans Jouer, sous tes parties en cours. Sur iPhone et iPad, installe d'abord l'application."
+  ],
+  "es": [
+   "Entérate cuando te toque",
+   "En una partida por correspondencia, chang64 ya puede avisarte en tu teléfono o tu ordenador: cuando tu rival ha jugado, antes de que se acabe tu plazo, cuando un miembro te invita y cuando termina una partida. Nunca entre las 22 h y las 8 h. Se activa en Jugar, debajo de tus partidas en curso. En iPhone y iPad, instala primero la aplicación."
+  ],
+  "pt": [
+   "Saiba quando é a sua vez",
+   "Em uma partida por correspondência, o chang64 agora pode avisar você no celular ou no computador: quando o adversário jogou, antes de o seu prazo acabar, quando um membro convida você e quando uma partida termina. Nunca entre 22h e 8h. Ative em Jogar, abaixo das suas partidas em andamento. No iPhone e no iPad, instale primeiro o aplicativo."
+  ],
+  "de": [
+   "Erfahre, wann du am Zug bist",
+   "In einer Fernpartie kann chang64 dich jetzt auf dem Handy oder am Computer benachrichtigen: wenn dein Gegner gezogen hat, bevor deine Frist abläuft, wenn dich ein Mitglied einlädt und wenn eine Partie endet. Nie zwischen 22 und 8 Uhr. Einschalten kannst du es unter Spielen, unter deinen laufenden Partien. Auf iPhone und iPad zuerst die App installieren."
+  ],
+  "ru": [
+   "Узнавай, когда твой ход",
+   "В партии по переписке chang64 теперь может прислать уведомление на телефон или компьютер: когда соперник сделал ход, когда твоё время подходит к концу, когда тебя приглашают и когда партия закончилась. Никогда с 22:00 до 8:00. Включается в разделе «Играть», под текущими партиями. На iPhone и iPad сначала установи приложение."
+  ],
+  "it": [
+   "Scopri quando tocca a te",
+   "In una partita per corrispondenza, chang64 ora può avvisarti sul telefono o sul computer: quando l'avversario ha mosso, prima che scada il tuo tempo, quando un membro ti invita e quando una partita finisce. Mai tra le 22 e le 8. Si attiva in Gioca, sotto le tue partite in corso. Su iPhone e iPad, installa prima l'app."
+  ],
+  "tr": [
+   "Sıran gelince haberin olsun",
+   "Yazışmalı bir oyunda chang64 artık sana telefonunda veya bilgisayarında haber verebilir: rakibin hamlesini yaptığında, süren bitmeden önce, bir üye seni davet ettiğinde ve bir oyun bittiğinde. 22.00 ile 08.00 arasında asla. Oyna bölümünde, devam eden oyunlarının altından açılır. iPhone ve iPad'de önce uygulamayı yükle."
+  ],
+  "pl": [
+   "Wiedz, kiedy jest twój ruch",
+   "W partii korespondencyjnej chang64 może teraz powiadomić cię na telefonie lub komputerze: gdy przeciwnik wykona ruch, zanim skończy się twój czas, gdy zaprosi cię inny członek i gdy partia się zakończy. Nigdy między 22 a 8. Włączysz to w zakładce Graj, pod trwającymi partiami. Na iPhonie i iPadzie najpierw zainstaluj aplikację."
+  ],
+  "id": [
+   "Tahu kapan giliranmu",
+   "Dalam permainan korespondensi, chang64 kini bisa memberi tahu kamu di ponsel atau komputer: saat lawanmu sudah melangkah, sebelum waktumu habis, saat ada anggota yang mengundangmu, dan saat permainan selesai. Tidak pernah antara pukul 22.00 dan 08.00. Aktifkan di Main, di bawah permainanmu yang sedang berjalan. Di iPhone dan iPad, pasang aplikasinya dulu."
+  ]
+ },
+ {
+  "d": "2026-11-28",
+  "en": [
    "A private profile stays private",
    "Making a private profile public again now takes the account code. A child cannot open it alone: the adult who chose the code decides. Turning the private profile on still takes one tap, in Menu, My account."
   ],

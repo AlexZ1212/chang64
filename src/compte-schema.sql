@@ -399,3 +399,31 @@ CREATE TABLE IF NOT EXISTS signalements (
   n INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (exo, raison, jour)
 );
+
+-- Notifications de la correspondance (2026-11-28, SQL a montrer a Alexandre
+-- avant toute execution en production) : les appareils qu'un membre a
+-- choisi de faire prevenir quand c'est a lui de jouer. Ecrite par le Worker
+-- des parties (worker-parties/notifs.js). Une ligne par appareil, cinq au
+-- plus par membre. Elle part quand le membre eteint l'interrupteur, quand le
+-- service de notification dit que l'abonnement n'existe plus, quand la
+-- session de l'appareil se termine, et avec le compte. Aucun texte libre.
+-- Sans cette table (ou sans les cles VAPID du Worker), il n'y a simplement
+-- pas de notifications.
+CREATE TABLE IF NOT EXISTS abonnements (
+  -- Adresse donnee par le navigateur, chez son service de notification
+  -- (Google, Apple, Mozilla ou Microsoft). C'est la qu'on ecrit.
+  endpoint TEXT PRIMARY KEY,
+  compte_id INTEGER NOT NULL,
+  -- Empreinte de la session de l'appareil (jetons.hash) : l'abonnement ne
+  -- vaut que tant que cette session existe.
+  jeton TEXT NOT NULL,
+  -- Les deux cles de l'appareil, pour chiffrer le message : seul lui peut le lire.
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  -- Langue des messages, et decalage de l'appareil avec l'heure universelle
+  -- en minutes (pour le silence de 22 h a 8 h).
+  langue TEXT NOT NULL DEFAULT 'en',
+  fuseau INTEGER NOT NULL DEFAULT 0,
+  cree INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS abonnements_compte ON abonnements (compte_id);

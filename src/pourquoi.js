@@ -80,7 +80,8 @@
      Et ce gain doit TENIR (le controle du 28/11 a montre des suites ou la
      piece etait reprise un peu plus loin) :
      - si c'est a l'adversaire de jouer, aucune de ses prises ne ramene
-       l'avance sous deux points ;
+       l'avance sous deux points ; si c'est a ce camp de jouer, aucune prise
+       que l'adversaire MENACE (le trait lui etant rendu) non plus ;
      - dans tout le reste de la suite du moteur, l'avance ne redescend
        jamais sous deux points (releve aux moments ou le coup suivant n'est
        pas une prise, et au bout), et personne ne fait de dame.
@@ -109,6 +110,19 @@
         }
         if (!calme) continue;
         if (k % 2 === 0 && g.moves().some(x => x.captured && net - VAL[typ(x.captured)] < 2)) continue;
+        if (k % 2 === 1) {
+          /* C'est a ce camp de jouer, mais l'adversaire vient peut-etre
+             d'attaquer la piece qui a pris (controle du 28/11 : Fxf6 c6, et
+             la dame reprend en f6 au coup suivant). Le trait rendu a
+             l'adversaire, aucune prise ne doit ramener l'avance sous deux
+             points. En echec, on ne dit rien. */
+          if (g.inCheck()) continue;
+          const f = g.fen().split(" ");
+          f[1] = f[1] === "w" ? "b" : "w"; f[3] = "-";
+          let h = null;
+          try { h = new g.constructor(f.join(" ")); } catch (x) { h = null; }
+          if (!h || h.moves().some(x => x.captured && net - VAL[typ(x.captured)] < 2)) continue;
+        }
         /* Le reste de la suite. */
         let tient = true;
         for (let j = k + 1; j < pv.length && j < 16; j++) {

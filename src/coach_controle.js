@@ -197,16 +197,35 @@ async function matEnDeuxPar(S, fen, coups, premier) {
   }
   return true;
 }
-/* Mat force en trois par ce premier coup, et pas plus court (28/11). Ici le
-   temoin est la recherche de Stockfish elle-meme, a profondeur 16 : coach.js
-   essaie toutes les defenses avec les regles du site, Stockfish cherche de
-   son cote. Apres le premier coup, le camp au trait est mat en deux ; avant
-   lui, le mat le plus court est en trois. */
+/* Mat force en trois par ce premier coup, et pas plus court (28/11). Preuve
+   complete, avec les coups legaux de Stockfish (rien de coach.js) :
+   - aucun coup de la position ne mate en un ni ne force le mat en deux ;
+   - apres le premier coup, a CHAQUE defense repond un coup qui mate ou qui
+     force le mat en deux (matEnDeuxPar essaie toutes les defenses).
+   L'evaluation de Stockfish ne sert qu'a essayer d'abord le bon coup.
+   Premiere version, le 28/11 : on demandait a Stockfish s'il annoncait un
+   mat en 3 a profondeur 16. Sur 37 mats en trois, il ne l'a pas annonce une
+   fois (partie 4-148), alors que le mat existait : une recherche a
+   profondeur fixe n'est pas une preuve, dans un sens comme dans l'autre. */
 async function matEnTroisPar(S, fen, coups, premier) {
-  const racine = await S.evaluer(fen, 16, coups);
-  if (racine.mate !== 3) return "Stockfish n'annonce pas un mat en 3 (" + racine.mate + ")";
-  const ap = await S.evaluer(fen, 16, coups.concat([premier]));
-  return ap.mate === -2 ? null : "apres le coup cite, pas de mat en 2 (" + ap.mate + ")";
+  for (const y of await S.legaux(fen, coups)) {
+    if (await estMat(S, fen, coups.concat([y]))) return "il y a un mat en un : " + y;
+    if (await matEnDeuxPar(S, fen, coups, y)) return "il y a un mat en deux : " + y;
+  }
+  const base = coups.concat([premier]), reps = await S.legaux(fen, base);
+  if (!reps.length) return "le coup cite ne laisse aucune reponse";
+  for (const r of reps) {
+    const b2 = base.concat([r]);
+    const ev = await S.evaluer(fen, 12, b2);
+    const cands = [ev.best].concat((await S.legaux(fen, b2)).filter(u => u !== ev.best));
+    let ok = false;
+    for (const y of cands) {
+      if (!y) continue;
+      if (await estMat(S, fen, b2.concat([y])) || await matEnDeuxPar(S, fen, b2, y)) { ok = true; break; }
+    }
+    if (!ok) return "la defense " + r + " tient plus de deux coups";
+  }
+  return null;
 }
 /* Pieces d'un camp dans un FEN, par lettre (sans le roi). */
 function compte(fen, blancs) {
@@ -542,10 +561,38 @@ async function exercices() {
   return faux;
 }
 
+/* ============ 5 ter. Reverifier les journaux (28/11) ============ */
+/* Repasse verifier() sur chaque phrase deja notee dans les journaux, sans
+   rejouer ni reanalyser les parties : utile quand le verificateur change.
+   --cas=mat3 limite aux cas dont le nom commence ainsi. Les journaux sont
+   reecrits avec le nouveau verdict ; l'ancien, s'il differe, est garde dans
+   « fauxAvant ». */
+async function reverifier() {
+  const S = await ouvrirStockfish("reverif"), quel = opt("cas", "");
+  await S.nouvelle();
+  let n = 0, change = 0, faux = 0;
+  for (const f of fs.readdirSync(__dirname).filter(x => /^coach-controle-\d+\.jsonl$/.test(x))) {
+    const lignesJ = fs.readFileSync(path.join(__dirname, f), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l));
+    for (const p of lignesJ) {
+      for (const x of p.fautes.concat(p.compliments)) {
+        if (!x.e || (quel && x.e.cas.indexOf(quel) !== 0)) continue;
+        const v = await verifier(S, x.fen, x.coup, x.e);
+        n++;
+        if ((v || null) !== (x.faux || null)) { change++; x.fauxAvant = x.faux || null; dire("verdict change, partie " + p.id + " pli " + x.pli + " (" + x.e.cas + ") : " + JSON.stringify(x.fauxAvant) + " -> " + JSON.stringify(v)); }
+        x.faux = v;
+        if (v) faux++;
+      }
+    }
+    fs.writeFileSync(path.join(__dirname, f), lignesJ.map(p => JSON.stringify(p)).join("\n") + "\n");
+  }
+  dire(n + " phrases reverifiees, " + change + " verdict(s) change(s), " + faux + " fausse(s)");
+}
+
 /* ============ 6. Lancement ============ */
 module.exports = { verifier, suiteTient, verifierClouage, plateau, attaque, attaquantsDe, ouvrirStockfish, chargerSite, traiter };
 if (require.main === module) {
   if (ARGS.includes("--bilan")) process.exit(bilan() ? 1 : 0);
+  if (ARGS.includes("--reverifier")) { reverifier().then(() => process.exit(0)).catch(e => { dire("ERREUR " + (e && e.stack || e)); process.exit(1); }); return; }
   if (ARGS.includes("--exercices")) { exercices().then(f => process.exit(f ? 1 : 0)).catch(e => { dire("ERREUR " + (e && e.stack || e)); process.exit(1); }); return; }
   if (!ARGS.includes("--jouer")) { dire("voir l'en-tete du fichier pour l'usage"); process.exit(0); }
   (async () => {

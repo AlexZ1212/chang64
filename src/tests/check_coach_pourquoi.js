@@ -55,6 +55,12 @@ console.log("--- La suite qui coute (suite_permise) ---");
   const libre = new Game("4k3/8/8/2n5/8/4B3/8/4K3 w - - 0 1");
   const s = COACH.suite(libre, ["e3c5", "e8d7"], 6);
   T("piece que rien ne peut reprendre : gain d'un cavalier", s && s.net === 3 && s.coups.join() === "e3c5" && s.gagne.n === 1, s);
+  /* Controle du 28/11 : Fxf6 c6, et la dame reprend en f6 au coup suivant.
+     C'est au camp qui a pris de jouer, mais sa piece est menacee. */
+  const menace = new Game("r1b1r1k1/pppp1ppp/4qn2/3NN1B1/4P3/3B4/PPP2PPP/R2Q1RK1 w - - 1 13");
+  T("la piece qui vient de prendre est menacee de reprise : pas un gain", COACH.suite(menace, ["g5f6", "c7c6"], 3) === null && menace.fen() === "r1b1r1k1/pppp1ppp/4qn2/3NN1B1/4P3/3B4/PPP2PPP/R2Q1RK1 w - - 1 13");
+  const dame = COACH.suite(new Game("3qk3/8/8/8/8/8/8/3RK3 w - - 0 1"), ["d1d8", "e8d8"], 3);
+  T("dame prise, tour reprise, plus rien de menace : la dame contre une tour", dame && dame.coups.length === 2 && dame.gagne.q === 1 && dame.perdu.r === 1 && dame.net === 4, dame);
   T("une promotion dans la suite arrete tout", COACH.suite(new Game("4k3/P7/8/2n5/8/4B3/8/4K3 w - - 0 1"), ["a7a8q", "e8d7", "e3c5"], 6) === null);
   /* Un cas nomme passe avant la suite. */
   const e = E({ fen: "4k3/8/8/2n5/8/4B3/8/4K3 w - - 0 1", coup: "e1d1", meilleur: "e3c5", reponse: "c5e4", pv: ["e3c5", "e8d7"], pvr: ["c5e4", "d1e2"], mateAvant: null, mateApres: null });

@@ -107,9 +107,14 @@ const correspond = (motif, u) => new RegExp("^" + motif.split("*").map(s => s.re
      an. L'adresse nue /makruk.js, que personne ne charge, gardait donc une
      ancienne copie dans le cache de Cloudflare et le controle la signalait a
      chaque publication. On controle l'adresse que les visiteurs chargent. */
-  const vMakruk = (/makruk\.js\?v=([a-z0-9]+)/.exec(fs.readFileSync(path.join(REF, "index.html"), "utf8")) || [])[1];
+  /* Meme regle pour lecons.js et pourquoi.js (28/11), charges de la meme facon. */
+  const indexPublie = fs.readFileSync(path.join(REF, "index.html"), "utf8");
+  const VERSIONNES = {};
+  for (const [nom, re] of [["makruk.js", /makruk\.js\?v=([a-z0-9]+)/], ["lecons.js", /lecons\.js\?v=([a-z0-9]+)/], ["pourquoi.js", /pourquoi\.js\?v=([a-z0-9]+)/]]) {
+    const m = re.exec(indexPublie); if (m) VERSIONNES[nom] = m[1];
+  }
   await parLots(fichiers, async rel => {
-    const u = urlDe(rel) + (rel === "makruk.js" && vMakruk ? "?v=" + vMakruk : "");
+    const u = urlDe(rel) + (VERSIONNES[rel] ? "?v=" + VERSIONNES[rel] : "");
     try {
       const r = await lire(BASE + u);
       if (r.status !== 200) { T(u, false, "statut " + r.status + (r.headers.get("location") ? " vers " + r.headers.get("location") : "")); return; }

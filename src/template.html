@@ -2186,6 +2186,13 @@ footer .linkbtn{padding:4px 2px}
   body[data-mode="play"] .board-side,body[data-mode="friend"] .board-side{gap:6px}
   body[data-mode="play"] #boardTools,body[data-mode="friend"] #boardTools{order:1}
   body[data-mode="play"] .clock,body[data-mode="friend"] .clock{min-height:45px}
+  /* iPhone SE dans Safari (375 x 548 utiles, 28/11) : la pendule du joueur
+     finissait a 570 px. Le plateau ne depasse plus la hauteur qui reste sous
+     le haut de page (166 px) une fois la pendule du joueur posee (6 + 45 px,
+     plus une marge) ; centre, jamais sous 240 px. Sans effet des 640 px de
+     haut a 360 de large (le plateau y est deja plus petit). */
+  body[data-mode="play"] .board-wrap,body[data-mode="friend"] .board-wrap{
+    max-width:max(240px,calc(100vh - 224px));max-width:max(240px,calc(100dvh - 224px));margin-inline:auto;width:100%}
 }
 /* Cibles tactiles (audit UX du 2026-10-24) : onglets et cadences a 35 px,
    pastilles a 41, EN/FR a 33 x 28, boutons d'info a 24 x 24 et "Voir le
@@ -2537,6 +2544,8 @@ html.menu-ouvert{overflow:hidden}
 .menu-explication{margin:8px 2px 0;padding:10px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule);font-size:13px;line-height:1.55;color:var(--sage)}
 .menu-explication summary{cursor:pointer;font-weight:600;color:var(--chalk)}
 .menu-explication p{margin:8px 0 0}
+/* « FIDE-Wertung », « teka-teki » : un mot compose ne se coupe pas sur son tiret (28/11, sansCoupure dans ui2.js). */
+.menu-explication .sans-coupure{white-space:nowrap}
 .menu-partage{margin:0 8px}
 #menuBadgeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px;padding-top:6px}
 .menu-nouveaute{position:relative;margin:8px 4px 0;padding:12px 14px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}

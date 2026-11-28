@@ -209,7 +209,7 @@ function menuStats(){
     ["Your puzzle rating estimates your strength at puzzles. You start at 800.",
      "Each puzzle has its own rating, set by its difficulty. Solving it on the first try earns points, more if it is harder than your level. A mistake, a hint or the solution costs points, once per puzzle, even if you move on.",
      "Only the puzzles in Puzzles count. The puzzle of the day and the Sprint do not change it.",
-     "It is a chang64 measure: it cannot be compared directly with a FIDE rating or another site's."].map(x=>"<p>"+echapper(t(x))+"</p>").join("")+"</details>"+
+     "It is a chang64 measure: it cannot be compared directly with a FIDE rating or another site's."].map(x=>"<p>"+sansCoupure(echapper(t(x)))+"</p>").join("")+"</details>"+
     (membre?statsSous("Puzzles solved, last 30 days")+
     '<div class="graph menu-graphe" id="menuJoursGraph"></div>':"")+
     statsCat("Games against the computer")+

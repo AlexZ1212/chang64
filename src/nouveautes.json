@@ -2,6 +2,49 @@
  {
   "d": "2026-11-28",
   "en": [
+   "A badge for the Gentle level",
+   "Beating the computer at the Gentle level now earns its own badge, Baby bot, like the four other levels. If you have already won at that level, it is added to your collection. In the collection, the badge families are now sorted by importance, with Makruk at the end."
+  ],
+  "fr": [
+   "Un badge pour le niveau Tout doux",
+   "Battre l'ordinateur au niveau Tout doux donne maintenant son badge, Bébé robot, comme les quatre autres niveaux. Si tu as déjà gagné à ce niveau, il s'ajoute à ta collection. Dans la collection, les familles de badges sont maintenant rangées par importance, avec le Makruk à la fin."
+  ],
+  "es": [
+   "Una insignia para el nivel Suave",
+   "Ganar al ordenador en el nivel Suave ahora da su propia insignia, Robot bebé, como los otros cuatro niveles. Si ya has ganado en ese nivel, se añade a tu colección. En la colección, las familias de insignias ahora están ordenadas por importancia, con el Makruk al final."
+  ],
+  "pt": [
+   "Uma medalha para o nível Suave",
+   "Vencer o computador no nível Suave agora dá a sua própria medalha, Robô bebê, como os outros quatro níveis. Se você já ganhou nesse nível, ela entra na sua coleção. Na coleção, as famílias de medalhas agora estão ordenadas por importância, com o Makruk no fim."
+  ],
+  "de": [
+   "Ein Abzeichen für die Stufe Sanft",
+   "Ein Sieg gegen den Computer auf der Stufe Sanft bringt jetzt ein eigenes Abzeichen, Babyroboter, wie bei den vier anderen Stufen. Hast du auf dieser Stufe schon gewonnen, kommt es gleich in deine Sammlung. In der Sammlung sind die Familien der Abzeichen jetzt nach Wichtigkeit geordnet, Makruk steht am Ende."
+  ],
+  "ru": [
+   "Значок за уровень «Мягкий»",
+   "Победа над компьютером на уровне «Мягкий» теперь даёт свой значок, «Робот-малыш», как и на четырёх других уровнях. Если ты уже выигрывал на этом уровне, значок добавится в коллекцию. В коллекции семейства значков теперь идут по важности, а макрук стоит в конце."
+  ],
+  "it": [
+   "Una medaglia per il livello Dolce",
+   "Battere il computer al livello Dolce ora dà la sua medaglia, Robot bebè, come gli altri quattro livelli. Se hai già vinto a quel livello, si aggiunge alla tua collezione. Nella collezione, le famiglie di medaglie sono ora ordinate per importanza, con il Makruk in fondo."
+  ],
+  "tr": [
+   "Yumuşak seviyesine bir rozet",
+   "Bilgisayarı Yumuşak seviyesinde yenmek artık diğer dört seviyedeki gibi kendi rozetini veriyor: Bebek robot. Bu seviyede zaten kazandıysan rozet koleksiyonuna eklenir. Koleksiyonda rozet aileleri artık önem sırasına göre dizili, Makruk en sonda."
+  ],
+  "pl": [
+   "Odznaka za poziom Łagodny",
+   "Wygrana z komputerem na poziomie Łagodny daje teraz własną odznakę, Robot bobas, jak na czterech pozostałych poziomach. Jeśli już wygrałeś na tym poziomie, odznaka trafi do twojej kolekcji. W kolekcji rodziny odznak są teraz ułożone według ważności, a Makruk jest na końcu."
+  ],
+  "id": [
+   "Lencana untuk level Lembut",
+   "Mengalahkan komputer di level Lembut kini memberi lencananya sendiri, Robot bayi, seperti empat level lainnya. Jika kamu sudah pernah menang di level itu, lencananya ditambahkan ke koleksimu. Di koleksi, kelompok lencana kini diurutkan menurut pentingnya, dengan Makruk di akhir."
+  ]
+ },
+ {
+  "d": "2026-11-28",
+  "en": [
    "Lessons one tap away",
    "After a puzzle, the coach or a drawn game, a line \"To understand\" opens the matching lesson right there, without leaving the screen. A drawn game now says why it is drawn. When a game reaches one of the five endgames, you can practise it straight away. Mistakes to review, badges and the end of each chapter in Learn also lead to their lessons, and the site's pages link to one another."
   ],

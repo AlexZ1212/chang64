@@ -127,7 +127,7 @@ function eloBloc(apresTuiles){
     ["Your Elo measures your level in games against the computer. You start at 800.",
      "A win earns points and a loss costs points. Beating a stronger computer earns more; losing to a weaker one costs more.",
      "Only finished games count: at least 4 moves, from the starting position. The first 20 games move it faster.",
-     "It is a chang64 measure: it cannot be compared directly with a FIDE rating or another site's."].map(x=>"<p>"+echapper(t(x))+"</p>").join("")+"</details>";
+     "It is a chang64 measure: it cannot be compared directly with a FIDE rating or another site's."].map(x=>"<p>"+sansCoupure(echapper(t(x)))+"</p>").join("")+"</details>";
 }
 /* Elo entre membres dans Ma progression : rempli par menu.js une fois la
    fiche du membre lue (le chiffre vient du serveur). */

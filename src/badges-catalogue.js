@@ -201,9 +201,12 @@ const BADGES_CATALOGUE = [
   ["eg_pat","finales","Un pat par mégarde en finale","Oups, pat","un roi qui bâille",
    "Pat : le roi n'est pas en échec mais ne peut plus bouger. La partie est nulle, même avec une dame d'avance. Ça arrive aux meilleurs."],
 
-  /* ---------- 7. Parties contre l'ordinateur (14) ---------- */
+  /* ---------- 7. Parties contre l'ordinateur (15) ---------- */
   ["jeu_victoire","ordinateur","Première victoire","Victoire !","un drapeau planté",
    "Les Blancs gagnent un peu plus souvent que les Noirs : jouer en premier est un petit avantage. Mais aujourd'hui, c'est toi qui gagnes."],
+  /* Niveau Tout doux (botLevel 6, 2026-11-28 : dessin « robot et tétine » et nom choisis par Alexandre). */
+  ["jeu_niv6","ordinateur","Victoire au niveau Tout doux","Bébé robot","un robot avec une tétine",
+   "En 1976, Microchess, l'un des premiers jeux d'échecs vendus pour ordinateur personnel, tenait dans 1 Ko de mémoire. Un vrai bébé, lui aussi."],
   ["jeu_niv1","ordinateur","Victoire au niveau Débutant","Robot apprenti","un petit robot avec un bonnet",
    "Un ordinateur d'échecs examine des milliers de positions à chaque coup. Celui-là n'a pas encore trouvé la bonne."],
   ["jeu_niv2","ordinateur","Victoire au niveau Tranquille","Robot du dimanche","un robot en pantoufles",

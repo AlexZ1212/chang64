@@ -21,8 +21,20 @@ const NOUVEAUTES = JSON.parse(fs.readFileSync(path.join(__dirname, "nouveautes.j
   .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
 const COMPTE_SLUGS = JSON.parse(fs.readFileSync(path.join(__dirname, "compte-pages.json"), "utf8"));
 const COMPTE_PAGES = Object.fromEntries(CODES.map(c => [c, "/" + PAR_CODE[c].dirs.learn + "/" + (COMPTE_SLUGS[c] || COMPTE_SLUGS.en)]));
+/* Ordre des familles dans la collection (2026-11-28, choix d'Alexandre :
+   « Par importance ») : ce qu'un debutant fait d'abord, puis le jeu, puis le
+   reste, les curiosites, et le Makruk, accessoire, en dernier. Dans une
+   famille, l'ordre du catalogue. Une famille absente de la liste ferait
+   echouer le build. */
+const ORDRE_FAMILLES = ["apprendre", "debut", "resolus", "serie", "ordinateur", "classement", "themes", "du_jour",
+  "finales", "ouvertures", "lecons", "ami", "membres", "parties_membres", "ligues", "defis", "sprint", "coordonnees",
+  "jours", "semaine", "saisons", "jours_speciaux", "exploits", "makruk"];
+function listeOrdonnee() {
+  const rang = f => { const i = ORDRE_FAMILLES.indexOf(f); if (i < 0) throw new Error("Famille de badges sans rang : " + f); return i; };
+  return CATALOGUE.map((b, i) => [b[0], b[1], i]).sort((a, b) => rang(a[1]) - rang(b[1]) || a[2] - b[2]).map(([id, f]) => [id, f]);
+}
 function code() {
-  const liste = CATALOGUE.map(b => [b[0], b[1]]);
+  const liste = listeOrdonnee();
   return fs.readFileSync(path.join(__dirname, "badges.js"), "utf8").replace("__BADGES_LISTE__", JSON.stringify(liste)) + "\n" +
     fs.readFileSync(path.join(__dirname, "menu.js"), "utf8").replace("__NOUVEAUTES_NOMBRE__", String(NOUVEAUTES.length)) + "\n" +
     fs.readFileSync(path.join(__dirname, "objectif.js"), "utf8") + "\n" +
@@ -71,7 +83,8 @@ const MOTIFS = { winning_capture: "Winning capture", double_attack: "Double atta
   mate_in_two: "Mate in two", winning_move: "Winning move", knight_fork: "Knight fork", mate_in_one: "Mate in one",
   back_rank_mate: "Back-rank mate", pin: "Pin", pawn_fork: "Pawn fork", deflection: "Deflection",
   quiet_move: "Quiet move", mate_in_three: "Mate in three" };
-const NIVEAUX = ["Beginner", "Casual", "Solid", "Tough"], NIVEAUX_MK = { mk_facile: "Easy", mk_moyen: "Medium", mk_difficile: "Hard" };
+/* jeu_niv<botLevel> : 6 est « Tout doux » (2026-11-28). */
+const NIVEAUX = { 1: "Beginner", 2: "Casual", 3: "Solid", 4: "Tough", 6: "Gentle" }, NIVEAUX_MK = { mk_facile: "Easy", mk_moyen: "Medium", mk_difficile: "Hard" };
 const FINALES = { eg_kq: "Queen vs King", eg_kr: "Rook vs King", eg_krr: "Two rooks vs King", eg_kbn: "Bishop and knight", eg_kp: "King and pawn" };
 const ETAPES = ["How the pieces move", "Taking a piece", "Checkmate", "Back-rank mate", "The fork", "The pin", "Your first game"];
 const GABARITS = { "cond:theme": "{theme}: {n}", "cond:niveau": "Win at {niveau} level", "cond:mk": "Makruk win, {niveau} level",
@@ -94,7 +107,7 @@ function conditions(code, t) {
     const id = b[0], e = t[id]; if (!e) continue;
     let r;
     if ((r = id.match(/^theme_([a-z_]+?)(?:_(10|100))?$/))) e[1] = f(g("cond:theme"), { theme: tr(MOTIFS[r[1]]), n: r[2] || "25" });
-    else if ((r = id.match(/^jeu_niv(\d)$/))) e[1] = f(g("cond:niveau"), { niveau: tr(NIVEAUX[r[1] - 1]) });
+    else if ((r = id.match(/^jeu_niv(\d)$/))) e[1] = f(g("cond:niveau"), { niveau: tr(NIVEAUX[r[1]]) });
     else if (NIVEAUX_MK[id]) e[1] = f(g("cond:mk"), { niveau: tr(NIVEAUX_MK[id]) });
     else if (FINALES[id]) e[1] = f(g("cond:eg"), { finale: tr(FINALES[id]) });
     else if ((r = id.match(/^debut_(\d)$/))) e[1] = f(g("cond:etape"), { n: r[1], titre: tr(ETAPES[r[1] - 1]) });
@@ -149,4 +162,4 @@ function ecrire(OUT) {
   console.log("Badges illustres  : " + CATALOGUE.length + " badges, " + CODES.length + " langues" +
     (manques.length ? " ; textes manquants : " + manques.join(", ") : ", textes complets"));
 }
-module.exports = { code, ecrire };
+module.exports = { code, ecrire, listeOrdonnee, ORDRE_FAMILLES };

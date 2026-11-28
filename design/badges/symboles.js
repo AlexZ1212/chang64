@@ -72,6 +72,15 @@ const T = (txt, taille = 22, y = 8, x = 0) => {
 const evide = "fill:none;stroke:var(--oeil);stroke-linecap:round;stroke-linejoin:round";
 
 const PERSO = {
+  /* Tetine (28/11, badge Bebe robot, niveau Tout doux) : anneau, collerette
+     percee de deux trous, embout ; un seul <g> sous l'accent, penche (voir
+     design/petits-points-2811/dessins.js, d'ou vient ce dessin). */
+  tetine: `<g data-accent="1"><g fill="currentColor" transform="translate(14.5 -14.5) scale(.5) rotate(-35)">
+  <circle cx="0" cy="-15" r="6.4" style="fill:none;stroke:currentColor;stroke-width:3.4"/>
+  <rect x="-3" y="-10" width="6" height="6" rx="1.5"/>
+  <path d="M-17 -2.5c0-3 3-4.5 7-4.5h20c4 0 7 1.5 7 4.5s-3 5.5-7 5.5h-20c-4 0-7-2.5-7-5.5z"/>
+  <circle cx="-10" cy="-2" r="2.2" style="fill:var(--oeil)"/><circle cx="10" cy="-2" r="2.2" style="fill:var(--oeil)"/>
+  <path d="M-4.5 2.5c0 4-4.5 7-4.5 12a9 9 0 0 0 18 0c0-5-4.5-8-4.5-12z"/></g></g>`,
   hibou: `<path fill="currentColor" d="M-15 -19c3 3 5 5 7 6 5-2 11-2 16 0 2-1 4-3 7-6 2 7 3 13 3 20 0 12-7 21-18 22-11-1-18-10-18-22 0-7 1-13 3-20z"/>
     <circle cx="-7" cy="-2" r="5.6" style="fill:var(--oeil)"/><circle cx="7" cy="-2" r="5.6" style="fill:var(--oeil)"/>
     <circle cx="-6.2" cy="-1.4" r="2.7" fill="currentColor"/><circle cx="7.8" cy="-1.4" r="2.7" fill="currentColor"/>
@@ -257,6 +266,7 @@ const S = {
   eg_pat: [P("k", G) + A("moon-stars"), "bronze"],
   /* Ordinateur */
   jeu_victoire: [F("flag"), "bronze"],
+  jeu_niv6: [F("robot", "translate(-6 6) scale(.7)") + PERSO.tetine, "bronze"],
   jeu_niv1: [F("robot"), "bronze"],
   jeu_niv2: [F("robot", "translate(-6 6) scale(.7)") + A("armchair"), "argent"],
   jeu_niv3: [F("robot", "translate(-6 6) scale(.7)") + A("barbell"), "argent"],

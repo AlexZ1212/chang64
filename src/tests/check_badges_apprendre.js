@@ -147,7 +147,7 @@ async function passerTest(w, reponses) {
   T("le nombre de positions du test est pose dans le script", ev("CHEMIN_TEST") === POSITIONS, ev("CHEMIN_TEST"));
   {
     const visibles = CATALOGUE.filter(b => b[1] !== "ligues").length;
-    T("le total visible : tout le catalogue moins les 4 badges de ligue, soit 14 de plus qu'avant", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 286, ev("BADGES.filter(bxVisible).length") + " / " + visibles);
+    T("le total visible : tout le catalogue moins les 4 badges de ligue, soit 14 de plus qu'avant", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 287, ev("BADGES.filter(bxVisible).length") + " / " + visibles);   /* 287 depuis le badge Tout doux (28/11) */
     ev("menuOuvrir();menuVue('stats')"); await pause(400);
     const tuiles = [...w.document.querySelectorAll("#menuStats .menu-tuile")].map(x => net(x.textContent));
     T("Statistiques : la tuile Badges dit 0/" + visibles, tuiles.some(x => x.replace(/\s/g, "").includes("0/" + visibles)), tuiles.filter(x => /Badges/.test(x)).join(" | "));
@@ -401,7 +401,8 @@ async function passerTest(w, reponses) {
   ev("menuOuvrir();menuVue('badges')"); await pause(600);
   {
     const titres = [...w.document.querySelectorAll("#menuBadgeGrid .bx-famille")].map(x => net(x.textContent));
-    T("la collection a sa famille « Chemin d'apprentissage », une seule fois, apres « Je debute »", titres.filter(x => x === "Chemin d'apprentissage").length === 1 && titres[titres.indexOf("Chemin d'apprentissage") - 1] === "Je débute", titres.join(" | "));
+    /* 28/11 (ordre des familles « Par importance », choix d'Alexandre) : le chemin passe en premier, « Je debute » juste apres. */
+    T("la collection a sa famille « Chemin d'apprentissage », une seule fois, en premier, avant « Je debute »", titres.filter(x => x === "Chemin d'apprentissage").length === 1 && titres[0] === "Chemin d'apprentissage" && titres[1] === "Je débute", titres.join(" | "));
     const cartes = NOUVEAUX.map(id => w.document.querySelector('#menuBadgeGrid [data-bx="' + id + '"]'));
     T("ses 14 medailles y sont, avec leur nom", cartes.every(c => c && c.querySelector("svg") && net(c.querySelector(".bx-nom").textContent).length > 2), cartes.filter(c => !c).length);
     T("le chapitre fini est allume, les autres sont sombres", cartes[0].classList.contains("unlocked") && cartes.slice(1).every(c => !c.classList.contains("unlocked") && c.querySelector("svg.bx-ombre")));

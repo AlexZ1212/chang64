@@ -2435,11 +2435,14 @@ function updateRating(puzzleLevel,won){
    milieu d'un mot. Si un mot ne tient pas dans sa case (« AUFGABENWERTUNG »
    a 360 px), on reduit la police de CE libelle, par demi-pixel, jusqu'a 8 px.
    Recalcule quand la bande change de taille (elle est cachee au depart). */
+/* Un mot compose (« teka-teki », « FIDE-Wertung ») ne se coupe pas sur son
+   tiret : html deja echappe, chaque mot a tiret dans un span insecable (28/11). */
+function sansCoupure(h){return h.replace(/(\S+-\S+)/g,'<span class="sans-coupure">$1</span>');}
 function homeStripAjuster(){
   const strip=$("homeStrip");if(!strip||!strip.offsetWidth)return;
   strip.querySelectorAll(".stat span,.stat em").forEach(e=>{
     /* Un mot compose (« teka-teki ») ne se coupe pas non plus sur son tiret. */
-    if(!e.children.length&&/\S-\S/.test(e.textContent))poserHtml(e,echapper(e.textContent).replace(/(\S+-\S+)/g,'<span class="sans-coupure">$1</span>'));
+    if(!e.children.length&&/\S-\S/.test(e.textContent))poserHtml(e,sansCoupure(echapper(e.textContent)));
     e.style.fontSize="";
     let f=parseFloat(getComputedStyle(e).fontSize)||10;
     while(e.scrollWidth>e.clientWidth+.5&&f>8){f-=.5;e.style.fontSize=f+"px";}

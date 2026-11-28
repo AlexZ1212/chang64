@@ -204,8 +204,10 @@ function bxAdoptesAnnoncer(){
     if(typeof menuOuvrir==="function"&&typeof menuVue==="function"){menuOuvrir();menuVue("badges");}
   });
 }
-/* Ce que cet appareil sait deja sans le serveur : l'Elo contre l'ordinateur. */
-function bxAdopterLocal(){return bxAdopter(BADGES.filter(b=>/^eo_/.test(b.id)).map(b=>b.id));}
+/* Ce que cet appareil sait deja sans le serveur : l'Elo contre l'ordinateur,
+   et une victoire en Tout doux (fait jeu_niv6 pose depuis le 24/11, badge
+   ajoute le 28/11). */
+function bxAdopterLocal(){return bxAdopter(BADGES.filter(b=>/^eo_|^jeu_niv6$/.test(b.id)).map(b=>b.id));}
 
 /* ---------- Evenements ---------- */
 /* Exercices : heure, sans erreur, sans indice, apres une erreur, marathon. */

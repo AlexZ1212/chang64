@@ -39,7 +39,11 @@ function squareIndexOf(sqName) {
      l'onglet Jouer puis "Start game" : onSquare ignore les clics tant que le
      mode n'est pas "play", et l'echiquier reste vide tant que la partie n'a
      pas demarre. Sans ces deux gestes, tout le test echouait en cascade et
-     ne couvrait plus rien. */
+     ne couvrait plus rien.
+     Blancs : la couleur est au hasard par defaut depuis le 24/11, et le test
+     touche e2 a sa place cote Blancs ; avec les Noirs, l'echiquier retourne
+     faisait echouer le test une fois sur deux (comme uitest8, 2026-11-28). */
+  w.eval("colorMode='w';myColor=W");
   const tab = $("tab-play");
   if (tab) { click(tab); await wait(250); }
   const start = $("btnNew");

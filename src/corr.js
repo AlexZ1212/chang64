@@ -198,7 +198,12 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
        attend sur le serveur, et ne retient ni l'onglet Jouer ni les fenetres. */
     if (m !== "friend" && directId && directEstCorr()) directQuitter(mode !== "friend");
     const r = avant.apply(this, arguments);
+    /* Arriver sur Jouer relit la liste. jouer.js, charge apres ce fichier,
+       ouvre Jouer en passant par Explorer : ce crochet-ci ne voit alors que
+       "explore", et Jouer n'est pose qu'ensuite. On regarde donc l'ecran un
+       instant apres (2026-11-28 : la liste attendait jusqu'a 30 s). */
     if (m === "jouer") { corrRendre(); corrActualiser(); }
+    else if (m === "explore") setTimeout(() => { if (mode === "jouer") { corrRendre(); corrActualiser(); } }, 0);
     corrCarre();
     return r;
   };

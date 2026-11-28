@@ -1,0 +1,228 @@
+{
+  "_lisez_moi": [
+    "Classement des tests de chang64 par domaine (etape 4A du plan capacite a grandir, 28/11/2026).",
+    "Lu par run_tests.js pour --domaine, --touche et --depuis, et controle par tests/check_domaines_tests.js.",
+    "tests : nom du fichier sans .js (tests/check_x.js ou, pour les suites d'origine, uitest.js a la racine des sources).",
+    "sources : chemins depuis la racine du depot, * = un nom de fichier, ** = tout ce qui est dessous.",
+    "Un fichier peut appartenir a plusieurs domaines : toucher ce fichier les lance tous.",
+    "lance_tout : toucher un de ces fichiers lance la suite complete (le socle du programme).",
+    "sans_test : documents, mesures et copies publiees ; les toucher ne lance que le socle.",
+    "Un nouveau test ou un nouveau fichier source doit etre range ici, sinon check_domaines_tests echoue ;",
+    "en attendant, un fichier source inconnu lance la suite complete par prudence."
+  ],
+
+  "lance_tout": [
+    "src/ui.js", "src/ui2.js", "src/ui3.js",
+    "src/template.html", "src/build_site.js",
+    "src/engine.js", "src/engine_browser.js", "src/i18n.js",
+    "src/site-index.html", "src/package.json",
+    "src/tests/outils/**"
+  ],
+
+  "sans_test": [
+    "*.md", "src/*.md", "src/chemin/LISEZ-MOI.md", "src/licence/**",
+    "src/mesure_*.js",
+    "src/tests_archived/**", "src/suite_complete.cmd", "src/.gitignore",
+    "src/PROMPT_AUDIT_OPUS.md",
+    "design/**", "design-system/**", "chang64-site/**",
+    ".github/**", ".gitignore", "robocopy"
+  ],
+
+  "domaines": {
+
+    "socle": {
+      "titre": "Socle technique, toujours lance",
+      "tests": [
+        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker",
+        "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
+        "check_domaines_tests", "uitest"
+      ],
+      "sources": [
+        "src/run_tests.js", "src/tests/domaines.json",
+        "src/webapp.js", "src/fonts/**", "src/ds/icones/**"
+      ]
+    },
+
+    "partie": {
+      "titre": "Partie contre l'ordinateur, echiquier, affichage",
+      "tests": [
+        "check_abandon_ami", "check_acces_accessibilite", "check_annonces_cases",
+        "check_avertissement_stockage", "check_bandeau_recul", "check_bandeau_sans_pendule",
+        "check_bloc_joueur", "check_clavier_ordinateur", "check_contours_pieces",
+        "check_corrections_affichage", "check_couleur_aleatoire", "check_coup_feuille_page",
+        "check_coups_prepares", "check_debordement_horizontal", "check_decalage_accueil",
+        "check_defilement_marge", "check_elo_ordi", "check_etat_selection_visible",
+        "check_feuille_pieces", "check_jouer_cartes", "check_largeur_page", "check_makruk",
+        "check_modale_couleur", "check_mode_affichage", "check_nom_adversaire",
+        "check_notation_et_animations", "check_onglet_jouer", "check_ouvertures_ordi",
+        "check_overlay_et_verrouillage", "check_overlay_preparation", "check_pieces",
+        "check_placement_blocs", "check_preferences_dynamiques", "check_pret_retour",
+        "check_reglages_partie", "check_reglages_rapides", "check_retour_navigateur",
+        "check_sons_reprise", "check_ux_suite", "check_verrouillage_partie",
+        "uitest3", "uitest4", "uitest6", "uitest8"
+      ],
+      "sources": [
+        "src/premove.js", "src/reglages_rapides.js", "src/makruk.js", "src/pieces_browser.js",
+        "src/jouer.js", "src/navigation.js", "src/pictos_build.js", "src/icones_build.js",
+        "src/themes.js", "src/elo.js",
+        "src/ds/pieces.json", "src/ds/*.svg", "src/sf/**"
+      ]
+    },
+
+    "exercices": {
+      "titre": "Exercices (Resoudre), exercice du jour",
+      "tests": [
+        "check_actions_exercices", "check_bandes_niveaux", "check_bilan_sprint_partie",
+        "check_bouton_suivant", "check_calendrier_etats", "check_chargement_exercices",
+        "check_chargement_tardif", "check_collecte_difficulte", "check_coups_equivalents",
+        "check_ecran_exercice", "check_enonce_gain_mat", "check_entrainement_motif",
+        "check_exercice_rejoue", "check_exercices_interface", "check_finales_articles",
+        "check_finales_jouables", "check_hasard_exercices", "check_index_motifs",
+        "check_jour_et_ids", "check_jour_suivant", "check_lien_code", "check_lien_motif",
+        "check_motif_multi_niveaux", "check_motifs_minces", "check_ordre_exercices",
+        "check_partage_du_jour", "check_revision_erreurs", "check_sans_gonflage",
+        "check_titre_et_nombres", "check_vignette", "uitest2"
+      ],
+      "sources": [
+        "src/banque.js", "src/themes.js", "src/themes.json", "src/content.js",
+        "src/exercices-du-jour.json", "src/difficulte_reelle.js", "src/difficulty_v2.js",
+        "src/filtre_stockfish.js", "src/releve_alternatives.js",
+        "src/alternatives_a_revoir.*", "src/alternatives_sans_question.*",
+        "src/vignette_build.js", "src/bluesky_jour.js",
+        "src/functions/api/resultat.js", "src/functions/api/stats.js"
+      ]
+    },
+
+    "banque": {
+      "titre": "Banque d'exercices et minage (lance check_banque_exercices et uitest5, 17 min)",
+      "tests": [
+        "check_banque_decoupee", "check_banque_exercices", "check_filtre_sequences",
+        "check_minage_non_trivial", "check_motifs_silencieux", "check_pages_exercices",
+        "check_preparer_fournees", "check_saut_minage", "check_voies_minage", "uitest5"
+      ],
+      "sources": [
+        "src/banque/**", "src/banque.js", "src/themes.json",
+        "src/mine_puzzles.js", "src/merge_puzzles.js", "src/gen_puzzles.js", "src/gen_puzzles_v2.js",
+        "src/reclass_puzzles.js", "src/purge_puzzles.js", "src/fix_promotions.js",
+        "src/boucle_minage.js", "src/preparer_fournees.js", "src/decouper_fournee.js",
+        "src/position_minage.js", "src/compare_coup.js", "src/filtre_stockfish.js",
+        "src/audit_banque.js", "src/audit_moteur.js", "src/audit_second_tour.js",
+        "src/repare_ligne_mat.js", "src/fix_bank_report.json",
+        "src/lancer_minage.cmd", "src/trouver_pgn.cmd"
+      ]
+    },
+
+    "explications": {
+      "titre": "Explication des coups gagnants (lance check_explication_coups, 5 min)",
+      "tests": ["check_explication_coups"],
+      "sources": ["src/verif_explications.js", "src/menaces_coups_gagnants.js"]
+    },
+
+    "langues": {
+      "titre": "Langues et textes (lance check_bascule_langue, 7 min)",
+      "tests": [
+        "check_bascule_langue", "check_traductions", "check_italien_da", "check_ponctuation_html",
+        "check_typographie_boutons", "check_touche_pas_clique", "check_noms_variantes",
+        "i18ntest"
+      ],
+      "sources": [
+        "src/langues/**", "src/badges-textes/**", "src/grammaire.js",
+        "src/legal_en.json", "src/ton_en.json"
+      ]
+    },
+
+    "apprendre": {
+      "titre": "Onglet Apprendre, chemin et lecons",
+      "tests": [
+        "check_aucune_aide_en_partie", "check_badges_apprendre", "check_chemin_positions",
+        "check_chemin_progression", "check_entrainement", "check_fin_de_boss",
+        "check_lecon_pat", "check_liens_pages", "check_liens_pedagogiques",
+        "check_noms_badges_cartes", "check_onglet_apprendre", "check_parcours_debut",
+        "check_test_placement"
+      ],
+      "sources": [
+        "src/apprendre.js", "src/chemin/**", "src/chemin_build.js", "src/lecons.js"
+      ]
+    },
+
+    "analyser": {
+      "titre": "Analyser et coach",
+      "tests": [
+        "check_analyse_position_perso", "check_coach_cas", "check_coach_exercices",
+        "check_coach_pourquoi", "check_coach_revue", "check_import_pgn", "check_lien_position",
+        "check_pgn_analyser", "check_revue_pas_a_pas", "uitest7"
+      ],
+      "sources": [
+        "src/coach.js", "src/pourquoi.js", "src/lecons.js",
+        "src/coach_controle.js", "src/coach_controle.cmd", "src/sf/**", "src/openings.json"
+      ]
+    },
+
+    "membres": {
+      "titre": "Parties entre membres : direct, correspondance, duels, ligues",
+      "tests": [
+        "check_cadences_alignees", "check_carre_parties", "check_clavier_direct",
+        "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
+        "check_correspondance_fil", "check_direct_sons", "check_duel_regle",
+        "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_partie_directe",
+        "check_partie_ecran", "check_partie_fil", "check_profil_membre",
+        "check_recherche_membre", "check_tes_parties"
+      ],
+      "sources": [
+        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/duel.js", "src/elo.js",
+        "src/worker-parties/**", "src/functions/api/classement.js",
+        "src/functions/api/compte/**", "src/badges_membres.js"
+      ]
+    },
+
+    "compte": {
+      "titre": "Compte et serveur",
+      "tests": [
+        "check_code_progression", "check_compte_securite", "check_compte_serveur",
+        "check_compte_synchro", "check_connecte_ou_non", "check_duels_serveur",
+        "check_erreurs_signaler", "check_fiche_privee", "check_ligues"
+      ],
+      "sources": [
+        "src/compte.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",
+        "src/functions/api/compte/**", "src/functions/api/signaler.js", "src/signaler.js"
+      ]
+    },
+
+    "badges": {
+      "titre": "Badges, defis, menu, statistiques, nouveautes",
+      "tests": [
+        "check_ajustements_2411", "check_badges_membres", "check_correctifs_2711",
+        "check_defi_apercu", "check_petits_defauts", "check_petits_points_2811",
+        "check_statistiques", "check_stats_cadences"
+      ],
+      "sources": [
+        "src/badges.js", "src/badges-catalogue.js", "src/badges-medailles.json",
+        "src/badges_build.js", "src/badges_membres.js", "src/badges-textes/**",
+        "src/defis.js", "src/defi_build.js", "src/menu.js", "src/objectif.js", "src/bilan.js",
+        "src/nouveautes.json", "src/pictos_build.js"
+      ]
+    },
+
+    "pages": {
+      "titre": "Pages du site et referencement",
+      "tests": [
+        "check_bascule_camp", "check_chiffres_annonces", "check_contraste_animation",
+        "check_contraste_texte", "check_datation", "check_date_application",
+        "check_echiquier_anime", "check_finales_animees", "check_identite", "check_indexnow",
+        "check_liens_corrompus", "check_marque_pages_statiques", "check_meta_descriptions",
+        "check_navigation", "check_navigation_sections", "check_pages_ouvertures_bilingues",
+        "check_pied_de_page", "check_points_d_entree", "check_recherche_ouvertures",
+        "check_redirections_exercices", "check_seo_entete", "check_texte_alternatif",
+        "check_textes_dupliques", "check_urls_indexees",
+        "sitetest", "sitetest2", "sitetest3", "banniertest"
+      ],
+      "sources": [
+        "src/content.js", "src/openings.json", "src/content-dates.json",
+        "src/og_render.js", "src/og_render.py", "src/plateau_svg.js", "src/visuels/**",
+        "src/indexnow.js", "src/indexnow-cle.txt", "src/indexnow-envoye.json",
+        "src/controle_en_ligne.js", "src/navigation.js",
+        "src/functions/fr/**", "src/functions/puzzles/**", "src/ds/signe*.svg"
+      ]
+    }
+  }
+}

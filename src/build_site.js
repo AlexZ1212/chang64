@@ -2271,7 +2271,11 @@ fs.writeFileSync(OUT + "/sw.js", `/* chang64 offline cache
  * La version du cache est calculee a la construction : chaque build invalide
  * automatiquement le cache des visiteurs. Ne pas figer cette valeur.
  */
-const CACHE="chang64-${SW_VERSION}";
+/* Le nom porte aussi l'empreinte des fichiers du programme (2026-11-28) :
+   une page gardee ici cite ses fichiers /prog/, et deux publications faites
+   dans la meme minute ne doivent pas garder une page d'une version dont les
+   fichiers ont ete retires depuis (voir PROG_CACHE). */
+const CACHE="chang64-${SW_VERSION}-${PROG.empreinte(PROGRAMME.map(f => f.chemin).join())}";
 const DATA_CACHE="chang64-data-${DATA_VERSION}";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,

@@ -41,9 +41,11 @@ function demarrer() {
       let p = decodeURIComponent(u.pathname);
       const racine = V[version];
       let f = null;
-      /* Page d'essai du secours : la page v1 avec un fichier du programme inexistant. */
+      /* Page d'essai du secours : la page francaise de la version servie,
+         avec un fichier du programme inexistant. Pas la page anglaise : elle
+         renvoie aussitot vers la langue retenue (/fr/ ici). */
       if (p === "/essai-secours/") {
-        const h = fs.readFileSync(path.join(racine, "index.html"), "utf8").replace(/\/prog\/app-demarrage\.[0-9a-f]+\.js/, "/prog/app-demarrage.0000000000.js");
+        const h = fs.readFileSync(path.join(racine, "fr", "index.html"), "utf8").replace(/\/prog\/app-demarrage\.[0-9a-f]+\.js/, "/prog/app-demarrage.0000000000.js");
         r.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-store" }); return r.end(h);
       }
       const rel = p.replace(/^\//, "");

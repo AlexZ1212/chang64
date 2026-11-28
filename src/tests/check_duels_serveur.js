@@ -72,6 +72,8 @@ const { fausseD1 } = require("../serveur_local.js");
 
   console.log("\nSans les colonnes (base d'avant l'ALTER TABLE)");
   env = { DB: fausseD1() };
+  /* Une base aussi ancienne n'a pas non plus les index du lot A (2026-11-28), qui portent sur ces colonnes. */
+  for (const i of ["comptes_serie", "comptes_badges", "comptes_sprint", "comptes_direct", "comptes_duels", "comptes_note_classes"]) env.DB.brut.exec("DROP INDEX IF EXISTS " + i);
   for (const c of ["duel_v", "duel_n", "duel_d"]) env.DB.brut.exec("ALTER TABLE comptes DROP COLUMN " + c);
   const creerAvec = async p => (await appel("POST", "creer", { pseudo: p, code: code(2), donnees: { progress: { solved: 30, rating: 900, days: 2, badges: [], rushBest: 0 } } })).cookie;
   const A2 = { p: "Anna", c: await creerAvec("Anna") }, B2 = { p: "Boris", c: await creerAvec("Boris") };

@@ -11,7 +11,12 @@
      correspondance dans le Worker des parties, essaye par le serveur local) ;
      personne ne lui envoie de demande d'ami ; rien ne denonce le reglage ;
    - lui peut encore envoyer une demande d'ami ;
-   - une base sans la colonne : tout le monde est public, rien ne casse. */
+   - une base sans la colonne : tout le monde est public, rien ne casse.
+
+   Verrou (2026-11-28, chantier 24, choix d'Alexandre par QCM : un ecran a
+   part) : rouvrir une fiche privee demande le code du compte, verifie par le
+   serveur avec la meme limite d'essais que la connexion. La fermer ne
+   demande rien. */
 const path = require("path"), { pathToFileURL } = require("url"), { spawn } = require("child_process");
 process.removeAllListeners("warning"); process.on("warning", () => {});
 const { fausseD1 } = require("../serveur_local.js");
@@ -86,13 +91,35 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
   console.log("--- Export ---");
   T("l'export de Lea contient ses donnees", (await appel("GET", "exporter", undefined, cLea)).s === 200);
 
-  console.log("--- Elle l'eteint ---");
-  T("Lea l'eteint", (await appel("POST", "prive", { prive: 0 }, cLea)).s === 200);
+  console.log("--- Verrou : l'eteindre demande le code du compte ---");
+  const estPrivee = () => lignes("SELECT prive FROM comptes WHERE pseudo = 'Lea'")[0].prive === 1;
+  r = await appel("POST", "prive", { prive: 0 }, cLea);
+  T("sans code : refuse (400), la fiche reste privee", r.s === 400 && r.j.erreur === "code" && estPrivee(), JSON.stringify(r.j));
+  r = await appel("POST", "prive", { prive: 0, code: "123456" }, cLea);
+  T("un code non etire (les chiffres tels quels) : refuse aussi", r.s === 400 && estPrivee());
+  T("un refus sans code ne compte pas comme un essai", lignes("SELECT COUNT(*) AS n FROM essais")[0].n === 0);
+  r = await appel("POST", "prive", { prive: 0, code: code(7) }, cLea);
+  T("mauvais code : 401, la fiche reste privee", r.s === 401 && r.j.erreur === "identifiants" && estPrivee(), JSON.stringify(r.j));
+  T("le mauvais code est compte comme un faux code de connexion", lignes("SELECT MAX(n) AS n FROM essais")[0].n === 1);
+  T("sans session, meme avec le bon code : 401", (await appel("POST", "prive", { prive: 0, code: code(1) })).s === 401 && estPrivee());
+  T("avec la session d'un autre et son propre code : rien ne bouge chez Lea", (await appel("POST", "prive", { prive: 0, code: code(1) }, cZoe)).s === 200 && estPrivee());
+  T("la rallumer alors qu'elle l'est deja : sans code", (await appel("POST", "prive", { prive: 1 }, cLea)).s === 200 && estPrivee());
+  for (let i = 0; i < 4; i++) r = await appel("POST", "prive", { prive: 0, code: code(20 + i) }, cLea);
+  r = await appel("POST", "prive", { prive: 0, code: code(1) }, cLea);
+  T("cinq mauvais codes : bloque, meme avec le bon ensuite (un enfant ne les essaie pas tous)", r.s === 429 && r.j.erreur === "bloque" && r.j.attendre > 0 && estPrivee(), JSON.stringify(r.j));
+  env.DB.brut.exec("DELETE FROM essais");
+
+  console.log("--- Elle l'eteint, avec le code ---");
+  r = await appel("POST", "prive", { prive: 0, code: code(1) }, cLea);
+  T("Lea l'eteint", r.s === 200 && r.j.prive === 0 && !estPrivee(), JSON.stringify(r.j));
+  T("une fiche deja publique : l'eteindre encore ne demande pas de code", (await appel("POST", "prive", { prive: 0 }, cLea)).s === 200);
   T("sa fiche se rouvre a tous", (await appel("GET", "profil?p=Lea")).s === 200);
   T("elle revient dans les tableaux et la recherche", (await tableau("resolus")).includes("Lea") && (await appel("GET", "membres?q=Le", undefined, cZoe)).j.membres.includes("Lea"));
 
   console.log("--- Une base sans la colonne prive ---");
   env = { DB: fausseD1() };
+  /* Une base aussi ancienne n'a pas non plus les index du lot A (2026-11-28), qui portent sur ces colonnes. */
+  for (const i of ["comptes_serie", "comptes_badges", "comptes_sprint", "comptes_direct", "comptes_duels", "comptes_note_classes"]) env.DB.brut.exec("DROP INDEX IF EXISTS " + i);
   env.DB.brut.exec("ALTER TABLE comptes DROP COLUMN prive");
   const cA = await creer("Anna", 30), cB = await creer("Boris", 5);
   T("tableaux, recherche, fiche, etat, demande d'ami et duel marchent encore",
@@ -146,7 +173,50 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
     const b = $("cpPrive");
     T("Mon compte : l'interrupteur « Fiche privee », allume, avec la phrase pour les parents", !!b && b.getAttribute("role") === "switch" && b.getAttribute("aria-checked") === "true" &&
       net(b.textContent) === "Fiche privée" && net($("cpPriveAide").textContent).startsWith("Pour un enfant : allume-la."));
+    T("la phrase previent : l'eteindre demande le code", net($("cpPriveAide").textContent).endsWith("Pour l'éteindre, il faut le code du compte."), net($("cpPriveAide").textContent));
+
+    console.log("--- Dans la page : le verrou ---");
+    const envois = [];
+    let reponse = { s: 401, j: { erreur: "identifiants" } };
+    w.eval("cp.cle='lea'");
+    w.eval("cpEtirer=async(cle,code)=>'etire:'+cle+':'+code");
+    w.fetch = (url, o) => { envois.push({ url: String(url), corps: o && o.body ? JSON.parse(o.body) : null }); return Promise.resolve({ status: reponse.s, ok: reponse.s === 200, json: () => Promise.resolve(reponse.j) }); };
+    const clic = e => e.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    const attendre = async cond => { for (let i = 0; i < 100 && !cond(); i++) await new Promise(r => setTimeout(r, 10)); return cond(); };
+    clic($("cpPrive"));
+    await attendre(() => !!$("cpPriveOuvrirOk"));
+    T("toucher l'interrupteur allume n'envoie rien : un ecran demande le code", envois.length === 0 && !!$("cpPriveOuvrirOk") && !!$("cpAncien") && $("cpAncien").type === "password" && w.eval("cp.prive") === 1);
+    const vue = $("menuCompteVue");
+    T("l'ecran : titre, phrase, champ « Ton code », bouton, retour",
+      net(vue.querySelector("h3").textContent) === "Rendre ma fiche publique" && net(vue.textContent).includes("Ta fiche sera de nouveau visible par tous les joueurs. Tape le code du compte pour confirmer.") &&
+      net(vue.querySelector("label[for=cpAncien] span").textContent) === "Ton code" && net($("cpPriveOuvrirOk").textContent) === "Rendre ma fiche publique" && !!vue.querySelector('[data-cp="connecte"]'), net(vue.textContent));
+    $("cpAncien").value = "111111";
+    clic($("cpPriveOuvrirOk"));
+    await attendre(() => envois.length === 1 && net($("cpMsg").textContent) !== "");
+    T("le navigateur transmet le code etire, jamais les chiffres", envois.length === 1 && /\/api\/compte\/prive$/.test(envois[0].url) && envois[0].corps.prive === 0 && envois[0].corps.code === "etire:lea:111111", JSON.stringify(envois));
+    T("mauvais code : « Code incorrect. », la fiche reste privee, on reste sur l'ecran", net($("cpMsg").textContent) === "Code incorrect." && w.eval("cp.prive") === 1 && !!$("cpPriveOuvrirOk"), net($("cpMsg").textContent));
+    reponse = { s: 200, j: { ok: true, prive: 0 } };
+    $("cpAncien").value = "222222";
+    clic($("cpPriveOuvrirOk"));
+    await attendre(() => !!$("cpPrive") && w.eval("cp.prive") === 0);
+    T("bon code : retour a Mon compte, interrupteur eteint, « Ta fiche est de nouveau publique. »", w.eval("cp.prive") === 0 && !!$("cpPrive") && $("cpPrive").getAttribute("aria-checked") === "false" && net($("cpMsg").textContent) === "Ta fiche est de nouveau publique.", net($("cpMsg").textContent));
+    envois.length = 0; reponse = { s: 200, j: { ok: true, prive: 1 } };
+    clic($("cpPrive"));
+    await attendre(() => envois.length === 1 && w.eval("cp.prive") === 1);
+    T("la rallumer : un geste, sans code", envois.length === 1 && envois[0].corps.prive === 1 && envois[0].corps.code === undefined && w.eval("cp.prive") === 1 && !$("cpPriveOuvrirOk"), JSON.stringify(envois));
     w.close();
+
+    console.log("--- Les dix langues ---");
+    for (const lg of ["en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"]) {
+      const w2 = await ouvrir(lg), d2 = w2.document;
+      w2.eval("cp={pseudo:'Lea',cle:'lea',pays:'',prive:1,sync:Date.now()};cpVue('priveOuvrir')");
+      const titre = net(d2.querySelector("#menuCompteVue h3").textContent), note = net(d2.querySelector("#menuCompteVue .cp-note").textContent);
+      w2.eval("cpVue('connecte')");
+      const aide = net(d2.getElementById("cpPriveAide").textContent);
+      const anglais = ["Make my profile public", "Your profile will be visible", "Turning it off takes"];
+      T(lg + " : l'ecran et la phrase sont traduits" + (lg === "en" ? " (anglais d'origine)" : ""), titre.length > 5 && note.length > 20 && (lg === "en" ? titre === anglais[0] : !anglais.some(a => (titre + note + aide).includes(a))) && !/(^|\s)[:;!?]/.test(titre + " " + note), titre + " | " + note);
+      w2.close();
+    }
   }
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

@@ -2,6 +2,49 @@
  {
   "d": "2026-11-28",
   "en": [
+   "A private profile stays private",
+   "Making a private profile public again now takes the account code. A child cannot open it alone: the adult who chose the code decides. Turning the private profile on still takes one tap, in Menu, My account."
+  ],
+  "fr": [
+   "La fiche privée reste privée",
+   "Rendre une fiche privée de nouveau publique demande maintenant le code du compte. Un enfant ne peut pas l'ouvrir seul : c'est l'adulte qui a choisi le code qui décide. Allumer la fiche privée se fait toujours d'un geste, dans Menu, Mon compte."
+  ],
+  "es": [
+   "El perfil privado sigue siendo privado",
+   "Volver a hacer público un perfil privado pide ahora el código de la cuenta. Un niño no puede abrirlo solo: decide el adulto que eligió el código. Activar el perfil privado sigue siendo un solo toque, en Menú, Mi cuenta."
+  ],
+  "pt": [
+   "O perfil privado continua privado",
+   "Tornar público de novo um perfil privado agora pede o código da conta. Uma criança não consegue abri-lo sozinha: quem decide é o adulto que escolheu o código. Ativar o perfil privado continua sendo um toque só, em Menu, Minha conta."
+  ],
+  "de": [
+   "Das private Profil bleibt privat",
+   "Wer ein privates Profil wieder öffentlich machen will, braucht jetzt den Code des Kontos. Ein Kind kann es nicht allein öffnen: Der Erwachsene, der den Code gewählt hat, entscheidet. Einschalten geht weiterhin mit einem Tipp, unter Menü, Mein Konto."
+  ],
+  "ru": [
+   "Закрытый профиль остаётся закрытым",
+   "Чтобы снова открыть закрытый профиль, теперь нужен код аккаунта. Ребёнок не откроет его сам: решает взрослый, который выбрал код. Включить закрытый профиль по-прежнему можно одним касанием: Меню, Мой аккаунт."
+  ],
+  "it": [
+   "Il profilo privato resta privato",
+   "Per rendere di nuovo pubblico un profilo privato ora serve il codice dell'account. Un bambino non può aprirlo da solo: decide l'adulto che ha scelto il codice. Per attivare il profilo privato basta sempre un tocco, in Menu, Il mio account."
+  ],
+  "tr": [
+   "Gizli profil gizli kalır",
+   "Gizli bir profili yeniden herkese açmak artık hesabın kodunu istiyor. Bir çocuk onu tek başına açamaz: kodu seçen yetişkin karar verir. Gizli profili açmak yine tek dokunuş: Menü, Hesabım."
+  ],
+  "pl": [
+   "Profil prywatny pozostaje prywatny",
+   "Aby profil prywatny znów stał się publiczny, potrzebny jest teraz kod konta. Dziecko nie otworzy go samo: decyduje dorosły, który wybrał kod. Włączenie profilu prywatnego to nadal jedno dotknięcie: Menu, Moje konto."
+  ],
+  "id": [
+   "Profil pribadi tetap pribadi",
+   "Menjadikan profil pribadi publik lagi sekarang memerlukan kode akun. Anak tidak bisa membukanya sendiri: orang dewasa yang memilih kode yang memutuskan. Menyalakan profil pribadi tetap cukup satu ketukan, di Menu, Akun saya."
+  ]
+ },
+ {
+  "d": "2026-11-28",
+  "en": [
    "The coach says why more often",
    "When you review a game, the coach now explains more of your mistakes. It shows the line that costs you material, or the one you missed, move by move, with what it wins. It also points out an opponent's pawn that becomes a queen, and checkmates in 3 moves. In puzzles, a quiet move that pins a piece now says so, with how many pieces attack that piece and how many defend it."
   ],

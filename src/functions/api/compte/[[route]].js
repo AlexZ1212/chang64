@@ -73,7 +73,9 @@ const SESSIONS_MAX = 10;
 const TAILLE_MAX = 300000;           /* caracteres de la progression en JSON */
 const CREATIONS_PAR_HEURE = 300;     /* au-dela, seules les connexions nouvelles passent encore */
 const CREATIONS_SOUS_PRESSION = 2;   /* ...a raison de deux comptes par connexion et par jour */
-const CREATIONS_PAR_HEURE_MAX = 3000; /* plafond absolu, pour proteger la base */
+const CREATIONS_RESEAU_SOUS_PRESSION = 10; /* ...et de dix par reseau voisin (meme fournisseur, meme quartier) */
+const CREATIONS_PAR_JOUR_MAX = 3000;  /* plafond absolu du jour, pour proteger la base et son quota d'ecritures */
+const MENAGE_DELAI = 3600e3;          /* le menage passe au plus une fois par heure */
 const ESSAIS_COMPTE_JOUR = 30;       /* faux codes par compte et par jour, toutes connexions confondues */
 const PSEUDO_RESERVE = 30 * JOUR;    /* un pseudo quitte reste reserve ce temps-la */
 const DELTA_SEMAINE_MAX = 300;
@@ -293,8 +295,52 @@ const cookieOter = () => ({ "Set-Cookie": COOKIE + "=; Path=/api/; Max-Age=0; Ht
    de cette connexion aujourd'hui (celle-ci comprise). Sans adresse (essai
    local) ou sans la table, on laisse passer en rendant true : ce garde-fou ne
    doit jamais empecher une creation legitime par sa propre panne. */
-async function adresseCompter(request, env, now) {
-  const adresse = request.headers.get("CF-Connecting-IP") || "";
+/* Reseau d'ou vient la requete (2026-11-28, etape 2). Une adresse IPv4 compte
+   pour elle-meme. En IPv6, une box ou un telephone ne recoit pas une adresse
+   mais un bloc entier (/64, des milliards de milliards d'adresses) : compter
+   par adresse laissait un script en changer a chaque requete et passer sous
+   tous les plafonds « par connexion ». On compte donc par bloc /64.
+   « large » est le reseau voisin (/24 en IPv4, /48 en IPv6), qui ne sert que
+   sous pression. Rien de tout cela n'est garde en clair. Rend null sans adresse. */
+function adresseReseaux(request) {
+  const brut = ((request && request.headers.get("CF-Connecting-IP")) || "").trim().toLowerCase();
+  if (!brut) return null;
+  const v4 = brut.match(/^(?:::ffff:)?(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) return { proche: v4.slice(1, 5).join("."), large: v4.slice(1, 4).join(".") + ".0/24" };
+  if (!brut.includes(":")) return { proche: brut, large: brut };
+  const moities = brut.split("::"), tete = moities[0] ? moities[0].split(":") : [], queue = moities.length > 1 && moities[1] ? moities[1].split(":") : [];
+  const groupes = moities.length > 1 ? tete.concat(Array(Math.max(0, 8 - tete.length - queue.length)).fill("0"), queue) : tete;
+  const h = [0, 1, 2, 3].map(i => (parseInt(groupes[i], 16) || 0).toString(16));
+  return { proche: h.join(":") + "::/64", large: h.slice(0, 3).join(":") + "::/48" };
+}
+/* Compteurs globaux des creations reussies : deux lignes de la table
+   creations, une pour l'heure en cours, une pour le jour (UTC). Avant, le
+   plafond se comptait en relisant les comptes crees dans l'heure a chaque
+   tentative : jusqu'a 3 000 lignes lues par requete, de quoi epuiser le quota
+   de lectures de la base rien qu'en frappant a la porte. Sans la table, on
+   retombe sur ce comptage, borne. */
+function creationsCles(now) {
+  const iso = new Date(now).toISOString();
+  return { jour: iso.slice(0, 10), h: "#heure-" + iso.slice(11, 13), j: "#jour" };
+}
+async function creationsLire(env, now) {
+  const k = creationsCles(now);
+  try {
+    const l = (await env.DB.prepare("SELECT empreinte, n FROM creations WHERE jour = ?1 AND empreinte IN (?2, ?3)").bind(k.jour, k.h, k.j).all()).results || [];
+    const n = cle => { const x = l.find(y => y.empreinte === cle); return x ? x.n : 0; };
+    return { heure: n(k.h), jour: n(k.j) };
+  } catch (e) {
+    const r = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM (SELECT 1 FROM comptes WHERE cree > ?1 LIMIT ?3)) AS h, (SELECT COUNT(*) FROM (SELECT 1 FROM comptes WHERE cree > ?2 LIMIT ?4)) AS j")
+      .bind(now - 3600e3, now - JOUR, CREATIONS_PAR_HEURE, CREATIONS_PAR_JOUR_MAX).first();
+    return { heure: r ? r.h : 0, jour: r ? r.j : 0 };
+  }
+}
+async function creationsNoter(env, now) {
+  const k = creationsCles(now), sql = "INSERT INTO creations (empreinte, jour, n) VALUES (?1, ?2, 1) ON CONFLICT(empreinte, jour) DO UPDATE SET n = n + 1";
+  try { await env.DB.batch([env.DB.prepare(sql).bind(k.h, k.jour), env.DB.prepare(sql).bind(k.j, k.jour)]); } catch (e) {}
+}
+async function adresseCompter(reseaux, env, now) {
+  const adresse = reseaux ? reseaux.proche : "";
   if (!adresse) return true;
   const jour = new Date(now).toISOString().slice(0, 10);
   const empreinte = (await hmac("chang64-adresse-v1:" + ((env && env.POIVRE) || "") + ":" + jour, adresse)).slice(0, 22);
@@ -303,6 +349,21 @@ async function adresseCompter(request, env, now) {
       "INSERT INTO creations (empreinte, jour, n) VALUES (?1, ?2, 1) ON CONFLICT(empreinte, jour) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n"
     ).bind(empreinte, jour, CREATIONS_PAR_ADRESSE).first();
     return r ? r.n : false;
+  } catch (e) { return true; }
+}
+/* Sous pression seulement : dix creations au plus par reseau voisin et par
+   jour. Un script qui dispose d'un grand bloc d'adresses (un hebergeur en
+   donne des milliers) ne se fait plus passer pour autant de nouveaux venus.
+   Meme principe : une empreinte du jour, un compteur. Rend false au plafond. */
+async function reseauCompter(reseaux, env, now) {
+  if (!reseaux) return false;
+  const jour = new Date(now).toISOString().slice(0, 10);
+  const empreinte = (await hmac("chang64-reseau-v1:" + ((env && env.POIVRE) || "") + ":" + jour, reseaux.large)).slice(0, 22);
+  try {
+    const r = await env.DB.prepare(
+      "INSERT INTO creations (empreinte, jour, n) VALUES (?1, ?2, 1) ON CONFLICT(empreinte, jour) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n"
+    ).bind(empreinte, jour, CREATIONS_RESEAU_SOUS_PRESSION).first();
+    return !!r;
   } catch (e) { return true; }
 }
 
@@ -375,7 +436,7 @@ async function sessionLire(request, env, now) {
 async function essaiEmpreintes(request, env, id, now) {
   const jour = new Date(now).toISOString().slice(0, 10);
   const sel = "chang64-essai-v1:" + ((env && env.POIVRE) || "") + ":" + jour;
-  const adresse = (request && request.headers.get("CF-Connecting-IP")) || "";
+  const reseaux = adresseReseaux(request), adresse = reseaux ? reseaux.proche : "";
   return { jour, a: (await hmac(sel, "a:" + id + ":" + adresse)).slice(0, 22), c: (await hmac(sel, "c:" + id)).slice(0, 22) };
 }
 async function essaisOublier(env, e, lesquelles) {
@@ -385,6 +446,11 @@ async function codeEssayer(env, id, code, now, request) {
   let e, passe;
   try {
     e = await essaiEmpreintes(request, env, id, now);
+    /* Plafond du jour deja atteint pour ce compte : on le sait par une simple
+       lecture, sans rien ecrire. Sinon un script qui change d'adresse a chaque
+       essai ecrivait une ligne par requete et usait le quota d'ecritures. */
+    const plein = await env.DB.prepare("SELECT n FROM essais WHERE empreinte = ?1 AND jour = ?2").bind(e.c, e.jour).first();
+    if (plein && plein.n >= ESSAIS_COMPTE_JOUR) return { bloque: Date.parse(e.jour + "T00:00:00Z") + JOUR };
     passe = await env.DB.prepare(
       "INSERT INTO essais (empreinte, jour, n, jusqu) VALUES (?1, ?2, 1, 0) ON CONFLICT(empreinte, jour) DO UPDATE SET n = n + 1, " +
       "jusqu = CASE WHEN n + 1 >= ?4 THEN ?3 + MIN(?6, ?5 * (1 << MIN(n + 1 - ?4, 10))) ELSE 0 END WHERE jusqu <= ?3 RETURNING n"
@@ -452,6 +518,7 @@ async function nettoyer(env, now) {
   try { await env.DB.prepare("DELETE FROM amis WHERE compte_id NOT IN (SELECT id FROM comptes) OR ami_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM demandes_amis WHERE cree < ?1 OR de NOT IN (SELECT id FROM comptes) OR a NOT IN (SELECT id FROM comptes)").bind(now - 60 * JOUR).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
+  try { await env.DB.prepare("DELETE FROM stats WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM creations WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM essais WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM pseudos_quittes WHERE jusqu < ?1").bind(now).run(); } catch (e) {}
@@ -461,6 +528,17 @@ async function nettoyer(env, now) {
       env.DB.prepare("DELETE FROM defis WHERE de NOT IN (SELECT id FROM comptes) OR a NOT IN (SELECT id FROM comptes)")
     ]);
   } catch (e) {}
+}
+
+/* Le menage relit plusieurs tables en entier. Lance a chaque creation de
+   compte (et une connexion sur dix), il offrait un moyen simple d'epuiser le
+   quota de lectures : il suffisait de demander des creations en boucle. Il
+   passe desormais au plus une fois par heure et par serveur en marche. */
+let menageFait = 0;
+async function menage(env, now) {
+  if (now >= menageFait && now - menageFait < MENAGE_DELAI) return;
+  menageFait = now;
+  await nettoyer(env, now);
 }
 
 /* ---------- Routes ---------- */
@@ -504,18 +582,28 @@ async function rCreer(d, env, now, request) {
   eloOrdiBorner(d.donnees);
   const texte = donneesTexte(d.donnees);
   if (texte === null) return erreur("donnees", 413);
-  await nettoyer(env, now);
-  const duJour = await adresseCompter(request, env, now);
+  /* Ordre des controles (2026-11-28, etape 2) : du moins cher au plus cher,
+     et rien n'est ecrit tant qu'un refus reste possible sans ecrire.
+     1. Plafond absolu du jour : deux lignes lues, aucune ecrite.
+     2. 20 creations par jour et par connexion (par bloc /64 en IPv6).
+     3. Sous pression (300 creations reussies dans l'heure) : seuls passent
+        les nouveaux venus, deux comptes par connexion et dix par reseau
+        voisin. Un script reparti sur beaucoup d'adresses du meme hebergeur
+        ne ferme plus les inscriptions a tout le monde.
+     Le plafond absolu se compte par jour et non plus par heure : 3 000
+     comptes par heure auraient use en trois heures le quota d'ecritures de
+     la base, et c'est alors tout le site qui s'arretait, pas seulement les
+     inscriptions. */
+  const total = await creationsLire(env, now);
+  if (total.jour >= CREATIONS_PAR_JOUR_MAX) return erreur("plus_tard", 429);
+  const reseaux = adresseReseaux(request);
+  const duJour = await adresseCompter(reseaux, env, now);
   if (duJour === false) return erreur("adresse", 429);
-  /* Plafond de l'heure (2026-11-21) : un script reparti sur une quinzaine de
-     connexions pouvait encore l'atteindre et fermer les inscriptions a tout
-     le monde. Une fois atteint, on ne refuse plus que les connexions qui ont
-     deja cree des comptes aujourd'hui : un nouveau venu passe toujours. Le
-     plafond absolu, dix fois plus haut, protege la base. */
-  const recents = await env.DB.prepare("SELECT COUNT(*) AS n FROM comptes WHERE cree > ?1").bind(now - 3600e3).first();
-  const sousPression = !!recents && recents.n >= CREATIONS_PAR_HEURE;
-  if (recents && recents.n >= CREATIONS_PAR_HEURE_MAX) return erreur("plus_tard", 429);
-  if (sousPression && !(typeof duJour === "number" && duJour <= CREATIONS_SOUS_PRESSION)) return erreur("plus_tard", 429);
+  if (total.heure >= CREATIONS_PAR_HEURE) {
+    if (!(typeof duJour === "number" && duJour <= CREATIONS_SOUS_PRESSION)) return erreur("plus_tard", 429);
+    if (!(await reseauCompter(reseaux, env, now))) return erreur("plus_tard", 429);
+  }
+  await menage(env, now);
   if (await pseudoReserve(env, v.cle, 0, now)) return erreur("pseudo", 409, { raison: "pris" });
   const secours = secoursCreer(), c = chiffres(d.donnees);
   let ligne;
@@ -529,6 +617,7 @@ async function rCreer(d, env, now, request) {
     if (/UNIQUE/i.test(String(e && e.message))) return erreur("pseudo", 409, { raison: "pris" });
     throw e;
   }
+  await creationsNoter(env, now);
   const jeton = await sessionOuvrir(env, ligne.id, now);
   const rep = json({ pseudo: v.pseudo, secours, version: ligne.version }, 201, cookiePoser(jeton));
   rep.headers.append("Set-Cookie", await appareilPoser(dejaCrees.concat([now]), env));
@@ -569,15 +658,32 @@ async function fermeA(env, cible, demandeur) { return (await prive(env, cible)) 
 async function avecPrive(avec, sans, lire) {
   try { return await lire(avec); } catch (e) { return await lire(sans); }
 }
-async function rPrive(s, d, env) {
+/* Verrou (2026-11-28, chantier 24) : fermer sa fiche se fait d'un geste, la
+   rouvrir demande le code du compte. Un enfant ne la rend pas publique seul :
+   c'est l'adulte qui a choisi le code qui decide. La verification se fait
+   ici, avec la meme limite d'essais que la connexion ; le navigateur ne fait
+   que transmettre le code etire. Une fiche deja publique ne demande rien. */
+async function rPrive(s, d, env, now, request) {
   if (d.prive !== 0 && d.prive !== 1) return erreur("requete", 400);
+  if (d.prive === 0 && await prive(env, s.id)) {
+    if (!codeValide(d.code)) return erreur("code", 400);
+    const r = await codeEssayer(env, s.id, d.code, now, request);
+    if (r !== "ok") return reponseEssai(r, now);
+  }
+  /* La fiche se ferme : sa copie publique, gardee cinq minutes, est retiree
+     du cache de ce centre Cloudflare (les autres l'oublient a l'echeance). */
+  if (d.prive === 1) {
+    try {
+      if (typeof caches !== "undefined" && caches.default) await caches.default.delete(new Request(new URL("/api/compte/profil?p=" + encodeURIComponent(s.cle), request.url).toString()));
+    } catch (e) {}
+  }
   try { await env.DB.prepare("UPDATE comptes SET prive = ?2 WHERE id = ?1").bind(s.id, d.prive).run(); }
   catch (e) { return erreur("indisponible", 503); }
   return json({ ok: true, prive: d.prive });
 }
 
 async function rConnexion(d, env, now, request) {
-  if (Math.random() < 0.1) await nettoyer(env, now);
+  await menage(env, now);
   const c = await compteParPseudo(env, d.pseudo);
   /* Pseudo inconnu : meme reponse qu'un mauvais code. */
   if (!c) { await codeHacher(codeValide(d.code) ? d.code : "x", env); return erreur("identifiants", 401); }
@@ -604,11 +710,14 @@ async function rSynchroEcrire(s, d, env, now) {
      d'envoyer : si elle a bouge, on rend l'etat actuel et le navigateur
      fusionne avant de reessayer. Les exercices de la semaine sont comptes
      ici, par difference, et plafonnes par envoi. */
+  /* La date de derniere activite (vu) n'est plus ecrite ici (2026-11-28, lot A
+     de la base) : la lecture de la session l'avance deja une fois par jour, et
+     chaque envoi reecrivait pour rien une ligne de l'index de vu. */
   const r = await env.DB.prepare(
-    "UPDATE comptes SET donnees = ?3, version = version + 1, vu = ?4, note = ?5, serie = ?7, badges = ?8, sprint = ?9, " +
-    "sem_resolus = CASE WHEN sem = ?10 THEN sem_resolus ELSE 0 END + MIN(?11, MAX(0, ?6 - resolus)), resolus = ?6, sem = ?10 " +
+    "UPDATE comptes SET donnees = ?3, version = version + 1, note = ?4, serie = ?6, badges = ?7, sprint = ?8, " +
+    "sem_resolus = CASE WHEN sem = ?9 THEN sem_resolus ELSE 0 END + MIN(?10, MAX(0, ?5 - resolus)), resolus = ?5, sem = ?9 " +
     "WHERE id = ?1 AND version = ?2 RETURNING version"
-  ).bind(s.id, d.version, texte, now, c.note, c.resolus, c.serie, c.badges, c.sprint, sem, DELTA_SEMAINE_MAX).first();
+  ).bind(s.id, d.version, texte, c.note, c.resolus, c.serie, c.badges, c.sprint, sem, DELTA_SEMAINE_MAX).first();
   if (r) {
     try { await liguesSuivre(env, s.id, now); } catch (e) {}
     return json({ version: r.version });
@@ -655,6 +764,7 @@ async function rExporter(s, env) {
     })(),
     version: l.version,
     ligue: ligue ? { semaine: ligue.sem, ligue: ["Pion", "Cavalier", "Fou", "Tour", "Dame"][ligue.ligue] || "Pion", exercices_de_la_semaine: ligue.points, dernier_mouvement: ligue.mouv } : null,
+    autres_compteurs: await statsLire(env, s.id),
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
     reponses_aux_enquetes: enquetes.map(x => ({ le: new Date(x.cree).toISOString(), question: x.question, note: x.note, commentaire: x.commentaire, langue: x.langue })),
@@ -681,6 +791,7 @@ async function effacer(env, id, now) {
   try { await env.DB.prepare("DELETE FROM demandes_amis WHERE de = ?1 OR a = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM invitations WHERE de = ?1 OR a = ?1").bind(id).run(); } catch (e) {}
+  try { await env.DB.prepare("DELETE FROM stats WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   /* Parties par correspondance (2026-11-21) : invitations, recherches et
      parties finies partent tout de suite. Une partie en cours reste le temps
      que l'adversaire revienne : le serveur des parties la lui donne gagnee,
@@ -943,19 +1054,24 @@ async function rEnqueteEcrire(s, d, env, now) {
 /* GET membres?q=<debut de pseudo> -> { membres: [pseudo, ...] }, huit au plus,
    les plus recemment actifs d'abord. Avec session seulement. Le debut saisi
    est ramene a la meme forme que la cle des pseudos (minuscules, sans
-   accents, sosies cyrilliques), et les jokers de LIKE sont neutralises. */
+   accents, sosies cyrilliques). */
 async function rMembres(s, request, env) {
   const brut = (new URL(request.url).searchParams.get("q") || "").normalize("NFC").trim();
   const n = Array.from(brut).length;
   if (n < 2 || n > PSEUDO_MAX || !/^[\p{L}0-9_-]+$/u.test(brut)) return json({ membres: [] });
   const bas = brut.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
   const cle = Array.from(bas).map(c => PSEUDO_SOSIES[c] || c).join("");
-  const motif = cle.replace(/[\\%_]/g, c => "\\" + c) + "%";
-  /* Fiche privee : absent de la recherche. */
+  /* Par intervalle et non plus par LIKE (2026-11-28, lot A de la base) : tous
+     les pseudos qui commencent par « abc » sont entre « abc » et « abc » suivi
+     du plus grand caractere possible. L'index unique de cle sert alors, et la
+     recherche ne lit plus que les lignes trouvees au lieu de toute la table
+     (un LIKE ne s'appuie pas sur cet index). Le « + » devant vu empeche la
+     base de preferer l'index de vu, qui lui ferait tout parcourir.
+     Fiche privee : absent de la recherche. */
   const l = await avecPrive(
-    "SELECT pseudo FROM comptes WHERE cle LIKE ?1 ESCAPE '\\' AND id <> ?2 AND prive = 0 ORDER BY vu DESC LIMIT 8",
-    "SELECT pseudo FROM comptes WHERE cle LIKE ?1 ESCAPE '\\' AND id <> ?2 ORDER BY vu DESC LIMIT 8",
-    async sql => (await env.DB.prepare(sql).bind(motif, s.id).all()).results || []);
+    "SELECT pseudo FROM comptes WHERE cle >= ?1 AND cle < ?1 || char(1114111) AND id <> ?2 AND prive = 0 ORDER BY +vu DESC LIMIT 8",
+    "SELECT pseudo FROM comptes WHERE cle >= ?1 AND cle < ?1 || char(1114111) AND id <> ?2 ORDER BY +vu DESC LIMIT 8",
+    async sql => (await env.DB.prepare(sql).bind(cle, s.id).all()).results || []);
   return json({ membres: l.map(x => x.pseudo) });
 }
 
@@ -1209,6 +1325,53 @@ async function rLigue(s, env, now) {
   return json({ ouvert: true, semaine: e.sem, ligue, mouv: ici ? l.mouv : 0, groupe, monte: ligue < LIGUES - 1 ? k : 0, descend: ligue > 0 ? k : 0 });
 }
 
+/* ---------- Compteurs souples : table stats (2026-11-28, lot B) ----------
+   Une ligne par compte et par compteur : (compte_id, cle, valeur). Pour les
+   compteurs a venir (tournois, clubs, classes), a la place d'une colonne de
+   plus dans comptes a chaque fois : un nouveau compteur est une nouvelle cle,
+   sans commande a passer dans la console de la base ni branche « si la
+   colonne manque ». Un seul index (cle, valeur) sert tous les tableaux.
+   A reserver a ce qui change rarement (fin de partie, fin de tournoi) : chaque
+   changement ecrit deux lignes. Ce qui bouge a chaque exercice reste dans
+   comptes. Aucun compteur d'aujourd'hui n'y est deplace.
+   Cle : minuscules, chiffres, point et tiret bas (« tournoi.v », « club.17.points »).
+   Tant que la table n'existe pas, tout repond « rien » sans erreur. */
+const statCle = c => typeof c === "string" && /^[a-z0-9_]+(\.[a-z0-9_]+){0,3}$/.test(c) && c.length <= 60;
+const STAT_MAX = 1e9;
+/* Ajoute delta (entier, positif ou negatif) au compteur. Rend la nouvelle
+   valeur, ou null si rien n'a ete ecrit (table absente, cle refusee). */
+async function statAjouter(env, id, cle, delta) {
+  if (!statCle(cle) || !Number.isInteger(id) || !Number.isInteger(delta) || !delta) return null;
+  try {
+    const r = await env.DB.prepare(
+      "INSERT INTO stats (compte_id, cle, valeur) VALUES (?1, ?2, MAX(?4, MIN(?5, ?3))) " +
+      "ON CONFLICT(compte_id, cle) DO UPDATE SET valeur = MAX(?4, MIN(?5, valeur + ?3)) RETURNING valeur"
+    ).bind(id, cle, delta, -STAT_MAX, STAT_MAX).first();
+    return r ? r.valeur : null;
+  } catch (e) { return null; }
+}
+/* Tous les compteurs d'un compte : { cle: valeur }, vide sans la table. */
+async function statsLire(env, id) {
+  try {
+    const l = (await env.DB.prepare("SELECT cle, valeur FROM stats WHERE compte_id = ?1 ORDER BY cle LIMIT 500").bind(id).all()).results || [];
+    const o = {};
+    for (const x of l) o[x.cle] = x.valeur;
+    return o;
+  } catch (e) { return {}; }
+}
+/* Le tableau d'un compteur : les n premiers (50 au plus), fiches publiques
+   seulement, [{ p, v }]. Vide sans la table. */
+async function statsTableau(env, cle, n) {
+  if (!statCle(cle)) return [];
+  n = Math.max(1, Math.min(50, Math.floor(n) || 50));
+  try {
+    return await avecPrive(
+      "SELECT c.pseudo AS p, s.valeur AS v FROM stats s JOIN comptes c ON c.id = s.compte_id WHERE s.cle = ?1 AND s.valeur > 0 AND c.prive = 0 ORDER BY s.valeur DESC, s.compte_id ASC LIMIT ?2",
+      "SELECT c.pseudo AS p, s.valeur AS v FROM stats s JOIN comptes c ON c.id = s.compte_id WHERE s.cle = ?1 AND s.valeur > 0 ORDER BY s.valeur DESC, s.compte_id ASC LIMIT ?2",
+      async sql => (await env.DB.prepare(sql).bind(cle, n).all()).results || []);
+  } catch (e) { return []; }
+}
+
 /* ---------- Profil public d'un membre (2026-11-18) ---------- */
 /* GET /api/compte/profil?p=<pseudo>, sans session :
      { p, depuis: "AAAA-MM", s, n, r, j, b, k, rangs: { s, n, r, j, b, k }, bl: [identifiants de badges], pays: "FR" ou "" }
@@ -1218,19 +1381,28 @@ async function rLigue(s, env, now) {
    Les six chiffres sont ceux des tableaux des joueurs (classement.js), avec
    le rang dans chacun : 1 + le nombre de comptes qui font strictement mieux,
    ou null si le joueur n'entre pas dans ce tableau (memes conditions que
-   classement.js). C'est aussi ce qui donne son rang a un joueur au-dela des
+   classement.js) ; 1001 veut dire « au-dela de la 1 000e place ». C'est aussi ce qui donne son rang a un joueur au-dela des
    50 premiers. Rien d'autre ne sort : ni dates precises, ni progression.
    Une seule requete de comptage, a sous-requetes scalaires (pas de UNION :
    D1 en plafonne les termes). Garde cinq minutes dans le cache de Cloudflare,
    comme les tableaux. */
+/* Rangs bornes (2026-11-28, lot A de la base) : on ne compte que les 1 000
+   comptes devant le joueur. Avant, chaque fiche relisait toute la table, huit
+   fois ; le cout grandissait comme le carre du nombre de membres. Au-dela, le
+   rang rendu est 1001 et la page ecrit « 1000+ » (choix d'Alexandre par QCM).
+   Les conditions « serie > 0 », « resolus >= 10 »... restent ecrites telles
+   quelles : c'est a elles que la base reconnait l'index partiel a prendre
+   (compte-schema.sql). Sans ces index, tout marche, plus lentement. */
+const RANG_MAX = 1000;
+const rangDevant = condition => "(SELECT COUNT(*) FROM (SELECT 1 FROM comptes WHERE " + condition + " LIMIT " + RANG_MAX + "))";
 const PROFIL_RANGS = "SELECT " +
-  "(SELECT COUNT(*) FROM comptes WHERE sem = ?1 AND sem_resolus > ?2) AS s, " +
-  "(SELECT COUNT(*) FROM comptes WHERE resolus >= 10 AND note > ?3) AS n, " +
-  "(SELECT COUNT(*) FROM comptes WHERE resolus > ?4) AS r, " +
-  "(SELECT COUNT(*) FROM comptes WHERE serie > ?5) AS j, " +
-  "(SELECT COUNT(*) FROM comptes WHERE badges > ?6) AS b, " +
-  "(SELECT COUNT(*) FROM comptes WHERE sprint > ?7) AS k, " +
-  "(SELECT COUNT(*) FROM comptes WHERE direct_v > ?8) AS d";
+  rangDevant("sem = ?1 AND sem_resolus > ?2") + " AS s, " +
+  rangDevant("resolus >= 10 AND note > ?3") + " AS n, " +
+  rangDevant("resolus > ?4") + " AS r, " +
+  rangDevant("serie > 0 AND serie > ?5") + " AS j, " +
+  rangDevant("badges > 0 AND badges > ?6") + " AS b, " +
+  rangDevant("sprint > 0 AND sprint > ?7") + " AS k, " +
+  rangDevant("direct_v > 0 AND direct_v > ?8") + " AS d";
 /* Les memes, parmi les fiches publiques (2026-11-24). */
 const PROFIL_RANGS_PUBLICS = PROFIL_RANGS.replace(/FROM comptes WHERE /g, "FROM comptes WHERE prive = 0 AND ");
 /* Elo entre membres d'un compte, ou null s'il n'a pas encore joue de partie
@@ -1273,10 +1445,23 @@ async function duelsLire(env, id) {
   try {
     const l = await env.DB.prepare("SELECT duel_v, duel_n, duel_d FROM comptes WHERE id = ?1").bind(id).first();
     if (!l) return null;
-    const g = await avecPrive("SELECT COUNT(*) AS u FROM comptes WHERE prive = 0 AND duel_v > ?1", "SELECT COUNT(*) AS u FROM comptes WHERE duel_v > ?1",
+    const g = await avecPrive("SELECT " + rangDevant("prive = 0 AND duel_v > 0 AND duel_v > ?1") + " AS u", "SELECT " + rangDevant("duel_v > 0 AND duel_v > ?1") + " AS u",
       sql => env.DB.prepare(sql).bind(l.duel_v).first());
     return { v: l.duel_v, n: l.duel_n, d: l.duel_d, rang: l.duel_v > 0 ? g.u + 1 : null };
   } catch (e) { return null; }
+}
+/* Ce que la fiche montre de la progression : la liste des badges et l'Elo
+   contre l'ordinateur. Avant, le serveur chargeait la progression entiere
+   (jusqu'a 300 000 caracteres) et la decodait deux fois. La base en extrait
+   maintenant elle-meme les deux morceaux (2026-11-28, lot A) : le serveur ne
+   recoit et ne decode plus que quelques lignes. Une progression illisible
+   rend une fiche sans badges, comme avant. */
+async function progressionFiche(env, id) {
+  const lire = x => { if (typeof x !== "string") return null; try { return JSON.parse(x); } catch (e) { return null; } };
+  try {
+    const l = await env.DB.prepare("SELECT json_extract(donnees, '$.progress.badges') AS b, json_extract(donnees, '$.progress.eloOrdi') AS e FROM comptes WHERE id = ?1 AND donnees IS NOT NULL").bind(id).first();
+    return { badges: l ? lire(l.b) : null, elo: l ? lire(l.e) : null };
+  } catch (e) { return { badges: null, elo: null }; }
 }
 async function rProfil(request, env, now, waitUntil) {
   const v = pseudoValider(new URL(request.url).searchParams.get("p") || "");
@@ -1284,7 +1469,7 @@ async function rProfil(request, env, now, waitUntil) {
   const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
   const cle = new Request(new URL("/api/compte/profil?p=" + encodeURIComponent(v.cle), request.url).toString());
   if (cache) { const deja = await cache.match(cle); if (deja) return deja; }
-  const c = await env.DB.prepare("SELECT id, pseudo, cree, note, resolus, serie, badges, sprint, sem, sem_resolus, donnees, direct_v, direct_n, direct_d FROM comptes WHERE cle = ?1").bind(v.cle).first();
+  const c = await env.DB.prepare("SELECT id, pseudo, cree, note, resolus, serie, badges, sprint, sem, sem_resolus, direct_v, direct_n, direct_d FROM comptes WHERE cle = ?1").bind(v.cle).first();
   if (!c) return erreur("inconnu", 404);
   /* Fiche privee : ouverte seulement a lui et a ses amis, et jamais gardee
      dans le cache partage. */
@@ -1295,19 +1480,16 @@ async function rProfil(request, env, now, waitUntil) {
     secrete = true;
   }
   let bl = [], eo = null;
-  try {
-    const e = c.donnees ? eloOrdiPropre((JSON.parse(c.donnees).progress || {}).eloOrdi) : null;
+  {
+    const pf = await progressionFiche(env, c.id), e = eloOrdiPropre(pf.elo);
     if (e) eo = { r: e.r, n: e.n };
-  } catch (e) {}
-  try {
-    const liste = c.donnees ? (JSON.parse(c.donnees).progress || {}).badges : null;
-    if (Array.isArray(liste)) bl = Array.from(new Set(liste.filter(x => typeof x === "string" && /^[a-z0-9_]{2,40}$/.test(x)))).slice(-400);
-  } catch (e) {}
+    if (Array.isArray(pf.badges)) bl = Array.from(new Set(pf.badges.filter(x => typeof x === "string" && /^[a-z0-9_]{2,40}$/.test(x)))).slice(-400);
+  }
   const semaine = lundi(now), s = c.sem === semaine ? c.sem_resolus : 0;
   /* Les rangs se comptent parmi les fiches publiques, comme les tableaux. */
   const g = await avecPrive(PROFIL_RANGS_PUBLICS, PROFIL_RANGS,
     sql => env.DB.prepare(sql).bind(semaine, s, c.note, c.resolus, c.serie, c.badges, c.sprint, c.direct_v).first());
-  const rang = (dedans, devant) => dedans ? devant + 1 : null;
+  const rang = (dedans, devant) => dedans ? Math.min(devant, RANG_MAX) + 1 : null;
   const ef = await eloFamillesLire(env, c.id), df = await directFamillesLire(env, c.id), du = await duelsLire(env, c.id);
   const rep = json({
     p: c.pseudo, depuis: new Date(c.cree).toISOString().slice(0, 7),
@@ -1386,7 +1568,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     if (route === "defi-bloquer") return await rDefiBloquer(s, d, env, now);
     if (route === "defi-debloquer") return await rDefiDebloquer(s, d, env);
     if (route === "pays") return await rPays(s, d, env);
-    if (route === "prive") return await rPrive(s, d, env);
+    if (route === "prive") return await rPrive(s, d, env, now, request);
     if (route === "ami-ajouter") return await rAmiAjouter(s, d, env, now);
     if (route === "ami-retirer") return await rAmiRetirer(s, d, env);
     if (route === "ami-accepter") return await rAmiAccepter(s, d, env, now);
@@ -1399,4 +1581,4 @@ export async function onRequest({ request, env, params, waitUntil }) {
 }
 
 /* Pour les tests seulement : Pages ne fait de route que de onRequest*. */
-export const _essai = { eloOrdiPropre, CREATIONS_PAR_HEURE, CREATIONS_SOUS_PRESSION, ESSAIS_COMPTE_JOUR, ESSAIS_CODE, PSEUDO_RESERVE, liguesCalculer, liguesRepartir, liguesOublier: () => { liguesMemo = { sem: "" }; }, LIGUE_SEUIL, CREATIONS_PAR_ADRESSE, COMPTES_PAR_APPAREIL, APPAREIL_DUREE, pseudoValider, nettoyer, lundi, chiffres, secoursNormaliser, codeHacher, codeComparer, egal, INACTIF, DUREE_JETON, DUREE_LIEN, BLOCAGE, CREATIONS_PAR_HEURE, TAILLE_MAX };
+export const _essai = { RANG_MAX, statAjouter, statsLire, statsTableau, statCle, adresseReseaux, creationsCles, CREATIONS_PAR_JOUR_MAX, CREATIONS_RESEAU_SOUS_PRESSION, menageOublier: () => { menageFait = 0; }, eloOrdiPropre, CREATIONS_PAR_HEURE, CREATIONS_SOUS_PRESSION, ESSAIS_COMPTE_JOUR, ESSAIS_CODE, PSEUDO_RESERVE, liguesCalculer, liguesRepartir, liguesOublier: () => { liguesMemo = { sem: "" }; }, LIGUE_SEUIL, CREATIONS_PAR_ADRESSE, COMPTES_PAR_APPAREIL, APPAREIL_DUREE, pseudoValider, nettoyer, lundi, chiffres, secoursNormaliser, codeHacher, codeComparer, egal, INACTIF, DUREE_JETON, DUREE_LIEN, BLOCAGE, CREATIONS_PAR_HEURE, TAILLE_MAX };

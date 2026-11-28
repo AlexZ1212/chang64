@@ -1032,7 +1032,7 @@ module.exports = {
 "Blocked players":"Engellenen oyuncular",
 "Unblock":"Engeli kaldır",
 /* Fiche d'un membre et rang au-dela des 50 premiers (2026-11-18). */
-"Player profile":"Oyuncu profili","Private profile":"Gizli profil","For a child: turn it on. No profile or tables for others, and only friends can invite.":"Bir çocuk için: aç. Başkalarına profil ve tablo yok, yalnızca arkadaşları davet edebilir.","This player has a private profile.":"Bu oyuncunun profili gizli.","Your profile is private: only your friends can see it.":"Profilin gizli: yalnızca arkadaşların görebilir.","Private profile: you can see it because you are friends.":"Gizli profil: arkadaş olduğunuz için görüyorsun.",
+"Player profile":"Oyuncu profili","Private profile":"Gizli profil","For a child: turn it on. No profile or tables for others, and only friends can invite.":"Bir çocuk için: aç. Başkalarına profil ve tablo yok, yalnızca arkadaşları davet edebilir.","Turning it off takes the account code.":"Kapatmak için hesabın kodu gerekir.","Make my profile public":"Profilimi herkese aç","Your profile will be visible to all players again. Type the account code to confirm.":"Profilin yeniden tüm oyunculara görünür olacak. Onaylamak için hesabın kodunu yaz.","Your profile is public again.":"Profilin yeniden herkese açık.","This player has a private profile.":"Bu oyuncunun profili gizli.","Your profile is private: only your friends can see it.":"Profilin gizli: yalnızca arkadaşların görebilir.","Private profile: you can see it because you are friends.":"Gizli profil: arkadaş olduğunuz için görüyorsun.",
 "Member since {date}":"Üyelik başlangıcı: {date}",
 "Could not load this profile.":"Bu profil yüklenemedi.",
 "Invite to a duel":"Düelloya davet et",

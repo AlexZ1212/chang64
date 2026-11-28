@@ -129,6 +129,51 @@ CREATE INDEX IF NOT EXISTS comptes_note ON comptes (note DESC);
 CREATE INDEX IF NOT EXISTS comptes_resolus ON comptes (resolus DESC);
 CREATE INDEX IF NOT EXISTS comptes_sem ON comptes (sem, sem_resolus DESC);
 
+-- ---------------------------------------------------------------------------
+-- Lot A de la base (2026-11-28, etape 2 ; a executer en production seulement
+-- apres l'accord d'Alexandre, une ligne a la fois dans la console D1).
+-- Un index par tableau qui n'en avait pas. Chacun est « partiel » : il ne
+-- contient que les comptes qui entrent dans le tableau (chiffre positif), il
+-- reste donc petit et ne coute une ecriture que lorsque ce chiffre change.
+-- La colonne prive est dans l'index pour que le rang d'une fiche (compter les
+-- joueurs devant, fiches publiques seulement) se lise dans l'index seul, sans
+-- ouvrir les lignes de la table.
+-- Le sixieme sert le tableau « note » : celui-ci ne garde que les comptes qui
+-- ont resolu au moins 10 exercices, et sans cet index la base devait ouvrir
+-- chaque compte mieux note pour le verifier (tous les nouveaux comptes partent
+-- a 800).
+-- Les requetes doivent garder leur condition ecrite telle quelle (« serie > 0 »,
+-- « resolus >= 10 »...) : c'est a elle que la base reconnait l'index.
+-- Sans ces index, le code marche a l'identique, plus lentement.
+CREATE INDEX IF NOT EXISTS comptes_serie ON comptes (serie DESC, prive) WHERE serie > 0;
+CREATE INDEX IF NOT EXISTS comptes_badges ON comptes (badges DESC, prive) WHERE badges > 0;
+CREATE INDEX IF NOT EXISTS comptes_sprint ON comptes (sprint DESC, prive) WHERE sprint > 0;
+CREATE INDEX IF NOT EXISTS comptes_direct ON comptes (direct_v DESC, prive) WHERE direct_v > 0;
+CREATE INDEX IF NOT EXISTS comptes_duels ON comptes (duel_v DESC, prive) WHERE duel_v > 0;
+CREATE INDEX IF NOT EXISTS comptes_note_classes ON comptes (note DESC, prive, resolus) WHERE resolus >= 10;
+-- Verification apres execution (voir le compte rendu de l'etape 2) :
+--   SELECT name, partial FROM pragma_index_list('comptes') ORDER BY name;
+--   EXPLAIN QUERY PLAN SELECT COUNT(*) FROM (SELECT 1 FROM comptes WHERE prive = 0 AND serie > 0 AND serie > 3 LIMIT 1000);
+--     attendu : « USING COVERING INDEX comptes_serie »
+
+-- Lot B de la base (2026-11-28, etape 2 ; meme regle : apres l'accord
+-- d'Alexandre). Les prochains compteurs (tournois, clubs, classes) : une ligne
+-- par compte et par compteur, au lieu d'une colonne de plus dans comptes a
+-- chaque fois. cle : le nom du compteur (« tournoi.v », « club.17.points »).
+-- Un seul index sert tous les tableaux a venir. Effacee avec le compte.
+-- Aucun compteur existant n'y est deplace. Sans la table, le code repond
+-- « aucun compteur » sans erreur (statAjouter, statsLire, statsTableau).
+CREATE TABLE IF NOT EXISTS stats (
+  compte_id INTEGER NOT NULL,
+  cle TEXT NOT NULL,
+  valeur INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (compte_id, cle)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS stats_tableau ON stats (cle, valeur DESC);
+-- Verification :
+--   SELECT name, type FROM pragma_table_info('stats');
+--   SELECT name FROM pragma_index_list('stats');
+
 -- Sessions : le jeton n'est jamais garde en clair, seulement son empreinte.
 CREATE TABLE IF NOT EXISTS jetons (
   hash TEXT PRIMARY KEY,

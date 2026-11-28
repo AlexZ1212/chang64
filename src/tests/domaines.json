@@ -179,7 +179,7 @@
     "compte": {
       "titre": "Compte et serveur",
       "tests": [
-        "check_code_progression", "check_compte_securite", "check_compte_serveur",
+        "check_base_lots", "check_code_progression", "check_compte_defense", "check_compte_securite", "check_compte_serveur",
         "check_compte_synchro", "check_connecte_ou_non", "check_duels_serveur",
         "check_erreurs_signaler", "check_fiche_privee", "check_ligues"
       ],

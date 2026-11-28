@@ -663,6 +663,11 @@ function cpVue(ecran,donnees){
       '<p class="cp-note">'+cpE("The previous recovery code will stop working.")+"</p>"+
       cpChamp("cpAncien","Your code",cpAttrCode(false))+msg+
       '<button type="button" class="btn primary cp-large" id="cpSecoursNouveauOk">'+cpE("Show a new recovery code")+"</button>"+retour("connecte");
+  }else if(ecran==="priveOuvrir"){
+    h="<h3>"+cpE("Make my profile public")+"</h3>"+
+      '<p class="cp-note">'+cpE("Your profile will be visible to all players again. Type the account code to confirm.")+"</p>"+
+      cpChamp("cpAncien","Your code",cpAttrCode(false))+msg+
+      '<button type="button" class="btn primary cp-large" id="cpPriveOuvrirOk">'+cpE("Make my profile public")+"</button>"+retour("connecte");
   }else if(ecran==="supprimer"){
     h="<h3>"+cpE("Delete my account")+"</h3>"+
       '<p class="cp-note">'+cpE("Your account, your username and everything saved on our server are erased at once, for good. The progress on this device stays here.")+"</p>"+
@@ -835,6 +840,10 @@ async function cpAction(id){
     cpOccupe(true);
     r=await cpApi("POST","secours-nouveau",{code:await cpEtirer(cp.cle,$("cpAncien").value)});
     if(r.s===200){cpVue("secoursVu",{secours:r.j.secours});return;}
+  }else if(id==="cpPriveOuvrirOk"){
+    cpOccupe(true);
+    r=await cpApi("POST","prive",{prive:0,code:await cpEtirer(cp.cle,$("cpAncien").value)});
+    if(r.s===200&&cp){cp.prive=0;cpSauver();cppCache={};cpVue("connecte");cpMessage(t("Your profile is public again."),true);return;}
   }else if(id==="cpSupprimerOk"){
     cpOccupe(true);
     r=await cpApi("POST","supprimer",{code:await cpEtirer(cp.cle,$("cpAncien").value)});
@@ -1027,7 +1036,7 @@ async function cpjVue(par){
     const cle=CPJ_COLONNES[CPJ.findIndex(x=>x[0]===p)][0];
     cppLire(cp.pseudo).then(j=>{
       const e=$("cpjMonRang"),rang=j&&j.rangs?j.rangs[cle]:null;
-      if(e&&p===cpjPar&&rang)e.textContent=t("Your rank: {n}",{n:rang});
+      if(e&&p===cpjPar&&rang)e.textContent=t("Your rank: {n}",{n:cppRang(rang)});
     }).catch(()=>{});
   }
 }
@@ -1134,6 +1143,10 @@ async function cpyLire(){
   const s=$("cpPays");if(s)s.value=cp.pays;
   cpPriveMaj();
 }
+/* Le serveur ne compte que les 1 000 joueurs devant (2026-11-28, lot A de
+   la base) : au-dela, il rend 1001 et la page ecrit « 1000+ ». */
+const CPP_RANG_MAX=1000;
+function cppRang(r){r=cpNombre(r);return r>CPP_RANG_MAX?CPP_RANG_MAX+"+":String(r);}
 /* ---------- Fiche privee (2026-11-24, choix d'Alexandre par QCM) ----------
    Un interrupteur dans Mon compte, eteint par defaut, avec la phrase pour les
    parents dessous. Allume : plus de fiche pour les autres (sauf ses amis),
@@ -1143,7 +1156,7 @@ async function cpyLire(){
 function cpPriveBloc(on){
   return '<button type="button" class="adapte cp-prive" id="cpPrive" role="switch" aria-checked="'+(on?"true":"false")+'" aria-describedby="cpPriveAide">'+
     '<span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte">'+cpE("Private profile")+"</span></button>"+
-    '<p class="cp-note cp-prive-aide" id="cpPriveAide">'+cpE("For a child: turn it on. No profile or tables for others, and only friends can invite.")+"</p>";
+    '<p class="cp-note cp-prive-aide" id="cpPriveAide">'+cpE("For a child: turn it on. No profile or tables for others, and only friends can invite.")+" "+cpE("Turning it off takes the account code.")+"</p>";
 }
 function cpPriveMaj(){
   const b=$("cpPrive");if(b&&cp)b.setAttribute("aria-checked",cp.prive===1?"true":"false");
@@ -1151,7 +1164,11 @@ function cpPriveMaj(){
 document.addEventListener("click",async e=>{
   const b=e.target&&e.target.closest?e.target.closest("#cpPrive"):null;
   if(!b||!cp||b.disabled)return;
-  const v=cp.prive===1?0:1;
+  /* Verrou (2026-11-28, chantier 24) : rouvrir sa fiche demande le code du
+     compte, sur un ecran a part (choix d'Alexandre par QCM). Le serveur
+     verifie ; ici on ne fait que demander le code et le transmettre. */
+  if(cp.prive===1){cpVue("priveOuvrir");return;}
+  const v=1;
   b.disabled=true;
   const r=await cpApi("POST","prive",{prive:v});
   b.disabled=false;
@@ -1410,7 +1427,7 @@ async function cppOuvrir(pseudo){
     (j.prive===1?'<p class="cp-note cp-centre cpp-prive">'+cpE(moi?"Your profile is private: only your friends can see it.":"Private profile: you can see it because you are friends.")+"</p>":"")+
     '<ul class="cpp-liste">'+CPJ.map(([,nom],i)=>{
       const k=CPJ_COLONNES[i][0],rang=cpNombre(rangs[k]);
-      return "<li><span>"+cpE(nom)+"</span><b>"+echapper(String(cpNombre(j[k])))+'</b><span class="cpp-rang">'+(rang>0?"#"+rang:"–")+"</span></li>";
+      return "<li><span>"+cpE(nom)+"</span><b>"+echapper(String(cpNombre(j[k])))+'</b><span class="cpp-rang">'+(rang>0?"#"+cppRang(rang):"–")+"</span></li>";
     }).join("")+"</ul>"+
     /* Parties en direct : le detail, des qu'une partie a compte. */
     cppDirect(j.dir)+

@@ -103,8 +103,13 @@ const JOUR = 864e5;
 
   console.log("Creations : plafond de l'heure");
   avancer(2 * JOUR);
-  const poser = n => { const st = env.DB.brut.prepare("INSERT INTO comptes (cle, pseudo, pin_hash, secours_hash, cree, vu) VALUES (?, ?, 'x', 'x', ?, ?)"); for (let i = 0; i < n; i++) st.run("masse" + i + "x" + Date.now(), "Masse" + i + "x" + Date.now(), Date.now() - 60e3, Date.now()); };
-  const total = () => lignes("SELECT COUNT(*) AS n FROM comptes WHERE cree > ?", Date.now() - 3600e3)[0].n;
+  let poser = n => { const st = env.DB.brut.prepare("INSERT INTO comptes (cle, pseudo, pin_hash, secours_hash, cree, vu) VALUES (?, ?, 'x', 'x', ?, ?)"); for (let i = 0; i < n; i++) st.run("masse" + i + "x" + Date.now(), "Masse" + i + "x" + Date.now(), Date.now() - 60e3, Date.now()); };
+  /* Depuis le 2026-11-28 les creations reussies se comptent dans la table
+     creations : une ligne pour l'heure, une pour le jour. poser() avance les
+     deux, comme le feraient autant de vraies creations. */
+  const compteur = quoi => { const k = E.creationsCles(Date.now()); return (lignes("SELECT n FROM creations WHERE empreinte = ? AND jour = ?", k[quoi], k.jour)[0] || { n: 0 }).n; };
+  const total = () => compteur("h");
+  { const poserComptes = poser; poser = n => { poserComptes(n); const k = E.creationsCles(Date.now()); for (const c of [k.h, k.j]) env.DB.brut.prepare("INSERT INTO creations (empreinte, jour, n) VALUES (?, ?, ?) ON CONFLICT(empreinte, jour) DO UPDATE SET n = n + excluded.n").run(c, k.jour, n); }; }
   poser(E.CREATIONS_PAR_HEURE - total());
   T("300 comptes crees dans l'heure", total() === E.CREATIONS_PAR_HEURE, String(total()));
   r = await appel("POST", "creer", { pseudo: "Nouveau1", code: code(1) }, { ip: "192.0.2.50" });
@@ -117,12 +122,12 @@ const JOUR = 864e5;
   T("une autre connexion n'est pas genee par la premiere", r.s === 201, r.texte);
   r = await appel("POST", "creer", { pseudo: "Nouveau5", code: code(1) });
   T("sans adresse connue, on reste prudent : plus tard", r.s === 429 && r.j.erreur === "plus_tard", r.texte);
-  poser(3000 - total());
+  poser(E.CREATIONS_PAR_JOUR_MAX - compteur("j"));
   r = await appel("POST", "creer", { pseudo: "Nouveau6", code: code(1) }, { ip: "192.0.2.60" });
-  T("plafond absolu (3000 dans l'heure) : plus personne, meme nouveau", r.s === 429 && r.j.erreur === "plus_tard", r.texte);
-  avancer(3700e3);
+  T("plafond absolu (3000 dans la journee) : plus personne, meme nouveau", r.s === 429 && r.j.erreur === "plus_tard", r.texte);
+  avancer(JOUR);
   r = await appel("POST", "creer", { pseudo: "Nouveau6", code: code(1) }, { ip: "192.0.2.60" });
-  T("une heure plus tard, les inscriptions reprennent", r.s === 201, r.texte);
+  T("le lendemain, les inscriptions reprennent", r.s === 201, r.texte);
 
   console.log("Pseudo quitte : reserve 30 jours");
   avancer(JOUR);

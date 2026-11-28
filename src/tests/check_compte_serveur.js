@@ -135,7 +135,9 @@ const avancer = ms => { decalage += ms; };
   T("blocage plafonne a 24 h", r.s === 200);
   /* Les essais sont comptes dans la table essais (2026-11-21), par connexion. */
   await appel("POST", "connexion", { pseudo: "Alexandre", code: code(9) });
-  env.DB.brut.exec("UPDATE essais SET n = 30");
+  /* La ligne de la connexion (posee la premiere), pas celle du compte : depuis
+     le 2026-11-28, le plafond du compte se lit avant toute ecriture. */
+  env.DB.brut.exec("UPDATE essais SET n = 30 WHERE rowid = (SELECT MIN(rowid) FROM essais)");
   await appel("POST", "connexion", { pseudo: "Alexandre", code: code(9) });
   l = lignes("SELECT MAX(jusqu) AS bloque_jusqu FROM essais")[0];
   T("meme apres 30 echecs, pas plus de 24 h", l.bloque_jusqu - Date.now() <= 864e5 && l.bloque_jusqu - Date.now() > 864e5 - 5000, String(l.bloque_jusqu - Date.now()));
@@ -271,8 +273,9 @@ const avancer = ms => { decalage += ms; };
 
   console.log("\nGarde-fous");
   env = { DB: fausseD1() };
-  env.DB.brut.exec("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < " + E.CREATIONS_PAR_HEURE + ") " +
-    "INSERT INTO comptes (cle, pseudo, pin_hash, secours_hash, cree, vu) SELECT 'robot' || i, 'robot' || i, 'x', 'x', " + Date.now() + ", " + Date.now() + " FROM n");
+  /* Depuis le 2026-11-28, les creations reussies se comptent dans la table
+     creations (une ligne pour l'heure, une pour le jour). */
+  { const k = E.creationsCles(Date.now()); env.DB.brut.prepare("INSERT INTO creations (empreinte, jour, n) VALUES (?, ?, ?)").run(k.h, k.jour, E.CREATIONS_PAR_HEURE); }
   r = await appel("POST", "creer", { pseudo: "Suivant", code: code(1) });
   T("trop de creations dans l'heure : 429", r.s === 429 && r.j.erreur === "plus_tard", r.texte);
   avancer(3700e3);
@@ -492,13 +495,14 @@ const avancer = ms => { decalage += ms; };
     T("la vingt et unieme : refusee, sans compte cree", refus.s === 429 && refus.j.erreur === "adresse" && lignes("SELECT COUNT(*) AS n FROM comptes")[0].n === E.CREATIONS_PAR_ADRESSE, JSON.stringify(refus));
     T("une autre connexion n'est pas touchee", (await creerDepuis("198.51.100.4", "Ailleurs")).s === 201);
     T("sans adresse (essai local) : pas de plafond par connexion", (await creerDepuis("", "SansAdresse")).s === 201);
-    const garde = lignes("SELECT empreinte, jour, n FROM creations ORDER BY n DESC");
+    const garde = lignes("SELECT empreinte, jour, n FROM creations WHERE empreinte NOT LIKE '#%' ORDER BY n DESC");
+    T("a cote : les deux compteurs globaux, de l'heure et du jour", lignes("SELECT empreinte, n FROM creations WHERE empreinte LIKE '#%' ORDER BY empreinte").map(x => x.empreinte.replace(/\d+/, "") + "=" + x.n).join() === "#heure-=22,#jour=22", JSON.stringify(lignes("SELECT empreinte, n FROM creations WHERE empreinte LIKE '#%'")));
     T("en base : une empreinte et un compteur, jamais l'adresse", garde.length === 2 && garde[0].n === E.CREATIONS_PAR_ADRESSE && garde.every(x => /^[A-Za-z0-9_-]{22}$/.test(x.empreinte) && /^\d{4}-\d{2}-\d{2}$/.test(x.jour)) && !/203\.0\.113|198\.51\.100/.test(JSON.stringify(garde)), JSON.stringify(garde));
     T("l'adresse n'apparait nulle part dans la base", !/203\.0\.113\.7/.test(JSON.stringify(lignes("SELECT * FROM comptes")) + JSON.stringify(lignes("SELECT * FROM jetons"))));
     /* Le lendemain : l'empreinte change, le compteur repart, les lignes de la veille sont effacees. */
     avancer(86400e3);
     T("le lendemain : de nouveau possible", (await creerDepuis("203.0.113.7", "Lendemain")).s === 201);
-    const apres = lignes("SELECT empreinte, jour, n FROM creations");
+    const apres = lignes("SELECT empreinte, jour, n FROM creations WHERE empreinte NOT LIKE '#%'");
     T("les compteurs de la veille sont effaces, l'empreinte du jour est differente", apres.length === 1 && apres[0].n === 1 && apres[0].empreinte !== garde[0].empreinte, JSON.stringify(apres));
     avancer(-86400e3);
     /* Sans la table (code publie avant sa creation) : la creation marche. */

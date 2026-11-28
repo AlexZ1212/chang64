@@ -24,7 +24,10 @@ let ok=0,ko=0;
 const T=(n,c,d)=>{if(c){ok++;console.log("  OK   "+n)}else{ko++;console.log("  FAIL "+n+(d?"  -> "+d:""))}};
 
 console.log("\n--- Deux caches distincts ---");
-T("cache de la coquille", /const CACHE="chang64-\d+"/.test(sw));
+/* Depuis le 2026-11-28 le nom porte aussi l'empreinte des fichiers du
+   programme (/prog/), voir build_site.js ; le programme a son propre cache. */
+T("cache de la coquille", /const CACHE="chang64-\d+-[0-9a-f]{10}"/.test(sw), (sw.match(/const CACHE="[^"]*"/)||[])[0]);
+T("cache du programme a part, au nom fixe", /const PROG_CACHE="chang64-prog"/.test(sw));
 /* Depuis le 2026-10-25, la version du cache de donnees est une empreinte
    du contenu de data/ (hexadecimale), plus l'heure du build. */
 T("cache de donnees separe", /const DATA_CACHE="chang64-data-[0-9a-f]{12}"/.test(sw));
@@ -60,6 +63,7 @@ T("les ecritures sont serialisees", /fileDeco=fileDeco\.then/.test(sw),
 console.log("\n--- Le menage de l'activation ---");
 T("l'activation epargne les deux caches",
   /k!==CACHE&&k!==DATA_CACHE/.test(sw), "un des deux caches serait efface a chaque activation");
+T("l'activation epargne aussi le cache du programme", /k!==PROG_CACHE/.test(sw));
 
 console.log("\n--- Le moteur reste dehors ---");
 T("les 7 Mo du moteur ne sont pas mis en cache", /startsWith\("\/engine\/"\)\)return;/.test(sw));
@@ -119,7 +123,7 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
     await new Promise(r=>setTimeout(r,20));   // les put() partent apres la reponse
     return !!p;
   };
-  const coquille=()=>{const n=[...magasins.keys()].find(k=>/^chang64-\d+$/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
+  const coquille=()=>{const n=[...magasins.keys()].find(k=>/^chang64-\d+-[0-9a-f]+$/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
   const donnees=()=>{const n=[...magasins.keys()].find(k=>/^chang64-data-/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
 
   for(const q of ["/","/?fbclid=IwAR0abc","/?utm_source=twitter&utm_medium=social"])await servir(q,true);
@@ -138,6 +142,11 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
   T("/engine/ n'est toujours pas intercepte", (await servir("/engine/stockfish.wasm",false))===false);
   await servir("/manifest.webmanifest?v=2",false);
   T("un fichier non HTML garde sa requete pour cle", coquille().includes(ORIGINE+"/manifest.webmanifest?v=2"));
+  /* Programme hors de la page (2026-11-28) : /prog/ a son propre cache. */
+  await servir("/prog/app-demarrage.0123456789.js",false);
+  const prog=()=>magasins.has("chang64-prog")?[...magasins.get("chang64-prog").m.keys()]:[];
+  T("/prog/ va dans le cache du programme", prog().some(u=>String(u).includes("/prog/app-demarrage.0123456789.js")), prog().join(" | "));
+  T("/prog/ ne passe pas par la coquille", !coquille().some(u=>u.includes("/prog/")));
 
   /* Ajoute le 2026-10-25 : en mode avion sur iPhone, les exercices ne se
      chargeaient plus. Une seance ordinaire demande neuf fichiers (mesure

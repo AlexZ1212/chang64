@@ -3,7 +3,10 @@
    passage d'une publication a la suivante, dans un vrai Chrome.
 
    Usage :
-     node mesure_programme_versions.js <v1> <v2> <v3>
+     node mesure_programme_versions.js <v1> <v2> <v3> [ancienne]
+   [ancienne] : releve d'une construction d'avant le changement (les dix
+   index.html et son sw.js) ; le visiteur commence alors par elle (etape 0),
+   comme tous les habitues le jour de la publication.
    Chaque dossier vN est un releve d'une construction : les dix index.html,
    sw.js et prog/ (le reste, data/, polices..., est servi depuis site/). Les
    trois constructions ne different que par une ligne de demarrage
@@ -28,7 +31,12 @@ const fs = require("fs"), path = require("path"), http = require("http");
 const { ouvrir } = require("./tests/outils/chrome_sans_fenetre.js");
 const SITE = path.join(__dirname, "site");
 const V = process.argv.slice(2, 5).map(d => path.resolve(d));
-if (V.length !== 3 || !V.every(d => fs.existsSync(path.join(d, "sw.js")))) { console.error("Usage : node mesure_programme_versions.js <v1> <v2> <v3>"); process.exit(2); }
+if (V.length !== 3 || !V.every(d => fs.existsSync(path.join(d, "sw.js")))) { console.error("Usage : node mesure_programme_versions.js <v1> <v2> <v3> [ancienne]"); process.exit(2); }
+/* Facultatif : un releve de la version d'avant le changement (programme dans
+   la page, avec son sw.js). Le visiteur commence alors par elle, comme tous
+   les habitues le jour de la publication. */
+const ANCIENNE = process.argv[5] ? path.resolve(process.argv[5]) : null;
+if (ANCIENNE && !fs.existsSync(path.join(ANCIENNE, "sw.js"))) { console.error("Version ancienne sans sw.js : " + ANCIENNE); process.exit(2); }
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
 const dodo = ms => new Promise(r => setTimeout(r, ms));
 const PORT = 8193;
@@ -39,8 +47,14 @@ function demarrer() {
     serveurActif = http.createServer((q, r) => {
       const u = new URL(q.url, "http://x");
       let p = decodeURIComponent(u.pathname);
-      const racine = V[version];
+      /* version -1 : l'ancienne (programme dans la page). Elle chargeait
+         /lecons.js et /pourquoi.js a la racine : meme contenu que sous /prog/. */
+      const racine = version < 0 ? ANCIENNE : V[version];
       let f = null;
+      if (version < 0 && /^\/(lecons|pourquoi)\.js$/.test(p)) {
+        const nom = p.slice(1, -3);
+        f = path.join(V[0], "prog", fs.readdirSync(path.join(V[0], "prog")).find(x => x.startsWith(nom + ".")));
+      }
       /* Page d'essai du secours : la page francaise de la version servie,
          avec un fichier du programme inexistant. Pas la page anglaise : elle
          renvoie aussitot vers la langue retenue (/fr/ ici). */
@@ -92,7 +106,20 @@ const ETAT = `(async function(){
   const attendreSw = async () => { await c.js("navigator.serviceWorker.ready.then(()=>1)"); await dodo(1500); };
   const sansBlanc = (n, e) => T(n + " : page entiere, programme en marche, aucune erreur", e.texte > 1000 && e.pret && e.erreurs.length === 0, JSON.stringify({ texte: e.texte, pret: e.pret, erreurs: e.erreurs }));
   try {
-    console.log("--- 1. Version 1, premiere visite ---");
+    if (ANCIENNE) {
+      console.log("--- 0. Un habitue de l'ancienne version (programme dans la page) ---");
+      version = -1;
+      await c.aller(URL_FR); await attendreSw();
+      await c.aller(URL_FR); await dodo(1200);
+      let e = await etat();
+      T("ancienne version : page entiere, programme en marche, sous son service worker", e.texte > 1000 && e.pret && e.erreurs.length === 0 && !!e.sw && e.prog.length === 0, JSON.stringify({ texte: e.texte, pret: e.pret, sw: e.sw, prog: e.prog, erreurs: e.erreurs }));
+      version = 0;
+      await c.aller(URL_FR); await dodo(1500);
+      e = await etat();
+      sansBlanc("v1 publiee, premiere ouverture (l'ancien service worker sert encore son ancienne page)", e);
+      await attendreSw(); await dodo(2500);
+    }
+    console.log("--- 1. Version 1, premiere visite" + (ANCIENNE ? " apres la mise a jour du service worker" : "") + " ---");
     version = 0;
     await c.aller(URL_FR); await attendreSw();
     let e = await etat();

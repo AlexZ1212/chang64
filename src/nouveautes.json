@@ -2,6 +2,49 @@
  {
   "d": "2026-11-28",
   "en": [
+   "The coach says why more often",
+   "When you review a game, the coach now explains more of your mistakes. It shows the line that costs you material, or the one you missed, move by move, with what it wins. It also points out an opponent's pawn that becomes a queen, and checkmates in 3 moves. In puzzles, a quiet move that pins a piece now says so, with how many pieces attack that piece and how many defend it."
+  ],
+  "fr": [
+   "Le coach dit plus souvent pourquoi",
+   "Quand tu relis une partie, le coach explique maintenant davantage de fautes. Il montre la suite qui te coûte du matériel, ou celle que tu as manquée, coup par coup, avec ce qu'elle gagne. Il signale aussi un pion adverse qui devient une dame, et les mats en 3 coups. Dans les exercices, un coup silencieux qui cloue une pièce le dit, avec le nombre de pièces qui l'attaquent et qui la défendent."
+  ],
+  "es": [
+   "El entrenador dice más a menudo por qué",
+   "Cuando repasas una partida, el entrenador explica ahora más errores. Muestra la secuencia que te cuesta material, o la que se te escapó, jugada a jugada, con lo que gana. También señala un peón rival que corona dama y los mates en 3 jugadas. En los ejercicios, una jugada tranquila que clava una pieza lo dice, con cuántas piezas la atacan y cuántas la defienden."
+  ],
+  "pt": [
+   "O treinador diz mais vezes o porquê",
+   "Quando você revê uma partida, o treinador agora explica mais erros. Ele mostra a sequência que custa material a você, ou a que você deixou passar, lance a lance, com o que ela ganha. Também aponta um peão adversário que vira dama e os mates em 3 lances. Nos exercícios, um lance silencioso que crava uma peça passa a dizer isso, com quantas peças a atacam e quantas a defendem."
+  ],
+  "de": [
+   "Der Trainer sagt öfter, warum",
+   "Wenn du eine Partie durchgehst, erklärt der Trainer jetzt mehr Fehler. Er zeigt die Zugfolge, die dich Material kostet, oder die, die du verpasst hast, Zug für Zug und mit dem, was sie gewinnt. Er weist auch auf einen gegnerischen Bauern hin, der zur Dame wird, und auf Matts in 3 Zügen. In den Aufgaben sagt ein stiller Zug, der eine Figur fesselt, das jetzt dazu, samt der Zahl der Figuren, die sie angreifen und decken."
+  ],
+  "ru": [
+   "Тренер чаще объясняет почему",
+   "Когда ты разбираешь партию, тренер теперь объясняет больше ошибок. Он показывает вариант, который стоит тебе материала, или тот, что ты упустил, ход за ходом и с тем, что он выигрывает. Он отмечает и пешку соперника, которая становится ферзём, и маты в 3 хода. В задачах тихий ход, который связывает фигуру, теперь говорит об этом и называет, сколько фигур на неё нападает и сколько её защищает."
+  ],
+  "it": [
+   "L'allenatore dice più spesso perché",
+   "Quando rivedi una partita, l'allenatore ora spiega più errori. Mostra la sequenza che ti costa materiale, o quella che ti è sfuggita, mossa per mossa, con ciò che vince. Segnala anche un pedone avversario che diventa donna e i matti in 3 mosse. Negli esercizi, una mossa tranquilla che inchioda un pezzo ora lo dice, con quanti pezzi lo attaccano e quanti lo difendono."
+  ],
+  "tr": [
+   "Antrenör nedenini daha sık söylüyor",
+   "Bir oyunu gözden geçirirken antrenör artık daha fazla hatayı açıklıyor. Sana malzeme kaybettiren devamı ya da kaçırdığın devamı hamle hamle, kazandırdığıyla birlikte gösteriyor. Rakibin vezire çıkan piyonunu ve 3 hamlede matları da belirtiyor. Bulmacalarda bir taşı açmaza alan sessiz hamle artık bunu söylüyor; o taşa kaç taşın saldırdığını ve kaç taşın onu koruduğunu da ekliyor."
+  ],
+  "pl": [
+   "Trener częściej mówi dlaczego",
+   "Gdy przeglądasz partię, trener wyjaśnia teraz więcej błędów. Pokazuje wariant, który kosztuje cię materiał, albo ten, który ci umknął, ruch po ruchu, razem z tym, co wygrywa. Wskazuje też piona przeciwnika, który zostaje hetmanem, oraz maty w 3 ruchach. W zadaniach cichy ruch, który wiąże bierkę, teraz o tym mówi i podaje, ile bierek ją atakuje, a ile jej broni."
+  ],
+  "id": [
+   "Pelatih lebih sering menjelaskan alasannya",
+   "Saat kamu meninjau sebuah partai, pelatih kini menjelaskan lebih banyak kesalahan. Ia menunjukkan rangkaian langkah yang membuatmu kehilangan materi, atau yang kamu lewatkan, langkah demi langkah, beserta apa yang dimenangkannya. Ia juga menandai pion lawan yang menjadi menteri dan skakmat dalam 3 langkah. Dalam teka-teki, langkah tenang yang mem-pin sebuah bidak kini mengatakannya, beserta berapa bidak yang menyerangnya dan berapa yang melindunginya."
+  ]
+ },
+ {
+  "d": "2026-11-28",
+  "en": [
    "A badge for the Gentle level",
    "Beating the computer at the Gentle level now earns its own badge, Baby bot, like the four other levels. If you have already won at that level, it is added to your collection. In the collection, the badge families are now sorted by importance, with Makruk at the end."
   ],

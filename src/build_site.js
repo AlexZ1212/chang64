@@ -253,6 +253,11 @@ const makrukV = require("crypto").createHash("sha1").update(makruk, "utf8").dige
    Makruk (voir /lecons.js dans _headers). */
 const lecons = minifyJs(fs.readFileSync(path.join(__dirname, "lecons.js"), "utf8"), "lecons.js");
 const leconsV = require("crypto").createHash("sha1").update(lecons, "utf8").digest("hex").slice(0, 10);
+/* Le coach qui dit pourquoi (2026-11-28) : nouveaux cas du coach et clouage
+   des coups silencieux, a part pour la meme raison que lecons.js (voir
+   /pourquoi.js dans _headers). */
+const pourquoi = minifyJs(fs.readFileSync(path.join(__dirname, "pourquoi.js"), "utf8"), "pourquoi.js");
+const pourquoiV = require("crypto").createHash("sha1").update(pourquoi, "utf8").digest("hex").slice(0, 10);
 /* Badges illustres (2026-11-15) : leur moteur (badges.js) suit ui3.js dans
    le meme script ; medailles et textes partent dans data/ (voir badges_build.js). */
 const BADGES_BUILD = require("./badges_build.js");
@@ -284,7 +289,8 @@ app = app
   .replace("/*__ENGINE__*/", engine).replace("/*__PIECES__*/", pieces)
   .replace("/*__UI__*/", ui).replace("/*__UI2__*/", ui2).replace("/*__UI3__*/", ui3)
   .replace("<!--__AUDIENCE__-->", BALISE_AUDIENCE)
-  .replace("__LECONS_V__", leconsV);
+  .replace("__LECONS_V__", leconsV)
+  .replace("__POURQUOI_V__", pourquoiV);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT + "/openings", { recursive: true });
@@ -297,6 +303,7 @@ BADGES_BUILD.ecrire(OUT);
 fs.writeFileSync(OUT + "/openings-book.json", fs.readFileSync(path.join(__dirname, "openings.json"), "utf8"));
 fs.writeFileSync(OUT + "/makruk.js", makruk);
 fs.writeFileSync(OUT + "/lecons.js", lecons);
+fs.writeFileSync(OUT + "/pourquoi.js", pourquoi);
 /* Meme principe applique a la banque d'exercices, a bien plus grande
    echelle (voir loadLevel/loadPuzzleById/loadRushPool/loadThemeCounts dans
    ui.js et ui2.js) : plus aucun exercice n'est embarque dans index.html,
@@ -2545,6 +2552,10 @@ fs.writeFileSync(OUT + "/_headers", `/*
   Cache-Control: public, max-age=31536000, immutable
 
 /lecons.js
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=31536000, immutable
+
+/pourquoi.js
   Content-Type: text/javascript; charset=utf-8
   Cache-Control: public, max-age=31536000, immutable
 

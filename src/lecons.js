@@ -58,7 +58,9 @@
   const CAS_LECON = {
     en_prise: "spotting-a-hanging-piece", prise_manquee: "spotting-a-hanging-piece", prise_perdante: "spotting-a-hanging-piece",
     mat1_manque: "check-checkmate-stalemate", mat1_permis: "check-checkmate-stalemate",
-    promo_manquee: "pawn-promotion", pat: "how-games-are-drawn"
+    promo_manquee: "pawn-promotion", pat: "how-games-are-drawn",
+    /* Cas de pourquoi.js (28/11). Les suites n'ont pas de lecon a elles. */
+    promo_permise: "pawn-promotion", mat3_manque: "check-checkmate-stalemate", mat3_permis: "check-checkmate-stalemate"
   };
   const VERDICT_MOT = { blunder: "blunder", mistake: "mistake", inacc: "inaccuracy" };
 

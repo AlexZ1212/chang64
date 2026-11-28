@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes phase 4</title>
+<style>
+:root{
+  --ink:#101413;--slate:#191F1D;--raise:#232B28;--chalk:#ECEAE3;--sage:#97A49D;
+  --bone:#EDE4D2;--board:#4B6B63;--brass:#E0A93B;--jade:#5FBF92;--brick:#D9584A;
+  --rule:#2A312E;--r:8px;
+  --e1:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#0B0E0D;color:var(--chalk);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:1200px;margin:0 auto;padding:32px 16px 8px}
+header h1{font-size:22px;margin:0 0 8px}
+header p{color:var(--sage);margin:0 0 4px;max-width:760px}
+h2.partie{max-width:1200px;margin:32px auto 0;padding:0 16px;font-size:17px;color:var(--brass);letter-spacing:.02em}
+.grille{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px}
+figure{margin:0}
+figcaption{color:var(--sage);font-size:13px;margin:8px 4px 0}
+figcaption b{color:var(--chalk);font-weight:600}
+.tel{width:360px;max-width:100%;margin:0 auto;background:var(--ink);border:1px solid var(--rule);border-radius:24px;padding:16px;min-height:560px;display:flex;flex-direction:column;gap:12px}
+.barre{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}
+.barre .retour{width:32px;height:32px;border-radius:999px;background:var(--raise);display:grid;place-items:center;color:var(--sage)}
+.barre .droite{margin-left:auto;display:flex;gap:8px}
+.carte{background:var(--slate);border-radius:12px;padding:16px;box-shadow:var(--e1)}
+.carte.centre{text-align:center}
+.carte h3{margin:0 0 8px;font-size:16px}
+.petit{font-size:13px;color:var(--sage)}
+.ligne{display:flex;align-items:center;gap:8px}
+.ligne .fin{margin-left:auto}
+ul.liste{margin:8px 0 0;padding:0;list-style:none}
+ul.liste li{padding:4px 0 4px 20px;position:relative}
+ul.liste li::before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:999px;background:var(--jade)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--raise);color:var(--chalk);font-weight:600;border:0;font:inherit;font-weight:600}
+.btn.plein{background:var(--brass);color:#1A1406}
+.btn.large{width:100%}
+.btns{display:flex;gap:8px;justify-content:center}
+.puce{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--raise);font-size:13px;color:var(--chalk)}
+.puce.on{background:var(--brass);color:#1A1406;font-weight:600}
+.code{font:700 28px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--brass)}
+.avert{border-left:3px solid var(--brass);padding:8px 12px;background:var(--raise);border-radius:0 var(--r) var(--r) 0;font-size:13px}
+.sep{height:1px;background:var(--rule);margin:8px 0}
+.rang{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.rang:last-child{border-bottom:0}
+.rang .n{width:24px;color:var(--sage);text-align:right}
+.rang .p{flex:1}
+.rang.moi{color:var(--brass);font-weight:600}
+.rang .v{color:var(--sage);font-size:13px}
+.point{width:10px;height:10px;border-radius:999px;background:var(--jade);flex:none}
+.point.vide{background:transparent;border:2px solid var(--sage)}
+/* tableau qui defile sur une ligne, sans barre visible, premiere colonne fixe */
+.defile{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.defile::-webkit-scrollbar{display:none}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--sage);font-weight:500;text-align:right;padding:8px}
+td{padding:8px;text-align:right;border-top:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--slate)}
+td .gnp{color:var(--sage)}
+.choix{display:flex;gap:8px;flex-wrap:nowrap}
+.champ{display:flex;justify-content:space-between;align-items:center;background:var(--raise);border-radius:var(--r);padding:0 12px;min-height:44px}
+.champ span:last-child{color:var(--sage)}
+.inter{display:flex;align-items:center;gap:12px}
+.inter .pastille{width:44px;height:26px;border-radius:999px;background:var(--jade);position:relative;flex:none}
+.inter .pastille::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:999px;background:var(--chalk)}
+.cadenas{width:24px;height:24px;border-radius:6px;background:var(--raise);display:grid;place-items:center;flex:none}
+.ferme{opacity:1;color:var(--sage)}
+.ferme .btn{background:var(--raise);color:var(--sage)}
+.compte{font:700 32px/1 ui-monospace,Consolas,monospace;color:var(--chalk)}
+.jauge{height:6px;border-radius:999px;background:var(--raise);overflow:hidden}
+.jauge i{display:block;height:100%;background:var(--brass)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0}
+.marche{width:88px;border-radius:8px 8px 0 0;background:var(--raise);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 4px;font-size:12px;text-align:center}
+.marche .med{width:28px;height:28px;border-radius:999px;margin-bottom:6px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#1A1406}
+.or{background:#E0A93B}.argent{background:#C9CFCB}.bronze{background:#C07A45}
+.badge{display:flex;align-items:center;gap:12px;background:var(--raise);border-radius:var(--r);padding:8px 12px;text-align:left}
+.badge .med{width:36px;height:36px;border-radius:999px;background:linear-gradient(160deg,#F2C66B,#B9821F);flex:none}
+.vert{color:var(--jade)}.rouge{color:var(--brick)}
+@media (max-width:420px){.tel{border-radius:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phase 4, le social : maquettes</h1>
+  <p>Écrans du cahier des charges (design/phase4/cahier-des-charges.md), avec tes décisions du 28/11 déjà prises en compte. Largeur d'un téléphone (360 px). Ce sont des maquettes, pas le site : les pseudos sont inventés, les textes seront traduits dans les 10 langues.</p>
+</header>
+
+<h2 class="partie">1. Classes et clubs</h2>
+<div class="grille">
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>Rejoindre une classe</div>
+  <div class="carte centre">
+    <div class="petit">Code tapé</div>
+    <div class="code">K7Q-M3P</div>
+  </div>
+  <div class="carte">
+    <h3>La classe de M_Lefort</h3>
+    <div class="petit">Ton professeur verra :</div>
+    <ul class="liste">
+      <li>tes exercices réussis de la semaine</li>
+      <li>ton niveau exercices et ta série</li>
+      <li>où tu en es dans Apprendre</li>
+      <li>combien de parties tu joues, et gagnes</li>
+      <li>tes résultats aux épreuves de la classe</li>
+    </ul>
+    <div class="sep"></div>
+    <div class="petit">Il ne verra jamais ton code. Ta fiche devient privée tant que tu es dans la classe. Tu peux quitter la classe quand tu veux.</div>
+  </div>
+  <div class="avert">Ne rejoins une classe que si ton professeur ou ton club t'a donné ce code.</div>
+  <div class="btns"><span class="btn plein">Rejoindre</span><span class="btn">Annuler</span></div>
+</div>
+<figcaption><b>Élève.</b> Avant de valider : qui il rejoint, ce que l'enseignant verra (QCM 3, parties comprises), la fiche privée (QCM 2).</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>Mon compte</div>
+  <div class="carte">
+    <div class="inter"><span class="pastille"></span><b>Fiche privée</b><span class="cadenas" title="verrouillée">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#97A49D" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span></div>
+    <p class="petit" style="margin:8px 0 0">Tu es dans la classe de M_Lefort : ta fiche reste privée tant que tu y es.</p>
+  </div>
+  <div class="carte">
+    <h3>Ma classe</h3>
+    <div class="ligne"><span>La classe de M_Lefort</span><span class="fin petit">24 élèves</span></div>
+    <div class="sep"></div>
+    <div class="ligne"><span>Épreuve en cours</span><span class="fin puce on">reste 2j 4h</span></div>
+    <div class="sep"></div>
+    <div class="petit" style="margin-bottom:4px">Cette semaine dans la classe</div>
+    <div class="rang"><span class="n">1</span><span class="p">Tigre_vert</span><span class="v">42 exos</span></div>
+    <div class="rang moi"><span class="n">2</span><span class="p">toi</span><span class="v">31 exos</span></div>
+    <div class="rang"><span class="n">3</span><span class="p">FouRapide</span><span class="v">12 exos</span></div>
+  </div>
+  <div class="carte ferme">
+    <div class="ligne"><span>Adversaire au hasard</span><span class="fin petit">fermé dans une classe</span></div>
+    <div class="sep"></div>
+    <div class="ligne"><span>Tournoi du samedi</span><span class="fin petit">fermé dans une classe</span></div>
+  </div>
+  <div class="btns"><span class="btn">Quitter la classe</span></div>
+</div>
+<figcaption><b>Élève dans une Classe.</b> Fiche privée allumée et verrouillée ; camarades et enseignant peuvent l'inviter ; ni hasard ni tournoi public.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>Mes classes</div>
+  <div class="carte">
+    <div class="ligne"><h3 style="margin:0">CM2 B</h3><span class="fin puce">Classe</span></div>
+    <div class="petit">Ce nom, toi seul le vois.</div>
+    <div class="sep"></div>
+    <div class="ligne"><span>24 élèves</span><span class="fin" style="font-family:ui-monospace,Consolas,monospace;color:var(--brass)">K7Q-M3P</span></div>
+    <div class="sep"></div>
+    <div class="ligne"><span>Épreuve en cours</span><span class="fin petit">17 sur 24 ont joué</span></div>
+    <div class="jauge" style="margin-top:8px"><i style="width:71%"></i></div>
+  </div>
+  <div class="carte">
+    <div class="ligne"><h3 style="margin:0">Club du mercredi</h3><span class="fin puce">Club</span></div>
+    <div class="sep"></div>
+    <div class="ligne"><span>11 membres</span><span class="fin petit">inscriptions fermées</span></div>
+  </div>
+  <span class="btn plein large">Créer une classe</span>
+  <p class="petit" style="text-align:center;margin:0">Classe : élèves protégés. Club : tous âges, sans réglage automatique.</p>
+</div>
+<figcaption><b>Enseignant.</b> 10 classes au plus ; 40 élèves par classe, 100 par club.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>CM2 B<span class="droite"><span class="puce">Code</span><span class="puce on">Épreuve</span></span></div>
+  <div class="carte">
+    <div class="petit" style="margin-bottom:8px">Cette semaine</div>
+    <div class="defile">
+    <table>
+      <tr><th>Élève</th><th>Exos</th><th>Niveau</th><th>Série</th><th>Apprendre</th><th>Parties</th></tr>
+      <tr><td><span class="ligne"><span class="point"></span>Tigre_vert</span></td><td>42</td><td>910</td><td>6 j</td><td>ch. 7/21</td><td>5 <span class="gnp">3-1-1</span></td></tr>
+      <tr><td><span class="ligne"><span class="point"></span>Lune88</span></td><td>31</td><td>845</td><td>3 j</td><td>ch. 5/21</td><td>2 <span class="gnp">2-0-0</span></td></tr>
+      <tr><td><span class="ligne"><span class="point"></span>FouRapide</span></td><td>12</td><td>780</td><td>1 j</td><td>ch. 3/21</td><td>0</td></tr>
+      <tr><td><span class="ligne"><span class="point vide"></span>Pingouin_7</span></td><td>0</td><td>800</td><td>—</td><td>ch. 1/21</td><td>0</td></tr>
+    </table>
+    </div>
+    <p class="petit" style="margin:8px 0 0">Pingouin_7 n'est pas venu depuis 9 jours. Parties : gagnées-nulles-perdues, contre l'ordinateur et entre membres.</p>
+  </div>
+  <div class="carte">
+    <h3>À retravailler dans la classe</h3>
+    <div class="choix"><span class="puce">fourchette</span><span class="puce">clouage</span><span class="puce">mat du couloir</span></div>
+    <p class="petit" style="margin:8px 0 0">Calculé sur toute la classe, sans nom d'élève.</p>
+  </div>
+</div>
+<figcaption><b>Enseignant.</b> Le tableau défile sur une ligne, la colonne des pseudos reste fixe. Les quatre choix du QCM 3.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>Nouvelle épreuve</div>
+  <div class="carte" style="display:flex;flex-direction:column;gap:12px">
+    <div class="champ"><span>Thème</span><span>Au hasard ▾</span></div>
+    <div class="champ"><span>Palier</span><span>2 ▾</span></div>
+    <div>
+      <div class="petit" style="margin-bottom:8px">Fin</div>
+      <div class="choix"><span class="puce">ce soir</span><span class="puce on">3 jours</span><span class="puce">7 jours</span></div>
+    </div>
+  </div>
+  <div class="carte petit">5 exercices, les mêmes pour toute la classe. Chacun joue quand il veut. Ni la note ni le palier ne bougent ; les exercices réussis comptent dans la semaine.</div>
+  <span class="btn plein large">Lancer l'épreuve</span>
+</div>
+<figcaption><b>Enseignant.</b> « Lancer un duel d'exercices » = épreuve commune (QCM 4). 3 épreuves en cours par classe au plus.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="carte centre">
+    <h3>Épreuve de la classe terminée</h3>
+    <p style="margin:0">Tu en as trouvé <b>4 sur 5</b>, dont 3 du premier coup, en 2 min 10.</p>
+  </div>
+  <div class="carte">
+    <div class="petit" style="margin-bottom:4px">Classement de la classe (17 ont joué)</div>
+    <div class="rang"><span class="n">1</span><span class="p">Lune88</span><span class="v">5 (5) · 1:48</span></div>
+    <div class="rang"><span class="n">2</span><span class="p">Tigre_vert</span><span class="v">5 (4) · 2:31</span></div>
+    <div class="rang moi"><span class="n">3</span><span class="p">toi</span><span class="v">4 (3) · 2:10</span></div>
+    <div class="rang"><span class="n">4</span><span class="p">FouRapide</span><span class="v">3 (3) · 1:55</span></div>
+    <p class="petit" style="margin:8px 0 0">Entre parenthèses : trouvés du premier coup.</p>
+  </div>
+  <span class="btn large">Revoir les exercices</span>
+</div>
+<figcaption><b>Élève, fin d'épreuve.</b> Le résultat et le classement n'apparaissent qu'ici (récompenses en fin d'exercice).</figcaption>
+</figure>
+</div>
+
+<h2 class="partie">2. Tournois éclair du week-end</h2>
+<div class="grille">
+
+<figure>
+<div class="tel">
+  <div class="barre">Jouer</div>
+  <div class="carte">
+    <div class="ligne"><h3 style="margin:0">Tournoi du samedi</h3><span class="fin puce on">dans 2h 14min</span></div>
+    <p class="petit" style="margin:4px 0 12px">17:00 · 30 min · Rapide 5+3 · environ 3 parties</p>
+    <span class="btn plein large">M'inscrire</span>
+  </div>
+  <div class="petit" style="text-align:center">Avec une fiche privée :</div>
+  <div class="carte ferme">
+    <div class="ligne"><h3 style="margin:0;color:var(--chalk)">Tournoi du samedi</h3><span class="fin petit">17:00</span></div>
+    <p class="petit" style="margin:4px 0 0">Les tournois sont ouverts à tous les membres. Ta fiche privée les ferme.</p>
+  </div>
+</div>
+<figcaption><b>Joueur.</b> Samedi et dimanche, 17 h heure de Paris, affiché à l'heure de son pays (QCM 7). Fermé aux fiches privées (QCM 8).</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre">Tournoi du samedi<span class="droite"><span class="puce on">reste 18min 42s</span></span></div>
+  <div class="carte centre">
+    <div class="petit">Prochaine partie dans</div>
+    <div class="compte">5 s</div>
+    <div style="margin-top:12px"><span class="btn">Faire une pause</span></div>
+  </div>
+  <div class="carte">
+    <div class="rang"><span class="n">1</span><span class="p">Lune88</span><span class="v">6 pts · 3 parties</span></div>
+    <div class="rang"><span class="n">2</span><span class="p">Cavalier_noir</span><span class="v">5 pts · 3 parties</span></div>
+    <div class="rang moi"><span class="n">3</span><span class="p">toi</span><span class="v">4 pts · 2 parties</span></div>
+    <div class="rang"><span class="n">4</span><span class="p">Tigre_vert</span><span class="v">4 pts · 3 parties</span></div>
+    <p class="petit" style="margin:8px 0 0;text-align:center">23 joueurs</p>
+  </div>
+</div>
+<figcaption><b>Joueur, entre deux parties.</b> 2 / 1 / 0 ; à égalité, moins de parties passe devant (QCM 9). La pause n'existe qu'entre deux parties : la pendule ne s'arrête jamais.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="carte centre">
+    <h3>Tournoi du samedi terminé</h3>
+    <div class="podium">
+      <div class="marche" style="height:96px"><span class="med argent">2</span>Cavalier_noir</div>
+      <div class="marche" style="height:124px"><span class="med or">1</span>Lune88</div>
+      <div class="marche" style="height:80px"><span class="med bronze">3</span>Tigre_vert</div>
+    </div>
+    <p style="margin:8px 0 0">Tu finis <b>5e&nbsp;sur&nbsp;23</b>&nbsp;:<br><span class="vert">3&nbsp;victoires</span>, 1&nbsp;nulle, <span class="rouge">1&nbsp;défaite</span>.</p>
+    <p class="petit" style="margin:4px 0 0">Elo Rapide 812 → 838</p>
+  </div>
+  <div class="badge"><span class="med"></span><div><b>Premier tournoi</b><div class="petit">Badge gagné</div></div></div>
+  <div class="btns"><span class="btn">Revoir mes parties</span><span class="btn plein">Fermer</span></div>
+</div>
+<figcaption><b>Fin du tournoi.</b> Elo Rapide (QCM 6), badges donnés seulement ici. Les vraies médailles seront les dessins du site.</figcaption>
+</figure>
+
+<figure>
+<div class="tel">
+  <div class="barre"><span class="retour">←</span>Tournoi de classe</div>
+  <div class="carte" style="display:flex;flex-direction:column;gap:12px">
+    <div>
+      <div class="petit" style="margin-bottom:8px">Quand</div>
+      <div class="choix"><span class="puce on">maintenant</span><span class="puce">à une heure choisie</span></div>
+    </div>
+    <div class="champ"><span>Durée</span><span>30 min · Rapide 5+3</span></div>
+  </div>
+  <div class="carte petit">Seuls tes élèves peuvent entrer. Les élèves protégés y jouent, puisqu'il n'y a aucun inconnu.</div>
+  <span class="btn plein large">Lancer le tournoi</span>
+</div>
+<figcaption><b>Enseignant, plus tard.</b> Même arène, réservée à une classe (QCM 10 : après les tournois publics).</figcaption>
+</figure>
+</div>
+</body>
+</html>

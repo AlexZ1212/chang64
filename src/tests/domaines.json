@@ -14,6 +14,7 @@
   "lance_tout": [
     "src/ui.js", "src/ui2.js", "src/ui3.js",
     "src/template.html", "src/build_site.js",
+    "src/programme_build.js", "src/programme_secours.js",
     "src/engine.js", "src/engine_browser.js", "src/i18n.js",
     "src/site-index.html", "src/package.json",
     "src/tests/outils/**"

@@ -169,9 +169,28 @@ function notifsRendre() {
       const dit = cas === "bloque" ? t("Notifications are blocked for chang64 in your browser settings.") : notifsMessage || (on ? t("On this device, never between 10 pm and 8 am.") : "");
       note.textContent = dit;
       note.classList.toggle("hide", !dit || cas === "ios");
+      notifsAide(cas === "bloque");
     }
   }
   notifsCarte();
+}
+/* Notifications refusees : la marche a suivre pour cet appareil, repliee
+   sous « Comment faire » (chemins relus le 29/11 dans l'aide d'Apple et de
+   Chrome ; quand l'intitule varie d'une version a l'autre, on reste general). */
+function notifsAideEtapes() {
+  const p = typeof appPlateforme === "function" ? appPlateforme() : "ordi";
+  if (p === "ios") return "In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.";
+  if (p === "android") return typeof estDejaInstallee === "function" && estDejaInstallee()
+    ? "In your phone's Settings, open Notifications, then the list of apps, and allow chang64."
+    : "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.";
+  return "Click the icon to the left of the address, then allow Notifications.";
+}
+function notifsAide(montrer) {
+  const d = $("notifsAide"); if (!d) return;
+  d.classList.toggle("hide", !montrer);
+  if (!montrer) { d.open = false; return; }
+  $("notifsAideTitre").textContent = t("How to fix it");
+  $("notifsAideTexte").textContent = t(notifsAideEtapes()) + " " + t("Then come back here and turn the switch on.");
 }
 /* ---------- La carte, une fois, apres son coup ---------- */
 function notifsCarteDue() {
@@ -253,6 +272,8 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
      qui a laisse la partie ouverte derriere une autre application. */
   document.addEventListener("visibilitychange", () => {
     try { if (directF && directF.loin) directF.loin(document.hidden); } catch (e) {}
+    /* Revenu des reglages : l'autorisation a peut-etre change. */
+    if (!document.hidden) notifsRendre();
   });
   /* Notification touchee, application fermee : elle s'ouvre sur #parties. */
   const versParties = () => {

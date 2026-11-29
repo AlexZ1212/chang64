@@ -1475,5 +1475,13 @@ module.exports = {
 "Notify me":"Haber ver",
 "No thanks":"Hayır, teşekkürler",
 "On iPhone and iPad, install chang64 to be notified when it's your turn.":"iPhone ve iPad'de, sıra sana gelince haber almak için chang64'ü yükle.",
-"See how":"Nasıl yapılır"
+"See how":"Nasıl yapılır",
+"Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.":"Yazışmalı oyunda sıra sana gelince haber almak: iPhone ve iPad'de bu yalnızca yüklü uygulamayla olur.",
+"To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.":"Sıra sana gelince telefonunda ya da bilgisayarında haber almak için Oyna bölümünde, “Devam eden oyunların” altındaki düğmeyi aç: yazışmalı bir oyunun olur olmaz görünür.",
+"How to fix it":"Nasıl düzeltilir",
+"In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.":"iPhone ya da iPad'inde Ayarlar'ı aç, sonra Bildirimler'e, sonra chang64'e gir ve bildirimlere izin ver.",
+"In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Telefonunun Ayarlar'ında Bildirimler'i aç, sonra uygulama listesinde chang64'e izin ver.",
+"In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Chrome'da ⋮ menüsünü aç, sonra sitenin izinlerine gir ve bildirimlere izin ver.",
+"Click the icon to the left of the address, then allow Notifications.":"Adresin solundaki simgeye tıkla, sonra bildirimlere izin ver.",
+"Then come back here and turn the switch on.":"Sonra buraya dön ve düğmeyi aç."
 };

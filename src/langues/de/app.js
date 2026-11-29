@@ -1477,5 +1477,13 @@ module.exports = {
 "Notify me":"Benachrichtige mich",
 "No thanks":"Nein, danke",
 "On iPhone and iPad, install chang64 to be notified when it's your turn.":"Auf iPhone und iPad: Installiere chang64, um benachrichtigt zu werden, wenn du am Zug bist.",
-"See how":"So geht's"
+"See how":"So geht's",
+"Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.":"Benachrichtigt werden, wenn du in einer Fernpartie am Zug bist: Auf iPhone und iPad geht das nur mit der installierten App.",
+"To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.":"Um auf deinem Handy oder Computer benachrichtigt zu werden, wenn du am Zug bist, schalte unter Spielen bei „Deine laufenden Partien“ den Schalter ein: Er erscheint, sobald du eine Fernpartie hast.",
+"How to fix it":"So behebst du das",
+"In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.":"Öffne auf deinem iPhone oder iPad die Einstellungen, dann Mitteilungen, dann chang64, und erlaube Mitteilungen.",
+"In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Öffne in den Einstellungen des Handys Benachrichtigungen, dann die Liste der Apps, und erlaube chang64.",
+"In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Öffne in Chrome das Menü ⋮, dann die Berechtigungen der Website, und erlaube Benachrichtigungen.",
+"Click the icon to the left of the address, then allow Notifications.":"Klicke auf das Symbol links neben der Adresse und erlaube dann Benachrichtigungen.",
+"Then come back here and turn the switch on.":"Komm danach hierher zurück und schalte den Schalter ein."
 };

@@ -282,6 +282,16 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   w.eval("setMode('jouer')");
   await pause(60);
   T("l'interrupteur reste eteint et dit ou le debloquer", $("notifsBascule").getAttribute("aria-checked") === "false" && net($("notifsNote").textContent) === "Les notifications sont bloquées pour chang64 dans les réglages de ton navigateur.", $("notifsNote").textContent);
+  /* « Comment faire » : replie, la marche a suivre de cet appareil. */
+  const aide = () => net($("notifsAideTexte").textContent);
+  T("« Comment faire » est propose, replie", !cache("notifsAide") && !$("notifsAide").open && net($("notifsAideTitre").textContent) === "Comment faire");
+  T("sur ordinateur : l'icone a gauche de l'adresse", aide() === "Clique sur l'icône à gauche de l'adresse, puis autorise les notifications. Reviens ensuite ici et active l'interrupteur.", aide());
+  w.eval("appPlateforme=()=>'android';estDejaInstallee=()=>false;notifsRendre()");
+  T("sur Android, dans Chrome : le menu, puis les autorisations du site", /^Dans Chrome, ouvre le menu ⋮, puis les autorisations du site/.test(aide()), aide());
+  w.eval("estDejaInstallee=()=>true;notifsRendre()");
+  T("sur Android, application installee : les parametres du telephone", /^Dans les Paramètres du téléphone, ouvre Notifications/.test(aide()), aide());
+  w.eval("appPlateforme=()=>'ios';notifsRendre()");
+  T("sur iPhone, application installee : Reglages, Notifications, chang64", /^Dans les Réglages de ton iPhone ou iPad, ouvre Notifications, puis chang64/.test(aide()), aide());
   $("notifsBascule").click();
   await pause(60);
   T("le toucher ne redemande rien", p.demandes === 1);
@@ -384,9 +394,16 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   console.log("Dix langues");
   {
     const CLES = ["Notify me when it's my turn", "On this device, never between 10 pm and 8 am.", "Notifications are blocked for chang64 in your browser settings.", "Notifications could not be turned on. Try again later.",
-      "Do you want to be notified when it's your turn?", "Notify me", "No thanks", "On iPhone and iPad, install chang64 to be notified when it's your turn.", "See how"];
+      "Do you want to be notified when it's your turn?", "Notify me", "No thanks", "On iPhone and iPad, install chang64 to be notified when it's your turn.", "See how",
+      "How to fix it", "In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.", "In your phone's Settings, open Notifications, then the list of apps, and allow chang64.",
+      "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.", "Click the icon to the left of the address, then allow Notifications.", "Then come back here and turn the switch on."];
     const source = fs.readFileSync(path.join(__dirname, "..", "notifs.js"), "utf8");
-    T("les neuf textes de la page sont bien ceux du code", CLES.every(k => source.includes(JSON.stringify(k))));
+    T("les quinze textes de la page sont bien ceux du code", CLES.every(k => source.includes(JSON.stringify(k))));
+    /* Les deux explications posees ailleurs : le guide d'installation (webapp.js) et le « i » de la cadence (template.html). */
+    const INSTALLER = "Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.";
+    const CADENCE = "To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.";
+    T("les deux explications sont bien celles du code", fs.readFileSync(path.join(__dirname, "..", "webapp.js"), "utf8").includes(JSON.stringify(INSTALLER)) && fs.readFileSync(path.join(__dirname, "..", "template.html"), "utf8").includes(">" + CADENCE + "<"));
+    CLES.push(INSTALLER, CADENCE);
     const manque = [];
     for (const l of CODES.filter(x => x !== "en")) {
       const page = fs.readFileSync(path.join(SITE, l, "index.html"), "utf8");

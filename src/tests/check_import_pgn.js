@@ -46,7 +46,7 @@ const propre = s => String(s).replace(/[  ]/g, " ");
   T("les deux camps sont nommes par leur couleur", !cache("clockTop") && propre($("clockTopName").textContent) === "Noirs" && propre($("clockBottomName").textContent) === "Blancs", $("clockTopName").textContent + " / " + $("clockBottomName").textContent);
   T("le statut dit qu'on relit une partie", /^Relecture/.test(propre($("status").textContent)) && !cache("statusPanel"), $("status").textContent);
   /* Depuis le 21/11, les reglages sont masques pendant une revue : « Nouvelle partie », dans le bloc de la revue, les ramene. */
-  T("ni abandon ni partie en cours : reglages masques, « Nouvelle partie » dans le bloc de la revue", cache("btnResign") && cache("settingsPanel") && !cache("reviewPanel") && !cache("btnRevueNouvelle") && cache("btnRevanche") && w.eval("partieEnCours()") === false);
+  T("ni abandon ni partie en cours : reglages masques, ni « Nouvelle partie » ni « Revanche » sous une partie chargee (2026-11-29)", cache("btnResign") && cache("settingsPanel") && !cache("reviewPanel") && cache("btnRevueNouvelle") && cache("btnRevanche") && cache("revueSuite") && w.eval("partieEnCours()") === false);
   T("le panneau Revue et « Analyser la partie » sont la", !cache("reviewPanel") && !$("btnAnalyse").disabled);
 
   console.log("Elle se parcourt et s'analyse");

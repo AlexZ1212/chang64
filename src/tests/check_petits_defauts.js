@@ -100,7 +100,7 @@ function serveur(dir) {
   /* Une partie rouverte depuis « Tes parties » : pas de revanche. */
   w.eval("history=[{t:Date.now(),c:'w',r:'loss',tc:'10+0',lvl:2,elo:1100,m:'e2e4 e7e5 g1f3 b8c6',fen:null}];renderHistory();openHistoryGame(0)");
   await attendre(300);
-  T("partie rouverte depuis l'historique : reglages masques, « Nouvelle partie » sans « Revanche »", cache("settingsPanel") && !cache("reviewPanel") && cache("btnRevanche") && !cache("btnRevueNouvelle"));
+  T("partie rouverte depuis l'historique : reglages masques, ni « Nouvelle partie » ni « Revanche » (2026-11-29)", cache("settingsPanel") && !cache("reviewPanel") && cache("btnRevanche") && cache("btnRevueNouvelle") && cache("revueSuite"));
   w.close();
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

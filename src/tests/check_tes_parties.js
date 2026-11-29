@@ -140,6 +140,13 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
     "amiHistory=Array.from({length:30},(x,i)=>({t:1e12-1000-i*2000,c:'w',r:'loss',m:'e2e4 e7e5'}));renderHistory()");
   T("trente parties au plus dans la liste, les plus recentes", lignes().length === 30 && /^30 partie/.test(propre($("historyNote").textContent)) && lignes().filter(b => b.dataset.sorte === "l").length === 15);
 
+  console.log("Une partie relue ne se joue pas (2026-11-29)");
+  /* Partie abandonnee apres 1.d4 d5 : c'est aux Blancs (toi) de jouer. Avant
+     le correctif, cliquer e2 puis e4 jouait le coup et l'ordinateur repondait. */
+  w.eval("ouvrirPartieGardee({t:1e12,c:'w',r:'loss',adv:'Bob',m:'d2d4 d7d5'},'jeu')");
+  const coup = w.eval("(function(){exitReview&&reviewGame&&exitReview();const m=game.moves().find(x=>game.uci(x)==='e2e4');handleGameClick(m.from);handleGameClick(m.to);playUser(m);selected=-1;preMaCouleur();return sanList.join(' ')+'|'+busy+'|'+preMaCouleur()})()");
+  T("cliquer une piece puis une case ne joue rien, l'ordinateur ne repond pas, aucun coup a preparer", coup === "d4 d5|false|-1", coup);
+
   console.log("Effacer");
   $("btnHistoryClear").click();
   T("effacer demande une confirmation", w.eval("history.length") === 30 && propre($("btnHistoryClear").textContent) === "Confirmer");

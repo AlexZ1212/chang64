@@ -1528,7 +1528,14 @@ function refreshGame(){
        revue, les ramene ; « Revanche » relance avec les memes, mais seulement
        pour la partie qu'on vient de finir (pas pour une partie rouverte). */
     const gp=$("settingsPanel"); if(gp)gp.classList.toggle("hide",midGame||finished);
-    { const rv=$("btnRevanche"); if(rv)rv.classList.toggle("hide",!!(typeof isReviewGame!=="undefined"&&isReviewGame)); }
+    /* 2026-11-29 (choix d'Alexandre) : « Nouvelle partie » part aussi d'une
+       partie rouverte (ancienne partie, PGN charge) : lancee depuis Analyser,
+       elle laissait l'onglet Analyser allume. Les deux boutons ne restent
+       qu'apres la partie qu'on vient de finir ; sans eux, la rangee s'efface. */
+    { const relue=!!(typeof isReviewGame!=="undefined"&&isReviewGame);
+      const rv=$("btnRevanche"); if(rv)rv.classList.toggle("hide",relue);
+      const rn=$("btnRevueNouvelle"); if(rn)rn.classList.toggle("hide",relue);
+      const rs=$("revueSuite"); if(rs)rs.classList.toggle("hide",relue); }
     /* 2026-11-22 : le bloc ne porte plus que l'export ; sans coup a exporter, il n'a rien a montrer. */
     const pp=$("pgnPanel"); if(pp)pp.classList.toggle("hide",midGame||!hasMoves);
     /* "Abandonner" n'a plus de sens une fois la partie finie (2026-11-18).
@@ -1624,6 +1631,10 @@ function gameOver(){
 function handleGameClick(sq){
   if(!gameStarted)return;
   if(reviewGame){exitReview();return;}
+  /* Partie relue (2026-11-29, remarque d'Alexandre) : l'echiquier sert a
+     regarder, rien d'autre. Une partie finie par abandon, au temps ou
+     quittee laissait jouer un coup, et l'ordinateur repondait. */
+  if(typeof isReviewGame!=="undefined"&&isReviewGame)return;
   if(resigned!==null)return;
   if(isFlagged())return;
   if(!legalCache.length||game.isDraw())return;
@@ -1641,6 +1652,7 @@ function handleGameClick(sq){
   render();
 }
 function playUser(m){
+  if(typeof isReviewGame!=="undefined"&&isReviewGame)return;   /* partie relue : voir handleGameClick */
   sanList.push(game.san(m));
   game.makeMove(m);lastMove=m;selected=-1;marks={};
   clockAfterMove(myColor);

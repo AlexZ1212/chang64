@@ -37,6 +37,7 @@ let flecheDebut = -1;
 function preMaCouleur() {
   try {
     if (reviewGame) return -1;
+    if (typeof isReviewGame !== "undefined" && isReviewGame) return -1;   /* partie relue : rien a preparer */
     if (mode === "play") return gameStarted && resigned === null && !resultInfo && !isFlagged() ? myColor : -1;
     if (mode === "friend" && typeof directActif === "function" && directActif() && directE && (directE.phase === "debut" || directE.phase === "jeu"))
       return directE.moi === "b" ? W : B;

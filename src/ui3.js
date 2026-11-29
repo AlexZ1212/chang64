@@ -2681,12 +2681,7 @@ function ondeReussite(sq){
   if(c&&c.animate)c.animate([{boxShadow:"inset 0 0 0 0 rgba(95,191,146,.95)"},{boxShadow:"inset 0 0 0 9px rgba(95,191,146,.85)",offset:.35},{boxShadow:"inset 0 0 0 0 rgba(95,191,146,0)"}],{duration:800,easing:"ease-out"});
 }
 abonner("exercice:fini","compagnon",e=>{if(e.args[0]){animerCompagnon(SAUT_COMPAGNON,650);if(lastMove)ondeReussite(lastMove.to);}});
-const registerWrongSansCompagnon=registerWrong;
-registerWrong=function(){
-  const r=registerWrongSansCompagnon.apply(this,arguments);
-  animerCompagnon(PENCHE_COMPAGNON,750);
-  return r;
-};
+abonner("exercice:rate","compagnon",()=>{animerCompagnon(PENCHE_COMPAGNON,750);});
 /* Je debute : la meme onde de reussite que les exercices. */
 const debutReussiSansOnde=debutReussi;
 debutReussi=function(){const r=debutReussiSansOnde.apply(this,arguments);if(lastMove)ondeReussite(lastMove.to);return r;};

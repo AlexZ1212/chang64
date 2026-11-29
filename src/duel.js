@@ -147,7 +147,19 @@ function duelSansEchelle(av){
 }
 registerSolved=duelSansEchelle(registerSolved);
 registerPartial=duelSansEchelle(registerPartial);
-{const av=duelSansEchelle(registerWrong);registerWrong=function(){if(duelIci())duel.faute=true;return av.apply(this,arguments);};}
+/* registerWrong (point « exercice:rate », aiguillage.js) : la faute est
+   notee, puis le meme gel que duelSansEchelle, son « finally » dans « enfin ».
+   duelIci() est lu deux fois, comme dans l'ancienne enveloppe double. */
+abonner("exercice:rate","duel",{
+  avant(){
+    if(duelIci())duel.faute=true;
+    if(!duelIci())return null;
+    const c=prog.correctRun,w=prog.wrongRun;
+    echelleGelee=true;
+    return {c:c,w:w};
+  },
+  enfin(e,g){if(g){echelleGelee=false;prog.correctRun=g.c;prog.wrongRun=g.w;}}
+});
 if(typeof noterPremierEssai==="function"){const av=noterPremierEssai;noterPremierEssai=function(ok){if(!ok&&duelIci())duel.faute=true;return av.apply(this,arguments);};}
 abonner("ecran","duel",{avant(e){if(duel&&e.args[0]!=="puzzles")duelAbandonner();}});
 {const av=showSolveScreen;showSolveScreen=function(s){if(duel&&s!=="puzzles")duelAbandonner();return av.apply(this,arguments);};}

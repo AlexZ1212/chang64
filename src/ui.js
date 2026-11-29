@@ -2850,7 +2850,11 @@ function registerSolved(){
   }
 }
 function registerPartial(){prog.solved++;prog.correctRun=0;prog.streak=0;}
-function registerWrong(){
+/* Point d'aiguillage « exercice:rate » (aiguillage.js, 2026-11-29) : le
+   compagnon (ui3.js), les badges, le bilan, le duel et le coach s'abonnent ;
+   exerciceRate est le coeur. */
+function registerWrong(){return aiguiller("exercice:rate",this,arguments,exerciceRate);}
+function exerciceRate(){
   prog.streak=0;prog.correctRun=0;prog.wrongRun++;
   if(!motifEnCours&&!echelleGelee&&prog.wrongRun>=4&&prog.level>1){prog.level--;prog.wrongRun=0;}
   /* File de revision persistante, avec repetition espacee (paliers de type

@@ -105,7 +105,12 @@ const AIG_ORDRE = {
      apres le coeur, qui a pose les vraies valeurs. Appele aussi pendant le
      chargement : seuls les abonnes deja inscrits passent, comme autrefois
      seules les enveloppes deja posees. */
-  "progression": ["themes", "pastilles", "echelle", "chiffres"]
+  "progression": ["themes", "pastilles", "echelle", "chiffres"],
+  /* Exercice rate (registerWrong, ui.js). duel et coach gelent l'echelle
+     dans « avant » et la degelent dans « enfin » (leurs anciennes enveloppes
+     en try/finally) ; badges et bilan remettent une suite a zero avant le
+     coeur ; compagnon penche la tete apres. */
+  "exercice:rate": ["coach", "duel", "bilan", "badges", "compagnon"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

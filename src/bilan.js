@@ -30,7 +30,7 @@ abonner("exercice:fini","bilan",{
     if(s.depuis>=BILAN_TOUS){s.depuis=0;bilanAttente=true;setTimeout(bilanTenter,1200);}
   }
 });
-{const av=registerWrong;registerWrong=function(){if(bilanS)bilanS.suite=0;return av.apply(this,arguments);};}
+abonner("exercice:rate","bilan",{avant(){if(bilanS)bilanS.suite=0;}});
 /* Medaille du haut des fenetres hors badges (2026-11-18) : un element
    <span class="popin-medaille" data-medaille="identifiant"> recoit le dessin
    grave de ce badge, en or, des que les dessins sont charges. Le meme modele

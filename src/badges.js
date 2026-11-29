@@ -214,7 +214,7 @@ function bxAdopterLocal(){return bxAdopter(BADGES.filter(b=>/^eo_|^jeu_niv6$/.te
 let bxIndice=false;
 if(typeof hintPuzzle==="function"){const av=hintPuzzle;hintPuzzle=function(){bxIndice=true;return av.apply(this,arguments);};}
 if(typeof loadPuzzle==="function"){const av=loadPuzzle;loadPuzzle=function(){bxIndice=false;return av.apply(this,arguments);};}
-if(typeof registerWrong==="function"){const av=registerWrong;registerWrong=function(){bxEtat().c.sansErreur=0;return av.apply(this,arguments);};}
+if(typeof registerWrong==="function")abonner("exercice:rate","badges",{avant(){bxEtat().c.sansErreur=0;}});
 abonner("exercice:fini","badges",{
   /* Rend vrai si l'exercice compte : un exercice deja reussi aujourd'hui ne
      compte pas deux fois (exoRejoue, ui.js). */

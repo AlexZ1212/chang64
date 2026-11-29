@@ -722,6 +722,16 @@ if(typeof document!=="undefined"&&typeof loadPuzzleById==="function"&&typeof fin
   };
   registerSolved=coachSansEchelle(registerSolved);
   registerPartial=coachSansEchelle(registerPartial);
-  registerWrong=coachSansEchelle(registerWrong);
+  /* registerWrong (point « exercice:rate », aiguillage.js) : le meme gel que
+     coachSansEchelle, son « finally » dans « enfin ». */
+  abonner("exercice:rate","coach",{
+    avant(){
+      if(!(puzzle&&puzzle.pj))return null;
+      const c=prog.correctRun,w=prog.wrongRun,gel=echelleGelee;
+      echelleGelee=true;
+      return {c:c,w:w,gel:gel};
+    },
+    enfin(e,g){if(g){echelleGelee=g.gel;prog.correctRun=g.c;prog.wrongRun=g.w;}}
+  });
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=COACH;

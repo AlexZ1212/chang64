@@ -26,6 +26,8 @@ const MESURE = `(function(racines){
     const cadre=racine.getBoundingClientRect();
     for(const el of [racine,...racine.querySelectorAll("*")]){
       if(!el.getClientRects().length||el.closest(".hide,[hidden]"))continue;
+      /* Une ligne qui defile (filtres) : ses puces peuvent etre hors de l'ecran, c'est voulu. */
+      if(el.parentElement&&el.parentElement.closest(".defile"))continue;
       const r=el.getBoundingClientRect();if(!r.width)continue;
       if(r.right>large+0.5||r.left<-0.5)defauts.push(id+" : sort de l'ecran : "+el.tagName+" "+(el.textContent||"").trim().slice(0,30));
       if(r.right>cadre.right+0.5)defauts.push(id+" : sort de son bloc : "+el.tagName+" "+(el.textContent||"").trim().slice(0,30));

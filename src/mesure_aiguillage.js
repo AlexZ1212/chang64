@@ -168,6 +168,8 @@ const RELEVE = complet => `(function(){
      elle change si le site d'apres est construit un autre jour que celui d'avant. */
   /* ECART CONNU, chantier 28 (voir CLIQUABLES). */
   for(const id of ["historyPanel","anaParties","jouerDerniere","pgnImportPanel","pane-analyser","pane-parties","pane-charger"]){const e=c.querySelector("#"+id);if(e)e.remove();}
+  /* Et le bouton « ‹ Analyser » pose en haut de l'editeur (nouveau, voulu). */
+  {const r=c.querySelector("#retourEcran");if(r&&(r.hasAttribute("hidden")||r.closest("#editIntro")))r.remove();}  /* masque, il reste la ou il a servi en dernier */
   {const fd=c.querySelector("#footDate");if(fd){fd.textContent="";fd.removeAttribute("data-modifiee");}}
   /* Attributs ranges par nom : leur ordre dans la page depend de l'ordre ou
      ils ont ete poses, pas de ce qu'on voit. */
@@ -203,7 +205,7 @@ const VISIBLES = `(function(){
 })()`;
 
 /* ---------- Actions ---------- */
-const CLIQUABLES = `[...document.querySelectorAll('button,[role="button"],summary,input[type=checkbox],input[type=radio],a[href^="#"],.chip,.solveCard')].filter(e=>!e.disabled&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&!e.closest(".sq")&&!e.closest("#langSwitch")&&!e.closest("#historyPanel,#anaParties,#jouerDerniere,#pgnImportPanel,#pane-analyser,#pane-parties,#pane-charger"))`;
+const CLIQUABLES = `[...document.querySelectorAll('button,[role="button"],summary,input[type=checkbox],input[type=radio],a[href^="#"],.chip,.solveCard')].filter(e=>!e.disabled&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&!e.closest(".sq")&&!e.closest("#langSwitch")&&!e.closest("#historyPanel,#anaParties,#jouerDerniere,#pgnImportPanel,#pane-analyser,#pane-parties,#pane-charger,#tab-edit,#editIntro"))`;
 /* ECART CONNU, chantier 28 (2026-11-29) : « Tes parties » a quitte le bas de
    Jouer pour Analyser, qui s'ouvre sur un menu de trois cartes (l'onglet
    Analyser n'ouvre donc plus l'editeur : une marche qui le touche s'ecarte
@@ -278,7 +280,7 @@ async function page(cote, lang, T0, o) {
 /* Petit generateur a graine, cote outil : la meme marche des deux cotes. */
 function hasard(graine) { let a = graine | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const ECRANS_PUZZLES = ["menu", "puzzles", "daily", "endgames", "motifs", "mistakes"];
-const BOUTONS = ["#tab-jouer", "#tab-apprendre", "#tab-puzzles", "#tab-edit", "#tab-explore", "#brand", "#cardPlay", "#cardPuzzles", "#cardFriend", "#heroPuzzle", "#heroDebut", "#jouerOrdi", "#jouerAmi",
+const BOUTONS = ["#tab-jouer", "#tab-apprendre", "#tab-puzzles", /* #tab-edit : ecart voulu (chantier 28), l'editeur reste joint par A.ecran("edit") */ "#tab-explore", "#brand", "#cardPlay", "#cardPuzzles", "#cardFriend", "#heroPuzzle", "#heroDebut", "#jouerOrdi", "#jouerAmi",
   "#jouerEnLigne", "#cardSolvePuzzles", "#cardSolveDaily", "#cardSolveSprint", "#cardSolveCoord", "#cardSolveEndgames", "#cardSolveMotifs", "#cardSolveMistakes", "#btnGoRush", "#btnCoord",
   "#editAnalyse", "#analyseBack", "#editPlay", "#btnStart", "#btnReady", "#btnNext", "#btnHint", "#btnMenu", "#btnNew", "#btnResign", "#btnUndo", "#btnAnalyse", "#btnFlip", "#carreParties", "#retourEcran", "#btnReglages"];
 function action(r) {

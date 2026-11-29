@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202611281721-bf61dc4697";
-const DATA_CACHE="chang64-data-1dbc39350b97";
+const CACHE="chang64-202611290510-a860635a08";
+const DATA_CACHE="chang64-data-830573241608";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -69,7 +69,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.3288192f57.js","/prog/app-fonctions-ecrans.86ad318e9a.js","/prog/app-fonctions-membres.7393578ccf.js","/prog/app-demarrage.9f1e31fd43.js","/prog/pourquoi.0cee719892.js","/prog/lecons.46eb323553.js"];
+const PROG=["/prog/app-fonctions-socle.b04cb00f40.js","/prog/app-fonctions-ecrans.3f0a2b9e0b.js","/prog/app-fonctions-membres.a98866c066.js","/prog/app-demarrage.a7dc3e888f.js","/prog/pourquoi.0cee719892.js","/prog/lecons.81825a8e8c.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -150,4 +150,41 @@ self.addEventListener("fetch",e=>{
       return resp;
     }).catch(()=>(langue?caches.match("/"+langue[1]+"/"):Promise.resolve()).then(h=>h||caches.match("/"))))
   );
+});
+/* Notifications de la correspondance (2026-11-28). Le serveur des parties
+   envoie un message chiffre : { t: titre, c: texte, id: partie, g: genre,
+   l: langue }. On l'affiche toujours (un navigateur retire la permission a
+   un site qui recoit des messages sans rien montrer). Une notification par
+   partie : la suivante remplace la precedente (tag). */
+const LANGUES_APP=["en","fr","es","pt","de","ru","it","tr","pl","id"];
+self.addEventListener("push",e=>{
+  let d={};
+  try{d=e.data?e.data.json():{};}catch(x){}
+  if(!d||typeof d!=="object")d={};
+  const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
+  const l=LANGUES_APP.includes(d.l)?d.l:"en";
+  e.waitUntil(self.registration.showNotification(typeof d.t==="string"&&d.t?d.t.slice(0,80):"chang64",{
+    body:typeof d.c==="string"?d.c.slice(0,200):"",icon:"/icon-192.png",tag:"c64-"+(id||"parties"),renotify:true,lang:l,
+    data:{id,g:typeof d.g==="string"?d.g.slice(0,12):"",l}
+  }));
+});
+/* Un toucher : la partie s'ouvre dans l'application deja ouverte, sinon
+   l'application s'ouvre dessus. Une invitation mene a la liste des parties,
+   jamais dans la partie (y entrer, c'est l'accepter). */
+self.addEventListener("notificationclick",e=>{
+  e.notification.close();
+  const d=e.notification.data||{};
+  const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
+  const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
+  const url=base+(id&&d.g!=="invite"?"#partie="+id:"#parties");
+  const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
+    const app=cs.filter(c=>accueil(c.url));
+    const c=app.find(x=>x.visibilityState==="visible")||app[0];
+    if(c){
+      c.postMessage({c64:"notif",id,g:d.g||""});
+      return c.focus?c.focus().catch(()=>{}):null;
+    }
+    return self.clients.openWindow(url);
+  }));
 });

@@ -1653,7 +1653,8 @@ if(typeof abonner==="function")abonner("menu:vue","compte_duels",{
 /* Le point du bouton de menu : une nouveaute OU un defi qui attend. */
 /* Point « menu:point » (aiguillage.js) : apres le coeur. */
 if(typeof abonner==="function")abonner("menu:point","compte_duels",()=>{cpdPoint();});
-{const av=menuOuvrir;menuOuvrir=function(){const r=av.apply(this,arguments);cpdCharger().then(()=>{if(typeof menuPoint==="function")menuPoint();});return r;};}
+/* Point « menu:ouvrir » (aiguillage.js) : apres le coeur. */
+if(typeof abonner==="function")abonner("menu:ouvrir","compte_duels",()=>{cpdCharger().then(()=>{if(typeof menuPoint==="function")menuPoint();});});
 /* Fin d'un defi cree : proposer de l'envoyer a un membre. */
 {
   const av=duelVueCree;

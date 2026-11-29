@@ -70,7 +70,10 @@ function menuResetArmer(oui){
   if(d)d.hidden=!!oui;
   if(c)c.hidden=!oui;
 }
-function menuOuvrir(){
+/* Point d'aiguillage « menu:ouvrir » (aiguillage.js, 2026-11-29) : les defis
+   entre membres (compte.js) se relisent apres ; menuDeplier est le coeur. */
+function menuOuvrir(){return aiguiller("menu:ouvrir",this,arguments,menuDeplier);}
+function menuDeplier(){
   const r=menuEl("menuTiroir");if(!r||!r.hidden)return;
   menuAvant=document.activeElement;
   menuTraduire();menuResume();

@@ -154,7 +154,10 @@ const AIG_ORDRE = {
   "menu:fermer": ["compte_fiche", "compte_joueurs"],
   /* Point du bouton de menu (menuPoint, menu.js) : le coeur le pose pour une
      nouveaute ; compte_duels l'allume aussi pour un defi qui attend. */
-  "menu:point": ["compte_duels"]
+  "menu:point": ["compte_duels"],
+  /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
+     compte_duels relit les defis entre membres. */
+  "menu:ouvrir": ["compte_duels"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

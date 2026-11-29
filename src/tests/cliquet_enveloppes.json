@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 86,
+ "total": 85,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -25,7 +25,8 @@
   "bilanOuvrir",
   "checkBadges",
   "menuFermer",
-  "menuPoint"
+  "menuPoint",
+  "menuOuvrir"
  ],
  "points": {
   "setMode": "ecran",
@@ -44,7 +45,8 @@
   "bilanOuvrir": "bilan:ouvrir",
   "checkBadges": "badges:verifier",
   "menuFermer": "menu:fermer",
-  "menuPoint": "menu:point"
+  "menuPoint": "menu:point",
+  "menuOuvrir": "menu:ouvrir"
  },
  "enveloppes": {
   "applyDeepLink": 3,
@@ -87,7 +89,6 @@
   "hintPuzzle": 1,
   "leconFinRendre": 1,
   "majBoutonSuivant": 1,
-  "menuOuvrir": 1,
   "noterPremierEssai": 1,
   "readDeepLink": 1,
   "readHash": 1,

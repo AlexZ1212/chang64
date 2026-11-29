@@ -2572,8 +2572,7 @@ function noterCibles(){
     else if(el&&el.dataset.ecrit!==el.textContent)el.dataset.cible=el.textContent;
   }
 }
-const renderProgressSansChiffres=renderProgress;
-renderProgress=function(){const r=renderProgressSansChiffres.apply(this,arguments);noterCibles();return r;};
+abonner("progression","chiffres",()=>{noterCibles();});
 const renderExtraStatsSansChiffres=renderExtraStats;
 renderExtraStats=function(){const r=renderExtraStatsSansChiffres.apply(this,arguments);noterCibles();return r;};
 function jouerChiffres(){
@@ -2656,16 +2655,13 @@ if($("btnFlip"))$("btnFlip").addEventListener("click",()=>rejouerClasse(boardEl,
 /* Niveau gagne : l'echelle est reconstruite a chaque renderProgress ; on
    compare au niveau vu juste avant et on fait remplir les nouveaux crans. */
 let niveauVu=null;
-const renderProgressSansEchelle=renderProgress;
-renderProgress=function(){
-  const r=renderProgressSansEchelle.apply(this,arguments);
+abonner("progression","echelle",()=>{
   const n=prog.level,ech=$("ladder");
   if(niveauVu!==null&&n>niveauVu&&ech&&!mouvementCalme()){
     for(let i=niveauVu;i<n;i++){const c=ech.children[i];if(c){c.classList.add("monte");c.style.animationDelay=((i-niveauVu)*120)+"ms";}}
   }
   niveauVu=n;
-  return r;
-};
+});
 /* ---------- Exercices (lot 4) ---------- */
 /* L'elephant devant le message (#exStatus::before) : saut sur une reussite,
    tete penchee sur une erreur. Web Animations sur le pseudo-element : le
@@ -2725,8 +2721,7 @@ function majClassement(){
   }
   classementVu=n;
 }
-const renderProgressSansPastilles=renderProgress;
-renderProgress=function(){const r=renderProgressSansPastilles.apply(this,arguments);majPastilles();majClassement();return r;};
+abonner("progression","pastilles",()=>{majPastilles();majClassement();});
 const renderExtraStatsSansClassement=renderExtraStats;
 renderExtraStats=function(){const r=renderExtraStatsSansClassement.apply(this,arguments);majClassement();return r;};
 

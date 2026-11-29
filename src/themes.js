@@ -33,7 +33,7 @@ function appliquerTheme(){
    l'initialisation, ui.js), puis apres chaque exercice : bon moment pour
    verifier le verrou, et pour suivre un badge perdu (progression remise a
    zero, code de sauvegarde). */
-{const av=renderProgress;renderProgress=function(){const r=av.apply(this,arguments);themeProgLue=true;appliquerTheme();return r;};}
+abonner("progression","themes",()=>{themeProgLue=true;appliquerTheme();});
 /* Le damier assorti rejoint les cinq damiers offerts. */
 if(!BOARD_THEMES.some(x=>x.id==="theme"))BOARD_THEMES.unshift({id:"theme",en:"Matching the theme",fr:"Assorti au thème"});
 savePrefs=async function(){

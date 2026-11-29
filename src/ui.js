@@ -2873,7 +2873,11 @@ function registerWrong(){
   }
   saveProg();renderProgress();
 }
-function renderProgress(){
+/* Point d'aiguillage « progression » (aiguillage.js, 2026-11-29) : les
+   chiffres animes, l'echelle, les pastilles (ui3.js) et le theme (themes.js)
+   s'abonnent ; progressionAfficher est le coeur. */
+function renderProgress(){return aiguiller("progression",this,arguments,progressionAfficher);}
+function progressionAfficher(){
   $("stSolved").textContent=prog.solved;
   $("stStreak").textContent=prog.streak;
   $("stBest").textContent=prog.best;

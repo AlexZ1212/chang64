@@ -7,23 +7,24 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 115,
+ "total": 111,
  "migrees": [
   "setMode",
   "finishPuzzle",
   "menuVue",
-  "saveFinishedGame"
+  "saveFinishedGame",
+  "renderProgress"
  ],
  "points": {
   "setMode": "ecran",
   "finishPuzzle": "exercice:fini",
   "menuVue": "menu:vue",
-  "saveFinishedGame": "partie:enregistree"
+  "saveFinishedGame": "partie:enregistree",
+  "renderProgress": "progression"
  },
  "enveloppes": {
   "registerWrong": 5,
   "loadPuzzle": 4,
-  "renderProgress": 4,
   "applyDeepLink": 3,
   "bilanOuvrir": 3,
   "debutCharger": 3,

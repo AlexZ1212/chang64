@@ -100,7 +100,12 @@ const AIG_ORDRE = {
   /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
      abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
      la partie vient d'etre enregistree par cet appel. */
-  "partie:enregistree": ["apprendre", "elo", "compte", "defis", "badges"]
+  "partie:enregistree": ["apprendre", "elo", "compte", "defis", "badges"],
+  /* Progression affichee (renderProgress, ui.js). Tous les abonnes passent
+     apres le coeur, qui a pose les vraies valeurs. Appele aussi pendant le
+     chargement : seuls les abonnes deja inscrits passent, comme autrefois
+     seules les enveloppes deja posees. */
+  "progression": ["themes", "pastilles", "echelle", "chiffres"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

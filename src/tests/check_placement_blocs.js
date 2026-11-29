@@ -98,8 +98,8 @@ setTimeout(async()=>{
   T("elle passe devant la feuille de partie", ordre("reviewPanel")<ordre("scoresheetPanel"),
     "revue "+ordre("reviewPanel")+", feuille "+ordre("scoresheetPanel"));
   T("le statut reste en tete", ordre("statusPanel")<ordre("reviewPanel"));
-  T("l'historique et le PGN restent en fin", ordre("historyPanel")>ordre("settingsPanel")
-    &&ordre("pgnPanel")>ordre("historyPanel"));
+  /* « Tes parties » n'est plus sous la partie : il est dans Analyser (2026-11-29). */
+  T("le PGN reste en fin", ordre("pgnPanel")>ordre("settingsPanel"));
   T("l'ordre du DOM n'a pas bouge",
     $("settingsPanel").compareDocumentPosition($("reviewPanel"))&w.Node.DOCUMENT_POSITION_FOLLOWING);
   T("les panneaux ne se collent pas entre eux",

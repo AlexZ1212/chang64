@@ -1704,8 +1704,9 @@ if($("editPlay"))$("editPlay").onclick=()=>{
    l'exploration, qui la fige elle-meme (ouvrirExploration).
    Le bandeau de fin (partie finie, sprint ou coordonnees arretes par
    l'arrivee ici) est masque : il restait pose sur l'editeur (corrige le
-   2026-11-29, accord d'Alexandre). */
-ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plateau:true,libere:true,
+   2026-11-29, accord d'Alexandre).
+   #anaParties : « Tes parties », au-dessus de l'editeur (2026-11-29, parties.js). */
+ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["anaParties","pane-edit","editIntro"],plateau:true,libere:true,
   fermer(vers){if(vers!=="analyse"&&game){editGame=game;editGameTurn=editTurnVal;}},
   ouvrir(){
     { const rb=$("resultBanner"); if(rb)rb.classList.add("hide"); }

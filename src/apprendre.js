@@ -857,13 +857,14 @@ function apRendre() {
 function apPartieEnAttente() {
   try { return (typeof partieOrdiEnAttente === "function" && partieOrdiEnAttente()) || (typeof jouerPartieAmi === "function" && jouerPartieAmi()); } catch (e) { return false; }
 }
-/* Le bloc unique #historyPanel vient sous la carte, puis retourne a sa place
-   quand on quitte l'onglet (placerHistorique, ui2.js, le reprend ensuite). */
+/* Le bloc unique #historyPanel vient sous la carte, puis retourne a sa place,
+   en haut d'Analyser (#anaParties, parties.js, depuis le 2026-11-29), quand
+   on quitte l'onglet. */
 function apPartiesOuvrir() {
   const hp = $("historyPanel"), bloc = $("apPartiesBloc"), carte = $("apParties"); if (!hp || !bloc) return;
   if (apPartieEnAttente()) { setMode(typeof navPartie === "function" && navPartie() || "play"); goTop(); return; }
   if (bloc.hidden) {
-    if (hp.parentNode !== bloc) { hp.dataset.cacheJeu = hp.classList.contains("hide") ? "1" : ""; bloc.appendChild(hp); }
+    if (hp.parentNode !== bloc) bloc.appendChild(hp);
     hp.classList.remove("hide");
     if (typeof renderHistory === "function") renderHistory();
     bloc.hidden = false; carte.setAttribute("aria-expanded", "true");
@@ -871,12 +872,8 @@ function apPartiesOuvrir() {
   } else { apPartiesRanger(); }
 }
 function apPartiesRanger() {
-  const hp = $("historyPanel"), bloc = $("apPartiesBloc"), pp = $("pane-play"); if (!hp || !bloc) return;
-  if (hp.parentNode === bloc && pp) {
-    const ref = $("pgnPanel");
-    pp.insertBefore(hp, ref && ref.parentNode === pp ? ref : null);
-    hp.classList.toggle("hide", hp.dataset.cacheJeu === "1");
-  }
+  const hp = $("historyPanel"), bloc = $("apPartiesBloc"), chez = $("anaParties"); if (!hp || !bloc) return;
+  if (hp.parentNode === bloc && chez) chez.insertBefore(hp, chez.firstChild);
   bloc.hidden = true;
   if ($("apParties")) $("apParties").setAttribute("aria-expanded", "false");
 }

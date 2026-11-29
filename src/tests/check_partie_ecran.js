@@ -78,9 +78,9 @@ const etat = plus => Object.assign({ t: "etat", id: "abcdefghjkmn", n: 1, cad: [
   T("attente : le lien a envoyer, pas d'echiquier, bouton Quitter", !cache("directLienBloc") && /#partie=abcdefghjkmn$/.test($("directAdresse").value) && w.document.querySelector(".board-wrap").classList.contains("hide") && !cache("btnDirectQuitter") && cache("btnDirectAbandon"));
   T("les panneaux de la partie par lien s'effacent", w.getComputedStyle($("amiNewGamePanel")).display === "none" && w.getComputedStyle($("amiStatusPanel")).display === "none");
 
-  /* 2026-11-21 : une seule liste « Tes parties », le bloc #historyPanel, pose
-     sous cet ecran ; il s'efface pendant la partie en direct. */
-  T("« Tes parties » est sous cet ecran, et s'efface pendant le direct", $("historyPanel").parentNode === $("pane-friend") && !$("amiHistoryPanel") && w.getComputedStyle($("historyPanel")).display === "none");
+  /* 2026-11-21 : une seule liste « Tes parties », le bloc #historyPanel. Depuis
+     le 2026-11-29 il est dans Analyser, plus sous cet ecran. */
+  T("« Tes parties » n'est pas sous cet ecran", !$("pane-friend").querySelector("#historyPanel") && !$("amiHistoryPanel") && $("anaParties").classList.contains("hide"));
   recevoir(etat({ phase: "fin", nr: null, inv: "Bob", fin: { r: "", m: "refusee" }, la: { b: true, n: false } }));
   T("invitation declinee : une phrase sobre, ni fenetre ni revanche, Quitter", $("directStatus").textContent.replace(/[  ]/g, " ") === "Bob ne peut pas jouer maintenant." && $("resultBanner").classList.contains("hide") && cache("btnDirectRevanche") && !cache("btnDirectQuitter"), $("directStatus").textContent);
 

@@ -124,6 +124,8 @@ function navAller(p) {
 /* Ou mene le bouton sur l'ecran affiche, et ou il se pose ; null s'il n'y en a pas. */
 function navRetourCible() {
   try {
+    /* Une partie rouverte depuis Analyser : « ‹ Tes parties » y ramene (parties.js, 2026-11-29). */
+    if (typeof partiesRetourCible === "function") { const c = partiesRetourCible(); if (c) return c; }
     if (NAV_PAGES.includes(mode)) {
       const p = navPartie();
       if (p && mode !== p) return null;            /* la ligne « Retour a la partie » s'en charge */

@@ -3,9 +3,9 @@
    Le site doit avoir ete construit au prealable : node build_site.js
 
    Ce que ce test garde (2026-11-21, decision d'Alexandre) : UN SEUL « Tes
-   parties » dans l'onglet Jouer.
-   - la meme liste, le meme bloc de page, sous l'ecran contre l'ordinateur
-     et sous l'ecran contre un ami : pas de seconde liste ;
+   parties ». Depuis le 2026-11-29 (chantier 28) il est en haut d'Analyser,
+   et plus sous les ecrans de Jouer (check_parties_analyser.js garde le reste).
+   - la meme liste, le meme bloc de page : pas de seconde liste ;
    - elle montre les trois sortes de parties (ordinateur, entre amis par
      lien, en direct), de la plus recente a la plus ancienne, avec les
      filtres Toutes, Ordinateur, Entre amis, Direct ; « Correspondance » est
@@ -44,11 +44,11 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
     "amiHistory=[" +
     "{t:" + (J + 4000) + ",c:'w',r:'win',m:'e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7'}," +
     "{t:" + (J + 2000) + ",c:'b',r:'loss',m:'g1f3 d7d5'}];" +
-    "setMode('play');renderHistory()");
+    "setMode('edit');renderHistory()");
 
-  console.log("Sous l'ecran contre l'ordinateur");
+  console.log("En haut d'Analyser");
   T("un seul bloc « Tes parties » dans la page", d.querySelectorAll("#historyPanel").length === 1 && d.querySelectorAll(".history").length === 1 && !$("amiHistoryPanel") && !$("amiHistoryList"));
-  T("il est sous l'ecran contre l'ordinateur", $("historyPanel").parentNode === $("pane-play") && !cache("historyPanel") && propre($("historyTitleTxt").textContent) === "Tes parties");
+  T("il est en haut d'Analyser", $("historyPanel").parentNode === $("anaParties") && !cache("anaParties") && !cache("historyPanel") && propre($("historyTitleTxt").textContent) === "Tes parties");
   T("les cinq parties, des trois sortes, de la plus recente a la plus ancienne", lignes().length === 5 && lignes().map(b => b.dataset.sorte).join("") === "oldlo", lignes().map(b => b.dataset.sorte).join(""));
   T("la sorte des anciennes parties est deduite", w.eval("toutesParties().map(e=>e.k).join('')") === "oldlo");
   T("chaque ligne nomme l'adversaire", noms() === "Chang | " + solide + " ; Un ami ; Bob ; Un ami ; Chang | " + propre(d.querySelector('#segLevel [data-v="1"]').textContent.trim()), noms());
@@ -73,21 +73,20 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
   filtre("").click();
   T("Toutes : tout revient", lignes().length === 3);
 
-  console.log("Sous l'ecran contre un ami");
+  console.log("Plus sous les ecrans de Jouer (2026-11-29)");
   filtre("l").click();
   w.eval("setMode('friend')");
-  T("le meme bloc est venu se poser sous cet ecran", $("historyPanel").parentNode === $("pane-friend") && d.querySelectorAll("#historyPanel").length === 1 && !cache("historyPanel") && w.getComputedStyle($("historyPanel")).display !== "none");
-  T("il est le dernier bloc de l'ecran", $("pane-friend").lastElementChild === $("historyPanel"));
+  T("l'ecran contre un ami ne le porte plus", $("historyPanel").parentNode === $("anaParties") && cache("anaParties") && !$("pane-friend").querySelector("#historyPanel") && d.querySelectorAll("#historyPanel").length === 1);
   T("meme liste, filtre garde", lignes().length === 2 && filtre("l").getAttribute("aria-pressed") === "true");
   filtre("").click();
   T("les parties contre l'ordinateur et en direct s'y voient aussi", lignes().length === 3 && /Bob/.test(noms()));
   w.eval("setMode('play')");
-  T("retour contre l'ordinateur : le bloc revient a sa place, avant le PGN", $("historyPanel").parentNode === $("pane-play") && $("historyPanel").nextElementSibling === $("pgnPanel"));
+  T("l'ecran contre l'ordinateur non plus", $("historyPanel").parentNode === $("anaParties") && !$("pane-play").querySelector("#historyPanel"));
 
   console.log("Une partie entre humains se rouvre en revue, avec l'analyse");
-  w.eval("setMode('friend')");
+  w.eval("setMode('edit')");
   lignes().find(b => b.dataset.sorte === "l").click();
-  T("par lien, depuis l'ecran contre un ami : la revue de Jouer", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("game.history.length") === 7 && w.eval("reviewPly") === 0);
+  T("par lien, depuis Analyser : la revue de Jouer", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("game.history.length") === 7 && w.eval("reviewPly") === 0);
   T("l'adversaire est nomme au-dessus de l'echiquier", propre($("clockTopName").textContent) === "Un ami" && propre($("clockBottomName").textContent) === "Toi", $("clockTopName").textContent);
   T("le panneau Revue et « Analyser la partie » sont la", !cache("reviewPanel") && !$("btnAnalyse").disabled && !cache("navRow"));
   presser(w, "ArrowRight"); presser(w, "ArrowRight");
@@ -100,9 +99,10 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
   T("l'analyse couvre toute la partie", w.eval("!!analysis&&analysis.plies.length") === 7 && !cache("analysisOut") && /%/.test($("accScore").textContent), String(w.eval("analysis&&analysis.plies.length")));
   presser(w, "ArrowRight");
   T("le commentaire du coup s'affiche en revue", w.eval("reviewPly") === 3 && !cache("plyInfo"));
-  T("pendant la revue, « Tes parties » reste sous l'echiquier", $("historyPanel").parentNode === $("pane-play") && !cache("historyPanel"));
+  T("pendant la revue, « Tes parties » reste dans Analyser, masque", $("historyPanel").parentNode === $("anaParties") && cache("anaParties"));
+  w.eval("setMode('edit')");
   lignes().find(b => b.dataset.sorte === "d").click();
-  T("en direct, depuis l'ecran contre l'ordinateur", w.eval("isReviewGame") === true && w.eval("game.history.length") === 6 && propre($("clockTopName").textContent) === "Bob" && w.eval("flipped") === true && w.eval("analysis") === null);
+  T("en direct, depuis Analyser", w.eval("isReviewGame") === true && w.eval("game.history.length") === 6 && propre($("clockTopName").textContent) === "Bob" && w.eval("flipped") === true && w.eval("analysis") === null);
   w.eval("sf.ready=false");
   $("btnAnalyse").click();
   await jusqua(() => w.eval("!!analysis"), 15000);
@@ -119,8 +119,8 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
   await pause(200);
   if (!cache("readyBanner")) { $("readyStart").click(); await pause(200); }
   for (const u of ["e2e4", "d2d4"]) { w.eval("playUser(game.moves().find(m=>game.uci(m)==='" + u + "'))"); await pause(500); }
-  w.eval("setMode('friend')");
-  T("une partie contre l'ordinateur attend : la liste s'efface sous l'ecran ami", cache("historyPanel"));
+  w.eval("setMode('edit')");
+  T("une partie contre l'ordinateur attend : dans Analyser, la liste laisse la place a « Retour a la partie »", cache("historyPanel") && !cache("anaPartiesEnCours"));
   w.eval("setMode('play')");
   $("btnResign").click(); $("btnResign").click();
   await pause(300);

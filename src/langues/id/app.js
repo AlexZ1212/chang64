@@ -1483,5 +1483,11 @@ module.exports = {
 "In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Di Setelan ponsel, buka Notifikasi, lalu daftar aplikasi, dan izinkan chang64.",
 "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Di Chrome, buka menu ⋮, lalu izin situs, dan izinkan notifikasi.",
 "Click the icon to the left of the address, then allow Notifications.":"Klik ikon di sebelah kiri alamat, lalu izinkan notifikasi.",
-"Then come back here and turn the switch on.":"Setelah itu kembali ke sini dan nyalakan tombolnya."
+"Then come back here and turn the switch on.":"Setelah itu kembali ke sini dan nyalakan tombolnya.",
+/* « Tes parties » dans Analyser et raccourci de Jouer (2026-11-29, parties.js). */
+"Your last game":"Partai terakhirmu",
+"Review your last game":"Tinjau partai terakhirmu",
+"All my games":"Semua partaiku",
+"See all my games ({n})":"Lihat semua partaiku ({n})",
+"You have a game in progress. Finish it before reviewing another one.":"Kamu sedang punya partai yang berjalan. Selesaikan dulu sebelum meninjau partai lain."
 };

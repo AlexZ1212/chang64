@@ -1896,6 +1896,11 @@ header>*{min-width:0}
 .history-filtres{margin:0 0 10px}
 .history-filtres .chip{font-family:inherit;font-size:13px;min-height:44px;padding:9px 12px;white-space:nowrap}
 #pane-friend.en-direct #historyPanel{display:none}
+/* « Tes parties » en haut d'Analyser (2026-11-29, parties.js) : les cinq
+   dernieres, puis « Voir toutes mes parties » deplie le reste sur place. */
+#anaParties .history.replie .history-item:nth-child(n+6){display:none}
+.parties-voir{width:100%;margin-top:6px}
+#jouerDerniere .history-item{margin-bottom:10px}
 /* Bandeau « Retour à la partie » : le coup regarde n'est pas la position
    actuelle. Contour d'accent : c'est l'etat en cours. */
 .retour-partie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
@@ -3368,6 +3373,27 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
     </div>
   </div>
 
+  <!-- ================= ANALYSER : TES PARTIES ================= -->
+  <!-- Les parties gardees sur l'appareil (2026-11-29, chantier 28, decision
+       d'Alexandre) : elles ont quitte le bas de Jouer pour le haut d'Analyser,
+       au-dessus de l'editeur de position. Un bloc de l'ecran « edit » ; la
+       carte « Revoir tes parties » d'Apprendre deplie le meme #historyPanel
+       sur place, puis le rend ici (parties.js). -->
+  <div class="ana-parties hide" id="anaParties">
+    <div class="panel" id="historyPanel">
+      <div class="eyebrow" id="historyTitle"><span id="historyTitleTxt">Your games</span><button type="button" class="info-tip" aria-expanded="false" aria-controls="tipHistory" aria-label="More info">i</button></div>
+      <p class="info-tip-pop hide" id="tipHistory">Saved in this browser. Without an account, clearing your browsing data or switching devices loses it.</p>
+      <p class="note" id="historyNote" style="margin-top:0;margin-bottom:10px"></p>
+      <div class="history" id="historyList"></div>
+      <div class="btnrow hide" id="historyActions" style="margin-top:10px">
+        <button class="btn" id="btnHistoryClear">Clear history</button>
+      </div>
+    </div>
+    <div class="panel hide" id="anaPartiesEnCours">
+      <p class="note" id="anaPartiesEnCoursTexte" style="margin-top:0"></p>
+      <div class="btnrow"><button type="button" class="btn primary" data-retour-jeu>Back to the game</button></div>
+    </div>
+  </div>
   <!-- ================= BOARD + PANELS ================= -->
   <div class="edit-intro hide" id="editIntro">
     <div class="edit-intro-row">
@@ -3638,16 +3664,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <div class="btnrow" id="revueSuite" style="margin-top:12px">
             <button class="btn" id="btnRevueNouvelle">New game</button>
             <button class="btn" id="btnRevanche">Rematch</button>
-          </div>
-        </div>
-
-        <div class="panel" id="historyPanel">
-          <div class="eyebrow" id="historyTitle"><span id="historyTitleTxt">Your games</span><button type="button" class="info-tip" aria-expanded="false" aria-controls="tipHistory" aria-label="More info">i</button></div>
-          <p class="info-tip-pop hide" id="tipHistory">Saved in this browser. Without an account, clearing your browsing data or switching devices loses it.</p>
-          <p class="note" id="historyNote" style="margin-top:0;margin-bottom:10px"></p>
-          <div class="history" id="historyList"></div>
-          <div class="btnrow hide" id="historyActions" style="margin-top:10px">
-            <button class="btn" id="btnHistoryClear">Clear history</button>
           </div>
         </div>
 
@@ -4420,10 +4436,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <div class="sheet-body" id="amiSheet"><div class="sheet-empty">No moves yet</div></div>
           </div>
         </div>
-        <!-- « Tes parties » : un seul bloc pour tout l'onglet Jouer
-             (2026-11-21). #historyPanel, ecrit plus haut dans l'ecran contre
-             l'ordinateur, vient se poser ici quand on ouvre cet ecran
-             (placerHistorique, ui2.js). -->
       </div>
     </div>
   </div>
@@ -4477,6 +4489,18 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <span class="jouer-go" id="jouerEnLigneGo">Find an opponent &rarr;</span>
         </span>
       </button>
+    </div>
+    <!-- Le raccourci vers tes parties (2026-11-29, chantier 28) : la derniere
+         partie finie, « Revoir ta derniere partie » et « Toutes mes parties »,
+         qui mene a Analyser. Masque tant qu'aucune partie n'est finie.
+         Rempli par parties.js. -->
+    <div class="panel hide" id="jouerDerniere">
+      <div class="eyebrow" id="jouerDerniereTitre">Your last game</div>
+      <div id="jouerDerniereLigne"></div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="jouerDerniereRevoir">Review your last game</button>
+        <button type="button" class="btn" id="jouerDerniereToutes">All my games</button>
+      </div>
     </div>
   </div>
 

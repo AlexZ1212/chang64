@@ -1202,8 +1202,7 @@ $("lichessIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefau
    ========================================================== */
 /* Un seul « Tes parties » (2026-11-21, decision d'Alexandre) : la meme liste,
    le meme bloc de page, pour les trois sortes de parties. Le bloc
-   #historyPanel suit l'ecran (placerHistorique) : il est sous l'ecran contre
-   l'ordinateur comme sous l'ecran contre un ami.
+   #historyPanel est en haut d'Analyser depuis le 2026-11-29 (parties.js).
    Deux rangements restent dans le navigateur, pour ne rien perdre de ce qui
    est deja garde ni changer la synchronisation du compte : chang64:games
    (ordinateur et direct) et chang64:friendgames (entre amis par lien). La
@@ -1350,6 +1349,16 @@ function renderHistory(){
   if(!triees.length){poserHtml(box,'<p class="history-empty">'+t("No game of this kind yet.")+'</p>');return;}
   const montrees=estMembre()?triees:triees.slice(0,HISTORIQUE_SANS_COMPTE);
   montrees.forEach(e=>{
+    const b=partieLigne(e);
+    b.onclick=()=>ouvrirPartieGardee(e.g,e.source);
+    box.appendChild(b);
+  });
+  if(montrees.length<triees.length)box.insertAdjacentHTML("beforeend",inviteMembre("Without an account, the last five games are shown. Create a free account to keep your whole history."));
+}
+/* Une ligne de la liste : le bouton d'une partie gardee, sans son action.
+   Sortie de renderHistory (2026-11-29) : le raccourci de Jouer montre la
+   meme ligne pour la derniere partie (parties.js). */
+function partieLigne(e){
     const g=e.g;
     const b=document.createElement("button");
     b.className="history-item";b.type="button";
@@ -1363,10 +1372,7 @@ function renderHistory(){
       '<span class="meta"><b>'+echapper(partieAdversaire(g,e.k))+'</b>'+
       '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t("{n} moves",{n:moves})+'</span>'+
       (op?'<span class="ouv">'+echapper(op.name)+'</span>':"")+'</span>');
-    b.onclick=()=>ouvrirPartieGardee(g,e.source);
-    box.appendChild(b);
-  });
-  if(montrees.length<triees.length)box.insertAdjacentHTML("beforeend",inviteMembre("Without an account, the last five games are shown. Create a free account to keep your whole history."));
+    return b;
 }
 function sanOf(uciStr,fen){
   const g=fen?new Game(fen):new Game(),out=[];
@@ -1441,24 +1447,9 @@ function partieOrdiEnAttente(){
     return mode!=="play"&&!!mainGame&&!!mainStarted&&!isReviewGame&&resigned===null&&!isFlagged()&&mainGame.moves().length>0&&!mainGame.isDraw();
   }catch(e){return false;}
 }
-/* Le bloc « Tes parties » suit l'ecran : un seul bloc dans la page, pose sous
-   l'ecran contre l'ordinateur ou sous l'ecran contre un ami. Appele par
-   setMode (ui.js). Dans Jouer, refreshGame decide de sa visibilite (cache
-   pendant une partie) : on lui rend l'etat qu'il avait en partant. */
-function placerHistorique(m){
-  const hp=$("historyPanel"); if(!hp)return;
-  if(m==="friend"){
-    const pf=$("pane-friend"); if(!pf)return;
-    if(hp.parentNode!==pf){hp.dataset.cacheJeu=hp.classList.contains("hide")?"1":"";pf.appendChild(hp);}
-    hp.classList.toggle("hide",partieOrdiEnAttente());
-  }else if(m==="play"){
-    const pp=$("pane-play"),ref=$("pgnPanel"); if(!pp)return;
-    if(hp.parentNode!==pp){
-      pp.insertBefore(hp,ref&&ref.parentNode===pp?ref:null);
-      hp.classList.toggle("hide",hp.dataset.cacheJeu==="1");
-    }
-  }
-}
+/* Le bloc « Tes parties » ne suit plus l'ecran (2026-11-29, chantier 28,
+   decision d'Alexandre) : il vit en haut d'Analyser (#anaParties, parties.js),
+   et la carte « Revoir tes parties » d'Apprendre le deplie sur place. */
 $("btnHistoryClear").onclick=()=>{
   const b=$("btnHistoryClear");
   if(!b.classList.contains("armed")){

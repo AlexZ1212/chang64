@@ -1335,5 +1335,11 @@ module.exports = {
 "In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Dans les Paramètres du téléphone, ouvre Notifications, puis la liste des applications, et autorise chang64.",
 "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Dans Chrome, ouvre le menu ⋮, puis les autorisations du site, et autorise les notifications.",
 "Click the icon to the left of the address, then allow Notifications.":"Clique sur l'icône à gauche de l'adresse, puis autorise les notifications.",
-"Then come back here and turn the switch on.":"Reviens ensuite ici et active l'interrupteur."
+"Then come back here and turn the switch on.":"Reviens ensuite ici et active l'interrupteur.",
+/* « Tes parties » dans Analyser et raccourci de Jouer (2026-11-29, parties.js). */
+"Your last game":"Ta dernière partie",
+"Review your last game":"Revoir ta dernière partie",
+"All my games":"Toutes mes parties",
+"See all my games ({n})":"Voir toutes mes parties ({n})",
+"You have a game in progress. Finish it before reviewing another one.":"Tu as une partie en cours. Finis-la avant d'en revoir une autre."
 };

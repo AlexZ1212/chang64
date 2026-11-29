@@ -64,7 +64,7 @@
       ],
       "sources": [
         "src/premove.js", "src/reglages_rapides.js", "src/makruk.js", "src/pieces_browser.js",
-        "src/jouer.js", "src/navigation.js", "src/pictos_build.js", "src/icones_build.js",
+        "src/jouer.js", "src/parties.js", "src/navigation.js", "src/pictos_build.js", "src/icones_build.js",
         "src/themes.js", "src/elo.js",
         "src/ds/pieces.json", "src/ds/*.svg", "src/sf/**"
       ]
@@ -149,12 +149,12 @@
     "analyser": {
       "titre": "Analyser et coach",
       "tests": [
-        "check_analyse_position_perso", "check_coach_cas", "check_coach_exercices",
+        "check_analyse_position_perso", "check_parties_analyser", "check_coach_cas", "check_coach_exercices",
         "check_coach_pourquoi", "check_coach_revue", "check_import_pgn", "check_lien_position",
         "check_pgn_analyser", "check_revue_pas_a_pas", "uitest7"
       ],
       "sources": [
-        "src/coach.js", "src/pourquoi.js", "src/lecons.js",
+        "src/coach.js", "src/parties.js", "src/pourquoi.js", "src/lecons.js",
         "src/coach_controle.js", "src/coach_controle.cmd", "src/sf/**", "src/openings.json"
       ]
     },
@@ -171,7 +171,7 @@
         "check_recherche_membre", "check_tes_parties"
       ],
       "sources": [
-        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/notifs.js", "src/duel.js", "src/elo.js",
+        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/duel.js", "src/elo.js",
         "src/worker-parties/**", "src/functions/api/classement.js",
         "src/functions/api/compte/**", "src/badges_membres.js"
       ]

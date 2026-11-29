@@ -1531,10 +1531,9 @@ function refreshGame(){
     { const rv=$("btnRevanche"); if(rv)rv.classList.toggle("hide",!!(typeof isReviewGame!=="undefined"&&isReviewGame)); }
     /* 2026-11-22 : le bloc ne porte plus que l'export ; sans coup a exporter, il n'a rien a montrer. */
     const pp=$("pgnPanel"); if(pp)pp.classList.toggle("hide",midGame||!hasMoves);
-    /* Pertinence des blocs (2026-11-18, demande d'Alexandre) : la liste des
-       anciennes parties n'a pas sa place sous une partie qui se joue, et
-       "Abandonner" n'a plus de sens une fois la partie finie. */
-    const hp=$("historyPanel"); if(hp)hp.classList.toggle("hide",midGame);
+    /* "Abandonner" n'a plus de sens une fois la partie finie (2026-11-18).
+       La liste des anciennes parties n'est plus sous la partie : elle est
+       dans Analyser depuis le 2026-11-29 (parties.js). */
     $("btnResign").classList.toggle("hide",!gameStarted||!!finished);
   }
   /* (le verrouillage en cours de partie, plus bas, a le dernier mot) */
@@ -3668,8 +3667,6 @@ function ecranMontrer(f,m){
 /* Le plateau commun aux cinq ecrans d'origine (accueil, ordinateur,
    exercices, lecons, ami) : avant l'ouverture de l'ecran... */
 function ecranPlateau(m){
-  /* Un seul bloc « Tes parties », pose sous l'ecran ou l'on est (ui2.js). */
-  if(typeof placerHistorique==="function")placerHistorique(m);
   $("evalwrap").classList.toggle("hide",m!=="play");
   /* Bouton de retournement : visible en Jouer et Entre amis (les deux
      modes ou #board, partage par tout le site, affiche une vraie partie

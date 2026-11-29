@@ -114,10 +114,10 @@ const CHAPITRES = require("../chemin/plan.json").chapitres;
   T("elle deplie le bloc « Tes parties » sous elle", !$("apPartiesBloc").hidden && $("historyPanel").parentNode === $("apPartiesBloc") && !cache("historyPanel") && $("apParties").getAttribute("aria-expanded") === "true");
   T("un seul bloc « Tes parties » dans la page", w.document.querySelectorAll("#historyPanel").length === 1 && w.document.querySelectorAll("#historyList").length === 1);
   $("apParties").click(); await pause(200);
-  T("un second appui le replie et le rend a l'ecran de jeu", $("apPartiesBloc").hidden && $("historyPanel").parentNode === $("pane-play"));
+  T("un second appui le replie et le rend a Analyser", $("apPartiesBloc").hidden && $("historyPanel").parentNode === $("anaParties"));
   $("apParties").click(); await pause(100);
   $("tab-jouer").click(); await pause(200); $("jouerOrdi").click(); await pause(300);
-  T("quitter l'onglet rend le bloc a l'ecran contre l'ordinateur", $("historyPanel").parentNode === $("pane-play") && $("apPartiesBloc").hidden);
+  T("quitter l'onglet rend le bloc a Analyser", $("historyPanel").parentNode === $("anaParties") && $("apPartiesBloc").hidden);
   w.close();
 
   /* Avec une partie gardee : le compte, puis la revue avec le coach. */
@@ -132,7 +132,7 @@ const CHAPITRES = require("../chemin/plan.json").chapitres;
   T("la partie est dans la liste depliee", !!item);
   if (item) { item.click(); await pause(600); }
   T("la choisir ouvre la revue de l'ecran de jeu", w.eval("mode") === "play" && w.eval("isReviewGame") === true);
-  T("le bloc est revenu a sa place", $("historyPanel").parentNode === $("pane-play"));
+  T("le bloc est revenu a sa place, dans Analyser", $("historyPanel").parentNode === $("anaParties"));
   w.close();
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");

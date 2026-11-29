@@ -1483,5 +1483,11 @@ module.exports = {
 "In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Telefonunun Ayarlar'ında Bildirimler'i aç, sonra uygulama listesinde chang64'e izin ver.",
 "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Chrome'da ⋮ menüsünü aç, sonra sitenin izinlerine gir ve bildirimlere izin ver.",
 "Click the icon to the left of the address, then allow Notifications.":"Adresin solundaki simgeye tıkla, sonra bildirimlere izin ver.",
-"Then come back here and turn the switch on.":"Sonra buraya dön ve düğmeyi aç."
+"Then come back here and turn the switch on.":"Sonra buraya dön ve düğmeyi aç.",
+/* « Tes parties » dans Analyser et raccourci de Jouer (2026-11-29, parties.js). */
+"Your last game":"Son oyunun",
+"Review your last game":"Son oyununu incele",
+"All my games":"Tüm oyunlarım",
+"See all my games ({n})":"Tüm oyunlarımı gör ({n})",
+"You have a game in progress. Finish it before reviewing another one.":"Devam eden bir oyunun var. Başka birini incelemeden önce onu bitir."
 };

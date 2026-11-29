@@ -1483,5 +1483,11 @@ module.exports = {
 "In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"W Ustawieniach telefonu otwórz Powiadomienia, potem listę aplikacji i zezwól na powiadomienia dla chang64.",
 "In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"W Chrome otwórz menu ⋮, potem uprawnienia witryny i zezwól na powiadomienia.",
 "Click the icon to the left of the address, then allow Notifications.":"Kliknij ikonę po lewej stronie adresu, potem zezwól na powiadomienia.",
-"Then come back here and turn the switch on.":"Potem wróć tutaj i włącz przełącznik."
+"Then come back here and turn the switch on.":"Potem wróć tutaj i włącz przełącznik.",
+/* « Tes parties » dans Analyser et raccourci de Jouer (2026-11-29, parties.js). */
+"Your last game":"Twoja ostatnia partia",
+"Review your last game":"Przejrzyj ostatnią partię",
+"All my games":"Wszystkie moje partie",
+"See all my games ({n})":"Pokaż wszystkie moje partie ({n})",
+"You have a game in progress. Finish it before reviewing another one.":"Masz partię w toku. Dokończ ją, zanim przejrzysz inną."
 };

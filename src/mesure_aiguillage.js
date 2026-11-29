@@ -166,6 +166,8 @@ const RELEVE = complet => `(function(){
   {const al=c.querySelector("#appLayout");if(al&&al.classList.contains("hide"))for(const b of al.querySelectorAll('[id^="pane-"],#editIntro'))b.classList.remove("hide");}
   /* La date de mise a jour du pied de page est celle de la construction :
      elle change si le site d'apres est construit un autre jour que celui d'avant. */
+  /* ECART CONNU, chantier 28 (voir CLIQUABLES). */
+  for(const id of ["historyPanel","anaParties","jouerDerniere"]){const e=c.querySelector("#"+id);if(e)e.remove();}
   {const fd=c.querySelector("#footDate");if(fd){fd.textContent="";fd.removeAttribute("data-modifiee");}}
   /* Attributs ranges par nom : leur ordre dans la page depend de l'ordre ou
      ils ont ete poses, pas de ce qu'on voit. */
@@ -173,6 +175,8 @@ const RELEVE = complet => `(function(){
     let x="<"+n.localName;for(const at of [...n.attributes].sort((p,q)=>p.name<q.name?-1:1))x+=" "+at.name+'="'+at.value+'"';
     x+=">";for(const k of n.childNodes)x+=ser(k);return x+"</"+n.localName+">";};
   o.html=ser(c).replace(/\\/prog\\/[a-z0-9.\\-]+\\.js/g,"/prog/X.js");
+  /* Chantier 28 : les blocs retires laissent des blancs de mise en forme, sans effet a l'ecran. */
+  o.html=o.html.replace(/\\s+/g," ");
   o.champs=[...document.querySelectorAll("input,select,textarea")].map(e=>(e.id||e.name||e.type)+"="+(e.type==="checkbox"||e.type==="radio"?e.checked:e.value)).join("|");
   const f=document.activeElement;o.focus=f?(f.id||f.tagName+"."+f.className):"";
   /* La position de defilement n'est pas comparee : elle depend de l'instant
@@ -198,7 +202,11 @@ const VISIBLES = `(function(){
 })()`;
 
 /* ---------- Actions ---------- */
-const CLIQUABLES = `[...document.querySelectorAll('button,[role="button"],summary,input[type=checkbox],input[type=radio],a[href^="#"],.chip,.solveCard')].filter(e=>!e.disabled&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&!e.closest(".sq")&&!e.closest("#langSwitch"))`;
+const CLIQUABLES = `[...document.querySelectorAll('button,[role="button"],summary,input[type=checkbox],input[type=radio],a[href^="#"],.chip,.solveCard')].filter(e=>!e.disabled&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&!e.closest(".sq")&&!e.closest("#langSwitch")&&!e.closest("#historyPanel,#anaParties,#jouerDerniere"))`;
+/* ECART CONNU, chantier 28 (2026-11-29) : « Tes parties » a quitte le bas de
+   Jouer pour le haut d'Analyser, et Jouer a un raccourci. Leurs boutons ne
+   sont pas proposes aux marches (ils ne sont pas aux memes endroits des deux
+   cotes), et ces blocs ne sont pas compares (RELEVE). */
 const A = {
   ecran: (m, o) => `(function(){setMode(${JSON.stringify(m)}${o ? "," + JSON.stringify(o) : ""});return "ecran ${m}"})()`,
   clic: sel => `(function(){const e=document.querySelector(${JSON.stringify(sel)});if(!e||e.disabled||!e.getClientRects().length)return "absent ${sel}";e.click();return "clic ${sel}"})()`,

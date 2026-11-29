@@ -1893,13 +1893,9 @@ header>*{min-width:0}
 /* Un seul « Tes parties » et ses filtres (2026-11-21). Les puces portent des
    mots, pas des chiffres : Archivo, comme tout libelle. */
 .history-item .meta .ouv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.history-filtres{margin:0 0 10px}
-.history-filtres .chip{font-family:inherit;font-size:13px;min-height:44px;padding:9px 12px;white-space:nowrap}
+.history-filtres button{min-height:44px;font-size:13px;padding:9px 12px}
 #pane-friend.en-direct #historyPanel{display:none}
-/* « Tes parties » en haut d'Analyser (2026-11-29, parties.js) : les cinq
-   dernieres, puis « Voir toutes mes parties » deplie le reste sur place. */
-#anaParties .history.replie .history-item:nth-child(n+6){display:none}
-.parties-voir{width:100%;margin-top:6px}
+/* Le raccourci de Jouer (2026-11-29, parties.js). */
 #jouerDerniere .history-item{margin-bottom:10px}
 /* Bandeau « Retour à la partie » : le coup regarde n'est pas la position
    actuelle. Contour d'accent : c'est l'etat en cours. */
@@ -3373,27 +3369,89 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
     </div>
   </div>
 
-  <!-- ================= ANALYSER : TES PARTIES ================= -->
-  <!-- Les parties gardees sur l'appareil (2026-11-29, chantier 28, decision
-       d'Alexandre) : elles ont quitte le bas de Jouer pour le haut d'Analyser,
-       au-dessus de l'editeur de position. Un bloc de l'ecran « edit » ; la
-       carte « Revoir tes parties » d'Apprendre deplie le meme #historyPanel
-       sur place, puis le rend ici (parties.js). -->
-  <div class="ana-parties hide" id="anaParties">
-    <div class="panel" id="historyPanel">
-      <div class="eyebrow" id="historyTitle"><span id="historyTitleTxt">Your games</span><button type="button" class="info-tip" aria-expanded="false" aria-controls="tipHistory" aria-label="More info">i</button></div>
-      <p class="info-tip-pop hide" id="tipHistory">Saved in this browser. Without an account, clearing your browsing data or switching devices loses it.</p>
-      <p class="note" id="historyNote" style="margin-top:0;margin-bottom:10px"></p>
-      <div class="history" id="historyList"></div>
-      <div class="btnrow hide" id="historyActions" style="margin-top:10px">
-        <button class="btn" id="btnHistoryClear">Clear history</button>
-      </div>
-    </div>
-    <div class="panel hide" id="anaPartiesEnCours">
-      <p class="note" id="anaPartiesEnCoursTexte" style="margin-top:0"></p>
-      <div class="btnrow"><button type="button" class="btn primary" data-retour-jeu>Back to the game</button></div>
+  <!-- ================= ANALYSER : LE MENU ================= -->
+  <!-- Analyser s'ouvre sur trois cartes, comme Jouer et Resoudre (2026-11-29,
+       chantier 28, choix d'Alexandre) : tes parties, charger une partie,
+       l'editeur de position. Chaque carte ouvre son ecran (parties.js). -->
+  <div id="pane-analyser" class="hide">
+    <div class="jouer-cartes">
+      <button type="button" class="jouer-carte" id="anaCarteParties">
+        <span id="anaCartePartiesPicto"></span>
+        <span class="jouer-texte">
+          <b>Your games</b>
+          <span class="jouer-desc">Your finished games, kept on this device. Replay them and review them with the coach.</span>
+          <span class="jouer-go">See my games &rarr;</span>
+        </span>
+      </button>
+      <button type="button" class="jouer-carte" id="anaCarteCharger">
+        <span id="anaCarteChargerPicto"></span>
+        <span class="jouer-texte">
+          <b>Load a game</b>
+          <span class="jouer-desc">Paste a PGN, or bring in your games from Lichess, to review them here.</span>
+          <span class="jouer-go">Paste or import &rarr;</span>
+        </span>
+      </button>
+      <button type="button" class="jouer-carte" id="anaCarteEditeur">
+        <span id="anaCarteEditeurPicto"></span>
+        <span class="jouer-texte">
+          <b>Board editor</b>
+          <span class="jouer-desc">Set up any position, then analyse it or play it against the computer.</span>
+          <span class="jouer-go">Open the editor &rarr;</span>
+        </span>
+      </button>
     </div>
   </div>
+
+  <!-- ================= ANALYSER : TES PARTIES ================= -->
+  <!-- Les parties gardees sur l'appareil (2026-11-29, chantier 28) : elles ont
+       quitte le bas de Jouer. La carte « Revoir tes parties » d'Apprendre
+       deplie le meme #historyPanel sur place, puis le rend ici (parties.js). -->
+  <div id="pane-parties" class="hide">
+    <div class="ana-parties" id="anaParties">
+      <div class="panel" id="historyPanel">
+        <div class="eyebrow" id="historyTitle"><span id="historyTitleTxt">Your games</span><button type="button" class="info-tip" aria-expanded="false" aria-controls="tipHistory" aria-label="More info">i</button></div>
+        <p class="info-tip-pop hide" id="tipHistory">Saved in this browser. Without an account, clearing your browsing data or switching devices loses it.</p>
+        <p class="note" id="historyNote" style="margin-top:0;margin-bottom:10px"></p>
+        <div class="history" id="historyList"></div>
+        <div class="btnrow hide" id="historyActions" style="margin-top:10px">
+          <button class="btn" id="btnHistoryClear">Clear history</button>
+        </div>
+      </div>
+      <div class="panel hide" id="anaPartiesEnCours">
+        <p class="note" id="anaPartiesEnCoursTexte" style="margin-top:0"></p>
+        <div class="btnrow"><button type="button" class="btn primary" data-retour-jeu>Back to the game</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ANALYSER : CHARGER UNE PARTIE ================= -->
+  <div id="pane-charger" class="hide">
+    <!-- Charger une partie pour la relire (2026-11-22, decision d'Alexandre) :
+         un PGN colle, ou une partie de Lichess. Ces deux champs etaient en
+         bas de l'ecran Jouer contre l'ordinateur ; ils gardent leurs
+         identifiants. La partie chargee s'ouvre dans l'ecran de revue. -->
+    <div class="panel" id="pgnImportPanel">
+      <div class="eyebrow">Load a game<button type="button" class="info-tip" aria-expanded="false" aria-controls="tipPgnImport" aria-label="More info">i</button></div>
+      <p class="info-tip-pop hide" id="tipPgnImport">PGN is the standard notation format for chess games, readable by most chess sites and software.</p>
+      <div>
+        <textarea class="linkbox" id="pgnIn" rows="3" placeholder="Paste a PGN here to load and review it" aria-label="PGN to import"></textarea>
+        <div class="btnrow"><button class="btn" id="btnPgnLoad">Load PGN</button></div>
+        <p class="note" id="pgnMsg"></p>
+      </div>
+      <!-- Import Lichess (2026-11-01) : le navigateur interroge lichess.org
+           directement, rien ne passe par chang64 ni n'y est garde. -->
+      <div class="lichess-import">
+        <label class="note" for="lichessIn">Import from Lichess: a username or a game link.</label>
+        <div class="lichess-row">
+          <input class="linkbox" id="lichessIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lichess username or game link">
+          <button class="btn" id="btnLichess" type="button">Import</button>
+        </div>
+        <p class="note" id="lichessMsg" aria-live="polite"></p>
+        <div class="lichess-games" id="lichessGames"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= BOARD + PANELS ================= -->
   <div class="edit-intro hide" id="editIntro">
     <div class="edit-intro-row">
@@ -3726,30 +3784,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <div class="btnrow"><button class="btn" id="editFenLoad">Load FEN</button></div>
           </div>
           <p class="note" id="editMsg"></p>
-        </div>
-        <!-- Charger une partie pour la relire (2026-11-22, decision d'Alexandre) :
-             un PGN colle, ou une partie de Lichess. Ces deux champs etaient en
-             bas de l'ecran Jouer contre l'ordinateur ; ils gardent leurs
-             identifiants. La partie chargee s'ouvre dans l'ecran de revue. -->
-        <div class="panel" id="pgnImportPanel">
-          <div class="eyebrow">Load a game<button type="button" class="info-tip" aria-expanded="false" aria-controls="tipPgnImport" aria-label="More info">i</button></div>
-          <p class="info-tip-pop hide" id="tipPgnImport">PGN is the standard notation format for chess games, readable by most chess sites and software.</p>
-          <div>
-            <textarea class="linkbox" id="pgnIn" rows="3" placeholder="Paste a PGN here to load and review it" aria-label="PGN to import"></textarea>
-            <div class="btnrow"><button class="btn" id="btnPgnLoad">Load PGN</button></div>
-            <p class="note" id="pgnMsg"></p>
-          </div>
-          <!-- Import Lichess (2026-11-01) : le navigateur interroge lichess.org
-               directement, rien ne passe par chang64 ni n'y est garde. -->
-          <div class="lichess-import">
-            <label class="note" for="lichessIn">Import from Lichess: a username or a game link.</label>
-            <div class="lichess-row">
-              <input class="linkbox" id="lichessIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lichess username or game link">
-              <button class="btn" id="btnLichess" type="button">Import</button>
-            </div>
-            <p class="note" id="lichessMsg" aria-live="polite"></p>
-            <div class="lichess-games" id="lichessGames"></div>
-          </div>
         </div>
       </div>
 

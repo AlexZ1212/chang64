@@ -26,6 +26,9 @@ const PICTOS_EXPLORER = { openings: "ouvertures", learn: "regles", glossary: "le
    au lieu de reposer la question. */
 function jouerPartieOrdi() {
   try {
+    /* Une partie revue (rouverte, chargee en PGN) n'est pas en cours : Jouer
+       ouvre ses cartes (2026-11-29, accord d'Alexandre). */
+    if (typeof isReviewGame !== "undefined" && isReviewGame) return false;
     if (mode === "play") return !!gameStarted && !resultInfo;
     return !!(mainGame && mainStarted);
   } catch (e) { return false; }

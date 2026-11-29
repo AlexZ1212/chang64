@@ -1488,6 +1488,12 @@ module.exports = {
 "Your last game":"Twoja ostatnia partia",
 "Review your last game":"Przejrzyj ostatnią partię",
 "All my games":"Wszystkie moje partie",
-"See all my games ({n})":"Pokaż wszystkie moje partie ({n})",
-"You have a game in progress. Finish it before reviewing another one.":"Masz partię w toku. Dokończ ją, zanim przejrzysz inną."
+"You have a game in progress. Finish it before reviewing another one.":"Masz partię w toku. Dokończ ją, zanim przejrzysz inną.",
+/* Les trois cartes d'Analyser (2026-11-29, parties.js). */
+"Your finished games, kept on this device. Replay them and review them with the coach.":"Twoje zakończone partie, zapisane na tym urządzeniu. Rozegraj je ponownie i przejrzyj z trenerem.",
+"See my games →":"Zobacz moje partie →",
+"Paste a PGN, or bring in your games from Lichess, to review them here.":"Wklej PGN albo pobierz swoje partie z Lichess, żeby je tu przejrzeć.",
+"Paste or import →":"Wklej lub zaimportuj →",
+"Set up any position, then analyse it or play it against the computer.":"Ustaw dowolną pozycję, a potem ją przeanalizuj albo zagraj z komputerem.",
+"Open the editor →":"Otwórz edytor →"
 };

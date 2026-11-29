@@ -153,7 +153,8 @@ const ECRANS = [
     w.eval("setMode('home')"); await wait(100);
     T("accueil : le lien mene a l'accueil", lien("es") === "/es/", lien("es"));
     w.close();
-    for (const [o, m] of [["puzzles", "puzzles"], ["apprendre", "apprendre"], ["explore", "explore"], ["edit", "edit"], ["inconnu", "home"]]) {
+    for (const [o, m] of [["puzzles", "puzzles"], ["apprendre", "apprendre"], ["explore", "explore"], ["edit", "analyser"], ["inconnu", "home"]]) {
+      /* edit : l'onglet Analyser s'ouvre sur son menu depuis le 2026-11-29 (parties.js). */
       const v = await ouvrir("es", { attente: 1200, avant(x) { x.history.replaceState(null, "", "#onglet=" + o); } });
       T("arrivee par #onglet=" + o + " : ecran " + m, v.eval("mode") === m, v.eval("mode"));
       if (o === "puzzles") {

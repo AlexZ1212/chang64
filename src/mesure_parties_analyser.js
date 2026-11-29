@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* « Tes parties » dans Analyser et le raccourci de Jouer (2026-11-29,
-   chantier 28) : mesure dans un vrai Chrome, a 360 px, dans les 10 langues.
+/* Analyser en trois cartes, « Tes parties » et le raccourci de Jouer
+   (2026-11-29, chantier 28) : mesure dans un vrai Chrome, a 360 px, dans les 10 langues.
    Rien ne deborde, aucune ligne ne commence par « : ; ! ? », les boutons ont
-   44 px de haut. Captures de Jouer et d'Analyser, avec et sans parties.
+   44 px de haut. Captures de Jouer et d'Analyser (menu, Tes parties, Charger, editeur), avec et sans parties.
 
    Usage : node mesure_parties_analyser.js <dossier des captures> [port]
    Sert site/ lui-meme (construit au prealable : node build_site.js).
@@ -69,11 +69,13 @@ function serveur() {
       const vers = id => `(document.getElementById("${id}")||document.body).scrollIntoView({block:"start"});window.scrollBy(0,-110);1`;
       await etape("jouer-sans-partie", `history=[];amiHistory=[];renderHistory();setMode("jouer");1`, ["pane-jouer"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,document.body.scrollHeight);1" : null);
       await etape("jouer-avec-parties", PARTIES(8) + `;setMode("jouer");1`, ["jouerDerniere"], vers("jouerDerniere"));
-      await etape("analyser-sans-partie", `history=[];amiHistory=[];renderHistory();setMode("edit");1`, ["anaParties"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
-      await etape("analyser-avec-parties", PARTIES(8) + `;setMode("edit");1`, ["anaParties"], "window.scrollTo(0,0);1");
-      await etape("analyser-voir-tout", PARTIES(8) + `;setMode("edit");1`, ["anaParties"], vers("partiesVoir"));
-      await etape("analyser-partie-en-cours", PARTIES(8) + `;colorMode="w";myColor=W;tcCat="none";skipReady=true;setMode("play",{fresh:true});playUser(game.moves().find(m=>game.uci(m)==="e2e4"));setMode("edit");1`, ["anaParties"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
-      await etape("revue-depuis-analyser", PARTIES(8) + `;setMode("edit");document.querySelectorAll("#historyList .history-item")[1].click();1`, ["statusPanel"], l === "fr" || l === "de" || l === "ru" ? vers("statusPanel") : null);
+      await etape("analyser-menu", `setMode("analyser");1`, ["pane-analyser"], "window.scrollTo(0,0);1");
+      await etape("parties-sans-partie", `history=[];amiHistory=[];renderHistory();setMode("parties");1`, ["pane-parties"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
+      await etape("parties-avec-parties", PARTIES(8) + `;setMode("parties");1`, ["pane-parties"], "window.scrollTo(0,0);1");
+      await etape("parties-partie-en-cours", PARTIES(8) + `;colorMode="w";myColor=W;tcCat="none";skipReady=true;setMode("play",{fresh:true});playUser(game.moves().find(m=>game.uci(m)==="e2e4"));setMode("parties");1`, ["pane-parties"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
+      await etape("charger", `setMode("charger");1`, ["pane-charger"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
+      await etape("editeur", `setMode("edit");1`, ["editIntro"], l === "fr" || l === "de" || l === "ru" ? "window.scrollTo(0,0);1" : null);
+      await etape("revue-depuis-analyser", PARTIES(8) + `;setMode("parties");document.querySelectorAll("#historyList .history-item")[1].click();1`, ["statusPanel"], l === "fr" || l === "de" || l === "ru" ? vers("statusPanel") : null);
       console.log(l + " fait");
     }
   } finally { await c.fermer(); srv.close(); }

@@ -1488,6 +1488,12 @@ module.exports = {
 "Your last game":"Son oyunun",
 "Review your last game":"Son oyununu incele",
 "All my games":"Tüm oyunlarım",
-"See all my games ({n})":"Tüm oyunlarımı gör ({n})",
-"You have a game in progress. Finish it before reviewing another one.":"Devam eden bir oyunun var. Başka birini incelemeden önce onu bitir."
+"You have a game in progress. Finish it before reviewing another one.":"Devam eden bir oyunun var. Başka birini incelemeden önce onu bitir.",
+/* Les trois cartes d'Analyser (2026-11-29, parties.js). */
+"Your finished games, kept on this device. Replay them and review them with the coach.":"Biten oyunların, bu cihazda saklanıyor. Yeniden oyna ve antrenörle incele.",
+"See my games →":"Oyunlarımı gör →",
+"Paste a PGN, or bring in your games from Lichess, to review them here.":"Bir PGN yapıştır ya da Lichess'teki oyunlarını getir, burada incele.",
+"Paste or import →":"Yapıştır ya da içe aktar →",
+"Set up any position, then analyse it or play it against the computer.":"İstediğin pozisyonu kur, sonra analiz et ya da bilgisayara karşı oyna.",
+"Open the editor →":"Düzenleyiciyi aç →"
 };

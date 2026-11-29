@@ -1308,17 +1308,21 @@ function partiesFiltres(liste){
   let f=$("historyFiltres");
   if(!f){
     f=document.createElement("div");
-    f.id="historyFiltres";f.className="tc-chips history-filtres";
+    f.id="historyFiltres";f.className="tc-cats history-filtres";
     f.setAttribute("role","group");f.setAttribute("aria-labelledby","historyTitleTxt");
     box.parentNode.insertBefore(f,box);
+    /* Une ligne qui defile, comme les cadences (2026-11-29, choix d'Alexandre) :
+       a 360 px, les cinq puces tenaient sur deux lignes. */
+    if(typeof defileBrancher==="function")defileBrancher(f);
   }
   f.classList.toggle("hide",!liste.length);
+  if(f.parentNode.classList.contains("defile"))f.parentNode.classList.toggle("hide",!liste.length);
   const choix=[{k:"",nom:"All (games)"}].concat(PARTIES_SORTES.filter(s=>!s.cache));
   if(!choix.some(s=>s.k===partiesFiltre))partiesFiltre="";
   poserHtml(f,"");
   for(const s of choix){
     const b=document.createElement("button");
-    b.type="button";b.className="chip";
+    b.type="button";
     /* « Toutes » : cle a part, le mot s'accorde avec « parties » ; une langue
        sans cette cle, l'anglais compris, dit « All ». */
     const txt=t(s.nom);

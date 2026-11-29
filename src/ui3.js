@@ -1705,8 +1705,8 @@ if($("editPlay"))$("editPlay").onclick=()=>{
    Le bandeau de fin (partie finie, sprint ou coordonnees arretes par
    l'arrivee ici) est masque : il restait pose sur l'editeur (corrige le
    2026-11-29, accord d'Alexandre).
-   #anaParties : « Tes parties », au-dessus de l'editeur (2026-11-29, parties.js). */
-ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["anaParties","pane-edit","editIntro"],plateau:true,libere:true,
+   L'onglet Analyser ouvre son menu de trois cartes (parties.js, 2026-11-29). */
+ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plateau:true,libere:true,
   fermer(vers){if(vers!=="analyse"&&game){editGame=game;editGameTurn=editTurnVal;}},
   ouvrir(){
     { const rb=$("resultBanner"); if(rb)rb.classList.add("hide"); }
@@ -1731,7 +1731,7 @@ ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["anaParties","pane-edit","edit
   editRefresh();
   if(typeof editForceSync==="function")requestAnimationFrame(editForceSync);
 }});
-if($("tab-edit"))$("tab-edit").onclick=()=>{setMode("edit");goTop();};
+if($("tab-edit"))$("tab-edit").onclick=()=>{setMode("analyser");goTop();};
 
 /* ==========================================================
    MODE ANALYSE (exploration libre depuis l'editeur de position)

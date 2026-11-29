@@ -2,44 +2,44 @@
  {
   "d": "2026-11-29",
   "en": [
-   "Your games move to Analyse",
-   "The list of your finished games is now at the top of Analyse, above the board editor, with its filters. In Play, under the three cards, you find your last game: “Review your last game” opens it right away, “All my games” takes you to Analyse."
+   "Analyse in three cards, with your games",
+   "Analyse now opens on three cards: your games, load a game, and the board editor. The list of your finished games is there, with its filters; it is no longer at the bottom of Play. In Play, under the three cards, you find your last game: “Review your last game” opens it right away, “All my games” takes you to Analyse."
   ],
   "fr": [
-   "Tes parties passent dans Analyser",
-   "La liste de tes parties terminées est maintenant en haut d'Analyser, au-dessus de l'éditeur de position, avec ses filtres. Dans Jouer, sous les trois cartes, tu retrouves ta dernière partie : « Revoir ta dernière partie » l'ouvre tout de suite, « Toutes mes parties » mène à Analyser."
+   "Analyser en trois cartes, avec tes parties",
+   "Analyser s'ouvre maintenant sur trois cartes : tes parties, charger une partie et l'éditeur de position. La liste de tes parties terminées y est, avec ses filtres ; elle n'est plus en bas de Jouer. Dans Jouer, sous les trois cartes, tu retrouves ta dernière partie : « Revoir ta dernière partie » l'ouvre tout de suite, « Toutes mes parties » mène à Analyser."
   ],
   "es": [
-   "Tus partidas pasan a Analizar",
-   "La lista de tus partidas terminadas está ahora arriba en Analizar, encima del editor de posición, con sus filtros. En Jugar, debajo de las tres tarjetas, encuentras tu última partida: «Repasar tu última partida» la abre enseguida y «Todas mis partidas» te lleva a Analizar."
+   "Analizar en tres tarjetas, con tus partidas",
+   "Analizar se abre ahora con tres tarjetas: tus partidas, cargar una partida y el editor de posición. Ahí está la lista de tus partidas terminadas, con sus filtros; ya no está al final de Jugar. En Jugar, debajo de las tres tarjetas, encuentras tu última partida: «Repasar tu última partida» la abre enseguida y «Todas mis partidas» te lleva a Analizar."
   ],
   "pt": [
-   "Suas partidas vão para Analisar",
-   "A lista das suas partidas terminadas agora fica no alto de Analisar, acima do editor de posição, com os filtros. Em Jogar, abaixo dos três cartões, você encontra sua última partida: “Rever sua última partida” abre na hora, “Todas as minhas partidas” leva a Analisar."
+   "Analisar em três cartões, com suas partidas",
+   "Analisar agora abre com três cartões: suas partidas, carregar uma partida e o editor de posição. A lista das suas partidas terminadas está lá, com os filtros; ela não fica mais no fim de Jogar. Em Jogar, abaixo dos três cartões, você encontra sua última partida: “Rever sua última partida” abre na hora, “Todas as minhas partidas” leva a Analisar."
   ],
   "de": [
-   "Deine Partien sind jetzt unter Analysieren",
-   "Die Liste deiner beendeten Partien steht jetzt oben unter Analysieren, über dem Stellungseditor, mit ihren Filtern. Unter Spielen findest du unter den drei Karten deine letzte Partie: „Letzte Partie ansehen“ öffnet sie sofort, „Alle meine Partien“ bringt dich zu Analysieren."
+   "Analysieren in drei Karten, mit deinen Partien",
+   "Analysieren öffnet sich jetzt mit drei Karten: deine Partien, Partie laden und der Stellungseditor. Dort steht die Liste deiner beendeten Partien, mit ihren Filtern; sie ist nicht mehr unten unter Spielen. Unter Spielen findest du unter den drei Karten deine letzte Partie: „Letzte Partie ansehen“ öffnet sie sofort, „Alle meine Partien“ bringt dich zu Analysieren."
   ],
   "ru": [
-   "Твои партии теперь в разделе «Анализ»",
-   "Список твоих завершённых партий теперь вверху раздела «Анализ», над редактором позиции, вместе с фильтрами. В разделе «Играть», под тремя карточками, есть твоя последняя партия: «Разобрать последнюю партию» сразу её открывает, «Все мои партии» ведёт в «Анализ»."
+   "«Анализ» в трёх карточках, вместе с твоими партиями",
+   "Раздел «Анализ» теперь открывается тремя карточками: твои партии, загрузка партии и редактор позиции. Там же список твоих завершённых партий с фильтрами; внизу раздела «Играть» его больше нет. В разделе «Играть», под тремя карточками, есть твоя последняя партия: «Разобрать последнюю партию» сразу её открывает, «Все мои партии» ведёт в «Анализ»."
   ],
   "it": [
-   "Le tue partite passano in Analizza",
-   "L'elenco delle tue partite finite ora è in cima ad Analizza, sopra l'editor di posizione, con i suoi filtri. In Gioca, sotto le tre schede, trovi la tua ultima partita: «Rivedi la tua ultima partita» la apre subito, «Tutte le mie partite» porta ad Analizza."
+   "Analizza in tre schede, con le tue partite",
+   "Analizza ora si apre con tre schede: le tue partite, carica una partita e l'editor di posizione. Lì trovi l'elenco delle tue partite finite, con i suoi filtri; non è più in fondo a Gioca. In Gioca, sotto le tre schede, trovi la tua ultima partita: «Rivedi la tua ultima partita» la apre subito, «Tutte le mie partite» porta ad Analizza."
   ],
   "tr": [
-   "Oyunların artık “Analiz et” sekmesinde",
-   "Biten oyunlarının listesi artık “Analiz et” sekmesinin en üstünde, pozisyon düzenleyicinin üzerinde, filtreleriyle birlikte. “Oyna” sekmesinde, üç kartın altında son oyununu bulursun: “Son oyununu incele” onu hemen açar, “Tüm oyunlarım” seni “Analiz et” sekmesine götürür."
+   "“Analiz et” üç kartta, oyunlarınla birlikte",
+   "“Analiz et” sekmesi artık üç kartla açılıyor: oyunların, oyun yükle ve pozisyon düzenleyici. Biten oyunlarının listesi filtreleriyle orada; artık “Oyna” sekmesinin altında değil. “Oyna” sekmesinde, üç kartın altında son oyununu bulursun: “Son oyununu incele” onu hemen açar, “Tüm oyunlarım” seni “Analiz et” sekmesine götürür."
   ],
   "pl": [
-   "Twoje partie są teraz w zakładce Analizuj",
-   "Lista twoich zakończonych partii jest teraz na górze zakładki Analizuj, nad edytorem pozycji, razem z filtrami. W zakładce Graj, pod trzema kartami, znajdziesz swoją ostatnią partię: „Przejrzyj ostatnią partię” od razu ją otwiera, a „Wszystkie moje partie” prowadzi do zakładki Analizuj."
+   "Analizuj w trzech kartach, z twoimi partiami",
+   "Zakładka Analizuj otwiera się teraz trzema kartami: twoje partie, wczytaj partię i edytor pozycji. Tam jest lista twoich zakończonych partii, razem z filtrami; nie ma jej już na dole zakładki Graj. W zakładce Graj, pod trzema kartami, znajdziesz swoją ostatnią partię: „Przejrzyj ostatnią partię” od razu ją otwiera, a „Wszystkie moje partie” prowadzi do zakładki Analizuj."
   ],
   "id": [
-   "Partaimu pindah ke Analisis",
-   "Daftar partaimu yang sudah selesai kini ada di bagian atas Analisis, di atas editor posisi, lengkap dengan filternya. Di Main, di bawah tiga kartu, ada partai terakhirmu: “Tinjau partai terakhirmu” langsung membukanya, “Semua partaiku” membawamu ke Analisis."
+   "Analisis dalam tiga kartu, bersama partaimu",
+   "Analisis kini dibuka dengan tiga kartu: partaimu, muat partai, dan editor posisi. Daftar partaimu yang sudah selesai ada di sana, lengkap dengan filternya; tidak lagi di bagian bawah Main. Di Main, di bawah tiga kartu, ada partai terakhirmu: “Tinjau partai terakhirmu” langsung membukanya, “Semua partaiku” membawamu ke Analisis."
   ]
  },
  {

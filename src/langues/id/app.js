@@ -1488,6 +1488,12 @@ module.exports = {
 "Your last game":"Partai terakhirmu",
 "Review your last game":"Tinjau partai terakhirmu",
 "All my games":"Semua partaiku",
-"See all my games ({n})":"Lihat semua partaiku ({n})",
-"You have a game in progress. Finish it before reviewing another one.":"Kamu sedang punya partai yang berjalan. Selesaikan dulu sebelum meninjau partai lain."
+"You have a game in progress. Finish it before reviewing another one.":"Kamu sedang punya partai yang berjalan. Selesaikan dulu sebelum meninjau partai lain.",
+/* Les trois cartes d'Analyser (2026-11-29, parties.js). */
+"Your finished games, kept on this device. Replay them and review them with the coach.":"Partaimu yang sudah selesai, tersimpan di perangkat ini. Mainkan ulang dan tinjau bersama pelatih.",
+"See my games →":"Lihat partaiku →",
+"Paste a PGN, or bring in your games from Lichess, to review them here.":"Tempel PGN, atau ambil partaimu dari Lichess, untuk ditinjau di sini.",
+"Paste or import →":"Tempel atau impor →",
+"Set up any position, then analyse it or play it against the computer.":"Susun posisi apa saja, lalu analisis atau mainkan melawan komputer.",
+"Open the editor →":"Buka editor →"
 };

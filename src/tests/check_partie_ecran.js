@@ -80,7 +80,7 @@ const etat = plus => Object.assign({ t: "etat", id: "abcdefghjkmn", n: 1, cad: [
 
   /* 2026-11-21 : une seule liste « Tes parties », le bloc #historyPanel. Depuis
      le 2026-11-29 il est dans Analyser, plus sous cet ecran. */
-  T("« Tes parties » n'est pas sous cet ecran", !$("pane-friend").querySelector("#historyPanel") && !$("amiHistoryPanel") && $("anaParties").classList.contains("hide"));
+  T("« Tes parties » n'est pas sous cet ecran", !$("pane-friend").querySelector("#historyPanel") && !$("amiHistoryPanel") && $("pane-parties").classList.contains("hide"));
   recevoir(etat({ phase: "fin", nr: null, inv: "Bob", fin: { r: "", m: "refusee" }, la: { b: true, n: false } }));
   T("invitation declinee : une phrase sobre, ni fenetre ni revanche, Quitter", $("directStatus").textContent.replace(/[  ]/g, " ") === "Bob ne peut pas jouer maintenant." && $("resultBanner").classList.contains("hide") && cache("btnDirectRevanche") && !cache("btnDirectQuitter"), $("directStatus").textContent);
 

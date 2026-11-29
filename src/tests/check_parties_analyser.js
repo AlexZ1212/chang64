@@ -3,15 +3,16 @@
    Le site doit avoir ete construit au prealable : node build_site.js
 
    Ce que ce test garde (2026-11-29, chantier 28, decisions d'Alexandre du
-   28/11) : « Tes parties » quitte le bas de Jouer pour le haut d'Analyser
-   (parties.js).
-   - Analyser : la liste vient d'abord, l'editeur de position dessous ; les
-     5 dernieres parties, puis « Voir toutes mes parties (N) » ;
+   28/11 et du 29/11), parties.js :
+   - Analyser s'ouvre sur trois cartes, comme Jouer : « Tes parties »,
+     « Charger une partie », « Editeur de position » ; chaque ecran a
+     « ‹ Analyser » en haut ; l'onglet Analyser reste allume partout ;
+   - « Tes parties » montre toute la liste (filtres, « Effacer », le « i ») ;
    - une partie ouverte depuis Analyser garde l'onglet Analyser allume, et
      « ‹ Tes parties » en haut de la revue y ramene ;
-   - Jouer : « Tes parties en cours » reste en haut ; dessous, le raccourci
-     « Ta derniere partie », « Revoir ta derniere partie » et « Toutes mes
-     parties », absent tant qu'aucune partie n'est finie ;
+   - Jouer : « Tes parties en cours » reste en haut ; sous les trois cartes,
+     le raccourci « Ta derniere partie », absent tant qu'aucune partie n'est
+     finie ;
    - une partie en cours : la liste laisse la place a « Retour a la partie ». */
 const { ouvrir } = require("./outils/page_langue.js");
 
@@ -25,75 +26,88 @@ const propre = s => String(s).replace(/[  ]/g, " ");
   const d = w.document, $ = id => d.getElementById(id), cache = id => $(id).classList.contains("hide");
   const allume = id => $(id).getAttribute("aria-current") === "page";
   const lignes = () => [...d.querySelectorAll("#historyList .history-item")];
-  /* jsdom ne met rien en page : une ligne repliee l'est par la classe .replie
-     et la regle CSS nth-child(n+6). */
-  const repliees = () => $("historyList").classList.contains("replie") ? Math.max(0, lignes().length - 5) : 0;
+  const retour = () => $("retourEcran") && !$("retourEcran").hidden ? propre($("retourEcran").textContent) : "";
+
+  console.log("Le menu d'Analyser");
+  $("tab-edit").click(); await pause(200);
+  T("l'onglet ouvre le menu, sans echiquier", w.eval("mode") === "analyser" && !cache("pane-analyser") && cache("appLayout") && allume("tab-edit"));
+  const titres = [...d.querySelectorAll("#pane-analyser .jouer-carte b")].map(b => propre(b.textContent));
+  T("trois cartes : Tes parties, Charger une partie, Editeur de position", titres.join("|") === "Tes parties|Charger une partie|Éditeur de position", titres.join("|"));
+  T("chaque carte porte son picto", d.querySelectorAll("#pane-analyser .picto.grand svg").length === 3);
+  T("les cartes sont traduites", /^Voir mes parties/.test(propre(d.querySelector("#anaCarteParties .jouer-go").textContent)) && /^Ouvrir l'éditeur/.test(propre(d.querySelector("#anaCarteEditeur .jouer-go").textContent)));
 
   console.log("Sans aucune partie");
   w.eval("history=[];amiHistory=[];renderHistory()");
   $("tab-jouer").click(); await pause(200);
   T("Jouer : pas de raccourci tant qu'aucune partie n'est finie", w.eval("mode") === "jouer" && cache("jouerDerniere"));
-  $("tab-edit").click(); await pause(200);
-  T("Analyser : le bloc est la, avec son message", w.eval("mode") === "edit" && !cache("anaParties") && !cache("historyPanel") && !!$("historyList").querySelector(".history-empty"), $("historyList").textContent);
-  T("pas de bouton « Voir toutes »", !$("partiesVoir") || $("partiesVoir").hidden);
+  $("tab-edit").click(); await pause(100); $("anaCarteParties").click(); await pause(200);
+  T("« Tes parties » : le bloc et son message", w.eval("mode") === "parties" && !cache("pane-parties") && !cache("historyPanel") && !!$("historyList").querySelector(".history-empty") && allume("tab-edit"));
+  T("« ‹ Analyser » en haut, qui ramene au menu", retour() === "‹ Analyser" && $("retourEcran").parentNode === $("historyPanel"), retour());
+  $("retourEcran").click(); await pause(200);
+  T("retour au menu", w.eval("mode") === "analyser");
 
-  console.log("Analyser, avec huit parties");
+  console.log("Les deux autres cartes");
+  $("anaCarteCharger").click(); await pause(200);
+  T("« Charger une partie » : PGN et Lichess, sans echiquier", w.eval("mode") === "charger" && !cache("pane-charger") && $("pgnImportPanel").parentNode === $("pane-charger") && cache("appLayout") && allume("tab-edit") && retour() === "‹ Analyser");
+  $("retourEcran").click(); await pause(100);
+  $("anaCarteEditeur").click(); await pause(200);
+  T("« Editeur de position » : l'editeur, sans le bloc PGN", w.eval("mode") === "edit" && !cache("pane-edit") && !$("pane-edit").querySelector("#pgnImportPanel") && allume("tab-edit") && retour() === "‹ Analyser");
+  $("retourEcran").click(); await pause(100);
+  T("son « ‹ Analyser » ramene au menu", w.eval("mode") === "analyser");
+
+  console.log("Tes parties, avec huit parties");
   const J = Date.UTC(2026, 10, 20, 12, 0, 0);
   w.eval("cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};history=[" +
     [0, 1, 2, 3, 4, 5, 6, 7].map(i => i === 1 ? "{t:" + (J - i * 1000) + ",k:'d',c:'b',r:'loss',tc:'5+3',adv:'Bob',m:'d2d4 d7d5 c2c4 e7e6',fen:null}"
       : "{t:" + (J - i * 1000) + ",k:'o',c:'w',r:'win',tc:'',lvl:2,elo:900,m:'e2e4 e7e5 g1f3 b8c6',fen:null}").join(",") + "];renderHistory();");
-  $("tab-jouer").click(); await pause(100);
-  $("tab-edit").click(); await pause(200);
-  T("la liste est un bloc de l'ecran Analyser", w.eval("AIG_ECRANS.edit.blocs.includes('anaParties')") && $("historyPanel").parentNode === $("anaParties"));
-  T("elle vient d'abord, l'editeur de position dessous", !!($("anaParties").compareDocumentPosition($("editIntro")) & w.Node.DOCUMENT_POSITION_FOLLOWING) && !!($("anaParties").compareDocumentPosition($("appLayout")) & w.Node.DOCUMENT_POSITION_FOLLOWING));
-  T("filtres, « Effacer l'historique » et le « i » la suivent", !!$("anaParties").querySelector("#historyFiltres") && !!$("anaParties").querySelector("#btnHistoryClear") && !cache("historyActions") && !!$("anaParties").querySelector("[aria-controls='tipHistory']"));
-  T("les 5 dernieres, les autres repliees", lignes().length === 8 && repliees() === 3);
-  T("« Voir toutes mes parties (8) » sous la liste", !!$("partiesVoir") && !$("partiesVoir").hidden && propre($("partiesVoir").textContent) === "Voir toutes mes parties (8)" && $("partiesVoir").previousElementSibling === $("historyList"), $("partiesVoir") && $("partiesVoir").textContent);
-  $("partiesVoir").click(); await pause(50);
-  T("le toucher deplie tout, et le bouton part", repliees() === 0 && $("partiesVoir").hidden);
-  w.eval("partiesDeplie=false;partiesRepli()");
-  d.querySelector('#historyFiltres [data-sorte="d"]').click(); await pause(50);
-  T("un filtre a une ligne : pas de bouton", lignes().length === 1 && $("partiesVoir").hidden);
-  d.querySelector('#historyFiltres [data-sorte=""]').click(); await pause(50);
-  T("Toutes : le bouton revient", lignes().length === 8 && !$("partiesVoir").hidden);
+  $("anaCarteParties").click(); await pause(200);
+  T("toute la liste, avec filtres, « Effacer l'historique » et le « i »", lignes().length === 8 && !!$("anaParties").querySelector("#historyFiltres") && !cache("historyActions") && !!$("anaParties").querySelector("[aria-controls='tipHistory']"));
 
-  console.log("Une partie ouverte depuis Analyser");
+  console.log("Une partie ouverte depuis « Tes parties »");
   lignes()[1].click(); await pause(300);
   T("elle s'ouvre dans la revue", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("revueAdv") === "Bob");
   T("l'onglet Analyser reste allume", allume("tab-edit") && !allume("tab-jouer"));
-  T("« ‹ Tes parties » en haut de la revue", !!$("retourEcran") && !$("retourEcran").hidden && propre($("retourEcran").textContent) === "‹ Tes parties" && $("retourEcran").parentNode === $("statusPanel"), $("retourEcran") && $("retourEcran").textContent);
+  T("« ‹ Tes parties » en haut de la revue", retour() === "‹ Tes parties" && $("retourEcran").parentNode === $("statusPanel"), retour());
   $("retourEcran").click(); await pause(200);
-  T("il ramene a la liste, dans Analyser", w.eval("mode") === "edit" && allume("tab-edit") && !cache("anaParties"));
+  T("il ramene a la liste", w.eval("mode") === "parties" && allume("tab-edit") && !cache("pane-parties"));
+
+  console.log("Une partie chargee en PGN");
+  $("retourEcran").click(); await pause(100); $("anaCarteCharger").click(); await pause(200);
+  $("pgnIn").value = "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6"; $("btnPgnLoad").click(); await pause(300);
+  T("elle s'ouvre dans la revue, onglet Analyser allume", w.eval("mode") === "play" && w.eval("isReviewGame") === true && allume("tab-edit") && !allume("tab-jouer"));
+  T("« ‹ Charger une partie » y ramene", retour() === "‹ Charger une partie", retour());
+  $("retourEcran").click(); await pause(200);
+  T("retour a l'ecran de chargement", w.eval("mode") === "charger");
 
   console.log("Le raccourci de Jouer");
   $("tab-jouer").click(); await pause(200);
+  T("apres une partie revue, l'onglet Jouer ouvre ses cartes (accord d'Alexandre, 29/11)", w.eval("mode") === "jouer" && allume("tab-jouer"), w.eval("mode"));
   T("« Tes parties en cours » reste en tete, le raccourci est sous les trois cartes", $("pane-jouer").firstElementChild === $("corrPanel") && $("jouerDerniere").previousElementSibling === d.querySelector("#pane-jouer .jouer-cartes"));
-  T("il montre la derniere partie", !cache("jouerDerniere") && propre($("jouerDerniereTitre").textContent) === "Ta dernière partie" && $("jouerDerniereLigne").querySelectorAll(".history-item").length === 1 && /^Chang/.test(propre($("jouerDerniereLigne").querySelector(".meta b").textContent)));
+  T("il montre la derniere partie", !cache("jouerDerniere") && propre($("jouerDerniereTitre").textContent) === "Ta dernière partie" && $("jouerDerniereLigne").querySelectorAll(".history-item").length === 1 && /^Chang/.test(propre($("jouerDerniereLigne").querySelector(".meta b").textContent)), $("jouerDerniereLigne").textContent + " / " + $("jouerDerniereTitre").textContent);
   T("et ses deux boutons", propre($("jouerDerniereRevoir").textContent) === "Revoir ta dernière partie" && propre($("jouerDerniereToutes").textContent) === "Toutes mes parties");
   $("jouerDerniereRevoir").click(); await pause(300);
   T("« Revoir ta derniere partie » l'ouvre en revue, onglet Jouer allume", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("revueAdv") !== "Bob" && allume("tab-jouer") && !allume("tab-edit"));
-  T("pas de « ‹ Tes parties » dans ce cas", !$("retourEcran") || $("retourEcran").hidden || propre($("retourEcran").textContent) !== "‹ Tes parties");
-  $("tab-edit").click(); await pause(100); $("tab-jouer").click(); await pause(200);
-  if (w.eval("mode") !== "jouer") { w.eval("setMode('jouer')"); await pause(100); }
+  T("pas de bouton de retour vers Analyser dans ce cas", !/Tes parties|Charger/.test(retour()), retour());
+  w.eval("setMode('jouer')"); await pause(200);
   $("jouerDerniereToutes").click(); await pause(200);
-  T("« Toutes mes parties » mene a Analyser", w.eval("mode") === "edit" && allume("tab-edit") && !cache("anaParties"));
+  T("« Toutes mes parties » mene a « Tes parties », dans Analyser", w.eval("mode") === "parties" && allume("tab-edit") && !cache("pane-parties"));
 
   console.log("Une partie se joue");
   w.eval("colorMode='w';myColor=W;tcCat='none';skipReady=true;setMode('play',{fresh:true})"); await pause(200);
   if (!cache("readyBanner")) { $("readyStart").click(); await pause(200); }
   w.eval("playUser(game.moves().find(m=>game.uci(m)==='e2e4'))"); await pause(600);
-  $("tab-edit").click(); await pause(200);
-  T("Analyser : la liste laisse la place a une phrase", cache("historyPanel") && !cache("anaPartiesEnCours") && /partie en cours/.test(propre($("anaPartiesEnCoursTexte").textContent)));
-  T("l'editeur reste dessous", !cache("pane-edit") && !cache("editIntro"));
+  $("tab-edit").click(); await pause(100); $("anaCarteParties").click(); await pause(200);
+  T("la liste laisse la place a une phrase", cache("historyPanel") && !cache("anaPartiesEnCours") && /partie en cours/.test(propre($("anaPartiesEnCoursTexte").textContent)));
+  T("« ‹ Analyser » se pose au-dessus de la phrase", retour() === "‹ Analyser" && $("retourEcran").parentNode === $("anaPartiesEnCours"));
   d.querySelector("#anaPartiesEnCours [data-retour-jeu]").click(); await pause(200);
   T("« Retour a la partie » y ramene", w.eval("mode") === "play" && w.eval("isReviewGame") === false && w.eval("gameStarted") === true);
 
   console.log("Apprendre deplie toujours la meme liste");
   w.eval("resigned=myColor;"); $("tab-apprendre").click(); await pause(200);
   $("apParties").click(); await pause(200);
-  T("le bloc va sous la carte, sans repli ni bouton", $("historyPanel").parentNode === $("apPartiesBloc") && !$("historyList").classList.contains("replie") && $("partiesVoir").hidden, String(w.eval("partieOrdiEnAttente()")));
+  T("le bloc va sous la carte", $("historyPanel").parentNode === $("apPartiesBloc") && !cache("historyPanel"));
   $("tab-edit").click(); await pause(200);
-  T("puis revient en haut d'Analyser", $("historyPanel").parentNode === $("anaParties") && !cache("historyPanel"));
+  T("puis revient dans « Tes parties »", $("historyPanel").parentNode === $("anaParties"));
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   w.close();

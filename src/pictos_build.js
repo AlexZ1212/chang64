@@ -79,6 +79,12 @@ const P = {
   jour: '<g transform="scale(.94)">' + DESSINS.calendrier + "</g>",
   defi: glyphe("duel_gagne"),
   erreurs: glyphe("lec_rancunier"),
+  /* Les trois cartes d'Analyser (2026-11-29, parties.js). Agrandies pour que le
+     dessin fasse environ 40 px, comme ceux des cartes de Jouer (remarque
+     d'Alexandre : meme taille d'icone dans les menus du meme niveau). */
+  ana_parties: '<g transform="scale(1.27)">' + glyphe("lec_rancunier") + "</g>",
+  ana_charger: '<g transform="scale(1.13)">' + DESSINS.fiches + piece("n", -3.500, 4.200, .52, true) + "</g>",
+  stylo: '<g transform="scale(1.33)">' + glyphe("solved_3000") + "</g>",
   sprint: glyphe("sprint_10"),
   coord: glyphe("coord_10"),
   finales: glyphe("eg_kp"),

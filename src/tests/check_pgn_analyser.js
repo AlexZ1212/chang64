@@ -19,7 +19,8 @@ const net = x => String(x).replace(/\s+/g, " ").trim();
   const dans = (id, conteneur) => !!$(id) && $(conteneur).contains($(id));
 
   console.log("--- Ou sont les champs ---");
-  T("le champ du PGN, son bouton et son message sont dans Analyser", ["pgnIn", "btnPgnLoad", "pgnMsg"].every(id => dans(id, "pane-edit") && dans(id, "pgnImportPanel")));
+  /* Depuis le 2026-11-29 (chantier 28) : dans Analyser, carte « Charger une partie » (#pane-charger). */
+  T("le champ du PGN, son bouton et son message sont dans Analyser", ["pgnIn", "btnPgnLoad", "pgnMsg"].every(id => dans(id, "pane-charger") && dans(id, "pgnImportPanel")));
   T("l'import Lichess aussi", ["lichessIn", "btnLichess", "lichessMsg", "lichessGames"].every(id => dans(id, "pgnImportPanel")));
   T("ils ne sont plus dans l'ecran Jouer", ["pgnIn", "btnPgnLoad", "lichessIn", "btnLichess"].every(id => !dans(id, "pane-play")));
   T("un seul exemplaire de chaque", ["pgnIn", "btnPgnLoad", "lichessIn", "btnLichess", "pgnMsg"].every(id => d.querySelectorAll("#" + id).length === 1));
@@ -31,18 +32,18 @@ const net = x => String(x).replace(/\s+/g, " ").trim();
   T("sans coup a exporter, le bloc PGN de Jouer ne se montre pas", cache("pgnPanel"));
 
   console.log("--- Charger une partie depuis Analyser ---");
-  w.eval("setMode('edit')"); await attendre(200);
-  T("dans Analyser, le bloc est a l'ecran", w.eval("mode") === "edit" && !cache("pane-edit"));
+  w.eval("setMode('charger')"); await attendre(200);
+  T("dans Analyser, le bloc est a l'ecran", w.eval("mode") === "charger" && !cache("pane-charger"));
   $("pgnIn").value = "";
   $("btnPgnLoad").click(); await attendre(80);
-  T("champ vide : un message, on reste dans Analyser", w.eval("mode") === "edit" && /Aucun coup/.test(net($("pgnMsg").textContent)), $("pgnMsg").textContent);
+  T("champ vide : un message, on reste dans Analyser", w.eval("mode") === "charger" && /Aucun coup/.test(net($("pgnMsg").textContent)), $("pgnMsg").textContent);
   $("pgnIn").value = "1. Zz9 e5";
   $("btnPgnLoad").click(); await attendre(80);
-  T("PGN illisible : un message, on reste dans Analyser", w.eval("mode") === "edit" && /illisible/.test(net($("pgnMsg").textContent)), $("pgnMsg").textContent);
+  T("PGN illisible : un message, on reste dans Analyser", w.eval("mode") === "charger" && /illisible/.test(net($("pgnMsg").textContent)), $("pgnMsg").textContent);
   $("pgnIn").value = "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6";
   $("btnPgnLoad").click(); await attendre(300);
   T("PGN valide : la partie s'ouvre dans l'ecran de revue", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("game.history.length") === 6 && w.eval("sanList.join(' ')") === "e4 e5 Nf3 Nc6 Bb5 a6", w.eval("mode") + " " + w.eval("game.history.length"));
-  T("l'echiquier et le bandeau de coups sont a l'ecran", !d.querySelector(".board-wrap").classList.contains("hide") && !cache("boardTools") && !cache("navRow") && !cache("pane-play") && cache("pane-edit"));
+  T("l'echiquier et le bandeau de coups sont a l'ecran", !d.querySelector(".board-wrap").classList.contains("hide") && !cache("boardTools") && !cache("navRow") && !cache("pane-play") && cache("pane-charger"));
   T("l'onglet Analyser reste allume", $("tab-edit").getAttribute("aria-selected") === "true" || $("tab-edit").classList.contains("on") || $("tab-edit").getAttribute("aria-current") === "page" || $("tab-edit").getAttribute("aria-pressed") === "true", $("tab-edit").outerHTML.slice(0, 160));
   T("la revue est proposee, les reglages de partie sont masques", !cache("reviewPanel") && cache("settingsPanel"));
   T("la partie chargee peut etre exportee depuis Jouer", !cache("pgnPanel") && !cache("pgnExportRow"));
@@ -52,8 +53,8 @@ const net = x => String(x).replace(/\s+/g, " ").trim();
   T("on peut parcourir la partie chargee", w.eval("reviewPly") === 2);
 
   console.log("--- Retour dans Analyser ---");
-  w.eval("setMode('edit')"); await attendre(200);
-  T("Analyser se rouvre, avec son editeur et le bloc de chargement", w.eval("mode") === "edit" && !cache("pane-edit") && dans("pgnIn", "pane-edit"));
+  w.eval("setMode('charger')"); await attendre(200);
+  T("Analyser se rouvre sur le bloc de chargement", w.eval("mode") === "charger" && !cache("pane-charger") && dans("pgnIn", "pane-charger"));
   w.close();
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

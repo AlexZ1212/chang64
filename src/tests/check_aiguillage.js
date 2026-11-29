@@ -156,8 +156,10 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
   const w = await ouvrir("fr", { fetch: true, attente: 2500 });
   const d = w.document, lire = x => w.eval(x);
   const ECRANS = lire("AIG_ECRANS"), noms = Object.keys(ECRANS);
-  const attendus = ["home", "play", "puzzles", "debut", "friend", "legal", "prefs", "explore", "calendar", "train", "edit", "analyse", "jouer", "apprendre"];
-  T("les 14 ecrans sont declares", attendus.every(n => noms.includes(n)) && noms.length === attendus.length, noms.join(", "));
+  const attendus = ["home", "play", "puzzles", "debut", "friend", "legal", "prefs", "explore", "calendar", "train", "edit", "analyse", "jouer", "apprendre", "analyser", "parties", "charger"];
+  /* 2026-11-29 (chantier 28) : Analyser s'ouvre sur un menu, « analyser »,
+     et ses ecrans « parties » et « charger » (parties.js). */
+  T("les 17 ecrans sont declares", attendus.every(n => noms.includes(n)) && noms.length === attendus.length, noms.join(", "));
   T("setMode passe par l'aiguillage et n'a ete remplace par personne", /aiguiller\("ecran"/.test(String(w.setMode)), String(w.setMode).slice(0, 80));
   T("chaque abonne de « ecran » est en place, dans l'ordre ecrit", lire("AIG_COUCHES.ecran.map(c=>c.nom).join()") === ORDRE.ecran.join(), lire("AIG_COUCHES.ecran.map(c=>c.nom).join()"));
   /* Lot 2 (29/11) : les points migres ont tous leurs abonnes dans la page

@@ -151,7 +151,10 @@ const AIG_ORDRE = {
   "badges:verifier": ["compte", "badges"],
   /* Tiroir du menu referme (menuFermer, menu.js). Avant le coeur : la fiche
      d'un membre, puis le grand tableau des joueurs. */
-  "menu:fermer": ["compte_fiche", "compte_joueurs"]
+  "menu:fermer": ["compte_fiche", "compte_joueurs"],
+  /* Point du bouton de menu (menuPoint, menu.js) : le coeur le pose pour une
+     nouveaute ; compte_duels l'allume aussi pour un defi qui attend. */
+  "menu:point": ["compte_duels"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

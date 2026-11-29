@@ -12,7 +12,11 @@ const MENU_NOMBRE=__NOUVEAUTES_NOMBRE__;
 let menuAvant=null,menuNouveautes=null;
 function menuEl(id){return document.getElementById(id);}
 function menuVu(){try{return Number(localStorage.getItem("chang64:nouveautesLues"))||0;}catch(e){return 0;}}
-function menuPoint(){
+/* Point d'aiguillage « menu:point » (aiguillage.js, 2026-11-29) : le point
+   des defis entre membres (compte.js) s'ajoute apres ; menuPointNouveautes est
+   le coeur. */
+function menuPoint(){return aiguiller("menu:point",this,arguments,menuPointNouveautes);}
+function menuPointNouveautes(){
   const nouveau=MENU_NOMBRE>menuVu();
   const p=menuEl("btnMenuPoint"),q=menuEl("menuNouveau");
   if(p)p.hidden=!nouveau;
@@ -360,6 +364,8 @@ function menuListeNouveautes(){
       else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
     });
     menuTraduire();
-    setTimeout(menuPoint,0);
+    /* Le coeur : ce rappel gardait la fonction d'origine, posee avant
+       l'enveloppe de compte.js (meme comportement). */
+    setTimeout(menuPointNouveautes,0);
   }
 }

@@ -103,7 +103,7 @@ const ETAPES = ["How the pieces move", "Taking a piece", "Checkmate", "Back-rank
 const GABARITS = { "cond:theme": "{theme}: {n}", "cond:niveau": "Win at {niveau} level", "cond:mk": "Makruk win, {niveau} level",
   "cond:eg": "{finale} endgame won", "cond:etape": "Step {n}: {titre}", "cond:fete": "Play on {date}", "cond:ligue": "Reach the {ligue} league",
   "cond:chapitre": "Finish the lessons of chapter {n}: {titre}" };
-/* Ligues (2026-11-22) : le nom de la ligue est celui de l'ecran « Ma ligue » (CPL, compte.js). */
+/* Ligues (2026-11-22) : le nom de la ligue est celui de l'ecran « Ma ligue » (CPL, compte_ecrans.js). */
 const LIGUES = { ligue_tour: "Rook", ligue_dame: "Queen" };
 function dictionnaire(code) {
   if (code === "en") return {};

@@ -95,9 +95,12 @@ const AIG_ORDRE = {
   "exercice:fini": ["lecons", "coach", "compte", "duel", "bilan", "defis", "objectif", "badges", "compagnon", "partage"],
   /* Vue du tiroir du menu (menuVue, menu.js ; e.args = [nom de la vue]).
      Chaque abonne masque sa vue, ou la montre et remplace le coeur. Les
-     trois abonnes de compte.js changent e.args en ["accueil"] pour montrer
-     leur vue : les abonnes plus a l'interieur et le coeur voient « accueil ». */
-  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "webapp", "defis", "objectif"],
+     trois abonnes de compte_ecrans.js (le lot « compte ») changent e.args en
+     ["accueil"] pour montrer leur vue : les abonnes plus a l'interieur et le
+     coeur voient « accueil ». Tant que ce lot n'est pas venu, compte_lot
+     (compte.js) ouvre ces trois vues de la meme facon, sur « Chargement… »,
+     et fait venir le lot. */
+  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "compte_lot", "webapp", "defis", "objectif"],
   /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
      abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
      la partie vient d'etre enregistree par cet appel. */
@@ -156,8 +159,9 @@ const AIG_ORDRE = {
      nouveaute ; compte_duels l'allume aussi pour un defi qui attend. */
   "menu:point": ["compte_duels"],
   /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
-     compte_duels relit les defis entre membres. */
-  "menu:ouvrir": ["compte_duels"],
+     compte_lot fait venir les ecrans du compte en fond, compte_duels relit
+     les defis entre membres. */
+  "menu:ouvrir": ["compte_duels", "compte_lot"],
   /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
      donnees]). Apres le coeur : pays relit le pays et la fiche privee du
      serveur sur l'ecran « connecte ». */

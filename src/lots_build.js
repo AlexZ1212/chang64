@@ -16,7 +16,12 @@
 const LOTS = [
   /* Le coach de relecture et le coach qui dit pourquoi (pourquoi.js, qui
      complete COACH : il passe donc apres coach.js). */
-  ["coach", ["coach.js", "pourquoi.js"]]
+  ["coach", ["coach.js", "pourquoi.js"]],
+  /* Les ecrans du compte (2026-11-29, deuxieme lot) : Mon compte, Meilleurs
+     joueurs, Mes amis, fiche d'un membre, duels entre membres, presentation
+     du compte, enquete. Le socle du compte (session, synchronisation) reste
+     dans compte.js, au demarrage ; voir son en-tete « Les ecrans du compte ». */
+  ["compte", ["compte_ecrans.js"]]
 ];
 const PREFIXE = "/prog/lot-";
 /* Ce que la construction ajoute a la fin d'un lot. */

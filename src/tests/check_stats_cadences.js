@@ -109,7 +109,7 @@ const EF = { b: { r: 1012, n: 12 }, r: { r: 980, n: 1 }, c: null, k: { r: 1104, 
        correspondance. Le sous-titre des Statistiques et le titre de la fiche
        d'un membre disent « Resultats » ; le classement dit « Parties gagnees
        entre membres ». Les anciennes cles ne doivent revenir nulle part. */
-    const code = ["menu.js", "compte.js"].map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n");
+    const code = ["menu.js", "compte.js", "compte_ecrans.js"].map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n");
     T("le code n'emploie plus les cles « Live games », « Live games won », « Live wins »", !/"Live games"|"Live games won"|"Live wins"/.test(code));
     T("Statistiques et fiche : la cle « Results » ; classement : « Games won between members »", /statsSous\("Results"\)/.test(code) && /cpp-direct-titre">'\+echapper\(t\("Results"\)\)/.test(code) && /\["direct","Games won between members"\]/.test(code) && /\["d","Member wins"\]/.test(code));
     const VIF = { fr: /direct/i, es: /directo/i, pt: /ao vivo/i, de: /live/i, ru: /вживую|реальном времени/i, it: /diretta/i, tr: /canlı/i, pl: /na żywo/i, id: /langsung/i };

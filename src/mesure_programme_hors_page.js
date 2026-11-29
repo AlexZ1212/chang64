@@ -56,6 +56,10 @@ function serveur(cote, port) {
         if (fs.existsSync(path.join(AVANT, rel, "index.html"))) f = path.join(AVANT, rel, "index.html");
       }
       if (cote === "avant" && (p === "/lecons.js" || p === "/pourquoi.js")) f = prog(p.slice(1, -3));
+      /* Etape 1C (2026-11-29) : le releve d'avant peut porter son propre
+         dossier prog/ (programme deja hors de la page, mais d'une autre
+         version) ; ses fichiers sont servis depuis lui. */
+      if (cote === "avant" && p.startsWith("/prog/") && fs.existsSync(path.join(AVANT, p))) f = path.join(AVANT, p);
       if (!f) {
         f = path.join(SITE, p);
         if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");

@@ -140,6 +140,12 @@ const ETAT = `(async function(){
     await c.js("setMode('puzzles');1"); await dodo(800);
     e = await etat();
     T("hors ligne : l'onglet Resoudre s'ouvre", e.mode === "puzzles" && e.erreurs.length === 0, JSON.stringify([e.mode, e.erreurs]));
+    /* Etape 1C (2026-11-29) : un lot charge a la demande, que la page ne
+       cite pas, vient lui aussi du service worker (range a l'installation). */
+    if (P[0].some(f => /\/prog\/lot-coach\./.test(f))) {
+      const lot = await c.js("lotCharger('coach').then(ok=>ok&&typeof COACH!=='undefined'&&typeof COACH.clouage==='function')");
+      T("hors ligne : le lot « coach » vient du service worker, coach et pourquoi en place", lot === true, lot);
+    }
 
     console.log("--- 3. Version 2 publiee, page encore gardee par le service worker ---");
     version = 1; await demarrer();

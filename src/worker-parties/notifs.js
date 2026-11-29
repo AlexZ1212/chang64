@@ -145,7 +145,10 @@ export async function envoyer(env, a, message, o) {
       "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
       TTL: String(Math.max(60, Math.round(o.ttl || 86400))), Urgency: o.urgence || "normal"
     };
-    if (o.sujet && /^[A-Za-z0-9_-]{1,32}$/.test(o.sujet)) entetes.Topic = o.sujet;
+    /* Apple refuse nos sujets (400 BadWebPushTopic, essai reel du 29/11) : pas
+       de Topic vers Apple. Le remplacement d une notification par la suivante
+       reste assure par le tag du service worker. */
+    if (o.sujet && /^[A-Za-z0-9_-]{1,32}$/.test(o.sujet) && !/(^|.)push.apple.com$/.test(new URL(a.endpoint).hostname)) entetes.Topic = o.sujet;
     const init = { method: "POST", headers: entetes, body: corps };
     try { init.signal = AbortSignal.timeout(8000); } catch (e) {}
     const r = await (env.NOTIFS_ENVOI || fetch)(a.endpoint, init);

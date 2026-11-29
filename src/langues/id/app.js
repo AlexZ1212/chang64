@@ -1475,5 +1475,13 @@ module.exports = {
 "Notify me":"Beri tahu aku",
 "No thanks":"Tidak, terima kasih",
 "On iPhone and iPad, install chang64 to be notified when it's your turn.":"Di iPhone dan iPad, pasang chang64 agar diberi tahu saat giliranmu.",
-"See how":"Lihat caranya"
+"See how":"Lihat caranya",
+"Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.":"Dapat pemberitahuan saat giliranmu di permainan korespondensi: di iPhone dan iPad, hanya aplikasi yang sudah dipasang yang bisa.",
+"To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.":"Agar diberi tahu di ponsel atau komputermu saat giliranmu, nyalakan tombol di Main, di bawah “Permainanmu yang sedang berjalan”: tombol itu muncul begitu kamu punya permainan korespondensi.",
+"How to fix it":"Cara memperbaikinya",
+"In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.":"Di Pengaturan iPhone atau iPad, buka Notifikasi, lalu chang64, dan izinkan notifikasi.",
+"In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Di Setelan ponsel, buka Notifikasi, lalu daftar aplikasi, dan izinkan chang64.",
+"In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"Di Chrome, buka menu ⋮, lalu izin situs, dan izinkan notifikasi.",
+"Click the icon to the left of the address, then allow Notifications.":"Klik ikon di sebelah kiri alamat, lalu izinkan notifikasi.",
+"Then come back here and turn the switch on.":"Setelah itu kembali ke sini dan nyalakan tombolnya."
 };

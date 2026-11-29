@@ -1477,5 +1477,13 @@ module.exports = {
 "Notify me":"Сообщать",
 "No thanks":"Нет, спасибо",
 "On iPhone and iPad, install chang64 to be notified when it's your turn.":"На iPhone и iPad установи chang64, чтобы получать уведомления о своём ходе.",
-"See how":"Как это сделать"
+"See how":"Как это сделать",
+"Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.":"Уведомления о твоём ходе в партии по переписке: на iPhone и iPad они работают только в установленном приложении.",
+"To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.":"Чтобы получать уведомление на телефон или компьютер, когда твой ход, включи переключатель в разделе «Играть», под «Твои текущие партии»: он появляется, как только у тебя есть партия по переписке.",
+"How to fix it":"Как это исправить",
+"In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.":"В Настройках iPhone или iPad открой «Уведомления», затем chang64, и разреши уведомления.",
+"In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"В Настройках телефона открой «Уведомления», затем список приложений, и разреши chang64.",
+"In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"В Chrome открой меню ⋮, затем разрешения сайта, и разреши уведомления.",
+"Click the icon to the left of the address, then allow Notifications.":"Нажми на значок слева от адреса и разреши уведомления.",
+"Then come back here and turn the switch on.":"Потом вернись сюда и включи переключатель."
 };

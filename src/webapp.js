@@ -24,6 +24,8 @@ function appVue(){
   const v=$("menuAppVue");if(!v)return;
   const p=appPlateforme(),deja=typeof estDejaInstallee==="function"&&estDejaInstallee();
   const avantages=["Full screen, without the browser bar.","An icon on your home screen, one tap away.","Works offline for what is already loaded.","Nothing to update: always the latest version."];
+  /* Sur iPhone et iPad, les notifications de la correspondance n'existent que dans l'app installee (notifs.js). */
+  if(p==="ios")avantages.push("Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.");
   let h='<p class="app-intro">'+echapper(t("chang64 installs like an app, for free, without going through a store."))+"</p>"+
     '<ul class="app-avantages">'+avantages.map(x=>"<li>"+echapper(t(x))+"</li>").join("")+"</ul>";
   if(deja)h+='<p class="app-deja">'+echapper(t("Already installed. Thanks!"))+"</p>";

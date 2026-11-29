@@ -1477,5 +1477,13 @@ module.exports = {
 "Notify me":"Avise-me",
 "No thanks":"Não, obrigado",
 "On iPhone and iPad, install chang64 to be notified when it's your turn.":"No iPhone e no iPad, instale o chang64 para ser avisado quando for a sua vez.",
-"See how":"Ver como"
+"See how":"Ver como",
+"Be notified when it's your turn in a correspondence game: on iPhone and iPad, only the installed app can do that.":"Receber um aviso quando for a sua vez numa partida por correspondência: no iPhone e no iPad, só o aplicativo instalado permite isso.",
+"To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.":"Para receber um aviso no celular ou no computador quando for a sua vez, ative o botão em Jogar, abaixo de “Suas partidas em andamento”: ele aparece assim que você tem uma partida por correspondência.",
+"How to fix it":"Como resolver",
+"In your iPhone or iPad Settings, open Notifications, then chang64, and allow notifications.":"Nos Ajustes do iPhone ou iPad, abra Notificações, depois chang64, e permita as notificações.",
+"In your phone's Settings, open Notifications, then the list of apps, and allow chang64.":"Nas Configurações do celular, abra Notificações, depois a lista de apps, e permita o chang64.",
+"In Chrome, open the ⋮ menu, then the site's permissions, and allow Notifications.":"No Chrome, abra o menu ⋮, depois as permissões do site, e permita as notificações.",
+"Click the icon to the left of the address, then allow Notifications.":"Clique no ícone à esquerda do endereço e permita as notificações.",
+"Then come back here and turn the switch on.":"Depois volte aqui e ative o botão."
 };

@@ -1218,6 +1218,9 @@ div.corr-item:hover{border-color:var(--rule)}
 .notifs-ligne.hide,.notifs-ligne .hide,.notifs-carte.hide{display:none}
 .notifs-ligne .adapte{margin-top:0}
 .notifs-ligne .note{margin:2px 4px 0 52px}
+.notifs-aide{margin:0 4px 0 52px;font-size:13px;line-height:1.5}
+.notifs-aide summary{color:var(--brass);cursor:pointer;padding:12.5px 0}
+.notifs-aide p{margin:0 0 6px;color:var(--sage)}
 .notifs-ios{margin:0;padding:6px 4px;font-size:13px;color:var(--sage);line-height:1.5}
 .notifs-ios .linkbtn{font-size:13px;color:var(--brass);min-height:44px;padding:6px 4px}
 .notifs-carte{margin-top:12px;padding:12px;background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);display:flex;flex-direction:column;gap:4px}
@@ -4294,7 +4297,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <div class="field">
               <!-- L'infobulle dit ce qu'est une cadence, comme sur l'accueil (retour d'Alexandre). -->
               <div class="eyebrow"><span id="directCadenceTitre">Time control</span><button type="button" class="info-tip" aria-expanded="false" aria-controls="tipAmiCadence" aria-label="More info">i</button></div>
-              <p class="info-tip-pop hide" id="tipAmiCadence">Blitz, rapid and classical are games on the clock: the numbers (like 10+0) are minutes each, then seconds added after every move. By correspondence there is no clock: each player has one or several days for every move.</p>
+              <p class="info-tip-pop hide" id="tipAmiCadence">Blitz, rapid and classical are games on the clock: the numbers (like 10+0) are minutes each, then seconds added after every move. By correspondence there is no clock: each player has one or several days for every move. <span>To be notified on your phone or computer when it's your turn, turn on the switch in Play, under “Your games in progress”: it appears as soon as you have a correspondence game.</span></p>
               <div class="defile" id="directCatsDefile"><div class="tc-cats" id="directCats"></div></div>
               <div class="tc-chips" id="directCadences"></div>
               <p class="note" id="directCadenceNote"></p>
@@ -4444,6 +4447,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <button type="button" class="adapte" id="notifsBascule" role="switch" aria-checked="false" aria-describedby="notifsNote"><span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte" id="notifsBasculeTexte"></span></button>
         <p class="notifs-ios hide" id="notifsIos"><span id="notifsIosTexte"></span> <button type="button" class="linkbtn" id="notifsIosVoir"></button></p>
         <p class="note hide" id="notifsNote" role="status"></p>
+        <details class="notifs-aide hide" id="notifsAide"><summary id="notifsAideTitre"></summary><p id="notifsAideTexte"></p></details>
       </div>
     </div>
     <div class="jouer-cartes">

@@ -1295,7 +1295,8 @@ function cpBadge(id){
   const f=bxEtat().f;
   if(!f[id]){f[id]=1;saveProg();}
 }
-if(typeof checkBadges==="function"){const av=checkBadges;checkBadges=function(){if(cp)bxEtat().f.mb_compte=1;return av.apply(this,arguments);};}
+/* Point « badges:verifier » (aiguillage.js) : avant la detection. */
+if(typeof abonner==="function")abonner("badges:verifier","compte",{avant(){if(cp)bxEtat().f.mb_compte=1;}});
 
 /* ---------- Recherche de membres ---------- */
 /* Les premieres lettres suffisent (2026-11-18, demande d'Alexandre : il

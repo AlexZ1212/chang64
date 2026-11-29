@@ -1595,7 +1595,11 @@ const BADGES=[
   /* Parcours "Je debute" (2026-11-08) : voir debutFini(), ui3.js. */
   {id:"debut_fini",type:"debut",n:1,label:"Beginner course completed"}
 ];
-function checkBadges(){
+/* Point d'aiguillage « badges:verifier » (aiguillage.js, 2026-11-29) :
+   badges.js remplace ce coeur par la detection complete, compte.js note le
+   badge du compte avant. */
+function checkBadges(){return aiguiller("badges:verifier",this,arguments,badgesVerifierBase);}
+function badgesVerifierBase(){
   ensureProgFields();
   const stat={solved:prog.solved||0,days:prog.days||0,rating:prog.rating||0,
     rushBest:prog.rushBest||0,coordBest:prog.coordBest||0,

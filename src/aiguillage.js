@@ -144,7 +144,11 @@ const AIG_ORDRE = {
   /* Bilan de seance ouvert (bilanOuvrir, bilan.js). Tous les abonnes passent
      apres le coeur : la suggestion de l'app d'abord, puis celle du compte (qui
      ne se montre pas si celle de l'app est la), puis l'enquete. */
-  "bilan:ouvrir": ["compte_enquete", "compte", "webapp"]
+  "bilan:ouvrir": ["compte_enquete", "compte", "webapp"],
+  /* Detection des badges gagnes (checkBadges, ui2.js). badges remplace le
+     coeur (les 42 premiers badges) par la detection complete ; compte note
+     avant elle le badge « avoir un compte ». */
+  "badges:verifier": ["compte", "badges"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

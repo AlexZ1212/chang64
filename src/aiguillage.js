@@ -95,9 +95,12 @@ const AIG_ORDRE = {
   "exercice:fini": ["lecons", "coach", "compte", "duel", "bilan", "defis", "objectif", "badges", "compagnon", "partage"],
   /* Vue du tiroir du menu (menuVue, menu.js ; e.args = [nom de la vue]).
      Chaque abonne masque sa vue, ou la montre et remplace le coeur. Les
-     trois abonnes de compte.js changent e.args en ["accueil"] pour montrer
-     leur vue : les abonnes plus a l'interieur et le coeur voient « accueil ». */
-  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "webapp", "defis", "objectif"],
+     trois abonnes de compte_ecrans.js (le lot « compte ») changent e.args en
+     ["accueil"] pour montrer leur vue : les abonnes plus a l'interieur et le
+     coeur voient « accueil ». Tant que ce lot n'est pas venu, compte_lot
+     (compte.js) ouvre ces trois vues de la meme facon, sur « Chargement… »,
+     et fait venir le lot. */
+  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "compte_lot", "webapp", "defis", "objectif"],
   /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
      abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
      la partie vient d'etre enregistree par cet appel. */
@@ -137,7 +140,49 @@ const AIG_ORDRE = {
   "coach:phrase": ["pourquoi"],
   /* Le bloc « Le coach » de la revue (coachAfficher, coach.js) : lecons y
      ajoute ses liens apres le coeur. */
-  "coach:affiche": ["lecons"]
+  "coach:affiche": ["lecons"],
+  /* --- Etape 1C, deuxieme lot (2026-11-29) : les fonctions que compte.js
+     enveloppait passent par ces points, pour que les ecrans du compte
+     puissent venir plus tard (lots.js). --- */
+  /* Bilan de seance ouvert (bilanOuvrir, bilan.js). Tous les abonnes passent
+     apres le coeur : la suggestion de l'app d'abord, puis celle du compte (qui
+     ne se montre pas si celle de l'app est la), puis l'enquete. */
+  "bilan:ouvrir": ["compte_enquete", "compte", "webapp"],
+  /* Detection des badges gagnes (checkBadges, ui2.js). badges remplace le
+     coeur (les 42 premiers badges) par la detection complete ; compte note
+     avant elle le badge « avoir un compte ». */
+  "badges:verifier": ["compte", "badges"],
+  /* Tiroir du menu referme (menuFermer, menu.js). Avant le coeur : la fiche
+     d'un membre, puis le grand tableau des joueurs. */
+  "menu:fermer": ["compte_fiche", "compte_joueurs"],
+  /* Point du bouton de menu (menuPoint, menu.js) : le coeur le pose pour une
+     nouveaute ; compte_duels l'allume aussi pour un defi qui attend. */
+  "menu:point": ["compte_duels"],
+  /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
+     compte_lot fait venir les ecrans du compte en fond, compte_duels relit
+     les defis entre membres. */
+  "menu:ouvrir": ["compte_duels", "compte_lot"],
+  /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
+     donnees]). Apres le coeur : pays relit le pays et la fiche privee du
+     serveur sur l'ecran « connecte ». */
+  "compte:vue": ["pays"],
+  /* Fin d'un duel d'exercices cree (duelVueCree, duel.js ; e.args = [ids,
+     moi]). Apres le coeur : compte_duels propose de l'envoyer a un membre. */
+  "duel:cree": ["compte_duels"],
+  /* Fin d'un duel releve (duelVueReponse, duel.js ; e.args = [ids, adv,
+     moi]). compte_duels remplace le coeur pour un defi venu d'un membre : la
+     reponse part au serveur, pas dans un lien. */
+  "duel:reponse": ["compte_duels"],
+  /* --- Liens profonds (2026-11-29) : leurs enveloppes deviennent des points,
+     pour les lots suivants de 1C. --- */
+  /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien
+     (#duel=...) avant les autres routes et remplace le coeur. */
+  "lien:lire": ["duel"],
+  /* Le lien lu, applique (applyDeepLink, ui.js ; e.args = [lien lu]).
+     apprendre remet le chemin au chapitre 1 pour #start, avant ; duel ouvre
+     son defi et remplace le coeur ; badges note, apres, une ligne d'ouverture
+     jouee depuis un lien (#line=). */
+  "lien:appliquer": ["apprendre", "duel", "badges"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

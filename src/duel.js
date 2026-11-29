@@ -266,7 +266,10 @@ function duelMajLien(){
   const b=c.querySelector("button");
   if(b&&r&&!r.contains(document.activeElement))b.focus();
 }
-function duelVueCree(ids,moi){
+/* Point d'aiguillage « duel:cree » (aiguillage.js, 2026-11-29) : l'envoi a un
+   membre (compte.js) s'ajoute apres ; duelVueCreeDessiner est le coeur. */
+function duelVueCree(ids,moi){return aiguiller("duel:cree",this,arguments,duelVueCreeDessiner);}
+function duelVueCreeDessiner(ids,moi){
   const pc=duelPremiers(moi.r);
   const titre=pc===DUEL_N?t("Flawless!"):pc>=3?t("Well played!"):t("Duel ready");
   duelLienCourant=()=>duelLien(ids,Object.assign({},moi,{n:duelNomCourant()}),null);
@@ -276,7 +279,10 @@ function duelVueCree(ids,moi){
     '<button type="button" class="btn duel-fermer" data-duel-fermer>'+echapper(t("Close"))+"</button>");
   duelMajLien();
 }
-function duelVueReponse(ids,adv,moi){
+/* Point d'aiguillage « duel:reponse » (aiguillage.js, 2026-11-29) : un duel
+   releve chez un membre (compte.js) remplace ce coeur, duelVueReponseDessiner. */
+function duelVueReponse(ids,adv,moi){return aiguiller("duel:reponse",this,arguments,duelVueReponseDessiner);}
+function duelVueReponseDessiner(ids,adv,moi){
   const c=duelComparer(moi,adv),nomAdv=adv.n||t("Your friend");
   const titre=c>0?t("You win!"):c<0?t("{name} wins!",{name:nomAdv}):t("Perfect tie!");
   duelLienCourant=()=>duelLien(ids,adv,Object.assign({},moi,{n:duelNomCourant()}));
@@ -359,5 +365,5 @@ function duelCarte(){
 }
 function duelOuvert(){const r=$("duel");return !!(r&&!r.hidden);}
 /* Lien profond : lu avant les autres routes de readDeepLink (ui.js). */
-{const av=readDeepLink;readDeepLink=function(){const d=duelLire(location.hash||"");if(d)return {kind:"duel",d:d};return av.apply(this,arguments);};}
-{const av=applyDeepLink;applyDeepLink=function(d){if(d&&d.kind==="duel"){duelRecu(d.d);return true;}return av.apply(this,arguments);};}
+abonner("lien:lire","duel",{avant(e){const d=duelLire(location.hash||"");if(d)e.remplacer({kind:"duel",d:d});}});
+abonner("lien:appliquer","duel",{avant(e){const d=e.args[0];if(d&&d.kind==="duel"){duelRecu(d.d);e.remplacer(true);}}});

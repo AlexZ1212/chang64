@@ -112,7 +112,9 @@ const ETAT = `(async function(){
       await c.aller(URL_FR); await attendreSw();
       await c.aller(URL_FR); await dodo(1200);
       let e = await etat();
-      T("ancienne version : page entiere, programme en marche, sous son service worker", e.texte > 1000 && e.pret && e.erreurs.length === 0 && !!e.sw && e.prog.length === 0, JSON.stringify({ texte: e.texte, pret: e.pret, sw: e.sw, prog: e.prog, erreurs: e.erreurs }));
+      /* L'ancienne version peut avoir son programme dans la page (avant
+         l'etape 1A) ou deja sous /prog/ (depuis) : peu importe ici. */
+      T("ancienne version : page entiere, programme en marche, sous son service worker", e.texte > 1000 && e.pret && e.erreurs.length === 0 && !!e.sw, JSON.stringify({ texte: e.texte, pret: e.pret, sw: e.sw, prog: e.prog, erreurs: e.erreurs }));
       version = 0;
       await c.aller(URL_FR); await dodo(1500);
       e = await etat();
@@ -145,6 +147,15 @@ const ETAT = `(async function(){
     if (P[0].some(f => /\/prog\/lot-coach\./.test(f))) {
       const lot = await c.js("lotCharger('coach').then(ok=>ok&&typeof COACH!=='undefined'&&typeof COACH.clouage==='function')");
       T("hors ligne : le lot « coach » vient du service worker, coach et pourquoi en place", lot === true, lot);
+    }
+    /* Deuxieme lot (2026-11-29) : les ecrans du compte, demandes a
+       l'ouverture du menu, viennent aussi du service worker. */
+    if (P[0].some(f => /\/prog\/lot-compte\./.test(f))) {
+      await c.js("menuOuvrir();menuVue('compte');1");
+      let vu = false;
+      for (let i = 0; i < 30 && !vu; i++) { await dodo(100); vu = await c.js("lotPret('compte')&&!!document.querySelector('#menuCompteVue button')"); }
+      T("hors ligne : le lot « compte » vient du service worker, Mon compte se dessine", vu === true, vu);
+      await c.js("menuFermer();1"); await dodo(400);
     }
 
     console.log("--- 3. Version 2 publiee, page encore gardee par le service worker ---");

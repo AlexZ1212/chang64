@@ -11,7 +11,8 @@
    - Les nouveaux compteurs vivent dans prog.bx : f (badges a evenement,
      drapeau pose une fois), j (jours d'activite), c (petits compteurs).
      Ils ne comptent qu'a partir de cette version, sans effet retroactif.
-   - Detection : checkBadges() (ui2.js) est remplacee ; l'annonce reste
+   - Detection : bxDetecter() remplace le coeur de checkBadges() (ui2.js,
+     point « badges:verifier ») ; l'annonce reste
      bravoAnnoncer(), qui attend toujours la fin d'un chrono ou d'une partie. */
 const BX_LISTE=__BADGES_LISTE__;
 /* Familles pas encore jouables : leurs badges n'apparaissent pas. */
@@ -157,7 +158,7 @@ function bxAcquis(id){
   if((r=id.match(/^debut_(\d)$/)))return !!(debut&&debut.faites&&debut.faites.includes(+r[1]-1));
   return false;
 }
-checkBadges=function(){
+function bxDetecter(){
   ensureProgFields();bxEtat();
   let gagne=null;const nouveaux=[];
   for(const b of BADGES){
@@ -166,7 +167,11 @@ checkBadges=function(){
   }
   if(nouveaux.length)bravoAnnoncer(nouveaux);
   return gagne;
-};
+}
+/* Point « badges:verifier » (checkBadges, ui2.js ; aiguillage.js,
+   2026-11-29) : la detection complete remplace le coeur de ui2.js, comme
+   autrefois l'affectation checkBadges=function. */
+abonner("badges:verifier","badges",{avant(e){e.remplacer(bxDetecter());}});
 /* ---------- Rattrapage (2026-11-22, choix d'Alexandre) ----------
    Un badge merite par le passe (parties deja comptees par le serveur, Elo
    deja atteint, amis deja dans la liste) entre dans la collection SANS la
@@ -333,7 +338,8 @@ let bxAmiFini=false;
    partie. res : "win", "loss" ou "draw" du point de vue du joueur. */
 let bxPrecharge=0;
 if(typeof setupGame==="function"){const av=setupGame;setupGame=function(){bxPrecharge=0;return av.apply(this,arguments);};}
-{const av=applyDeepLink;applyDeepLink=function(d){const r=av.apply(this,arguments);if(r&&d&&d.kind==="line")bxPrecharge=sanList.length;return r;};}
+/* Point « lien:appliquer » (aiguillage.js) : apres le coeur. */
+abonner("lien:appliquer","badges",e=>{const d=e.args[0];if(e.resultat&&d&&d.kind==="line")bxPrecharge=sanList.length;});
 function bxOuvertures(san,hist,moi,res,mat){
   if(!Array.isArray(san)||!san.length)return;
   const s=san.map(cleanSan),n=s.length,b=bxEtat(),L=n-1,gagne=res==="win"&&mat,perdu=res==="loss"&&mat;

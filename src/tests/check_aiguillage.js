@@ -167,7 +167,10 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
      l'exterieur, on compare donc la fin de la liste). */
   /* Etape 1C (29/11) : les points du lot « coach », recolle par lire() comme deja venu. */
   for (const p of ["menu:vue", "partie:enregistree", "progression", "exercice:rate", "exercice:charge",
-    "exercice:par-id", "exercice:resolu", "exercice:partiel", "exercice:explication", "coach:phrase", "coach:affiche"]) {
+    "exercice:par-id", "exercice:resolu", "exercice:partiel", "exercice:explication", "coach:phrase", "coach:affiche",
+    /* Etape 1C, deuxieme lot (29/11) : les fonctions que compte.js enveloppait. */
+    "bilan:ouvrir", "badges:verifier", "menu:fermer", "menu:point", "menu:ouvrir", "compte:vue", "duel:cree", "duel:reponse",
+    "lien:lire", "lien:appliquer"]) {
     const vus = lire("(AIG_COUCHES[" + JSON.stringify(p) + "]||[]).map(c=>c.nom).join()");
     const ecrit = ORDRE[p] || [];
     T("chaque abonne de « " + p + " » est en place, dans l'ordre ecrit", ecrit.join().endsWith(vus) && vus.split(",").length >= ecrit.length - (ecrit[0] === "lecons" ? 1 : 0), vus);

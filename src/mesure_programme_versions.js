@@ -112,7 +112,9 @@ const ETAT = `(async function(){
       await c.aller(URL_FR); await attendreSw();
       await c.aller(URL_FR); await dodo(1200);
       let e = await etat();
-      T("ancienne version : page entiere, programme en marche, sous son service worker", e.texte > 1000 && e.pret && e.erreurs.length === 0 && !!e.sw && e.prog.length === 0, JSON.stringify({ texte: e.texte, pret: e.pret, sw: e.sw, prog: e.prog, erreurs: e.erreurs }));
+      /* L'ancienne version peut avoir son programme dans la page (avant
+         l'etape 1A) ou deja sous /prog/ (depuis) : peu importe ici. */
+      T("ancienne version : page entiere, programme en marche, sous son service worker", e.texte > 1000 && e.pret && e.erreurs.length === 0 && !!e.sw, JSON.stringify({ texte: e.texte, pret: e.pret, sw: e.sw, prog: e.prog, erreurs: e.erreurs }));
       version = 0;
       await c.aller(URL_FR); await dodo(1500);
       e = await etat();

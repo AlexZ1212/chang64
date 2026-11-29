@@ -689,6 +689,7 @@ export class Partie {
       if (c === acteur || !moi || !moi.id || !lui || !lui.p || (vus & (c === "b" ? 1 : 2))) continue;
       taches.push(prevenir(env, moi.id, genre, { adv: lui.p, cad: p.cad, partie: p.id, ech: genre === "fin" ? 0 : ech }, now));
     }
+    try { console.log("notif avis", genre, "envois", taches.length, "regardent", vus); } catch (x) {}
     if (!taches.length) return;
     const tout = Promise.all(taches).catch(() => {});
     if (typeof this.ctx.waitUntil === "function") { try { this.ctx.waitUntil(tout); return; } catch (e) {} }

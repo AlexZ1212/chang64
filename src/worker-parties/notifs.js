@@ -149,9 +149,12 @@ export async function envoyer(env, a, message, o) {
     const init = { method: "POST", headers: entetes, body: corps };
     try { init.signal = AbortSignal.timeout(8000); } catch (e) {}
     const r = await (env.NOTIFS_ENVOI || fetch)(a.endpoint, init);
+    /* Trace sans adresse ni contenu, visible seulement dans le flux en direct
+       des journaux du Worker (rien n est garde) : le service et sa reponse. */
+    try { console.log("notif", new URL(a.endpoint).host, r.status, r.status >= 300 ? (await r.clone().text()).slice(0, 120) : ""); } catch (x) {}
     if (r.status === 404 || r.status === 410) return "parti";
     return r.status >= 200 && r.status < 300 ? "ok" : "echec";
-  } catch (e) { return "echec"; }
+  } catch (e) { try { console.log("notif erreur", String(e && e.message || e).slice(0, 120)); } catch (x) {} return "echec"; }
 }
 
 /* ---------- Textes ---------- */
@@ -287,7 +290,9 @@ export async function prevenir(env, compte, genre, d, now) {
   try {
     if (!compte || !env || !env.DB || !pret(env)) return 0;
     let n = 0;
-    for (const a of await appareils(env, compte)) {
+    const liste = await appareils(env, compte);
+    try { console.log("notif", genre, "appareils", liste.length); } catch (x) {}
+    for (const a of liste) {
       if (nuit(now, a.fuseau)) continue;
       n += await pousser(env, a, genre, d, now);
     }

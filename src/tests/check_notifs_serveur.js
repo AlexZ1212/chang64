@@ -128,6 +128,12 @@ function dechiffrer(a, corps) {
     const apple = appareil("apple", "web.push.apple.com");
     await N.envoyer(env, apple, { t: "x" }, { now });
     T("chaque service a son jeton (aud)", JSON.parse(Buffer.from(appels[3].init.headers.Authorization.split(".")[1], "base64url").toString()).aud === "https://web.push.apple.com");
+    {
+      const pomme = Object.assign({}, a, { endpoint: "https://web.push.apple.com/QIOabc" }), avant = appels.length;
+      await N.envoyer(env, pomme, { t: "x", c: "y" }, { now, sujet: "pabcdefghjkmn", ttl: 7200 });
+      T("vers Apple : pas d en-tete Topic (Apple le refuse)", appels.length === avant + 1 && !("Topic" in appels[avant].init.headers), appels[avant] && appels[avant].init.headers);
+      appels.splice(avant, 1);
+    }
     T("sans sujet, pas d'en-tete Topic ; TTL d'un jour par defaut", !("Topic" in appels[3].init.headers) && appels[3].init.headers.TTL === "86400");
     a.statut = 410; T("410 : abonnement a retirer", await N.envoyer(env, a, { t: "x" }, { now }) === "parti");
     a.statut = 404; T("404 : abonnement a retirer", await N.envoyer(env, a, { t: "x" }, { now }) === "parti");

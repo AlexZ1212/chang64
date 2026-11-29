@@ -299,7 +299,7 @@ function dechiffrer(a, corps) {
   let wa = await ouvrir(id, "Anna");
   await coup(id, wa, "e2e4");
   T("un coup : l'adversaire absent recoit « a toi de jouer »", recu("Bob").length === 1 && recu("Bob")[0].t === "À toi de jouer" && recu("Bob")[0].c === "Anna a joué. Tu as 3 jours pour répondre." && recu("Bob")[0].id === id && recu("Bob")[0].g === "tour", recu("Bob"));
-  T("celui qui vient de jouer ne recoit rien ; sujet de l'envoi : la partie", recu("Anna").length === 0 && recu("Bob")[0].entetes.Topic === "p" + id && recu("Bob")[0].entetes.Urgency === "normal");
+  T("celui qui vient de jouer ne recoit rien ; sujet de l'envoi : la partie", recu("Anna").length === 0 && recu("Bob")[0].entetes.Topic === "p" + id && recu("Bob")[0].entetes.Urgency === "high");
   vider();
   let wb = await ouvrir(id, "Bob");
   await coup(id, wb, "e7e5");
@@ -361,7 +361,7 @@ function dechiffrer(a, corps) {
   await abonner("Bob", tel.Bob, 15); await abonner("Anna", tel.Anna, 15);
   wa = await ouvrir(id, "Anna");
   await dire(id, wa, { t: "abandon" });
-  T("abandon : l'adversaire absent apprend que la partie est finie", recu("Bob").length === 1 && recu("Bob")[0].t === "Partie terminée" && recu("Bob")[0].c === "Ta partie contre Anna est finie. Viens voir le résultat." && recu("Bob")[0].g === "fin" && recu("Anna").length === 0, recu("Bob"));
+  T("abandon : l'adversaire absent apprend que la partie est finie", recu("Bob").length === 1 && recu("Bob")[0].t === "Partie terminée" && recu("Bob")[0].c === "Ta partie contre Anna est finie. Viens voir le résultat." && recu("Bob")[0].g === "fin" && recu("Bob")[0].entetes.Urgency === "normal" && recu("Anna").length === 0, recu("Bob"));
   await faux.quitter(id, wa);
   vider();
   await balayer(); avancer(HEURE); await balayer();

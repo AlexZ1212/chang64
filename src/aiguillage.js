@@ -172,7 +172,12 @@ const AIG_ORDRE = {
   /* Fin d'un duel releve (duelVueReponse, duel.js ; e.args = [ids, adv,
      moi]). compte_duels remplace le coeur pour un defi venu d'un membre : la
      reponse part au serveur, pas dans un lien. */
-  "duel:reponse": ["compte_duels"]
+  "duel:reponse": ["compte_duels"],
+  /* --- Liens profonds (2026-11-29) : leurs enveloppes deviennent des points,
+     pour les lots suivants de 1C. --- */
+  /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien
+     (#duel=...) avant les autres routes et remplace le coeur. */
+  "lien:lire": ["duel"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

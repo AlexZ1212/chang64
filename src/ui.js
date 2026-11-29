@@ -3296,7 +3296,10 @@ async function loadAmi(){
          a ete joue ou si l'on a pris les Noirs (le lien est parti). */
       amiStarted=d.s===1||(d.s===undefined&&(amiMoves.length>0||amiColor===B));}}catch(e){}
 }
-function readDeepLink(){
+/* Point d'aiguillage « lien:lire » (aiguillage.js, 2026-11-29) : le lien d'un
+   duel (duel.js) est lu avant les autres routes ; liensLire est le coeur. */
+function readDeepLink(){return aiguiller("lien:lire",this,arguments,liensLire);}
+function liensLire(){
   const h=location.hash||"";
   /* Parcours "Je debute" (ui3.js). */
   if(/[#&]start$/.test(h))return {kind:"start"};

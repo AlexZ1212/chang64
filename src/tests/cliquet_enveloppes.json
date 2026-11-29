@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 82,
+ "total": 81,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -29,7 +29,8 @@
   "menuOuvrir",
   "cpVue",
   "duelVueCree",
-  "duelVueReponse"
+  "duelVueReponse",
+  "readDeepLink"
  ],
  "points": {
   "setMode": "ecran",
@@ -52,7 +53,8 @@
   "menuOuvrir": "menu:ouvrir",
   "cpVue": "compte:vue",
   "duelVueCree": "duel:cree",
-  "duelVueReponse": "duel:reponse"
+  "duelVueReponse": "duel:reponse",
+  "readDeepLink": "lien:lire"
  },
  "enveloppes": {
   "applyDeepLink": 3,
@@ -93,7 +95,6 @@
   "leconFinRendre": 1,
   "majBoutonSuivant": 1,
   "noterPremierEssai": 1,
-  "readDeepLink": 1,
   "readHash": 1,
   "renderBadgeSummary": 1,
   "renderBadges": 1,

@@ -840,8 +840,9 @@ function apRendre() {
   const av = $("apVenir");
   av.textContent = cheminD ? cheminD.aVenir || "" : "";
   av.classList.toggle("hide", !av.textContent);
-  /* « Revoir tes parties » : la liste existante, posee sous la carte. */
-  if (!$("apPartiesPicto").firstChild && typeof pictoHtml === "function") poserHtml($("apPartiesPicto"), pictoHtml("erreurs"));
+  /* « Revoir tes parties » : la liste existante, posee sous la carte. Meme
+     picto que la carte « Tes parties » d'Analyser (2026-11-29). */
+  if (!$("apPartiesPicto").firstChild && typeof pictoHtml === "function") poserHtml($("apPartiesPicto"), pictoHtml("ana_parties"));
   let n = 0;
   try { n = toutesParties().length; } catch (e) {}
   const attente = apPartieEnAttente();

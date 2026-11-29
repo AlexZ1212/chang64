@@ -2,6 +2,49 @@
  {
   "d": "2026-11-29",
   "en": [
+   "Solve and Explore dressed like Play",
+   "The cards in Solve and Explore now have the same pictures and the same titles as the ones in Play and Analyse. On a computer they sit in two columns. In Learn, the “Review your games” card follows the same model."
+  ],
+  "fr": [
+   "Résoudre et Explorer habillés comme Jouer",
+   "Les cartes de Résoudre et d'Explorer ont maintenant les mêmes images et les mêmes titres que celles de Jouer et d'Analyser. Sur ordinateur, elles tiennent sur deux colonnes. Dans Apprendre, la carte « Revoir tes parties » suit le même modèle."
+  ],
+  "es": [
+   "Resolver y Explorar, con el mismo aspecto que Jugar",
+   "Las tarjetas de Resolver y Explorar tienen ahora las mismas imágenes y los mismos títulos que las de Jugar y Analizar. En el ordenador ocupan dos columnas. En Aprender, la tarjeta «Repasa tus partidas» sigue el mismo modelo."
+  ],
+  "pt": [
+   "Resolver e Explorar com o mesmo visual de Jogar",
+   "Os cartões de Resolver e Explorar agora têm as mesmas imagens e os mesmos títulos dos cartões de Jogar e Analisar. No computador, eles ficam em duas colunas. Em Aprender, o cartão “Reveja suas partidas” segue o mesmo modelo."
+  ],
+  "de": [
+   "Lösen und Entdecken im Stil von Spielen",
+   "Die Karten unter Lösen und Entdecken haben jetzt dieselben Bilder und dieselben Titel wie die unter Spielen und Analysieren. Am Computer stehen sie in zwei Spalten. Unter Lernen folgt die Karte „Deine Partien ansehen“ demselben Muster."
+  ],
+  "ru": [
+   "«Решать» и «Обзор» в том же стиле, что и «Играть»",
+   "У карточек разделов «Решать» и «Обзор» теперь те же картинки и те же заголовки, что и в разделах «Играть» и «Анализ». На компьютере они стоят в две колонки. В разделе «Учиться» карточка «Разбери свои партии» сделана так же."
+  ],
+  "it": [
+   "Risolvi ed Esplora con lo stesso aspetto di Gioca",
+   "Le schede di Risolvi ed Esplora hanno ora le stesse immagini e gli stessi titoli di quelle di Gioca e Analizza. Sul computer stanno su due colonne. In Impara, la scheda «Rivedi le tue partite» segue lo stesso modello."
+  ],
+  "tr": [
+   "Çöz ve Keşfet, Oyna ile aynı görünümde",
+   "Çöz ve Keşfet bölümlerindeki kartlar artık Oyna ve Analiz et bölümlerindekilerle aynı resimlere ve aynı başlıklara sahip. Bilgisayarda iki sütun halinde duruyorlar. Öğren bölümünde “Oyunlarını gözden geçir” kartı da aynı modeli izliyor."
+  ],
+  "pl": [
+   "Rozwiąż i Odkrywaj w stylu Graj",
+   "Karty w Rozwiąż i Odkrywaj mają teraz te same obrazki i te same tytuły co karty w Graj i Analizuj. Na komputerze układają się w dwie kolumny. W Ucz się karta „Przejrzyj swoje partie” wygląda tak samo."
+  ],
+  "id": [
+   "Pecahkan dan Jelajahi kini serupa dengan Main",
+   "Kartu di Pecahkan dan Jelajahi kini punya gambar dan judul yang sama dengan kartu di Main dan Analisis. Di komputer, kartu-kartunya tersusun dalam dua kolom. Di Belajar, kartu “Tinjau partaimu” mengikuti model yang sama."
+  ]
+ },
+ {
+  "d": "2026-11-29",
+  "en": [
    "Analyse in three cards, with your games",
    "Analyse now opens on three cards: your games, load a game, and the board editor. The list of your finished games is there, with its filters; it is no longer at the bottom of Play. In Play, under the three cards, you find your last game: “Review your last game” opens it right away, “All my games” takes you to Analyse."
   ],

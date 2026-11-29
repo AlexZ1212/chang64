@@ -1,0 +1,62 @@
+/* Verification automatique de chang64.
+   Lancement : node tests/check_cartes_alignees.js
+   Le site doit avoir ete construit au prealable : node build_site.js
+
+   Cartes de Resoudre et d'Apprendre alignees sur Jouer et Analyser
+   (2026-11-29, choix d'Alexandre, maquette design/cartes-alignees) :
+   - Resoudre : picto de 40 px dans un carre de 56 px, titre en Source Serif
+     19 px ; deux colonnes sur ordinateur, une seule sous 760 px ;
+   - Apprendre : « Revoir tes parties » a le meme carre, et le picto de la
+     carte « Tes parties » d'Analyser ; rien d'autre ne change ;
+   - Explorer (E1, meme soir) : comme Resoudre ;
+   - aucun texte nouveau.
+   Le debordement a 360 px dans les 10 langues se mesure dans un vrai
+   navigateur (jsdom ne met rien en page) : voir le compte rendu. */
+const path = require("path");
+const { ouvrir, lire, SITE } = require("./outils/page_langue.js");
+let ok = 0, ko = 0;
+const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const net = x => String(x).replace(/\s+/g, " ").replace(/’/g, "'").trim();
+const html = lire(path.join(SITE, "index.html"));
+const css = html.replace(/\s+/g, "");
+const a = s => css.includes(s.replace(/\s+/g, ""));
+
+(async () => {
+  console.log("--- Regles de style ---");
+  T("Resoudre : deux colonnes", a("#solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}"));
+  T("Resoudre : une seule colonne sous 760 px, comme Jouer", a("@media(max-width:760px){#solveMenu{grid-template-columns:1fr;gap:10px}}"));
+  T("Resoudre : titre en Source Serif 19 px", a("#solveMenu .solveCard b{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600"));
+  T("Resoudre : picto de 40 px dans un carre de 56 px", a("#solveMenu .solveCard .picto{width:56px;height:56px}") && a("#solveMenu .solveCard .picto svg{width:40px;height:40px}"));
+  T("Jouer garde son carre de 56 px et son titre de 19 px sur telephone", a(".jouer-carte b{font-size:19px}") && a(".jouer-carte .picto.grand{width:56px;height:56px;border-radius:var(--r)}"));
+  T("Apprendre : « Revoir tes parties » dans le meme carre", a("#apPartiesPicto .picto{width:56px;height:56px}") && a("#apPartiesPicto .picto svg{width:40px;height:40px}"));
+  T("la carte cachee « Erreurs a revoir » ne laisse pas de trou dans la grille", a(".solveCard.avec-picto.hide{display:none}"));
+  T("Explorer : deux colonnes, une seule sous 760 px", a("#exploreLinks{grid-template-columns:repeat(2,1fr);gap:12px}") && a("@media(max-width:760px){#exploreLinks{grid-template-columns:1fr;gap:10px}}"));
+  T("Explorer : picto de 40 px dans un carre de 56 px", a("#exploreLinks a .picto{width:56px;height:56px}") && a("#exploreLinks a .picto svg{width:40px;height:40px}"));
+  T("Explorer : titre en Source Serif 19 px, description en Archivo", a("#exploreLinks a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:19px") && a("#exploreLinks a .ex-t span{font-family:Archivo"));
+
+  console.log("--- Page en francais ---");
+  const w = await ouvrir("fr", { attente: 2400 });
+  const d = w.document, $ = id => d.getElementById(id);
+  w.eval("setMode('puzzles')"); await attendre(400);
+  const cartes = [...d.querySelectorAll("#solveMenu > .solveCard")];
+  T("huit cartes dans Resoudre, chacune avec son picto", cartes.length === 8 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
+  T("les cartes de Resoudre sont des enfants directs de la grille", cartes.every(c => c.parentNode.id === "solveMenu"));
+  T("leurs titres n'ont pas change", cartes.map(c => net(c.querySelector("b").textContent)).join("|") ===
+    "Exercices|Exercice du jour|Duel d'exercices|Erreurs à revoir|Chang Sprint|Coordonnées|Finales|Par motif",
+    cartes.map(c => net(c.querySelector("b").textContent)).join("|"));
+  w.eval("setMode('apprendre')"); await attendre(600);
+  const p = $("apPartiesPicto");
+  /* Meme passage par le parseur des deux cotes : <path/> devient <path></path>. */
+  const ref = d.createElement("span"); ref.innerHTML = w.pictoHtml("ana_parties");
+  T("« Revoir tes parties » porte le picto de « Tes parties » d'Analyser", !!p.querySelector(".picto svg") && p.innerHTML === ref.innerHTML && /scale\(1\.27\)/.test(p.innerHTML));
+  T("son titre n'a pas change", net($("apParties").querySelector("b").textContent) === "Revoir tes parties");
+  T("la carte du test reste sans picto", !$("apTest").querySelector(".picto"));
+  w.eval("setMode('explore')"); await attendre(400);
+  const ex = [...d.querySelectorAll("#exploreLinks > a")];
+  T("Explorer : cinq cartes, chacune avec son picto", ex.length === 5 && ex.every(e => !!e.querySelector(".picto svg")), ex.length);
+  w.close();
+
+  console.log("\n" + ok + " OK, " + ko + " FAIL");
+  process.exit(ko ? 1 : 0);
+})();

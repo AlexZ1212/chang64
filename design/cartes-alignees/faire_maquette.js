@@ -27,7 +27,10 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   w.eval("setMode('apprendre')"); await attendre(800);
   const ap = d.getElementById("pane-apprendre").cloneNode(true);
   ap.classList.remove("hide");
-  const sortie = "window.CARTES=" + JSON.stringify({ jouer, solve: solve.outerHTML, apprendre: ap.outerHTML,
+  w.eval("setMode('explore')"); await attendre(600);
+  const ex = d.getElementById("pane-explore").cloneNode(true);
+  ex.classList.remove("hide");
+  const sortie = "window.CARTES=" + JSON.stringify({ jouer, solve: solve.outerHTML, apprendre: ap.outerHTML, explorer: ex.outerHTML,
     pictos: { ana_parties: w.pictoHtml("ana_parties"), exercices: w.pictoHtml("exercices") } }) + ";\n";
   fs.writeFileSync(path.join(__dirname, "cartes.js"), sortie);
   console.log("site.css", css.length, "car. ; cartes.js", sortie.length, "car.");

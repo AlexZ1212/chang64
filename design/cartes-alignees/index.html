@@ -63,6 +63,20 @@ nav{margin:10px 0 0}nav label{margin-right:14px;color:var(--gris)}
   <figure class="ordi"><figcaption class="choix">D, ordinateur</figcaption><iframe data-q="ecran=apprendre&v=D"></iframe></figure>
 </div>
 
+<h2>Explorer</h2>
+<p>Aujourd'hui : cinq petites tuiles (picto de 26 px dans un carré de 36 px, titre de 13 px), trois colonnes sur ordinateur, deux sur téléphone.<br>
+<b>E1</b> : comme Résoudre (carré de 56 px, titre en Source Serif 19 px, deux colonnes sur ordinateur, une sur téléphone). <b>E2</b> : on garde les tuiles serrées, seuls le picto (48 px) et le titre (Source Serif 16 px) grandissent.</p>
+<div class="rang">
+  <figure class="tel"><figcaption>Aujourd'hui, 360 px</figcaption><iframe data-q="ecran=explorer&v=avant"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">E1, 360 px</figcaption><iframe data-q="ecran=explorer&v=E1"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">E2, 360 px</figcaption><iframe data-q="ecran=explorer&v=E2"></iframe></figure>
+</div>
+<div class="rang" style="margin-top:18px">
+  <figure class="ordi"><figcaption>Aujourd'hui, ordinateur</figcaption><iframe data-q="ecran=explorer&v=avant"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">E1, ordinateur</figcaption><iframe data-q="ecran=explorer&v=E1"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">E2, ordinateur</figcaption><iframe data-q="ecran=explorer&v=E2"></iframe></figure>
+</div>
+
 <script>
 const cadres = [...document.querySelectorAll("iframe")];
 function poser(theme) { for (const f of cadres) f.src = "cadre.html?" + f.dataset.q + "&theme=" + theme; }

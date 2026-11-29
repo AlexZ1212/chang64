@@ -41,6 +41,25 @@ html.B #solveMenu{grid-template-columns:repeat(2,1fr);gap:12px}
   html.A .solveCard .picto svg{width:40px;height:40px}
 }
 
+/* ===== Explorer (question du 29/11 au soir) ===== */
+/* E1 : comme Resoudre. Deux colonnes sur ordinateur, une sur telephone,
+   carre de 56 px, titre en Source Serif 19 px. */
+html.E1 .explore{grid-template-columns:repeat(2,1fr);gap:12px}
+html.E1 .explore a.avec-picto{align-items:flex-start;gap:14px;padding:16px;background-color:var(--slate);border-radius:var(--r-l);box-shadow:var(--e1)}
+html.E1 .explore a .picto{width:56px;height:56px}
+html.E1 .explore a .picto svg{width:40px;height:40px}
+html.E1 .explore a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+html.E1 .explore a .ex-t span{font-family:Archivo,system-ui,sans-serif;font-size:13.5px;line-height:1.5;margin-top:6px;letter-spacing:0}
+@media(max-width:760px){html.E1 .explore{grid-template-columns:1fr;gap:10px}}
+/* E2 : on garde les petites tuiles serrees, seuls le picto (48 px) et le
+   titre (Source Serif 16 px) changent. */
+html.E2 .explore a .picto{width:48px;height:48px}
+html.E2 .explore a .picto svg{width:34px;height:34px}
+html.E2 .explore a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:600;line-height:1.2}
+html.E2 .explore a .ex-t span{font-family:Archivo,system-ui,sans-serif;font-size:12.5px;margin-top:4px}
+/* A deux colonnes, 360 px ne suffit plus : une seule colonne sur telephone. */
+@media(max-width:620px){html.E2 .explore{grid-template-columns:1fr}}
+
 /* ===== Version alignee : Apprendre ===== */
 #apTestPicto{flex:none}
 html.apres #apPartiesPicto .picto,html.apres #apTestPicto .picto{width:56px;height:56px;border-radius:var(--r)}
@@ -58,7 +77,10 @@ if (v !== "avant") document.documentElement.classList.add("apres", v);
 const m = document.getElementById("contenu");
 m.innerHTML = ecran === "jouer" ? '<div id="pane-jouer">' + CARTES.jouer + "</div>"
   : ecran === "apprendre" ? CARTES.apprendre
+  : ecran === "explorer" ? CARTES.explorer
   : '<div id="pane-puzzles">' + CARTES.solve + "</div>";
+/* Pas d'animation d'arrivee du panneau (elle assombrit et decale la capture). */
+for (const e of m.querySelectorAll("[data-arrivee]")) { e.removeAttribute("data-arrivee"); e.className = e.className.replace(/\barrivee-\S+/g, ""); }
 /* Version alignee : « Revoir tes parties » prend le picto de « Tes parties »
    dans Analyser (meme fleche, dessinee plus grande dans son carre).
    D : en plus, la carte du test recoit un picto. */

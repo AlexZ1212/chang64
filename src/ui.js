@@ -3831,10 +3831,12 @@ $("btnNext").onclick=nextPuzzle;
    4 autres cartes du menu. */
 $("btnHintEx").onclick=hintPuzzle;
 /* btnSolve a fusionne avec btnHintEx : plus de bouton dedie. */
-/* Pose avant les anciennes enveloppes de loadPuzzle : le bouton appelait
-   l'exercice SANS elles (ni badges, ni duel, ni coach, ni lecons). Il garde
-   donc le coeur seul (aiguillage, lot 2 du 29/11). */
-$("btnRetry").onclick=exerciceCharger;
+/* « Recommencer l'exercice » recharge l'exercice comme la premiere fois, avec
+   tous les abonnes de « exercice:charge » (coach, lecons, duel, badges).
+   Jusqu'au 29/11, ce bouton pose avant les anciennes enveloppes les sautait :
+   un exercice « Tire de ta partie » perdait son titre, la ligne de lecon
+   restait. Corrige avec l'accord d'Alexandre (QCM du 29/11). */
+$("btnRetry").onclick=function(){return loadPuzzle();};
 $("btnCodeGen").onclick=showCode;
 $("btnCodeCopy").onclick=()=>{if(!$("codeOut").value)showCode();copyText($("codeOut").value);$("codeMsg").textContent=t("Code copied.");};
 $("btnCodeLoad").onclick=loadCode;

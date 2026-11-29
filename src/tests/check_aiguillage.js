@@ -168,9 +168,11 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
     const ecrit = ORDRE[p] || [];
     T("chaque abonne de « " + p + " » est en place, dans l'ordre ecrit", ecrit.join().endsWith(vus) && vus.split(",").length >= ecrit.length - (ecrit[0] === "lecons" ? 1 : 0), vus);
   }
-  /* Le bouton « Recommencer l'exercice » etait pose avant les anciennes
-     enveloppes de loadPuzzle : il appelle le coeur seul, comme avant. */
-  T("btnRetry appelle le coeur de loadPuzzle, sans ses abonnes (comme avant)", lire("$('btnRetry').onclick===exerciceCharger"));
+  /* Le bouton « Recommencer l'exercice » repasse par loadPuzzle et tous ses
+     abonnes (QCM du 29/11 : avant, pose avant les enveloppes, il les sautait). */
+  T("btnRetry recharge l'exercice par loadPuzzle, avec ses abonnes",
+    lire("(function(){const n=[];const v=AIG_COUCHES['exercice:charge'];AIG_COUCHES['exercice:charge']=[{nom:'espion',rang:-1,avant(){n.push('vu');},apres:null,enfin:null}].concat(v||[]);" +
+      "const c=exerciceCharger;let coeur=0;exerciceCharger=function(){coeur++;};try{$('btnRetry').onclick();}finally{exerciceCharger=c;AIG_COUCHES['exercice:charge']=v;}return n.length===1&&coeur===1;})()"));
 
   const blocsPage = [...d.querySelectorAll('[id^="pane-"]')].map(e => e.id);
   const blocsDeclares = noms.flatMap(n => ECRANS[n].blocs);

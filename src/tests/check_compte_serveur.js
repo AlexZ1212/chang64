@@ -17,9 +17,19 @@ const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko+
 
 const { fausseD1 } = require("../serveur_local.js");
 
+/* L'horloge du test part d'une heure fixe (2026-11-29) : midi en temps
+   universel, un mercredi. Avec l'heure reelle, le test echouait chaque nuit
+   entre 0 h 14 et 1 h a Paris : ses 46 premieres minutes d'avance
+   franchissaient minuit en temps universel, et les compteurs du jour
+   repartaient de zero au milieu de la limite d'essais. Elle avance ensuite
+   comme la vraie. CHECK_DEPART (une date ISO) deplace ce depart, pour
+   essayer une autre heure. */
 const VRAI_NOW = Date.now;
+const DEPART = process.env.CHECK_DEPART ? Date.parse(process.env.CHECK_DEPART) : Date.UTC(2026, 10, 25, 12, 0, 0);
+if (!Number.isFinite(DEPART)) throw new Error("CHECK_DEPART illisible : " + process.env.CHECK_DEPART);
+const LANCEMENT = VRAI_NOW();
 let decalage = 0;
-Date.now = () => VRAI_NOW() + decalage;
+Date.now = () => DEPART + (VRAI_NOW() - LANCEMENT) + decalage;
 const avancer = ms => { decalage += ms; };
 
 (async () => {

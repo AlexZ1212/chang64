@@ -68,8 +68,6 @@
  *                            statistiques apres
  *        libere:true         remet « busy » a faux en s'ouvrant
  *        sprint:true         y arriver n'arrete pas un sprint en cours
- *        laisseTourner, garde   bizarreries d'origine conservees a l'identique
- *                            (voir ui2.js et ui3.js) : a retirer, pas a imiter
  *
  * REGLES POUR LA SUITE.
  * - Ne plus jamais ecrire `x=function(){...av()...}` sur une fonction du

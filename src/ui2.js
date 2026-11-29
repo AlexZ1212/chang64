@@ -3122,16 +3122,15 @@ function applyEvalPref(){
    ========================================================== */
 /* Les ecrans hors du plateau (2026-11-28, registre des ecrans, aiguillage.js) :
    pages legales, preferences, Explorer, calendrier. Ils masquent le plateau
-   entier et ne touchent donc pas a ses blocs (ECRAN_GARDE_PAGE), ni a son
-   data-mode : body seul le recoit ("corps"), sans quoi l'en-tete resterait
-   compact hors partie. L'ancienne enveloppe arretait aussi le sprint au
-   changement d'ecran et redessinait les statistiques apres l'ouverture d'un
-   ecran du plateau : c'est dans ecranOuvrir et ecranPlateauFin (ui.js). */
-const ECRAN_GARDE_PAGE=["pane-play","pane-puzzles","pane-friend","pane-debut"];
-ecranDeclarer("legal",{blocs:["pane-legal"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){renderLegal();}});
-ecranDeclarer("prefs",{blocs:["pane-prefs"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){if(typeof renderPrefs==="function")renderPrefs();}});
-ecranDeclarer("explore",{onglets:["tab-explore"],blocs:["pane-explore"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){if(typeof renderExplore==="function")renderExplore();}});
-ecranDeclarer("calendar",{blocs:["pane-calendar"],habille:"corps",garde:ECRAN_GARDE_PAGE,ouvrir(){calFullOffset=0;if(typeof renderFullCalendar==="function")renderFullCalendar();}});
+   entier ; body seul recoit data-mode ("corps"), sans quoi l'en-tete
+   resterait compact hors partie, et #appLayout garde celui du dernier ecran
+   du plateau. L'ancienne enveloppe arretait aussi le sprint au changement
+   d'ecran et redessinait les statistiques apres l'ouverture d'un ecran du
+   plateau : c'est dans ecranOuvrir et ecranPlateauFin (ui.js). */
+ecranDeclarer("legal",{blocs:["pane-legal"],habille:"corps",ouvrir(){renderLegal();}});
+ecranDeclarer("prefs",{blocs:["pane-prefs"],habille:"corps",ouvrir(){if(typeof renderPrefs==="function")renderPrefs();}});
+ecranDeclarer("explore",{onglets:["tab-explore"],blocs:["pane-explore"],habille:"corps",ouvrir(){if(typeof renderExplore==="function")renderExplore();}});
+ecranDeclarer("calendar",{blocs:["pane-calendar"],habille:"corps",ouvrir(){calFullOffset=0;if(typeof renderFullCalendar==="function")renderFullCalendar();}});
 /* Chang Sprint se joue sur l'echiquier des exercices : on y bascule puis on
    lance le mode, plutot que de dupliquer la logique dans l'onglet Defis. */
 /* Le sprint se joue desormais sans quitter Defis : on y deplace le bloc de

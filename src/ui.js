@@ -3593,15 +3593,12 @@ function ecranOuvrir(m,opts){
   if(m!=="play"){const rb=$("readyBanner");if(rb)rb.classList.add("hide");}
   /* 1. L'ecran quitte range ses affaires. */
   if(de!==m&&ecranConnu(de)&&AIG_ECRANS[de].fermer)AIG_ECRANS[de].fermer(m);
-  /* 2. Ce qui tournait s'arrete : les coordonnees toujours, le sprint sauf
-     si l'on va sur son propre ecran. Il ne peut demarrer que depuis Defis :
-     comparer a l'ecran courant n'arrete le sprint que lors d'un vrai
-     changement d'ecran. laisseTourner : bizarrerie d'origine conservee,
-     voir les fiches d'Analyser (ui3.js). */
-  if(!f.laisseTourner){
-    if(coord)stopCoord();
-    if(rush&&m!==de&&!f.sprint)rushEnd(t("Stopped."));
-  }
+  /* 2. Ce qui tournait s'arrete, quel que soit l'ecran d'arrivee : les
+     coordonnees toujours, le sprint sauf si l'on va sur son propre ecran. Il
+     ne peut demarrer que depuis Defis : comparer a l'ecran courant n'arrete
+     le sprint que lors d'un vrai changement d'ecran. */
+  if(coord)stopCoord();
+  if(rush&&m!==de&&!f.sprint)rushEnd(t("Stopped."));
   /* 3. Menage du plateau commun (les cinq ecrans d'origine). */
   if(f.commun)ecranMenage(m);
   /* 4. La partie contre l'ordinateur est mise de cote. */
@@ -3647,8 +3644,7 @@ function ecranMontrer(f,m){
   $("appLayout").classList.toggle("hide",!f.plateau);
   for(const id of AIG_BLOCS){
     const b=$(id); if(!b)continue;
-    if(f.blocs.includes(id))b.classList.remove("hide");
-    else if(!(f.garde&&f.garde.includes(id)))b.classList.add("hide");
+    b.classList.toggle("hide",!f.blocs.includes(id));
   }
   /* Le CSS dimensionne l'echiquier et place la barre d'actions selon
      l'ecran (audit UX du 2026-10-24) : il lui faut savoir lequel. */

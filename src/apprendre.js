@@ -934,7 +934,7 @@ if (typeof ORDRE_ONGLETS !== "undefined") { ORDRE_ONGLETS.apprendre = 1.5; ORDRE
    passait par l'ecran Explorer, comme jouer.js ; il se declare maintenant
    comme les autres. L'onglet Apprendre reste allume pendant une lecon : c'est
    ecrit dans la fiche de « debut » (ui.js). */
-if ($("pane-apprendre")) ecranDeclarer("apprendre", { onglets: ["tab-apprendre"], blocs: ["pane-apprendre"], habille: "corps", garde: ECRAN_GARDE_PAGE, ouvrir(opts, d) {
+if ($("pane-apprendre")) ecranDeclarer("apprendre", { onglets: ["tab-apprendre"], blocs: ["pane-apprendre"], habille: "corps", ouvrir(opts, d) {
   const pa = $("pane-apprendre");
   apRendre();
   cheminPret(true).then(() => { fichesCharger().then(() => { if (mode === "apprendre") apRendre(); }); if (mode === "apprendre") apRendre(); });

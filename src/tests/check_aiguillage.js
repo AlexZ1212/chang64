@@ -192,15 +192,18 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
   T("ouvrir un ecran depuis l'accueil : son nom, ses onglets et pas d'autres, ses blocs et pas d'autres (14 ecrans)", !pb.length, pb.join(" ; "));
 
   /* Tous les passages : les onglets allumes sont toujours ceux de la fiche,
-     et aucun bloc d'un autre ecran n'est montre, sauf ceux que la fiche
-     d'arrivee dit garder (bizarreries d'origine, voir ui2.js et ui3.js). */
+     et aucun bloc d'un autre ecran n'est montre, sans exception. L'ancien
+     programme laissait les Preferences sous l'ecran du sprint et le panneau
+     d'une lecon sous l'editeur, le sprint ou l'exploration (corrige le
+     2026-11-29, accord d'Alexandre) : sans accueil entre les deux, ces
+     passages-la sont rejoues ici. */
   pb = [];
   for (const a of attendus) for (const b of attendus) {
     w.setMode("home"); w.setMode(a); w.setMode(b);
     const f = ECRANS[b];
     if (lire("mode") !== b) pb.push(a + ">" + b + " : mode");
     if (allumes().sort().join() !== f.onglets.slice().sort().join()) pb.push(a + ">" + b + " : onglets " + allumes().join("+"));
-    const autres = blocsDeclares.filter(x => !f.blocs.includes(x) && !cache(x) && !(f.garde || []).includes(x));
+    const autres = blocsDeclares.filter(x => !f.blocs.includes(x) && !cache(x));
     if (autres.length) pb.push(a + ">" + b + " : blocs en trop " + autres.join("+"));
     for (const x of f.blocs) if (cache(x)) pb.push(a + ">" + b + " : " + x + " masque");
   }
@@ -208,6 +211,42 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
   w.setMode("home"); w.setMode("pas-un-ecran");
   T("un nom inconnu s'ouvre comme avant : sans bloc ni onglet, sur le plateau", lire("mode") === "pas-un-ecran" && !allumes().length && !cache("appLayout") && blocsDeclares.every(cache), lire("mode") + " " + allumes().join());
   T("le registre n'a pas retenu le nom inconnu", !lire('ecranConnu("pas-un-ecran")'));
+  w.setMode("home");
+  T("aucune fiche ne porte plus d'exception (garde, laisseTourner)", noms.every(n => !("garde" in ECRANS[n]) && !("laisseTourner" in ECRANS[n])), noms.filter(n => "garde" in ECRANS[n] || "laisseTourner" in ECRANS[n]).join(", "));
+  /* Trois ecrans de suite, sans repasser par l'accueil : le bloc d'un ecran
+     du plateau ne doit pas reparaitre apres un detour par une page. */
+  pb = [];
+  for (const [a, b, c] of [["debut", "explore", "edit"], ["debut", "prefs", "train"], ["debut", "jouer", "analyse"], ["puzzles", "prefs", "train"], ["train", "prefs", "train"], ["debut", "edit", "analyse"]]) {
+    w.setMode("home"); w.setMode(a); w.setMode(b); w.setMode(c);
+    const autres = blocsDeclares.filter(x => !ECRANS[c].blocs.includes(x) && !cache(x));
+    if (autres.length) pb.push(a + ">" + b + ">" + c + " : " + autres.join("+"));
+  }
+  T("un detour par une page ne laisse aucun bloc en trop (lecon, preferences)", !pb.length, pb.join(" ; "));
+
+  console.log("\n--- Arriver sur Analyser range ce qui trainait (defauts d'origine corriges le 2026-11-29) ---");
+  const fin = d.getElementById("resultBanner");
+  for (const ecran of ["edit", "analyse"]) {
+    w.setMode("home"); w.setMode("play");
+    fin.classList.remove("hide");
+    w.setMode(ecran);
+    T("« " + ecran + " » : le bandeau de fin de la partie d'avant est masque", fin.classList.contains("hide"));
+  }
+  /* Un sprint, puis une seance de coordonnees, simules par leur etat seul. */
+  w.setMode("home"); w.setMode("train");
+  lire('rush={timer:0,score:3,history:[]};document.body.classList.add("rush-on");1');
+  w.setMode("edit");
+  T("Analyser arrete un sprint en cours, comme les autres onglets", lire("rush===null") && !d.body.classList.contains("rush-on") && lire("mode") === "edit", String(lire("rush")));
+  T("le bandeau « Sprint termine » ne reste pas sur l'editeur", fin.classList.contains("hide"));
+  w.setMode("home"); w.setMode("train");
+  lire("coord={timer:0,score:2};1");
+  w.setMode("analyse");
+  T("l'exploration arrete une seance de coordonnees en cours", lire("coord===null") && lire("mode") === "analyse", String(lire("coord")));
+  T("le bandeau de fin des coordonnees ne reste pas sur l'exploration", fin.classList.contains("hide"));
+  w.setMode("home"); w.setMode("train");
+  lire('rush={timer:0,score:1,history:[]};1');
+  w.setMode("train");
+  T("revenir sur l'ecran du sprint ne l'arrete pas", lire("rush!==null"));
+  lire("rush=null;1");
   w.setMode("home");
 
   console.log("\n--- Jouer et Apprendre n'empruntent plus Explorer ---");

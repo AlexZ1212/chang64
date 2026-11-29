@@ -61,9 +61,8 @@ function jouerRendre() {
    passait par l'ecran Explorer pour tout masquer, puis rallumait son onglet a
    la main ; il se declare maintenant comme les autres. L'onglet Jouer reste
    allume sur les ecrans « play » et « friend » : c'est ecrit dans leurs
-   fiches (ui.js). Comme les autres pages hors plateau, il ne touche pas aux
-   blocs du plateau (ECRAN_GARDE_PAGE, ui2.js). */
-if ($("pane-jouer")) ecranDeclarer("jouer", { onglets: ["tab-jouer"], blocs: ["pane-jouer"], habille: "corps", garde: ECRAN_GARDE_PAGE, ouvrir() { jouerRendre(); } });
+   fiches (ui.js). */
+if ($("pane-jouer")) ecranDeclarer("jouer", { onglets: ["tab-jouer"], blocs: ["pane-jouer"], habille: "corps", ouvrir() { jouerRendre(); } });
 
 if ($("tab-jouer")) {
   $("tab-jouer").onclick = () => {

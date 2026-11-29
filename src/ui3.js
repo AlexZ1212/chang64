@@ -953,11 +953,9 @@ let trainView="sprint";
    donc rester actif tant que mode==="train", pas seulement quand
    m==="puzzles" a la lettre. */
 /* sprint : y arriver n'arrete pas un sprint en cours (ecranOuvrir, ui.js).
-   Bizarreries d'origine conservees telles quelles a cette etape :
-   - habille "non" : ni body ni #appLayout ne recoivent data-mode, l'ecran
-     garde la mise en page de celui d'ou l'on vient (Resoudre, en pratique) ;
-   - garde : les blocs des lecons et des preferences ne sont pas masques. */
-ecranDeclarer("train",{onglets:["tab-puzzles"],blocs:["pane-train"],plateau:true,habille:"non",sprint:true,garde:["pane-debut","pane-prefs"],ouvrir(){
+   habille "non" : ni body ni #appLayout ne recoivent data-mode, l'ecran
+   garde la mise en page de celui d'ou l'on vient (Resoudre, en pratique). */
+ecranDeclarer("train",{onglets:["tab-puzzles"],blocs:["pane-train"],plateau:true,habille:"non",sprint:true,ouvrir(){
   /* Un seul des deux lanceurs visible a la fois : Sprint et Coordonnees
      sont deux cartes distinctes du menu desormais (2026-09-03), plus
      une paire toujours affichee ensemble comme du temps de l'onglet
@@ -1704,13 +1702,13 @@ if($("editPlay"))$("editPlay").onclick=()=>{
    Resoudre ou de Jouer, selon d'ou l'on venait).
    fermer : la position composee est gardee pour le retour, sauf vers
    l'exploration, qui la fige elle-meme (ouvrirExploration).
-   Bizarreries d'origine conservees telles quelles a cette etape :
-   - laisseTourner : arriver ici (ou dans l'exploration) n'arrete ni une
-     seance de coordonnees ni un sprint en cours ;
-   - garde : le bloc des lecons n'est pas masque. */
-ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plateau:true,libere:true,laisseTourner:true,garde:["pane-debut"],
+   Le bandeau de fin (partie finie, sprint ou coordonnees arretes par
+   l'arrivee ici) est masque : il restait pose sur l'editeur (corrige le
+   2026-11-29, accord d'Alexandre). */
+ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plateau:true,libere:true,
   fermer(vers){if(vers!=="analyse"&&game){editGame=game;editGameTurn=editTurnVal;}},
   ouvrir(){
+    { const rb=$("resultBanner"); if(rb)rb.classList.add("hide"); }
   /* Meme garde-fou que pour Train (voir plus haut) : sans lui, arriver
      ici depuis l'ecran de reglages de Jouer (plateau cache tant que la
      partie n'a pas demarre) laissait l'editeur sans echiquier du tout. */
@@ -1870,10 +1868,11 @@ if($("analyseBack"))$("analyseBack").onclick=()=>setMode("edit");
 
 
 /* L'exploration libre (2026-11-28, registre des ecrans, aiguillage.js).
-   L'onglet Analyser reste allume. Memes bizarreries conservees que l'editeur
-   (laisseTourner, garde), et pas de data-mode (habille "non") : la mise en
-   page reste celle de l'editeur, d'ou l'on vient. */
-ecranDeclarer("analyse",{onglets:["tab-edit"],blocs:["pane-analyse"],plateau:true,habille:"non",libere:true,laisseTourner:true,garde:["pane-debut"],ouvrir(){
+   L'onglet Analyser reste allume. Pas de data-mode (habille "non") : la mise
+   en page reste celle de l'editeur, d'ou l'on vient. Le bandeau de fin est
+   masque, comme dans l'editeur. */
+ecranDeclarer("analyse",{onglets:["tab-edit"],blocs:["pane-analyse"],plateau:true,habille:"non",libere:true,ouvrir(){
+  { const rb=$("resultBanner"); if(rb)rb.classList.add("hide"); }
   /* Meme garde-fou que pour Train/Analyse-editeur (voir plus haut). */
   { const bw=document.querySelector(".board-wrap"); if(bw)bw.classList.remove("hide"); }
   if(typeof majLayoutSolo==="function")majLayoutSolo();

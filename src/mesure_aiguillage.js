@@ -97,7 +97,7 @@ const preparer = (T0, anim) => `(function(){
   const anime=Element.prototype.animate;
   if(anime)Element.prototype.animate=function(k,o){const p=typeof o==="number"?{duration:1}:Object.assign({},o,{duration:1,delay:0});return anime.call(this,k,p);};
   document.addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");s.id="__fige";
-    s.textContent="*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important;caret-color:transparent!important}";document.head.appendChild(s);});
+    s.textContent="*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important;caret-color:transparent!important}#footDate{visibility:hidden!important}";document.head.appendChild(s);});
   let vol=0;const vraiFetch=window.fetch.bind(window);
   const fin=()=>{vraiST(()=>{vol--;},0);};
   /* Une requete est « en vol » jusqu'a la lecture de sa reponse (json, text) :
@@ -159,6 +159,14 @@ const RELEVE = complet => `(function(){
      d'arrivee. Il n'est plus touche. On ne compare donc ce bloc que
      lorsqu'il est a l'ecran. */
   {const pe=c.querySelector("#pane-explore");if(pe&&pe.classList.contains("hide")){pe.classList.remove("arrivee","arrivee-d","arrivee-g");pe.removeAttribute("data-arrivee");pe.textContent="";}}
+  /* ECART CONNU depuis les corrections du 2026-11-29, sans effet a l'ecran.
+     Un ecran hors du plateau masque maintenant aussi les blocs du plateau,
+     deja invisibles puisque le plateau entier est masque. On ne compare donc
+     pas la classe « hide » de ces blocs tant que le plateau l'est. */
+  {const al=c.querySelector("#appLayout");if(al&&al.classList.contains("hide"))for(const b of al.querySelectorAll('[id^="pane-"],#editIntro'))b.classList.remove("hide");}
+  /* La date de mise a jour du pied de page est celle de la construction :
+     elle change si le site d'apres est construit un autre jour que celui d'avant. */
+  {const fd=c.querySelector("#footDate");if(fd){fd.textContent="";fd.removeAttribute("data-modifiee");}}
   /* Attributs ranges par nom : leur ordre dans la page depend de l'ordre ou
      ils ont ete poses, pas de ce qu'on voit. */
   const ser=n=>{if(n.nodeType===3)return n.data;if(n.nodeType!==1)return "";
@@ -175,7 +183,6 @@ const RELEVE = complet => `(function(){
   const st={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);st[k]=localStorage.getItem(k);}}catch(e){}
   o.stockage=JSON.stringify(Object.keys(st).sort().map(k=>[k,st[k]]));
   o.erreurs=A.erreurs.join(" | ");
-  o.minuteurs=[...A.file.values()].length+"";
   /* Meme raison : la position gardee pour le bouton Retour. */
   for(const k of ["JSON.stringify(navDepuis)","histo"])o[k]=o[k].replace(/"y":[0-9.]+/g,'"y":0');
   window.__aigDernier=o;

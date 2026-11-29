@@ -11,7 +11,8 @@
  * - le nombre « a toi » sur l'onglet Jouer, sur la ligne « Parties en cours »
  *   du menu, et sur l'icone de l'application installee quand le navigateur le
  *   permet (il ne vaut alors que pour la derniere visite).
- * Il n'y a pas de notification : la liste est lue quand le site est ouvert
+ * Les notifications (2026-11-28) vivent a part, dans notifs.js : ici, la
+ * liste est lue quand le site est ouvert
  * (a l'arrivee, au retour sur l'onglet, puis toutes les 30 secondes, dans la
  * meme requete que les invitations du direct : directGuetter).
  *
@@ -51,6 +52,7 @@ async function corrActualiser() {
   if (!(typeof estMembre === "function" && estMembre())) { corrRecu([]); return; }
   const n = await directNouvelles();
   if (n.ok) corrRecu(n.corr);
+  if (n.ok && typeof notifsCle === "function") notifsCle(n.push);
 }
 function corrBientot() {
   clearTimeout(corrMinuteur);
@@ -160,6 +162,8 @@ function corrRendre() {
   const rang = x => (x.s === "jeu" && x.atoi ? 0 : x.s === "invite" ? 1 : x.s === "fin" ? 2 : x.s === "jeu" ? 3 : 4);
   for (const x of corrParties.slice().sort((a, b) => rang(a) - rang(b) || a.ech - b.ech)) boite.appendChild(corrLigne(x));
   if (lien) boite.appendChild(corrLigneLien());
+  /* L'interrupteur des notifications, sous la liste (notifs.js). */
+  if (typeof notifsRendre === "function") notifsRendre();
 }
 async function corrAction(quoi, id) {
   corrMessage = "";

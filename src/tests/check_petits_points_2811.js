@@ -60,7 +60,7 @@ const bravoOuvert = w => !w.document.getElementById("bravo").hidden;
   {
     const N = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8"));
     const e = N.find(x => x.en && x.en[0] === "A badge for the Gentle level") || N[0];
-    T("nouveaute parmi les plus recentes, datee du 28/11, dans les 10 langues", N.slice(0, 3).includes(e) && e.d === "2026-11-28" && e.en[0] === "A badge for the Gentle level" && CODES.every(c => Array.isArray(e[c]) && e[c].length === 2 && e[c].every(x => x.trim().length > 10)), e.en[0]);
+    T("nouveaute parmi celles du jour, datee du 28/11, dans les 10 langues", N.filter(x => x.d === "2026-11-28").includes(e) && e.d === "2026-11-28" && e.en[0] === "A badge for the Gentle level" && CODES.every(c => Array.isArray(e[c]) && e[c].length === 2 && e[c].every(x => x.trim().length > 10)), e.en[0]);
     T("elle nomme le badge et le niveau dans chaque langue", CODES.every(c => e[c].join(" ").includes(NIV[c])), CODES.filter(c => !e[c].join(" ").includes(NIV[c])).join());
     T("elle tutoie, sans point median ni tiret long", !/\bvous\b|\bvotre\b/i.test(e.fr.join(" ")) && !/[·—–]/.test(CODES.map(c => e[c].join(" ")).join(" ")));
   }

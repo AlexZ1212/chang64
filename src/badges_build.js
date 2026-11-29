@@ -62,6 +62,8 @@ function morceaux() {
     ["direct_ecran", fs.readFileSync(path.join(__dirname, "direct_ecran.js"), "utf8")],
     /* Parties par correspondance (2026-11-21) : la liste et la pastille. */
     ["corr", fs.readFileSync(path.join(__dirname, "corr.js"), "utf8")],
+    /* Notifications de la correspondance (2026-11-28) : l'interrupteur et la carte. */
+    ["notifs", fs.readFileSync(path.join(__dirname, "notifs.js"), "utf8")],
     /* Coups prepares a l'avance et fleches au clic droit (2026-11-21). */
     ["premove", fs.readFileSync(path.join(__dirname, "premove.js"), "utf8")],
     /* Badges des parties entre membres et des nouvelles fonctions (2026-11-22). */

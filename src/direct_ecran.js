@@ -293,6 +293,8 @@ function directRecu(e) {
   const neuve = !directE || directE.n !== e.n, debutee = directE && directE.phase === "attente" && e.phase !== "attente";
   directSons(directE, e);
   directE = e; directCoupe = false; directAttenteCoup = false;
+  /* Notifications (notifs.js) : la carte « Veux-tu etre prevenu ? » suit l'etat. */
+  if (typeof notifsPartie === "function") setTimeout(() => notifsPartie(e), 0);
   directJeu = new Game(); directSan = [];
   for (const c of e.coups) {
     const m = directJeu.moveFromUci ? directJeu.moveFromUci(c) : directJeu.moves().find(x => directJeu.uci(x) === c);
@@ -482,6 +484,7 @@ function directQuitter(silence) {
   if (directF) directF.fermer();
   const etait = !!directId;
   directF = null; directE = null; directId = ""; directJeu = null; directSan = [];
+  if (typeof notifsCarte === "function") notifsCarte();
   if (DIRECT_LIEN.test(location.hash)) { try { window.history.replaceState(null, "", location.pathname + location.search); } catch (x) {} }
   if (!etait || silence) return;
   directMessage = "";
@@ -579,6 +582,7 @@ async function directGuetter() {
   directGuet = Date.now();
   const nouvelles = await directNouvelles(), liste = nouvelles.liste;
   if (nouvelles.ok && typeof corrRecu === "function") corrRecu(nouvelles.corr);
+  if (nouvelles.ok && typeof notifsCle === "function") notifsCle(nouvelles.push);
   if (occupe()) return;
   const inv = liste.find(x => x && !directDeclinees[x.id] && /^[a-z2-9]{12}$/.test(x.id));
   if (!inv || (directId && !(directE && directE.phase === "fin")) || (typeof duelOccupe === "function" && duelOccupe())) return;

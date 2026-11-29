@@ -1,0 +1,390 @@
+/* chang64 - notifications de la correspondance, cote serveur (2026-11-28)
+ *
+ * Copyright (C) 2026 AlexZ1212 - GNU GPL v3 ou ulterieure, voir /LICENSE
+ *
+ * Previent un membre quand c'est a lui de jouer dans une partie par
+ * correspondance, lui rappelle un delai qui va tomber, lui annonce une
+ * invitation et la fin d'une partie. Web Push standard : le navigateur du
+ * membre donne une adresse chez son service de notification (Google, Apple,
+ * Mozilla, Microsoft) et deux cles ; le message part chiffre pour ces cles
+ * (RFC 8291, aes128gcm), signe par les cles VAPID du site (RFC 8292). Le
+ * service de notification ne peut pas le lire. Tout se fait avec Web Crypto,
+ * sans dependance.
+ *
+ * Decisions d'Alexandre (QCM du 28/11) :
+ * - texte avec le pseudo de l'adversaire ;
+ * - rappel quand il reste 24 h (parties a 3 et 7 jours par coup) ou 6 h
+ *   (1 jour par coup), une seule fois par coup ;
+ * - silence de 22 h a 8 h, a l'heure de l'appareil : ce qui arrive la nuit
+ *   attend 8 h, et un rappel qui tomberait la nuit part la veille a 21 h ;
+ * - on previent aussi pour une invitation recue et pour la fin d'une partie.
+ *
+ * Rien n'est note pour savoir ce qui a deja ete envoye. Ce qui arrive le jour
+ * part tout de suite (prevenir). Ce qui doit attendre se deduit de l'annuaire
+ * des parties : l'heure du coup, de l'invitation ou de la fin s'y lit, et le
+ * balayage de chaque heure envoie ce dont le moment tombe entre son passage
+ * precedent et celui-ci (rattraper). Aucune ecriture, et pas de doublon tant
+ * que le balayage note l'heure de son passage (table balayages).
+ *
+ * Sans les cles VAPID (secrets VAPID_PUBLIQUE et VAPID_PRIVEE) ou sans la
+ * table abonnements, rien ne part et rien n'echoue : la page ne propose
+ * meme pas l'interrupteur (voir pret et cleSiPret).
+ */
+const enc = new TextEncoder();
+const H = 3600e3, JOUR = 864e5;
+const NUIT_DEBUT = 22 * 60, NUIT_FIN = 8 * 60;   /* minutes, heure de l'appareil */
+const SOIR = 21 * 60;                            /* le rappel d'avant la nuit */
+const CORR_GARDE = 14 * JOUR;                    /* comme index.js */
+const DELAIS = { 6: JOUR, 7: 3 * JOUR, 8: 7 * JOUR };
+const APPAREILS_MAX = 5;                         /* par membre */
+const ENVOIS_PAR_BALAYAGE = 30;                  /* requetes sortantes permises par passage */
+export const LANGUES = ["en", "fr", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
+
+/* ---------- Outils ---------- */
+export function b64u(octets) {
+  let s = "";
+  for (const o of new Uint8Array(octets)) s += String.fromCharCode(o);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+export function b64uLire(s) {
+  if (typeof s !== "string" || !/^[A-Za-z0-9_-]+$/.test(s) || s.length % 4 === 1) return null;
+  try {
+    const b = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+    const o = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i);
+    return o;
+  } catch (e) { return null; }
+}
+function coller(...morceaux) {
+  const o = new Uint8Array(morceaux.reduce((n, m) => n + m.length, 0));
+  let i = 0;
+  for (const m of morceaux) { o.set(m, i); i += m.length; }
+  return o;
+}
+const propre = v => (typeof v === "string" ? v.trim() : "");
+
+/* ---------- Chiffrement (RFC 8291, aes128gcm) ---------- */
+async function hkdf(sel, cle, info, octets) {
+  const k = await crypto.subtle.importKey("raw", cle, "HKDF", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt: sel, info }, k, octets * 8));
+}
+function clesValides(p256dh, auth) {
+  const pub = b64uLire(p256dh), secret = b64uLire(auth);
+  return pub && pub.length === 65 && pub[0] === 4 && secret && secret.length === 16 ? { pub, secret } : null;
+}
+/* Rend le corps de la requete : sel (16), taille d'enregistrement (4),
+   longueur de la cle (1), cle publique d'un jour (65), puis le message
+   chiffre. Une cle neuve et un sel neuf a chaque message. */
+export async function chiffrer(p256dh, auth, clair) {
+  const k = clesValides(p256dh, auth);
+  if (!k) throw new Error("abonnement");
+  const appareil = await crypto.subtle.importKey("raw", k.pub, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const paire = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const publique = new Uint8Array(await crypto.subtle.exportKey("raw", paire.publicKey));
+  const partage = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: appareil }, paire.privateKey, 256));
+  const ikm = await hkdf(k.secret, partage, coller(enc.encode("WebPush: info\0"), k.pub, publique), 32);
+  const sel = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(sel, ikm, enc.encode("Content-Encoding: aes128gcm\0"), 16);
+  const nonce = await hkdf(sel, ikm, enc.encode("Content-Encoding: nonce\0"), 12);
+  const cle = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  /* 2 = dernier enregistrement (il n'y en a qu'un). */
+  const chiffre = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce, tagLength: 128 }, cle, coller(clair, new Uint8Array([2]))));
+  const entete = new Uint8Array(21);
+  entete.set(sel);
+  new DataView(entete.buffer).setUint32(16, 4096);
+  entete[20] = publique.length;
+  return coller(entete, publique, chiffre);
+}
+
+/* ---------- Signature du site (VAPID, RFC 8292) ---------- */
+/* Vrai si les deux cles sont posees et ont la bonne forme. */
+export function pret(env) {
+  if (!env) return false;
+  const pub = b64uLire(propre(env.VAPID_PUBLIQUE)), d = b64uLire(propre(env.VAPID_PRIVEE));
+  return !!(pub && pub.length === 65 && pub[0] === 4 && d && d.length === 32);
+}
+/* Un jeton par service de notification, valable 12 heures, refait une heure
+   avant sa fin : une signature par service et par demi-journee, pas par envoi. */
+const jetons = new Map();
+async function vapid(env, audience, now) {
+  const pub = propre(env.VAPID_PUBLIQUE), memo = jetons.get(audience);
+  if (memo && memo.pour === pub && memo.exp > now + H) return memo.t;
+  const p = b64uLire(pub);
+  const cle = await crypto.subtle.importKey("jwk",
+    { kty: "EC", crv: "P-256", d: propre(env.VAPID_PRIVEE), x: b64u(p.subarray(1, 33)), y: b64u(p.subarray(33)), ext: true },
+    { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const exp = now + 12 * H;
+  const corps = b64u(enc.encode(JSON.stringify({ typ: "JWT", alg: "ES256" }))) + "." +
+    b64u(enc.encode(JSON.stringify({ aud: audience, exp: Math.floor(exp / 1000), sub: propre(env.VAPID_CONTACT) || "mailto:contact@chang64.com" })));
+  const signature = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, cle, enc.encode(corps));
+  const t = "vapid t=" + corps + "." + b64u(signature) + ", k=" + pub;
+  if (jetons.size > 20) jetons.clear();
+  jetons.set(audience, { t, exp, pour: pub });
+  return t;
+}
+
+/* ---------- Envoi ---------- */
+/* Le serveur n'ecrit qu'aux services de notification des navigateurs : une
+   adresse donnee par une page ne peut pas le faire appeler n'importe ou. */
+const HOTES = [/^fcm\.googleapis\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)notify\.windows\.com$/];
+export function adresseAcceptee(adresse) {
+  if (typeof adresse !== "string" || adresse.length > 1000) return false;
+  let u;
+  try { u = new URL(adresse); } catch (e) { return false; }
+  return u.protocol === "https:" && !u.username && !u.password && (u.port === "" || u.port === "443") && HOTES.some(h => h.test(u.hostname));
+}
+/* Rend "ok", "parti" (l'abonnement n'existe plus : a retirer) ou "echec". */
+export async function envoyer(env, a, message, o) {
+  o = o || {};
+  if (!adresseAcceptee(a.endpoint) || !clesValides(a.p256dh, a.auth)) return "parti";
+  try {
+    const now = o.now || Date.now();
+    const corps = await chiffrer(a.p256dh, a.auth, enc.encode(JSON.stringify(message)));
+    const entetes = {
+      Authorization: await vapid(env, new URL(a.endpoint).origin, now),
+      "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
+      TTL: String(Math.max(60, Math.round(o.ttl || 86400))), Urgency: o.urgence || "normal"
+    };
+    if (o.sujet && /^[A-Za-z0-9_-]{1,32}$/.test(o.sujet)) entetes.Topic = o.sujet;
+    const init = { method: "POST", headers: entetes, body: corps };
+    try { init.signal = AbortSignal.timeout(8000); } catch (e) {}
+    const r = await (env.NOTIFS_ENVOI || fetch)(a.endpoint, init);
+    if (r.status === 404 || r.status === 410) return "parti";
+    return r.status >= 200 && r.status < 300 ? "ok" : "echec";
+  } catch (e) { return "echec"; }
+}
+
+/* ---------- Textes ---------- */
+/* Six avis : tour (l'adversaire a joue), debut (il a rejoint la partie),
+   attend (le meme, dit le matin apres une nuit), rappel, invite, fin.
+   j : le delai de la partie, 1, 3 ou 7 jours. {adv} : le pseudo de l'autre. */
+const TEXTES = {
+  en: { j: ["1 day", "3 days", "7 days"], atoi: "Your move",
+    tour: "{adv} has moved. You have {j} to reply.", debut: "{adv} has joined the game. You have {j} to move.",
+    attend: "Your game against {adv} is waiting for you.", rappel: "{h} h left",
+    invite: ["{adv} invites you", "A correspondence game, {j} per move."],
+    fin: ["Game over", "Your game against {adv} has ended. Come and see the result."] },
+  fr: { j: ["1 jour", "3 jours", "7 jours"], atoi: "À toi de jouer",
+    tour: "{adv} a joué. Tu as {j} pour répondre.", debut: "{adv} a rejoint la partie. Tu as {j} pour jouer.",
+    attend: "Ta partie contre {adv} t'attend.", rappel: "Plus que {h} h",
+    invite: ["{adv} t'invite", "Une partie par correspondance, {j} par coup."],
+    fin: ["Partie terminée", "Ta partie contre {adv} est finie. Viens voir le résultat."] },
+  es: { j: ["1 día", "3 días", "7 días"], atoi: "Te toca",
+    tour: "{adv} ha jugado. Tienes {j} para responder.", debut: "{adv} se ha unido a la partida. Tienes {j} para jugar.",
+    attend: "Tu partida contra {adv} te espera.", rappel: "Te quedan {h} h",
+    invite: ["{adv} te invita", "Una partida por correspondencia, {j} por jugada."],
+    fin: ["Partida terminada", "Tu partida contra {adv} ha terminado. Ven a ver el resultado."] },
+  pt: { j: ["1 dia", "3 dias", "7 dias"], atoi: "Sua vez",
+    tour: "{adv} jogou. Você tem {j} para responder.", debut: "{adv} entrou na partida. Você tem {j} para jogar.",
+    attend: "Sua partida contra {adv} está esperando por você.", rappel: "Faltam {h} h",
+    invite: ["{adv} convida você", "Uma partida por correspondência, {j} por lance."],
+    fin: ["Partida encerrada", "Sua partida contra {adv} terminou. Venha ver o resultado."] },
+  de: { j: ["1 Tag", "3 Tage", "7 Tage"], atoi: "Du bist am Zug",
+    tour: "{adv} hat gezogen. Du hast {j} Zeit für deine Antwort.", debut: "{adv} ist der Partie beigetreten. Du hast {j} Zeit für deinen Zug.",
+    attend: "Deine Partie gegen {adv} wartet auf dich.", rappel: "Noch {h} Std.",
+    invite: ["{adv} lädt dich ein", "Eine Fernpartie, {j} pro Zug."],
+    fin: ["Partie beendet", "Deine Partie gegen {adv} ist zu Ende. Sieh dir das Ergebnis an."] },
+  ru: { j: ["1 день", "3 дня", "7 дней"], atoi: "Твой ход",
+    tour: "{adv} сделал ход. У тебя {j} на ответ.", debut: "{adv} в игре. У тебя {j} на ход.",
+    attend: "Партия против {adv} ждёт тебя.", rappel: "Осталось {h} ч",
+    invite: ["{adv} приглашает тебя", "Партия по переписке, {j} на ход."],
+    fin: ["Партия окончена", "Партия против {adv} закончилась. Посмотри результат."] },
+  it: { j: ["1 giorno", "3 giorni", "7 giorni"], atoi: "Tocca a te",
+    tour: "{adv} ha mosso. Hai {j} per rispondere.", debut: "{adv} è entrato nella partita. Hai {j} per muovere.",
+    attend: "La tua partita contro {adv} ti aspetta.", rappel: "Mancano {h} h",
+    invite: ["{adv} ti invita", "Una partita per corrispondenza, {j} per mossa."],
+    fin: ["Partita finita", "La tua partita contro {adv} è finita. Vieni a vedere il risultato."] },
+  tr: { j: ["1 gün", "3 gün", "7 gün"], atoi: "Sıra sende",
+    tour: "{adv} hamlesini yaptı. Cevap vermek için {j} süren var.", debut: "{adv} oyuna katıldı. Hamle yapmak için {j} süren var.",
+    attend: "{adv} ile oyunun seni bekliyor.", rappel: "{h} saat kaldı",
+    invite: ["{adv} seni davet ediyor", "Yazışmalı bir oyun, hamle başına {j}."],
+    fin: ["Oyun bitti", "{adv} ile oyunun sona erdi. Gel, sonuca bak."] },
+  pl: { j: ["1 dzień", "3 dni", "7 dni"], atoi: "Twój ruch",
+    tour: "{adv} wykonał ruch. Masz {j} na odpowiedź.", debut: "{adv} dołączył do partii. Masz {j} na ruch.",
+    attend: "Twoja partia przeciwko {adv} czeka na ciebie.", rappel: "Zostało {h} godz.",
+    invite: ["{adv} cię zaprasza", "Partia korespondencyjna, {j} na ruch."],
+    fin: ["Partia zakończona", "Twoja partia przeciwko {adv} dobiegła końca. Zobacz wynik."] },
+  id: { j: ["1 hari", "3 hari", "7 hari"], atoi: "Giliranmu",
+    tour: "{adv} sudah melangkah. Kamu punya {j} untuk membalas.", debut: "{adv} sudah bergabung. Kamu punya {j} untuk melangkah.",
+    attend: "Permainanmu melawan {adv} menunggumu.", rappel: "Tinggal {h} jam",
+    invite: ["{adv} mengundangmu", "Permainan korespondensi, {j} per langkah."],
+    fin: ["Permainan selesai", "Permainanmu melawan {adv} sudah selesai. Yuk, lihat hasilnya."] }
+};
+/* Le titre et le corps d'un avis. d : { adv, cad, h? }. */
+export function composer(langue, genre, d) {
+  const T = TEXTES[langue] || TEXTES.en;
+  const j = T.j[d.cad === 6 ? 0 : d.cad === 7 ? 1 : 2];
+  /* Un pseudo ne contient ni accolade ni saut de ligne ; on borne quand meme. */
+  const adv = String(d.adv || "").slice(0, 24) || "?";
+  const mettre = s => s.replace("{adv}", adv).replace("{j}", j).replace("{h}", String(d.h || 0));
+  if (genre === "invite" || genre === "fin") return { t: mettre(T[genre][0]), c: mettre(T[genre][1]) };
+  if (genre === "rappel") return { t: mettre(T.rappel), c: mettre(T.attend) };
+  return { t: T.atoi, c: mettre(T[genre] || T.attend) };
+}
+
+/* ---------- La nuit ---------- */
+/* Minutes ecoulees depuis minuit, a l'heure de l'appareil (fuseau : minutes a
+   ajouter a l'heure universelle). */
+function minutes(t, fuseau) { return (((Math.floor(t / 60000) + fuseau) % 1440) + 1440) % 1440; }
+export function nuit(t, fuseau) { const m = minutes(t, fuseau); return m >= NUIT_DEBUT || m < NUIT_FIN; }
+/* Le prochain 8 h du matin de l'appareil apres t. */
+export function reveil(t, fuseau) {
+  const m = minutes(t, fuseau), minuit = Math.floor(t / 60000) * 60000 - m * 60000;
+  return minuit + (m < NUIT_FIN ? NUIT_FIN : 1440 + NUIT_FIN) * 60000;
+}
+/* Le moment du rappel d'un coup : quand il reste 24 h (6 h pour un jour par
+   coup) ; si c'est la nuit, a 21 h le soir d'avant. */
+export function momentRappel(echeance, cad, fuseau) {
+  const base = echeance - (cad === 6 ? 6 * H : 24 * H);
+  if (!nuit(base, fuseau)) return base;
+  const m = minutes(base, fuseau), minuit = Math.floor(base / 60000) * 60000 - m * 60000;
+  return minuit + (m >= NUIT_DEBUT ? SOIR : SOIR - 1440) * 60000;
+}
+
+/* ---------- Les abonnements ---------- */
+/* La table existe-t-elle ? Une fois vue, on n'y revient plus ; sinon on
+   regarde de nouveau au bout de dix minutes (elle est creee a la main). */
+let tableVue = false, tableRegardee = 0;
+async function tablePresente(env, now) {
+  if (tableVue) return true;
+  if (now - tableRegardee < 600e3) return false;
+  tableRegardee = now;
+  try { await env.DB.prepare("SELECT 1 AS x FROM abonnements LIMIT 1").first(); tableVue = true; } catch (e) {}
+  return tableVue;
+}
+/* La cle publique a donner a la page, ou null tant que tout n'est pas en place. */
+export async function cleSiPret(env, now) {
+  try { return pret(env) && await tablePresente(env, now) ? propre(env.VAPID_PUBLIQUE) : null; } catch (e) { return null; }
+}
+/* Les appareils d'un membre. Un abonnement ne vaut que tant que la session
+   qui l'a pris existe : se deconnecter d'un appareil suffit a ne plus y
+   recevoir les avis du compte. */
+async function appareils(env, compte) {
+  return (await env.DB.prepare(
+    "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau FROM abonnements a JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id " +
+    "WHERE a.compte_id = ?1 ORDER BY a.cree DESC LIMIT ?2"
+  ).bind(compte, APPAREILS_MAX).all()).results || [];
+}
+async function pousser(env, a, genre, d, now) {
+  const texte = composer(a.langue, genre, d);
+  const reste = d.ech ? Math.max(3600, Math.floor((d.ech - now) / 1000)) : 86400;
+  const etat = await envoyer(env, a, { t: texte.t, c: texte.c, id: d.partie || "", g: genre, l: LANGUES.includes(a.langue) ? a.langue : "en" }, {
+    now, sujet: (genre === "invite" ? "i" : "p") + (d.partie || ""),
+    ttl: genre === "rappel" ? Math.min(reste, 6 * 3600) : genre === "fin" ? 2 * 86400 : Math.min(reste, 86400),
+    urgence: genre === "rappel" ? "high" : "normal"
+  });
+  if (etat === "parti") { try { await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).run(); } catch (e) {} }
+  return etat === "ok" ? 1 : 0;
+}
+/* Previent un membre tout de suite, sur chacun de ses appareils ou il ne
+   fait pas nuit (les autres seront servis le matin par rattraper). Ne leve
+   jamais d'erreur : une panne ici ne doit pas toucher la partie.
+   genre : tour | debut | invite | fin ; d : { adv, cad, partie, ech? }. */
+export async function prevenir(env, compte, genre, d, now) {
+  try {
+    if (!compte || !env || !env.DB || !pret(env)) return 0;
+    let n = 0;
+    for (const a of await appareils(env, compte)) {
+      if (nuit(now, a.fuseau)) continue;
+      n += await pousser(env, a, genre, d, now);
+    }
+    return n;
+  } catch (e) { return 0; }
+}
+
+/* Ce qu'une ligne de l'annuaire, pour un appareil, demande d'envoyer entre
+   les deux passages du balayage (dernier exclu, now inclus). Fonction pure.
+   x : { moi, fuseau, b, n, pour, cad, etat, trait, ech, res, vu, cree, pb, pn }. */
+export function aRattraper(x, dernier, now) {
+  const dans = t => t > dernier && t <= now, apresLaNuit = t => nuit(t, x.fuseau) && dans(reveil(t, x.fuseau));
+  const adv = x.b === x.moi ? x.pn : x.pb, out = [];
+  if (x.etat === 1 && x.trait === x.moi && x.ech > now && DELAIS[x.cad]) {
+    /* Par correspondance le delai repart entier a chaque coup : l'heure du
+       coup de l'adversaire est l'echeance moins le delai. */
+    if (apresLaNuit(x.ech - DELAIS[x.cad])) out.push({ genre: "attend", adv });
+    if (dans(momentRappel(x.ech, x.cad, x.fuseau))) out.push({ genre: "rappel", adv, h: Math.max(1, Math.floor((x.ech - now) / H)) });
+  } else if (x.etat === 0 && x.pour === x.moi && x.ech > now) {
+    if (apresLaNuit(x.cree)) out.push({ genre: "invite", adv: x.pb || x.pn });
+  } else if (x.etat === 2 && x.res !== "refus" && (x.b === x.moi || x.n === x.moi) && !(x.vu & (x.b === x.moi ? 1 : 2))) {
+    /* Une partie finie est gardee 14 jours : l'heure de la fin s'en deduit. */
+    if (apresLaNuit(x.ech - CORR_GARDE)) out.push({ genre: "fin", adv });
+  }
+  return out.filter(e => e.adv);
+}
+/* Le balayage de chaque heure : les avis de la nuit, a 8 h, et les rappels.
+   Une lecture de la base, aucune ecriture (sauf un abonnement disparu, qu'on
+   retire). dernier : l'heure du passage precedent. Rend le nombre d'envois. */
+export async function rattraper(env, dernier, now) {
+  try {
+    if (!env || !env.DB || !pret(env)) return 0;
+    /* Un passage manque ne rattrape pas plus de trois heures : mieux vaut un
+       rappel perdu qu'une rafale de vieux avis. */
+    dernier = Math.min(now, Math.max(Number(dernier) || 0, now - 3 * H));
+    /* Une fois par jour : les abonnements dont la session n'existe plus. */
+    if (new Date(now).getUTCHours() === 3) { try { await env.DB.prepare("DELETE FROM abonnements WHERE jeton NOT IN (SELECT hash FROM jetons)").run(); } catch (e) {} }
+    const debut = dernier - 11 * H;   /* une nuit dure dix heures */
+    const l = (await env.DB.prepare(
+      "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau, a.compte_id AS moi, x.partie, x.b, x.n, x.pour, x.cad, x.etat, x.trait, x.echeance AS ech, x.res, x.vu, x.cree, cb.pseudo AS pb, cn.pseudo AS pn " +
+      "FROM correspondances x JOIN abonnements a ON (x.etat = 1 AND a.compte_id = x.trait) OR (x.etat = 0 AND a.compte_id = x.pour) OR (x.etat = 2 AND a.compte_id IN (x.b, x.n)) " +
+      "JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id LEFT JOIN comptes cb ON cb.id = x.b LEFT JOIN comptes cn ON cn.id = x.n " +
+      "WHERE (x.etat = 1 AND x.echeance > ?1 AND (x.echeance < ?2 OR x.echeance > ?3 + CASE x.cad WHEN 6 THEN 86400000 WHEN 7 THEN 259200000 ELSE 604800000 END)) " +
+      "OR (x.etat = 0 AND x.pour <> 0 AND x.cree > ?3 AND x.echeance > ?1) OR (x.etat = 2 AND x.res <> 'refus' AND x.echeance > ?3 + ?4) " +
+      "ORDER BY x.echeance LIMIT 400"
+    ).bind(now, now + 36 * H, debut, CORR_GARDE).all()).results || [];
+    let n = 0, envois = 0;
+    const invites = new Set();
+    for (const x of l) {
+      for (const e of aRattraper(x, dernier, now)) {
+        if (envois >= ENVOIS_PAR_BALAYAGE) return n;
+        if (e.genre === "invite") {
+          /* Une seule invitation annoncee par appareil et par matin, et jamais
+             celle d'un membre bloque entre-temps. */
+          if (invites.has(x.endpoint)) continue;
+          try {
+            if (await env.DB.prepare("SELECT 1 AS x FROM blocages WHERE (compte_id = ?1 AND bloque_id = ?2) OR (compte_id = ?2 AND bloque_id = ?1) LIMIT 1").bind(x.moi, x.b || x.n).first()) continue;
+          } catch (err) {}
+          invites.add(x.endpoint);
+        }
+        envois++;
+        n += await pousser(env, x, e.genre, { adv: e.adv, cad: x.cad, partie: x.partie, h: e.h, ech: e.genre === "fin" ? 0 : x.ech }, now);
+      }
+    }
+    return n;
+  } catch (e) { return 0; }
+}
+
+/* ---------- La route /api/partie/notifs ---------- */
+/* POST { abonner: { endpoint, p256dh, auth, langue, fuseau } }  cet appareil veut etre prevenu
+   POST { retirer: endpoint }                                    il ne le veut plus
+   s : la session (id du compte, empreinte du jeton). Rend { ok } ou { erreur }. */
+export async function notifsEcrire(env, s, d, now) {
+  if (!d || typeof d !== "object") return { erreur: "requete", statut: 400 };
+  if (!pret(env)) return { erreur: "indisponible", statut: 503 };
+  try {
+    if (typeof d.retirer === "string") {
+      await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1 AND compte_id = ?2").bind(d.retirer.slice(0, 1000), s.id).run();
+      return { ok: true };
+    }
+    const a = d.abonner;
+    if (!a || typeof a !== "object" || !adresseAcceptee(a.endpoint) || !clesValides(a.p256dh, a.auth)) return { erreur: "requete", statut: 400 };
+    const langue = LANGUES.includes(a.langue) ? a.langue : "en";
+    const fuseau = Number.isInteger(a.fuseau) && a.fuseau >= -720 && a.fuseau <= 840 ? a.fuseau : 0;
+    /* Rien n'a change depuis la derniere visite : aucune ecriture. */
+    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
+    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau) return { ok: true };
+    await env.DB.prepare(
+      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) " +
+      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8"
+    ).bind(a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now).run();
+    /* Cinq appareils au plus par membre : les plus anciens laissent la place. */
+    if (!deja || deja.compte_id !== s.id) {
+      await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1 AND endpoint NOT IN (SELECT endpoint FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC LIMIT ?2)").bind(s.id, APPAREILS_MAX).run();
+    }
+    tableVue = true;
+    return { ok: true };
+  } catch (e) { return { erreur: "indisponible", statut: 503 }; }
+}
+
+/* Pour les tests : repartir d'un serveur qui n'a encore rien vu. */
+export function _oublier() { tableVue = false; tableRegardee = 0; jetons.clear(); }
+export const _essai = { TEXTES, DELAIS, APPAREILS_MAX, ENVOIS_PAR_BALAYAGE, minutes };

@@ -39,7 +39,11 @@ function menuLangues(){
   }
   ls.open=true;setTimeout(()=>{ls.open=true;},0);
 }
-function menuVue(nom){
+/* Vue du tiroir (point d'aiguillage « menu:vue », aiguillage.js, 2026-11-29) :
+   les vues ajoutees par d'autres fichiers (objectif, defis, app, compte,
+   joueurs, duels entre membres) s'abonnent ; menuVueMontrer est le coeur. */
+function menuVue(nom){return aiguiller("menu:vue",this,arguments,menuVueMontrer);}
+function menuVueMontrer(nom){
   const vues={accueil:"menuAccueil",stats:"menuStats",badges:"menuBadges",nouveautes:"menuNouveautes",inviter:"menuInviterVue",langues:"menuLanguesVue",transfert:"menuTransfertVue",reset:"menuResetVue"};
   for(const [k,id] of Object.entries(vues)){const e=menuEl(id);if(e)e.hidden=k!==nom;}
   const titres={accueil:"Menu",stats:"Statistics",badges:"Badges",nouveautes:"What's new",inviter:"Invite to chang64",langues:"Language",transfert:"Continue on another device",reset:"Reset my progress"};

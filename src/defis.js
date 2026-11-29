@@ -158,19 +158,19 @@ function defiMaj(){
 }
 {
   /* Vue du menu, entree "Defis de la semaine", raccourci dans Resoudre. */
-  const av=menuVue;
-  menuVue=function(nom){
+  abonner("menu:vue","defis",{avant(e){
+    const nom=e.args[0];
     if(nom==="defis"){
       for(const id of ["menuAccueil","menuStats","menuBadges","menuNouveautes","menuInviterVue","menuLanguesVue","menuObjectifVue"]){const e=$(id);if(e)e.hidden=true;}
       const v=$("menuDefisVue");v.hidden=false;
       $("menuTitre").textContent=t("Weekly challenges");$("menuRetour").hidden=false;
       defiMaj();
       if(!mouvementCalme()&&v.animate)v.animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.7,.3,1)"});
+      e.remplacer(undefined);
       return;
     }
     const v=$("menuDefisVue");if(v)v.hidden=true;
-    return av.apply(this,arguments);
-  };
+  }});
   const ar=menuResume;menuResume=function(){const r=ar.apply(this,arguments);defiMaj();return r;};
   const b=$("defisRaccourci");
   if(b)b.addEventListener("click",()=>{menuOuvrir();menuVue("defis");});

@@ -128,7 +128,9 @@ for (const n of garde.migrees) {
   T(n + " n'est plus remplacee nulle part", !R.compte[n], (R.lieux[n] || []).join(", "));
   T(n + " n'est plus dans le releve", !(n in garde.enveloppes));
 }
-const ui = fs.readFileSync(path.join(SRC, "ui.js"), "utf8");
+/* Le point peut vivre ailleurs que dans ui.js (menuVue : menu.js, lot 2 du
+   29/11) : on cherche dans tous les fichiers du programme. */
+const ui = fichiers().map(f => { try { return fs.readFileSync(path.join(SRC, f), "utf8"); } catch (e) { return ""; } }).join("\n");
 for (const [n, point] of Object.entries(garde.points))
   T(n + " passe par le point « " + point + " »", new RegExp("function " + n + "\\([^)]*\\)\\{return aiguiller\\(\"" + point.replace(/[:]/g, "\\$&") + "\",this,arguments,[A-Za-z]+\\);\\}").test(ui));
 

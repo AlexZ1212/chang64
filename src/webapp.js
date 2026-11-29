@@ -36,16 +36,18 @@ function appVue(){
   poserHtml(v,h);
 }
 {
-  const av=menuVue;
-  menuVue=function(nom){
+  /* Vue « app » du menu (point « menu:vue », aiguillage.js). */
+  abonner("menu:vue","webapp",{avant(ev){
+    const nom=ev.args[0];
     const v=$("menuAppVue");
-    if(nom!=="app"){if(v)v.hidden=true;return av.apply(this,arguments);}
+    if(nom!=="app"){if(v)v.hidden=true;return;}
     for(const e of document.querySelectorAll("#menuTiroir .tiroir-vue"))e.hidden=e!==v;
     $("menuTitre").textContent=t("Install the app");
     $("menuRetour").hidden=false;
     appVue();
     if(v){v.scrollTop=0;if(!mouvementCalme()&&v.animate)v.animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.7,.3,1)"});}
-  };
+    ev.remplacer(undefined);
+  }});
 }
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-vue-app]")){menuVue("app");return;}

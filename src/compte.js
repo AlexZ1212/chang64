@@ -854,18 +854,29 @@ async function cpAction(id){
   if(r)cpMessage(cpErreur(r));
 }
 /* Branchements : la vue du menu, comme celle de l'app (webapp.js). */
-{
-  const av=menuVue;
-  menuVue=function(nom){
+/* Point « menu:vue » (aiguillage.js). L'ancienne enveloppe appelait
+   av.call(this,"accueil") : les abonnes plus a l'interieur et le coeur
+   recevaient « accueil », un seul argument, puis la suite venait apres. D'ou
+   e.args=["accueil"] dans « avant », et la suite dans « apres ». Dans la page
+   seulement : la suite de tests lit aussi ce fichier hors de toute page. */
+if(typeof abonner==="function")abonner("menu:vue","compte",{
+  avant(ev){
     const v=$("menuCompteVue");
-    if(nom!=="compte"){if(v){v.hidden=true;clearInterval(cpLienMinuteur);}return av.apply(this,arguments);}
-    av.call(this,"accueil");
+    if(ev.args[0]!=="compte"){if(v){v.hidden=true;clearInterval(cpLienMinuteur);}return;}
+    ev.args=["accueil"];
+    return {v:v};
+  },
+  apres(ev,g){
+    if(!g)return;
+    const v=g.v;
     for(const e of document.querySelectorAll("#menuTiroir .tiroir-vue"))e.hidden=e!==v;
     $("menuRetour").hidden=false;
     cpVue(cp?"connecte":cpBrouillon.lien?"lier":"accueil");
     if(v&&!mouvementCalme()&&v.animate)v.animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.7,.3,1)"});
-  };
-}
+    /* L'ancienne enveloppe ne rendait rien dans ce cas. */
+    ev.resultat=undefined;
+  }
+});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-vue-compte]")){menuVue("compte");return;}
   const v=$("menuCompteVue");if(!v||!v.contains(e.target))return;
@@ -1071,21 +1082,28 @@ async function cpjGrandCharger(){
 }
 function cpjGrandFermer(){const g=$("cpjGrand");if(g)g.classList.remove("ouvert");document.documentElement.classList.remove("joueurs-ouverts");}
 {const av=menuFermer;menuFermer=function(){cpjGrandFermer();return av.apply(this,arguments);};}
-{
-  const av=menuVue;
-  menuVue=function(nom){
+/* Point « menu:vue » : la vue des joueurs, meme forme que la vue du compte. */
+if(typeof abonner==="function")abonner("menu:vue","compte_joueurs",{
+  avant(ev){
+    const nom=ev.args[0];
     const v=$("menuJoueursVue");
     document.documentElement.classList.toggle("joueurs-ouverts",nom==="joueurs");
     if(nom==="joueurs")cpjGrandCharger();else{const g=$("cpjGrand");if(g)g.classList.remove("ouvert");}
-    if(nom!=="joueurs"){if(v)v.hidden=true;return av.apply(this,arguments);}
-    av.call(this,"accueil");
+    if(nom!=="joueurs"){if(v)v.hidden=true;return;}
+    ev.args=["accueil"];
+    return {v:v};
+  },
+  apres(ev,g){
+    if(!g)return;
+    const v=g.v;
     for(const e of document.querySelectorAll("#menuTiroir .tiroir-vue"))e.hidden=e!==v;
     $("menuRetour").hidden=false;
     $("menuTitre").textContent=t("Top players");
     cpjVue();
     if(v){v.scrollTop=0;if(!mouvementCalme()&&v.animate)v.animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.7,.3,1)"});}
-  };
-}
+    ev.resultat=undefined;
+  }
+});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-vue-joueurs]")){menuVue("joueurs");return;}
   /* « Mes amis » du menu (2026-11-19) : la meme vue, ouverte sur la liste d'amis. */
@@ -1610,19 +1628,25 @@ async function cpdVue(){
   cpdPoint();
   if(typeof menuPoint==="function")menuPoint();
 }
-{
-  const av=menuVue;
-  menuVue=function(nom){
+/* Point « menu:vue » : la vue des duels entre membres, meme forme. */
+if(typeof abonner==="function")abonner("menu:vue","compte_duels",{
+  avant(ev){
     const v=$("menuDefisMembresVue");
-    if(nom!=="defisMembres"){if(v)v.hidden=true;return av.apply(this,arguments);}
-    av.call(this,"accueil");
+    if(ev.args[0]!=="defisMembres"){if(v)v.hidden=true;return;}
+    ev.args=["accueil"];
+    return {v:v};
+  },
+  apres(ev,g){
+    if(!g)return;
+    const v=g.v;
     for(const e of document.querySelectorAll("#menuTiroir .tiroir-vue"))e.hidden=e!==v;
     $("menuRetour").hidden=false;
     $("menuTitre").textContent=t("Member duels");
     cpdVue();
     if(v){v.scrollTop=0;if(!mouvementCalme()&&v.animate)v.animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.22,.7,.3,1)"});}
-  };
-}
+    ev.resultat=undefined;
+  }
+});
 /* Le point du bouton de menu : une nouveaute OU un defi qui attend. */
 {const av=menuPoint;menuPoint=function(){const r=av.apply(this,arguments);cpdPoint();return r;};}
 {const av=menuOuvrir;menuOuvrir=function(){const r=av.apply(this,arguments);cpdCharger().then(()=>{if(typeof menuPoint==="function")menuPoint();});return r;};}

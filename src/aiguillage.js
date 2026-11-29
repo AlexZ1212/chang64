@@ -164,7 +164,11 @@ const AIG_ORDRE = {
   "compte:vue": ["pays"],
   /* Fin d'un duel d'exercices cree (duelVueCree, duel.js ; e.args = [ids,
      moi]). Apres le coeur : compte_duels propose de l'envoyer a un membre. */
-  "duel:cree": ["compte_duels"]
+  "duel:cree": ["compte_duels"],
+  /* Fin d'un duel releve (duelVueReponse, duel.js ; e.args = [ids, adv,
+     moi]). compte_duels remplace le coeur pour un defi venu d'un membre : la
+     reponse part au serveur, pas dans un lien. */
+  "duel:reponse": ["compte_duels"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

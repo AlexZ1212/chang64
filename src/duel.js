@@ -279,7 +279,10 @@ function duelVueCreeDessiner(ids,moi){
     '<button type="button" class="btn duel-fermer" data-duel-fermer>'+echapper(t("Close"))+"</button>");
   duelMajLien();
 }
-function duelVueReponse(ids,adv,moi){
+/* Point d'aiguillage « duel:reponse » (aiguillage.js, 2026-11-29) : un duel
+   releve chez un membre (compte.js) remplace ce coeur, duelVueReponseDessiner. */
+function duelVueReponse(ids,adv,moi){return aiguiller("duel:reponse",this,arguments,duelVueReponseDessiner);}
+function duelVueReponseDessiner(ids,adv,moi){
   const c=duelComparer(moi,adv),nomAdv=adv.n||t("Your friend");
   const titre=c>0?t("You win!"):c<0?t("{name} wins!",{name:nomAdv}):t("Perfect tie!");
   duelLienCourant=()=>duelLien(ids,adv,Object.assign({},moi,{n:duelNomCourant()}));

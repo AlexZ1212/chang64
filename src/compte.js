@@ -1693,13 +1693,11 @@ async function cpdRepondre(ids,adv,moi){
   };
   envoyer();
 }
-{
-  const av=duelVueReponse;
-  duelVueReponse=function(ids,adv,moi){
-    if(adv&&adv.membre&&cp){cpdRepondre(ids,adv,moi);return;}
-    return av.apply(this,arguments);
-  };
-}
+/* Point « duel:reponse » (aiguillage.js) : un defi d'un membre remplace le coeur. */
+if(typeof abonner==="function")abonner("duel:reponse","compte_duels",{avant(e){
+  const [ids,adv,moi]=e.args;
+  if(adv&&adv.membre&&cp){cpdRepondre(ids,adv,moi);e.remplacer(undefined);}
+}});
 document.addEventListener("click",async e=>{
   if(e.target.closest("[data-vue-defis-membres]")){menuVue("defisMembres");return;}
   const rev=e.target.closest("[data-cpd-revanche]");

@@ -147,6 +147,30 @@ const propre = s => String(s).replace(/[\u00a0\u202f]/g, " ");
   const coup = w.eval("(function(){exitReview&&reviewGame&&exitReview();const m=game.moves().find(x=>game.uci(x)==='e2e4');handleGameClick(m.from);handleGameClick(m.to);playUser(m);selected=-1;preMaCouleur();return sanList.join(' ')+'|'+busy+'|'+preMaCouleur()})()");
   T("cliquer une piece puis une case ne joue rien, l'ordinateur ne repond pas, aucun coup a preparer", coup === "d4 d5|false|-1", coup);
 
+  console.log("Une partie relue reste sous Analyser (2026-11-29)");
+  /* Remarques d'Alexandre : la bulle « partie en cours » apparaissait apres une
+     relecture et la rouvrait sous Jouer ; la carte « Contre l'ordinateur »
+     rouvrait la partie relue ; Preferences n'avait plus de bouton Retour ; une
+     relecture lancee depuis Apprendre ou Jouer allumait Jouer. */
+  const etatRevue = () => w.eval("(function(){const on=id=>{const e=document.getElementById(id);return e.classList.contains('on')||!!e.getAttribute('aria-current');};" +
+    "const r=document.getElementById('retourEcran');return [mode,['tab-jouer','tab-apprendre','tab-puzzles','tab-edit'].filter(on).join('+'),!document.getElementById('carreParties').hidden,r.hidden?'':r.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim()].join('|')})()");
+  const relire = depuis => w.eval("setMode('" + depuis + "');ouvrirPartieGardee({t:1e12,c:'w',r:'loss',adv:'Bob',m:'d2d4 d7d5'},'jeu');1");
+  for (const depuis of ["apprendre", "jouer", "parties"]) {
+    relire(depuis);
+    T("relue depuis « " + depuis + " » : onglet Analyser, « ‹ Tes parties » en haut", etatRevue() === "play|tab-edit|false|‹ Tes parties", etatRevue());
+  }
+  w.eval("setMode('puzzles')");
+  T("en partant vers Resoudre, pas de bulle « partie en cours »", etatRevue().split("|")[2] === "false", etatRevue());
+  T("rien ne compte la partie relue comme en cours", w.eval("navPartie()") === "" && w.eval("jouerPartieOrdi()") === false && w.eval("partieOrdiEnAttente()") === false);
+  w.eval("setMode('jouer')"); $("jouerOrdi").click(); await pause(50);
+  T("la carte « Contre l'ordinateur » prepare une nouvelle partie, sans la partie relue", w.eval("mode==='play'&&!isReviewGame&&sanList.length===0") === true && !$("settingsPanel").classList.contains("hide"), w.eval("mode+' '+isReviewGame+' '+sanList.join(' ')"));
+  relire("parties"); w.eval("setMode('prefs')");
+  T("Preferences pendant une relecture : un bouton Retour", etatRevue().split("|")[3] !== "", etatRevue());
+  $("retourEcran").click(); await pause(50);
+  T("qui ramene a la relecture, toujours sous Analyser", etatRevue() === "play|tab-edit|false|‹ Tes parties" && w.eval("sanList.join(' ')") === "d4 d5", etatRevue());
+  $("retourEcran").click(); await pause(50);
+  T("« ‹ Tes parties » ramene a la liste d'Analyser", etatRevue().startsWith("parties|tab-edit|"), etatRevue());
+
   console.log("Effacer");
   $("btnHistoryClear").click();
   T("effacer demande une confirmation", w.eval("history.length") === 30 && propre($("btnHistoryClear").textContent) === "Confirmer");

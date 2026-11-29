@@ -25,6 +25,10 @@ let navRetour = false;   /* on obeit a un Retour : ne rien empiler */
 function navPartie() {
   try {
     if (typeof directOccupe === "function" && directOccupe()) return "friend";
+    /* Une partie relue n'est pas en cours (2026-11-29, signale par Alexandre :
+       la bulle « partie en cours » apparaissait apres une relecture, et Preferences
+       perdait son bouton Retour). */
+    if (typeof isReviewGame !== "undefined" && isReviewGame) return "";
     if (mode === "play") return gameStarted && !resultInfo ? "play" : "";
     if (mainGame && mainStarted && resigned === null && !isFlagged() && mainGame.moves().length > 0 && !(typeof mainGame.isDraw === "function" && mainGame.isDraw())) return "play";
   } catch (e) {}

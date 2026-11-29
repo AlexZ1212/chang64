@@ -133,9 +133,20 @@ if ($("jouerDerniereRevoir")) {
 
 /* Abonne du point "ecran" : en arrivant sur Jouer, le raccourci se met a
    jour ; en quittant la revue, son retour s'oublie. */
+/* 2026-11-29 (decision d'Alexandre, « Toujours Analyser ») : une partie
+   relue allume toujours l'onglet Analyser, d'ou qu'on l'ouvre (Apprendre,
+   « Ta derniere partie » de Jouer, Analyser), avec « ‹ Tes parties » en haut.
+   Preferences et pages legales, ouvertes pendant la revue, gardent ce retour :
+   leur bouton Retour ramene a la revue, toujours sous Analyser. */
 abonner("ecran", "parties", {
   apres() {
-    if (mode !== "play") partiesRetour = "";
+    const relue = typeof isReviewGame !== "undefined" && isReviewGame;
+    if (mode !== "play" && !(relue && (mode === "prefs" || mode === "legal"))) partiesRetour = "";
+    if (mode === "play" && relue) {
+      if (!partiesRetour) partiesRetour = "parties";
+      markTab($("tab-play"), false); markTab($("tab-jouer"), false); markTab($("tab-edit"), true);
+      if (typeof navRetourMaj === "function") navRetourMaj();
+    }
     if (mode === "jouer") partiesRaccourciRendre();
   }
 });

@@ -86,8 +86,10 @@ const propre = s => String(s).replace(/[  ]/g, " ");
   T("il montre la derniere partie", !cache("jouerDerniere") && propre($("jouerDerniereTitre").textContent) === "Ta dernière partie" && $("jouerDerniereLigne").querySelectorAll(".history-item").length === 1 && /^Chang/.test(propre($("jouerDerniereLigne").querySelector(".meta b").textContent)), $("jouerDerniereLigne").textContent + " / " + $("jouerDerniereTitre").textContent);
   T("et ses deux boutons", propre($("jouerDerniereRevoir").textContent) === "Revoir ta dernière partie" && propre($("jouerDerniereToutes").textContent) === "Toutes mes parties");
   $("jouerDerniereRevoir").click(); await pause(300);
-  T("« Revoir ta derniere partie » l'ouvre en revue, onglet Jouer allume", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("revueAdv") !== "Bob" && allume("tab-jouer") && !allume("tab-edit"));
-  T("pas de bouton de retour vers Analyser dans ce cas", !/Tes parties|Charger/.test(retour()), retour());
+  /* 2026-11-29 (decision d'Alexandre, « Toujours Analyser ») : une relecture
+     allume Analyser d'ou qu'on l'ouvre, avec « ‹ Tes parties ». */
+  T("« Revoir ta derniere partie » l'ouvre en revue, onglet Analyser allume", w.eval("mode") === "play" && w.eval("isReviewGame") === true && w.eval("revueAdv") !== "Bob" && allume("tab-edit") && !allume("tab-jouer"));
+  T("avec « ‹ Tes parties » en haut", /Tes parties/.test(retour()), retour());
   w.eval("setMode('jouer')"); await pause(200);
   $("jouerDerniereToutes").click(); await pause(200);
   T("« Toutes mes parties » mene a « Tes parties », dans Analyser", w.eval("mode") === "parties" && allume("tab-edit") && !cache("pane-parties"));

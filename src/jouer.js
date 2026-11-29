@@ -72,7 +72,12 @@ if ($("tab-jouer")) {
     setMode(jouerPartieOrdi() ? "play" : jouerPartieAmi() ? "friend" : "jouer");
     goTop();
   };
-  $("jouerOrdi").onclick = () => { setMode("play"); goTop(); };
+  /* Apres une relecture, la partie relue reste rangee (mainGame) : la carte
+     prepare une nouvelle partie au lieu de la rouvrir (2026-11-29). */
+  $("jouerOrdi").onclick = () => {
+    if (typeof isReviewGame !== "undefined" && isReviewGame) { mainGame = null; mainStarted = false; }
+    setMode("play"); goTop();
+  };
   $("jouerAmi").onclick = () => { setMode("friend"); if (typeof amiCadenceDefaut === "function") amiCadenceDefaut(); if (typeof amiModeRegler === "function") amiModeRegler(amiModeDefaut()); goTop(); };
   if ($("jouerEnLigne")) $("jouerEnLigne").onclick = () => {
     if (!(typeof estMembre === "function" && estMembre())) { if (typeof menuOuvrir === "function") { menuOuvrir(); menuVue("compte"); } return; }

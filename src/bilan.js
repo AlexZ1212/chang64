@@ -56,7 +56,11 @@ function bilanTenter(){
   if(occupe){setTimeout(bilanTenter,1000);return;}
   bilanAttente=false;bilanOuvrir();
 }
-function bilanOuvrir(){
+/* Point d'aiguillage « bilan:ouvrir » (aiguillage.js, 2026-11-29) : la
+   suggestion de l'app (webapp.js), celle du compte et l'enquete (compte.js)
+   s'y abonnent ; bilanMontrer est le coeur. */
+function bilanOuvrir(){return aiguiller("bilan:ouvrir",this,arguments,bilanMontrer);}
+function bilanMontrer(){
   const s=bilanS,r=$("bilan");if(!s||!r)return;
   ensureProgFields();
   const taux=s.faits?s.reussis/s.faits:0;

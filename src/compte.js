@@ -900,23 +900,20 @@ document.addEventListener("keydown",e=>{
 /* Invitation discrete dans le bilan de seance, au plus une fois tous les
    14 jours, jamais en meme temps que celle de l'app. */
 const CP_SUGG_CLE="chang64:suggestionCompte";
-{
-  const av=bilanOuvrir;
-  bilanOuvrir=function(){
-    const r=av.apply(this,arguments);
-    const z=$("bilanCompte"),autre=$("bilanApp");if(!z)return r;
-    let dernier=0;try{dernier=+(localStorage.getItem(CP_SUGG_CLE)||0);}catch(e){}
-    const montrer=!cp&&!(autre&&!autre.hidden)&&(prog.solved||0)>=20&&Date.now()-dernier>14*864e5;
-    z.hidden=!montrer;
-    if(montrer){
-      try{localStorage.setItem(CP_SUGG_CLE,String(Date.now()));}catch(e){}
-      $("bilanCompteTexte").textContent=t("Keep your progress on all your devices: create a free account.");
-      const b=$("bilanCompteBouton");b.textContent=t("Create an account");
-      b.onclick=()=>{bilanFermer();menuOuvrir();menuVue("compte");};
-    }
-    return r;
-  };
-}
+/* Point « bilan:ouvrir » (aiguillage.js, 2026-11-29) : apres le coeur et
+   apres la suggestion de l'app, comme l'ancienne enveloppe. */
+if(typeof abonner==="function")abonner("bilan:ouvrir","compte",()=>{
+  const z=$("bilanCompte"),autre=$("bilanApp");if(!z)return;
+  let dernier=0;try{dernier=+(localStorage.getItem(CP_SUGG_CLE)||0);}catch(e){}
+  const montrer=!cp&&!(autre&&!autre.hidden)&&(prog.solved||0)>=20&&Date.now()-dernier>14*864e5;
+  z.hidden=!montrer;
+  if(montrer){
+    try{localStorage.setItem(CP_SUGG_CLE,String(Date.now()));}catch(e){}
+    $("bilanCompteTexte").textContent=t("Keep your progress on all your devices: create a free account.");
+    const b=$("bilanCompteBouton");b.textContent=t("Create an account");
+    b.onclick=()=>{bilanFermer();menuOuvrir();menuVue("compte");};
+  }
+});
 /* Demarrage : session locale, premiere synchronisation, lien d'appareil
    recu par QR (#lier=pseudo~code), retour apres rechargement. */
 function cpDemarrer(){
@@ -1763,7 +1760,8 @@ async function cpeProposer(){
     '<p class="cpe-msg" id="cpeMsg" role="status" aria-live="polite"></p>');
   z.hidden=false;
 }
-{const av=bilanOuvrir;bilanOuvrir=function(){const r=av.apply(this,arguments);cpeProposer();return r;};}
+/* Point « bilan:ouvrir » : apres le coeur, la suggestion de l'app et celle du compte. */
+if(typeof abonner==="function")abonner("bilan:ouvrir","compte_enquete",()=>{cpeProposer();});
 document.addEventListener("click",async e=>{
   const n=e.target.closest("#bilanEnquete [data-cpe-note]");
   if(n){

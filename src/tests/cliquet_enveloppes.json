@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 94,
+ "total": 91,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -21,7 +21,8 @@
   "registerPartial",
   "explainSentence",
   "coachPhrase",
-  "coachAfficher"
+  "coachAfficher",
+  "bilanOuvrir"
  ],
  "points": {
   "setMode": "ecran",
@@ -36,11 +37,11 @@
   "registerPartial": "exercice:partiel",
   "explainSentence": "exercice:explication",
   "coachPhrase": "coach:phrase",
-  "coachAfficher": "coach:affiche"
+  "coachAfficher": "coach:affiche",
+  "bilanOuvrir": "bilan:ouvrir"
  },
  "enveloppes": {
   "applyDeepLink": 3,
-  "bilanOuvrir": 3,
   "debutCharger": 3,
   "debutReussi": 3,
   "renderResult": 3,

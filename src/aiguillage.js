@@ -137,7 +137,14 @@ const AIG_ORDRE = {
   "coach:phrase": ["pourquoi"],
   /* Le bloc « Le coach » de la revue (coachAfficher, coach.js) : lecons y
      ajoute ses liens apres le coeur. */
-  "coach:affiche": ["lecons"]
+  "coach:affiche": ["lecons"],
+  /* --- Etape 1C, deuxieme lot (2026-11-29) : les fonctions que compte.js
+     enveloppait passent par ces points, pour que les ecrans du compte
+     puissent venir plus tard (lots.js). --- */
+  /* Bilan de seance ouvert (bilanOuvrir, bilan.js). Tous les abonnes passent
+     apres le coeur : la suggestion de l'app d'abord, puis celle du compte (qui
+     ne se montre pas si celle de l'app est la), puis l'enquete. */
+  "bilan:ouvrir": ["compte_enquete", "compte", "webapp"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

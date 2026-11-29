@@ -62,22 +62,19 @@ document.addEventListener("click",e=>{
 {const l=$("menuAppLigne");if(l&&typeof estDejaInstallee==="function"&&estDejaInstallee())l.hidden=true;}
 /* Suggestion dans le bilan de seance. */
 const APP_SUGG_CLE="chang64:suggestionApp",APP_SUGG_DELAI=14*864e5;
-{
-  const av=bilanOuvrir;
-  bilanOuvrir=function(){
-    const r=av.apply(this,arguments);
-    const z=$("bilanApp");if(!z)return r;
-    let dernier=0;try{dernier=+(localStorage.getItem(APP_SUGG_CLE)||0);}catch(e){}
-    const montrer=appPlateforme()!=="ordi"&&!(typeof estDejaInstallee==="function"&&estDejaInstallee())&&Date.now()-dernier>APP_SUGG_DELAI;
-    z.hidden=!montrer;
-    if(montrer){
-      try{localStorage.setItem(APP_SUGG_CLE,String(Date.now()));}catch(e){}
-      $("bilanAppTexte").textContent=t("Play faster: install the app on your phone.");
-      const b=$("bilanAppBouton");b.textContent=t("Install the app");
-      b.onclick=()=>{bilanFermer();menuOuvrir();menuVue("app");};
-    }
-    return r;
-  };
-}
+/* Point « bilan:ouvrir » (aiguillage.js, 2026-11-29) : apres le coeur, comme
+   l'ancienne enveloppe. */
+abonner("bilan:ouvrir","webapp",()=>{
+  const z=$("bilanApp");if(!z)return;
+  let dernier=0;try{dernier=+(localStorage.getItem(APP_SUGG_CLE)||0);}catch(e){}
+  const montrer=appPlateforme()!=="ordi"&&!(typeof estDejaInstallee==="function"&&estDejaInstallee())&&Date.now()-dernier>APP_SUGG_DELAI;
+  z.hidden=!montrer;
+  if(montrer){
+    try{localStorage.setItem(APP_SUGG_CLE,String(Date.now()));}catch(e){}
+    $("bilanAppTexte").textContent=t("Play faster: install the app on your phone.");
+    const b=$("bilanAppBouton");b.textContent=t("Install the app");
+    b.onclick=()=>{bilanFermer();menuOuvrir();menuVue("app");};
+  }
+});
 /* Accessibilite : l'adresse pour signaler un obstacle. */
 {const c=$("a11yContact");if(c)c.textContent=t("Something gets in your way? Write to us at {email}.",{email:"contact@chang64.com"});}

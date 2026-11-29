@@ -1865,24 +1865,22 @@ const GRAMMAIRE=function(){const e={en:{p:"pawn",n:"knight",b:"bishop",r:"rook",
 
 const PAGE_LANGUE=(()=>{try{const t=document.getElementById("langue");return t?JSON.parse(t.textContent):{}}catch(t){return{}}})();let LANG=PAGE_LANGUE.lang||"en";const DICT=PAGE_LANGUE.dict||{},LANG_INTL=PAGE_LANGUE.intl||"en-US",LANG_HTML=PAGE_LANGUE.html||LANG;function cocheHtml(){return'<span class="coche-ok" aria-hidden="true"></span>'}function croixHtml(){return'<span class="croix-ko" aria-hidden="true"></span>'}function symbolesHtml(t){return String(t).replace(/✓/g,cocheHtml()).replace(/✗/g,croixHtml())}function pourcentTexte(t){let e;try{e=new Intl.NumberFormat(LANG_INTL,{style:"percent",maximumFractionDigits:0}).format(t)}catch(n){e=Math.round(100*t)+"%"}return e.replace(/[\s\u00a0\u202f]+%/,"%").replace(/%[\s\u00a0\u202f]+/,"%")}const MOTS_LIES=/(^|\s)(du|de|des|le|la|les|un|une|au|aux|en|et|ma|mon|ta|ton|sur|par|a|à|d'|l')(\s)(?=\S)/gi;function lier(t){let e,n=String(t);for(let t=0;t<5&&(e=n,n=n.replace(MOTS_LIES,function(t,e,n,r){return e+n+(n.endsWith("'")?"":" ")}),n!==e);t++);return n.replace(/ ([:;!?»])/g," $1").replace(/« /g,"« ")}function lierHtml(t){return"fr"!==LANG?t:String(t).split(/(<[^>]*>)/).map((t,e)=>e%2?t:t.replace(/ ([:;!?»])/g," $1").replace(/« /g,"« ")).join("")}function rendreGabarit(t,e){return GRAMMAIRE.gabarit(t,e)}function formePlurielle(t,e){return GRAMMAIRE.pluriel(t,e,LANG_INTL)}const TON_EN=PAGE_LANGUE.ton||{},TON_DERNIER={};function tVariante(t,e){if(!Array.isArray(e)||!e.length)return e;let n=Math.floor(Math.random()*e.length);return e.length>1&&n===TON_DERNIER[t]&&(n=(n+1)%e.length),TON_DERNIER[t]=n,e[n]}function t(t,e){let n=DICT[t];void 0===n&&TON_EN[t]&&(n=TON_EN[t]),n=tVariante(t,n);const r=rendreGabarit(formePlurielle(n,e)||t,e);return"fr"===LANG?lier(r):r}let i18nText=[],i18nAttr=[];function collectI18n(){const t=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);let e;for(;e=t.nextNode();){if(e.parentNode&&/^(SCRIPT|STYLE)$/.test(e.parentNode.nodeName))continue;const t=e.nodeValue,n=t.trim();n&&/[A-Za-z]{3}/.test(n)&&i18nText.push({node:e,en:n,raw:t,current:t})}for(const t of document.querySelectorAll("[placeholder],[aria-label]"))for(const e of["placeholder","aria-label"]){const n=t.getAttribute(e);n&&/[A-Za-z]{3}/.test(n)&&i18nAttr.push({el:t,attr:e,en:n})}}function applyI18n(){document.documentElement.lang=LANG_HTML;for(const e of i18nText){if(e.node.nodeValue!==e.current)continue;const n=e.raw.replace(e.en,t(e.en));e.node.nodeValue=n,e.current=n}for(const e of i18nAttr)e.el.setAttribute(e.attr,t(e.en));null===titreEn&&(titreEn=document.title),document.title=t(titreEn);for(const t of document.querySelectorAll("[data-nombre]"))t.textContent=fmtEntier(t.dataset.nombre);rendreDateSite()}let titreEn=null;function fmtEntier(t){return Number(t).toLocaleString(LANG_INTL)}function dateLongue(t){try{return new Intl.DateTimeFormat(LANG_INTL,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(t+"T12:00:00Z"))}catch(e){return t}}function rendreDateSite(){const e=document.getElementById("footDate");if(!e)return;const n=e.dataset.publiee,r=e.dataset.modifiee,o=/^\d{4}-\d\d-\d\d$/;if(!o.test(n||"")||!o.test(r||""))return;const a="en"===LANG?t=>t:dateLongue;e.textContent=r!==n?t("Published {p}, updated {m}",{p:a(n),m:a(r)}):t("Published {p}",{p:a(n)})}async function saveLang(){try{await window.storage.set("chang64:lang",LANG)}catch(t){}}async function loadLang(){saveLang()}collectI18n(),applyI18n();
 
-window.addEventListener("error",function(r){var e=r&&r.target;if(e&&"SCRIPT"===e.tagName&&/\/prog\//.test(e.src||"")){try{var t="chang64:prog-recharge";if(sessionStorage.getItem(t)===e.src)return;sessionStorage.setItem(t,e.src)}catch(r){return}location.reload()}},!0);
+window.addEventListener("error",function(t){var r=t&&t.target;if(r&&"SCRIPT"===r.tagName&&/\/prog\//.test(r.src||"")&&!r.hasAttribute("data-lot")){try{var e="chang64:prog-recharge";if(sessionStorage.getItem(e)===r.src)return;sessionStorage.setItem(e,r.src)}catch(t){return}location.reload()}},!0);
 </script>
-<script src="/prog/app-fonctions-socle.da5f6ffc9f.js" defer></script>
-<script src="/prog/app-fonctions-ecrans.f9a991845c.js" defer></script>
-<script src="/prog/app-fonctions-membres.99e683c175.js" defer></script>
-<script src="/prog/app-demarrage.dca0115d9d.js" defer></script>
+<script src="/prog/app-fonctions-socle.97582a5c47.js" defer></script>
+<script src="/prog/app-fonctions-ecrans.8ea6163a8b.js" defer></script>
+<script src="/prog/app-fonctions-membres.8ace40bdfe.js" defer></script>
+<script src="/prog/app-demarrage.2d7612a8a2.js" defer></script>
 <!-- Juste au-dessus, le programme (2026-11-28) : hors de la page, sous
      /prog/, en defer. D'abord les fichiers de fonctions, puis le demarrage
      (voir programme_build.js). Ses balises suivent directement le bloc en
      ligne : l'outil des tests (recoller) les y cherche. La page s'affiche
      deja traduite avant lui. -->
-<!-- Le coach qui dit pourquoi (pourquoi.js, 2026-11-28) : a part du script
-     principal, execute apres lui (defer) ; il ajoute des cas au coach et le
-     clouage aux explications des coups silencieux. -->
-<script src="/prog/pourquoi.0cee719892.js" defer></script>
+<!-- Le coach qui dit pourquoi (pourquoi.js, 2026-11-28) : depuis le
+     2026-11-29, dans le lot « coach », charge a la demande (lots.js). -->
 <!-- Liens vers les lecons (lecons.js, 2026-11-28) : a part du script
      principal, execute apres lui (defer) ; il enveloppe ses fonctions. -->
-<script src="/prog/lecons.390b17b1e7.js" defer></script>
+<script src="/prog/lecons.733d326c44.js" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dd429315c894ab4a0ae75aeb4ec37db"}'></script>
 </body>
 </html>

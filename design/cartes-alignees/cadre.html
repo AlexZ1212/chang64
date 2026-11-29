@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Un ecran de la maquette, dans un cadre. Parametres :
+     ecran = jouer | resoudre | apprendre
+     v     = avant | A | B | C   (A, B, C : versions alignees)
+     theme = chang | bibliotheque | ... (themes du site, tous sombres) -->
+<html lang="fr" data-board="olive" data-mouvement="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadre</title>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Pas d'animation d'arrivee : la capture doit montrer l'etat final. */
+.picto svg{animation:none!important}
+body{min-height:0}
+#pane-apprendre .ap-chemin{max-height:none}
+
+/* ===== Version alignee : Resoudre ===== */
+html.apres #solveMenu{display:grid;grid-template-columns:1fr;gap:10px}
+html.apres #solveMenu .solveCard{margin-bottom:0}
+html.apres #solveMenu .solveCard.hide{display:none}
+html.apres .solveCard b{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;
+  letter-spacing:-.01em;line-height:1.2;margin-bottom:0}
+html.apres .solveCard-desc{font-size:13.5px;line-height:1.5;margin-top:6px}
+html.apres .solveCard .picto{width:56px;height:56px;border-radius:var(--r)}
+html.apres .solveCard .picto svg{width:40px;height:40px}
+/* A : trois colonnes, comme Jouer et Analyser sur ordinateur. */
+html.A #solveMenu{grid-template-columns:repeat(3,1fr);gap:14px}
+html.A .solveCard.avec-picto{flex-direction:column;padding:24px}
+html.A .solveCard b{font-size:22px}
+html.A .solveCard .picto{width:84px;height:84px;border-radius:var(--r-l)}
+html.A .solveCard .picto svg{width:62px;height:62px}
+/* B : deux colonnes, cartes en ligne (picto a gauche). */
+html.B #solveMenu{grid-template-columns:repeat(2,1fr);gap:12px}
+/* C : une colonne, comme aujourd'hui, seulement le picto et le titre changent. */
+@media(max-width:760px){
+  html.apres #solveMenu{grid-template-columns:1fr;gap:10px}
+  html.A .solveCard.avec-picto{flex-direction:row;padding:16px}
+  html.A .solveCard b{font-size:19px}
+  html.A .solveCard .picto{width:56px;height:56px;border-radius:var(--r)}
+  html.A .solveCard .picto svg{width:40px;height:40px}
+}
+
+/* ===== Explorer (question du 29/11 au soir) ===== */
+/* E1 : comme Resoudre. Deux colonnes sur ordinateur, une sur telephone,
+   carre de 56 px, titre en Source Serif 19 px. */
+html.E1 .explore{grid-template-columns:repeat(2,1fr);gap:12px}
+html.E1 .explore a.avec-picto{align-items:flex-start;gap:14px;padding:16px;background-color:var(--slate);border-radius:var(--r-l);box-shadow:var(--e1)}
+html.E1 .explore a .picto{width:56px;height:56px}
+html.E1 .explore a .picto svg{width:40px;height:40px}
+html.E1 .explore a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+html.E1 .explore a .ex-t span{font-family:Archivo,system-ui,sans-serif;font-size:13.5px;line-height:1.5;margin-top:6px;letter-spacing:0}
+@media(max-width:760px){html.E1 .explore{grid-template-columns:1fr;gap:10px}}
+/* E2 : on garde les petites tuiles serrees, seuls le picto (48 px) et le
+   titre (Source Serif 16 px) changent. */
+html.E2 .explore a .picto{width:48px;height:48px}
+html.E2 .explore a .picto svg{width:34px;height:34px}
+html.E2 .explore a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:600;line-height:1.2}
+html.E2 .explore a .ex-t span{font-family:Archivo,system-ui,sans-serif;font-size:12.5px;margin-top:4px}
+/* A deux colonnes, 360 px ne suffit plus : une seule colonne sur telephone. */
+@media(max-width:620px){html.E2 .explore{grid-template-columns:1fr}}
+
+/* ===== Version alignee : Apprendre ===== */
+#apTestPicto{flex:none}
+html.apres #apPartiesPicto .picto,html.apres #apTestPicto .picto{width:56px;height:56px;border-radius:var(--r)}
+html.apres #apPartiesPicto .picto svg,html.apres #apTestPicto .picto svg{width:40px;height:40px}
+</style>
+<script src="cartes.js"></script>
+</head>
+<body>
+<div class="wrap"><main id="contenu"></main></div>
+<script>
+const q = new URLSearchParams(location.search);
+const ecran = q.get("ecran") || "resoudre", v = q.get("v") || "avant";
+document.documentElement.dataset.theme = q.get("theme") || "chang";
+if (v !== "avant") document.documentElement.classList.add("apres", v);
+const m = document.getElementById("contenu");
+m.innerHTML = ecran === "jouer" ? '<div id="pane-jouer">' + CARTES.jouer + "</div>"
+  : ecran === "apprendre" ? CARTES.apprendre
+  : ecran === "explorer" ? CARTES.explorer
+  : '<div id="pane-puzzles">' + CARTES.solve + "</div>";
+/* Pas d'animation d'arrivee du panneau (elle assombrit et decale la capture). */
+for (const e of m.querySelectorAll("[data-arrivee]")) { e.removeAttribute("data-arrivee"); e.className = e.className.replace(/\barrivee-\S+/g, ""); }
+/* Version alignee : « Revoir tes parties » prend le picto de « Tes parties »
+   dans Analyser (meme fleche, dessinee plus grande dans son carre).
+   D : en plus, la carte du test recoit un picto. */
+if (ecran === "apprendre" && v !== "avant") document.getElementById("apPartiesPicto").innerHTML = CARTES.pictos.ana_parties;
+if (ecran === "apprendre" && v === "D")
+  document.getElementById("apTest").insertAdjacentHTML("afterbegin", '<span id="apTestPicto">' + CARTES.pictos.exercices + "</span>");
+/* Le cadre dit sa hauteur a la page qui le contient. */
+const dire = () => parent.postMessage({ cadre: location.search, h: document.documentElement.scrollHeight }, "*");
+addEventListener("load", dire); setTimeout(dire, 300); setTimeout(dire, 1200);
+</script>
+</body>
+</html>

@@ -53,7 +53,7 @@
         "check_corrections_affichage", "check_couleur_aleatoire", "check_coup_feuille_page",
         "check_coups_prepares", "check_debordement_horizontal", "check_decalage_accueil",
         "check_defilement_marge", "check_elo_ordi", "check_etat_selection_visible",
-        "check_feuille_pieces", "check_jouer_cartes", "check_largeur_page", "check_makruk",
+        "check_cartes_alignees", "check_feuille_pieces", "check_jouer_cartes", "check_largeur_page", "check_makruk",
         "check_modale_couleur", "check_mode_affichage", "check_nom_adversaire",
         "check_notation_et_animations", "check_onglet_jouer", "check_ouvertures_ordi",
         "check_overlay_et_verrouillage", "check_overlay_preparation", "check_pieces",

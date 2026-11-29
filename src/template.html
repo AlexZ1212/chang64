@@ -828,6 +828,9 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    (« Bauernumwandlung ») etaient coupes au milieu d'un mot. */
 @media(max-width:480px){.ap-fiches{grid-template-columns:1fr}}
 #apPartiesPicto{flex:none}
+/* Meme carre que les cartes de Jouer et d'Analyser (2026-11-29). */
+#apPartiesPicto .picto{width:56px;height:56px}
+#apPartiesPicto .picto svg{width:40px;height:40px}
 @media(min-width:861px){#pane-apprendre{max-width:860px;margin-inline:auto}}
 /* Jouer et Inviter (suite de l'audit UX, 2026-10-24) : meme probleme que
    Resoudre, avec en plus une pendule au-dessus et une au-dessous du
@@ -1148,6 +1151,18 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
 .solveCard.avec-picto{display:flex;gap:14px;align-items:flex-start}
 .solveCard.avec-picto.hide{display:none}
 .solveCard-texte{display:block;min-width:0;flex:1 1 auto}
+/* Cartes de Resoudre alignees sur Jouer et Analyser (2026-11-29, choix
+   d'Alexandre, maquette design/cartes-alignees) : picto de 40 px dans un carre
+   de 56 px, titre en Source Serif 19 px. Deux colonnes sur ordinateur (picto a
+   gauche), une seule sur telephone. Les lignes de la grille egalisent la
+   hauteur des cartes voisines. */
+#solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#solveMenu .solveCard{margin-bottom:0}
+#solveMenu .solveCard b{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:0}
+#solveMenu .solveCard-desc{font-size:13.5px;line-height:1.5;margin-top:6px}
+#solveMenu .solveCard .picto{width:56px;height:56px}
+#solveMenu .solveCard .picto svg{width:40px;height:40px}
+@media(max-width:760px){#solveMenu{grid-template-columns:1fr;gap:10px}}
 /* Jouer : deux grandes cartes, cote a cote sur ordinateur, empilees sur telephone. */
 .jouer-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 /* Carte reservee aux membres : visible, mais en retrait. */
@@ -1836,6 +1851,17 @@ header>*{min-width:0}
 .explore a .picto{display:grid;margin:0;color:var(--brass);--oeil:color-mix(in srgb,var(--brass) 9%,var(--ink))}
 .explore a .ex-t{color:inherit;font-size:inherit;font-weight:inherit;margin:0;min-width:0}
 .explore a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+/* Explorer aligne sur Resoudre (2026-11-29, choix d'Alexandre, E1 de la
+   maquette design/cartes-alignees) : cartes avec un picto de 40 px dans un
+   carre de 56 px, titre en Source Serif 19 px ; deux colonnes sur
+   ordinateur, une sur telephone (a deux, les phrases etaient hachees). */
+#exploreLinks{grid-template-columns:repeat(2,1fr);gap:12px}
+#exploreLinks a.avec-picto{align-items:flex-start;gap:14px;padding:16px;background-color:var(--slate);border-radius:var(--r-l);box-shadow:var(--e1)}
+#exploreLinks a .picto{width:56px;height:56px}
+#exploreLinks a .picto svg{width:40px;height:40px}
+#exploreLinks a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+#exploreLinks a .ex-t span{font-family:Archivo,system-ui,sans-serif;font-size:13.5px;line-height:1.5;margin-top:6px;letter-spacing:0}
+@media(max-width:760px){#exploreLinks{grid-template-columns:1fr;gap:10px}}
 .history{display:flex;flex-direction:column;gap:6px}
 .history-item{
   display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer;

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes alignées</title>
+<style>
+:root{--fond:#0B0F0F;--texte:#EAECEA;--gris:#96A5A5;--trait:#2a3536;--accent:#DDAE95}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.5 Archivo,system-ui,sans-serif;padding:24px 16px}
+h1{font:600 26px 'Source Serif 4',Georgia,serif;margin:0 0 4px}
+h2{font:600 20px 'Source Serif 4',Georgia,serif;margin:36px 0 6px;border-top:1px solid var(--trait);padding-top:20px}
+p{color:var(--gris);max-width:70ch;margin:4px 0 12px}
+.rang{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}
+figcaption{font-weight:600;margin-bottom:6px}
+figcaption small{display:block;font-weight:400;color:var(--gris)}
+iframe{display:block;border:1px solid var(--trait);border-radius:10px;background:#0F1414}
+.tel iframe{width:360px}
+.ordi{overflow:hidden;width:550px}
+.ordi iframe{width:1100px;transform:scale(.5);transform-origin:0 0}
+.choix{color:var(--accent)}
+nav{margin:10px 0 0}nav label{margin-right:14px;color:var(--gris)}
+</style>
+</head>
+<body>
+<h1>Cartes alignées : Résoudre et Apprendre</h1>
+<p>À gauche, ce qui est en ligne aujourd'hui. À droite, les cartes avec le picto et le titre de Jouer et d'Analyser (picto de 40 px dans un carré de 56 px, titre en Source Serif). Aucun texte ne change. La carte « Erreurs à revoir » est montrée, alors qu'elle n'apparaît que s'il y a des erreurs.</p>
+<nav>Thème :
+  <label><input type="radio" name="theme" value="chang" checked> chang (par défaut)</label>
+  <label><input type="radio" name="theme" value="bibliotheque"> Bibliothèque</label>
+  <label><input type="radio" name="theme" value="glace"> Glace</label>
+  <span style="color:var(--gris)">(le site n'a que des thèmes sombres : pas de mode clair)</span>
+</nav>
+
+<h2>Le modèle : Jouer</h2>
+<div class="rang">
+  <figure class="tel"><figcaption>Téléphone, 360 px</figcaption><iframe data-q="ecran=jouer&v=avant"></iframe></figure>
+  <figure class="ordi"><figcaption>Ordinateur <small>(réduit de moitié)</small></figcaption><iframe data-q="ecran=jouer&v=avant"></iframe></figure>
+</div>
+
+<h2>Résoudre sur téléphone (360 px)</h2>
+<p>Sur téléphone, A, B et C donnent la même chose.</p>
+<div class="rang">
+  <figure class="tel"><figcaption>Aujourd'hui</figcaption><iframe data-q="ecran=resoudre&v=avant"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">Alignée</figcaption><iframe data-q="ecran=resoudre&v=C"></iframe></figure>
+</div>
+
+<h2>Résoudre sur ordinateur</h2>
+<div class="rang">
+  <figure class="ordi"><figcaption>Aujourd'hui <small>une colonne, picto 48 px, titre 16 px</small></figcaption><iframe data-q="ecran=resoudre&v=avant"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">A. Trois colonnes, comme Jouer <small>grand picto au-dessus du titre</small></figcaption><iframe data-q="ecran=resoudre&v=A"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">B. Deux colonnes <small>picto à gauche, comme Jouer sur téléphone</small></figcaption><iframe data-q="ecran=resoudre&v=B"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">C. Une colonne, comme aujourd'hui <small>seuls le picto et le titre changent</small></figcaption><iframe data-q="ecran=resoudre&v=C"></iframe></figure>
+</div>
+
+<h2>Apprendre</h2>
+<p>Aujourd'hui, seule « Revoir tes parties » a un picto, de 48 px ; son titre est déjà en Source Serif 19 px. Le chemin des chapitres ne change pas.<br>
+<b>Alignée</b> : le carré passe à 56 px et la flèche est dessinée comme sur la carte « Tes parties » d'Analyser. <b>D</b> : en plus, la carte « Tu sais déjà jouer ? » reçoit un picto (celui des exercices).</p>
+<div class="rang">
+  <figure class="tel"><figcaption>Aujourd'hui, 360 px</figcaption><iframe data-q="ecran=apprendre&v=avant"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">Alignée, 360 px</figcaption><iframe data-q="ecran=apprendre&v=C"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">D, 360 px</figcaption><iframe data-q="ecran=apprendre&v=D"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">D, ordinateur</figcaption><iframe data-q="ecran=apprendre&v=D"></iframe></figure>
+</div>
+
+<h2>Explorer</h2>
+<p>Aujourd'hui : cinq petites tuiles (picto de 26 px dans un carré de 36 px, titre de 13 px), trois colonnes sur ordinateur, deux sur téléphone.<br>
+<b>E1</b> : comme Résoudre (carré de 56 px, titre en Source Serif 19 px, deux colonnes sur ordinateur, une sur téléphone). <b>E2</b> : on garde les tuiles serrées, seuls le picto (48 px) et le titre (Source Serif 16 px) grandissent.</p>
+<div class="rang">
+  <figure class="tel"><figcaption>Aujourd'hui, 360 px</figcaption><iframe data-q="ecran=explorer&v=avant"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">E1, 360 px</figcaption><iframe data-q="ecran=explorer&v=E1"></iframe></figure>
+  <figure class="tel"><figcaption class="choix">E2, 360 px</figcaption><iframe data-q="ecran=explorer&v=E2"></iframe></figure>
+</div>
+<div class="rang" style="margin-top:18px">
+  <figure class="ordi"><figcaption>Aujourd'hui, ordinateur</figcaption><iframe data-q="ecran=explorer&v=avant"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">E1, ordinateur</figcaption><iframe data-q="ecran=explorer&v=E1"></iframe></figure>
+  <figure class="ordi"><figcaption class="choix">E2, ordinateur</figcaption><iframe data-q="ecran=explorer&v=E2"></iframe></figure>
+</div>
+
+<script>
+const cadres = [...document.querySelectorAll("iframe")];
+function poser(theme) { for (const f of cadres) f.src = "cadre.html?" + f.dataset.q + "&theme=" + theme; }
+poser("chang");
+for (const r of document.querySelectorAll("[name=theme]")) r.onchange = () => poser(r.value);
+addEventListener("message", e => {
+  for (const f of cadres) if (f.contentWindow === e.source) {
+    f.style.height = e.data.h + "px";
+    if (f.parentNode.classList.contains("ordi")) f.parentNode.style.height = (e.data.h / 2 + 40) + "px";
+  }
+});
+</script>
+</body>
+</html>

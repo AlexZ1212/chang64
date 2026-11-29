@@ -254,9 +254,9 @@ const makrukV = require("crypto").createHash("sha1").update(makruk, "utf8").dige
    _headers) : une page gardee en cache ne peut plus recevoir une version
    plus recente que son programme. */
 const lecons = minifyJs(fs.readFileSync(path.join(__dirname, "lecons.js"), "utf8"), "lecons.js");
-/* Le coach qui dit pourquoi (2026-11-28) : nouveaux cas du coach et clouage
-   des coups silencieux, a part pour la meme raison que lecons.js. */
-const pourquoi = minifyJs(fs.readFileSync(path.join(__dirname, "pourquoi.js"), "utf8"), "pourquoi.js");
+/* Le coach qui dit pourquoi (pourquoi.js, 2026-11-28) : depuis le
+   2026-11-29, il voyage avec coach.js dans le lot « coach », charge a la
+   demande (voir LOTS plus bas). */
 /* Badges illustres (2026-11-15) : leur moteur (badges.js) suit ui3.js ;
    medailles et textes partent dans data/ (voir badges_build.js). Depuis le
    2026-11-28, chaque morceau du lot est minifie a part : le programme est
@@ -268,7 +268,20 @@ const ui3 = minifyJs(fs.readFileSync(path.join(__dirname, "ui3.js"), "utf8").spl
 /* L'aiguillage central (2026-11-28, etape 1B) : premier morceau, pour que ses
    listes existent avant la premiere ligne de ui.js, qui declare des ecrans. */
 const aiguillage = minifyJs(fs.readFileSync(path.join(__dirname, "aiguillage.js"), "utf8"), "aiguillage.js");
-const UNITES_PROGRAMME = [["aiguillage", aiguillage], ["engine", engine], ["pieces", pieces], ["ui", ui], ["ui2", ui2], ["ui3", ui3],
+/* Les lots charges a la demande (2026-11-29, etape 1C) : chaque lot de
+   lots_build.js devient un fichier /prog/lot-<nom>.<empreinte>.js, que la
+   page ne cite pas ; lots.js (dans le programme, juste apres l'aiguillage)
+   recoit leurs adresses et les fait venir au besoin. */
+const LOTS_BUILD = require("./lots_build.js");
+const LOTS = LOTS_BUILD.LOTS.map(([nom, sources]) => {
+  const code = "/* chang64 - GNU GPL v3 or later - https://chang64.com/LICENSE */\n" +
+    sources.map(f => minifyJs(fs.readFileSync(path.join(__dirname, f), "utf8"), f)).join(";\n") + LOTS_BUILD.fin(nom);
+  const empreinte = require("crypto").createHash("sha1").update(code, "utf8").digest("hex").slice(0, 10);
+  return { nom: "lot-" + nom, lot: nom, code, chemin: LOTS_BUILD.PREFIXE + nom + "." + empreinte + ".js", apres: true };
+});
+const lotsJs = minifyJs(fs.readFileSync(path.join(__dirname, "lots.js"), "utf8")
+  .replace("__LOTS__", JSON.stringify(Object.fromEntries(LOTS.map(l => [l.lot, l.chemin])))), "lots.js");
+const UNITES_PROGRAMME = [["aiguillage", aiguillage], ["lots", lotsJs], ["engine", engine], ["pieces", pieces], ["ui", ui], ["ui2", ui2], ["ui3", ui3],
   ...BADGES_BUILD.morceaux().map(([n, c]) => [n, minifyJs(c.split("__MAKRUK_V__").join(makrukV), n + ".js")])];
 /* Variantes anglaises des reactions de l'app (ton.json, 2026-11-15) : voir
    TON_EN dans i18n.js. Les autres langues ont les leurs dans leur app.js. */
@@ -638,24 +651,25 @@ const NL = String(OP.o.split("\n").filter(Boolean).length);
    Fichiers « fonctions » : les fonctions de premier niveau, rangees par
    domaine pour qu'une modification ne change qu'un fichier (socle, ecrans et
    badges, compte et parties entre membres). Fichier « demarrage » : tout le
-   reste, dans l'ordre, charge en dernier. Puis pourquoi.js et lecons.js, qui
-   enveloppent des fonctions du programme et doivent passer apres lui.
+   reste, dans l'ordre, charge en dernier. Puis lecons.js, qui s'abonne a
+   l'aiguillage et doit passer apres lui. Les lots (LOTS plus haut) sont
+   ecrits au meme endroit, sans balise dans la page.
    Chaque fichier a son plafond (check_poids_script.js) : 600 000 caracteres,
    l'ancien plafond du bloc unique, qui ne sera plus releve. */
 const PROG = require("./programme_build.js");
 const GROUPES_PROGRAMME = [
-  ["fonctions-socle", ["aiguillage", "engine", "pieces", "ui", "ui2"]],
+  ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "bilan", "duel", "themes", "webapp"]],
-  ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "premove", "badges_membres", "coach",
+  ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "premove", "badges_membres",
     "pictos", "jouer", "apprendre", "parties", "signaler", "navigation", "reglages_rapides"]]
 ];
 const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
-for (const [nom, code] of [["pourquoi", pourquoi], ["lecons", lecons]])
+for (const [nom, code] of [["lecons", lecons]])
   PROGRAMME.push({ nom, code, chemin: "/prog/" + nom + "." + PROG.empreinte(code) + ".js", apres: true });
+PROGRAMME.push(...LOTS);
 fs.mkdirSync(OUT + "/prog", { recursive: true });
 for (const f of PROGRAMME) fs.writeFileSync(OUT + f.chemin, f.code);
 app = app.replace("<!--__PROGRAMME__-->\n", PROG.balises(PROGRAMME.filter(f => !f.apres)))
-  .replace("__POURQUOI__", PROGRAMME.find(f => f.nom === "pourquoi").chemin)
   .replace("__LECONS__", PROGRAMME.find(f => f.nom === "lecons").chemin);
 console.log("Programme          : " + PROGRAMME.map(f => f.chemin.replace("/prog/", "") + " " + Math.round(f.code.length / 1024) + " Ko").join(", "));
 
@@ -2554,7 +2568,7 @@ for (const l of LANGUES) {
      les scripts externes : on y recolle le programme dans le bloc en ligne
      (programme_build.js, recoller), comme tests/outils/page_langue.js. */
   if (l.code === "en") fs.writeFileSync(path.join(__dirname, "site-index.html"),
-    PROG.recoller(h, chemin => PROGRAMME.find(f => f.chemin === chemin).code));
+    PROG.recoller(h, chemin => PROGRAMME.find(f => f.chemin === chemin).code, LOTS.map(l => l.code)));
 }
 
 /* ---------- images de partage (Open Graph) ---------- */

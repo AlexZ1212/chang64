@@ -14,6 +14,9 @@
 window.addEventListener("error",function(e){
   var s=e&&e.target;
   if(!s||s.tagName!=="SCRIPT"||!/\/prog\//.test(s.src||""))return;
+  /* Un lot charge a la demande (lots.js, 2026-11-29) a son propre repli : pas
+     de rechargement, qui ferait perdre l'ecran en cours. */
+  if(s.hasAttribute("data-lot"))return;
   try{
     var k="chang64:prog-recharge";
     if(sessionStorage.getItem(k)===s.src)return;

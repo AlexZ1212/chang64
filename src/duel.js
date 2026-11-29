@@ -131,17 +131,20 @@ if(typeof eloEchec==="function"){const av=eloEchec;eloEchec=function(){if(duelIc
    decision d'Alexandre) : ni montee, ni descente, et les suites de reussites
    ou d'erreurs reprennent apres le duel la ou elles en etaient. Resolus,
    serie, objectif du jour et file « a revoir » comptent toujours. */
-function duelSansEchelle(av){
-  return function(){
-    if(!duelIci())return av.apply(this,arguments);
+/* registerSolved et registerPartial (points « exercice:resolu » et
+   « exercice:partiel », aiguillage.js, 2026-11-29) : l'ancien « finally »
+   dans « enfin ». */
+const duelSansEchelle={
+  avant(){
+    if(!duelIci())return null;
     const c=prog.correctRun,w=prog.wrongRun;
     echelleGelee=true;
-    try{return av.apply(this,arguments);}
-    finally{echelleGelee=false;prog.correctRun=c;prog.wrongRun=w;}
-  };
-}
-registerSolved=duelSansEchelle(registerSolved);
-registerPartial=duelSansEchelle(registerPartial);
+    return {c:c,w:w};
+  },
+  enfin(e,g){if(g){echelleGelee=false;prog.correctRun=g.c;prog.wrongRun=g.w;}}
+};
+abonner("exercice:resolu","duel",duelSansEchelle);
+abonner("exercice:partiel","duel",duelSansEchelle);
 /* registerWrong (point « exercice:rate », aiguillage.js) : la faute est
    notee, puis le meme gel que duelSansEchelle, son « finally » dans « enfin ».
    duelIci() est lu deux fois, comme dans l'ancienne enveloppe double. */

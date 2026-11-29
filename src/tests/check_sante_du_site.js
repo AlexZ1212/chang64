@@ -74,7 +74,10 @@ T("le script en ligne se parse", err===null, err);
    affichage. Memes seuils que check_poids_script.js. */
 const prog=[...idx.matchAll(/<script src="(\/prog\/[^"]+)" defer><\/script>/g)].map(x=>x[1]);
 T("la page charge son programme depuis /prog/", prog.length>=4, prog.join(" "));
-for(const f of prog){
+/* Et les lots charges a la demande (lots.js, 2026-11-29), que la page ne cite pas. */
+const lotsProg=fs.readdirSync(S+"/prog").filter(f=>/^lot-.+\.js$/.test(f)).map(f=>"/prog/"+f);
+T("les lots charges a la demande sont sous /prog/", lotsProg.length>=1, lotsProg.join(" "));
+for(const f of prog.concat(lotsProg)){
   const ex=fs.existsSync(S+f), code=ex?fs.readFileSync(S+f,"utf8"):"";
   let e2=null; try{new (require("vm").Script)(code);}catch(e){e2=e.message;}
   T(f+" existe et se parse", ex&&e2===null, ex?e2:"absent");

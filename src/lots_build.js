@@ -1,0 +1,25 @@
+/* chang64 - la liste des lots charges a la demande (2026-11-29, etape 1C du
+   plan « capacite a grandir »). Voir lots.js pour le fonctionnement dans la
+   page.
+
+   Chaque lot : son nom (celui que lotCharger() recoit) et ses fichiers
+   sources, dans l'ordre ou ils s'executent. La construction (build_site.js)
+   minifie chaque fichier a part, les met bout a bout, ajoute
+   lotArrive("<nom>") a la fin, et ecrit le tout sous
+   /prog/lot-<nom>.<empreinte>.js. Les tests (check_cliquet_enveloppes.js,
+   check_aiguillage.js, check_lots.js) lisent cette meme liste.
+
+   Un fichier qui entre dans un lot sort du lot de badges_build.js (sinon il
+   serait aussi dans le demarrage) et ne doit plus rien remplacer
+   (`x = function` sur une fonction du programme) : il s'abonne a
+   l'aiguillage. */
+const LOTS = [
+  /* Le coach de relecture et le coach qui dit pourquoi (pourquoi.js, qui
+     complete COACH : il passe donc apres coach.js). */
+  ["coach", ["coach.js", "pourquoi.js"]]
+];
+const PREFIXE = "/prog/lot-";
+/* Ce que la construction ajoute a la fin d'un lot. */
+const fin = nom => "\nif(typeof lotArrive===\"function\")lotArrive(" + JSON.stringify(nom) + ");\n";
+function fichiers() { return LOTS.flatMap(l => l[1]); }
+module.exports = { LOTS, PREFIXE, fin, fichiers };

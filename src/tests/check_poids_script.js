@@ -32,7 +32,10 @@ const page = l => fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.ht
 const fichiersProg = h => [...h.matchAll(/<script src="(\/prog\/[^"]+)" defer><\/script>/g)].map(m => m[1]);
 const lireProg = src => fs.readFileSync(path.join(SITE, src), "utf8");
 const enLigne = h => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const script = h => enLigne(h).join("\n") + "\n" + fichiersProg(h).filter(f => f.startsWith("/prog/app-")).map(lireProg).join("\n");
+/* Les lots charges a la demande (lots.js, 2026-11-29) : la page ne les cite
+   pas, ils sont sous /prog/lot-*. Ils comptent dans les controles de contenu. */
+const lots = () => fs.readdirSync(path.join(SITE, "prog")).filter(f => /^lot-.+\.js$/.test(f)).map(f => "/prog/" + f);
+const script = h => enLigne(h).join("\n") + "\n" + fichiersProg(h).filter(f => f.startsWith("/prog/app-")).concat(lots()).map(lireProg).join("\n");
 const bloc = h => JSON.parse(h.match(/<script type="application\/json" id="langue">([\s\S]*?)<\/script>/)[1]);
 const TON = JSON.parse(fs.readFileSync(path.join(SRC, "ton_en.json"), "utf8"));
 const LEGAL = JSON.parse(fs.readFileSync(path.join(SRC, "legal_en.json"), "utf8"));
@@ -42,9 +45,10 @@ const LEGAL = JSON.parse(fs.readFileSync(path.join(SRC, "legal_en.json"), "utf8"
   const en = page("en"), sEn = script(en);
   /* Memes plafonds que check_sante_du_site : un seul jeu de seuils a suivre. */
   const prog = fichiersProg(en);
-  T("la page charge le programme depuis /prog/ : trois fichiers de fonctions, le demarrage, puis pourquoi et lecons",
-    prog.length === 6 && prog.slice(0, 3).every(f => /\/prog\/app-fonctions-/.test(f)) && /\/prog\/app-demarrage\./.test(prog[3]) && /\/prog\/pourquoi\./.test(prog[4]) && /\/prog\/lecons\./.test(prog[5]), prog.join(" "));
-  for (const f of prog) T("plafond par fichier : " + f + " fait moins de 600 000 caracteres", lireProg(f).length < 600000, lireProg(f).length);
+  T("la page charge le programme depuis /prog/ : trois fichiers de fonctions, le demarrage, puis lecons (pourquoi est dans le lot « coach »)",
+    prog.length === 5 && prog.slice(0, 3).every(f => /\/prog\/app-fonctions-/.test(f)) && /\/prog\/app-demarrage\./.test(prog[3]) && /\/prog\/lecons\./.test(prog[4]), prog.join(" "));
+  T("le lot « coach » existe, hors de la page", lots().some(f => /\/prog\/lot-coach\.[0-9a-f]{10}\.js$/.test(f)), lots().join(" "));
+  for (const f of prog.concat(lots())) T("plafond par fichier : " + f + " fait moins de 600 000 caracteres", lireProg(f).length < 600000, lireProg(f).length);
   for (const l of CODES) T("premier affichage : la page " + l + " fait moins de 500 000 caracteres", page(l).length < 500000, page(l).length);
   T("le programme n'est plus dans la page : aucun bloc en ligne de plus de 20 000 caracteres", CODES.every(l => enLigne(page(l)).every(x => x.length < 20000)),
     CODES.map(l => Math.max(...enLigne(page(l)).map(x => x.length))).join(" "));

@@ -68,9 +68,9 @@ function morceaux() {
     ["premove", fs.readFileSync(path.join(__dirname, "premove.js"), "utf8")],
     /* Badges des parties entre membres et des nouvelles fonctions (2026-11-22). */
     ["badges_membres", fs.readFileSync(path.join(__dirname, "badges_membres.js"), "utf8")],
-    /* Coach de relecture et exercices tires des parties (2026-11-22). Apres
-       duel.js : il enveloppe a son tour registerSolved. */
-    ["coach", fs.readFileSync(path.join(__dirname, "coach.js"), "utf8")],
+    /* Le coach de relecture (coach.js, 2026-11-22) n'est plus ici depuis le
+       2026-11-29 : il forme avec pourquoi.js le lot « coach », charge a la
+       demande (lots_build.js, lots.js). */
     /* Onglet Jouer et pictogrammes des cartes (2026-11-19). */
     ["pictos", require("./pictos_build.js").pictosSource()],
     ["jouer", fs.readFileSync(path.join(__dirname, "jouer.js"), "utf8")],

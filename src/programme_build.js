@@ -84,9 +84,13 @@ function decouper(unites, groupes) {
 function balises(fichiers) { return fichiers.map(f => `<script src="${f.chemin}" defer></script>\n`).join(""); }
 
 const MOTIF = /<\/script>\n((?:<script src="\/prog\/app-[^"]+" defer><\/script>\n)+)/;
-function recoller(html, lire) {
+/* lots (2026-11-29, etape 1C) : le code des lots charges a la demande
+   (lots_build.js), recolle a la suite du programme, comme si le joueur les
+   avait deja fait venir. Sans eux, la page est celle d'une premiere visite. */
+function recoller(html, lire, lots) {
+  const sans = c => c.startsWith(ENTETE) ? c.slice(ENTETE.length) : c;
   return html.replace(MOTIF, (m, tags) =>
-    "\n" + [...tags.matchAll(/src="([^"]+)"/g)].map(x => { const c = lire(x[1]); return c.startsWith(ENTETE) ? c.slice(ENTETE.length) : c; }).join("") + "</script>\n");
+    "\n" + [...tags.matchAll(/src="([^"]+)"/g)].map(x => sans(lire(x[1]))).join("") + (lots || []).map(sans).join("") + "</script>\n");
 }
 
 module.exports = { decouper, balises, recoller, empreinte, PREFIXE };

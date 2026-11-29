@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 102,
+ "total": 94,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -15,7 +15,13 @@
   "saveFinishedGame",
   "renderProgress",
   "registerWrong",
-  "loadPuzzle"
+  "loadPuzzle",
+  "loadPuzzleById",
+  "registerSolved",
+  "registerPartial",
+  "explainSentence",
+  "coachPhrase",
+  "coachAfficher"
  ],
  "points": {
   "setMode": "ecran",
@@ -24,7 +30,13 @@
   "saveFinishedGame": "partie:enregistree",
   "renderProgress": "progression",
   "registerWrong": "exercice:rate",
-  "loadPuzzle": "exercice:charge"
+  "loadPuzzle": "exercice:charge",
+  "loadPuzzleById": "exercice:par-id",
+  "registerSolved": "exercice:resolu",
+  "registerPartial": "exercice:partiel",
+  "explainSentence": "exercice:explication",
+  "coachPhrase": "coach:phrase",
+  "coachAfficher": "coach:affiche"
  },
  "enveloppes": {
   "applyDeepLink": 3,
@@ -46,8 +58,6 @@
   "onSquare": 2,
   "playUser": 2,
   "refreshGame": 2,
-  "registerPartial": 2,
-  "registerSolved": 2,
   "render": 2,
   "renderExtraStats": 2,
   "renderPrefs": 2,
@@ -59,8 +69,6 @@
   "bravoTenter": 1,
   "bxActivite": 1,
   "bxAdopterLocal": 1,
-  "coachAfficher": 1,
-  "coachPhrase": 1,
   "copyText": 1,
   "cpVue": 1,
   "directRecu": 1,
@@ -69,12 +77,10 @@
   "editApplyDrop": 1,
   "eloBloc": 1,
   "eloEchec": 1,
-  "explainSentence": 1,
   "gameOver": 1,
   "handleDebutClick": 1,
   "hintPuzzle": 1,
   "leconFinRendre": 1,
-  "loadPuzzleById": 1,
   "majBoutonSuivant": 1,
   "menuOuvrir": 1,
   "menuPoint": 1,

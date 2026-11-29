@@ -13,7 +13,7 @@
 
   "lance_tout": [
     "src/aiguillage.js", "src/ui.js", "src/ui2.js", "src/ui3.js",
-    "src/template.html", "src/build_site.js",
+    "src/template.html", "src/build_site.js", "src/page_traduite.js",
     "src/programme_build.js", "src/programme_secours.js", "src/lots.js", "src/lots_build.js",
     "src/engine.js", "src/engine_browser.js", "src/i18n.js",
     "src/site-index.html", "src/package.json",
@@ -124,7 +124,7 @@
       "tests": [
         "check_bascule_langue", "check_traductions", "check_italien_da", "check_ponctuation_html",
         "check_typographie_boutons", "check_touche_pas_clique", "check_noms_variantes",
-        "i18ntest"
+        "i18ntest", "check_page_traduite"
       ],
       "sources": [
         "src/langues/**", "src/badges-textes/**", "src/grammaire.js",

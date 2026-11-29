@@ -113,6 +113,12 @@ function t(s,v){
 /* textes statiques du document : relevés une fois, retraduits à la demande */
 let i18nText=[],i18nAttr=[];
 function collectI18n(){
+  /* Depuis le 2026-11-29 (etape 1A bis), build_site.js ecrit la page
+     directement dans sa langue, en executant ce code-ci a la construction
+     (page_traduite.js), et note "traduite" dans le bloc de langue. Rien a
+     relever : le texte de la page n'est plus de l'anglais, et un mot traduit
+     pris pour une cle anglaise pourrait etre retraduit de travers. */
+  if(PAGE_LANGUE.traduite)return;
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
   let n;
   while((n=walk.nextNode())){

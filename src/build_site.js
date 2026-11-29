@@ -2560,8 +2560,16 @@ function pageApplication(lang) {
       : datesPied(lang, datesApp));
 }
 const GRAMMAIRE_GABARIT = TRAD.GRAMMAIRE.gabarit;
+/* La page arrive deja traduite (etape 1A bis, 2026-11-29) : le corps est
+   ecrit dans la langue de la page par le code meme de i18n.js, execute ici
+   dans jsdom (page_traduite.js). Avant, il l'etait au chargement, et Chrome
+   peignait souvent l'accueil en anglais d'abord. */
+const PAGE_TRADUITE = require("./page_traduite.js");
+if (!PAGE_TRADUITE.disponible()) console.log("ATTENTION          : jsdom absent, pages traduites au chargement comme avant (npm install)");
 for (const l of LANGUES) {
-  const h = pageApplication(l.code);
+  const trad = l.code === "en" ? { html: PAGE_TRADUITE.marquer(pageApplication(l.code)), absent: true } : PAGE_TRADUITE.traduire(pageApplication(l.code));
+  const h = trad.html;
+  if (!trad.absent) console.log("Page traduite " + l.code.padEnd(5) + ": " + trad.textes + " textes, " + trad.attributs + " attributs");
   fs.mkdirSync(path.join(OUT, l.accueil), { recursive: true });
   fs.writeFileSync(path.join(OUT, l.accueil, "index.html"), h);
   /* Les suites uitest*.js lisent cette page avec jsdom, qui ne charge pas

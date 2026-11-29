@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 85,
+ "total": 84,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -26,7 +26,8 @@
   "checkBadges",
   "menuFermer",
   "menuPoint",
-  "menuOuvrir"
+  "menuOuvrir",
+  "cpVue"
  ],
  "points": {
   "setMode": "ecran",
@@ -46,7 +47,8 @@
   "checkBadges": "badges:verifier",
   "menuFermer": "menu:fermer",
   "menuPoint": "menu:point",
-  "menuOuvrir": "menu:ouvrir"
+  "menuOuvrir": "menu:ouvrir",
+  "cpVue": "compte:vue"
  },
  "enveloppes": {
   "applyDeepLink": 3,
@@ -77,7 +79,6 @@
   "bxActivite": 1,
   "bxAdopterLocal": 1,
   "copyText": 1,
-  "cpVue": 1,
   "directRecu": 1,
   "duelVueCree": 1,
   "duelVueReponse": 1,

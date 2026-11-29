@@ -157,7 +157,11 @@ const AIG_ORDRE = {
   "menu:point": ["compte_duels"],
   /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
      compte_duels relit les defis entre membres. */
-  "menu:ouvrir": ["compte_duels"]
+  "menu:ouvrir": ["compte_duels"],
+  /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
+     donnees]). Apres le coeur : pays relit le pays et la fiche privee du
+     serveur sur l'ecran « connecte ». */
+  "compte:vue": ["pays"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

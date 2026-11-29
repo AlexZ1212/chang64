@@ -21,6 +21,13 @@ const { CODES } = require("../langues/registre.js");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + (typeof d === "string" ? d : JSON.stringify(d)) : "")); } };
 const pause = ms => new Promise(r => setTimeout(r, ms));
+/* Fermer une page d'essai : on laisse d'abord finir ce qu'elle a lance. Changer
+   d'ecran pour Jouer relit la liste des parties au serveur, et la reponse
+   arrive un instant plus tard ; jsdom retire le document a la fermeture, la
+   suite de cette lecture plantait alors tout le fichier (vu le 29/11 avec
+   l'aiguillage central, ou la relecture part tout de suite et non plus par un
+   minuteur que la fermeture annulait). Un vrai navigateur garde son document. */
+const fermer = async w => { await pause(60); w.close(); };
 async function jusqua(f, ms) { const fin = Date.now() + (ms || 5000); while (Date.now() < fin) { try { if (f()) return true; } catch (e) {} await pause(15); } return false; }
 const net = s => String(s).replace(/[\u00a0\u202f\u2009]/g, " ").replace(/[\u2060\ufeff]/g, "");
 const JOUR = 864e5;
@@ -95,7 +102,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   await recevoir(p, etat({ coups: ["e2e4"] }));
   T("apres un coup : aucune carte", cache("notifsCarte") && $("notifsCarte").textContent === "");
   T("rien n'est demande au navigateur, rien n'est ecrit au serveur", p.demandes === 0 && p.abonnements.length === 0 && !p.appels.some(a => a.route === "notifs"));
-  w.close();
+  await fermer(w);
 
   /* ===== 2. L'interrupteur et la carte ===== */
   console.log("Avec la cle du serveur");
@@ -200,7 +207,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   T("un autre membre sur le meme appareil : eteint tant qu'il n'a rien demande", $("notifsBascule").getAttribute("aria-checked") === "false");
   w.eval("cp.pseudo='Anna';notifsRendre()");
   const garde = w.localStorage.getItem("chang64:notifs");
-  w.close();
+  await fermer(w);
 
   /* ===== 3. La visite suivante : remise d'accord sans rien demander ===== */
   console.log("A la visite suivante");
@@ -218,7 +225,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   w.eval("corrActualiser()");
   await pause(150);
   T("une seule fois par chargement, pas a chaque lecture de la liste", p.appels.filter(x => x.route === "notifs").length === 1);
-  w.close();
+  await fermer(w);
   /* La carte vue puis laissee sans reponse ne revient pas. */
   p = await ouvrir(); w = p.w; d = w.document;
   $ = id => d.getElementById(id); cache = id => $(id).classList.contains("hide");
@@ -238,7 +245,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   await recevoir(p, etat({ coups: ["e2e4"] }));
   T("une seule fois : la carte vue puis laissee sans reponse ne revient pas", vue && cache("notifsCarte") && p.demandes === 0 && JSON.parse(w.localStorage.getItem("chang64:notifs")).carte === 1);
   T("l'interrupteur, lui, reste la", (w.eval("setMode('jouer')"), !cache("notifsLigne")) && $("notifsBascule").getAttribute("aria-checked") === "false");
-  w.close();
+  await fermer(w);
   const vieux = JSON.parse(garde);
   p = await ouvrir({ permission: "granted", garde: { "chang64:notifs": JSON.stringify(vieux) } }); w = p.w; d = w.document;
   $ = id => d.getElementById(id); cache = id => $(id).classList.contains("hide");
@@ -246,7 +253,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   w.eval(MEMBRE + "setMode('jouer')");
   await jusqua(() => p.appels.some(x => x.route === "notifs"));
   T("abonnement perdu par le navigateur : il est repris sans question et renvoye au serveur", p.demandes === 0 && p.abonnements.length === 1 && p.appels.filter(x => x.route === "notifs").length === 1 && !!p.appels.find(x => x.route === "notifs").abonner);
-  w.close();
+  await fermer(w);
   /* La cle du site a change : l'ancien abonnement ne vaut plus rien. */
   p = await ouvrir({ permission: "granted", garde: { "chang64:notifs": garde } }); w = p.w; d = w.document;
   $ = id => d.getElementById(id); cache = id => $(id).classList.contains("hide");
@@ -254,7 +261,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   w.eval(MEMBRE + "setMode('jouer')");
   await jusqua(() => p.abonnements.length === 1);
   T("cle du site changee : l'abonnement est refait avec la nouvelle", p.desabonnements === 1 && Buffer.from(p.abonnements[0].applicationServerKey).toString("base64url") === "B" + "C".repeat(85) + "A");
-  w.close();
+  await fermer(w);
 
   /* ===== 4. Refus dans le navigateur ===== */
   console.log("Le membre refuse dans son navigateur");
@@ -278,7 +285,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   $("notifsBascule").click();
   await pause(60);
   T("le toucher ne redemande rien", p.demandes === 1);
-  w.close();
+  await fermer(w);
 
   /* « Me prevenir » accepte. */
   p = await ouvrir(); w = p.w; d = w.document;
@@ -299,7 +306,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   T("« Me prevenir » accepte : abonne, et la carte part", p.demandes === 1 && p.abonnements.length === 1 && cache("notifsCarte") && w.eval("notifsAllumees()") === true);
   await recevoir(p, etat({ moi: "n", coups: ["e2e4", "e7e5", "g1f3", "b8c6"], phase: "jeu" }));
   T("elle ne revient pas", cache("notifsCarte"));
-  w.close();
+  await fermer(w);
 
   /* ===== 5. iPhone sans l'application installee ===== */
   console.log("iPhone, application pas installee");
@@ -321,7 +328,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   $("notifsCarte").querySelector('[data-notifs="voir"]').click();
   await pause(60);
   T("« Voir comment » : le mode d'emploi, et la carte ne revient plus", !$("menuAppVue").hidden && cache("notifsCarte") && JSON.parse(w.localStorage.getItem("chang64:notifs")).carte === 1);
-  w.close();
+  await fermer(w);
 
   /* ===== 6. Le service worker ===== */
   console.log("Service worker");

@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 84,
+ "total": 83,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -27,7 +27,8 @@
   "menuFermer",
   "menuPoint",
   "menuOuvrir",
-  "cpVue"
+  "cpVue",
+  "duelVueCree"
  ],
  "points": {
   "setMode": "ecran",
@@ -48,7 +49,8 @@
   "menuFermer": "menu:fermer",
   "menuPoint": "menu:point",
   "menuOuvrir": "menu:ouvrir",
-  "cpVue": "compte:vue"
+  "cpVue": "compte:vue",
+  "duelVueCree": "duel:cree"
  },
  "enveloppes": {
   "applyDeepLink": 3,
@@ -80,7 +82,6 @@
   "bxAdopterLocal": 1,
   "copyText": 1,
   "directRecu": 1,
-  "duelVueCree": 1,
   "duelVueReponse": 1,
   "editApplyDrop": 1,
   "eloBloc": 1,

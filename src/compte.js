@@ -1660,22 +1660,19 @@ if(typeof abonner==="function")abonner("menu:point","compte_duels",()=>{cpdPoint
 /* Point « menu:ouvrir » (aiguillage.js) : apres le coeur. */
 if(typeof abonner==="function")abonner("menu:ouvrir","compte_duels",()=>{cpdCharger().then(()=>{if(typeof menuPoint==="function")menuPoint();});});
 /* Fin d'un defi cree : proposer de l'envoyer a un membre. */
-{
-  const av=duelVueCree;
-  duelVueCree=function(ids,moi){
-    const r=av.apply(this,arguments);
-    const fermer=document.querySelector("#duelContenu .duel-fermer");
-    if(cp&&fermer){
-      cpdEnvoi={ids:ids,moi:moi};
-      fermer.insertAdjacentHTML("beforebegin",'<div class="duel-membre"><label class="duel-nom" for="duelMembre"><span>'+cpE("Or send it to a member")+"</span>"+
-        '<input type="text" id="duelMembre" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+cpE("Username")+'" value="'+echapper(cpdRevanche)+'" aria-describedby="duelTrouves"></label>'+
-        '<div class="tc-chips membres-trouves" id="duelTrouves" data-pour="duelMembre" aria-live="polite"></div>'+
-        '<button type="button" class="btn" data-duel-membre>'+cpE("Send to this member")+'</button><p class="duel-note" id="duelMembreMsg" aria-live="polite"></p></div>');
-    }
-    cpdRevanche="";
-    return r;
-  };
-}
+/* Point « duel:cree » (aiguillage.js) : apres le coeur. */
+if(typeof abonner==="function")abonner("duel:cree","compte_duels",e=>{
+  const ids=e.args[0],moi=e.args[1];
+  const fermer=document.querySelector("#duelContenu .duel-fermer");
+  if(cp&&fermer){
+    cpdEnvoi={ids:ids,moi:moi};
+    fermer.insertAdjacentHTML("beforebegin",'<div class="duel-membre"><label class="duel-nom" for="duelMembre"><span>'+cpE("Or send it to a member")+"</span>"+
+      '<input type="text" id="duelMembre" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+cpE("Username")+'" value="'+echapper(cpdRevanche)+'" aria-describedby="duelTrouves"></label>'+
+      '<div class="tc-chips membres-trouves" id="duelTrouves" data-pour="duelMembre" aria-live="polite"></div>'+
+      '<button type="button" class="btn" data-duel-membre>'+cpE("Send to this member")+'</button><p class="duel-note" id="duelMembreMsg" aria-live="polite"></p></div>');
+  }
+  cpdRevanche="";
+});
 /* Fin d'un defi releve chez un membre : la reponse part au serveur, pas dans
    un lien. */
 async function cpdRepondre(ids,adv,moi){

@@ -266,7 +266,10 @@ function duelMajLien(){
   const b=c.querySelector("button");
   if(b&&r&&!r.contains(document.activeElement))b.focus();
 }
-function duelVueCree(ids,moi){
+/* Point d'aiguillage « duel:cree » (aiguillage.js, 2026-11-29) : l'envoi a un
+   membre (compte.js) s'ajoute apres ; duelVueCreeDessiner est le coeur. */
+function duelVueCree(ids,moi){return aiguiller("duel:cree",this,arguments,duelVueCreeDessiner);}
+function duelVueCreeDessiner(ids,moi){
   const pc=duelPremiers(moi.r);
   const titre=pc===DUEL_N?t("Flawless!"):pc>=3?t("Well played!"):t("Duel ready");
   duelLienCourant=()=>duelLien(ids,Object.assign({},moi,{n:duelNomCourant()}),null);

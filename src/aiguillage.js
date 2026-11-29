@@ -161,7 +161,10 @@ const AIG_ORDRE = {
   /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
      donnees]). Apres le coeur : pays relit le pays et la fiche privee du
      serveur sur l'ecran « connecte ». */
-  "compte:vue": ["pays"]
+  "compte:vue": ["pays"],
+  /* Fin d'un duel d'exercices cree (duelVueCree, duel.js ; e.args = [ids,
+     moi]). Apres le coeur : compte_duels propose de l'envoyer a un membre. */
+  "duel:cree": ["compte_duels"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

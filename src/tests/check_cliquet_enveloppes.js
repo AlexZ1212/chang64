@@ -47,7 +47,10 @@ const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWi
    pictogrammes, fabriques a la construction), puis les fichiers a part. */
 function fichiers() {
   const lot = fs.readFileSync(path.join(SRC, "badges_build.js"), "utf8").match(/readFileSync\(path\.join\(__dirname, "([a-z_0-9]+\.js)"\)/g).map(x => x.match(/"([^"]+)"\)$/)[1]);
-  return ["engine_browser.js", "pieces_browser.js", "aiguillage.js", "ui.js", "ui2.js", "ui3.js", ...lot, "lecons.js", "pourquoi.js"];
+  /* Et les lots charges a la demande (lots_build.js, 2026-11-29) : coach.js
+     y est passe ; il est lu ici sur toutes les versions (--ref compris). */
+  return [...new Set(["engine_browser.js", "pieces_browser.js", "aiguillage.js", "lots.js", "ui.js", "ui2.js", "ui3.js", ...lot, "lecons.js", "pourquoi.js",
+    ...require(path.join(SRC, "lots_build.js")).fichiers()])];
 }
 function compter(lire) {
   const arbres = [];

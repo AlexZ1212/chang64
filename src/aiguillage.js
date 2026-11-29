@@ -58,7 +58,8 @@
  *        ouvrir(opts,de,m){...},    // ce qu'il fait en s'ouvrant (de : l'ecran d'avant)
  *        fermer(vers){...},         // ce qu'il fait quand on le quitte pour un autre
  *        fichier:null               // reserve a l'etape 1C : le fichier a charger s'il n'est
- *      });                          // pas encore la. Rien ne lit encore ce champ.
+ *      });                          // pas encore la. Rien ne lit encore ce champ (le premier
+ *                                   // lot, le coach, n'a pas d'ecran a lui : voir lots.js).
  *
  *    setMode (ui.js) ne fait plus que consulter ce registre : lui seul allume
  *    un onglet et montre un bloc. Jouer et Apprendre n'empruntent plus l'ecran
@@ -113,7 +114,30 @@ const AIG_ORDRE = {
   "exercice:rate": ["coach", "duel", "bilan", "badges", "compagnon"],
   /* Exercice pose sur l'echiquier (loadPuzzle, ui.js). Le bouton « Reessayer »
      (btnRetry, ui.js) appelle le coeur seul, sans ces abonnes, comme avant. */
-  "exercice:charge": ["lecons", "coach", "duel", "badges"]
+  "exercice:charge": ["lecons", "coach", "duel", "badges", "lots"],
+  /* --- Etape 1C (2026-11-29) : le lot « coach » (coach.js et pourquoi.js)
+     se charge a la demande (lots.js) ; ses anciennes enveloppes deviennent
+     ces points. « lots » (lots.js) est l'abonne qui fait venir le lot. --- */
+  /* Exercice demande par son identifiant (loadPuzzleById, ui.js ; e.args =
+     [id, pret]). coach sert les positions tirees des parties (« pj... ») et
+     remplace le coeur ; s'il n'est pas encore la, lots le fait venir, puis
+     rappelle loadPuzzleById. */
+  "exercice:par-id": ["coach", "lots"],
+  /* Exercice reussi du premier coup, ou apres des essais (registerSolved,
+     registerPartial, ui.js). Gel de l'echelle dans « avant », degel dans
+     « enfin », comme pour « exercice:rate » : coach a l'exterieur (il etait
+     colle apres duel.js). */
+  "exercice:resolu": ["coach", "duel"],
+  "exercice:partiel": ["coach", "duel"],
+  /* La phrase qui explique un exercice (explainSentence, ui.js) : pourquoi
+     y ajoute le clouage des coups silencieux, dans « apres ». */
+  "exercice:explication": ["pourquoi"],
+  /* La phrase du coach pour une faute (coachPhrase, coach.js) : pourquoi
+     remplace le coeur pour ses propres cas. */
+  "coach:phrase": ["pourquoi"],
+  /* Le bloc « Le coach » de la revue (coachAfficher, coach.js) : lecons y
+     ajoute ses liens apres le coeur. */
+  "coach:affiche": ["lecons"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

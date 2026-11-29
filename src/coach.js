@@ -441,7 +441,10 @@ function coachFenApres(fen,u){
    coup ; mots : les pieces en toutes lettres, pour les lecteurs d'ecran. Les
    coups sont ecrits en notation anglaise : l'observateur de ui3.js les passe
    en figurines a l'affichage. */
-function coachPhrase(e,fen,coup,mots){
+/* Point d'aiguillage « coach:phrase » (aiguillage.js, 2026-11-29) :
+   pourquoi.js y dit ses propres cas. */
+function coachPhrase(e,fen,coup,mots){return aiguiller("coach:phrase",this,arguments,coachPhraseCas);}
+function coachPhraseCas(e,fen,coup,mots){
   const depuis=e.de==="avant"?fen:coachFenApres(fen,coup);
   const ecrire=s=>mots&&typeof sanEnMots==="function"?sanEnMots(s):s;
   const move=e.coup?ecrire(coachSan(depuis,e.coup)):"";
@@ -648,7 +651,10 @@ function coachRejouer(){
 function coachEffacer(){
   const b=$("coachBloc");if(b)b.classList.add("hide");
 }
-function coachAfficher(){
+/* Point « coach:affiche » (aiguillage.js, 2026-11-29) : lecons.js y pose ses
+   liens vers les lecons. */
+function coachAfficher(){return aiguiller("coach:affiche",this,arguments,coachBlocRemplir);}
+function coachBlocRemplir(){
   const bloc=$("coachBloc");if(!bloc)return;
   if(typeof analysis==="undefined"||!analysis||!analysis.coach){bloc.classList.add("hide");return;}
   const P=analysis.plies,fautes=[];
@@ -701,30 +707,27 @@ function coachAfficher(){
   bloc.classList.remove("hide");
 }
 
-/* ---------- Branchements (dans la page seulement) ---------- */
+/* ---------- Branchements (dans la page seulement) ----------
+   Depuis le 2026-11-29 (etape 1C), ce fichier et pourquoi.js forment le lot
+   « coach », charge a la demande (lots.js) : a la premiere revue, au premier
+   exercice tire d'une partie, au premier coup silencieux. Il ne remplace
+   plus aucune fonction : il s'abonne a l'aiguillage, a son rang (AIG_ORDRE),
+   quel que soit le moment ou il arrive. */
 if(typeof document!=="undefined"&&typeof loadPuzzleById==="function"&&typeof finishPuzzle==="function"){
-  {const av=loadPuzzleById;loadPuzzleById=function(id,pret){const p=coachPuzzle(id);if(p){pret(p);return;}return av.apply(this,arguments);};}
+  /* Un exercice de la file tire d'une partie : servi ici, sans passer par la banque. */
+  abonner("exercice:par-id","coach",{avant(e){const p=coachPuzzle(e.args[0]);if(p){e.args[1](p);e.remplacer(undefined);}}});
   abonner("exercice:charge","coach",()=>{if(puzzle&&puzzle.pj)coachHabillerExo();});
   abonner("exercice:fini","coach",{
     avant(){const ici=!!(puzzle&&puzzle.pj);if(ici)puzzle.eloNote=true;return ici;},
     apres(e,ici){if(ici)coachApresExo(e.args[0]);}
   });
   /* Ni montee ni descente de palier sur une position tiree d'une partie,
-     comme pour le Duel d'exercices (duelSansEchelle, duel.js). */
-  const coachSansEchelle=function(av){
-    return function(){
-      if(!(puzzle&&puzzle.pj))return av.apply(this,arguments);
-      const c=prog.correctRun,w=prog.wrongRun,gel=echelleGelee;
-      echelleGelee=true;
-      try{return av.apply(this,arguments);}
-      finally{echelleGelee=gel;prog.correctRun=c;prog.wrongRun=w;}
-    };
-  };
-  registerSolved=coachSansEchelle(registerSolved);
-  registerPartial=coachSansEchelle(registerPartial);
-  /* registerWrong (point « exercice:rate », aiguillage.js) : le meme gel que
-     coachSansEchelle, son « finally » dans « enfin ». */
-  abonner("exercice:rate","coach",{
+     comme pour le Duel d'exercices (duel.js) : registerSolved,
+     registerPartial et registerWrong (points « exercice:resolu »,
+     « exercice:partiel », « exercice:rate ») tournent echelle gelee, et
+     l'etat d'avant revient dans « enfin », comme le « finally » des
+     anciennes enveloppes. */
+  const coachSansEchelle={
     avant(){
       if(!(puzzle&&puzzle.pj))return null;
       const c=prog.correctRun,w=prog.wrongRun,gel=echelleGelee;
@@ -732,6 +735,9 @@ if(typeof document!=="undefined"&&typeof loadPuzzleById==="function"&&typeof fin
       return {c:c,w:w,gel:gel};
     },
     enfin(e,g){if(g){echelleGelee=g.gel;prog.correctRun=g.c;prog.wrongRun=g.w;}}
-  });
+  };
+  abonner("exercice:resolu","coach",coachSansEchelle);
+  abonner("exercice:partiel","coach",coachSansEchelle);
+  abonner("exercice:rate","coach",coachSansEchelle);
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=COACH;

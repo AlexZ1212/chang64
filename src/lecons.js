@@ -210,10 +210,9 @@
       poser(h, v ? '<p class="tiroir-section lecons-titre">' + ech(t("To understand")) + "</p>" + v : "");
     });
   }
-  if (typeof coachAfficher === "function") {
-    const av = coachAfficher;
-    coachAfficher = function () { const r = av.apply(this, arguments); try { coachLecons(); } catch (e) {} return r; };
-  }
+  /* Point « coach:affiche » (coach.js, aiguillage.js, 2026-11-29) : le coach
+     est un lot charge a la demande (lots.js) ; l'abonnement l'attend. */
+  if (typeof abonner === "function") abonner("coach:affiche", "lecons", { apres() { try { coachLecons(); } catch (e) {} } });
 
   /* ---------- P3 et P4. Fin de partie ---------- */
   function raisonNulle(g) {

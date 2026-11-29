@@ -24,7 +24,8 @@ const OUTILS = gabarit(SRC.slice(SRC.indexOf("const OUTILS = `") + 16, SRC.index
 const ELARGIR = gabarit(SRC.slice(SRC.indexOf("const ELARGIR = `") + 17, SRC.indexOf("`;", SRC.indexOf("const ELARGIR = `"))));
 if (!/window\.__m=/.test(OUTILS) || !/letter-spacing/.test(ELARGIR)) throw new Error("outils de mesure introuvables dans mesure_correctifs_2711.js");
 
-const pret = `(async()=>{for(let i=0;i<40&&!(typeof COACH!=="undefined"&&COACH.clouage);i++)await new Promise(r=>setTimeout(r,100));return typeof COACH!=="undefined"&&!!COACH.clouage})()`;
+/* Depuis le 29/11, pourquoi.js est dans le lot « coach », charge a la demande (lots.js) : on le demande. */
+const pret = `(async()=>{if(typeof lotCharger==="function")await lotCharger("coach");for(let i=0;i<40&&!(typeof COACH!=="undefined"&&COACH.clouage);i++)await new Promise(r=>setTimeout(r,100));return typeof COACH!=="undefined"&&!!COACH.clouage})()`;
 /* Une partie relue ou le joueur (les Noirs) a cinq fautes, une par nouveau
    cas. La faute du 4e coup est une vraie suite, calculee par le coach ; les
    autres cas sont poses a la main sur des coups legaux de la partie, avec

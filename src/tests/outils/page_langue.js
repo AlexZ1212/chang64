@@ -23,12 +23,23 @@
    page d'accueil pour la donner a jsdom passent par lire(). Ceux qui
    controlent la page telle qu'elle est servie (CSP, poids) la lisent
    directement. fichierProg(nom) rend le code d'un fichier de /prog/ par son
-   nom sans empreinte (« lecons », « pourquoi », « app-demarrage »...). */
+   nom sans empreinte (« lecons », « lot-coach », « app-demarrage »...).
+
+   Lots charges a la demande (2026-11-29, etape 1C, lots.js) : la page ne les
+   cite pas, la page les fait venir au besoin, ce que jsdom ne sait pas
+   faire. lire() les recolle donc a la suite du programme, comme si le joueur
+   les avait deja fait venir : les suites qui verifient le coach le trouvent
+   en place, comme avant. lire(chemin, { sansLots: true }) rend la page d'une
+   premiere visite, sans eux (tests/check_lots.js). */
 const fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "..", "site");
 const { recoller } = require(path.join(__dirname, "..", "..", "programme_build.js"));
-function lire(chemin) {
-  return recoller(fs.readFileSync(chemin, "utf8"), src => fs.readFileSync(path.join(SITE, src), "utf8"));
+function lots() {
+  return fs.readdirSync(path.join(SITE, "prog")).filter(f => /^lot-.+\.js$/.test(f)).sort()
+    .map(f => fs.readFileSync(path.join(SITE, "prog", f), "utf8"));
+}
+function lire(chemin, o) {
+  return recoller(fs.readFileSync(chemin, "utf8"), src => fs.readFileSync(path.join(SITE, src), "utf8"), o && o.sansLots ? [] : lots());
 }
 function fichierProg(nom) {
   const f = fs.readdirSync(path.join(SITE, "prog")).find(x => x.startsWith(nom + ".") && x.endsWith(".js"));
@@ -39,7 +50,7 @@ function ouvrir(lang, o) {
   o = o || {};
   const { JSDOM, VirtualConsole } = require("jsdom");
   const rep = lang === "en" ? "" : lang + "/";
-  const html = lire(path.join(SITE, rep, "index.html"));
+  const html = lire(path.join(SITE, rep, "index.html"), o);
   return new Promise(res => {
     const dom = new JSDOM(html, {
       runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/" + rep,
@@ -58,4 +69,12 @@ function ouvrir(lang, o) {
     setTimeout(() => res(dom.window), o.attente == null ? 1500 : o.attente);
   });
 }
-module.exports = { ouvrir, lire, fichierProg, SITE };
+/* Execute du code dans la page comme une balise <script> (2026-11-29) : ses
+   let et const de premier niveau deviennent globaux, comme pour un lot venu
+   par lotCharger(). window.eval() les garderait pour lui. */
+function executer(w, code) {
+  const s = w.document.createElement("script");
+  s.textContent = code;
+  w.document.head.appendChild(s);
+}
+module.exports = { ouvrir, lire, fichierProg, executer, SITE };

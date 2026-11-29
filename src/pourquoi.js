@@ -370,9 +370,15 @@
     if (!s) { try { s = GRAMMAIRE.lot(LANG, { p: 1, n: 1, b: 1 }); } catch (x) { s = ""; } }
     return s;
   }
-  if (typeof coachPhrase === "function") {
-    const av = coachPhrase;
-    coachPhrase = function (e, fen, coup, mots) {
+  /* Point « coach:phrase » (coach.js, aiguillage.js, 2026-11-29) : les
+     nouveaux cas remplacent le coeur ; les autres passent. */
+  if (typeof abonner === "function") abonner("coach:phrase", "pourquoi", {
+    avant(ev) {
+      const v = phraseCas.apply(this, ev.args);
+      if (v !== undefined) ev.remplacer(v);
+    }
+  });
+  function phraseCas(e, fen, coup, mots) {
       if (e && (e.cas === "suite_permise" || e.cas === "suite_manquee" || e.cas === "promo_permise" || e.cas === "mat3_manque" || e.cas === "mat3_permis")) {
         const depuis = e.de === "avant" ? fen : coachFenApres(fen, coup);
         const ecrire = s => mots && typeof sanEnMots === "function" ? sanEnMots(s) : s;
@@ -386,16 +392,16 @@
           ? t("After this move, the opponent wins {gain} with {line}.", { gain: gain, line: line })
           : t("There was better: {line} wins {gain}.", { gain: gain, line: line });
       }
-      return av.apply(this, arguments);
-    };
+      return undefined;
   }
   /* Exercices : un coup silencieux dit pourquoi, quand il cloue. Seule la
      phrase « Pourtant, c'est le meilleur coup de la position. » est
      remplacee ; les autres explications ne bougent pas. */
-  if (typeof explainSentence === "function") {
-    const av = explainSentence;
-    explainSentence = function (p) {
-      const s = av.apply(this, arguments);
+  /* Point « exercice:explication » (ui.js, aiguillage.js, 2026-11-29). */
+  if (typeof abonner === "function") abonner("exercice:explication", "pourquoi", {
+    apres(ev) { ev.resultat = clouageDit(ev.args[0], ev.resultat); }
+  });
+  function clouageDit(p, s) {
       try {
         if (!p || p.theme !== "Quiet move" || !s || !p.fen || !p.sol || !p.sol.length) return s;
         const fin = t("Yet it is the strongest move on the board.");
@@ -411,6 +417,5 @@
         }
         return s.slice(0, -fin.length) + dit;
       } catch (e) { return s; }
-    };
   }
 })();

@@ -210,7 +210,13 @@ function loadRushPool(onReady) {
    direct /#puzzle=..., ou reprise d'un exercice de revision) : consulte
    d'abord le cache, sinon l'index (leger, toujours charge en un coup), puis
    le niveau concerne. */
-function loadPuzzleById(id, onReady) {
+/* Point d'aiguillage « exercice:par-id » (aiguillage.js, 2026-11-29, etape
+   1C) : le coach (exercices tires des parties, identifiants « pj... ») et le
+   chargeur des lots (lots.js), qui fait venir le coach s'il n'est pas encore
+   la. Les appels recursifs ci-dessous repassent par le point, comme avant
+   par l'enveloppe. */
+function loadPuzzleById(id,onReady){return aiguiller("exercice:par-id",this,arguments,exerciceParId);}
+function exerciceParId(id, onReady) {
   /* Un code affiche (#50C7L, cinq caracteres, voir build_site.js) plutot
      qu'un identifiant interne (p76452) : on passe par la table de son
      initiale, puis par le chemin ordinaire. Code inconnu : meme repli
@@ -2505,7 +2511,10 @@ function repriseApres(p,sq){
     return g.moves().some(x=>x.to===i);
   }catch(e){return true;}
 }
-function explainSentence(p){
+/* Point « exercice:explication » (aiguillage.js, 2026-11-29) : pourquoi.js y
+   ajoute le clouage des coups silencieux. */
+function explainSentence(p){return aiguiller("exercice:explication",this,arguments,explicationExercice);}
+function explicationExercice(p){
   const ex=p.explain||{};
   switch(p.theme){
     case "Winning capture":
@@ -2846,7 +2855,11 @@ function exerciceFini(won,msg){
   }
   saveProg();renderProgress();
 }
-function registerSolved(){
+/* Points « exercice:resolu » et « exercice:partiel » (aiguillage.js,
+   2026-11-29) : le duel et le coach y gelent l'echelle, comme pour
+   « exercice:rate ». */
+function registerSolved(){return aiguiller("exercice:resolu",this,arguments,exerciceResolu);}
+function exerciceResolu(){
   prog.solved++;prog.streak++;prog.correctRun++;prog.wrongRun=0;
   if(prog.streak>prog.best)prog.best=prog.streak;
   if(typeof checkBadges==="function")checkBadges();
@@ -2864,7 +2877,8 @@ function registerSolved(){
     },900);
   }
 }
-function registerPartial(){prog.solved++;prog.correctRun=0;prog.streak=0;}
+function registerPartial(){return aiguiller("exercice:partiel",this,arguments,exercicePartiel);}
+function exercicePartiel(){prog.solved++;prog.correctRun=0;prog.streak=0;}
 /* Point d'aiguillage « exercice:rate » (aiguillage.js, 2026-11-29) : le
    compagnon (ui3.js), les badges, le bilan, le duel et le coach s'abonnent ;
    exerciceRate est le coeur. */

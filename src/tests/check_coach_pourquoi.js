@@ -10,13 +10,13 @@
    La regle ne change pas : une phrase n'est dite que si son fait est vrai
    sur l'echiquier. Chaque cas a donc ici sa position temoin, ou il doit etre
    reconnu, et des positions voisines ou il ne doit PAS l'etre.
-   Le code vit dans site/prog/pourquoi.<empreinte>.js, a part du programme : jsdom ne
-   charge pas les scripts externes, on l'evalue a la main apres l'ouverture
-   de la page (comme check_liens_pedagogiques.js pour lecons.js). */
+   Le code vit dans le lot « coach » (site/prog/lot-coach.<empreinte>.js,
+   avec coach.js), charge a la demande depuis le 2026-11-29 (lots.js) : on
+   ouvre la page sans lui (premiere visite) et on l'evalue a la main. */
 const fs = require("fs"), path = require("path");
 const { Game } = require(path.join(__dirname, "..", "engine.js"));
 const COACH = require(path.join(__dirname, "..", "pourquoi.js"));
-const { ouvrir, SITE } = require("./outils/page_langue.js");
+const { ouvrir, executer, SITE } = require("./outils/page_langue.js");
 const { CODES } = require("../langues/registre.js");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + (typeof d === "string" ? d : JSON.stringify(d)) : "")); } };
@@ -141,23 +141,25 @@ console.log("--- Exercices tires des parties : les nouveaux cas donnent « trouv
 }
 
 (async () => {
-  /* Depuis le 2026-11-28, sous /prog/ avec l'empreinte dans le nom (programme_build.js). */
-  const POURQUOI_JS = require("./outils/page_langue.js").fichierProg("pourquoi");
-  console.log("--- Socle : fichier a part ---");
+  /* Depuis le 2026-11-29, dans le lot « coach » avec coach.js (lots.js), sous
+     /prog/ avec l'empreinte dans le nom ; la page ne le cite pas. */
+  const POURQUOI_JS = require("./outils/page_langue.js").fichierProg("lot-coach");
+  console.log("--- Socle : dans le lot « coach », charge a la demande ---");
   for (const l of CODES) {
     const h = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8");
-    T(l + " : la page appelle pourquoi.js avec son empreinte, en defer, apres le programme et avant lecons.js",
-      /<script src="\/prog\/pourquoi\.[0-9a-f]{10}\.js" defer><\/script>/.test(h) && h.indexOf("/prog/app-demarrage.") < h.indexOf("/prog/pourquoi.") && h.indexOf("/prog/pourquoi.") < h.indexOf("/prog/lecons."));
+    T(l + " : la page ne cite ni pourquoi.js ni le lot (il vient a la demande)", !/\/prog\/(pourquoi|lot-)/.test(h));
   }
-  T("_headers : /prog/ (dont pourquoi.js) est servi en JavaScript, cache long", /\/prog\/\*\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
-  T("le fichier livre pese moins de 12 Ko", POURQUOI_JS.length < 12000, POURQUOI_JS.length);
+  T("_headers : /prog/ (dont le lot) est servi en JavaScript, cache long", /\/prog\/\*\n  Content-Type: text\/javascript; charset=utf-8\n  Cache-Control: public, max-age=31536000, immutable/.test(fs.readFileSync(path.join(SITE, "_headers"), "utf8")));
+  T("le lot contient pourquoi.js apres coach.js, et se declare arrive a la fin",
+    POURQUOI_JS.indexOf("const COACH=") >= 0 && POURQUOI_JS.indexOf("const COACH=") < POURQUOI_JS.indexOf(".clouage=") && /lotArrive\("coach"\);\s*$/.test(POURQUOI_JS));
+  T("le lot pese moins de 40 Ko", POURQUOI_JS.length < 40000, POURQUOI_JS.length);
   {
     const N = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8"));
     const e = N.find(x => x.en && x.en[0] === "The coach says why more often");
     T("l'entree de nouveautes existe, dans les 10 langues, titre et texte", !!e && CODES.every(l => Array.isArray(e[l]) && e[l].length === 2 && e[l][0].length > 10 && e[l][1].length > 80), e ? CODES.filter(l => !Array.isArray(e[l])).join() : "absente");
   }
 
-  const w = await ouvrir("fr");
+  const w = await ouvrir("fr", { sansLots: true });
   const d = w.document, $ = id => d.getElementById(id);
   const lu = el => { let s = ""; (function va(n) { if (n.nodeType === 3) { s += n.nodeValue; return; } if (n.nodeType !== 1) return; if (n.getAttribute("aria-hidden") === "true") return; if (n.getAttribute("role") === "img") { s += n.getAttribute("aria-label") || ""; return; } n.childNodes.forEach(va); })(el); return propre(s); };
   const poser = (n, fautes) => w.eval("(function(){const F=" + JSON.stringify(fautes) + ",P=[];for(let i=0;i<" + n + ";i++){const f=F[i]||{};" +
@@ -168,11 +170,11 @@ console.log("--- Exercices tires des parties : les nouveaux cas donnent « trouv
 
   console.log("--- Sans le fichier, rien ne change ---");
   T("exercice #D82T0 : la phrase d'avant", expl(D82) === "Rd7 ne prend rien et ne fait pas échec. Pourtant, c'est le meilleur coup de la position.", expl(D82));
-  T("le coach n'a pas les nouveaux cas", w.eval("typeof COACH.clouage") === "undefined");
+  T("le coach n'est pas encore la (premiere visite)", w.eval("typeof COACH") === "undefined" && w.eval("lotPret('coach')") === false);
 
-  w.eval(POURQUOI_JS);
+  executer(w, POURQUOI_JS);
   console.log("--- Exercices : le coup silencieux dit pourquoi ---");
-  T("le fichier s'installe dans la page", w.eval("typeof COACH.clouage") === "function" && w.eval("typeof COACH.suite") === "function");
+  T("le fichier s'installe dans la page", w.eval("typeof COACH.clouage") === "function" && w.eval("typeof COACH.suite") === "function" && w.eval("lotPret('coach')") === true);
   T("#D82T0 : le clouage, avec le compte", expl(D82) === "Rd7 ne prend rien et ne fait pas échec. Ce coup cloue le fou en e7 sur le roi. Le fou en e7 est attaqué 2 fois et défendu une seule fois.", expl(D82));
   T("un coup silencieux qui ne cloue rien garde sa phrase", expl(Object.assign({}, D82, { sol: ["d5d6"] })) === "Rd6 ne prend rien et ne fait pas échec. Pourtant, c'est le meilleur coup de la position.", expl(Object.assign({}, D82, { sol: ["d5d6"] })));
   {
@@ -228,8 +230,8 @@ console.log("--- Exercices tires des parties : les nouveaux cas donnent « trouv
     { fen: "4k3/8/4n3/8/8/8/8/R4K2 w - - 0 1", type: "gain", n: 1, sol: ["a1e1"], theme: "Quiet move", explain: {} }];
   const anglais = [];
   for (const lang of ["en"].concat(CODES.filter(c => c !== "en"))) {
-    const p = await ouvrir(lang, { attente: 900 });
-    p.eval(POURQUOI_JS);
+    const p = await ouvrir(lang, { attente: 900, sansLots: true });
+    executer(p, POURQUOI_JS);
     const phrases = CAS.map(c => propre(p.eval("coachPhrase(" + JSON.stringify(c) + "," + JSON.stringify(FEN) + ",'f3g5',false)")))
       .concat(EXOS.map(x => propre(p.eval("explainSentence(" + JSON.stringify(x) + ")"))))
       .concat([propre(p.eval("t('{piece} is attacked {n} times and defended {m} times.',{piece:groupe('r','e7'),n:3,m:2})")), propre(p.eval("t('{piece} is attacked {n} times and defended {m} times.',{piece:groupe('b','e7'),n:3,m:2})"))]);

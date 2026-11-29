@@ -667,6 +667,14 @@ analyseGame=async function(){
   if(mode==="play"&&!isReviewGame&&!gameFinished()&&!analysis)return;
   if(!gameUci.length){$("analysisNote").textContent=t("Play a few moves first.");$("analysisOut").classList.remove("hide");return;}
   if(typeof focusBoard==="function")focusBoard();
+  /* Le coach de relecture (COACH.plis, coachPreparer) est un lot charge a la
+     demande (lots.js, 2026-11-29, etape 1C) : on l'attend ici, bouton
+     inactif. S'il ne vient pas, l'analyse du moteur integre, qui s'en passe,
+     comme quand Stockfish ne se telecharge pas. */
+  if(!lotPret("coach")){
+    const b=$("btnAnalyse");b.disabled=true;b.textContent=t("Analysing…");
+    if(!(await lotCharger("coach"))){b.disabled=false;b.textContent=t("Analyse this game");baseAnalyseGame();return;}
+  }
   if(sf.ready){analyseWithStockfish();return;}
   const btn=$("btnAnalyse");
   btn.disabled=true;btn.textContent=t("Downloading the engine…");

@@ -130,7 +130,7 @@ console.log("\n--- L'outil, hors de la page ---");
 console.log("\n--- Les abonnements dans les sources ---");
 const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js"), "utf8") + "\nAIG_ORDRE;", { console });
 {
-  const sources = ["ui.js", "ui2.js", "ui3.js", "lecons.js", "pourquoi.js",
+  const sources = ["ui.js", "ui2.js", "ui3.js", "lecons.js", "lots.js", ...require(path.join(SRC, "lots_build.js")).fichiers(),
     ...fs.readFileSync(path.join(SRC, "badges_build.js"), "utf8").match(/readFileSync\(path\.join\(__dirname, "([a-z_0-9]+\.js)"\)/g).map(x => x.match(/"([^"]+)"\)$/)[1])];
   const abonnements = [];
   for (const f of sources) {
@@ -165,7 +165,9 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
   /* Lot 2 (29/11) : les points migres ont tous leurs abonnes dans la page
      (lecons.js se charge a part et peut manquer ici : il est tout a
      l'exterieur, on compare donc la fin de la liste). */
-  for (const p of ["menu:vue", "partie:enregistree", "progression", "exercice:rate", "exercice:charge"]) {
+  /* Etape 1C (29/11) : les points du lot « coach », recolle par lire() comme deja venu. */
+  for (const p of ["menu:vue", "partie:enregistree", "progression", "exercice:rate", "exercice:charge",
+    "exercice:par-id", "exercice:resolu", "exercice:partiel", "exercice:explication", "coach:phrase", "coach:affiche"]) {
     const vus = lire("(AIG_COUCHES[" + JSON.stringify(p) + "]||[]).map(c=>c.nom).join()");
     const ecrit = ORDRE[p] || [];
     T("chaque abonne de « " + p + " » est en place, dans l'ordre ecrit", ecrit.join().endsWith(vus) && vus.split(",").length >= ecrit.length - (ecrit[0] === "lecons" ? 1 : 0), vus);

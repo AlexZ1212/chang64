@@ -362,13 +362,14 @@ if ($("btnReprendre")) $("btnReprendre").onclick = () => {
    partie enregistree (jamais pendant qu'elle se joue). Une partie perdue
    contre lui se compte : a la troisieme, le chapitre suivant s'ouvre. */
 if (typeof saveFinishedGame === "function") {
-  const av = saveFinishedGame;
-  saveFinishedGame = function () {
-    const avant = gameSaved, r = av.apply(this, arguments);
-    if (!avant && gameSaved && resultInfo) { try { bossFin(); } catch (e) {} }
-    repriseMaj();
-    return r;
-  };
+  /* Point « partie:enregistree » (aiguillage.js). */
+  abonner("partie:enregistree", "apprendre", {
+    avant() { return gameSaved; },
+    apres(e, avant) {
+      if (!avant && gameSaved && resultInfo) { try { bossFin(); } catch (x) {} }
+      repriseMaj();
+    }
+  });
 }
 function bossFin() {
   bossCarte = null;

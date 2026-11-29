@@ -260,13 +260,14 @@ abonner("exercice:fini","badges",{
   };
 }
 /* Parties contre l'ordinateur : une fois la partie enregistree. */
-{
-  const av=saveFinishedGame;
-  saveFinishedGame=function(){
-    const avant=gameSaved,r=av.apply(this,arguments);
+/* Point « partie:enregistree » (aiguillage.js) : « avant » note si la partie
+   etait deja enregistree, « apres » le lit. */
+abonner("partie:enregistree","badges",{
+  avant(){return gameSaved;},
+  apres(e,avant){
     /* Une partie d'entrainement du chemin (handicap, coup repris) compte
        comme une activite du jour, mais ne donne aucun badge de partie. */
-    if(!avant&&gameSaved&&resultInfo&&typeof partieEntrainement==="function"&&partieEntrainement()){bxActivite();bxVerifier();return r;}
+    if(!avant&&gameSaved&&resultInfo&&typeof partieEntrainement==="function"&&partieEntrainement()){bxActivite();bxVerifier();return;}
     if(!avant&&gameSaved&&resultInfo){
       const b=bxEtat(),k=resultInfo.kind;
       bxActivite();
@@ -299,9 +300,8 @@ abonner("exercice:fini","badges",{
       if(!gameStartFen)bxOuvertures(sanList,game.history,myColor,k==="win"?"win":k==="lose"?"loss":"draw",game.isCheckmate());
       bxVerifier();
     }
-    return r;
-  };
-}
+  }
+});
 /* Entre amis : l'invitation, une partie terminee, puis la revanche. */
 let bxAmiFini=false;
 {

@@ -120,11 +120,10 @@ function defiFinaleNeuve(id){
   return true;
 }
 {const av=endEndgame;endEndgame=function(kind){const id=typeof eg!=="undefined"&&eg&&eg.scen?eg.scen.id:"",r=av.apply(this,arguments);if(kind==="checkmate"&&defiFinaleNeuve(id))defiNoter("finale",1);defiJour("jours","jours");return r;};}
-{const av=saveFinishedGame;saveFinishedGame=function(){
-  const avant=gameSaved,r=av.apply(this,arguments);
-  if(!avant&&gameSaved&&resultInfo){if(resultInfo.kind==="win")defiNoter("victoire",1);defiJour("jours","jours");}
-  return r;
-};}
+abonner("partie:enregistree","defis",{
+  avant(){return gameSaved;},
+  apres(e,avant){if(!avant&&gameSaved&&resultInfo){if(resultInfo.kind==="win")defiNoter("victoire",1);defiJour("jours","jours");}}
+});
 /* L'objectif du jour atteint (objectif.js) compte un jour. */
 window.addEventListener("chang64:objectif",()=>defiJour("objJours","objectif"));
 /* ---------- Affichage ---------- */

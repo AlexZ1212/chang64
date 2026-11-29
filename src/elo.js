@@ -52,17 +52,18 @@ function eloCompter(p){
 /* Derniere partie comptee : ce que la carte de fin de partie affiche. */
 let eloDernier=null,eloRappelFait=false;
 if(typeof saveFinishedGame==="function"){
-  const av=saveFinishedGame;
-  saveFinishedGame=function(){
-    const avant=gameSaved,r=av.apply(this,arguments);
-    if(!avant&&gameSaved){
-      eloDernier=resultInfo&&history[0]?eloCompter(history[0]):null;eloRappel();
-      /* Badges de palier (eo_*, badges.js) : l'Elo vient de bouger, apres la
-         verification faite par badges.js sur cette meme fin de partie. */
-      if(eloDernier&&typeof bxVerifier==="function")bxVerifier();
+  /* Point « partie:enregistree » (aiguillage.js). */
+  abonner("partie:enregistree","elo",{
+    avant(){return gameSaved;},
+    apres(e,avant){
+      if(!avant&&gameSaved){
+        eloDernier=resultInfo&&history[0]?eloCompter(history[0]):null;eloRappel();
+        /* Badges de palier (eo_*, badges.js) : l'Elo vient de bouger, apres la
+           verification faite par badges.js sur cette meme fin de partie. */
+        if(eloDernier&&typeof bxVerifier==="function")bxVerifier();
+      }
     }
-    return r;
-  };
+  });
 }
 /* Rappel vers le compte : une ligne, jamais une fenetre, a trois moments
    seulement (3e partie classee, classement etabli a la 20e, record ensuite)

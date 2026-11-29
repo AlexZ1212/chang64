@@ -96,7 +96,11 @@ const AIG_ORDRE = {
      Chaque abonne masque sa vue, ou la montre et remplace le coeur. Les
      trois abonnes de compte.js changent e.args en ["accueil"] pour montrer
      leur vue : les abonnes plus a l'interieur et le coeur voient « accueil ». */
-  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "webapp", "defis", "objectif"]
+  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "webapp", "defis", "objectif"],
+  /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
+     abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
+     la partie vient d'etre enregistree par cet appel. */
+  "partie:enregistree": ["apprendre", "elo", "compte", "defis", "badges"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

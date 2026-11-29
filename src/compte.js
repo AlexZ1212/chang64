@@ -1271,7 +1271,10 @@ function cpiProposer(){
 }
 /* compte.js est aussi lu hors de la page par des tests : pas d'aiguillage la-bas. */
 if(typeof abonner==="function")abonner("exercice:fini","compte",e=>{if(e.args[0]&&typeof prog!=="undefined"&&cpNombre(prog.solved)>=CPI_EXERCICES)cpiProposer();});
-if(typeof saveFinishedGame==="function"){const av=saveFinishedGame;saveFinishedGame=function(){const avant=typeof gameSaved!=="undefined"&&gameSaved,r=av.apply(this,arguments);if(!avant&&typeof gameSaved!=="undefined"&&gameSaved)cpiProposer();return r;};}
+if(typeof saveFinishedGame==="function"&&typeof abonner==="function")abonner("partie:enregistree","compte",{
+  avant(){return typeof gameSaved!=="undefined"&&gameSaved;},
+  apres(e,avant){if(!avant&&typeof gameSaved!=="undefined"&&gameSaved)cpiProposer();}
+});
 document.addEventListener("click",e=>{
   const f=$("cpInvite");if(!f||f.hidden)return;
   const b=e.target.closest("[data-cpi]");

@@ -1238,7 +1238,11 @@ function resultCode(){
   if(game.isCheckmate())return (game.turn===W?B:W)===myColor?"win":"loss";
   return "draw";
 }
-function saveFinishedGame(){
+/* Point d'aiguillage « partie:enregistree » (aiguillage.js, 2026-11-29) :
+   badges, defis, compte, elo et apprendre s'abonnent ; partieEnregistrer
+   est le coeur. */
+function saveFinishedGame(){return aiguiller("partie:enregistree",this,arguments,partieEnregistrer);}
+function partieEnregistrer(){
   if(gameSaved||mode!=="play"||isReviewGame)return;
   if(gameUci.length<4)return;
   gameSaved=true;

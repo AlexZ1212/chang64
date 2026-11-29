@@ -148,7 +148,10 @@ const AIG_ORDRE = {
   /* Detection des badges gagnes (checkBadges, ui2.js). badges remplace le
      coeur (les 42 premiers badges) par la detection complete ; compte note
      avant elle le badge « avoir un compte ». */
-  "badges:verifier": ["compte", "badges"]
+  "badges:verifier": ["compte", "badges"],
+  /* Tiroir du menu referme (menuFermer, menu.js). Avant le coeur : la fiche
+     d'un membre, puis le grand tableau des joueurs. */
+  "menu:fermer": ["compte_fiche", "compte_joueurs"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

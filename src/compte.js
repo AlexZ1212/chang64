@@ -1078,7 +1078,8 @@ async function cpjGrandCharger(){
   cpjGrandDessiner();
 }
 function cpjGrandFermer(){const g=$("cpjGrand");if(g)g.classList.remove("ouvert");document.documentElement.classList.remove("joueurs-ouverts");}
-{const av=menuFermer;menuFermer=function(){cpjGrandFermer();return av.apply(this,arguments);};}
+/* Point « menu:fermer » (aiguillage.js) : avant le coeur. */
+if(typeof abonner==="function")abonner("menu:fermer","compte_joueurs",{avant(){cpjGrandFermer();}});
 /* Point « menu:vue » : la vue des joueurs, meme forme que la vue du compte. */
 if(typeof abonner==="function")abonner("menu:vue","compte_joueurs",{
   avant(ev){
@@ -1554,7 +1555,8 @@ document.addEventListener("keydown",e=>{
   const f=$("cpProfil");
   if(e.key==="Escape"&&f&&!f.hidden){e.stopPropagation();e.preventDefault();cppFermer();}
 },true);
-{const av=menuFermer;menuFermer=function(){cppFermer();return av.apply(this,arguments);};}
+/* Point « menu:fermer » (aiguillage.js) : avant le grand tableau des joueurs. */
+if(typeof abonner==="function")abonner("menu:fermer","compte_fiche",{avant(){cppFermer();}});
 
 /* ---------- Defis entre membres ---------- */
 /* Le defi par lien (duel.js) sans le lien (2026-11-17) : apres ses cinq

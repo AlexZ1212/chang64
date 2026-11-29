@@ -77,7 +77,11 @@ function menuOuvrir(){
   requestAnimationFrame(()=>r.classList.add("ouvert"));
   menuEl("menuFermer").focus();
 }
-function menuFermer(){
+/* Point d'aiguillage « menu:fermer » (aiguillage.js, 2026-11-29) : la fiche
+   d'un membre et le grand tableau des joueurs (compte.js) se ferment avant ;
+   menuReplier est le coeur. */
+function menuFermer(){return aiguiller("menu:fermer",this,arguments,menuReplier);}
+function menuReplier(){
   const r=menuEl("menuTiroir");if(!r||r.hidden)return;
   r.classList.remove("ouvert");
   menuEl("btnMenu").setAttribute("aria-expanded","false");
@@ -325,7 +329,10 @@ function menuListeNouveautes(){
   const b=menuEl("btnMenu"),r=menuEl("menuTiroir");
   if(b&&r){
     b.addEventListener("click",()=>r.hidden?menuOuvrir():menuFermer());
-    menuEl("menuFermer").addEventListener("click",menuFermer);
+    /* Le coeur, sans les abonnes de « menu:fermer » : ce bouton gardait la
+       fonction d'origine, posee avant les enveloppes de compte.js (meme
+       comportement, voir aiguillage.js). */
+    menuEl("menuFermer").addEventListener("click",menuReplier);
     menuEl("menuRetour").addEventListener("click",()=>menuVue("accueil"));
     {const d=menuEl("btnResetDemande"),n=menuEl("btnResetNon"),o=menuEl("btnReset");
       if(d)d.addEventListener("click",()=>{menuResetArmer(true);if(n)n.focus();});

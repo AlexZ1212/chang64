@@ -7,9 +7,12 @@
    piece… », « cliquer un maximum de cases nommees », « clique la case
    nommee ». Ils reprennent le mot que le site emploie deja partout ailleurs
    (« Touche un jour en surbrillance », anglais « Tap »), dans les 10 langues.
-   Un seul texte garde « Clique » : l'installation sur ordinateur (« Clique sur
-   l'icone d'installation, a droite de la barre d'adresse »), qui ne s'affiche
-   que sous le titre « Sur ordinateur ». */
+   Deux textes gardent « Clique », tous deux reserves a l'ordinateur :
+   l'installation (« Clique sur l'icone d'installation, a droite de la barre
+   d'adresse »), qui ne s'affiche que sous le titre « Sur ordinateur », et,
+   depuis le 29/11, le « Comment faire » des notifications bloquees (« Clique
+   sur l'icone a gauche de l'adresse… », notifs.js), que notifsAideEtapes()
+   ne rend que quand appPlateforme() dit « ordi ». */
 const fs = require("fs"), path = require("path");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
@@ -27,6 +30,9 @@ const ANCIENNES = [
   "Thirty seconds | click the square that is named"
 ];
 const ORDINATEUR = "Click the install icon at the right of the address bar.";
+/* Notifications bloquees, sur ordinateur seulement (notifs.js, notifsAideEtapes). */
+const ORDINATEUR_NOTIFS = "Click the icon to the left of the address, then allow Notifications.";
+const PERMIS = [ORDINATEUR, ORDINATEUR_NOTIFS];
 /* Le mot du clic dans chaque langue, et celui du toucher attendu a sa place. */
 const CLIC = { fr: /cliqu/i, es: /\bclic\b/i, pt: /cliqu|clicar/i, de: /klick/i, ru: /щ[её]лк|клик/i, it: /\bclic/i, tr: /\btıkla/i, pl: /klikn/i, id: /\bklik|mengklik/i };
 const TOUCHER = { fr: /touche/i, es: /\btoca/i, pt: /\btoqu|\btocar/i, de: /tipp/i, ru: /наж/i, it: /\btocc/i, tr: /dokun/i, pl: /dotkn/i, id: /ketuk|mengetuk/i };
@@ -41,9 +47,9 @@ for (const l of CODES.filter(c => c !== "en")) {
   const d = require(path.join(SRC, "langues", l, "app.js"));
   T(l + " : les trois phrases sont traduites, les anciennes cles ont disparu", CLES.every(k => typeof d[k] === "string" && d[k] !== k) && ANCIENNES.every(k => !(k in d)));
   T(l + " : chacune emploie le mot du toucher", CLES.every(k => TOUCHER[l].test(d[k] || "")), CLES.map(k => d[k]).filter(v => !TOUCHER[l].test(v || "")).join(" | "));
-  const restes = Object.entries(d).filter(([k, v]) => k !== ORDINATEUR && typeof v === "string" && k.charAt(0) !== "@" && CLIC[l].test(v)).map(([, v]) => v.slice(0, 60));
+  const restes = Object.entries(d).filter(([k, v]) => !PERMIS.includes(k) && typeof v === "string" && k.charAt(0) !== "@" && CLIC[l].test(v)).map(([, v]) => v.slice(0, 60));
   /* Le russe dit « Нажми » (appuie) meme pour l'installation sur ordinateur. */
-  T(l + " : le mot du clic ne reste, au plus, que pour l'installation sur ordinateur", restes.length === 0 && typeof d[ORDINATEUR] === "string", restes.join(" | "));
+  T(l + " : le mot du clic ne reste, au plus, que dans les deux textes reserves a l'ordinateur (installation, notifications bloquees)", restes.length === 0 && PERMIS.every(k => typeof d[k] === "string"), restes.join(" | "));
 }
 
 console.log("--- Le site construit ---");

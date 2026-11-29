@@ -271,7 +271,10 @@ async function pousser(env, a, genre, d, now) {
   const etat = await envoyer(env, a, { t: texte.t, c: texte.c, id: d.partie || "", g: genre, l: LANGUES.includes(a.langue) ? a.langue : "en" }, {
     now, sujet: (genre === "invite" ? "i" : "p") + (d.partie || ""),
     ttl: genre === "rappel" ? Math.min(reste, 6 * 3600) : genre === "fin" ? 2 * 86400 : Math.min(reste, 86400),
-    urgence: genre === "rappel" ? "high" : "normal"
+    /* Apple ne livre tout de suite que l urgence high : en normal, un iPhone
+       verrouille garde l avis pour plus tard (essai reel du 29/11). La fin
+       d une partie peut attendre. */
+    urgence: genre === "fin" ? "normal" : "high"
   });
   if (etat === "parti") { try { await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).run(); } catch (e) {} }
   return etat === "ok" ? 1 : 0;

@@ -366,4 +366,4 @@ function duelCarte(){
 function duelOuvert(){const r=$("duel");return !!(r&&!r.hidden);}
 /* Lien profond : lu avant les autres routes de readDeepLink (ui.js). */
 abonner("lien:lire","duel",{avant(e){const d=duelLire(location.hash||"");if(d)e.remplacer({kind:"duel",d:d});}});
-{const av=applyDeepLink;applyDeepLink=function(d){if(d&&d.kind==="duel"){duelRecu(d.d);return true;}return av.apply(this,arguments);};}
+abonner("lien:appliquer","duel",{avant(e){const d=e.args[0];if(d&&d.kind==="duel"){duelRecu(d.d);e.remplacer(true);}}});

@@ -3373,7 +3373,11 @@ function liensLire(){
    Un # qu'aucun ecran n'a suivi n'est pas note, donc jamais efface. */
 let fragmentSuivi=null;
 function noterFragment(){fragmentSuivi=location.hash?{hash:location.hash,mode:mode}:null;}
-function applyDeepLink(d){
+/* Point d'aiguillage « lien:appliquer » (aiguillage.js, 2026-11-29) : le
+   parcours de debut (apprendre.js), le duel (duel.js) et le badge des lignes
+   d'ouverture (badges.js) s'y abonnent ; liensAppliquer est le coeur. */
+function applyDeepLink(d){return aiguiller("lien:appliquer",this,arguments,liensAppliquer);}
+function liensAppliquer(d){
   if(!d)return false;
   if(d.kind==="start"){setMode("debut");return true;}
   /* Meme effet qu'un appui sur l'onglet : Jouer reprend la partie en cours. */

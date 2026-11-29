@@ -338,7 +338,8 @@ let bxAmiFini=false;
    partie. res : "win", "loss" ou "draw" du point de vue du joueur. */
 let bxPrecharge=0;
 if(typeof setupGame==="function"){const av=setupGame;setupGame=function(){bxPrecharge=0;return av.apply(this,arguments);};}
-{const av=applyDeepLink;applyDeepLink=function(d){const r=av.apply(this,arguments);if(r&&d&&d.kind==="line")bxPrecharge=sanList.length;return r;};}
+/* Point « lien:appliquer » (aiguillage.js) : apres le coeur. */
+abonner("lien:appliquer","badges",e=>{const d=e.args[0];if(e.resultat&&d&&d.kind==="line")bxPrecharge=sanList.length;});
 function bxOuvertures(san,hist,moi,res,mat){
   if(!Array.isArray(san)||!san.length)return;
   const s=san.map(cleanSan),n=s.length,b=bxEtat(),L=n-1,gagne=res==="win"&&mat,perdu=res==="loss"&&mat;

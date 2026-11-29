@@ -177,7 +177,12 @@ const AIG_ORDRE = {
      pour les lots suivants de 1C. --- */
   /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien
      (#duel=...) avant les autres routes et remplace le coeur. */
-  "lien:lire": ["duel"]
+  "lien:lire": ["duel"],
+  /* Le lien lu, applique (applyDeepLink, ui.js ; e.args = [lien lu]).
+     apprendre remet le chemin au chapitre 1 pour #start, avant ; duel ouvre
+     son defi et remplace le coeur ; badges note, apres, une ligne d'ouverture
+     jouee depuis un lien (#line=). */
+  "lien:appliquer": ["apprendre", "duel", "badges"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

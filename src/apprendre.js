@@ -960,13 +960,13 @@ if ($("tab-apprendre")) {
   $("apParties").onclick = apPartiesOuvrir;
 }
 /* L'adresse directe #start mene toujours au chapitre 1. */
-if (typeof applyDeepLink === "function") {
-  const av = applyDeepLink;
-  applyDeepLink = function (d) {
+/* Point « lien:appliquer » (aiguillage.js) : avant le coeur. */
+abonner("lien:appliquer", "apprendre", {
+  avant(e) {
+    const d = e.args[0];
     if (d && d.kind === "start") { testArreter(); cheminActiver("debut"); cheminOrigine = "home"; }
-    return av.apply(this, arguments);
-  };
-}
+  }
+});
 /* Au chargement : la progression gardee, la force retenue par le test, puis
    le bouton de l'accueil. */
 cheminPret(false).then(() => {

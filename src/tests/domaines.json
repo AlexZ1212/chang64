@@ -90,7 +90,7 @@
         "src/filtre_stockfish.js", "src/releve_alternatives.js",
         "src/alternatives_a_revoir.*", "src/alternatives_sans_question.*",
         "src/vignette_build.js", "src/bluesky_jour.js",
-        "src/functions/api/resultat.js", "src/functions/api/stats.js"
+        "src/functions/api/resultat.js", "src/functions/api/stats.js", "src/resultats_lot.js"
       ]
     },
 
@@ -162,7 +162,7 @@
     "membres": {
       "titre": "Parties entre membres : direct, correspondance, duels, ligues",
       "tests": [
-        "check_cadences_alignees", "check_carre_parties", "check_clavier_direct",
+        "check_allegements_5a", "check_cadences_alignees", "check_carre_parties", "check_clavier_direct",
         "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
         "check_correspondance_fil", "check_direct_sons", "check_duel_regle",
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
@@ -173,7 +173,8 @@
       "sources": [
         "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/duel.js", "src/elo.js",
         "src/worker-parties/**", "src/functions/api/classement.js",
-        "src/functions/api/compte/**", "src/badges_membres.js"
+        "src/functions/api/compte/**", "src/badges_membres.js",
+        "src/guet.js", "src/resultats_lot.js", "src/functions/api/resultat.js"
       ]
     },
 

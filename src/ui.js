@@ -2210,7 +2210,11 @@ function dailyPuzzle(){
 /* Onglets qui affichent un exercice sur l'echiquier partage : Exercices, et
    Defis pour le Sprint. */
 function ecranExercice(){return mode==="puzzles"||mode==="train";}
-function loadPuzzle(){
+/* Point d'aiguillage « exercice:charge » (aiguillage.js, 2026-11-29) : les
+   badges, le duel, le coach et les lecons s'abonnent ; exerciceCharger est
+   le coeur. */
+function loadPuzzle(){return aiguiller("exercice:charge",this,arguments,exerciceCharger);}
+function exerciceCharger(){
   /* Les rappels de chargement (niveau, morceau, exercice du jour, lien
      profond) arrivent quand le reseau le veut. Si on est revenu dans Jouer
      entre-temps, poser l'exercice remplacait la partie en cours, puis la
@@ -3827,7 +3831,10 @@ $("btnNext").onclick=nextPuzzle;
    4 autres cartes du menu. */
 $("btnHintEx").onclick=hintPuzzle;
 /* btnSolve a fusionne avec btnHintEx : plus de bouton dedie. */
-$("btnRetry").onclick=loadPuzzle;
+/* Pose avant les anciennes enveloppes de loadPuzzle : le bouton appelait
+   l'exercice SANS elles (ni badges, ni duel, ni coach, ni lecons). Il garde
+   donc le coeur seul (aiguillage, lot 2 du 29/11). */
+$("btnRetry").onclick=exerciceCharger;
 $("btnCodeGen").onclick=showCode;
 $("btnCodeCopy").onclick=()=>{if(!$("codeOut").value)showCode();copyText($("codeOut").value);$("codeMsg").textContent=t("Code copied.");};
 $("btnCodeLoad").onclick=loadCode;

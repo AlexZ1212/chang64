@@ -176,10 +176,8 @@
   /* Abonne du point "exercice:fini" (aiguillage.js), le plus a l'exterieur :
      tout est compte et affiche quand la ligne de lecon se pose. */
   if (typeof abonner === "function") abonner("exercice:fini", "lecons", () => { try { exoLecon(); } catch (e) {} });
-  if (typeof loadPuzzle === "function") {
-    const av = loadPuzzle;
-    loadPuzzle = function () { poser($i("exLecon"), ""); return av.apply(this, arguments); };
-  }
+  /* Abonne du point "exercice:charge" (aiguillage.js), le plus a l'exterieur. */
+  if (typeof loadPuzzle === "function" && typeof abonner === "function") abonner("exercice:charge", "lecons", { avant() { poser($i("exLecon"), ""); } });
 
   /* ---------- P2. Sous le coach ---------- */
   function casLecon(i, e) {

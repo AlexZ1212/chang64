@@ -111,15 +111,10 @@ function duelBandeau(){
   if(adv)adv.textContent=duel.adv?t("Score to beat: {n}/{total}",{n:duelPremiers(duel.adv.r),total:DUEL_N}):"";
 }
 /* Le temps court du chargement de l'exercice a sa fin ou au passage. */
-{
-  const av=loadPuzzle;
-  loadPuzzle=function(){
-    if(duel&&!duel.charge&&puzzle&&!duel.ids.includes(puzzle.id))duelAbandonner();
-    const r=av.apply(this,arguments);
-    if(duelIci()&&!duel.debut)duel.debut=Date.now();
-    return r;
-  };
-}
+abonner("exercice:charge","duel",{
+  avant(){if(duel&&!duel.charge&&puzzle&&!duel.ids.includes(puzzle.id))duelAbandonner();},
+  apres(){if(duelIci()&&!duel.debut)duel.debut=Date.now();}
+});
 abonner("exercice:fini","duel",{
   avant(){
     const ici=duelIci(),essais=typeof puzzleTries==="number"?puzzleTries:0;

@@ -160,6 +160,17 @@ const ORDRE = vm.runInNewContext(fs.readFileSync(path.join(SRC, "aiguillage.js")
   T("les 14 ecrans sont declares", attendus.every(n => noms.includes(n)) && noms.length === attendus.length, noms.join(", "));
   T("setMode passe par l'aiguillage et n'a ete remplace par personne", /aiguiller\("ecran"/.test(String(w.setMode)), String(w.setMode).slice(0, 80));
   T("chaque abonne de « ecran » est en place, dans l'ordre ecrit", lire("AIG_COUCHES.ecran.map(c=>c.nom).join()") === ORDRE.ecran.join(), lire("AIG_COUCHES.ecran.map(c=>c.nom).join()"));
+  /* Lot 2 (29/11) : les points migres ont tous leurs abonnes dans la page
+     (lecons.js se charge a part et peut manquer ici : il est tout a
+     l'exterieur, on compare donc la fin de la liste). */
+  for (const p of ["menu:vue", "partie:enregistree", "progression", "exercice:rate", "exercice:charge"]) {
+    const vus = lire("(AIG_COUCHES[" + JSON.stringify(p) + "]||[]).map(c=>c.nom).join()");
+    const ecrit = ORDRE[p] || [];
+    T("chaque abonne de « " + p + " » est en place, dans l'ordre ecrit", ecrit.join().endsWith(vus) && vus.split(",").length >= ecrit.length - (ecrit[0] === "lecons" ? 1 : 0), vus);
+  }
+  /* Le bouton « Recommencer l'exercice » etait pose avant les anciennes
+     enveloppes de loadPuzzle : il appelle le coeur seul, comme avant. */
+  T("btnRetry appelle le coeur de loadPuzzle, sans ses abonnes (comme avant)", lire("$('btnRetry').onclick===exerciceCharger"));
 
   const blocsPage = [...d.querySelectorAll('[id^="pane-"]')].map(e => e.id);
   const blocsDeclares = noms.flatMap(n => ECRANS[n].blocs);

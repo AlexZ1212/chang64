@@ -110,7 +110,10 @@ const AIG_ORDRE = {
      dans « avant » et la degelent dans « enfin » (leurs anciennes enveloppes
      en try/finally) ; badges et bilan remettent une suite a zero avant le
      coeur ; compagnon penche la tete apres. */
-  "exercice:rate": ["coach", "duel", "bilan", "badges", "compagnon"]
+  "exercice:rate": ["coach", "duel", "bilan", "badges", "compagnon"],
+  /* Exercice pose sur l'echiquier (loadPuzzle, ui.js). Le bouton « Reessayer »
+     (btnRetry, ui.js) appelle le coeur seul, sans ces abonnes, comme avant. */
+  "exercice:charge": ["lecons", "coach", "duel", "badges"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

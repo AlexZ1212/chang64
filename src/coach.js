@@ -704,7 +704,7 @@ function coachAfficher(){
 /* ---------- Branchements (dans la page seulement) ---------- */
 if(typeof document!=="undefined"&&typeof loadPuzzleById==="function"&&typeof finishPuzzle==="function"){
   {const av=loadPuzzleById;loadPuzzleById=function(id,pret){const p=coachPuzzle(id);if(p){pret(p);return;}return av.apply(this,arguments);};}
-  {const av=loadPuzzle;loadPuzzle=function(){const r=av.apply(this,arguments);if(puzzle&&puzzle.pj)coachHabillerExo();return r;};}
+  abonner("exercice:charge","coach",()=>{if(puzzle&&puzzle.pj)coachHabillerExo();});
   abonner("exercice:fini","coach",{
     avant(){const ici=!!(puzzle&&puzzle.pj);if(ici)puzzle.eloNote=true;return ici;},
     apres(e,ici){if(ici)coachApresExo(e.args[0]);}

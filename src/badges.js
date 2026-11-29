@@ -213,7 +213,7 @@ function bxAdopterLocal(){return bxAdopter(BADGES.filter(b=>/^eo_|^jeu_niv6$/.te
 /* Exercices : heure, sans erreur, sans indice, apres une erreur, marathon. */
 let bxIndice=false;
 if(typeof hintPuzzle==="function"){const av=hintPuzzle;hintPuzzle=function(){bxIndice=true;return av.apply(this,arguments);};}
-if(typeof loadPuzzle==="function"){const av=loadPuzzle;loadPuzzle=function(){bxIndice=false;return av.apply(this,arguments);};}
+if(typeof loadPuzzle==="function")abonner("exercice:charge","badges",{avant(){bxIndice=false;}});
 if(typeof registerWrong==="function")abonner("exercice:rate","badges",{avant(){bxEtat().c.sansErreur=0;}});
 abonner("exercice:fini","badges",{
   /* Rend vrai si l'exercice compte : un exercice deja reussi aujourd'hui ne

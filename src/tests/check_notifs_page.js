@@ -418,7 +418,10 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
     T("la page Confidentialite dit ce qui est garde pour les notifications, dans les 10 langues", !sansService.length, sansService);
     const nv = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8")).find(e => e.en[0] === "Know when it's your move");
     T("l'entree de nouveautes existe, dans les 10 langues, titre et texte", !!nv && CODES.every(l => Array.isArray(nv[l]) && nv[l].length === 2 && nv[l][0].length > 10 && nv[l][1].length > 80));
-    T("la nouveaute est en tete des nouveautes du jour", !!nv && JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8")).findIndex(e => e === nv || e.en[0] === nv.en[0]) === 0);
+    // Devant toute entree plus ancienne (d'autres nouveautes du meme jour ou plus recentes peuvent passer devant).
+    const tousNv = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8"));
+    const rangNv = nv ? tousNv.findIndex(e => e.en[0] === nv.en[0]) : -1;
+    T("la nouveaute est en tete des nouveautes du jour", rangNv >= 0 && tousNv.slice(0, rangNv).every(e => e.d >= nv.d));
   }
 
   /* ===== 8. Rangement du code ===== */

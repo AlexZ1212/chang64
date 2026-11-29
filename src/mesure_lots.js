@@ -12,6 +12,10 @@
       s'affiche avec le bloc « Le coach » ;
    3. aucune erreur JavaScript, aucune violation de la CSP, rien ne depasse
       les 360 px ; capture de la revue.
+   4. (deuxieme lot, 2026-11-29) le lot « compte » n'est pas venu pendant
+      tout cela ; on ouvre le menu : il vient une fois, en fond ; Mon
+      compte, Meilleurs joueurs et Duels entre membres se dessinent, sans
+      erreur, dans les 360 px ; capture de Mon compte.
    Stockfish n'est pas telecharge (sfEnable rend « non ») : l'analyse du
    moteur integre suffit a montrer le coach, et la mesure reste courte. */
 const fs = require("fs"), path = require("path"), http = require("http");
@@ -32,7 +36,8 @@ const PREPARER = `(function(){
   addEventListener("unhandledrejection",e=>{window.__erreurs.push("promesse : "+String(e.reason&&e.reason.message||e.reason))});
   addEventListener("securitypolicyviolation",e=>{if(!/cloudflareinsights/.test(e.blockedURI))window.__erreurs.push("CSP : "+e.violatedDirective+" "+e.blockedURI)});
 })();`;
-const LOT = `performance.getEntriesByType("resource").map(x=>new URL(x.name).pathname).filter(p=>p.startsWith("/prog/lot-")).length`;
+const LOTN = nom => `performance.getEntriesByType("resource").map(x=>new URL(x.name).pathname).filter(p=>p.startsWith("/prog/lot-${nom}.")).length`;
+const LOT = LOTN("coach");
 
 (async () => {
   let ok = 0, ko = 0;
@@ -71,6 +76,21 @@ const LOT = `performance.getEntriesByType("resource").map(x=>new URL(x.name).pat
         await c.js("document.getElementById('coachBloc').scrollIntoView({block:'start'});1"); await dodo(300);
         await c.capture(path.join(CAPT, "revue-coach-" + lang + ".png"));
       }
+      /* 4. Les ecrans du compte. */
+      T(lang + " : le lot « compte » n'est pas venu (visiteur, sans menu)", (await c.js(LOTN("compte"))) === 0 && (await c.js("typeof cpVue")) === "undefined");
+      await c.js("menuOuvrir();1");
+      let venu = false;
+      for (let i = 0; i < 50 && !venu; i++) { await dodo(100); venu = await c.js("lotPret('compte')"); }
+      T(lang + " : menu ouvert, le lot « compte » vient une fois", venu && (await c.js(LOTN("compte"))) === 1, await c.js(LOTN("compte")));
+      for (const [vue, sel] of [["compte", "#menuCompteVue button"], ["joueurs", "#menuJoueursVue .cpj-onglets"], ["defisMembres", "#menuDefisMembresVue [data-vue-compte]"]]) {
+        await c.js("menuVue('" + vue + "');1"); await dodo(700);
+        const vu = await c.js("!!document.querySelector(" + JSON.stringify(sel) + ")");
+        const lg = await c.js("Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)");
+        T(lang + " : vue « " + vue + " » dessinee, dans les 360 px", vu && lg <= 360, vu + " / " + lg);
+        if (CAPT && vue === "compte") await c.capture(path.join(CAPT, "mon-compte-" + lang + ".png"));
+      }
+      const e2 = await c.js("JSON.stringify(window.__erreurs)");
+      T(lang + " : toujours aucune erreur, aucune violation de la CSP", e2 === "[]", e2);
     } catch (x) { T(lang + " : plantage", false, x && x.message); }
     await c.fermer();
   }

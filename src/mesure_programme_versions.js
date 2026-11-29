@@ -146,6 +146,15 @@ const ETAT = `(async function(){
       const lot = await c.js("lotCharger('coach').then(ok=>ok&&typeof COACH!=='undefined'&&typeof COACH.clouage==='function')");
       T("hors ligne : le lot « coach » vient du service worker, coach et pourquoi en place", lot === true, lot);
     }
+    /* Deuxieme lot (2026-11-29) : les ecrans du compte, demandes a
+       l'ouverture du menu, viennent aussi du service worker. */
+    if (P[0].some(f => /\/prog\/lot-compte\./.test(f))) {
+      await c.js("menuOuvrir();menuVue('compte');1");
+      let vu = false;
+      for (let i = 0; i < 30 && !vu; i++) { await dodo(100); vu = await c.js("lotPret('compte')&&!!document.querySelector('#menuCompteVue button')"); }
+      T("hors ligne : le lot « compte » vient du service worker, Mon compte se dessine", vu === true, vu);
+      await c.js("menuFermer();1"); await dodo(400);
+    }
 
     console.log("--- 3. Version 2 publiee, page encore gardee par le service worker ---");
     version = 1; await demarrer();

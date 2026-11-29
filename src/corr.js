@@ -13,7 +13,8 @@
  *   permet (il ne vaut alors que pour la derniere visite).
  * Les notifications (2026-11-28) vivent a part, dans notifs.js : ici, la
  * liste est lue quand le site est ouvert
- * (a l'arrivee, au retour sur l'onglet, puis toutes les 30 secondes, dans la
+ * (a l'arrivee, au retour sur l'onglet, puis au rythme de guet.js : 30 s sur
+ * Jouer, 2 min ailleurs, moins souvent sans geste ; dans la
  * meme requete que les invitations du direct : directGuetter).
  *
  * Une partie par correspondance n'occupe l'ecran que tant qu'on la regarde :
@@ -205,7 +206,10 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
     apres(e) {
       /* Arriver sur Jouer relit la liste (2026-11-28 : elle attendait jusqu'a
          30 s). jouerRendre vient de la redessiner ; on la redemande au serveur. */
-      if (e.args[0] === "jouer") { corrRendre(); corrActualiser(); }
+      /* Lot 5A (2026-11-29) : pour un membre, la meme requete passe par
+         directGuetter (guet.js), qui montre aussi une invitation en direct ;
+         une seule requete au lieu de deux. */
+      if (e.args[0] === "jouer") { corrRendre(); if (typeof guetRetourJouer === "function" && estMembre()) guetRetourJouer(); else corrActualiser(); }
       corrCarre();
     }
   });

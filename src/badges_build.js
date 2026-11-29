@@ -52,6 +52,8 @@ function morceaux() {
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
     ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
+    /* Resultats d'exercices envoyes en un lot a la sortie (2026-11-29, lot 5A). */
+    ["resultats_lot", fs.readFileSync(path.join(__dirname, "resultats_lot.js"), "utf8")],
     /* Compte (2026-11-16) : l'adresse de la page "Ton compte" par langue. */
     ["compte", fs.readFileSync(path.join(__dirname, "compte.js"), "utf8").replace("__COMPTE_PAGES__", JSON.stringify(COMPTE_PAGES))],
     /* Elo du joueur contre l'ordinateur (2026-11-21). */
@@ -64,6 +66,8 @@ function morceaux() {
     ["corr", fs.readFileSync(path.join(__dirname, "corr.js"), "utf8")],
     /* Notifications de la correspondance (2026-11-28) : l'interrupteur et la carte. */
     ["notifs", fs.readFileSync(path.join(__dirname, "notifs.js"), "utf8")],
+    /* Le rythme des invitations (2026-11-29, lot 5A) : apres direct_ecran et corr. */
+    ["guet", fs.readFileSync(path.join(__dirname, "guet.js"), "utf8")],
     /* Coups prepares a l'avance et fleches au clic droit (2026-11-21). */
     ["premove", fs.readFileSync(path.join(__dirname, "premove.js"), "utf8")],
     /* Badges des parties entre membres et des nouvelles fonctions (2026-11-22). */

@@ -3060,6 +3060,10 @@ function noterPremierEssai(reussi){
      essai, elle fausserait la mesure (2026-10-26). */
   if(typeof revisionId!=="undefined"&&puzzle.id===revisionId)return;
   PREMIERS_ESSAIS_NOTES.add(puzzle.id);
+  /* Lot 5A (2026-11-29) : les resultats partent ensemble a la sortie de la
+     page (resultats_lot.js). L'envoi immediat ne sert plus que si ce
+     fichier manquait. */
+  if(typeof resultatNoter==="function"){resultatNoter(puzzle.id,reussi);return;}
   const corps=JSON.stringify({id:puzzle.id,ok:reussi?1:0});
   try{
     if(navigator.sendBeacon&&navigator.sendBeacon("/api/resultat",new Blob([corps],{type:"application/json"})))return;

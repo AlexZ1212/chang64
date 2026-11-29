@@ -568,9 +568,10 @@ setInterval(async () => {
   else if (directActif()) directMontrer();
 }, 15000);
 /* ---------- Invitation recue ---------- */
-/* La page vient voir : a l'ouverture, au retour sur l'onglet, puis une fois
-   par minute tant qu'elle est a l'ecran. Jamais pendant une partie ou un
-   exercice : la fenetre attend le passage suivant. */
+/* La page vient voir : a l'ouverture, au retour sur l'onglet, puis au rythme
+   de guet.js (30 s sur Jouer, 2 min ailleurs, 5 min apres un quart d'heure
+   sans geste, rien sans ami ni partie en cours ; lot 5A, 2026-11-29). Jamais
+   pendant une partie ou un exercice : la fenetre attend le passage suivant. */
 async function directGuetter() {
   /* Une partie finie encore a l'ecran n'empeche plus de recevoir une invitation. */
   /* Pendant une partie par correspondance ouverte a l'ecran, la liste des
@@ -588,7 +589,7 @@ async function directGuetter() {
   if (!inv || (directId && !(directE && directE.phase === "fin")) || (typeof duelOccupe === "function" && duelOccupe())) return;
   const r = $("duel"); if (!r || !r.hidden) return;
   /* Une fenetre de felicitations est a l'ecran : on repassera. */
-  const br = $("bravo"); if (br && !br.hidden) { directGuet = 0; return; }
+  const br = $("bravo"); if (br && !br.hidden) { if (typeof guetRepasser === "function") guetRepasser(); else directGuet = 0; return; }
   directDeclinees[inv.id] = true;
   const cad = DIRECT_CADENCES[inv.cad] || DIRECT_CADENCES[0];
   duelOuvrir(duelMedaille("duel_lien") + '<p class="bilan-entete">' + echapper(t("Live game")) + '</p><h2 id="duelTitre">' + echapper(t("{name} invites you to play", { name: inv.p })) + "</h2>" +
@@ -656,7 +657,7 @@ if (DIRECT_OUVERT && document.getElementById("directPanel")) {
     if (directF) directF.abandon();
   };
   window.addEventListener("hashchange", directLire);
-  setInterval(directGuetter, 30000);
+  /* Le rythme des verifications suivantes est dans guet.js (lot 5A). */
   document.addEventListener("visibilitychange", () => { if (!document.hidden) directGuetter(); });
   setTimeout(directGuetter, 2500);
   /* Retour du reseau ou de l'onglet (telephone deverrouille) : on refait le fil sans attendre. */

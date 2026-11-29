@@ -7,8 +7,11 @@
    Function qui incremente deux compteurs dans D1. Ce test garde :
      - le serveur : compteurs justes, envois mal formes refuses, /api/stats
        servi depuis le cache de Cloudflare apres la premiere lecture ;
-     - le site : un seul envoi par exercice, l'echec envoye des la premiere
-       erreur, rien pendant le Sprint, et rien d'autre que {id, ok} ;
+     - le site : un resultat par exercice, l'echec note des la premiere
+       erreur, rien pendant le Sprint, et rien d'autre que {id, ok} ; depuis
+       le lot 5A (2026-11-29), ils partent ensemble a la sortie de la page,
+       en un lot {l, r:[[id, ok]...]} (resultats_lot.js ; le detail est
+       verifie par check_allegements_5a.js) ;
      - le build : functions/ recopie, _routes.json limite a /api/*, le
        service worker laisse /api/ au reseau ;
      - la page Confidentialite qui le dit, en francais et en anglais. */
@@ -121,24 +124,20 @@ function fausseBase() {
   const g = new Game(pz.fen), bons = new Set([pz.sol[0]].concat(pz.alt || []));
   const faux = g.moves().map(m => g.uci(m)).find(u => !bons.has(u) && u.length === 4);
   await jouer(faux);
-  T("une erreur : un envoi", envois.length === 1, envois.length);
-  const e1 = envois[0] ? JSON.parse(await corps(envois[0])) : {};
-  T("vers /api/resultat", envois[0] && envois[0].url === "/api/resultat", envois[0] && envois[0].url);
-  T("rien d'autre que l'exercice et l'issue", JSON.stringify(e1) === JSON.stringify({ id: pz.id, ok: 0 }), JSON.stringify(e1));
+  T("une erreur : notee, rien ne part avant la sortie de la page", envois.length === 0 && JSON.stringify(w.eval("rlCourant().r")) === JSON.stringify([[pz.id, 0]]), envois.length);
   if (g.moves().map(m => g.uci(m)).filter(u => !bons.has(u) && u.length === 4).length > 1) {
     const faux2 = g.moves().map(m => g.uci(m)).filter(u => !bons.has(u) && u.length === 4)[1];
     await jouer(faux2);
   }
   w.eval("solvePuzzle()"); await attendre(100);
-  T("deuxieme erreur et solution : pas de nouvel envoi", envois.length === 1, envois.length);
+  T("deuxieme erreur et solution : rien de plus de note", envois.length === 0 && w.eval("rlCourant().r.length") === 1, envois.length);
 
   /* Exercice suivant, resolu du premier coup. */
   clic($("btnNext")); await attendre(1500);
   const pz2 = w.eval("puzzle");
   for (let k = 0; k < pz2.sol.length; k += 2) { await jouer(pz2.sol[k]); if ($("promoModal").className.includes("on")) { clic($("promoBtns").children[0]); await attendre(400); } }
   await attendre(300);
-  const e2 = envois[1] ? JSON.parse(await corps(envois[1])) : {};
-  T("reussite du premier coup envoyee", envois.length === 2 && e2.id === pz2.id && e2.ok === 1, envois.length + " " + JSON.stringify(e2));
+  T("reussite du premier coup notee", envois.length === 0 && JSON.stringify(w.eval("rlCourant().r")) === JSON.stringify([[pz.id, 0], [pz2.id, 1]]), envois.length);
 
   console.log("\n--- Site : le Sprint n'envoie rien ---");
   const avant = envois.length;
@@ -151,7 +150,17 @@ function fausseBase() {
     const f3 = g3.moves().map(m => g3.uci(m)).find(u => !bons3.has(u) && u.length === 4);
     await jouer(f3);
   }
-  T("une erreur en Sprint : aucun envoi", pz3 && envois.length === avant, envois.length - avant);
+  T("une erreur en Sprint : rien de note", pz3 && envois.length === avant && w.eval("rlCourant().r.length") === 2, envois.length - avant);
+
+  console.log("\n--- Site : le lot part a la sortie de la page ---");
+  Object.defineProperty(d, "hidden", { value: true, configurable: true });
+  d.dispatchEvent(new w.Event("visibilitychange"));
+  T("un seul envoi, vers /api/resultat", envois.length === 1 && envois[0].url === "/api/resultat", envois.map(e => e.url).join());
+  const e1 = envois[0] ? JSON.parse(await corps(envois[0])) : {};
+  T("rien d'autre qu'un numero de lot, les exercices et leur issue (pas le Sprint)",
+    JSON.stringify(Object.keys(e1)) === '["l","r"]' && /^[a-z0-9]{6,24}$/.test(e1.l) && JSON.stringify(e1.r) === JSON.stringify([[pz.id, 0], [pz2.id, 1]]), JSON.stringify(e1));
+  w.dispatchEvent(new w.Event("pagehide"));
+  T("rien ne repart ensuite", envois.length === 1, envois.length);
   w.close();
 
   console.log("\n--- Page Confidentialite ---");
@@ -162,7 +171,14 @@ function fausseBase() {
     ["es", /Medir la dificultad de los ejercicios[\s\S]*resuelto al primer intento[\s\S]*sin dirección IP/],
     ["pt", /Medir a dificuldade dos exercícios[\s\S]*resolvido na primeira tentativa[\s\S]*sem endereço IP/],
     ["de", /Messung der Aufgabenschwierigkeit[\s\S]*im ersten Versuch gelöst[\s\S]*ohne IP-Adresse/],
-    ["ru", /Измерение сложности задач[\s\S]*решена с первой попытки[\s\S]*без IP-адреса/]]) {
+    ["ru", /Измерение сложности задач[\s\S]*решена с первой попытки[\s\S]*без IP-адреса/],
+    /* Lot 5A (2026-11-29, choix d'Alexandre) : la page dit que la liste de la
+       seance part quand on quitte la page, dans chaque langue. */
+    ["fr", /Quand tu quittes la page, le site envoie la liste des exercices/], ["en", /When you leave the page, the site sends the list of puzzles/],
+    ["es", /Cuando sales de la página, el sitio envía la lista/], ["pt", /Quando você sai da página, o site envia a lista/],
+    ["de", /Wenn du die Seite verlässt, sendet sie die Liste/], ["ru", /Когда ты уходишь со страницы, сайт отправляет список/],
+    ["it", /Quando lasci la pagina, il sito invia l'elenco/], ["tr", /Sayfadan ayrıldığında site/],
+    ["pl", /Gdy opuszczasz stronę, wysyła ona listę zadań/], ["id", /Saat kamu meninggalkan halaman, situs mengirim daftar/]]) {
     const rep = langue === "en" ? "" : langue + "/";
     const dom2 = new jd.JSDOM(require("./outils/page_langue.js").lire(path.join(SITE, rep, "index.html")), { runScripts: "dangerously", pretendToBeVisual: true,
       url: "https://chang64.com/" + rep, virtualConsole: new jd.VirtualConsole(),

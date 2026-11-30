@@ -488,3 +488,42 @@ CREATE TABLE IF NOT EXISTS epreuves_resultats (
   PRIMARY KEY (epreuve_id, compte_id)
 );
 CREATE INDEX IF NOT EXISTS epreuves_resultats_compte ON epreuves_resultats (compte_id);
+
+-- ---------------------------------------------------------------------------
+-- Tournois du week-end (2026-11-30, phase 4 ; SQL accepte par Alexandre et
+-- execute en production le 30/11). L'arene vit dans le serveur des parties
+-- (worker-parties/arene.js) : pendant le tournoi RIEN n'est ecrit ici. Les
+-- deux tables sont ecrites une seule fois, a la fin (functions/api/tournoi/
+-- regles.js, tournoiEcrire). Aucun texte libre. Les compteurs des badges vont
+-- dans stats (« tournoi.n », « tournoi.podium », « tournoi.v »). Sans ces
+-- tables, le tournoi se joue quand meme : seul l'historique n'est pas garde.
+
+-- Une ligne par tournoi qui a vraiment eu lieu ; garde un an.
+CREATE TABLE IF NOT EXISTS tournois (
+  -- Le jour et l'heure de Paris, par exemple 2026-12-05-17.
+  id TEXT PRIMARY KEY,
+  debut INTEGER NOT NULL,
+  -- Numero de cadence du serveur des parties (jamais renumeroter) : 1 = 5+3.
+  cad INTEGER NOT NULL,
+  -- 0 = tournoi public ; plus tard, le numero de la classe (tournoi de classe).
+  groupe_id INTEGER NOT NULL DEFAULT 0,
+  -- 2 = fini (0 = annonce, 1 = en cours : pour le tournoi de classe a venir).
+  etat INTEGER NOT NULL DEFAULT 0,
+  -- Nombre de joueurs classes.
+  joueurs INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS tournois_groupe ON tournois (groupe_id, debut);
+
+-- Le resultat de chaque joueur : son rang, ses points, ses parties gagnees,
+-- nulles, perdues. Ni les coups ni les adversaires. Part avec le compte.
+CREATE TABLE IF NOT EXISTS tournois_joueurs (
+  tournoi_id TEXT NOT NULL,
+  compte_id INTEGER NOT NULL,
+  rang INTEGER NOT NULL,
+  points INTEGER NOT NULL,
+  v INTEGER NOT NULL,
+  n INTEGER NOT NULL,
+  d INTEGER NOT NULL,
+  PRIMARY KEY (tournoi_id, compte_id)
+);
+CREATE INDEX IF NOT EXISTS tournois_joueurs_compte ON tournois_joueurs (compte_id);

@@ -288,8 +288,9 @@ const lire = f => fs.readFileSync(path.join(SRC, f), "utf8");
   T("chaque phrase des ecrans est traduite dans les neuf langues", !Object.keys(manquants).length, JSON.stringify(manquants).slice(0, 600));
 
   console.log("--- Pages et Nouveautes ---");
-  const n0 = require("../nouveautes.json")[0];
-  T("Nouveautes : l'entree des classes est en tete, dans les dix langues", n0.en[0] === "Classes and clubs" && CODES.every(l => Array.isArray(n0[l]) && n0[l].length === 2 && n0[l][1].length > 80));
+  /* En tete des entrees publiees du jour (les tournois du 30/11, encore fermes par leur interrupteur, attendent : champ « attend »). */
+  const NV = require("../nouveautes.json"), n0 = NV.filter(e => !e.attend)[0];
+  T("Nouveautes : l'entree des classes est en tete, dans les dix langues", n0.en[0] === "Classes and clubs" && NV.slice(0, NV.indexOf(n0)).every(e => e.d >= n0.d) && CODES.every(l => Array.isArray(n0[l]) && n0[l].length === 2 && n0[l][1].length > 80));
   const priv = { en: require("../legal_en.json").privacy };
   for (const l in DICTS) priv[l] = DICTS[l]["@privacy"];
   const MOTS = { en: "join a class", fr: "rejoins une classe", es: "te unes a una clase", pt: "entrar em uma turma", de: "einer Klasse oder einem Verein beitrittst", ru: "вступаешь в класс", it: "entri in una classe", tr: "bir sınıfa ya da kulübe katılırsan", pl: "dołączysz do klasy", id: "bergabung ke kelas" };

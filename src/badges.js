@@ -642,6 +642,9 @@ function bxVisible(b){
      ouvertes (50 membres actifs) : on ne montre pas une medaille impossible a
      gagner. L'ecran « Ma ligue » note l'ouverture (bxmLigue). */
   if(b.f==="ligues")return !!bxEtat().c.ligues||prog.badges.includes(b.id);
+  /* Tournois du week-end (2026-11-30) : caches tant que le serveur n'en a
+     annonce aucun (interrupteur eteint) ; tournoi_ecrans.js note l'ouverture. */
+  if(b.f==="tournois")return !!bxEtat().c.tournois||prog.badges.includes(b.id);
   const r=b.id.match(/^theme_([a-z_]+?)(?:_(10|100))?$/);
   return !r||motifPropose(BX_THEMES[r[1]])||prog.badges.includes(b.id);
 }

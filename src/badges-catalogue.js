@@ -625,6 +625,18 @@ const BADGES_CATALOGUE = [
   ["em_1200","parties_membres","Elo 1200 entre membres","Joueur de club","un fanion",
    "À 1200 entre membres, tu tiens tête à beaucoup de monde ici. Le record absolu appartient à Magnus Carlsen : 2882 points, atteints en 2014."],
 
+  /* ---------- 8 quater bis. Tournois du week-end (4, 2026-11-30, phase 4 ; seuils choisis par Alexandre le 30/11 :
+     Vainqueur des 4 joueurs classes, Podium des 6). Donnes a la fin du tournoi seulement, d'apres les compteurs
+     du serveur (tournoi_ecrans.js) ; caches tant qu'aucun tournoi n'a ete annonce (bxVisible). ---------- */
+  ["tn_1","tournois","Jouer un tournoi du week-end","Premier tournoi","un pion et une coupe",
+   "Ton premier tournoi. Le plus ancien tournoi encore disputé chaque année, le congrès de Hastings, en Angleterre, a commencé à l'hiver 1920."],
+  ["tn_podium","tournois","Finir dans les 3 premiers d'un tournoi d'au moins 6 joueurs","Sur le podium","un podium et un pion",
+   "Aux Olympiades d'échecs, les trois meilleures équipes reçoivent l'or, l'argent et le bronze, comme aux Jeux olympiques. Toi, tu es monté sur le podium."],
+  ["tn_vainqueur","tournois","Gagner un tournoi d'au moins 4 joueurs","Vainqueur","une coupe et une étoile",
+   "Premier du classement ! Au grand tournoi de Londres de 1883, Johannes Zukertort a fini devant Wilhelm Steinitz, qui deviendra le premier champion du monde."],
+  ["tn_10","tournois","10 tournois du week-end joués","Habitué des tournois","une coupe et le nombre 10",
+   "Dix tournois. Celui de Wijk aan Zee, aux Pays-Bas, se joue chaque hiver depuis 1938 : on l'appelle parfois le Wimbledon des échecs."],
+
   /* ---------- 8 quinquies. Ligues (4, 2026-11-22). Caches tant que les ligues ne sont pas ouvertes
      (50 membres actifs) : voir bxVisible dans badges.js. La condition des deux derniers est recomposee
      par badges_build.js avec le nom de la ligue tel que le site le traduit. ---------- */

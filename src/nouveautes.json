@@ -1,6 +1,50 @@
 [
  {
   "d": "2026-11-30",
+  "attend": "tournois",
+  "en": [
+   "Weekend tournaments",
+   "Every Saturday and Sunday at 5 pm, Paris time, a 30-minute Blitz 5+3 tournament opens in Play. You play game after game against members close to your level: 2 points for a win, 1 for a draw. At the end, a podium and four new badges. Open to all members, except private profiles and pupils in a class."
+  ],
+  "fr": [
+   "Les tournois du week-end",
+   "Chaque samedi et chaque dimanche à 17 h, heure de Paris, un tournoi Blitz 5+3 de 30 minutes s’ouvre dans Jouer. Tu enchaînes les parties contre des membres de ton niveau : 2 points la victoire, 1 la nulle. À la fin, un podium et quatre nouveaux badges. Ouvert à tous les membres, sauf aux fiches privées et aux élèves d’une classe."
+  ],
+  "es": [
+   "Los torneos de fin de semana",
+   "Cada sábado y cada domingo a las 17:00, hora de París, se abre en Jugar un torneo Blitz 5+3 de 30 minutos. Juegas una partida tras otra contra miembros de tu nivel: 2 puntos por victoria, 1 por tablas. Al final, un podio y cuatro insignias nuevas. Abierto a todos los miembros, salvo a los perfiles privados y a los alumnos de una clase."
+  ],
+  "pt": [
+   "Os torneios de fim de semana",
+   "Todo sábado e todo domingo às 17h, horário de Paris, um torneio Blitz 5+3 de 30 minutos abre em Jogar. Você joga uma partida atrás da outra contra membros do seu nível: 2 pontos por vitória, 1 por empate. No final, um pódio e quatro medalhas novas. Aberto a todos os membros, exceto perfis privados e alunos de uma turma."
+  ],
+  "de": [
+   "Die Wochenendturniere",
+   "Jeden Samstag und Sonntag um 17 Uhr Pariser Zeit öffnet unter Spielen ein Blitzturnier 5+3 von 30 Minuten. Du spielst eine Partie nach der anderen gegen Mitglieder deiner Stärke: 2 Punkte für einen Sieg, 1 für ein Remis. Am Ende ein Podest und vier neue Abzeichen. Offen für alle Mitglieder, außer privaten Profilen und Schülern einer Klasse."
+  ],
+  "ru": [
+   "Турниры выходного дня",
+   "Каждую субботу и воскресенье в 17:00 по парижскому времени в разделе «Играть» открывается 30-минутный турнир по блицу 5+3. Ты играешь партию за партией с участниками твоего уровня: 2 очка за победу, 1 за ничью. В конце пьедестал и четыре новых значка. Открыто для всех участников, кроме закрытых профилей и учеников класса."
+  ],
+  "it": [
+   "I tornei del fine settimana",
+   "Ogni sabato e ogni domenica alle 17, ora di Parigi, in Gioca si apre un torneo Blitz 5+3 di 30 minuti. Giochi una partita dopo l’altra contro membri del tuo livello: 2 punti per la vittoria, 1 per la patta. Alla fine, un podio e quattro nuovi badge. Aperto a tutti i membri, tranne i profili privati e gli alunni di una classe."
+  ],
+  "tr": [
+   "Hafta sonu turnuvaları",
+   "Her cumartesi ve pazar Paris saatiyle 17.00’de, Oyna bölümünde 30 dakikalık bir Blitz 5+3 turnuvası açılır. Seviyene yakın üyelerle art arda oyunlar oynarsın: galibiyet 2 puan, beraberlik 1 puan. Sonunda bir kürsü ve dört yeni rozet. Gizli profiller ve bir sınıftaki öğrenciler dışında tüm üyelere açık."
+  ],
+  "pl": [
+   "Turnieje weekendowe",
+   "W każdą sobotę i niedzielę o 17:00 czasu paryskiego w zakładce Graj otwiera się 30-minutowy turniej Blitz 5+3. Grasz partię za partią z członkami o podobnym poziomie: 2 punkty za wygraną, 1 za remis. Na koniec podium i cztery nowe odznaki. Otwarte dla wszystkich członków poza profilami prywatnymi i uczniami klasy."
+  ],
+  "id": [
+   "Turnamen akhir pekan",
+   "Setiap Sabtu dan Minggu pukul 17.00 waktu Paris, turnamen Blitz 5+3 selama 30 menit dibuka di Main. Kamu bermain satu demi satu melawan anggota yang setingkat denganmu: 2 poin untuk menang, 1 untuk remis. Di akhir, ada podium dan empat lencana baru. Terbuka untuk semua anggota, kecuali profil pribadi dan murid sebuah kelas."
+  ]
+ },
+ {
+  "d": "2026-11-30",
   "en": [
    "Classes and clubs",
    "A teacher or a club leader creates a class in Menu, My classes, and gives pupils a code. They see each pupil’s week and can set a challenge of five puzzles, the same for everyone, with a ranking at the end. A pupil joins in Menu, My account, Join a class. In a class, their profile stays private: only their friends, classmates and teacher can invite them."

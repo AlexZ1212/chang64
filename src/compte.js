@@ -240,6 +240,7 @@ function cpFusionProg(l,d,b,distantRecent){
     /* Badges des parties entre membres (2026-11-22) : parties tirees au hasard (les 20 dernieres), ligues ouvertes. */
     if(cl.hasard||cd.hasard)c.hasard=cpUnion(cl.hasard,cd.hasard).filter(x=>typeof x==="string").slice(-20);
     if(cl.ligues||cd.ligues)c.ligues=1;
+    if(cl.tournois||cd.tournois)c.tournois=1;
     if(cl.jour&&cl.jour===cd.jour)c.jourN=cpPlus(cl.jourN,cd.jourN,cb.jour===cl.jour?cb.jourN:0,avecBase);
     else if(cl.jour||cd.jour){const src=String(cl.jour||"")>=String(cd.jour||"")?cl:cd;c.jour=src.jour;c.jourN=cpNombre(src.jourN);}
     /* Gels : gagnes et depenses s'additionnent quand on connait la base.

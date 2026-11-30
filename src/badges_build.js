@@ -17,7 +17,11 @@ function lireLangue(code) {
 }
 /* Le menu (menu.js, 2026-11-15) suit les badges dans le meme script : il
    s'en sert pour sa grille et ses statistiques. */
+/* Une entree marquee « attend » (2026-11-30 : « tournois ») annonce une
+   fonction livree mais encore fermee par un interrupteur du serveur : elle
+   n'est pas publiee. Le jour ou la fonction ouvre, retirer ce champ. */
 const NOUVEAUTES = JSON.parse(fs.readFileSync(path.join(__dirname, "nouveautes.json"), "utf8"))
+  .filter(n => !n.attend)
   .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
 const COMPTE_SLUGS = JSON.parse(fs.readFileSync(path.join(__dirname, "compte-pages.json"), "utf8"));
 const COMPTE_PAGES = Object.fromEntries(CODES.map(c => [c, "/" + PAR_CODE[c].dirs.learn + "/" + (COMPTE_SLUGS[c] || COMPTE_SLUGS.en)]));
@@ -27,7 +31,7 @@ const COMPTE_PAGES = Object.fromEntries(CODES.map(c => [c, "/" + PAR_CODE[c].dir
    famille, l'ordre du catalogue. Une famille absente de la liste ferait
    echouer le build. */
 const ORDRE_FAMILLES = ["apprendre", "debut", "resolus", "serie", "ordinateur", "classement", "themes", "du_jour",
-  "finales", "ouvertures", "lecons", "ami", "membres", "parties_membres", "ligues", "defis", "sprint", "coordonnees",
+  "finales", "ouvertures", "lecons", "ami", "membres", "parties_membres", "tournois", "ligues", "defis", "sprint", "coordonnees",
   "jours", "semaine", "saisons", "jours_speciaux", "exploits", "makruk"];
 function listeOrdonnee() {
   const rang = f => { const i = ORDRE_FAMILLES.indexOf(f); if (i < 0) throw new Error("Famille de badges sans rang : " + f); return i; };
@@ -78,6 +82,8 @@ function morceaux() {
     /* Onglet Jouer et pictogrammes des cartes (2026-11-19). */
     ["pictos", require("./pictos_build.js").pictosSource()],
     ["jouer", fs.readFileSync(path.join(__dirname, "jouer.js"), "utf8")],
+    /* Tournois du week-end (2026-11-30) : la porte d'entree ; le reste est le lot « tournoi ». */
+    ["tournoi", fs.readFileSync(path.join(__dirname, "tournoi.js"), "utf8")],
     /* Onglet Apprendre : chemin de chapitres, test de placement (2026-11-22). */
     ["apprendre", fs.readFileSync(path.join(__dirname, "apprendre.js"), "utf8").replace("__CHEMIN_PLAN__", require("./chemin_build.js").plan())
       .replace("__CHEMIN_TEST__", String(require("./chemin_build.js").positionsTest()))],

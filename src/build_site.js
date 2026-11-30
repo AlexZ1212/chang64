@@ -661,7 +661,7 @@ const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "bilan", "duel", "themes", "webapp", "resultats_lot"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "guet", "premove", "badges_membres",
-    "pictos", "jouer", "apprendre", "parties", "signaler", "navigation", "reglages_rapides"]]
+    "pictos", "jouer", "tournoi", "apprendre", "parties", "signaler", "navigation", "reglages_rapides"]]
 ];
 const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
 for (const [nom, code] of [["lecons", lecons]])

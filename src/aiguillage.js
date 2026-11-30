@@ -86,7 +86,7 @@
 const AIG_ORDRE = {
   /* Changement d'ecran (setMode, ui.js). avant = on va quitter l'ecran
      courant (mode n'a pas encore change) ; apres = le nouvel ecran est ouvert. */
-  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "arrivee", "guet"],
+  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "arrivee", "guet", "tournoi"],
   /* Exercice fini, reussi ou non (finishPuzzle, ui.js ; e.args = [reussi,
      message]). avant = rien n'est encore compte (essais, sprint en cours,
      exercice deja reussi aujourd'hui) ; apres = tout est compte et affiche.
@@ -179,6 +179,10 @@ const AIG_ORDRE = {
      une epreuve a jouer, ajoute sa rubrique a Mon compte (apres « pays ») et,
      tout a l exterieur de duel:reponse, remplace la fin d un duel quand ce
      duel est une epreuve de classe (adv.epreuve). */
+  /* Tournois du week-end (2026-11-30, tournoi_ecrans.js, lot « tournoi ») :
+     « tournoi » ferme le fil de l'arene, dans « apres » du point « ecran »,
+     quand on quitte l'arene pour un autre ecran que sa partie de tournoi
+     (on n'est apparie que la page du tournoi ouverte). */
   /* --- Liens profonds (2026-11-29) : leurs enveloppes deviennent des points,
      pour les lots suivants de 1C. --- */
   /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien

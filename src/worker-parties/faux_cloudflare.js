@@ -11,6 +11,8 @@
  *   await faux.sonner(now)   declenche les alarmes echues
  *   cote.surMessage / cote.surFermeture   branchements du serveur local
  *   faux.ecritures           lignes ecrites (put + setAlarm), pour le budget
+ *   faux.ecrituresDe(nom)    les memes, pour un seul objet
+ *   faux.reveils             alarmes declenchees (chacune compte pour une requete)
  */
 const VraieReponse = globalThis.Response;
 /* node refuse le statut 101 : on le laisse passer pour la poignee de main. */
@@ -35,17 +37,30 @@ class FauxWS {
 globalThis.WebSocketPair = class { constructor() { this[0] = new FauxWS(); this[1] = new FauxWS(); this[0].pair = this[1]; this[1].pair = this[0]; } };
 
 function fauxCloudflare(Classe, env) {
-  const faux = { ecritures: 0, panne: false, objets: new Map(), espace: null };
+  const faux = { ecritures: 0, reveils: 0, panne: false, objets: new Map(), espace: null };
   const objet = nom => {
     let o = faux.objets.get(nom);
     if (!o) {
-      o = { nom, donnees: new Map(), alarme: null, sockets: [], instance: null };
+      o = { nom, donnees: new Map(), alarme: null, sockets: [], instance: null, ecrit: 0 };
+      /* Chaque ligne ecrite est comptee deux fois : au total, et pour l'objet (ecrituresDe). */
+      const compte = { get n() { return faux.ecritures; }, set n(v) { o.ecrit += v - faux.ecritures; faux.ecritures = v; } };
       const refus = () => { if (faux.panne) throw new Error("limite du jour"); };
       o.ctx = {
         storage: {
           async get(k) { const v = o.donnees.get(k); return v === undefined ? undefined : JSON.parse(v); },
-          async put(k, v) { refus(); faux.ecritures++; o.donnees.set(k, JSON.stringify(v)); },
-          async setAlarm(t) { refus(); faux.ecritures++; o.alarme = t; },
+          /* put("cle", valeur), ou put({ cle: valeur, ... }) : une ligne par cle. */
+          async put(k, v) {
+            refus();
+            if (k && typeof k === "object") { for (const [c, x] of Object.entries(k)) { compte.n++; o.donnees.set(c, JSON.stringify(x)); } return; }
+            compte.n++; o.donnees.set(k, JSON.stringify(v));
+          },
+          async delete(k) { refus(); compte.n++; return o.donnees.delete(k); },
+          async list(opt) {
+            const prefixe = (opt && opt.prefix) || "", m = new Map();
+            for (const k of [...o.donnees.keys()].sort()) if (k.startsWith(prefixe)) m.set(k, JSON.parse(o.donnees.get(k)));
+            return m;
+          },
+          async setAlarm(t) { refus(); compte.n++; o.alarme = t; },
           async getAlarm() { return o.alarme; },
           async deleteAll() { o.donnees.clear(); o.alarme = null; }
         },
@@ -66,6 +81,7 @@ function fauxCloudflare(Classe, env) {
       fetch(req, init) { return objet(nom).instance.fetch(req instanceof Request ? req : new Request(req, init)); }
     })
   };
+  faux.ecrituresDe = nom => (faux.objets.get(nom) || { ecrit: 0 }).ecrit;
   faux.dormir = () => { for (const o of faux.objets.values()) o.instance = null; };
   /* Message venu du navigateur : cote est le WebSocket rendu au client. */
   faux.envoyer = async (nom, cote, message) => {
@@ -75,7 +91,7 @@ function fauxCloudflare(Classe, env) {
   faux.sonner = async now => {
     let n = 0;
     for (const o of [...faux.objets.values()]) {
-      if (o.alarme !== null && o.alarme <= now) { o.alarme = null; n++; await objet(o.nom).instance.alarm(); }
+      if (o.alarme !== null && o.alarme <= now) { o.alarme = null; n++; faux.reveils++; await objet(o.nom).instance.alarm(); }
     }
     return n;
   };

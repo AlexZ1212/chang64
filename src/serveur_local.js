@@ -36,7 +36,17 @@ if (require.main === module) {
   let PORT = process.argv[2] === "0" ? 0 : +process.argv[2] || 8067;
   const RACINE = path.join(__dirname, "site");
   const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon", ".wasm": "application/wasm" };
-  const env = { DB: fausseD1() };
+  /* Tournois (2026-11-30) : ouverts sur ce banc d'essai (TOURNOIS=0 pour
+     essayer l'interrupteur eteint). Un tournoi ne se joue que le samedi et le
+     dimanche a 17 h de Paris : pour l'essayer un autre jour, lancer avec
+     CHANG64_HORLOGE=2026-12-05T15:52:00Z (l'heure que le serveur croit qu'il
+     est au demarrage ; elle avance ensuite normalement). Les pages doivent
+     compter contre l'heure du serveur (champ h), pas contre celle de l'appareil. */
+  if (process.env.CHANG64_HORLOGE && Number.isFinite(Date.parse(process.env.CHANG64_HORLOGE))) {
+    const vrai = Date.now, ecart = Date.parse(process.env.CHANG64_HORLOGE) - vrai();
+    Date.now = () => vrai() + ecart;
+  }
+  const env = { DB: fausseD1(), TOURNOIS: process.env.TOURNOIS || "1" };
   /* Parties en direct (2026-11-19) : le Worker a part (worker-parties/) tourne
      ici dans le meme processus, sur un faux Cloudflare. Ses WebSockets sont
      servis a la main (pas de paquet en plus) : texte seulement, messages courts. */
@@ -66,10 +76,12 @@ if (require.main === module) {
   async function monter(q, prise) {
     const u = new URL(q.url, "http://" + (q.headers.host || "localhost:" + PORT));
     const refuser = statut => { prise.end("HTTP/1.1 " + statut + " Refus\r\nConnection: close\r\n\r\n"); };
-    if (u.pathname !== "/api/partie/ws") return refuser(404);
+    /* Tournois (2026-11-30) : le fil de l'arene, dont l'objet s'appelle « arene-<id> ». */
+    const arene = u.pathname === "/api/partie/tournoi-ws";
+    if (u.pathname !== "/api/partie/ws" && !arene) return refuser(404);
     const rep = await (await worker()).fetch(await requete(q, u), env);
     if (rep.status !== 101) return refuser(rep.status);
-    const cote = rep.webSocket, nom = u.searchParams.get("id");
+    const cote = rep.webSocket, nom = (arene ? "arene-" : "") + u.searchParams.get("id");
     const cle = require("crypto").createHash("sha1").update(q.headers["sec-websocket-key"] + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").digest("base64");
     prise.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + cle + "\r\n\r\n");
     for (const m of cote.recus) prise.write(trame(1, m));

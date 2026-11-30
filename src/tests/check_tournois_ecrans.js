@@ -377,6 +377,6 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
 
   for (const w of [A, B, C]) { try { w.close(); } catch (e) {} }
   Date.now = VraiNow;
-  console.log("\n" + ok + " OK, " + ko + " en echec");
+  console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

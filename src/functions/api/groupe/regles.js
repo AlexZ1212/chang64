@@ -1,0 +1,209 @@
+/* chang64 - classes et clubs : les regles (2026-11-30, phase 4)
+ *
+ * Copyright (C) 2026 AlexZ1212 - GNU GPL v3 ou ulterieure, voir /LICENSE
+ *
+ * Ce fichier ne sert aucune adresse (il n'exporte pas onRequest) : il tient
+ * ce que les classes changent AILLEURS, pour que la meme regle soit lue par
+ * les trois serveurs qui en ont besoin :
+ *   - le serveur des classes  (functions/api/groupe/[[route]].js) ;
+ *   - le serveur du compte    (functions/api/compte/[[route]].js) : fiche,
+ *     duels, fiche privee, suppression, export, synchronisation ;
+ *   - le serveur des parties  (worker-parties/index.js) : invitations et
+ *     adversaire au hasard.
+ * Il n'importe rien et ne demande que la base (env.DB).
+ *
+ * Les decisions d'Alexandre (QCM du 28/11 et du 30/11) :
+ *   - dans une CLASSE (sorte 1), l'eleve est « protege » : sa fiche privee
+ *     s'allume en entrant et reste verrouillee tant qu'il y est ; ses
+ *     camarades et son enseignant comptent comme des amis (invitations,
+ *     fiche) ; pas d'adversaire au hasard ;
+ *   - dans un CLUB (sorte 2), rien d'automatique : ni fiche privee, ni
+ *     « comme des amis » ;
+ *   - l'enseignant ne voit que des chiffres : le releve ci-dessous.
+ *
+ * Tant que les tables n'existent pas dans la base, tout repond « personne
+ * n'est dans une classe », sans erreur : le reste du site ne doit jamais
+ * souffrir de ce fichier. */
+
+export const SORTE_CLASSE = 1, SORTE_CLUB = 2;
+export const GROUPES_PAR_PROF = 10;     /* classes ou clubs crees par un meme compte */
+export const MEMBRES_CLASSE = 40;       /* eleves par classe */
+export const MEMBRES_CLUB = 100;        /* membres par club */
+export const GROUPES_PAR_MEMBRE = 3;    /* classes ou clubs rejoints par un meme compte */
+export const EPREUVES_EN_COURS = 3;     /* par classe */
+const JOUR = 864e5;
+export const EPREUVE_GARDE = 60 * JOUR; /* une epreuve est effacee 60 jours apres sa fin (comme les duels) */
+export const GROUPE_INACTIF = 365 * JOUR; /* une classe sans activite pendant un an est effacee */
+
+/* ---------- Qui est protege, qui est lie a qui ---------- */
+
+/* Vrai si le compte est eleve d'au moins une Classe : fiche privee
+   verrouillee, pas d'adversaire au hasard. */
+export async function protege(env, id) {
+  try {
+    return !!(await env.DB.prepare(
+      "SELECT 1 AS x FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id WHERE m.compte_id = ?1 AND g.sorte = 1 LIMIT 1"
+    ).bind(id).first());
+  } catch (e) { return false; }
+}
+
+/* Vrai si une Classe relie les deux comptes : ils y sont camarades, ou l'un
+   en est l'enseignant et l'autre un eleve. C'est le « comme des amis » des
+   classes ; un Club ne relie personne. Les blocages restent au-dessus : un
+   membre bloque reste bloque, camarade ou non (verifie par l'appelant). */
+export async function lies(env, a, b) {
+  if (a === b) return false;
+  try {
+    return !!(await env.DB.prepare(
+      "SELECT 1 AS x FROM groupes g JOIN groupes_membres m ON m.groupe_id = g.id WHERE g.sorte = 1 AND (" +
+      "(m.compte_id = ?1 AND (g.prof = ?2 OR EXISTS (SELECT 1 FROM groupes_membres n WHERE n.groupe_id = g.id AND n.compte_id = ?2))) " +
+      "OR (m.compte_id = ?2 AND g.prof = ?1)) LIMIT 1"
+    ).bind(a, b).first());
+  } catch (e) { return false; }
+}
+
+/* ---------- Le releve que voit l'enseignant ---------- */
+/* Calcule a la synchronisation de l'eleve, a partir de ce que son navigateur
+   envoie (comme chiffres() pour les tableaux) : inverifiable, donc borne.
+   L'enseignant ne recoit jamais la progression elle-meme, seulement ceci :
+     { s: lundi de la semaine du calcul (AAAA-MM-JJ),
+       a: [[chapitre, etapes reussies, parties perdues contre le boss], ...]
+          ou l'eleve en est dans Apprendre (« debut » = Je debute) ;
+       o: [chapitre, ...] chapitres ouverts d'office (test de placement) ;
+       p: [jouees, gagnees, nulles, perdues] parties de la semaine, lues dans
+          « Tes parties » (ordinateur, direct, correspondance ; 30 au plus) ;
+       t: [[theme, exercices rates], ...] themes des exercices rates dans les
+          30 derniers jours et pas encore reussis depuis, 8 au plus }
+   Aucun texte libre : des nombres, et des identifiants de chapitre ou de
+   theme reduits a des lettres minuscules, chiffres, tirets (24 signes au
+   plus). L'ecran de l'enseignant ne doit afficher que les identifiants qu'il
+   connait (son propre plan des chapitres, sa propre liste de themes). */
+const IDENT = /^[a-z][a-z0-9_-]{0,23}$/;
+const RELEVE_CHAPITRES = 40, RELEVE_THEMES = 8, RELEVE_ERREURS_JOURS = 30;
+const objet = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+const liste = x => (Array.isArray(x) ? x : []);
+export function lundi(ms) {
+  const d = new Date(ms);
+  d.setUTCHours(12, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+const etapes = f => Math.min(99, new Set(liste(f).filter(k => Number.isInteger(k) && k >= 0 && k < 200)).size);
+export function releveCalculer(donnees, now) {
+  const d = objet(donnees), sem = lundi(now), debutSem = Date.parse(sem + "T00:00:00Z");
+  /* Apprendre. */
+  const a = [], chemin = objet(d.chemin), c = objet(chemin.c);
+  if (Array.isArray(objet(d.debut).f)) a.push(["debut", etapes(d.debut.f), 0]);
+  for (const id of Object.keys(c)) {
+    if (a.length >= RELEVE_CHAPITRES) break;
+    if (!IDENT.test(id) || id === "debut") continue;
+    const s = objet(c[id]);
+    a.push([id, etapes(s.f), Number.isInteger(s.b) && s.b > 0 ? Math.min(9, s.b) : 0]);
+  }
+  const o = Array.from(new Set(liste(chemin.o).filter(x => typeof x === "string" && IDENT.test(x)))).slice(0, RELEVE_CHAPITRES);
+  /* Parties de la semaine. */
+  const p = [0, 0, 0, 0];
+  for (const g of liste(d.games).slice(0, 60)) {
+    if (!g || typeof g !== "object" || !Number.isFinite(g.t) || g.t < debutSem || g.t > now + JOUR) continue;
+    p[0]++;
+    if (g.r === "win") p[1]++; else if (g.r === "draw") p[2]++; else if (g.r === "loss") p[3]++;
+  }
+  /* Themes rates. */
+  const vus = new Map(), depuis = now - RELEVE_ERREURS_JOURS * JOUR;
+  for (const m of liste(objet(d.progress).mistakeQueue).slice(-300)) {
+    if (!m || typeof m !== "object" || typeof m.theme !== "string") continue;
+    const th = m.theme.toLowerCase();
+    if (!IDENT.test(th) || !Number.isFinite(m.ts) || m.ts < depuis || m.ts > now + JOUR) continue;
+    vus.set(th, (vus.get(th) || 0) + 1);
+  }
+  const t = Array.from(vus).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, RELEVE_THEMES).map(x => [x[0], Math.min(99, x[1])]);
+  return JSON.stringify({ s: sem, a, o, p, t });
+}
+/* Relit un releve garde ; null s'il est vide ou illisible. */
+export function releveLire(texte) {
+  if (typeof texte !== "string" || !texte) return null;
+  try {
+    const r = JSON.parse(texte);
+    return r && typeof r === "object" && !Array.isArray(r) && typeof r.s === "string" && Array.isArray(r.a) && Array.isArray(r.o) && Array.isArray(r.p) && Array.isArray(r.t) ? r : null;
+  } catch (e) { return null; }
+}
+/* Apres une synchronisation reussie : le releve du membre est refait, dans
+   chacune de ses classes. Une seule instruction : pour qui n'est dans aucune
+   classe, elle ne trouve aucune ligne et n'ecrit rien ; un releve inchange
+   n'est pas reecrit non plus. */
+export async function releveNoter(env, id, donnees, now) {
+  try {
+    await env.DB.prepare("UPDATE groupes_membres SET releve = ?2 WHERE compte_id = ?1 AND releve <> ?2").bind(id, releveCalculer(donnees, now)).run();
+  } catch (e) {}
+}
+
+/* ---------- Effacement ---------- */
+/* Les instructions qui effacent les groupes choisis par « condition » (une
+   condition SQL sur la table groupes, parametres ?1...), avec tout ce qui en
+   depend, dans l'ordre : resultats, epreuves, membres, groupes. A passer a
+   env.DB.batch : ou tout part, ou rien. */
+export function groupesEffacerSql(env, condition, ...parametres) {
+  const g = "(SELECT id FROM groupes WHERE " + condition + ")";
+  return [
+    "DELETE FROM epreuves_resultats WHERE epreuve_id IN (SELECT id FROM epreuves WHERE groupe_id IN " + g + ")",
+    "DELETE FROM epreuves WHERE groupe_id IN " + g,
+    "DELETE FROM groupes_membres WHERE groupe_id IN " + g,
+    "DELETE FROM groupes WHERE " + condition
+  ].map(sql => env.DB.prepare(sql).bind(...parametres));
+}
+/* Un membre sort d'un groupe (il le quitte, ou l'enseignant le retire) : son
+   appartenance et ses resultats aux epreuves de ce groupe partent ensemble.
+   L'enseignant ne voit plus rien de lui. */
+export function membreSortirSql(env, groupe, compte) {
+  return [
+    env.DB.prepare("DELETE FROM epreuves_resultats WHERE compte_id = ?2 AND epreuve_id IN (SELECT id FROM epreuves WHERE groupe_id = ?1)").bind(groupe, compte),
+    env.DB.prepare("DELETE FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(groupe, compte)
+  ];
+}
+/* Suppression d'un compte : ses appartenances, ses resultats d'epreuves, et
+   les groupes dont il est l'enseignant (avec leurs membres, leurs epreuves et
+   tous leurs resultats). Les comptes de ses eleves restent a eux ; leur fiche
+   reste privee, mais plus rien ne la verrouille. */
+export async function groupesEffacer(env, id) {
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM epreuves_resultats WHERE compte_id = ?1").bind(id),
+      env.DB.prepare("DELETE FROM groupes_membres WHERE compte_id = ?1").bind(id)
+    ].concat(groupesEffacerSql(env, "prof = ?1", id)));
+  } catch (e) {}
+}
+/* Menage (au plus une fois par heure, avec celui du compte) : ce qui reste
+   d'un compte disparu, les epreuves finies depuis 60 jours, les classes sans
+   activite depuis un an. */
+export async function groupesNettoyer(env, now) {
+  try {
+    await env.DB.batch(
+      groupesEffacerSql(env, "prof NOT IN (SELECT id FROM comptes) OR vu < ?1", now - GROUPE_INACTIF).concat([
+        env.DB.prepare("DELETE FROM groupes_membres WHERE compte_id NOT IN (SELECT id FROM comptes)"),
+        env.DB.prepare("DELETE FROM epreuves_resultats WHERE compte_id NOT IN (SELECT id FROM comptes) OR epreuve_id IN (SELECT id FROM epreuves WHERE fin < ?1)").bind(now - EPREUVE_GARDE),
+        env.DB.prepare("DELETE FROM epreuves WHERE fin < ?1").bind(now - EPREUVE_GARDE)
+      ]));
+  } catch (e) {}
+}
+
+/* ---------- Export ---------- */
+/* Tout ce que les classes gardent sur un compte, pour « Exporter mes
+   donnees ». null tant que les tables n'existent pas. */
+export async function groupesExporter(env, id) {
+  const date = t => new Date(t).toISOString(), sorte = s => (s === SORTE_CLASSE ? "classe" : "club");
+  try {
+    const tout = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
+    const crees = await tout("SELECT g.id, g.sorte, g.code, g.ouvert, g.cree, g.vu, (SELECT COUNT(*) FROM groupes_membres WHERE groupe_id = g.id) AS n FROM groupes g WHERE g.prof = ?1 ORDER BY g.cree", id);
+    const lancees = await tout("SELECT e.groupe_id AS g, e.exos, e.cree, e.fin FROM epreuves e WHERE e.groupe_id IN (SELECT id FROM groupes WHERE prof = ?1) ORDER BY e.cree", id);
+    const rejoints = await tout("SELECT g.sorte, c.pseudo AS prof, m.cree, m.releve FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id JOIN comptes c ON c.id = g.prof WHERE m.compte_id = ?1 ORDER BY m.cree", id);
+    const resultats = await tout("SELECT e.exos, e.fin, r.r, r.t, r.cree FROM epreuves_resultats r JOIN epreuves e ON e.id = r.epreuve_id WHERE r.compte_id = ?1 ORDER BY r.cree", id);
+    return {
+      crees: crees.map(g => ({
+        sorte: sorte(g.sorte), code: g.code, inscriptions_ouvertes: g.ouvert === 1, cree_le: date(g.cree), derniere_activite: date(g.vu), membres: g.n,
+        epreuves_lancees: lancees.filter(e => e.g === g.id).map(e => ({ lancee_le: date(e.cree), fin: date(e.fin), exercices: e.exos }))
+      })),
+      rejoints: rejoints.map(g => ({ sorte: sorte(g.sorte), enseignant: g.prof, depuis_le: date(g.cree), releve_vu_par_l_enseignant: releveLire(g.releve) })),
+      resultats_d_epreuves: resultats.map(r => ({ joue_le: date(r.cree), fin_de_l_epreuve: date(r.fin), exercices: r.exos, resultat: r.r, secondes: r.t }))
+    };
+  } catch (e) { return null; }
+}

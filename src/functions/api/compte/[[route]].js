@@ -13,7 +13,8 @@
  *   POST creer             {pseudo, code, donnees?} -> {pseudo, secours, version}
  *   POST connexion         {pseudo, code}           -> {pseudo, version}
  *   POST deconnexion
- *   GET  etat                                       -> {pseudo, version, cree}
+ *   GET  etat                                       -> {pseudo, version, cree, pays, prive, classe?}
+ *        (classe: 1 pour l'eleve d'une Classe, dont la fiche privee est verrouillee)
  *   GET  synchro                                    -> {version, donnees}
  *   PUT  synchro           {version, donnees}       -> {version} ou 409 {version, donnees}
  *   GET  exporter                                   -> fichier JSON
@@ -57,7 +58,17 @@
  *
  * Tout tient dans ce fichier : Pages fait une route de chaque fichier de
  * functions/, et un seul fichier se teste tel quel dans Node
- * (tests/check_compte_serveur.js, avec une vraie base SQLite en memoire). */
+ * (tests/check_compte_serveur.js, avec une vraie base SQLite en memoire).
+ * Une exception depuis le 2026-11-30 : les regles des classes et des clubs
+ * sont lues dans ../groupe/regles.js (un fichier sans route), et le serveur
+ * des classes (../groupe/[[route]].js) lit ici la session et les outils
+ * (_commun, en bas). */
+
+/* Classes et clubs (2026-11-30) : les regles qu'ils changent ici (fiche,
+   duels, fiche privee, suppression, export, synchronisation) sont tenues
+   dans un fichier a part, lu aussi par le serveur des classes et par celui
+   des parties. */
+import { protege, lies, groupesEffacer, groupesNettoyer, groupesExporter, releveNoter } from "../groupe/regles.js";
 
 const COOKIE = "__Secure-c64";
 const JOUR = 864e5;
@@ -519,6 +530,9 @@ async function nettoyer(env, now) {
   try { await env.DB.prepare("DELETE FROM demandes_amis WHERE cree < ?1 OR de NOT IN (SELECT id FROM comptes) OR a NOT IN (SELECT id FROM comptes)").bind(now - 60 * JOUR).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM stats WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
+  /* Classes et clubs (2026-11-30) : ce qui reste d'un compte disparu, les
+     epreuves finies depuis 60 jours, les classes sans activite depuis un an. */
+  await groupesNettoyer(env, now);
   /* Notifications (2026-11-28) : les abonnements d'un compte disparu, ou d'une session qui n'existe plus. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id NOT IN (SELECT id FROM comptes) OR jeton NOT IN (SELECT hash FROM jetons)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM creations WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
@@ -654,7 +668,18 @@ async function prive(env, id) {
 async function amiDe(env, cible, demandeur) {
   return !!(await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(cible, demandeur).first());
 }
-async function fermeA(env, cible, demandeur) { return (await prive(env, cible)) && !(await amiDe(env, cible, demandeur)); }
+/* Classes (2026-11-30, choix d'Alexandre) : les camarades et l'enseignant
+   d'un eleve comptent comme ses amis, pour l'inviter comme pour voir sa
+   fiche. Un Club ne change rien (regles.js, lies). */
+async function procheDe(env, cible, demandeur) { return (await amiDe(env, cible, demandeur)) || (await lies(env, cible, demandeur)); }
+async function fermeA(env, cible, demandeur) { return (await prive(env, cible)) && !(await procheDe(env, cible, demandeur)); }
+/* La copie publique d'une fiche, gardee cinq minutes, est retiree du cache de
+   ce centre Cloudflare (les autres l'oublient a l'echeance). */
+async function ficheOublier(request, cle) {
+  try {
+    if (typeof caches !== "undefined" && caches.default) await caches.default.delete(new Request(new URL("/api/compte/profil?p=" + encodeURIComponent(cle), request.url).toString()));
+  } catch (e) {}
+}
 /* Une lecture avec la condition sur prive, et la meme sans si la base n'a
    pas encore la colonne. */
 async function avecPrive(avec, sans, lire) {
@@ -667,18 +692,17 @@ async function avecPrive(avec, sans, lire) {
    que transmettre le code etire. Une fiche deja publique ne demande rien. */
 async function rPrive(s, d, env, now, request) {
   if (d.prive !== 0 && d.prive !== 1) return erreur("requete", 400);
+  /* Eleve d'une Classe (2026-11-30) : la fiche reste privee tant qu'il y est,
+     meme avec le code. Il garde le droit de quitter la classe. Refuse avant
+     toute verification du code : aucun essai n'est compte. */
+  if (d.prive === 0 && await protege(env, s.id)) return erreur("classe", 409);
   if (d.prive === 0 && await prive(env, s.id)) {
     if (!codeValide(d.code)) return erreur("code", 400);
     const r = await codeEssayer(env, s.id, d.code, now, request);
     if (r !== "ok") return reponseEssai(r, now);
   }
-  /* La fiche se ferme : sa copie publique, gardee cinq minutes, est retiree
-     du cache de ce centre Cloudflare (les autres l'oublient a l'echeance). */
-  if (d.prive === 1) {
-    try {
-      if (typeof caches !== "undefined" && caches.default) await caches.default.delete(new Request(new URL("/api/compte/profil?p=" + encodeURIComponent(s.cle), request.url).toString()));
-    } catch (e) {}
-  }
+  /* La fiche se ferme : sa copie publique quitte le cache. */
+  if (d.prive === 1) await ficheOublier(request, s.cle);
   try { await env.DB.prepare("UPDATE comptes SET prive = ?2 WHERE id = ?1").bind(s.id, d.prive).run(); }
   catch (e) { return erreur("indisponible", 503); }
   return json({ ok: true, prive: d.prive });
@@ -722,6 +746,9 @@ async function rSynchroEcrire(s, d, env, now) {
   ).bind(s.id, d.version, texte, c.note, c.resolus, c.serie, c.badges, c.sprint, sem, DELTA_SEMAINE_MAX).first();
   if (r) {
     try { await liguesSuivre(env, s.id, now); } catch (e) {}
+    /* Classes (2026-11-30) : le releve que voit l'enseignant est refait ; rien
+       n'est ecrit pour qui n'est dans aucune classe. */
+    await releveNoter(env, s.id, d.donnees, now);
     return json({ version: r.version });
   }
   const l = await env.DB.prepare("SELECT version, donnees FROM comptes WHERE id = ?1").bind(s.id).first();
@@ -771,6 +798,9 @@ async function rExporter(s, env) {
     version: l.version,
     ligue: ligue ? { semaine: ligue.sem, ligue: ["Pion", "Cavalier", "Fou", "Tour", "Dame"][ligue.ligue] || "Pion", exercices_de_la_semaine: ligue.points, dernier_mouvement: ligue.mouv } : null,
     autres_compteurs: await statsLire(env, s.id),
+    /* Classes et clubs (2026-11-30) : ceux qu'il a crees, ceux qu'il a
+       rejoints (avec le releve que voit l'enseignant), ses resultats d'epreuves. */
+    classes_et_clubs: await groupesExporter(env, s.id),
     notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau })),
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
@@ -799,6 +829,9 @@ async function effacer(env, id, now) {
   try { await env.DB.prepare("DELETE FROM ligues WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM invitations WHERE de = ?1 OR a = ?1").bind(id).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM stats WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
+  /* Classes et clubs (2026-11-30) : ses appartenances, ses resultats
+     d'epreuves, et les classes dont il est l'enseignant. */
+  await groupesEffacer(env, id);
   /* Notifications (2026-11-28) : plus aucun appareil n'est prevenu. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   /* Parties par correspondance (2026-11-21) : invitations, recherches et
@@ -1480,12 +1513,13 @@ async function rProfil(request, env, now, waitUntil) {
   if (cache) { const deja = await cache.match(cle); if (deja) return deja; }
   const c = await env.DB.prepare("SELECT id, pseudo, cree, note, resolus, serie, badges, sprint, sem, sem_resolus, direct_v, direct_n, direct_d FROM comptes WHERE cle = ?1").bind(v.cle).first();
   if (!c) return erreur("inconnu", 404);
-  /* Fiche privee : ouverte seulement a lui et a ses amis, et jamais gardee
-     dans le cache partage. */
+  /* Fiche privee : ouverte seulement a lui, a ses amis et, s'il est eleve
+     d'une Classe, a ses camarades et a son enseignant ; jamais gardee dans le
+     cache partage. */
   let secrete = false;
   if (await prive(env, c.id)) {
     const moi = await sessionLire(request, env, now);
-    if (!moi || (moi.id !== c.id && !(await amiDe(env, c.id, moi.id)))) return erreur("prive", 403);
+    if (!moi || (moi.id !== c.id && !(await procheDe(env, c.id, moi.id)))) return erreur("prive", 403);
     secrete = true;
   }
   let bl = [], eo = null;
@@ -1554,7 +1588,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const s = await sessionLire(request, env, now);
     if (!s) return erreur("session", 401, null);
     if (m === "GET") {
-      if (route === "etat") return json({ pseudo: s.pseudo, version: s.version, cree: s.cree, pays: await paysLire(env, s.id), prive: (await prive(env, s.id)) ? 1 : 0 });
+      /* classe : 1 pour l'eleve d'une Classe, dont la fiche privee est verrouillee (cle absente sinon). */
+      if (route === "etat") return json(Object.assign({ pseudo: s.pseudo, version: s.version, cree: s.cree, pays: await paysLire(env, s.id), prive: (await prive(env, s.id)) ? 1 : 0 }, (await protege(env, s.id)) ? { classe: 1 } : {}));
       if (route === "synchro") return await rSynchroLire(s, env);
       if (route === "defis") return await rDefis(s, env);
       if (route === "enquete") return await rEnqueteLire(s, env, now);
@@ -1591,3 +1626,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
 /* Pour les tests seulement : Pages ne fait de route que de onRequest*. */
 export const _essai = { RANG_MAX, statAjouter, statsLire, statsTableau, statCle, adresseReseaux, creationsCles, CREATIONS_PAR_JOUR_MAX, CREATIONS_RESEAU_SOUS_PRESSION, menageOublier: () => { menageFait = 0; }, eloOrdiPropre, CREATIONS_PAR_HEURE, CREATIONS_SOUS_PRESSION, ESSAIS_COMPTE_JOUR, ESSAIS_CODE, PSEUDO_RESERVE, liguesCalculer, liguesRepartir, liguesOublier: () => { liguesMemo = { sem: "" }; }, LIGUE_SEUIL, CREATIONS_PAR_ADRESSE, COMPTES_PAR_APPAREIL, APPAREIL_DUREE, pseudoValider, nettoyer, lundi, chiffres, secoursNormaliser, codeHacher, codeComparer, egal, INACTIF, DUREE_JETON, DUREE_LIEN, BLOCAGE, CREATIONS_PAR_HEURE, TAILLE_MAX };
+
+/* Pour le serveur des classes (functions/api/groupe/[[route]].js) : la
+   session, les reponses et les outils sont les memes, lus ici plutot que
+   recopies. */
+export const _commun = { JOUR, ESSAIS_CODE, BLOCAGE, BLOCAGE_MAX, ALPHA_LIEN, json, erreur, corps, memeOrigine, sessionLire, hmac, tirer, adresseReseaux, lundi, pseudoValider, compteParPseudo, duelComparer, defiExos, defiScore, defiTemps, ficheOublier };

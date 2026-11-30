@@ -5,7 +5,7 @@
    libre choisi par le systeme, ecrit sur la premiere ligne de la sortie)
 
    Sert site/ comme le ferait Cloudflare Pages, et fait tourner les fonctions
-   du compte (functions/api/compte) contre une base SQLite en memoire qui
+   du compte et des classes (functions/api/compte, functions/api/groupe) contre une base SQLite en memoire qui
    imite D1 (node:sqlite, tables de compte-schema.sql). Tout est perdu a
    l'arret : c'est un banc d'essai, pas une sauvegarde. Depuis le 2026-11-19
    il fait aussi tourner le Worker des parties en direct (/api/partie/...),
@@ -115,14 +115,14 @@ if (require.main === module) {
         r.writeHead(rep.status, h);
         return r.end(Buffer.from(await rep.arrayBuffer()));
       }
-      const api = u.pathname.match(/^\/api\/(compte|classement|signaler)(?:\/(.*))?$/);
+      const api = u.pathname.match(/^\/api\/(compte|groupe|classement|signaler)(?:\/(.*))?$/);
       if (api) {
         const morceaux = [];
         for await (const m of q) morceaux.push(m);
         const entetes = new Headers();
         for (const [k, v] of Object.entries(q.headers)) if (typeof v === "string") entetes.set(k, v);
         const req = new Request(u.href, { method: q.method, headers: entetes, body: ["GET", "HEAD"].includes(q.method) ? undefined : Buffer.concat(morceaux) });
-        const mod = await fonction(api[1] === "compte" ? "compte/[[route]].js" : api[1] + ".js");
+        const mod = await fonction(api[1] === "compte" || api[1] === "groupe" ? api[1] + "/[[route]].js" : api[1] + ".js");
         const ctx = { request: req, env, params: { route: (api[2] || "").split("/").filter(Boolean) }, waitUntil() {} };
         const rep = await (mod.onRequest || mod["onRequest" + q.method[0] + q.method.slice(1).toLowerCase()])(ctx);
         const h = {};

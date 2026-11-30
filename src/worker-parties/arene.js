@@ -297,8 +297,14 @@ export class Arene {
     this.reste = false;
     if (m.phase !== "jeu" || now >= m.fin) return;
     let libres = this.libres(now, this.presents());
-    /* Essai a blanc, sans la base : s'il n'y a personne a apparier, on ne la derange pas. */
-    if (libres.length < 2 || !this.former(libres, [], now).length) return;
+    /* Essai a blanc, sans la base : s'il n'y a personne a apparier, on ne la
+       derange pas. Les blocages lus au passage precedent servent a cet essai
+       tant que ce sont les memes joueurs qui attendent (une minute au plus) :
+       deux joueurs bloques, seuls a attendre, ne font pas relire la base
+       toutes les 3 secondes. Des qu'une paire semble possible, tout est relu. */
+    const cle = l => l.map(x => x.id).sort((a, b) => a - b).join(",");
+    const memo = this.blocMemo && this.blocMemo.cle === cle(libres) && now - this.blocMemo.a < 60e3 ? this.blocMemo.bloc : [];
+    if (libres.length < 2 || !this.former(libres, memo, now).length) return;
     /* Avant de mettre deux joueurs face a face : la base dit qui doit sortir
        (fiche devenue privee, entree dans une Classe, compte supprime) et qui
        a bloque qui. Si elle ne repond pas, personne n'est apparie. */
@@ -309,6 +315,7 @@ export class Arene {
       libres = libres.filter(x => !x.sorti);
     }
     const bloc = await tournoiBlocages(this.env, libres.map(x => x.id));
+    this.blocMemo = { cle: cle(libres), a: now, bloc };
     const paires = this.former(libres, bloc, now);
     if (paires.length > PAIRES_PAR_PASSAGE) this.reste = true;
     for (const [B, N] of paires.slice(0, PAIRES_PAR_PASSAGE)) {

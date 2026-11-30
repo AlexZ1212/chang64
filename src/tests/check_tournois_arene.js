@@ -410,8 +410,15 @@ const MIN = 60e3, HEURE = 3600e3;
   T("...et l'Elo des deux bouge une fois", base("Gus").n === avT[0].n + 1 && base("Bob").n === avT[1].n + 1);
   /* Gus n'a pas rouvert la page : il n'est plus apparie. Anna revient : elle a bloque Bob. */
   await geste("Anna", "reprise");
-  await passer(10000);
+  let lectures = 0;
+  {
+    const vraie = env.DB.prepare;
+    env.DB.prepare = q => { if (/json_each/.test(q)) lectures++; return vraie(q); };
+    await passer(10000);
+    env.DB.prepare = vraie;
+  }
   T("Gus, page fermee, n'est plus apparie ; Anna et Bob, bloques, non plus", parties(TOUS).length === 0 && !fiche("Gus").pause);
+  T("...et deux joueurs bloques qui attendent seuls ne font pas relire la base a chaque essai", lectures <= 2, lectures);
   await entrer("Gus", SAM.id);
   gb = await attendrePartie("Gus", TOUS);
   T("Gus rouvre la page : il est apparie a nouveau (il retrouve ses points)", gb && vue("Gus").moi.pts === att("Gus").pts && vue("Gus").moi.partie === gb.id, dit(parties(TOUS)));

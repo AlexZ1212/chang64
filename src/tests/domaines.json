@@ -187,7 +187,8 @@
       ],
       "sources": [
         "src/classes_ecrans.js", "src/compte.js", "src/compte_ecrans.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",
-        "src/functions/api/compte/**", "src/functions/api/groupe/**", "src/functions/api/signaler.js", "src/signaler.js"
+        "src/functions/api/compte/**", "src/functions/api/groupe/**", "src/functions/api/signaler.js", "src/signaler.js",
+        "src/chemin/plan.json"
       ]
     },
 

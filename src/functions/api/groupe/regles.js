@@ -93,8 +93,13 @@ export async function horsDeSaClasse(env, de, a) {
    Aucun texte libre : des nombres, et des identifiants de chapitre ou de
    theme reduits a des lettres minuscules, chiffres, tirets (24 signes au
    plus). L'ecran de l'enseignant ne doit afficher que les identifiants qu'il
-   connait (son propre plan des chapitres, sa propre liste de themes). */
+   connait (son propre plan des chapitres, sa propre liste de themes).
+   Les themes du site sont des noms anglais avec des espaces (« Mate in one »,
+   « Back-rank mate », « Knight fork »...) : themeCle les ramene a un
+   identifiant (« mate-in-one », « back-rank-mate », « knight-fork »), que
+   l'ecran compare a ses propres themes passes par la meme fonction. */
 const IDENT = /^[a-z][a-z0-9_-]{0,23}$/;
+export const themeCle = t => (typeof t === "string" && t.length <= 60 ? t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "");
 const RELEVE_CHAPITRES = 40, RELEVE_THEMES = 8, RELEVE_ERREURS_JOURS = 30;
 const objet = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
 const liste = x => (Array.isArray(x) ? x : []);
@@ -128,7 +133,7 @@ export function releveCalculer(donnees, now) {
   const vus = new Map(), depuis = now - RELEVE_ERREURS_JOURS * JOUR;
   for (const m of liste(objet(d.progress).mistakeQueue).slice(-300)) {
     if (!m || typeof m !== "object" || typeof m.theme !== "string") continue;
-    const th = m.theme.toLowerCase();
+    const th = themeCle(m.theme);
     if (!IDENT.test(th) || !Number.isFinite(m.ts) || m.ts < depuis || m.ts > now + JOUR) continue;
     vus.set(th, (vus.get(th) || 0) + 1);
   }

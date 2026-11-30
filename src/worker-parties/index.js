@@ -60,6 +60,14 @@
  *   L'objet envoie « a toi de jouer » et « partie terminee » (avis), le
  *   balayage de chaque heure les rappels et ce qui a attendu la fin de la nuit.
  *
+ * Tournois du week-end (2026-11-30, arene.js) :
+ *   GET  /api/partie/tournoi            la carte du prochain tournoi
+ *   GET  /api/partie/tournoi-ws?id=     (WebSocket) entrer dans l'arene
+ *   L'arene est un objet « arene-<id> » ; elle cree elle-meme ses parties
+ *   (deux joueurs deja assis, champ ar), qui la previennent a leur fin.
+ *   Dans une partie de tournoi : premier coup en 30 secondes sinon defaite
+ *   (fin "absence"), abandonner est toujours une defaite, pas de revanche.
+ *
  * Messages recus (JSON) : {t:"coup", c:"e2e4"} {t:"abandon"} {t:"nulle"}
  *   {t:"nulle-non"} {t:"revanche"} {t:"loin"} {t:"la"} (la page est cachee, ou
  *   revenue : sert seulement a savoir s'il faut prevenir) ; le texte "ping" recoit "pong" sans
@@ -72,6 +80,9 @@ import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
+/* Tournois du week-end (2026-11-30) : l'arene vit dans un fichier a part. Ici,
+   seulement ce qu'une partie de tournoi a de particulier (cherchez « p.ar »). */
+import { Arene, areneRepondre, nomArene, PREMIER_COUP_TOURNOI } from "./arene.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -570,6 +581,8 @@ async function repondre(request, env, ctx) {
     h.set("X-Pseudo", encodeURIComponent(s.pseudo));
     return o.fetch(new Request("https://partie/ws", { headers: h }));
   }
+  /* Tournois du week-end (2026-11-30) : la carte et l'entree dans l'arene (arene.js). */
+  if (route === "tournoi" || route === "tournoi-ws") return areneRepondre(request, env, url, route, now, { sessionLire, memeOrigine, json, erreur, niveau, objet });
   return erreur("inconnu", 404);
 }
 
@@ -634,6 +647,7 @@ export class Partie {
     this.aCompter = false;   /* une partie vient de finir avec un resultat */
     this.p = undefined;      /* l'etat, relu apres un sommeil */
     this.jeu = null;         /* la position, rejouee depuis les coups */
+    this.ar = null;          /* l'arene, quand cet objet en est une (arene.js) */
     try { ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); } catch (e) {}
   }
 
@@ -642,6 +656,28 @@ export class Partie {
     return this.p;
   }
   async ecrire() { await this.ctx.storage.put("p", this.p); }
+  /* Tournois : cet objet est une arene (nom « arene-<id> »), pas une partie. */
+  arene() { return this.ar || (this.ar = new Arene(this.ctx, this.env, { idTirer })); }
+  /* Delai du premier coup de chacun : le delai de la partie par
+     correspondance, 30 secondes en tournoi, une minute sinon. */
+  premierCoup() { return corr(this.p.cad) ? this.delai() : this.p.ar ? PREMIER_COUP_TOURNOI : PREMIER_COUP; }
+  /* Partie de tournoi finie : l'arene est prevenue (resultat, motif, Elo des
+     deux joueurs une fois compte). Elle ne compte une partie qu'une fois ;
+     tant qu'elle n'a pas repondu « recu », la partie rappelle (six fois au
+     plus, toutes les dix secondes, par son reveil). */
+  async direArene(now) {
+    const p = this.p;
+    if (!p || !p.ar || p.arDit || p.phase !== "fin") return;
+    try {
+      const r = await this.env.PARTIES.get(this.env.PARTIES.idFromName(nomArene(p.ar))).fetch("https://partie/arene-resultat", {
+        method: "POST",
+        body: JSON.stringify({ partie: p.id, r: p.fin.r, m: p.fin.m, coups: p.coups.length, b: p.j.b.id, n: p.j.n.id, elo: p.elo ? { b: p.elo.b.r, n: p.elo.n.r } : null })
+      });
+      if (r.status === 204) p.arDit = 1;
+    } catch (e) {}
+    if (!p.arDit) { p.arN = (p.arN || 0) + 1; if (p.arN < 6) await this.planifier(now + 10e3, now); }
+    await this.ecrire();
+  }
   position() {
     if (!this.jeu) {
       this.jeu = new Game();
@@ -667,7 +703,7 @@ export class Partie {
   echeance() {
     const p = this.p, c = corr(p.cad);
     if (p.phase === "attente") return p.cree + (c ? CORR_ATTENTE : GARDE);
-    if (p.phase === "debut") return p.maj + (c ? this.delai() : PREMIER_COUP);
+    if (p.phase === "debut") return p.maj + this.premierCoup();
     if (p.phase === "jeu") return p.maj + p.t[this.trait()];
     return p.finA + (c ? CORR_GARDE : GARDE);
   }
@@ -884,6 +920,8 @@ export class Partie {
       b: p.j.b ? p.j.b.p : null, nr: p.j.n ? p.j.n.p : null,
       coups: p.coups, tb: p.t.b, tn: p.t.n, maj: p.maj, h: now,
       phase: p.phase, fin: p.fin, nulle: p.nulle, rev: p.rev, la,
+      /* Partie de tournoi : l'identifiant du tournoi (pas de revanche, retour a l'arene). */
+      ar: p.ar || null,
       /* Elo entre membres : la variation de chacun, une fois la partie comptee. */
       elo: p.phase === "fin" && p.elo ? p.elo : null,
       /* Les compteurs de celui qui regarde, pour ses badges (voir compteurs). */
@@ -901,7 +939,27 @@ export class Partie {
 
   async fetch(request) {
     const url = new URL(request.url), now = Date.now();
+    /* Tournois : tout ce qui commence par « /arene- » est pour l'arene (arene.js). */
+    if (url.pathname.startsWith("/arene-")) return this.arene().fetch(request, url, now);
     const p = await this.lire();
+
+    /* Tournois : l'arene cree une partie, ses deux joueurs deja assis. Le
+       delai du premier coup part tout de suite. Aucune route du Worker ne
+       mene ici : un joueur ne peut pas creer lui-meme une partie de tournoi. */
+    if (url.pathname === "/tournoi-creer") {
+      if (p) return new Response(null, { status: 409 });
+      const d = await request.json();
+      this.p = { id: d.id, n: 1, cad: d.cad, de: 0, pour: null, pourP: null, cree: now, j: { b: d.b, n: d.n }, alarme: 0, ar: d.ar };
+      this.nouvelle(now);
+      await this.planifier(this.echeance(), now);
+      await this.ecrire();
+      return new Response(null, { status: 204 });
+    }
+    /* Tournois : l'arene demande des nouvelles d'une partie qui traine. */
+    if (url.pathname === "/tournoi-partie") {
+      if (!p || !p.ar) return new Response(null, { status: 404 });
+      return json({ partie: p.id, fin: p.phase === "fin" ? 1 : 0, r: p.fin ? p.fin.r : "", m: p.fin ? p.fin.m : "", coups: p.coups.length, b: p.j.b.id, n: p.j.n.id, elo: p.elo ? { b: p.elo.b.r, n: p.elo.n.r } : null });
+    }
 
     /* La salle d'attente : cet objet-la ne porte aucune partie, seulement la
        liste de ceux qui cherchent (membre, cadence, niveau, partie ouverte). */
@@ -1066,6 +1124,9 @@ export class Partie {
   async webSocketMessage(ws, texte) {
     const now = Date.now();
     try {
+      /* Tournois : un fil de l'arene (marque a: 1) va a l'arene. */
+      const att = ws.deserializeAttachment() || {};
+      if (att.a) return await this.arene().message(ws, texte, att);
       if (typeof texte !== "string" || texte.length > 200) return;
       let d;
       try { d = JSON.parse(texte); } catch (e) { return; }
@@ -1088,7 +1149,7 @@ export class Partie {
         const g = this.position(), coup = g.moveFromUci(d.c);
         if (!coup) { ws.send(JSON.stringify({ t: "erreur", e: "coup" })); return; }
         if (p.phase === "debut") {
-          if (now - p.maj > (corr(p.cad) ? this.delai() : PREMIER_COUP)) return this.tomber(now);
+          if (now - p.maj > this.premierCoup()) return this.tomber(now);
         } else {
           p.t[moi] -= now - p.maj;
           if (p.t[moi] <= 0) return this.tomber(now);
@@ -1107,8 +1168,10 @@ export class Partie {
         else if (g.half >= 100) this.finir("1/2", "50", now);
       } else if (d.t === "abandon") {
         if (!enCours) return;
-        /* Avant que chacun ait joue, quitter annule la partie : personne ne perd. */
-        if (p.phase === "debut") this.finir("", "annulee", now);
+        /* Avant que chacun ait joue, quitter annule la partie : personne ne perd.
+           En tournoi, abandonner est toujours une defaite (l'Elo, lui, ne
+           bouge pas avant le deuxieme coup : voir finir). */
+        if (p.phase === "debut" && !p.ar) this.finir("", "annulee", now);
         else this.finir(moi === "b" ? "0-1" : "1-0", "abandon", now);
       } else if (d.t === "nulle") {
         if (p.phase !== "jeu") return;
@@ -1122,7 +1185,8 @@ export class Partie {
       } else if (d.t === "revanche") {
         /* Par correspondance, pas de revanche dans le meme objet : l'autre n'est
            pas la pour repondre. Une nouvelle invitation la remplace. */
-        if (p.phase !== "fin" || p.rev[moi] || corr(p.cad)) return;
+        /* En tournoi non plus : c'est l'arene qui apparie. */
+        if (p.phase !== "fin" || p.rev[moi] || corr(p.cad) || p.ar) return;
         p.rev[moi] = true;
         if (p.rev.b && p.rev.n) {
           p.j = { b: p.j.n, n: p.j.b };
@@ -1136,6 +1200,7 @@ export class Partie {
       this.diffuser(now);
       await this.suivre();
       await this.compter();
+      await this.direArene(now);
       if (p.phase === "fin") { if (enCours) await this.avis("fin", now, moi); }
       else if (d.t === "coup") await this.avis("tour", now, moi);
     } catch (e) {
@@ -1148,7 +1213,10 @@ export class Partie {
   /* Le temps du joueur au trait est ecoule (ou le premier coup n'est pas venu). */
   async tomber(now) {
     const p = this.p, c = this.trait();
-    if (p.phase === "debut") this.finir("", "annulee", now);
+    /* En tournoi, celui qui ne joue pas son premier coup a temps perd (les
+       points vont a l'adversaire ; l'Elo ne bouge pas, voir finir). */
+    if (p.phase === "debut" && p.ar) this.finir(c === "b" ? "0-1" : "1-0", "absence", now);
+    else if (p.phase === "debut") this.finir("", "annulee", now);
     else {
       p.t[c] = 0;
       /* Un roi seul ne peut pas mater : nulle, comme a la pendule d'un club. */
@@ -1159,13 +1227,21 @@ export class Partie {
     this.diffuser(now);
     await this.suivre();
     await this.compter();
+    await this.direArene(now);
     await this.avis("fin", now, null);
   }
 
   async alarm() {
     const now = Date.now(), p = await this.lire();
-    if (!p) return;
+    /* Pas de partie ici : c'est peut-etre le reveil d'une arene (arene.js). */
+    if (!p) return this.arene().alarme(now);
     p.alarme = 0;
+    /* Partie de tournoi finie dont l'arene n'a pas encore accuse reception : on rappelle. */
+    if (p.ar && p.phase === "fin" && !p.arDit && (p.arN || 0) < 6 && now < this.echeance()) {
+      await this.direArene(now);
+      if (!p.alarme) { await this.planifier(this.echeance(), now); await this.ecrire(); }
+      return;
+    }
     if (now >= this.echeance()) {
       if (p.phase === "debut" || p.phase === "jeu") return this.tomber(now);
       /* Personne n'est venu, ou la partie finie a attendu assez : on efface tout. */
@@ -1177,11 +1253,13 @@ export class Partie {
   }
 
   async webSocketClose(ws, code) {
+    if ((ws.deserializeAttachment() || {}).a) return this.arene().fermeture(ws, code);
     try { ws.close(code === 1005 || code === 1006 ? 1000 : code, ""); } catch (e) {}
     this.sortant = ws;
     try { if (await this.lire()) this.diffuser(Date.now()); } finally { this.sortant = null; }
   }
-  async webSocketError() {
+  async webSocketError(ws) {
+    if (ws && (ws.deserializeAttachment() || {}).a) return;
     if (await this.lire()) this.diffuser(Date.now());
   }
 }

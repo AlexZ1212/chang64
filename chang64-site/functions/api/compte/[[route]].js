@@ -69,6 +69,10 @@
    dans un fichier a part, lu aussi par le serveur des classes et par celui
    des parties. */
 import { protege, lies, horsDeSaClasse, groupesEffacer, groupesNettoyer, groupesExporter, releveNoter } from "../groupe/regles.js";
+/* Tournois du week-end (2026-11-30) : meme principe, pour ce qu'un compte y
+   laisse (suppression, menage, export). L'arene elle-meme vit dans le serveur
+   des parties. */
+import { tournoisEffacer, tournoisNettoyer, tournoisExporter } from "../tournoi/regles.js";
 
 const COOKIE = "__Secure-c64";
 const JOUR = 864e5;
@@ -533,6 +537,8 @@ async function nettoyer(env, now) {
   /* Classes et clubs (2026-11-30) : ce qui reste d'un compte disparu, les
      epreuves finies depuis 60 jours, les classes sans activite depuis un an. */
   await groupesNettoyer(env, now);
+  /* Tournois (2026-11-30) : les resultats d'un compte disparu, et les tournois de plus d'un an. */
+  await tournoisNettoyer(env, now);
   /* Notifications (2026-11-28) : les abonnements d'un compte disparu, ou d'une session qui n'existe plus. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id NOT IN (SELECT id FROM comptes) OR jeton NOT IN (SELECT hash FROM jetons)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM creations WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
@@ -801,6 +807,8 @@ async function rExporter(s, env) {
     /* Classes et clubs (2026-11-30) : ceux qu'il a crees, ceux qu'il a
        rejoints (avec le releve que voit l'enseignant), ses resultats d'epreuves. */
     classes_et_clubs: await groupesExporter(env, s.id),
+    /* Tournois (2026-11-30) : son rang et ses points a chaque tournoi joue. */
+    tournois: await tournoisExporter(env, s.id),
     notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau })),
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
@@ -832,6 +840,8 @@ async function effacer(env, id, now) {
   /* Classes et clubs (2026-11-30) : ses appartenances, ses resultats
      d'epreuves, et les classes dont il est l'enseignant. */
   await groupesEffacer(env, id);
+  /* Tournois (2026-11-30) : ses resultats partent ; les autres joueurs gardent leur rang. */
+  await tournoisEffacer(env, id);
   /* Notifications (2026-11-28) : plus aucun appareil n'est prevenu. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   /* Parties par correspondance (2026-11-21) : invitations, recherches et

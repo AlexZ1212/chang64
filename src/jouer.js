@@ -37,6 +37,9 @@ function jouerPartieOrdi() {
    elle attend sur le serveur, et « Jouer » ramene a la liste des parties. */
 function jouerPartieAmi() { return typeof directOccupe === "function" && directOccupe() && !(typeof directEstCorr === "function" && directEstCorr()); }
 
+/* Eleve d une Classe (cp.classe, pose par classes_ecrans.js) : pas
+   d adversaire au hasard. */
+function jouerProtege() { return typeof cp !== "undefined" && !!cp && cp.classe === 1; }
 function jouerRendre() {
   const p = $("pane-jouer"); if (!p) return;
   /* « Tes parties en cours » : la liste se redessine a chaque arrivee sur cet
@@ -54,9 +57,12 @@ function jouerRendre() {
   /* « Contre un joueur en ligne » : reservee aux membres. Un visiteur la voit
      verrouillee, et elle le mene a la creation de compte. */
   const c = $("jouerEnLigne"), go = $("jouerEnLigneGo");
+  /* Eleve d une Classe (2026-11-30, choix A d Alexandre) : la carte reste,
+     grisee, et dit pourquoi ; le serveur refuse aussi (403 protege). */
+  const protege = jouerProtege();
   if (c && go) {
-    c.classList.toggle("verrou", !direct);
-    go.textContent = t(direct ? "Find an opponent →" : "Free with an account →");
+    c.classList.toggle("verrou", !direct || protege);
+    go.textContent = t(protege ? "Closed while you are in a class" : direct ? "Find an opponent →" : "Free with an account →");
   }
 }
 
@@ -81,6 +87,7 @@ if ($("tab-jouer")) {
   $("jouerAmi").onclick = () => { setMode("friend"); if (typeof amiCadenceDefaut === "function") amiCadenceDefaut(); if (typeof amiModeRegler === "function") amiModeRegler(amiModeDefaut()); goTop(); };
   if ($("jouerEnLigne")) $("jouerEnLigne").onclick = () => {
     if (!(typeof estMembre === "function" && estMembre())) { if (typeof menuOuvrir === "function") { menuOuvrir(); menuVue("compte"); } return; }
+    if (jouerProtege()) return;
     setMode("friend"); if (typeof amiCadenceDefaut === "function") amiCadenceDefaut(); if (typeof amiModeRegler === "function") amiModeRegler("hasard"); goTop();
   };
   /* La carte de l'accueil mene au meme ecran, dans son etat par defaut. */

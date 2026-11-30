@@ -427,3 +427,64 @@ CREATE TABLE IF NOT EXISTS abonnements (
   cree INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS abonnements_compte ON abonnements (compte_id);
+
+-- ---------------------------------------------------------------------------
+-- Classes et clubs (2026-11-30, phase 4 ; SQL accepte par Alexandre et execute
+-- en production le 30/11). Serveur : functions/api/groupe/. Aucun texte libre :
+-- le nom que l'enseignant donne a sa classe vit dans sa progression privee,
+-- pas ici. Sans ces tables, le reste du site marche a l'identique.
+
+-- Une ligne par classe ou par club.
+CREATE TABLE IF NOT EXISTS groupes (
+  id INTEGER PRIMARY KEY,
+  -- Compte de l'enseignant (ou du responsable du club).
+  prof INTEGER NOT NULL,
+  -- 1 = classe (eleves proteges), 2 = club. Ne change jamais apres la creation.
+  sorte INTEGER NOT NULL,
+  -- Les 6 signes a donner aux eleves, en clair : l'enseignant doit pouvoir
+  -- les relire et les projeter. Ils n'ouvrent aucun compte. Changes a la demande.
+  code TEXT NOT NULL UNIQUE,
+  -- 0 = inscriptions fermees.
+  ouvert INTEGER NOT NULL DEFAULT 1,
+  cree INTEGER NOT NULL,
+  -- Derniere activite, pour l'effacement apres un an.
+  vu INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS groupes_prof ON groupes (prof);
+
+-- Qui est dans quel groupe. releve : le petit extrait de la progression que
+-- l'enseignant voit (Apprendre, parties de la semaine, themes rates), refait
+-- a chaque synchronisation de l'eleve ; des chiffres et des identifiants,
+-- jamais de texte. La ligne part quand l'eleve quitte le groupe.
+CREATE TABLE IF NOT EXISTS groupes_membres (
+  groupe_id INTEGER NOT NULL,
+  compte_id INTEGER NOT NULL,
+  cree INTEGER NOT NULL,
+  releve TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (groupe_id, compte_id)
+);
+CREATE INDEX IF NOT EXISTS groupes_membres_compte ON groupes_membres (compte_id);
+
+-- Epreuves : 5 exercices pour tout le groupe, une date de fin. Effacees 60
+-- jours apres leur fin.
+CREATE TABLE IF NOT EXISTS epreuves (
+  id INTEGER PRIMARY KEY,
+  groupe_id INTEGER NOT NULL,
+  -- Meme format que defis.exos.
+  exos TEXT NOT NULL,
+  cree INTEGER NOT NULL,
+  fin INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS epreuves_groupe ON epreuves (groupe_id, fin);
+
+-- Un resultat par eleve et par epreuve, une seule fois.
+CREATE TABLE IF NOT EXISTS epreuves_resultats (
+  epreuve_id INTEGER NOT NULL,
+  compte_id INTEGER NOT NULL,
+  -- Meme format que defis.r1 ; t : secondes.
+  r TEXT NOT NULL,
+  t INTEGER NOT NULL,
+  cree INTEGER NOT NULL,
+  PRIMARY KEY (epreuve_id, compte_id)
+);
+CREATE INDEX IF NOT EXISTS epreuves_resultats_compte ON epreuves_resultats (compte_id);

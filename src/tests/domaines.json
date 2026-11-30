@@ -181,13 +181,14 @@
     "compte": {
       "titre": "Compte et serveur",
       "tests": [
-        "check_base_lots", "check_code_progression", "check_compte_defense", "check_compte_securite", "check_compte_serveur",
+        "check_base_lots", "check_classes_ecrans", "check_code_progression", "check_compte_defense", "check_compte_securite", "check_compte_serveur",
         "check_compte_synchro", "check_connecte_ou_non", "check_duels_serveur",
-        "check_erreurs_signaler", "check_fiche_privee", "check_ligues", "check_lot_compte"
+        "check_erreurs_signaler", "check_fiche_privee", "check_groupes_serveur", "check_ligues", "check_lot_compte"
       ],
       "sources": [
-        "src/compte.js", "src/compte_ecrans.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",
-        "src/functions/api/compte/**", "src/functions/api/signaler.js", "src/signaler.js"
+        "src/classes_ecrans.js", "src/compte.js", "src/compte_ecrans.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",
+        "src/functions/api/compte/**", "src/functions/api/groupe/**", "src/functions/api/signaler.js", "src/signaler.js",
+        "src/chemin/plan.json"
       ]
     },
 

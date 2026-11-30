@@ -20,7 +20,7 @@
  * ne visent que ce qu'il dessine lui-meme. */
 const CP_RAISONS={longueur:"Between 3 and 20 characters.",caracteres:"Letters, digits, - and _ only.",melange:"Use a single alphabet.",interdit:"This username is not allowed. Try another one.",pris:"This username is already taken."};
 const CP_CODE_RAISONS={chiffres:"Digits only.",court:"At least 6 digits.",long:"12 digits at most.",facile:"Too easy to guess. Choose another one."};
-const CP_ERREURS={identifiants:"Wrong username or code.",lien:"Wrong or expired device code.",plus_tard:"Too many sign-ups right now. Try again in an hour.",adresse:"Too many accounts created from this connection today. Try again tomorrow.",appareil:"Two accounts have already been created on this device this month. Log in to one of them, or try again later.",session:"Your session has ended. Log in again."};
+const CP_ERREURS={identifiants:"Wrong username or code.",lien:"Wrong or expired device code.",plus_tard:"Too many sign-ups right now. Try again in an hour.",adresse:"Too many accounts created from this connection today. Try again tomorrow.",appareil:"Two accounts have already been created on this device this month. Log in to one of them, or try again later.",session:"Your session has ended. Log in again.",classe:"While you are in a class, you can only invite your friends, your classmates and your teacher, and your friends list does not change."};
 function cpErreur(r){
   if(r.s===0)return t("No connection. Check your network and try again.");
   if(r.s===429&&r.j.erreur==="pseudo_recent")return t("You have already changed your username this week. Try again later.");
@@ -405,10 +405,13 @@ async function cpjVue(par){
     const a=await cpaCharger();
     if(!a){dessiner('<p class="cp-msg">'+cpE("Could not load the list. Try again later.")+"</p>");return;}
     const recues=cpListe(a.demandes).filter(x=>typeof x==="string");
+    /* Eleve d une Classe (2026-11-30, choix d Alexandre) : sa liste d amis ne
+       grandit pas ; une demande recue avant la classe se refuse, sans plus. */
+    const enClasse=cp.classe===1;
     const demandes=recues.length?'<p class="tiroir-section">'+cpE("Friend requests")+'</p><ul class="cpj-liste cpa-demandes">'+recues.map(p=>
       '<li><span class="cpj-nom"><button type="button" class="cpj-joueur" data-cpp="'+echapper(p)+'">'+echapper(p)+"</button></span>"+
-      '<button type="button" class="cpj-inviter" data-cpa-rep="accepter" data-pseudo="'+echapper(p)+'">'+cpE("Accept")+"</button>"+
-      '<button type="button" class="cpj-inviter cpa-non" data-cpa-rep="refuser" data-pseudo="'+echapper(p)+'">'+cpE("Decline")+"</button></li>").join("")+"</ul>":"";
+      (enClasse?"":'<button type="button" class="cpj-inviter" data-cpa-rep="accepter" data-pseudo="'+echapper(p)+'">'+cpE("Accept")+"</button>")+
+      '<button type="button" class="cpj-inviter cpa-non" data-cpa-rep="refuser" data-pseudo="'+echapper(p)+'">'+cpE("Decline")+"</button></li>").join("")+"</ul>"+(enClasse?'<p class="cp-note">'+cpE("While you are in a class, your friends list does not change: you can decline a request, not accept it.")+"</p>":""):"";
     if(!cpListe(a.amis).length){dessiner(demandes+'<p class="cp-note cp-centre">'+cpE("No friends yet. Open a player's profile to add them.")+"</p>");return;}
     const la=cpListe(a.amis).concat(a.moi?[a.moi]:[]).sort((x,y)=>cpNombre(y.s)-cpNombre(x.s)||cpNombre(y.r)-cpNombre(x.r)||String(x.p).localeCompare(String(y.p)));
     dessiner(demandes+'<p class="cp-note">'+cpE("You and your friends, by puzzles solved since Monday.")+'</p><ol class="cpj-liste">'+la.map((x,i)=>{
@@ -585,7 +588,7 @@ async function cpyLire(){
   const r=await cpApi("GET","etat");
   if(r.s!==200||!cp)return;
   cp.pays=typeof r.j.pays==="string"?r.j.pays:"";
-  cp.prive=r.j.prive===1?1:0;cpSauver();
+  cp.prive=r.j.prive===1?1:0;cp.classe=r.j.classe===1?1:0;cpSauver();
   const s=$("cpPays");if(s)s.value=cp.pays;
   cpPriveMaj();
 }
@@ -755,6 +758,7 @@ async function cppOuvrir(pseudo){
      de ce joueur ». Ajouter et accepter restent de vrais boutons. */
   const retrait=cp&&!moi&&(cpaEst(j.p)||cpaEnvoyee(j.p));
   const boutonAmi=retrait?'<p class="cp-centre cpp-retrait"><button type="button" class="linkbtn cp-lien" data-cpa="retirer" data-pseudo="'+echapper(String(j.p))+'">'+cpE(cpaEst(j.p)?"Remove from my friends":"Cancel my friend request")+"</button></p>"
+    :cp&&!moi&&cp.classe===1?'<p class="cp-note cp-centre">'+cpE(CP_ERREURS.classe)+"</p>"
     :'<button type="button" class="btn" data-cpa="ajouter" data-pseudo="'+echapper(String(j.p))+'">'+cpE(cpaRecue(j.p)?"Accept the friend request":"Add to my friends")+"</button>";
   poser(tete(j.p,mois?t("Member since {date}",{date:mois}):"",rangs,j.pays)+
     /* Fiche privee : lui et ses amis la voient, avec une ligne qui le rappelle. */
@@ -802,6 +806,8 @@ document.addEventListener("click",async e=>{
   const oui=b.dataset.cpaRep==="accepter";
   const r=await cpApi("POST",oui?"ami-accepter":"ami-refuser",{pseudo:b.dataset.pseudo||""});
   if(oui&&(r.s===200||r.s===201))cpBadge("mb_ami");
+  /* Eleve d une Classe (2026-11-30) : sa liste d amis ne change pas. */
+  if(r.s===403&&r.j.erreur==="classe"){b.disabled=false;const m=$("cppMsg");if(m)m.textContent=cpErreur(r);else if(b.parentElement&&!b.parentElement.querySelector(".cp-msg"))b.parentElement.insertAdjacentHTML("beforeend","<p class=\"cp-msg\">"+echapper(cpErreur(r))+"</p>");return;}
   await cpaCharger(true);
   const v=$("menuJoueursVue");
   if(cpjPar==="amis"&&v&&!v.hidden)cpjVue();
@@ -814,7 +820,7 @@ document.addEventListener("click",async e=>{
   const r=await cpApi("POST",ajout?"ami-ajouter":"ami-retirer",{pseudo:pseudo});
   if(r.s!==200&&r.s!==201&&r.s!==202){
     b.disabled=false;
-    const m=$("cppMsg");if(m)m.textContent=t(r.s===429?"Your friends list is full.":"Could not load the list. Try again later.");
+    const m=$("cppMsg");if(m)m.textContent=r.s===403&&r.j.erreur==="classe"?cpErreur(r):t(r.s===429?"Your friends list is full.":"Could not load the list. Try again later.");
     return;
   }
   /* Le badge vient quand on est vraiment amis, pas a la simple demande. */

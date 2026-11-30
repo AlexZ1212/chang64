@@ -521,7 +521,10 @@ async function directCreerPartie(avecLien) {
 /* ---------- Adversaire au hasard ---------- */
 const DIRECT_ERREURS = { plein: "You already have 10 correspondence games in progress. Finish one before starting another.", indisponible: "Something went wrong. Try again later.",
   session: "Create a free account to play live against other members.", adversaire: "No member has this username.",
-  trop: "You have created many games. Try again in an hour.", invitations: "Too many invitations waiting for this member. Try again later.", limite: "Live games are closed until tomorrow. The rest of the site still works.", reseau: "No connection. Check your network and try again." };
+  trop: "You have created many games. Try again in an hour.", invitations: "Too many invitations waiting for this member. Try again later.", limite: "Live games are closed until tomorrow. The rest of the site still works.", reseau: "No connection. Check your network and try again.",
+  /* Eleve d une Classe (2026-11-30) : il n invite que ses amis, ses camarades
+     et son enseignant, et n a pas d adversaire au hasard. */
+  classe: "While you are in a class, you can only invite your friends, your classmates and your teacher.", protege: "Closed while you are in a class" };
 async function directChercherPartie() {
   const b = $("btnDirectHasard"); if (b) b.disabled = true;
   const r = await directChercher(directCad);

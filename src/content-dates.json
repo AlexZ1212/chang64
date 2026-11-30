@@ -1,8 +1,8 @@
 {
  "/": {
-  "sceau": "da903bc87d588400",
+  "sceau": "243ed25fcbafbc4c",
   "publiee": "2026-09-06",
-  "modifiee": "2026-11-29"
+  "modifiee": "2026-11-30"
  },
  "/404": {
   "sceau": "0a18f5dac808b914",
@@ -1205,9 +1205,9 @@
   "modifiee": "2026-11-28"
  },
  "/de/regeln/fuer-lehrkraefte-und-vereine": {
-  "sceau": "3ef0cdaef4a4a5a7",
+  "sceau": "9c74689d9166c207",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/de/regeln/haengende-figuren-erkennen": {
   "sceau": "8564d1d7f10e9cf9",
@@ -2065,9 +2065,9 @@
   "modifiee": "2026-11-28"
  },
  "/es/aprender/para-profesores-y-clubes": {
-  "sceau": "847a6ddd84746301",
+  "sceau": "833f4d713aba1942",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/es/aprender/tu-cuenta": {
   "sceau": "e995437361a81691",
@@ -2570,9 +2570,9 @@
   "modifiee": "2026-11-28"
  },
  "/fr/apprendre/pour-les-enseignants-et-les-clubs": {
-  "sceau": "77b393026012090f",
+  "sceau": "91b63dc5ced04254",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/fr/apprendre/reperer-une-piece-qui-traine": {
   "sceau": "660d7c9ad8fbc683",
@@ -4100,9 +4100,9 @@
   "modifiee": "2026-11-28"
  },
  "/id/aturan/untuk-guru-dan-klub": {
-  "sceau": "6aa92b0681583c60",
+  "sceau": "7411a1f3bafa03d7",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/id/glosarium/": {
   "sceau": "d3f9770020a53e97",
@@ -6360,9 +6360,9 @@
   "modifiee": "2026-11-28"
  },
  "/it/regole/per-insegnanti-e-circoli": {
-  "sceau": "fb4e79bd319c40dd",
+  "sceau": "d63ecd3d6772ddce",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/it/regole/riconoscere-un-pezzo-indifeso": {
   "sceau": "7535f0605c8cfa41",
@@ -6450,9 +6450,9 @@
   "modifiee": "2026-11-28"
  },
  "/learn/for-teachers-and-clubs": {
-  "sceau": "ec022c8e96eecf90",
+  "sceau": "22fcb2c3c5e972ff",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/learn/how-games-are-drawn": {
   "sceau": "fdbcd03062e51682",
@@ -8355,9 +8355,9 @@
   "modifiee": "2026-11-28"
  },
  "/pl/zasady/dla-nauczycieli-i-klubow": {
-  "sceau": "62382e0b0066f36f",
+  "sceau": "cc0b7b60b6bb227f",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/pl/zasady/jak-poruszaja-sie-bierki": {
   "sceau": "3c1e7006bdbddf6f",
@@ -9250,9 +9250,9 @@
   "modifiee": "2026-11-28"
  },
  "/pt/aprender/para-professores-e-clubes": {
-  "sceau": "518ccb1664ddd99a",
+  "sceau": "8d5f69b698126d0d",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/pt/aprender/sua-conta": {
   "sceau": "c70761446fd2bdbf",
@@ -10080,9 +10080,9 @@
   "modifiee": "2026-11-28"
  },
  "/ru/learn/for-teachers-and-clubs": {
-  "sceau": "e0c21382d5aeee49",
+  "sceau": "69ad3dd58593b816",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/ru/learn/how-games-are-drawn": {
   "sceau": "7cef9d7e1e4a6ed8",
@@ -11725,9 +11725,9 @@
   "modifiee": "2026-11-28"
  },
  "/tr/kurallar/ogretmenler-ve-kulupler-icin": {
-  "sceau": "1bdb070e76b5bf1a",
+  "sceau": "d90e31dcac274612",
   "publiee": "2026-11-08",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-11-30"
  },
  "/tr/kurallar/piyon-catali": {
   "sceau": "f3e32557ac88bced",

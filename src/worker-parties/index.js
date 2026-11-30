@@ -71,7 +71,7 @@ import moteur from "../engine.js";
 import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
-import { protege, lies } from "../functions/api/groupe/regles.js";
+import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -238,7 +238,7 @@ async function corrListe(env, moi, now, objet) {
     } catch (e) {}
   }
   if (reveils) { try { l = await lire(); } catch (e) {} }
-  let bloques = null;
+  let bloques = null, eleve = null;
   const out = [];
   for (const x of l) {
     const assis = x.b === moi || x.n === moi, coul = x.b === moi ? "b" : x.n === moi ? "n" : x.b ? "n" : "b";
@@ -251,6 +251,9 @@ async function corrListe(env, moi, now, objet) {
         catch (e) { bloques = []; }
       }
       if (bloques.includes(x.b || x.n)) continue;
+      /* Eleve d'une Classe : pas celle d'un inconnu non plus (elle attend qu'il sorte de la classe). */
+      if (eleve === null) eleve = await protege(env, moi);
+      if (eleve && await horsDeSaClasse(env, moi, x.b || x.n)) continue;
       o.s = "invite"; o.adv = x.pb || x.pn || null;
     } else if (x.etat === 0) {
       if (x.ech <= now) continue;
@@ -319,6 +322,10 @@ async function repondre(request, env, ctx) {
       /* Fiche privee (2026-11-24) : seuls ses amis l'invitent ; pour les
          autres, il repond comme un pseudo inconnu. */
       if (await fermePourInconnus(env, adv.id, s.id)) return erreur("adversaire", 404);
+      /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : il n'invite que
+         ses amis deja faits, ses camarades et son enseignant. Apres le
+         controle de la fiche privee, qui reste « pseudo inconnu ». */
+      if (await horsDeSaClasse(env, s.id, adv.id)) return erreur("classe", 403);
     }
     /* Le compteur du membre vit dans un objet a son nom ("membre-12"), qui ne
        peut pas se confondre avec une partie (12 signes sans tiret). */
@@ -463,11 +470,18 @@ async function repondre(request, env, ctx) {
     let liste = [];
     try {
       liste = (await env.DB.prepare(
-        "SELECT i.partie AS id, c.pseudo AS p, i.cad, i.cree FROM invitations i JOIN comptes c ON c.id = i.de WHERE i.a = ?1 AND i.cree > ?2 " +
+        "SELECT i.partie AS id, c.pseudo AS p, i.cad, i.cree, i.de FROM invitations i JOIN comptes c ON c.id = i.de WHERE i.a = ?1 AND i.cree > ?2 " +
         "AND NOT EXISTS (SELECT 1 FROM blocages b WHERE (b.compte_id = i.a AND b.bloque_id = i.de) OR (b.compte_id = i.de AND b.bloque_id = i.a)) " +
         "ORDER BY i.cree DESC LIMIT 5"
       ).bind(s.id, now - GARDE).all()).results || [];
     } catch (e) {}
+    /* Eleve d'une Classe (2026-11-30) : une invitation d'un inconnu, arrivee
+       avant qu'il n'entre dans la classe, ne lui est pas montree. */
+    if (liste.length && await protege(env, s.id)) {
+      const gardees = [];
+      for (const x of liste) if (!(await horsDeSaClasse(env, s.id, x.de))) gardees.push(x);
+      liste = gardees;
+    }
     /* La colonne cad porte aussi la couleur de l'invite : on les separe. */
     liste = liste.map(x => ({ id: x.id, p: x.p, cad: x.cad % 16, coul: x.cad >= 32 ? "n" : x.cad >= 16 ? "b" : null, cree: x.cree }));
     /* Dans la meme reponse, pour ne pas doubler les requetes de la page : les
@@ -504,6 +518,15 @@ async function repondre(request, env, ctx) {
       const r = await objet(d.id).fetch("https://partie/retrait?j=" + s.id);
       return r.status === 204 ? json({ ok: true }) : erreur("partie", 404);
     }
+    /* Eleve d'une Classe : il n'accepte que l'invitation d'un ami, d'un
+       camarade ou de son enseignant. Celle d'un inconnu, recue avant d'entrer
+       dans la classe, attend qu'il en sorte (ou son echeance). */
+    try {
+      if (await protege(env, s.id)) {
+        const inv = await env.DB.prepare("SELECT b + n AS de FROM correspondances WHERE partie = ?1 AND pour = ?2 AND etat = 0").bind(d.id, s.id).first();
+        if (!inv || await horsDeSaClasse(env, s.id, inv.de)) return erreur("classe", 403);
+      }
+    } catch (e) {}
     try { if (await corrCompte(env, s.id) >= CORR_MAX) return erreur("plein", 429); } catch (e) { return erreur("indisponible", 503); }
     const r = await objet(d.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) });
     if (r.status === 204) return json({ ok: true, id: d.id });

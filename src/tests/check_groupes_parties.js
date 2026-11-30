@@ -13,6 +13,9 @@
      refuse (403 « protege »), en direct comme par correspondance, et une
      recherche qu'il avait ouverte avant d'entrer dans la classe n'est plus
      rejointe par personne ;
+   - de lui-meme, il n'invite et n'accepte que ses amis deja faits, ses
+     camarades et son enseignant (choix d'Alexandre du 30/11) ; une invitation
+     d'un inconnu recue avant la classe ne lui est plus montree et attend ;
    - dans un Club, rien d'automatique ;
    - en quittant la classe, il retrouve l'adversaire au hasard ; ses anciens
      camarades ne comptent plus comme des amis ;
@@ -53,6 +56,14 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
     r = await chercher(kNina, 7);
     T("Nina, pas encore eleve, ouvre une recherche au hasard (3 jours par coup)", r.s === 200 && r.j.attente === true, JSON.stringify(r));
     const rechercheNina = r.j.id;
+    /* Avant la classe aussi : Tigre a un ami, et une inconnue l'invite (par correspondance et en direct). */
+    const kVieil = await ouvrir("Vieil_ami");
+    await http("/api/compte/ami-ajouter", { pseudo: "Vieil_ami" }, kTigre);
+    await http("/api/compte/ami-accepter", { pseudo: "Tigre_vert" }, kVieil);
+    const invAvant = await inviter(kZoe, "Tigre_vert", 8);
+    await inviter(kZoe, "Tigre_vert", 1);
+    r = await http("/api/partie/invitations", undefined, kTigre, "GET");
+    T("avant la classe : Tigre recoit les invitations d'une inconnue", passee(invAvant) && r.j.liste.length === 1 && r.j.corr.filter(x => x.s === "invite").length === 1, JSON.stringify(r.j));
     for (const k of [kTigre, kLune, kNina]) r = await http("/api/groupe/rejoindre", { code: codeClasse }, k);
     T("les trois eleves rejoignent ; leur fiche est privee et verrouillee", r.s === 201 && (r = await http("/api/compte/etat", undefined, kTigre, "GET")).j.prive === 1 && r.j.classe === 1, JSON.stringify(r));
 
@@ -61,7 +72,9 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
     T("invitation d'une inconnue, en direct : pareil", refusee(r = await inviter(kZoe, "Tigre_vert", 0)), JSON.stringify(r));
     T("...en Blitz aussi", refusee(r = await inviter(kZoe, "Tigre_vert", 9)), JSON.stringify(r));
     r = await http("/api/partie/invitations", undefined, kTigre, "GET");
-    T("rien n'est arrive chez l'eleve", r.s === 200 && r.j.liste.length === 0 && r.j.corr.length === 0, JSON.stringify(r.j));
+    T("aucune invitation d'inconnu ne lui est montree, pas meme celles d'avant la classe", r.s === 200 && r.j.liste.length === 0 && r.j.corr.length === 0, JSON.stringify(r.j));
+    r = await http("/api/partie/accepter", { id: invAvant.j.id }, kTigre);
+    T("accepter l'invitation d'une inconnue recue avant la classe : 403 « classe »", r.s === 403 && r.j.erreur === "classe", JSON.stringify(r));
 
     console.log("--- Camarades et enseignant comptent comme des amis ---");
     T("une camarade l'invite par correspondance", passee(r = await inviter(kLune, "Tigre_vert", 6)), JSON.stringify(r));
@@ -71,6 +84,17 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
     await http("/api/compte/prive", { prive: 1 }, kProf);
     T("l'enseignant en fiche privee : son eleve l'invite, une inconnue non", passee(await inviter(kTigre, "M_Lefort", 6)) && refusee(await inviter(kZoe, "M_Lefort", 6)));
     T("lui-meme invite une camarade", passee(r = await inviter(kTigre, "Lune88", 7)), JSON.stringify(r));
+
+    console.log("--- De lui-meme, il n'invite que ses amis, ses camarades et son enseignant ---");
+    r = await inviter(kTigre, "Zoe_inconnue", 6);
+    T("il invite une inconnue publique par correspondance : 403 « classe »", r.s === 403 && r.j.erreur === "classe", JSON.stringify(r));
+    r = await inviter(kTigre, "Zoe_inconnue", 0);
+    T("...en direct : pareil", r.s === 403 && r.j.erreur === "classe", JSON.stringify(r));
+    r = await http("/api/partie/invitations", undefined, kZoe, "GET");
+    T("rien n'est arrive chez l'inconnue", r.j.liste.length === 0 && r.j.corr.filter(x => x.s === "invite").length === 0, JSON.stringify(r.j));
+    T("un pseudo qui n'existe pas reste « adversaire inconnu » (404)", refusee(await inviter(kTigre, "Personne_ici", 6)));
+    T("il invite son ami d'avant la classe", passee(r = await inviter(kTigre, "Vieil_ami", 6)), JSON.stringify(r));
+    T("un membre sans classe invite toujours qui il veut", passee(r = await inviter(kZoe, "Vieil_ami", 6)), JSON.stringify(r));
 
     console.log("--- Pas d'adversaire au hasard pour un eleve protege ---");
     r = await chercher(kTigre, 0);
@@ -104,14 +128,20 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
     r = await chercher(kTigre, 8);
     T("il retrouve l'adversaire au hasard", r.s === 200 && typeof r.j.id === "string", JSON.stringify(r));
     T("sa fiche reste privee : ses anciens camarades et l'enseignant ne l'invitent plus", refusee(await inviter(kLune, "Tigre_vert", 7)) && refusee(await inviter(kProf, "Tigre_vert", 7)));
+    T("il invite de nouveau qui il veut", passee(r = await inviter(kTigre, "Zoe_inconnue", 6)), JSON.stringify(r));
+    r = await http("/api/partie/invitations", undefined, kTigre, "GET");
+    T("l'invitation de l'inconnue, qui attendait, lui est de nouveau montree", r.j.corr.some(x => x.s === "invite" && x.id === invAvant.j.id), JSON.stringify(r.j.corr));
+    r = await http("/api/partie/accepter", { id: invAvant.j.id }, kTigre);
+    T("...et il peut l'accepter", r.s === 200 && r.j.ok === true, JSON.stringify(r));
   } finally { serveur.kill(); }
 
   console.log("--- Le code lui-meme ---");
   const src = fs.readFileSync(path.join(__dirname, "..", "worker-parties", "index.js"), "utf8");
-  T("le serveur des parties lit les memes regles que le serveur du compte", /import \{ protege, lies \} from "\.\.\/functions\/api\/groupe\/regles\.js";/.test(src));
+  T("le serveur des parties lit les memes regles que le serveur du compte", src.includes('import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";'));
+  T("creer refuse l'invitation d'un eleve protege vers un inconnu", src.includes('if (await horsDeSaClasse(env, s.id, adv.id)) return erreur("classe", 403);'));
   T("fermePourInconnus passe par lies()", /async function fermePourInconnus[\s\S]{0,700}lies\(env, cible, demandeur\)/.test(src));
   T("chercher refuse un eleve protege avant toute autre chose", /route === "chercher" && await protege\(env, s\.id\)/.test(src));
 
-  console.log("\n" + ok + " OK, " + ko + " en echec");
+  console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -104,12 +104,15 @@ function bxmFin(e) {
       (ea.r - ea.d) - (em.r - em.d) >= BXM_GOLIATH) bxMarquer("mp_david");
   }
   if (e.cpt && typeof e.cpt === "object") bxmNombres({ v: e.cpt.v, n: e.cpt.n, d: e.cpt.d, f: e.cpt.f, r: em && typeof em.r === "number" ? em.r : 0 });
-  bxmVerifierBientot(e.elo ? 400 : 1500);
+  /* Tournoi du week-end (e.ar, 2026-11-30) : recompenses a la fin du tournoi
+     seulement (regle d'Alexandre). Les badges sont notes ici, et annonces par
+     tournoi_ecrans.js quand le classement est arrete. */
+  if (!e.ar) bxmVerifierBientot(e.elo ? 400 : 1500);
   /* Contre un membre de ma liste d'amis (la liste est gardee une minute). */
   const adv = moi === "b" ? e.nr : e.b;
   if (adv && !bxEtat().f.mb_ami_partie && typeof cpaCharger === "function") {
     cpaCharger().then(l => {
-      if (l && Array.isArray(l.amis) && l.amis.some(a => a && a.p === adv)) { bxMarquer("mb_ami_partie"); bxmVerifierBientot(300); }
+      if (l && Array.isArray(l.amis) && l.amis.some(a => a && a.p === adv)) { bxMarquer("mb_ami_partie"); if (!e.ar) bxmVerifierBientot(300); }
     }).catch(() => {});
   }
 }

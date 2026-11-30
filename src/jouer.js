@@ -45,6 +45,8 @@ function jouerRendre() {
   /* « Tes parties en cours » : la liste se redessine a chaque arrivee sur cet
      ecran, pour un visiteur aussi (sa partie par lien y figure, 2026-11-22). */
   if (typeof corrRendre === "function") corrRendre();
+  /* Le tournoi du week-end (tournoi.js) : la carte, le samedi et le dimanche. */
+  if (typeof tnJouer === "function") tnJouer();
   /* Le direct est reserve aux membres : un visiteur lit la partie par lien,
      qu'il peut jouer tout de suite (2026-11-21, ouverture a tous). */
   const direct = typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && typeof estMembre === "function" && estMembre();

@@ -147,11 +147,14 @@ function directPanneau() {
   /* Par correspondance, « Retour a mes parties » a sa propre rangee (360 px). */
   p.classList.toggle("corr-partie", parCorr);
   $("btnDirectAbandon").classList.toggle("hide", !jouee);
-  $("btnDirectRevanche").classList.toggle("hide", !finie || !e.fin.r);
+  /* Partie d'un tournoi du week-end (e.ar, 2026-11-30) : pas de revanche,
+     l'arene apparie ; « Retour au tournoi » a la place de « Quitter ». */
+  const tournoi = !!(e && e.ar);
+  $("btnDirectRevanche").classList.toggle("hide", !finie || !e.fin.r || tournoi);
   $("btnDirectRevanche").disabled = !!(finie && (e.rev[e.moi] || directRevancheCorr === e.id));
   /* Par correspondance on quitte l'ecran quand on veut : la partie attend sur le serveur. */
   $("btnDirectQuitter").classList.toggle("hide", !(enJeu && (!jouee || parCorr)));
-  $("btnDirectQuitter").textContent = t(parCorr ? "Back to my games" : "Leave");
+  $("btnDirectQuitter").textContent = t(parCorr ? "Back to my games" : tournoi ? "Back to the tournament" : "Leave");
   { const an = $("btnDirectAnnuler"); if (an) {
     an.classList.toggle("hide", !(parCorr && e.phase === "attente"));
     an.textContent = t(e && e.inv ? "Cancel the invitation" : "Cancel the search");
@@ -204,7 +207,8 @@ function directDire(texte, ton) {
 /* ---------- Etat recu ---------- */
 const DIRECT_MOTIFS = { mat: "Checkmate.", temps: "Time is up.", abandon: "Resignation.", refusee: "{name} can't play right now.", accord: "Draw agreed.", pat: "Stalemate.",
   repetition: "The same position came three times.", "50": "Fifty moves without a capture or a pawn move.",
-  materiel: "Not enough pieces left to checkmate.", annulee: "Game cancelled: the first move was not played within a minute." };
+  materiel: "Not enough pieces left to checkmate.", annulee: "Game cancelled: the first move was not played within a minute.",
+  absence: "The first move was not played in time." };
 function directResultat(e) {
   if (!e.fin.r) return "annulee";
   if (e.fin.r === "1/2") return "draw";
@@ -216,6 +220,8 @@ function directMotif(e) {
   if (m === "refusee") return t(DIRECT_MOTIFS.refusee, { name: e.inv || directInvite || t("Opponent") });
   if (m === "abandon" && r !== "draw") return r === "win" ? t("{name} resigned.", nom) : t("You resigned.");
   if (m === "temps" && r !== "draw") return r === "win" ? t("{name} ran out of time.", nom) : t("You ran out of time.");
+  /* Tournoi : premier coup non joue en 30 secondes, defaite. */
+  if (m === "absence" && r !== "draw") return r === "win" ? t("{name} did not play the first move in time.", nom) : t("You did not play your first move in time.");
   if (m === "annulee" && directEstCorr()) return t("Game cancelled: the first move was not played in time.");
   return t(DIRECT_MOTIFS[m] || "");
 }
@@ -370,7 +376,7 @@ function directMontrer() {
     directDire(trait === e.moi ? t("Your move.") : t("{name} to move. You can close the site: the game waits for you.", { name: directAdv() }));
   else if (!e.la[autre] && !directEstCorr()) directDire(t("Your opponent is away. Their clock keeps running."));
   else if (directRefus === e.id + "/" + e.n + "/" + e.coups.length) directDire(t("Your opponent declined the draw."));
-  else if (e.phase === "debut") directDire(t("First moves: each player has one minute to play, then the clocks start.") + " " + (trait === e.moi ? t("Your move.") : ""));
+  else if (e.phase === "debut") directDire(t(e.ar ? "First moves: each player has 30 seconds to play, then the clocks start." : "First moves: each player has one minute to play, then the clocks start.") + " " + (trait === e.moi ? t("Your move.") : ""));
   else if (e.nulle === e.moi) directDire(t("Draw offered."));
   else directDire(trait === e.moi ? t("Your move.") : t("Your opponent is playing."));
   renderResult(false);
@@ -641,7 +647,10 @@ if (DIRECT_OUVERT && document.getElementById("directPanel")) {
   $("btnDirectRefuser").onclick = () => { if (directF) directF.nulleNon(); };
   $("btnDirectRevanche").onclick = () => { if (directEstCorr()) directRevancheInviter(); else if (directF) directF.revanche(); };
   /* Par correspondance, « Retour a mes parties » ramene a la liste de Jouer. */
-  $("btnDirectQuitter").onclick = () => { const c = directEstCorr(); directQuitter(); if (c) { setMode("jouer"); if (typeof goTop === "function") goTop(); } };
+  $("btnDirectQuitter").onclick = () => {
+    if (directE && directE.ar && typeof tnRetour === "function") { tnRetour(); return; }
+    const c = directEstCorr(); directQuitter(); if (c) { setMode("jouer"); if (typeof goTop === "function") goTop(); }
+  };
   if ($("btnDirectAnnuler")) $("btnDirectAnnuler").onclick = async () => {
     const id = directId; if (!id) return;
     await directRetirer(id);

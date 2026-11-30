@@ -168,13 +168,13 @@
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
         "check_groupes_parties", "check_notifs_serveur", "check_partie_directe",
         "check_partie_ecran", "check_partie_fil", "check_profil_membre",
-        "check_recherche_membre", "check_tes_parties", "check_tournois_arene"
+        "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournois_ecrans"
       ],
       "sources": [
         "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/duel.js", "src/elo.js",
         "src/worker-parties/**", "src/functions/api/classement.js",
         "src/functions/api/compte/**", "src/functions/api/groupe/regles.js", "src/functions/api/tournoi/regles.js", "src/badges_membres.js",
-        "src/guet.js", "src/resultats_lot.js", "src/functions/api/resultat.js"
+        "src/guet.js", "src/resultats_lot.js", "src/functions/api/resultat.js", "src/tournoi.js", "src/tournoi_ecrans.js"
       ]
     },
 

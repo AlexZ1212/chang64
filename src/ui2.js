@@ -638,7 +638,9 @@ function renderResult(show){
   /* En direct aussi la partie se revoit (2026-11-21), des qu'elle est gardee
      dans « Tes parties » : pas une partie annulee ou sans coups. */
   $("resultAnalyse").classList.toggle("hide",(mode!=="play"&&mode!=="friend")||(enDirect&&!directPartieGardee()));
-  $("resultNew").textContent=enDirect?t("Rematch"):mode==="friend"?t("Create game"):t("New game");
+  /* Partie d'un tournoi du week-end : pas de revanche, retour a l'arene (2026-11-30). */
+  const enTournoi=enDirect&&typeof directE!=="undefined"&&directE&&directE.ar;
+  $("resultNew").textContent=enTournoi?t("Back to the tournament"):enDirect?t("Rematch"):mode==="friend"?t("Create game"):t("New game");
   $("resultAnalyse").textContent=t("Review");
   $("resultClose").textContent=t("Dismiss");
 }
@@ -660,7 +662,10 @@ $("resultNew").onclick=()=>{
      depuis les reglages redevient un demarrage normal, l'overlay "Pret ?"
      d'une partie chronometree doit s'y proposer comme n'importe quelle
      autre fois. */
-  if(typeof directActif==="function"&&directActif()){$("btnDirectRevanche").click();return;}
+  if(typeof directActif==="function"&&directActif()){
+    if(directE&&directE.ar&&typeof tnRetour==="function"){tnRetour();return;}
+    $("btnDirectRevanche").click();return;
+  }
   if(mode==="friend")newAmiGame();
   else setupGame();
 };
@@ -1634,6 +1639,9 @@ function bravoOccupe(){
   if(rush||coord)return true;
   /* Partie en direct : aucune fenetre avant la fin (2026-11-19). */
   if(typeof directOccupe==="function"&&directOccupe())return true;
+  /* Tournoi du week-end : rien avant la fin du tournoi, puis apres sa
+     fenetre de fin (2026-11-30, tournoi_ecrans.js). */
+  if(typeof tnBravoAttend==="function"&&tnBravoAttend())return true;
   if((mode==="play"||mode==="friend")&&clock.enabled&&clock.active!==null)return true;
   const mk=$("makruk");if(mk&&!mk.hidden)return true;
   return $("promoModal").className.includes("on");

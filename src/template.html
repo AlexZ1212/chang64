@@ -1284,6 +1284,47 @@ div.corr-item:hover{border-color:var(--rule)}
   .jouer-carte .picto.grand{width:56px;height:56px;border-radius:var(--r)}
   .jouer-carte .picto.grand svg{width:40px;height:40px}
 }
+/* Tournoi du week-end (2026-11-30, phase 4, maquette acceptee) : la carte
+   large en tete de Jouer, l'arene, le podium. Rien de transparent ajoute. */
+.tn-carte{grid-column:1/-1}
+.jouer-carte .tn-meta{display:block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--sage);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.jouer-carte .tn-meta::-webkit-scrollbar,.tn-tete small::-webkit-scrollbar,.tn-marche .tn-nom::-webkit-scrollbar,.tn-liste .cpj-nom::-webkit-scrollbar{display:none}
+.jouer-carte .tn-quand{display:block;margin-top:8px;font-size:15px;font-weight:600;line-height:1.4;color:var(--chalk)}
+.jouer-carte .tn-quand b{display:inline;font-family:inherit;font-size:15px;letter-spacing:0;color:var(--brass);font-variant-numeric:tabular-nums}
+.jouer-carte.verrou .tn-ferme{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--chalk)}
+@media(min-width:761px){.tn-carte{flex-direction:row;align-items:center;gap:20px}}
+.tn-arene{max-width:560px;margin:0 auto}
+.tn-tete{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tn-tete .picto{flex:none;width:56px;height:56px;border-radius:var(--r)}
+.tn-tete .picto svg{width:40px;height:40px;animation:none}
+.tn-tete-texte{min-width:0;flex:1}
+.tn-tete h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:600;line-height:1.2}
+.tn-tete small{display:block;margin-top:3px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--sage);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tn-arene .cpl-attente{margin:0 0 12px}
+.tn-arene .cpl-attente b{font-variant-numeric:tabular-nums}
+.tn-arene .rushbar{margin-bottom:12px}
+.tn-arene .cpj-liste{margin:0 0 12px}
+.tn-arene .btnrow{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.tn-arene .status{margin-bottom:12px}
+.tn-arene .cp-note,.tn-ligne{text-align:center}
+.tn-ligne{margin:0 0 12px;font-size:13px;color:var(--sage)}
+.tn-liste .cpj-nom{overflow-wrap:normal;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tn-liste li .tn-pts{flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--chalk)}
+.tn-liste li .tn-nb{flex:none;min-width:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sage);text-align:right}
+.tn-liste li .tn-joue,.tn-liste li .tn-libre{flex:none;width:8px;height:8px;border-radius:50%}
+.tn-liste li .tn-joue{background-color:var(--brass)}
+.tn-liste li.tn-sep{min-height:0;padding:2px 10px;border-bottom:0;justify-content:center;color:var(--sage)}
+#tnBandeau{margin-bottom:8px}
+#tnBandeau .rushitem b{font-variant-numeric:tabular-nums}
+.tn-podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:6px;margin:6px 0 14px}
+.tn-marche{display:flex;flex-direction:column;align-items:center;min-width:0}
+.tn-marche .popin-medaille{width:56px;height:56px;margin:0 0 6px}
+.tn-marche.m1 .popin-medaille{width:72px;height:72px}
+.tn-marche .tn-nom{max-width:100%;font-size:13px;font-weight:600;color:var(--chalk);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tn-marche i{display:flex;align-items:flex-start;justify-content:center;width:100%;margin-top:6px;padding-top:6px;border-radius:var(--r) var(--r) 0 0;background-color:var(--raise);border:1px solid var(--rule);border-bottom:0;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--brass)}
+/* « 1234 → 1288 » tient sur une ligne a 360 px. */
+.bilan-tuile.tn-elo b{font-size:18px;white-space:nowrap}
+.tn-marche.m1 i{height:58px}.tn-marche.m2 i{height:40px}.tn-marche.m3 i{height:28px}
 .solveCard-desc{display:block;font-size:13px;color:var(--sage);line-height:1.4}
 .solveCard-sub{display:block;font-size:12px;color:var(--brass);margin-top:8px;min-height:1em}
 /* Grille des motifs. Deux colonnes des qu'il y a la place, une seule en
@@ -3555,6 +3596,9 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <span><b id="chudMiss">0</b><i id="chudMissLabel">Missed</i></span>
         </div>
       </div>
+      <!-- Pendant une partie du tournoi : Tournoi / Rang / Points, comme le
+           bandeau du Sprint (2026-11-30, tournoi_ecrans.js). -->
+      <div class="rushbar hide" id="tnBandeau"></div>
       <div class="clock hide" id="clockTop">
         <div class="clock-line">
           <span class="who"><i id="clockTopSwatch"></i><span id="clockTopName">Computer</span></span>
@@ -4570,6 +4614,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       </div>
     </div>
     <div class="jouer-cartes">
+      <!-- Tournoi du week-end (2026-11-30, phase 4, tournoi_ecrans.js) : large,
+           au-dessus des trois autres, le samedi et le dimanche seulement.
+           Cachee tant que le serveur ne dit pas qu'il y a un tournoi. -->
+      <button type="button" class="jouer-carte tn-carte hide" id="tnCarte"></button>
       <button type="button" class="jouer-carte" id="jouerOrdi">
         <span id="jouerOrdiPicto"></span>
         <span class="jouer-texte">
@@ -4610,6 +4658,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       </div>
     </div>
   </div>
+
+  <!-- L'arene du tournoi du week-end (2026-11-30, phase 4) : un ecran de
+       l'onglet Jouer, dessine par tournoi_ecrans.js (lot « tournoi »). -->
+  <div id="pane-tournoi" class="hide"></div>
 
   <!-- ================= APPRENDRE (2026-11-22, apprendre.js) ================= -->
   <!-- La progression guidee : le test de placement, le chemin de chapitres,

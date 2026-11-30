@@ -33,7 +33,10 @@ const ESPION = "window.__appels=[];directCreer=async(cad,pseudo,coul)=>{window._
   let d = w.document, $ = id => d.getElementById(id);
   w.eval("setMode('jouer')");
   await attendre(300);
-  const cartes = [...d.querySelectorAll("#pane-jouer .jouer-carte")];
+  /* La carte du tournoi du week-end (2026-11-30, tournoi_ecrans.js) est a part :
+     cachee tant que le serveur n'annonce pas de tournoi (check_tournois_ecrans.js). */
+  const cartes = [...d.querySelectorAll("#pane-jouer .jouer-carte:not(.tn-carte)")];
+  T("la carte du tournoi reste cachee pour un visiteur", d.getElementById("tnCarte").classList.contains("hide"));
   T("trois cartes dans l'onglet Jouer", cartes.length === 3 && cartes.map(c => c.id).join() === "jouerOrdi,jouerAmi,jouerEnLigne");
   T("chacune dit qui est en face", cartes.map(c => net(c.querySelector("b").textContent)).join("|") === "Contre l'ordinateur|Contre un ami|Contre un joueur en ligne", cartes.map(c => c.querySelector("b").textContent).join("|"));
   T("chaque carte a son pictogramme", cartes.every(c => !!c.querySelector(".picto svg")));

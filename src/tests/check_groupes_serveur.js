@@ -609,6 +609,6 @@ const JOUR = 864e5, MIN = 60e3;
   const srcCompte = fs.readFileSync(path.join(dossier, "compte", "[[route]].js"), "utf8");
   T("le serveur du compte passe par les regles des classes (fiche, duels, fiche privee, suppression, export, synchronisation, menage)", /procheDe\(env, cible, demandeur\)/.test(srcCompte) && /procheDe\(env, c\.id, moi\.id\)/.test(srcCompte) && /protege\(env, s\.id\)\) return erreur\("classe", 409\)/.test(srcCompte) && /horsDeSaClasse\(env, s\.id, c\.id\)\) return erreur\("classe", 403\)/.test(srcCompte) && /groupesEffacer\(env, id\)/.test(srcCompte) && /groupesExporter\(env, s\.id\)/.test(srcCompte) && /releveNoter\(env, s\.id, d\.donnees, now\)/.test(srcCompte) && /groupesNettoyer\(env, now\)/.test(srcCompte));
 
-  console.log("\n" + ok + " OK, " + ko + " en echec");
+  console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

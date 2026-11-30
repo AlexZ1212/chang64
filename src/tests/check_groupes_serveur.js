@@ -14,6 +14,9 @@
      code du compte, tant qu'il est dans la classe ;
    - un enseignant ne voit JAMAIS la fiche ni le tableau d'un eleve qui n'est
      pas (ou plus) dans sa classe, et son tableau ne porte que des chiffres ;
+   - de lui-meme, il n'envoie duel et demande d'ami qu'a ses amis deja faits,
+     ses camarades et son enseignant, et ne se fait pas de nouvel ami tant
+     qu'il est dans la classe (choix d'Alexandre du 30/11) ;
    - dans un Club, rien d'automatique ;
    - le code d'une classe ne se devine pas (essais comptes), les plafonds
      tiennent meme sous des envois simultanes ;
@@ -223,6 +226,43 @@ const JOUR = 864e5, MIN = 60e3;
   T("protege() : les eleves d'une Classe, pas l'enseignant, pas l'inconnue", await regles.protege(env, idDe("Tigre_vert")) && !(await regles.protege(env, idDe("M_Lefort"))) && !(await regles.protege(env, idDe("Zoe_inconnue"))));
 
   /* ------------------------------------------------------------------ */
+  console.log("\n--- Un eleve protege n'invite, de lui-meme, que ses amis, ses camarades et son enseignant ---");
+  /* Sami a un ami d'avant la classe, et une demande d'ami recue avant d'y entrer. */
+  const kSami = await creer("Sami_eleve"), kVieil = await creer("Vieil_ami"), kDem = await creer("Demandeur_avant"), kCache = await creer("Cache_prive");
+  await C("POST", "ami-ajouter", { pseudo: "Vieil_ami" }, kSami);
+  await C("POST", "ami-accepter", { pseudo: "Sami_eleve" }, kVieil);
+  await C("POST", "ami-ajouter", { pseudo: "Sami_eleve" }, kDem);
+  await C("POST", "prive", { prive: 1 }, kCache);
+  T("avant la classe : Sami a un ami, une demande recue, et invite qui il veut", lignes("SELECT * FROM amis").length === 2 && lignes("SELECT * FROM demandes_amis").length === 1 && (await defi(kSami, "Zoe_inconnue")).s === 201);
+  await Gr("POST", "rejoindre", { code: codeClasse }, kSami);
+  const nDefis = () => un("SELECT COUNT(*) AS n FROM defis").n, nDemandes = () => un("SELECT COUNT(*) AS n FROM demandes_amis").n, nAmis = () => un("SELECT COUNT(*) AS n FROM amis").n;
+  let avant = [nDefis(), nDemandes(), nAmis()].join();
+  r = await defi(kSami, "Zoe_inconnue");
+  T("duel vers une inconnue publique : 403 « classe », rien n'est envoye", r.s === 403 && r.j.erreur === "classe" && [nDefis(), nDemandes(), nAmis()].join() === avant, r.texte);
+  r = await C("POST", "ami-ajouter", { pseudo: "Zoe_inconnue" }, kSami);
+  T("demande d'ami vers une inconnue publique : 403 « classe », rien n'est pose", r.s === 403 && r.j.erreur === "classe" && [nDefis(), nDemandes(), nAmis()].join() === avant, r.texte);
+  T("...vers un autre enseignant aussi", (await defi(kSami, "Mme_Bernard")).s === 403 && (await C("POST", "ami-ajouter", { pseudo: "Mme_Bernard" }, kSami)).s === 403);
+  T("une fiche privee inconnue reste « pseudo inconnu » (404), pas « classe »", (await defi(kSami, "Cache_prive")).s === 404);
+  T("un pseudo qui n'existe pas : 404, comme avant", (await defi(kSami, "Personne_ici")).s === 404 && (await C("POST", "ami-ajouter", { pseudo: "Personne_ici" }, kSami)).s === 404);
+  T("duel vers son ami d'avant la classe : passe", (await defi(kSami, "Vieil_ami")).s === 201);
+  T("duel vers un camarade et vers son enseignant : passe", (await defi(kSami, "Tigre_vert")).s === 201 && (await defi(kSami, "M_Lefort")).s === 201);
+  r = await C("POST", "ami-ajouter", { pseudo: "Vieil_ami" }, kSami);
+  T("son ami d'avant reste son ami", r.s === 201 && r.j.etat === "amis" && nAmis() === 2);
+  avant = [nDemandes(), nAmis()].join();
+  T("pas de demande d'ami entre camarades ni vers l'enseignant : 403 « classe », rien n'est pose", (r = await C("POST", "ami-ajouter", { pseudo: "Tigre_vert" }, kSami)).s === 403 && r.j.erreur === "classe" && (await C("POST", "ami-ajouter", { pseudo: "M_Lefort" }, kSami)).s === 403 && [nDemandes(), nAmis()].join() === avant);
+  r = await C("POST", "ami-accepter", { pseudo: "Demandeur_avant" }, kSami);
+  T("la demande recue avant la classe ne s'accepte pas pendant la classe : 403 « classe », elle attend", r.s === 403 && r.j.erreur === "classe" && [nDemandes(), nAmis()].join() === avant);
+  T("la liste d'amis reste lisible", (r = await C("GET", "amis", undefined, kSami)).s === 200 && r.j.amis.length === 1 && r.j.demandes.length === 1);
+  T("horsDeSaClasse() : inconnue oui ; ami, camarade, enseignant non ; un membre sans classe n'est jamais concerne", await regles.horsDeSaClasse(env, idDe("Sami_eleve"), idDe("Zoe_inconnue")) && !(await regles.horsDeSaClasse(env, idDe("Sami_eleve"), idDe("Vieil_ami"))) && !(await regles.horsDeSaClasse(env, idDe("Sami_eleve"), idDe("Tigre_vert"))) && !(await regles.horsDeSaClasse(env, idDe("Sami_eleve"), idDe("M_Lefort"))) && !(await regles.horsDeSaClasse(env, idDe("Zoe_inconnue"), idDe("Mme_Bernard"))) && !(await regles.horsDeSaClasse(env, idDe("M_Lefort"), idDe("Zoe_inconnue"))));
+  T("un membre sans classe invite comme avant", (await defi(kZoe, "Mme_Bernard")).s === 201 && (await C("POST", "ami-ajouter", { pseudo: "Mme_Bernard" }, kZoe)).s === 202);
+  T("l'enseignant aussi", (await defi(kProf, "Zoe_inconnue")).s === 201);
+  await Gr("POST", "quitter", { g: classe }, kSami);
+  T("sorti de la classe, Sami invite de nouveau qui il veut et accepte la demande qui attendait", (await defi(kSami, "Mme_Bernard")).s === 201 && (r = await C("POST", "ami-accepter", { pseudo: "Demandeur_avant" }, kSami)).s === 201 && nAmis() === 4, r.texte);
+  await C("POST", "prive", { prive: 0, code: code(1) }, kSami);
+  env.DB.brut.exec("DELETE FROM defis; DELETE FROM demandes_amis;");
+  viderCompteurs();
+
+  /* ------------------------------------------------------------------ */
   console.log("\n--- Dans un Club, rien d'automatique ---");
   const kAna = await creer("Ana_club"), kBob = await creer("Bob_club");
   r = await Gr("POST", "rejoindre", { code: codeClubNeuf }, kAna);
@@ -234,6 +274,7 @@ const JOUR = 864e5, MIN = 60e3;
   r = await C("POST", "prive", { prive: 0, code: code(1) }, kAna);
   T("...et elle la rouvre avec son code : un club ne verrouille rien", r.s === 200 && un("SELECT prive FROM comptes WHERE pseudo = 'Ana_club'").prive === 0);
   T("protege() : faux pour un membre de club", !(await regles.protege(env, idDe("Ana_club"))));
+  T("un membre de club invite qui il veut et se fait des amis comme avant", (await defi(kAna, "Zoe_inconnue")).s === 201 && (await C("POST", "ami-ajouter", { pseudo: "Zoe_inconnue" }, kAna)).s === 202);
 
   /* ------------------------------------------------------------------ */
   console.log("\n--- Inscriptions fermees, classe pleine, trois groupes, blocage ---");
@@ -566,8 +607,8 @@ const JOUR = 864e5, MIN = 60e3;
   T("routes inconnues : 404, sans session", (await Gr("GET", "regles")).s === 404 && (await Gr("POST", "nimporte", {})).s === 404 && (await Gr("GET", "apercu")).s === 404);
   T("plafonds du cahier des charges", regles.GROUPES_PAR_PROF === 10 && regles.MEMBRES_CLASSE === 40 && regles.MEMBRES_CLUB === 100 && regles.GROUPES_PAR_MEMBRE === 3 && regles.EPREUVES_EN_COURS === 3 && regles.EPREUVE_GARDE === 60 * JOUR && regles.GROUPE_INACTIF === 365 * JOUR);
   const srcCompte = fs.readFileSync(path.join(dossier, "compte", "[[route]].js"), "utf8");
-  T("le serveur du compte passe par les regles des classes (fiche, duels, fiche privee, suppression, export, synchronisation, menage)", /procheDe\(env, cible, demandeur\)/.test(srcCompte) && /procheDe\(env, c\.id, moi\.id\)/.test(srcCompte) && /protege\(env, s\.id\)\) return erreur\("classe", 409\)/.test(srcCompte) && /groupesEffacer\(env, id\)/.test(srcCompte) && /groupesExporter\(env, s\.id\)/.test(srcCompte) && /releveNoter\(env, s\.id, d\.donnees, now\)/.test(srcCompte) && /groupesNettoyer\(env, now\)/.test(srcCompte));
+  T("le serveur du compte passe par les regles des classes (fiche, duels, fiche privee, suppression, export, synchronisation, menage)", /procheDe\(env, cible, demandeur\)/.test(srcCompte) && /procheDe\(env, c\.id, moi\.id\)/.test(srcCompte) && /protege\(env, s\.id\)\) return erreur\("classe", 409\)/.test(srcCompte) && /horsDeSaClasse\(env, s\.id, c\.id\)\) return erreur\("classe", 403\)/.test(srcCompte) && /groupesEffacer\(env, id\)/.test(srcCompte) && /groupesExporter\(env, s\.id\)/.test(srcCompte) && /releveNoter\(env, s\.id, d\.donnees, now\)/.test(srcCompte) && /groupesNettoyer\(env, now\)/.test(srcCompte));
 
-  console.log("\n" + ok + " OK, " + ko + " en echec");
+  console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

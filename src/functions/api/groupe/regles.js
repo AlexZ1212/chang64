@@ -16,7 +16,9 @@
  *   - dans une CLASSE (sorte 1), l'eleve est « protege » : sa fiche privee
  *     s'allume en entrant et reste verrouillee tant qu'il y est ; ses
  *     camarades et son enseignant comptent comme des amis (invitations,
- *     fiche) ; pas d'adversaire au hasard ;
+ *     fiche) ; pas d'adversaire au hasard ; et lui-meme n'invite que ses
+ *     amis deja faits, ses camarades et son enseignant, sans se faire de
+ *     nouvel ami tant qu'il est dans la classe ;
  *   - dans un CLUB (sorte 2), rien d'automatique : ni fiche privee, ni
  *     « comme des amis » ;
  *   - l'enseignant ne voit que des chiffres : le releve ci-dessous.
@@ -60,6 +62,20 @@ export async function lies(env, a, b) {
       "OR (m.compte_id = ?2 AND g.prof = ?1)) LIMIT 1"
     ).bind(a, b).first());
   } catch (e) { return false; }
+}
+
+/* Ce que l'eleve d'une Classe peut faire de lui-meme (choix d'Alexandre du
+   30/11) : tant qu'il y est, il n'envoie duel et invitation a une partie qu'a
+   ses amis deja faits, a ses camarades et a son enseignant. Vrai si « de »
+   est protege et que « a » n'est rien de tout cela : le geste est alors
+   refuse. Ses amis d'avant restent ses amis ; sa liste d'amis, elle, ne
+   grandit pas pendant la classe (serveur du compte, rAmiAjouter), pour que
+   rien ne survive a la classe. Un membre qui n'est dans aucune Classe n'est
+   jamais concerne. */
+export async function horsDeSaClasse(env, de, a) {
+  if (!(await protege(env, de))) return false;
+  try { if (await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(de, a).first()) return false; } catch (e) {}
+  return !(await lies(env, de, a));
 }
 
 /* ---------- Le releve que voit l'enseignant ---------- */

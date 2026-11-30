@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-11-30",
+  "en": [
+   "Classes and clubs",
+   "A teacher or a club leader creates a class in Menu, My classes, and gives pupils a code. They see each pupil’s week and can set a challenge of five puzzles, the same for everyone, with a ranking at the end. A pupil joins in Menu, My account, Join a class. In a class, their profile stays private: only their friends, classmates and teacher can invite them."
+  ],
+  "fr": [
+   "Les classes et les clubs",
+   "Un enseignant ou un responsable de club crée une classe dans Menu, Mes classes, et donne un code à ses élèves. Il voit la semaine de chacun et peut lancer une épreuve de cinq exercices, les mêmes pour tous, avec un classement à la fin. L’élève rejoint dans Menu, Mon compte, Rejoindre une classe. Dans une classe, sa fiche reste privée : seuls ses amis, ses camarades et son enseignant peuvent l’inviter."
+  ],
+  "es": [
+   "Clases y clubes",
+   "Un profesor o un responsable de club crea una clase en Menú, Mis clases, y da un código a sus alumnos. Ve la semana de cada uno y puede proponer una prueba de cinco ejercicios, los mismos para todos, con una clasificación al final. El alumno se une en Menú, Mi cuenta, Unirme a una clase. En una clase, su perfil sigue privado: solo sus amigos, sus compañeros y su profesor pueden invitarlo."
+  ],
+  "pt": [
+   "Turmas e clubes",
+   "Um professor ou responsável por clube cria uma turma em Menu, Minhas turmas, e passa um código aos alunos. Ele vê a semana de cada um e pode lançar uma prova de cinco exercícios, os mesmos para todos, com uma classificação no final. O aluno entra em Menu, Minha conta, Entrar em uma turma. Em uma turma, o perfil dele fica privado: só os amigos, os colegas e o professor podem convidá-lo."
+  ],
+  "de": [
+   "Klassen und Vereine",
+   "Lehrkräfte und Vereinsleitungen legen unter Menü, Meine Klassen eine Klasse an und geben den Schülern einen Code. Sie sehen die Woche jedes Schülers und können einen Wettkampf mit fünf Aufgaben starten, für alle dieselben, mit einer Rangliste am Ende. Schüler treten unter Menü, Mein Konto, Einer Klasse beitreten bei. In einer Klasse bleibt ihr Profil privat: Nur ihre Freunde, Mitschüler und Lehrkraft können sie einladen."
+  ],
+  "ru": [
+   "Классы и клубы",
+   "Учитель или руководитель клуба создаёт класс в разделе Меню, Мои классы, и даёт ученикам код. Он видит неделю каждого и может устроить испытание из пяти задач, одинаковых для всех, с итогами в конце. Ученик вступает через Меню, Мой аккаунт, Вступить в класс. В классе его профиль закрыт: пригласить его могут только друзья, одноклассники и учитель."
+  ],
+  "it": [
+   "Classi e circoli",
+   "Un insegnante o un responsabile di circolo crea una classe da Menu, Le mie classi, e dà un codice agli alunni. Vede la settimana di ognuno e può proporre una sfida di cinque esercizi, gli stessi per tutti, con una classifica alla fine. L’alunno entra da Menu, Il mio account, Entra in una classe. In una classe il suo profilo resta privato: solo i suoi amici, i compagni e l’insegnante possono invitarlo."
+  ],
+  "tr": [
+   "Sınıflar ve kulüpler",
+   "Bir öğretmen ya da kulüp sorumlusu Menü, Sınıflarım bölümünden bir sınıf oluşturur ve öğrencilere bir kod verir. Her öğrencinin haftasını görür ve herkes için aynı beş bulmacadan oluşan, sonunda sıralaması olan bir yarışma açabilir. Öğrenci Menü, Hesabım, Bir sınıfa katıl bölümünden katılır. Sınıftayken profili gizli kalır: onu yalnızca arkadaşları, sınıf arkadaşları ve öğretmeni davet edebilir."
+  ],
+  "pl": [
+   "Klasy i kluby",
+   "Nauczyciel albo prowadzący klub tworzy klasę w Menu, Moje klasy, i daje uczniom kod. Widzi tydzień każdego z nich i może dać wyzwanie z pięciu zadań, takich samych dla wszystkich, z rankingiem na końcu. Uczeń dołącza w Menu, Moje konto, Dołącz do klasy. W klasie jego profil pozostaje prywatny: zaprosić go mogą tylko znajomi, koledzy z klasy i nauczyciel."
+  ],
+  "id": [
+   "Kelas dan klub",
+   "Guru atau pengurus klub membuat kelas di Menu, Kelas-kelasku, lalu memberi murid sebuah kode. Ia melihat minggu setiap murid dan bisa memberi tantangan lima teka-teki yang sama untuk semua, dengan peringkat di akhir. Murid bergabung di Menu, Akun saya, Gabung ke kelas. Di kelas, profilnya tetap pribadi: hanya teman, teman sekelas, dan gurunya yang bisa mengundang."
+  ]
+ },
+ {
   "d": "2026-11-29",
   "en": [
    "Solve and Explore dressed like Play",

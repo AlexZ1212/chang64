@@ -100,7 +100,7 @@ const AIG_ORDRE = {
      coeur voient « accueil ». Tant que ce lot n'est pas venu, compte_lot
      (compte.js) ouvre ces trois vues de la meme facon, sur « Chargement… »,
      et fait venir le lot. */
-  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "compte_lot", "webapp", "defis", "objectif"],
+  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "classes", "compte_lot", "webapp", "defis", "objectif"],
   /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
      abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
      la partie vient d'etre enregistree par cet appel. */
@@ -154,25 +154,31 @@ const AIG_ORDRE = {
   "badges:verifier": ["compte", "badges"],
   /* Tiroir du menu referme (menuFermer, menu.js). Avant le coeur : la fiche
      d'un membre, puis le grand tableau des joueurs. */
-  "menu:fermer": ["compte_fiche", "compte_joueurs"],
+  "menu:fermer": ["compte_fiche", "compte_joueurs", "classes"],
   /* Point du bouton de menu (menuPoint, menu.js) : le coeur le pose pour une
      nouveaute ; compte_duels l'allume aussi pour un defi qui attend. */
-  "menu:point": ["compte_duels"],
+  "menu:point": ["compte_duels", "classes"],
   /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
      compte_lot fait venir les ecrans du compte en fond, compte_duels relit
      les defis entre membres. */
-  "menu:ouvrir": ["compte_duels", "compte_lot"],
+  "menu:ouvrir": ["compte_duels", "compte_lot", "classes"],
   /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
      donnees]). Apres le coeur : pays relit le pays et la fiche privee du
      serveur sur l'ecran « connecte ». */
-  "compte:vue": ["pays"],
+  "compte:vue": ["pays", "classes"],
   /* Fin d'un duel d'exercices cree (duelVueCree, duel.js ; e.args = [ids,
      moi]). Apres le coeur : compte_duels propose de l'envoyer a un membre. */
   "duel:cree": ["compte_duels"],
   /* Fin d'un duel releve (duelVueReponse, duel.js ; e.args = [ids, adv,
      moi]). compte_duels remplace le coeur pour un defi venu d'un membre : la
      reponse part au serveur, pas dans un lien. */
-  "duel:reponse": ["compte_duels"],
+  "duel:reponse": ["classes", "compte_duels"],
+  /* Classes et clubs (2026-11-30, classes_ecrans.js, dans le lot « compte ») :
+     « classes » ouvre ses vues du menu (Mes classes, Ma classe) comme le compte,
+     relit la liste des classes a l ouverture du menu, allume le point pour
+     une epreuve a jouer, ajoute sa rubrique a Mon compte (apres « pays ») et,
+     tout a l exterieur de duel:reponse, remplace la fin d un duel quand ce
+     duel est une epreuve de classe (adv.epreuve). */
   /* --- Liens profonds (2026-11-29) : leurs enveloppes deviennent des points,
      pour les lots suivants de 1C. --- */
   /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien

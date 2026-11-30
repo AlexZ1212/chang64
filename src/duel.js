@@ -108,7 +108,9 @@ function duelBandeau(){
   let r="";for(let i=0;i<DUEL_N;i++)r+=duel.res[i]===undefined?"x":String(duel.res[i]);
   poserHtml($("duelBandeauPoints"),r.split("").map((c,i)=>'<i class="'+(c==="x"?(i===duel.i?"ici":""):"d"+c)+'"></i>').join(""));
   const adv=$("duelBandeauAdv");
-  if(adv)adv.textContent=duel.adv?t("Score to beat: {n}/{total}",{n:duelPremiers(duel.adv.r),total:DUEL_N}):"";
+  /* Epreuve de classe (classes_ecrans.js, 2026-11-30) : pas de score a battre,
+     le classement ne se voit qu a la fin. */
+  if(adv)adv.textContent=duel.adv&&!duel.adv.epreuve?t("Score to beat: {n}/{total}",{n:duelPremiers(duel.adv.r),total:DUEL_N}):duel.adv?t("Class challenge"):"";
 }
 /* Le temps court du chargement de l'exercice a sa fin ou au passage. */
 abonner("exercice:charge","duel",{

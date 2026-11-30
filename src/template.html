@@ -3133,6 +3133,53 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
 .cpd-carte .duel-ligne:last-child{margin-bottom:0}
 .cpd-titre{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--chalk);overflow-wrap:anywhere}
 .cpd-boutons{display:flex;flex-wrap:wrap;gap:8px}
+/* Classes et clubs (2026-11-30, classes_ecrans.js ; maquette design/phase4-ecrans/).
+   Cartes au picto de 56 px comme celles de Jouer, tableau qui defile sur une
+   ligne (colonne des eleves fixe), rien de transparent. */
+#menuMaClassePoint{margin-left:auto}
+.cl-carte{display:flex;align-items:flex-start;gap:12px;width:calc(100% - 16px);margin:0 8px 10px;padding:12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule);color:var(--chalk);font:inherit;text-align:left;cursor:pointer}
+.cl-carte:hover,.cl-carte.cl-choisi{border-color:var(--brass)}
+.cl-carte:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.cl-carte.cl-fixe{cursor:default}
+.cl-carte.cl-fixe:hover{border-color:var(--rule)}
+.cl-carte .picto{flex:none;width:56px;height:56px;border-radius:var(--r)}
+.cl-carte .picto svg{width:40px;height:40px}
+.cl-texte{flex:1;min-width:0}
+.cl-carte b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.cl-carte small{display:block;margin-top:4px;font-size:13px;color:var(--sage)}
+.cl-carte .cl-etat{display:block;margin-top:6px;font-size:13px;color:var(--brass)}
+.cl-ligne,.cl-boutons,.cl-tab,.cl-themes{overflow-x:auto;scrollbar-width:none}
+.cl-ligne::-webkit-scrollbar,.cl-boutons::-webkit-scrollbar,.cl-tab::-webkit-scrollbar,.cl-themes::-webkit-scrollbar{display:none}
+.cl-carte small.cl-ligne{white-space:nowrap}
+.cl-choix{display:grid;gap:0;margin:0 0 6px}
+.cl-gros-code{font-size:24px}
+.cl-boutons{display:flex;gap:8px;margin:0 8px 10px}
+.cl-boutons .btn{flex:1 0 auto}
+.cl-tab{margin:0 8px 12px;border-radius:var(--r);border:1px solid var(--rule);background-color:var(--ink)}
+.cl-tab table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.cl-tab th,.cl-tab td{padding:8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.cl-tab thead th{font-family:inherit;font-size:12px;font-weight:600;color:var(--sage)}
+.cl-tab th[scope=row],.cl-tab thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;background-color:var(--ink);font-family:inherit}
+.cl-tab tr:last-child>*{border-bottom:0}
+.cl-eleve{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;color:var(--chalk);font:inherit;font-weight:500;cursor:pointer}
+.cl-eleve:hover{color:var(--brass)}
+.cl-eleve i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--sage)}
+.cl-eleve i.venu{background-color:var(--brass);border-color:var(--brass)}
+.cl-themes{display:flex;gap:6px;margin:0 8px 14px}
+.cl-themes span{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);font-size:13px;color:var(--chalk);background-color:var(--ink)}
+.cl-fin{margin:0 8px 12px}
+.cl-bulle{margin:0 8px 12px}
+.cl-alerte{color:var(--chalk)}
+.cl-classement{margin:0 8px 12px}
+/* Un pseudo long defile sur sa ligne au lieu d etre coupe. */
+.duel-qui.cl-qui{overflow-x:auto;text-overflow:clip;scrollbar-width:none}
+.duel-qui.cl-qui::-webkit-scrollbar{display:none}
+.cl-code-champ{font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+.cp-prive.cl-verrou:disabled{opacity:1}
+.cl-grand .cl-tab{max-width:980px;margin:14px auto;border:0;background:none}
+.cl-grand .cl-tab table{width:100%;font-size:14.5px}
+.cl-code-geant{margin:12vh 0 18px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(48px,14vw,160px);letter-spacing:.08em;text-align:center;color:var(--chalk)}
+.cl-code-aide{font-size:clamp(14px,2.2vw,22px)}
 .cpd-boutons .btn{flex:1;min-height:44px}
 .cpd-bloquer{display:block;margin:8px auto 0}
 .cpd-attente{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -4822,6 +4869,11 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <button type="button" class="tiroir-lien" id="menuCorrLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><span data-t="Games in progress">Games in progress</span><span class="tiroir-detail" id="menuCorrDetail"></span></button>
         <!-- Defis entre membres (2026-11-17, compte.js) : le nombre a droite = defis a relever + reponses pas encore vues. -->
         <button type="button" class="tiroir-lien" data-vue-defis-membres="1"><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,32H152a8,8,0,0,0-6.34,3.12l-64,83.21L72,108.69a16,16,0,0,0-22.64,0l-12.69,12.7a16,16,0,0,0,0,22.63l20,20-28,28a16,16,0,0,0,0,22.63l12.69,12.68a16,16,0,0,0,22.62,0l28-28,20,20a16,16,0,0,0,22.64,0l12.69-12.7a16,16,0,0,0,0-22.63l-9.64-9.64,83.21-64A8,8,0,0,0,224,104V40A8,8,0,0,0,216,32Zm-8,68.06-81.74,62.88L115.32,152l50.34-50.34a8,8,0,0,0-11.32-11.31L104,140.68,93.07,129.74,155.94,48H208Z"/></svg><span data-t="Member duels">Member duels</span><span class="tiroir-detail" id="menuDefisMembresDetail"></span></button>
+        <!-- Classes et clubs (2026-11-30, phase 4, classes_ecrans.js) : « Ma classe »
+             pour un eleve (le point = une epreuve a jouer), « Mes classes » pour
+             l enseignant. Montrees par le lot du compte, une fois la liste lue. -->
+        <button type="button" class="tiroir-lien" data-vue-ma-classe="1" id="menuMaClasseLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg><span data-t="My class">My class</span><span class="burger-point" id="menuMaClassePoint" hidden></span></button>
+        <button type="button" class="tiroir-lien" data-vue-classes="1" id="menuClassesLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><span data-t="My classes">My classes</span><span class="tiroir-detail" id="menuClassesDetail"></span></button>
         <p class="tiroir-section" data-t="My progress">My progress</p>
         <button type="button" class="tiroir-lien" data-vue-objectif="1"><svg class="obj-anneau tiroir-ico" id="menuObjectifAnneau" viewBox="0 0 36 36" aria-hidden="true"><circle class="obj-fond" cx="18" cy="18" r="15"/><circle class="obj-plein" cx="18" cy="18" r="15" pathLength="100"/><path class="obj-coche" d="M12 18.5l4 4 8-9" pathLength="1"/></svg><span data-t="Daily goal">Daily goal</span><span class="tiroir-detail" id="menuObjectif"></span></button>
         <button type="button" class="tiroir-lien" data-vue-defis="1"><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.32,48.75A8,8,0,0,0,218.76,50c-28,24.22-51.72,12.48-79.21-1.13C111.07,34.76,78.78,18.79,42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,28.49,14.09,60.77,30.06,96.79-1.13a8,8,0,0,0,2.76-6V56A8,8,0,0,0,227.32,48.75ZM216,71.6v40.65c-14,11.06-27,13.22-40,10.88V79.34A60.05,60.05,0,0,0,216,71.6Zm-56,3.76v43c-6.66-2.67-13.43-6-20.45-9.48-8.82-4.37-18-8.91-27.55-12.18v-43c6.66,2.66,13.43,6,20.45,9.48C141.27,67.55,150.46,72.09,160,75.36ZM96,48.91V92.69a60.06,60.06,0,0,0-40,7.75V59.78C70,48.72,83,46.57,96,48.91ZM86.58,152A60.06,60.06,0,0,0,56,160.43V119.78c14-11.06,27-13.22,40-10.88v43.8A65.61,65.61,0,0,0,86.58,152ZM112,156.67v-43c6.66,2.66,13.43,6,20.45,9.48,8.82,4.37,18,8.9,27.55,12.17v43c-6.66-2.67-13.43-6-20.45-9.48C130.73,164.47,121.54,159.94,112,156.67Zm64,26.45v-43.8a65.61,65.61,0,0,0,9.42.72A60.11,60.11,0,0,0,216,131.57v40.68C202,183.31,189,185.46,176,183.12Z"/></svg><span data-t="Weekly challenges">Weekly challenges</span><span class="tiroir-detail" id="menuDefis"></span></button>
@@ -4887,6 +4939,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <div class="tiroir-vue" id="menuCompteVue" hidden></div>
       <div class="tiroir-vue" id="menuJoueursVue" hidden></div>
       <div class="tiroir-vue" id="menuDefisMembresVue" hidden></div>
+      <div class="tiroir-vue" id="menuClassesVue" hidden></div>
       <div class="tiroir-vue" id="menuLanguesVue" hidden><!--__LANGSWITCH__--></div>
     </aside>
   </div>

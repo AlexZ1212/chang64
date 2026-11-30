@@ -21,7 +21,7 @@ const LOTS = [
      joueurs, Mes amis, fiche d'un membre, duels entre membres, presentation
      du compte, enquete. Le socle du compte (session, synchronisation) reste
      dans compte.js, au demarrage ; voir son en-tete « Les ecrans du compte ». */
-  ["compte", ["compte_ecrans.js"]]
+  ["compte", ["compte_ecrans.js", "classes_ecrans.js"]]
 ];
 const PREFIXE = "/prog/lot-";
 /* Ce que la construction ajoute a la fin d'un lot. */

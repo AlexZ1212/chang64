@@ -68,7 +68,7 @@
    duels, fiche privee, suppression, export, synchronisation) sont tenues
    dans un fichier a part, lu aussi par le serveur des classes et par celui
    des parties. */
-import { protege, lies, groupesEffacer, groupesNettoyer, groupesExporter, releveNoter } from "../groupe/regles.js";
+import { protege, lies, horsDeSaClasse, groupesEffacer, groupesNettoyer, groupesExporter, releveNoter } from "../groupe/regles.js";
 
 const COOKIE = "__Secure-c64";
 const JOUR = 864e5;
@@ -1007,6 +1007,10 @@ async function rDefiEnvoyer(s, d, env, now) {
   if (c.id === s.id) return erreur("soi", 400);
   /* Fiche privee : seuls ses amis l'invitent ; pour les autres, un pseudo inconnu. */
   if (await fermeA(env, c.id, s.id)) return erreur("membre", 404);
+  /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : il n'envoie un duel
+     qu'a ses amis deja faits, a ses camarades et a son enseignant. Apres le
+     controle de la fiche privee : une fiche fermee reste « pseudo inconnu ». */
+  if (await horsDeSaClasse(env, s.id, c.id)) return erreur("classe", 403);
   /* Les trois plafonds et l'insertion en une seule instruction : des envois
      simultanes ne passent pas entre les mailles. */
   const r = await env.DB.prepare(
@@ -1181,6 +1185,11 @@ async function rAmiAjouter(s, d, env, now) {
   if (!c) return erreur("inconnu", 404);
   if (c.id === s.id) return erreur("soi", 400);
   if (await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(s.id, c.id).first()) return json({ ok: true, pseudo: c.pseudo, etat: "amis" }, 201);
+  /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : tant qu'il y est, sa
+     liste d'amis ne grandit pas. Ni vers un inconnu, ni vers un camarade ou
+     l'enseignant : le lien de classe suffit, et rien ne doit lui survivre.
+     Meme reponse pour tout le monde (elle ne dit rien de l'autre membre). */
+  if (await protege(env, s.id)) return erreur("classe", 403);
   let table = true, recue = null;
   try { recue = await env.DB.prepare("SELECT 1 AS x FROM demandes_amis WHERE de = ?1 AND a = ?2").bind(c.id, s.id).first(); } catch (e) { table = false; }
   /* L'autre m'a deja demande, ou m'avait ajoute avant les demandes : on est amis. */
@@ -1202,6 +1211,9 @@ async function rAmiAjouter(s, d, env, now) {
 async function rAmiAccepter(s, d, env, now) {
   const c = await compteParPseudo(env, d.pseudo);
   if (!c) return erreur("inconnu", 404);
+  /* Eleve d'une Classe : une demande recue avant d'y entrer attend qu'il en
+     sorte (il peut toujours la refuser). */
+  if (await protege(env, s.id)) return erreur("classe", 403);
   let recue = null;
   try { recue = await env.DB.prepare("SELECT 1 AS x FROM demandes_amis WHERE de = ?1 AND a = ?2").bind(c.id, s.id).first(); } catch (e) {}
   if (!recue) return erreur("inconnu", 404);

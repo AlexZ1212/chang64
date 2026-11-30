@@ -1215,7 +1215,8 @@ export class Partie {
     const p = this.p, c = this.trait();
     /* En tournoi, celui qui ne joue pas son premier coup a temps perd (les
        points vont a l'adversaire ; l'Elo ne bouge pas, voir finir). */
-    if (p.phase === "debut") this.finir(p.ar ? (c === "b" ? "0-1" : "1-0") : "", p.ar ? "absence" : "annulee", now);
+    if (p.phase === "debut" && p.ar) this.finir(c === "b" ? "0-1" : "1-0", "absence", now);
+    else if (p.phase === "debut") this.finir("", "annulee", now);
     else {
       p.t[c] = 0;
       /* Un roi seul ne peut pas mater : nulle, comme a la pendule d'un club. */

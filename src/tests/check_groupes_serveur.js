@@ -403,6 +403,30 @@ const JOUR = 864e5, MIN = 60e3;
     });
     T("chaque vrai theme rate arrive dans le releve", perdus.length === 0, perdus.join());
     T("ce qui n'est pas un theme reste ecarte : texte long, nombre, objet, chaine vide", ["Bonjour, appelle-moi au 06 12 34 56 78", 42, { a: 1 }, "", "   ", "!!!", "x".repeat(61)].every(th => JSON.parse(regles.releveCalculer({ progress: { mistakeQueue: [{ id: "p1", theme: th, ts: Date.now() }] } }, Date.now())).t.length === 0));
+
+    /* Listes fermees (regle d'Alexandre : jamais de texte libre entre membres).
+       Le releve ne garde que les themes et les chapitres connus du serveur ;
+       ces deux listes doivent suivre le site, sinon ce test echoue. */
+    const manquants = vrais.filter(th => !regles.THEMES_CONNUS.includes(th)), disparus = regles.THEMES_CONNUS.filter(th => !vrais.includes(th));
+    T("THEMES_CONNUS (regles.js) = les themes de data/theme-levels.json, ni plus ni moins", vrais.length > 0 && manquants.length === 0 && disparus.length === 0, "a ajouter dans regles.js : [" + manquants.join(", ") + "] ; a retirer : [" + disparus.join(", ") + "]");
+    const plan = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "chemin", "plan.json"), "utf8")).chapitres;
+    T("CHAPITRES_CONNUS (regles.js) = les chapitres de chemin/plan.json, dans le meme ordre", Array.isArray(plan) && plan.length > 0 && JSON.stringify(plan) === JSON.stringify(regles.CHAPITRES_CONNUS), "plan : " + JSON.stringify(plan) + " ; regles.js : " + JSON.stringify(regles.CHAPITRES_CONNUS));
+    const glisse = JSON.parse(regles.releveCalculer({
+      progress: { mistakeQueue: ["je-suis-paul", "appelle-0612345678", "paul", "pin-code-1234", "Pin"].map((th, i) => ({ id: "p" + i, theme: th, ts: Date.now() })) },
+      chemin: { v: 2, c: { "je-suis-paul": { f: [0] }, "rdv-17h-parc": { f: [0, 1] }, paul: { f: [0] }, regles: { f: [0] } }, o: ["appelle-moi", "paul", "mats"] },
+      debut: { f: [0] }
+    }, Date.now()));
+    T("un texte court glisse a la place d'un theme (« je-suis-paul », « appelle-0612345678 ») est ecarte ; le vrai theme reste", JSON.stringify(glisse.t) === '[["pin",1]]', JSON.stringify(glisse.t));
+    T("pareil a la place d'un chapitre, commence ou ouvert d'office", JSON.stringify(glisse.a) === '[["debut",1,0],["regles",1,0]]' && JSON.stringify(glisse.o) === '["mats"]', JSON.stringify(glisse));
+    T("le releve ne contient alors aucun mot de l'eleve", !/paul|appelle|rdv|parc|0612|1234/.test(JSON.stringify(glisse)));
+    /* Meme une ligne gardee qui aurait ete abimee ne sort pas telle quelle. */
+    const abime = JSON.stringify({ s: "bonjour madame", a: [["je-suis-paul", 1, 0], ["regles", 2, 0], "paul", ["mats", "trois", -5]], o: ["appelle-moi", "mats", 7], p: [3, "deux", 1, 1e9], t: [["je-suis-paul", 3], ["pin", 1], ["knight-fork", "beaucoup"], "paul"] });
+    const relu = regles.releveLire(abime);
+    T("releveLire : seuls les noms connus et des nombres bornes ressortent", JSON.stringify(relu) === JSON.stringify({ s: "", a: [["regles", 2, 0], ["mats", 0, 0]], o: ["mats"], p: [3, 0, 1, 99], t: [["pin", 1], ["knight-fork", 0]] }), JSON.stringify(relu));
+    env.DB.brut.prepare("UPDATE groupes_membres SET releve = ? WHERE compte_id = ?").run(abime, idDe("Pingouin_7"));
+    r = await Gr("GET", "tableau?g=" + classe, undefined, kProf);
+    T("...et le tableau de l'enseignant ne montre aucun mot glisse", r.s === 200 && !/paul|appelle|bonjour|madame|trois|beaucoup/.test(r.texte) && JSON.stringify(ligne("Pingouin_7").a) === '[["regles",2,0],["mats",0,0]]' && JSON.stringify(r.j.themes) === '["pin","knight-fork","mate-in-one"]', r.texte);
+    env.DB.brut.prepare("UPDATE groupes_membres SET releve = '' WHERE compte_id = ?").run(idDe("Pingouin_7"));
   }
   /* Pas venu depuis 9 jours. */
   env.DB.brut.prepare("UPDATE comptes SET vu = ? WHERE pseudo = 'Pingouin_7'").run(Date.now() - 9 * JOUR - 3600e3);

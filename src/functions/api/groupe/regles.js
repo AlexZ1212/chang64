@@ -90,16 +90,27 @@ export async function horsDeSaClasse(env, de, a) {
           « Tes parties » (ordinateur, direct, correspondance ; 30 au plus) ;
        t: [[theme, exercices rates], ...] themes des exercices rates dans les
           30 derniers jours et pas encore reussis depuis, 8 au plus }
-   Aucun texte libre : des nombres, et des identifiants de chapitre ou de
-   theme reduits a des lettres minuscules, chiffres, tirets (24 signes au
-   plus). L'ecran de l'enseignant ne doit afficher que les identifiants qu'il
-   connait (son propre plan des chapitres, sa propre liste de themes).
+   AUCUN TEXTE LIBRE (regle d'Alexandre : jamais de texte libre entre
+   membres). Le releve ne porte que des nombres et des identifiants pris dans
+   deux listes fermees, tenues ici : les chapitres d'Apprendre et les themes
+   d'exercices du site. Tout autre nom envoye par le navigateur de l'eleve
+   est ecarte : le releve ne peut pas transporter un texte d'eleve jusqu'a
+   l'enseignant, meme court, meme ecrit avec des tirets. L'ecran filtre aussi,
+   mais la regle ne repose pas sur lui.
    Les themes du site sont des noms anglais avec des espaces (« Mate in one »,
    « Back-rank mate », « Knight fork »...) : themeCle les ramene a un
    identifiant (« mate-in-one », « back-rank-mate », « knight-fork »), que
-   l'ecran compare a ses propres themes passes par la meme fonction. */
-const IDENT = /^[a-z][a-z0-9_-]{0,23}$/;
+   l'ecran compare a ses propres themes passes par la meme fonction.
+
+   LES DEUX LISTES SUIVENT LE SITE. tests/check_groupes_serveur.js les compare
+   au plan des chapitres (chemin/plan.json) et aux themes de la banque
+   (data/theme-levels.json), et echoue si un nom manque ou n'existe plus :
+   ajouter un chapitre ou un theme au site demande de l'ajouter ici, sinon le
+   tableau de l'enseignant ne le montrerait pas. */
+export const CHAPITRES_CONNUS = ["debut", "regles", "securite", "mats", "menaces", "clouer", "ouverture", "finales", "mat2"];
+export const THEMES_CONNUS = ["Mate in one", "Double attack", "Skewer", "Winning move", "Knight fork", "Back-rank mate", "Mate in two", "Winning capture", "Deflection", "Quiet move", "Pin", "Pawn fork", "Mate in three"];
 export const themeCle = t => (typeof t === "string" && t.length <= 60 ? t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "");
+const CHAPITRES = new Set(CHAPITRES_CONNUS), THEMES = new Set(THEMES_CONNUS.map(themeCle));
 const RELEVE_CHAPITRES = 40, RELEVE_THEMES = 8, RELEVE_ERREURS_JOURS = 30;
 const objet = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
 const liste = x => (Array.isArray(x) ? x : []);
@@ -117,11 +128,11 @@ export function releveCalculer(donnees, now) {
   if (Array.isArray(objet(d.debut).f)) a.push(["debut", etapes(d.debut.f), 0]);
   for (const id of Object.keys(c)) {
     if (a.length >= RELEVE_CHAPITRES) break;
-    if (!IDENT.test(id) || id === "debut") continue;
+    if (!CHAPITRES.has(id) || id === "debut") continue;
     const s = objet(c[id]);
     a.push([id, etapes(s.f), Number.isInteger(s.b) && s.b > 0 ? Math.min(9, s.b) : 0]);
   }
-  const o = Array.from(new Set(liste(chemin.o).filter(x => typeof x === "string" && IDENT.test(x)))).slice(0, RELEVE_CHAPITRES);
+  const o = Array.from(new Set(liste(chemin.o).filter(x => typeof x === "string" && CHAPITRES.has(x)))).slice(0, RELEVE_CHAPITRES);
   /* Parties de la semaine. */
   const p = [0, 0, 0, 0];
   for (const g of liste(d.games).slice(0, 60)) {
@@ -134,18 +145,30 @@ export function releveCalculer(donnees, now) {
   for (const m of liste(objet(d.progress).mistakeQueue).slice(-300)) {
     if (!m || typeof m !== "object" || typeof m.theme !== "string") continue;
     const th = themeCle(m.theme);
-    if (!IDENT.test(th) || !Number.isFinite(m.ts) || m.ts < depuis || m.ts > now + JOUR) continue;
+    if (!THEMES.has(th) || !Number.isFinite(m.ts) || m.ts < depuis || m.ts > now + JOUR) continue;
     vus.set(th, (vus.get(th) || 0) + 1);
   }
   const t = Array.from(vus).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, RELEVE_THEMES).map(x => [x[0], Math.min(99, x[1])]);
   return JSON.stringify({ s: sem, a, o, p, t });
 }
-/* Relit un releve garde ; null s'il est vide ou illisible. */
+/* Relit un releve garde ; null s'il est vide ou illisible. Il repasse par les
+   memes listes fermees et les memes bornes qu'a l'ecriture : ce qui sort vers
+   l'enseignant (tableau) ou vers le membre (export) ne contient que des
+   nombres et des noms connus, meme si la ligne gardee avait ete abimee, ou
+   ecrite avant qu'un chapitre ou un theme ne quitte le site. */
 export function releveLire(texte) {
   if (typeof texte !== "string" || !texte) return null;
+  const nb = (v, max) => (Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : 0);
   try {
     const r = JSON.parse(texte);
-    return r && typeof r === "object" && !Array.isArray(r) && typeof r.s === "string" && Array.isArray(r.a) && Array.isArray(r.o) && Array.isArray(r.p) && Array.isArray(r.t) ? r : null;
+    if (!(r && typeof r === "object" && !Array.isArray(r) && typeof r.s === "string" && Array.isArray(r.a) && Array.isArray(r.o) && Array.isArray(r.p) && Array.isArray(r.t))) return null;
+    return {
+      s: /^\d{4}-\d{2}-\d{2}$/.test(r.s) ? r.s : "",
+      a: r.a.filter(x => Array.isArray(x) && CHAPITRES.has(x[0])).slice(0, RELEVE_CHAPITRES).map(x => [x[0], nb(x[1], 99), nb(x[2], 9)]),
+      o: r.o.filter(x => CHAPITRES.has(x)).slice(0, RELEVE_CHAPITRES),
+      p: [0, 1, 2, 3].map(i => nb(r.p[i], 99)),
+      t: r.t.filter(x => Array.isArray(x) && THEMES.has(x[0])).slice(0, RELEVE_THEMES).map(x => [x[0], nb(x[1], 99)])
+    };
   } catch (e) { return null; }
 }
 /* Apres une synchronisation reussie : le releve du membre est refait, dans

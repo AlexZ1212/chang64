@@ -69,6 +69,9 @@
  */
 import moteur from "../engine.js";
 import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
+/* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
+   regles que le serveur du compte, lues dans le meme fichier. */
+import { protege, lies } from "../functions/api/groupe/regles.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -166,13 +169,17 @@ async function sessionLire(request, env, now) {
 /* Vrai si l'un des deux a bloque l'autre. Sans la table, personne n'est bloque. */
 /* Fiche privee (2026-11-24, colonne comptes.prive) : vrai si la cible a une
    fiche privee et ne compte pas le demandeur parmi ses amis. Une base sans la
-   colonne : personne n'est prive. */
+   colonne : personne n'est prive.
+   Classes (2026-11-30, choix d'Alexandre) : les camarades et l'enseignant
+   d'un eleve comptent comme ses amis (regles.js, lies) ; un Club ne relie
+   personne. */
 async function fermePourInconnus(env, cible, demandeur) {
   try {
     const l = await env.DB.prepare("SELECT prive FROM comptes WHERE id = ?1").bind(cible).first();
     if (!l || l.prive !== 1) return false;
   } catch (e) { return false; }
-  return !(await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(cible, demandeur).first());
+  if (await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(cible, demandeur).first()) return false;
+  return !(await lies(env, cible, demandeur));
 }
 async function bloques(env, a, b) {
   try {
@@ -376,6 +383,11 @@ async function repondre(request, env, ctx) {
     if (!memeOrigine(request)) return erreur("origine", 403);
     const s = await sessionLire(request, env, now);
     if (!s) return erreur("session", 401);
+    /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : pas d'adversaire
+       au hasard, en direct comme par correspondance. Refuse ici, par le
+       serveur, avant la salle d'attente et avant toute ecriture ; en sortir
+       (chercher-fin) reste permis. */
+    if (route === "chercher" && await protege(env, s.id)) return erreur("protege", 403);
     const salle = objet("salle-attente");
     if (route === "chercher-fin") {
       await salle.fetch("https://partie/salle-fin", { method: "POST", body: JSON.stringify({ j: s.id }) });
@@ -393,7 +405,7 @@ async function repondre(request, env, ctx) {
          a pas, j'ouvre la mienne (une seule par cadence). */
       try {
         const ouvertes = (await env.DB.prepare(
-          "SELECT x.partie AS id FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 " +
+          "SELECT x.partie AS id, x.b + x.n AS de FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 " +
           "AND NOT EXISTS (SELECT 1 FROM blocages k WHERE (k.compte_id = ?2 AND k.bloque_id IN (x.b, x.n)) OR (k.bloque_id = ?2 AND k.compte_id IN (x.b, x.n))) " +
           "ORDER BY ABS(x.note - ?4), x.cree LIMIT 3"
         ).bind(d.cad, s.id, now, note).all()).results || [];
@@ -401,6 +413,10 @@ async function repondre(request, env, ctx) {
         /* Ma propre recherche ne compte pas deux fois : en rejoindre une autre la remplace. */
         if (await corrCompte(env, s.id) - (mienne ? 1 : 0) >= CORR_MAX) return erreur("plein", 429);
         for (const x of ouvertes) {
+          /* Une recherche ouverte par un membre devenu eleve d'une Classe
+             depuis : personne ne la rejoint (une seule place est prise dans
+             une recherche, « de » est donc le compte de celui qui l'a ouverte). */
+          if (await protege(env, x.de)) continue;
           const r = await objet(x.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) });
           if (r.status !== 204) continue;
           if (mienne) { try { await objet(mienne.id).fetch("https://partie/retrait?j=" + s.id); } catch (e) {} }
@@ -417,11 +433,11 @@ async function repondre(request, env, ctx) {
            recherche sans se voir : celui dont la ligne est arrivee en second
            rejoint l'autre et retire la sienne. */
         const avant = await env.DB.prepare(
-          "SELECT x.partie AS id FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 AND x.rowid < (SELECT rowid FROM correspondances WHERE partie = ?4) " +
+          "SELECT x.partie AS id, x.b + x.n AS de FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 AND x.rowid < (SELECT rowid FROM correspondances WHERE partie = ?4) " +
           "AND NOT EXISTS (SELECT 1 FROM blocages k WHERE (k.compte_id = ?2 AND k.bloque_id IN (x.b, x.n)) OR (k.bloque_id = ?2 AND k.compte_id IN (x.b, x.n))) " +
           "ORDER BY x.rowid LIMIT 1"
         ).bind(d.cad, s.id, now, id).first();
-        if (avant && (await objet(avant.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) })).status === 204) {
+        if (avant && !(await protege(env, avant.de)) && (await objet(avant.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) })).status === 204) {
           try { await objet(id).fetch("https://partie/retrait?j=" + s.id); } catch (e) {}
           return json({ id: avant.id, attente: false });
         }

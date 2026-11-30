@@ -337,7 +337,7 @@ const JOUR = 864e5, MIN = 60e3;
     return C("PUT", "synchro", { version: v, donnees }, k);
   };
   r = await synchro(kTigre, {
-    progress: { solved: 92, rating: 910, days: 6, badges: ["a"], mistakeQueue: erreurs("fork", "fork", "pin").concat([{ id: "p9", theme: "Bonjour, appelle-moi au 06 12 34 56 78", ts: maintenant }, { id: "p8", theme: "skewer", ts: maintenant - 45 * JOUR }]) },
+    progress: { solved: 92, rating: 910, days: 6, badges: ["a"], mistakeQueue: erreurs("Knight fork", "Knight fork", "Pin").concat([{ id: "p9", theme: "Bonjour, appelle-moi au 06 12 34 56 78", ts: maintenant }, { id: "p8", theme: "Skewer", ts: maintenant - 45 * JOUR }]) },
     chemin: { v: 2, c: { regles: { e: 3, x: 0, f: [0, 1, 2, 3] }, securite: { e: 1, x: 2, f: [0], b: 2 }, "mon nom est Paul": { e: 0, x: 0, f: [0] } }, o: ["mats", "ecole Jules Ferry"], p: { t: 1, n: 3 } },
     debut: { e: 5, x: 0, f: [0, 1, 2, 3, 4] },
     games: [
@@ -354,7 +354,7 @@ const JOUR = 864e5, MIN = 60e3;
   let releve = JSON.parse(un("SELECT releve FROM groupes_membres WHERE compte_id = ? AND groupe_id = ?", idDe("Tigre_vert"), classe).releve);
   T("le releve : semaine, Apprendre, parties de la semaine, themes rates", releve.s === E.lundi(Date.now())
     && JSON.stringify(releve.a) === JSON.stringify([["debut", 5, 0], ["regles", 4, 0], ["securite", 1, 2]]) && JSON.stringify(releve.o) === '["mats"]'
-    && JSON.stringify(releve.p) === "[4,2,1,1]" && JSON.stringify(releve.t) === '[["fork",2],["pin",1]]', JSON.stringify(releve));
+    && JSON.stringify(releve.p) === "[4,2,1,1]" && JSON.stringify(releve.t) === '[["knight-fork",2],["pin",1]]', JSON.stringify(releve));
   const texteReleve = JSON.stringify(releve);
   T("aucun texte libre n'y passe (theme ou chapitre farfelu ecarte)", !/Bonjour|06 12|Paul|Jules/.test(texteReleve));
   T("ni coups, ni adversaires, ni preferences", !/e2e4|d2d4|Mechant|Autre_Adv|wifi|secret/.test(texteReleve));
@@ -362,9 +362,9 @@ const JOUR = 864e5, MIN = 60e3;
   const avantEcritures = un("SELECT total_changes() AS n").n;
   await regles.releveNoter(env, idDe("Tigre_vert"), JSON.parse(un("SELECT donnees FROM comptes WHERE pseudo = 'Tigre_vert'").donnees), Date.now());
   T("un releve inchange n'est pas reecrit", un("SELECT total_changes() AS n").n === avantEcritures);
-  await regles.releveNoter(env, idDe("Zoe_inconnue"), { progress: { mistakeQueue: erreurs("fork") } }, Date.now());
+  await regles.releveNoter(env, idDe("Zoe_inconnue"), { progress: { mistakeQueue: erreurs("Knight fork") } }, Date.now());
   T("un membre sans classe : aucune ecriture", un("SELECT total_changes() AS n").n === avantEcritures);
-  await synchro(kLune, { progress: { solved: 31, rating: 845, days: 3, mistakeQueue: erreurs("pin", "fork") }, games: [{ t: maintenant, k: "o", r: "win" }, { t: maintenant, k: "o", r: "win" }] });
+  await synchro(kLune, { progress: { solved: 31, rating: 845, days: 3, mistakeQueue: erreurs("Pin", "Knight fork") }, games: [{ t: maintenant, k: "o", r: "win" }, { t: maintenant, k: "o", r: "win" }] });
 
   r = await Gr("GET", "tableau?g=" + classe, undefined, kProf);
   T("tableau de l'enseignant : 200, role « prof », code et reglages", r.s === 200 && r.j.role === "prof" && r.j.code === codeClasse && r.j.sorte === 1 && r.j.ouvert === 1 && r.j.max === 40 && r.j.semaine === E.lundi(Date.now()) && r.j.membres.length === 5, r.texte);
@@ -382,9 +382,28 @@ const JOUR = 864e5, MIN = 60e3;
   T("cles d'une ligne : rien d'autre que prevu", Object.keys(t).sort().join() === "a,depuis,j,jours,n,o,p,pa,s,venu");
   T("le tableau ne porte ni progression, ni code de compte, ni coups, ni adversaires, ni amis", !/pin_hash|secours|donnees|mistakeQueue|e2e4|Mechant|wifi|amis|releve/.test(r.texte));
   T("themes de la classe : rien tant que moins de 3 eleves ont des erreurs", Array.isArray(r.j.themes) && r.j.themes.length === 0);
-  await synchro(kFou, { progress: { solved: 12, rating: 780, days: 1, mistakeQueue: erreurs("pin", "mateIn1") } });
+  await synchro(kFou, { progress: { solved: 12, rating: 780, days: 1, mistakeQueue: erreurs("Pin", "Mate in one") } });
   r = await Gr("GET", "tableau?g=" + classe, undefined, kProf);
-  T("a 3 eleves avec des erreurs : les themes les plus rates, sans nom ni chiffre par eleve", JSON.stringify(r.j.themes) === '["pin","fork","matein1"]', JSON.stringify(r.j.themes));
+  T("a 3 eleves avec des erreurs : les themes les plus rates, sans nom ni chiffre par eleve", JSON.stringify(r.j.themes) === '["pin","knight-fork","mate-in-one"]', JSON.stringify(r.j.themes));
+  /* Les vrais themes du site (data/theme-levels.json) : des noms anglais avec
+     des espaces. Chacun doit arriver jusqu'au tableau (defaut du 30/11 : seuls
+     Pin, Skewer et Deflection passaient, la ligne restait presque vide). */
+  {
+    const fichiers = [path.join(__dirname, "..", "site", "data", "theme-levels.json"), path.join(__dirname, "..", "..", "chang64-site", "data", "theme-levels.json")];
+    const fichier = fichiers.find(x => fs.existsSync(x));
+    const vrais = fichier ? Object.keys(JSON.parse(fs.readFileSync(fichier, "utf8"))) : [];
+    T("la liste des vrais themes du site est lue (au moins 10)", vrais.length >= 10 && vrais.includes("Mate in one") && vrais.includes("Back-rank mate"), String(fichier) + " : " + vrais.length);
+    const cles = vrais.map(regles.themeCle);
+    T("chaque vrai theme devient un identifiant de moins de 24 signes", cles.every(c => /^[a-z][a-z0-9-]{0,22}$/.test(c)), cles.join());
+    T("deux themes ne donnent jamais le meme identifiant", new Set(cles).size === vrais.length);
+    T("exemples : « Mate in one » -> mate-in-one, « Back-rank mate » -> back-rank-mate", regles.themeCle("Mate in one") === "mate-in-one" && regles.themeCle("Back-rank mate") === "back-rank-mate" && regles.themeCle("Pin") === "pin");
+    const perdus = vrais.filter(th => {
+      const t = JSON.parse(regles.releveCalculer({ progress: { mistakeQueue: [{ id: "p1", theme: th, ts: Date.now() }] } }, Date.now())).t;
+      return !(t.length === 1 && t[0][0] === regles.themeCle(th) && t[0][1] === 1);
+    });
+    T("chaque vrai theme rate arrive dans le releve", perdus.length === 0, perdus.join());
+    T("ce qui n'est pas un theme reste ecarte : texte long, nombre, objet, chaine vide", ["Bonjour, appelle-moi au 06 12 34 56 78", 42, { a: 1 }, "", "   ", "!!!", "x".repeat(61)].every(th => JSON.parse(regles.releveCalculer({ progress: { mistakeQueue: [{ id: "p1", theme: th, ts: Date.now() }] } }, Date.now())).t.length === 0));
+  }
   /* Pas venu depuis 9 jours. */
   env.DB.brut.prepare("UPDATE comptes SET vu = ? WHERE pseudo = 'Pingouin_7'").run(Date.now() - 9 * JOUR - 3600e3);
   r = await Gr("GET", "tableau?g=" + classe, undefined, kProf);

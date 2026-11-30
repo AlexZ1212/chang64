@@ -69,6 +69,9 @@
  */
 import moteur from "../engine.js";
 import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
+/* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
+   regles que le serveur du compte, lues dans le meme fichier. */
+import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -166,13 +169,17 @@ async function sessionLire(request, env, now) {
 /* Vrai si l'un des deux a bloque l'autre. Sans la table, personne n'est bloque. */
 /* Fiche privee (2026-11-24, colonne comptes.prive) : vrai si la cible a une
    fiche privee et ne compte pas le demandeur parmi ses amis. Une base sans la
-   colonne : personne n'est prive. */
+   colonne : personne n'est prive.
+   Classes (2026-11-30, choix d'Alexandre) : les camarades et l'enseignant
+   d'un eleve comptent comme ses amis (regles.js, lies) ; un Club ne relie
+   personne. */
 async function fermePourInconnus(env, cible, demandeur) {
   try {
     const l = await env.DB.prepare("SELECT prive FROM comptes WHERE id = ?1").bind(cible).first();
     if (!l || l.prive !== 1) return false;
   } catch (e) { return false; }
-  return !(await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(cible, demandeur).first());
+  if (await env.DB.prepare("SELECT 1 AS x FROM amis WHERE compte_id = ?1 AND ami_id = ?2").bind(cible, demandeur).first()) return false;
+  return !(await lies(env, cible, demandeur));
 }
 async function bloques(env, a, b) {
   try {
@@ -231,7 +238,7 @@ async function corrListe(env, moi, now, objet) {
     } catch (e) {}
   }
   if (reveils) { try { l = await lire(); } catch (e) {} }
-  let bloques = null;
+  let bloques = null, eleve = null;
   const out = [];
   for (const x of l) {
     const assis = x.b === moi || x.n === moi, coul = x.b === moi ? "b" : x.n === moi ? "n" : x.b ? "n" : "b";
@@ -244,6 +251,9 @@ async function corrListe(env, moi, now, objet) {
         catch (e) { bloques = []; }
       }
       if (bloques.includes(x.b || x.n)) continue;
+      /* Eleve d'une Classe : pas celle d'un inconnu non plus (elle attend qu'il sorte de la classe). */
+      if (eleve === null) eleve = await protege(env, moi);
+      if (eleve && await horsDeSaClasse(env, moi, x.b || x.n)) continue;
       o.s = "invite"; o.adv = x.pb || x.pn || null;
     } else if (x.etat === 0) {
       if (x.ech <= now) continue;
@@ -312,6 +322,10 @@ async function repondre(request, env, ctx) {
       /* Fiche privee (2026-11-24) : seuls ses amis l'invitent ; pour les
          autres, il repond comme un pseudo inconnu. */
       if (await fermePourInconnus(env, adv.id, s.id)) return erreur("adversaire", 404);
+      /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : il n'invite que
+         ses amis deja faits, ses camarades et son enseignant. Apres le
+         controle de la fiche privee, qui reste « pseudo inconnu ». */
+      if (await horsDeSaClasse(env, s.id, adv.id)) return erreur("classe", 403);
     }
     /* Le compteur du membre vit dans un objet a son nom ("membre-12"), qui ne
        peut pas se confondre avec une partie (12 signes sans tiret). */
@@ -376,6 +390,11 @@ async function repondre(request, env, ctx) {
     if (!memeOrigine(request)) return erreur("origine", 403);
     const s = await sessionLire(request, env, now);
     if (!s) return erreur("session", 401);
+    /* Eleve d'une Classe (2026-11-30, choix d'Alexandre) : pas d'adversaire
+       au hasard, en direct comme par correspondance. Refuse ici, par le
+       serveur, avant la salle d'attente et avant toute ecriture ; en sortir
+       (chercher-fin) reste permis. */
+    if (route === "chercher" && await protege(env, s.id)) return erreur("protege", 403);
     const salle = objet("salle-attente");
     if (route === "chercher-fin") {
       await salle.fetch("https://partie/salle-fin", { method: "POST", body: JSON.stringify({ j: s.id }) });
@@ -393,7 +412,7 @@ async function repondre(request, env, ctx) {
          a pas, j'ouvre la mienne (une seule par cadence). */
       try {
         const ouvertes = (await env.DB.prepare(
-          "SELECT x.partie AS id FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 " +
+          "SELECT x.partie AS id, x.b + x.n AS de FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 " +
           "AND NOT EXISTS (SELECT 1 FROM blocages k WHERE (k.compte_id = ?2 AND k.bloque_id IN (x.b, x.n)) OR (k.bloque_id = ?2 AND k.compte_id IN (x.b, x.n))) " +
           "ORDER BY ABS(x.note - ?4), x.cree LIMIT 3"
         ).bind(d.cad, s.id, now, note).all()).results || [];
@@ -401,6 +420,10 @@ async function repondre(request, env, ctx) {
         /* Ma propre recherche ne compte pas deux fois : en rejoindre une autre la remplace. */
         if (await corrCompte(env, s.id) - (mienne ? 1 : 0) >= CORR_MAX) return erreur("plein", 429);
         for (const x of ouvertes) {
+          /* Une recherche ouverte par un membre devenu eleve d'une Classe
+             depuis : personne ne la rejoint (une seule place est prise dans
+             une recherche, « de » est donc le compte de celui qui l'a ouverte). */
+          if (await protege(env, x.de)) continue;
           const r = await objet(x.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) });
           if (r.status !== 204) continue;
           if (mienne) { try { await objet(mienne.id).fetch("https://partie/retrait?j=" + s.id); } catch (e) {} }
@@ -417,11 +440,11 @@ async function repondre(request, env, ctx) {
            recherche sans se voir : celui dont la ligne est arrivee en second
            rejoint l'autre et retire la sienne. */
         const avant = await env.DB.prepare(
-          "SELECT x.partie AS id FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 AND x.rowid < (SELECT rowid FROM correspondances WHERE partie = ?4) " +
+          "SELECT x.partie AS id, x.b + x.n AS de FROM correspondances x WHERE x.etat = 0 AND x.pour = 0 AND x.cad = ?1 AND x.b <> ?2 AND x.n <> ?2 AND x.echeance > ?3 AND x.rowid < (SELECT rowid FROM correspondances WHERE partie = ?4) " +
           "AND NOT EXISTS (SELECT 1 FROM blocages k WHERE (k.compte_id = ?2 AND k.bloque_id IN (x.b, x.n)) OR (k.bloque_id = ?2 AND k.compte_id IN (x.b, x.n))) " +
           "ORDER BY x.rowid LIMIT 1"
         ).bind(d.cad, s.id, now, id).first();
-        if (avant && (await objet(avant.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) })).status === 204) {
+        if (avant && !(await protege(env, avant.de)) && (await objet(avant.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) })).status === 204) {
           try { await objet(id).fetch("https://partie/retrait?j=" + s.id); } catch (e) {}
           return json({ id: avant.id, attente: false });
         }
@@ -447,11 +470,18 @@ async function repondre(request, env, ctx) {
     let liste = [];
     try {
       liste = (await env.DB.prepare(
-        "SELECT i.partie AS id, c.pseudo AS p, i.cad, i.cree FROM invitations i JOIN comptes c ON c.id = i.de WHERE i.a = ?1 AND i.cree > ?2 " +
+        "SELECT i.partie AS id, c.pseudo AS p, i.cad, i.cree, i.de FROM invitations i JOIN comptes c ON c.id = i.de WHERE i.a = ?1 AND i.cree > ?2 " +
         "AND NOT EXISTS (SELECT 1 FROM blocages b WHERE (b.compte_id = i.a AND b.bloque_id = i.de) OR (b.compte_id = i.de AND b.bloque_id = i.a)) " +
         "ORDER BY i.cree DESC LIMIT 5"
       ).bind(s.id, now - GARDE).all()).results || [];
     } catch (e) {}
+    /* Eleve d'une Classe (2026-11-30) : une invitation d'un inconnu, arrivee
+       avant qu'il n'entre dans la classe, ne lui est pas montree. */
+    if (liste.length && await protege(env, s.id)) {
+      const gardees = [];
+      for (const x of liste) if (!(await horsDeSaClasse(env, s.id, x.de))) gardees.push(x);
+      liste = gardees;
+    }
     /* La colonne cad porte aussi la couleur de l'invite : on les separe. */
     liste = liste.map(x => ({ id: x.id, p: x.p, cad: x.cad % 16, coul: x.cad >= 32 ? "n" : x.cad >= 16 ? "b" : null, cree: x.cree }));
     /* Dans la meme reponse, pour ne pas doubler les requetes de la page : les
@@ -488,6 +518,15 @@ async function repondre(request, env, ctx) {
       const r = await objet(d.id).fetch("https://partie/retrait?j=" + s.id);
       return r.status === 204 ? json({ ok: true }) : erreur("partie", 404);
     }
+    /* Eleve d'une Classe : il n'accepte que l'invitation d'un ami, d'un
+       camarade ou de son enseignant. Celle d'un inconnu, recue avant d'entrer
+       dans la classe, attend qu'il en sorte (ou son echeance). */
+    try {
+      if (await protege(env, s.id)) {
+        const inv = await env.DB.prepare("SELECT b + n AS de FROM correspondances WHERE partie = ?1 AND pour = ?2 AND etat = 0").bind(d.id, s.id).first();
+        if (!inv || await horsDeSaClasse(env, s.id, inv.de)) return erreur("classe", 403);
+      }
+    } catch (e) {}
     try { if (await corrCompte(env, s.id) >= CORR_MAX) return erreur("plein", 429); } catch (e) { return erreur("indisponible", 503); }
     const r = await objet(d.id).fetch("https://partie/rejoindre", { method: "POST", body: JSON.stringify({ j: s.id, p: s.pseudo }) });
     if (r.status === 204) return json({ ok: true, id: d.id });

@@ -95,7 +95,7 @@ module.exports = {
   "Black": "Siyah",
   "No match.": "Sonuç yok.",
   "{a} of {b}": "{a}/{b}",
-  "{a} families · {b} named lines": "{a} aile · {b} adlandırılmış varyant",
+  "{a} families | {b} named lines": "{a} aile | {b} adlandırılmış varyant",
   "A complete index of {a} chess opening families and {b} named lines, each with its moves, ECO code and a playable board.": "{a} satranç açılışı ailesinin ve {b} adlandırılmış varyantın eksiksiz dizini; her biri hamleleri, ECO kodu ve oynanabilir bir tahtayla.",
   "Published {p}": "Yayımlanma: {p}",
   "Published {p}, updated {m}": "Yayımlanma: {p}, güncelleme: {m}",

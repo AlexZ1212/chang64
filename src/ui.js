@@ -858,7 +858,7 @@ function renderClocks(){
     ? clockHist[reviewPly] : clock;
   const val=c=>c===W?snap.w:snap.b;
   /* L'adversaire s'appelait "Ordinateur", ce qui ne dit rien. On le nomme,
-     et on rappelle sa force : battre "Chang · Coriace" veut dire quelque
+     et on rappelle sa force : battre "Chang | Coriace" veut dire quelque
      chose, et on sait en permanence contre quoi on joue. Le libelle de force
      est lu sur le selecteur, deja traduit, plutot que maintenu en double. */
   /* Une partie relue depuis « Tes parties » nomme son adversaire d'alors

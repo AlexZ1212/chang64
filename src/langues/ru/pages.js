@@ -95,7 +95,7 @@ module.exports = {
   "Black": "Чёрные",
   "No match.": "Ничего не найдено.",
   "{a} of {b}": "{a} из {b}",
-  "{a} families · {b} named lines": "Семейств: {a} · вариантов: {b}",
+  "{a} families | {b} named lines": "Семейств: {a} | вариантов: {b}",
   "A complete index of {a} chess opening families and {b} named lines, each with its moves, ECO code and a playable board.": "Полный указатель шахматных дебютов (семейств: {a}, именованных вариантов: {b}), у каждого ходы, код ECO и доска, на которой можно играть.",
   "Published {p}": "Опубликовано {p}",
   "Published {p}, updated {m}": "Опубликовано {p}, обновлено {m}",

@@ -220,7 +220,7 @@ async function clVue(ecran, d) {
     let h = cre.map((g, i) => {
       const ep = clPresent(g.epreuves);
       const ligne = (g.sorte === 2 ? clN("1 member", "{n} members", clNum(g.n)) : clN("1 student", "{n} students", clNum(g.n))) +
-        " · " + (g.ouvert ? echapper(clCode(g.code)) : clE("closed"));
+        " | " + (g.ouvert ? echapper(clCode(g.code)) : clE("closed"));
       return '<button type="button" class="cl-carte" data-cl="tableau" data-cl-d="' + g.id + '">' + clPicto(g.sorte) +
         '<span class="cl-texte"><b>' + echapper(clNom(g, i)) + '</b><small class="cl-ligne">' + ligne + "</small>" +
         (ep.length ? '<span class="cl-etat">' + clT("Challenge: {txt}", { txt: clJoue(clNum(ep[0].faits), clNum(g.n)) }) + "</span>" : "") + "</span></button>";
@@ -259,7 +259,7 @@ async function clVue(ecran, d) {
     h += '<p class="cp-secours cl-gros-code">' + echapper(clCode(j.code)) + "</p>" +
       '<div class="cl-boutons"><button type="button" class="btn" data-cl-grand-code="' + g + '">' + clE("Show it large") + '</button><button type="button" class="btn" data-cl-code="' + g + '">' + clE("Change the code") + "</button></div>" +
       (j.ouvert ? "" : clNote(clE("New members are closed: the code lets nobody in."))) + CL_MSG;
-    h += '<p class="tiroir-section">' + (club ? clN("This week · 1 member", "This week · {n} members", mem.length) : clN("This week · 1 student", "This week · {n} students", mem.length)) + "</p>";
+    h += '<p class="tiroir-section">' + (club ? clN("This week | 1 member", "This week | {n} members", mem.length) : clN("This week | 1 student", "This week | {n} students", mem.length)) + "</p>";
     if (!mem.length) h += clNote(clE(club ? "No member yet. Give them the code: they type it in Menu, My account, Join a class." : "No student yet. Give them the code: they type it in Menu, My account, Join a class."));
     else h += clTableHtml(j) + '<button type="button" class="btn cp-large" data-cl-grand="' + g + '">' + clE("Full table") + "</button>";
     const th = clPresent(j.themes).map(clTheme).filter(Boolean);
@@ -267,7 +267,7 @@ async function clVue(ecran, d) {
     const eps = clPresent(j.epreuves), enCours = eps.filter(e => !e.finie && clNum(e.fin) > Date.now());
     if (eps.length || mem.length) h += clSect("Challenges of the class");
     h += eps.slice(0, 6).map(e => '<div class="cpd-carte"><p class="cpd-titre">' +
-      (e.finie || clNum(e.fin) <= Date.now() ? clT("Finished on {date}", { date: clDate(e.fin) }) : clT("In progress · {left}", { left: clReste(e.fin) })) + "</p>" +
+      (e.finie || clNum(e.fin) <= Date.now() ? clT("Finished on {date}", { date: clDate(e.fin) }) : clT("In progress | {left}", { left: clReste(e.fin) })) + "</p>" +
       clNote(echapper(clJoue(clNum(e.faits), mem.length))) +
       '<div class="cpd-boutons"><button type="button" class="btn" data-cl="epreuve" data-cl-d="' + e.id + '">' + clE("See the ranking") + "</button></div></div>").join("");
     if (!mem.length) h += "";
@@ -317,7 +317,7 @@ async function clVue(ecran, d) {
     const soir = clSoir(), choix = clFinChoix;
     poser(t("New challenge"),
       '<label class="cp-champ" for="clPalier"><span>' + clE("Level") + '</span><select id="clPalier">' +
-      niveaux.map(x => '<option value="' + x.n + '"' + (x.n === clPalierChoix ? " selected" : "") + ">" + clT("Level {n} · {name}", { n: x.n, name: t(x.name) }) + "</option>").join("") + "</select></label>" +
+      niveaux.map(x => '<option value="' + x.n + '"' + (x.n === clPalierChoix ? " selected" : "") + ">" + clT("Level {n} | {name}", { n: x.n, name: t(x.name) }) + "</option>").join("") + "</select></label>" +
       clSect("Ends") + '<div class="defile cl-fin"><div class="tc-cats" id="clFin">' +
       [["soir", "Tonight"], ["3", "In 3 days"], ["7", "In 7 days"]].map(([k, l]) => '<button type="button" data-fin="' + k + '" aria-pressed="' + (k === choix) + '"' + (k === "soir" && !soir ? " disabled" : "") + ">" + clE(l) + "</button>").join("") + "</div></div>" +
       '<p class="cp-note">' + clE("5 puzzles, the same for the whole class.") + " " + clInfobulle("clBulleEpreuve", "Played like a puzzle duel: neither the puzzle rating nor the level of the pupils moves. Each pupil sees the ranking after playing; you see it at once.") + "</p>" +
@@ -332,7 +332,7 @@ async function clVue(ecran, d) {
     const j = r.j, fini = j.finie || clNum(j.fin) <= Date.now();
     clDonnees = { id: id, j: j };
     const cl = clPresent(j.classement);
-    poser(t("Challenge"), '<p class="cp-note">' + echapper(fini ? t("Finished on {date}", { date: clDate(j.fin) }) : t("In progress · {left}", { left: clReste(j.fin) })) + " · " + echapper(clJoue(clNum(j.faits), clNum(j.n))) + "</p>" +
+    poser(t("Challenge"), '<p class="cp-note">' + echapper(fini ? t("Finished on {date}", { date: clDate(j.fin) }) : t("In progress | {left}", { left: clReste(j.fin) })) + " | " + echapper(clJoue(clNum(j.faits), clNum(j.n))) + "</p>" +
       (cl.length ? '<ul class="duel-tableau cl-classement">' + cl.map(x => clLigneHtml(x)).join("") + "</ul>" : clNote(clE("Nobody has played yet."))) +
       (j.role === "prof" ? CL_MSG + '<button type="button" class="tiroir-lien" id="clEpreuveSupprimer" data-id="' + id + '">' + clIco("supprimer") + "<span>" + clE("Delete this challenge") + "</span></button>" + clRetour("tableau", j.g) : clRetour("maClasse", j.g)));
     return;
@@ -380,7 +380,7 @@ async function clVue(ecran, d) {
     let h = '<div class="cl-carte cl-fixe">' + clPicto(g.sorte) + '<span class="cl-texte"><b>' + echapper(clChez(g)) + "</b><small>" +
       (club ? clN("1 member", "{n} members", clNum(g.n)) : clN("1 student", "{n} students", clNum(g.n))) + "</small></span></div>";
     if (enCours.length) h += clSect(club ? "Club challenge" : "Class challenge") + enCours.map(e => '<div class="cpd-carte"><p class="cpd-titre">' +
-      clE(e.fait ? "You have played it" : "5 puzzles, the same for everyone") + "</p>" + clNote(echapper(clReste(e.fin) + " · " + clJoue(clNum(e.faits), clNum(g.n)))) +
+      clE(e.fait ? "You have played it" : "5 puzzles, the same for everyone") + "</p>" + clNote(echapper(clReste(e.fin) + " | " + clJoue(clNum(e.faits), clNum(g.n)))) +
       '<div class="cpd-boutons"><button type="button" class="btn primary" data-cl-jouer="' + e.id + '">' + clE(e.fait ? "See the ranking" : "Play the challenge") + "</button></div></div>").join("");
     h += clSect("This week") + clNote(clE("Puzzles solved since Monday.")) + '<ol class="cpj-liste">' + mem.map((x, i) => {
       const moi = x.p === cp.pseudo;
@@ -525,7 +525,7 @@ async function clClic(e) {
   const gr = el.closest("[data-cl-grand]");
   if (gr && clDonnees && clDonnees.j) {
     const l = clListe ? clPresent(clListe.crees) : [], i = Math.max(0, l.findIndex(x => x.id === clDonnees.j.id));
-    clGrand(t("{name} · this week", { name: clNom(clDonnees.j, i) }), clTableHtml(clDonnees.j) + '<p class="cp-note cp-centre">' + clE("The full dot: here this week. Games: played, then won, drawn and lost.") + "</p>");
+    clGrand(t("{name} | this week", { name: clNom(clDonnees.j, i) }), clTableHtml(clDonnees.j) + '<p class="cp-note cp-centre">' + clE("The full dot: here this week. Games: played, then won, drawn and lost.") + "</p>");
     return;
   }
   const gc = el.closest("[data-cl-grand-code]");

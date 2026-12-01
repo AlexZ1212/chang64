@@ -1500,7 +1500,7 @@ app = app.split("/*__BRANDMARK_ENTETE__*/").join(brandMark(true)).split("/*__BRA
    seul le texte affiche change, pas l'URL. */
 /* Suffixes de gabarit du fil d'Ariane (2026-09-07).
 
-   La feuille du fil reprenait le <title> entier, donc "Moulin · definition et
+   La feuille du fil reprenait le <title> entier, donc "Moulin | definition et
    exemple" ou "Partie viennoise : coups, variantes et codes ECO". Utile dans
    un onglet de navigateur, verbeux dans un resultat de recherche, ou le fil
    s'affiche sous le lien.
@@ -1517,7 +1517,7 @@ app = app.split("/*__BRANDMARK_ENTETE__*/").join(brandMark(true)).split("/*__BRA
    court en parametre depuis chacun des huit generateurs marcherait aussi,
    mais une page ajoutee plus tard oublierait de le passer. */
 const SUFFIXES_FIL = [
-  " · définition et exemple", " · chess term explained",
+  " | définition et exemple", " | chess term explained",
   " : coups, variantes et codes ECO", " : moves, variations and ECO codes",
   " : 3 exemples expliqués", ": 3 worked examples"
 ];
@@ -1525,12 +1525,12 @@ const SUFFIXES_FIL = [
    que content.js et la boucle des ouvertures emploient pour les titres. */
 for (const l of LANGUES) {
   if (l.code === "en" || l.code === "fr") continue;
-  SUFFIXES_FIL.push(" · " + tr(l.code, "chess term explained"), ": " + tr(l.code, "moves, variations and ECO codes"),
+  SUFFIXES_FIL.push(" | " + tr(l.code, "chess term explained"), ": " + tr(l.code, "moves, variations and ECO codes"),
     ": " + tr(l.code, "3 worked examples"));
 }
 /* Le prefixe de section n'est jamais ajoute ici : le fil porte deja la
-   section a son deuxieme niveau, et une feuille "Lexique · Moulin"
-   afficherait "chang64 > Lexique > Lexique · Moulin". */
+   section a son deuxieme niveau, et une feuille "Lexique | Moulin"
+   afficherait "chang64 > Lexique > Lexique | Moulin". */
 function nomCourtFil(title) {
   const n = title.replace(/\s*\|\s*chang64\s*$/, "");
   for (const s of SUFFIXES_FIL) if (n.endsWith(s) && n.length > s.length) return n.slice(0, -s.length).trim();
@@ -2117,10 +2117,10 @@ for (const { code: lang } of LANGUES) {
        en chapo faisait relire la meme phrase deux fois de suite. Le chapo
        annonce donc ce que contient la page, la note reste a sa place. */
     const chapo = lang === "fr"
-      ? `${moves} · ${p.ecos.join(", ")} · ${p.count} ligne${p.count > 1 ? "s" : ""} répertoriée${p.count > 1 ? "s" : ""}, avec un échiquier pour les jouer.`
+      ? `${moves} | ${p.ecos.join(", ")} | ${p.count} ligne${p.count > 1 ? "s" : ""} répertoriée${p.count > 1 ? "s" : ""}, avec un échiquier pour les jouer.`
       : lang === "en"
-      ? `${moves} · ${p.ecos.join(", ")} · ${p.count} named line${p.count > 1 ? "s" : ""}, with a board to play them from.`
-      : `${moves} · ${p.ecos.join(", ")} · ` + tr(lang, "{n} named lines, with a board to play them from.", { n: p.count });
+      ? `${moves} | ${p.ecos.join(", ")} | ${p.count} named line${p.count > 1 ? "s" : ""}, with a board to play them from.`
+      : `${moves} | ${p.ecos.join(", ")} | ` + tr(lang, "{n} named lines, with a board to play them from.", { n: p.count });
     const body = `
 <h1>${esc(name)}</h1>
 <p class="lede">${esc(chapo)}</p>
@@ -2165,7 +2165,7 @@ ${p.count > p.variations.length ? `<p>${esc(d.showing(p.variations.length, p.cou
     if (title.length > 70) title = `${name}${lang === "fr" || lang === "en" ? " :" : ":"} ${T(lang, "moves and variations", "coups et variantes")} | chang64`;
     if (title.length > 70) title = `${name} | chang64`;
     const ogName = "op-" + p.slugEn;
-    if (lang === "en") queueOg(ogName, p.family, moves + "  ·  ECO " + ecoRange, p.fen);
+    if (lang === "en") queueOg(ogName, p.family, moves + "  |  ECO " + ecoRange, p.fen);
     /* noindex,follow sur les familles sans note redigee (2026-09-05).
        Mesure avant decision : similarite Jaccard de 0,67 a 0,88 entre ces
        pages, 150 a 240 mots dont l'essentiel est du texte de gabarit
@@ -2217,10 +2217,10 @@ ${pages.map(p => {
     numbered(p.main.moves),
     p.ecos.join(" ")
   ].join(" "));
-  return `<a class="tile" data-cle="${esc(cle)}" data-side="${p.side}" href="${d.index}${p.slugs[lang]}"><b>${esc(p.noms[lang])}</b><span>${esc(numbered(p.main.moves))} · ${esc(p.ecos.join(" "))}</span></a>`;
+  return `<a class="tile" data-cle="${esc(cle)}" data-side="${p.side}" href="${d.index}${p.slugs[lang]}"><b>${esc(p.noms[lang])}</b><span>${esc(numbered(p.main.moves))} | ${esc(p.ecos.join(" "))}</span></a>`;
 }).join("\n")}
 </div>`;
-  if (autre) queueOg("openings-" + lang, d.idxH1, tr(lang, "{a} families · {b} named lines", { a: pages.length, b: lines.length }), "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1");
+  if (autre) queueOg("openings-" + lang, d.idxH1, tr(lang, "{a} families | {b} named lines", { a: pages.length, b: lines.length }), "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1");
   fs.writeFileSync(`${OUT}/${d.dir}/index.html`,
     shell(d.idxTitle, d.idxDesc(pages.length, lines.length), SITE + d.index, idxBody,
       { "@context": "https://schema.org", "@type": "CollectionPage", name: d.idxH1, url: SITE + d.index, inLanguage: PAR_CODE[lang].html },
@@ -2610,8 +2610,8 @@ function queueOg(name, title, subtitle, fen) {
   const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
   const ITALIAN = "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1";
   queueOg("home", "Play chess. Solve tactics. Get better.", "For beginners. Free. No ads. Play right away.", START);
-  queueOg("openings", "Chess openings", pages.length + " families \u00b7 " + lines.length + " named lines", ITALIAN);
-  queueOg("ouvertures", "Ouvertures d'\u00e9checs", pages.length + " familles \u00b7 " + lines.length + " variantes", ITALIAN);
+  queueOg("openings", "Chess openings", pages.length + " families | " + lines.length + " named lines", ITALIAN);
+  queueOg("ouvertures", "Ouvertures d'\u00e9checs", pages.length + " familles | " + lines.length + " variantes", ITALIAN);
   queueOg("puzzles-index", "Verified tactics puzzles", puzzles.length + " engine-proved positions", puzzles[0] ? puzzles[0].fen : START);
   queueOg("learn", "Learn the rules of chess", "Castling, en passant, notation", START);
   queueOg("apprendre", "Apprendre les r\u00e8gles", "Roque, prise en passant, notation", START);

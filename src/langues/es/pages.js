@@ -95,7 +95,7 @@ module.exports = {
   "Black": "Negras",
   "No match.": "Ningún resultado.",
   "{a} of {b}": "{a} de {b}",
-  "{a} families · {b} named lines": "{a} familias · {b} variantes",
+  "{a} families | {b} named lines": "{a} familias | {b} variantes",
   "A complete index of {a} chess opening families and {b} named lines, each with its moves, ECO code and a playable board.": "Índice completo de {a} familias de aperturas de ajedrez y {b} variantes catalogadas, cada una con sus jugadas, su código ECO y un tablero jugable.",
   "Published {p}": "Publicada el {p}",
   "Published {p}, updated {m}": "Publicada el {p}, actualizada el {m}",

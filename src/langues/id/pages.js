@@ -95,7 +95,7 @@ module.exports = {
   "Black": "Hitam",
   "No match.": "Tidak ada hasil.",
   "{a} of {b}": "{a} dari {b}",
-  "{a} families · {b} named lines": "{a} keluarga · {b} variasi bernama",
+  "{a} families | {b} named lines": "{a} keluarga | {b} variasi bernama",
   "A complete index of {a} chess opening families and {b} named lines, each with its moves, ECO code and a playable board.": "Indeks lengkap {a} keluarga pembukaan catur dan {b} variasi bernama, masing-masing dengan langkah, kode ECO, dan papan yang bisa dimainkan.",
   "Published {p}": "Terbit {p}",
   "Published {p}, updated {m}": "Terbit {p}, diperbarui {m}",

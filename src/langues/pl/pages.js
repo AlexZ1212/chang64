@@ -95,7 +95,7 @@ module.exports = {
   "Black": "Czarne",
   "No match.": "Brak wyników.",
   "{a} of {b}": "{a} z {b}",
-  "{a} families · {b} named lines": "Rodziny: {a} · nazwane warianty: {b}",
+  "{a} families | {b} named lines": "Rodziny: {a} | nazwane warianty: {b}",
   "A complete index of {a} chess opening families and {b} named lines, each with its moves, ECO code and a playable board.": "Pełny spis debiutów szachowych (rodziny: {a}, nazwane warianty: {b}), każdy z ruchami, kodem ECO i szachownicą do gry.",
   "Published {p}": "Opublikowano {p}",
   "Published {p}, updated {m}": "Opublikowano {p}, zaktualizowano {m}",

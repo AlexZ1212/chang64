@@ -1111,7 +1111,7 @@ module.exports = function (H) {
       const canonical = `${SITE}/${dir}/${sl}`;
       const alt = urlsDe("glossary", l => terme(x, l).slug);
       const pz = sample ? `
-  ${diagram(sample.fen, T(lang, "Example: {theme}", "Exemple : {theme}", { theme: themeOf(sample.theme, lang) }) + " \u00b7 " + u.sideToMove(sampleLabel), sampleSide === "b")}
+  ${diagram(sample.fen, T(lang, "Example: {theme}", "Exemple : {theme}", { theme: themeOf(sample.theme, lang) }) + " | " + u.sideToMove(sampleLabel), sampleSide === "b")}
   <div><p>${T(lang, "The diagram shows an example, taken from the chang64 puzzle set. Every position there is proved by the engine before it is offered.", "Le diagramme ci-contre en montre un exemple, tiré de la banque d'exercices de chang64. Chaque position y est démontrée par le moteur avant d'être proposée.")}</p>
     <a class="cta" href="${accueil(lang)}#puzzle=${sample.id}">${T(lang, "Solve this puzzle", "Résoudre cet exercice")}</a>
     ${THEME10.includes(theme) ? `<a class="cta ghost" href="/${DIRS.puzzles[lang]}/${categorySlug(theme, lang)}">${T(lang, "See worked examples", "Voir des exemples expliqués")}</a>` : ""}
@@ -1138,7 +1138,7 @@ module.exports = function (H) {
       const body = `<h1>${esc(h1)}</h1><p class="lede">${esc(def)}</p>` +
         (LEXIQUE_LECON[sEn] ? ligneLiens(lang, "To understand:", "Pour comprendre :", [lienLecon(lang, LEXIQUE_LECON[sEn])]) : "") +
         `<div class="cols">${pz}</div>`;
-      page(lang, dir, sl + ".html", `${title} \u00b7 ${T(lang, "chess term explained", "définition et exemple")} | chang64`,
+      page(lang, dir, sl + ".html", `${title} | ${T(lang, "chess term explained", "définition et exemple")} | chang64`,
         metaDesc(def), body,
         { "@context": "https://schema.org", "@type": "DefinedTerm", name: title, description: def, inLanguage: lang },
         alt, canonical);

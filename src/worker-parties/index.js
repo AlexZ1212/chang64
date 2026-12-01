@@ -82,7 +82,9 @@ import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
 /* Tournois du week-end (2026-11-30) : l'arene vit dans un fichier a part. Ici,
    seulement ce qu'une partie de tournoi a de particulier (cherchez « p.ar »). */
-import { Arene, areneRepondre, nomArene, PREMIER_COUP_TOURNOI } from "./arene.js";
+import { Arene, areneRepondre, nomArene, PREMIER_COUP_TOURNOI, ouvertA } from "./arene.js";
+/* Rappel des tournois (2026-12-01) : a 16 h 50 a Paris, l'entree ouvre (rappels.js). */
+import { rappelsLancer, rappelsDebut, rappelsEnCours, rappelsAlarme, CRONS_RAPPEL } from "./rappels.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -511,6 +513,8 @@ async function repondre(request, env, ctx) {
     if (!s) return erreur("session", 401);
     let d = null;
     try { d = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) {}
+    /* Le rappel des tournois (2026-12-01) : rien tant que l interrupteur TOURNOIS est eteint pour ce membre. */
+    if (d && typeof d === "object" && d.rappel !== undefined && !ouvertA(env, s.pseudo)) return erreur("ferme", 404);
     const r = await notifsEcrire(env, s, d, now);
     return r.ok ? json({ ok: true }) : erreur(r.erreur, r.statut);
   }
@@ -597,6 +601,9 @@ export default {
   },
   /* Le balayage de chaque heure (voir balayer). */
   async scheduled(evenement, env) {
+    /* Le samedi et le dimanche a 14 h 50 et 15 h 50 UTC : le rappel des
+       tournois, et rien d'autre (rappels.js choisit le bon des deux passages). */
+    if (evenement && CRONS_RAPPEL.includes(evenement.cron)) { await rappelsLancer(env, Date.now()); return; }
     let traitees = 0;
     try { traitees = await balayer(env, Date.now()); } catch (e) {}
     /* Notifications (2026-11-28) : les rappels et les avis qui ont attendu la
@@ -941,6 +948,8 @@ export class Partie {
     const url = new URL(request.url), now = Date.now();
     /* Tournois : tout ce qui commence par « /arene- » est pour l'arene (arene.js). */
     if (url.pathname.startsWith("/arene-")) return this.arene().fetch(request, url, now);
+    /* Rappel des tournois : cet objet est « rappels-<id> » (rappels.js). */
+    if (url.pathname === "/rappels-lancer") return rappelsDebut(this.ctx, this.env, now, url.searchParams.get("id") || "");
     const p = await this.lire();
 
     /* Tournois : l'arene cree une partie, ses deux joueurs deja assis. Le
@@ -1234,7 +1243,7 @@ export class Partie {
   async alarm() {
     const now = Date.now(), p = await this.lire();
     /* Pas de partie ici : c'est peut-etre le reveil d'une arene (arene.js). */
-    if (!p) return this.arene().alarme(now);
+    if (!p) return (await rappelsEnCours(this.ctx)) ? rappelsAlarme(this.ctx, this.env, now) : this.arene().alarme(now);
     p.alarme = 0;
     /* Partie de tournoi finie dont l'arene n'a pas encore accuse reception : on rappelle. */
     if (p.ar && p.phase === "fin" && !p.arDit && (p.arN || 0) < 6 && now < this.echeance()) {

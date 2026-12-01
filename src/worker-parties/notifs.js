@@ -161,7 +161,8 @@ export async function envoyer(env, a, message, o) {
 }
 
 /* ---------- Textes ---------- */
-/* Six avis : tour (l'adversaire a joue), debut (il a rejoint la partie),
+/* Sept avis : tournoi (le rappel des tournois du week-end, 2026-12-01 :
+   titre du samedi ou du dimanche, puis le corps) ; tour (l'adversaire a joue), debut (il a rejoint la partie),
    attend (le meme, dit le matin apres une nuit), rappel, invite, fin.
    j : le delai de la partie, 1, 3 ou 7 jours. {adv} : le pseudo de l'autre. */
 const TEXTES = {
@@ -169,52 +170,62 @@ const TEXTES = {
     tour: "{adv} has moved. You have {j} to reply.", debut: "{adv} has joined the game. You have {j} to move.",
     attend: "Your game against {adv} is waiting for you.", rappel: "{h} h left",
     invite: ["{adv} invites you", "A correspondence game, {j} per move."],
-    fin: ["Game over", "Your game against {adv} has ended. Come and see the result."] },
+    fin: ["Game over", "Your game against {adv} has ended. Come and see the result."],
+    tournoi: [["Saturday tournament", "Sunday tournament"], "The tournament starts in 10 minutes. You can join now."] },
   fr: { j: ["1 jour", "3 jours", "7 jours"], atoi: "À toi de jouer",
     tour: "{adv} a joué. Tu as {j} pour répondre.", debut: "{adv} a rejoint la partie. Tu as {j} pour jouer.",
     attend: "Ta partie contre {adv} t'attend.", rappel: "Plus que {h} h",
     invite: ["{adv} t'invite", "Une partie par correspondance, {j} par coup."],
-    fin: ["Partie terminée", "Ta partie contre {adv} est finie. Viens voir le résultat."] },
+    fin: ["Partie terminée", "Ta partie contre {adv} est finie. Viens voir le résultat."],
+    tournoi: [["Tournoi du samedi", "Tournoi du dimanche"], "Le tournoi commence dans 10 minutes, tu peux entrer."] },
   es: { j: ["1 día", "3 días", "7 días"], atoi: "Te toca",
     tour: "{adv} ha jugado. Tienes {j} para responder.", debut: "{adv} se ha unido a la partida. Tienes {j} para jugar.",
     attend: "Tu partida contra {adv} te espera.", rappel: "Te quedan {h} h",
     invite: ["{adv} te invita", "Una partida por correspondencia, {j} por jugada."],
-    fin: ["Partida terminada", "Tu partida contra {adv} ha terminado. Ven a ver el resultado."] },
+    fin: ["Partida terminada", "Tu partida contra {adv} ha terminado. Ven a ver el resultado."],
+    tournoi: [["Torneo del sábado", "Torneo del domingo"], "El torneo empieza en 10 minutos. Ya puedes entrar."] },
   pt: { j: ["1 dia", "3 dias", "7 dias"], atoi: "Sua vez",
     tour: "{adv} jogou. Você tem {j} para responder.", debut: "{adv} entrou na partida. Você tem {j} para jogar.",
     attend: "Sua partida contra {adv} está esperando por você.", rappel: "Faltam {h} h",
     invite: ["{adv} convida você", "Uma partida por correspondência, {j} por lance."],
-    fin: ["Partida encerrada", "Sua partida contra {adv} terminou. Venha ver o resultado."] },
+    fin: ["Partida encerrada", "Sua partida contra {adv} terminou. Venha ver o resultado."],
+    tournoi: [["Torneio de sábado", "Torneio de domingo"], "O torneio começa em 10 minutos. Você já pode entrar."] },
   de: { j: ["1 Tag", "3 Tage", "7 Tage"], atoi: "Du bist am Zug",
     tour: "{adv} hat gezogen. Du hast {j} Zeit für deine Antwort.", debut: "{adv} ist der Partie beigetreten. Du hast {j} Zeit für deinen Zug.",
     attend: "Deine Partie gegen {adv} wartet auf dich.", rappel: "Noch {h} Std.",
     invite: ["{adv} lädt dich ein", "Eine Fernpartie, {j} pro Zug."],
-    fin: ["Partie beendet", "Deine Partie gegen {adv} ist zu Ende. Sieh dir das Ergebnis an."] },
+    fin: ["Partie beendet", "Deine Partie gegen {adv} ist zu Ende. Sieh dir das Ergebnis an."],
+    tournoi: [["Samstagsturnier", "Sonntagsturnier"], "Das Turnier beginnt in 10 Minuten. Du kannst jetzt teilnehmen."] },
   ru: { j: ["1 день", "3 дня", "7 дней"], atoi: "Твой ход",
     tour: "{adv} сделал ход. У тебя {j} на ответ.", debut: "{adv} в игре. У тебя {j} на ход.",
     attend: "Партия против {adv} ждёт тебя.", rappel: "Осталось {h} ч",
     invite: ["{adv} приглашает тебя", "Партия по переписке, {j} на ход."],
-    fin: ["Партия окончена", "Партия против {adv} закончилась. Посмотри результат."] },
+    fin: ["Партия окончена", "Партия против {adv} закончилась. Посмотри результат."],
+    tournoi: [["Турнир субботы", "Турнир воскресенья"], "Турнир начнётся через 10 минут. Уже можно войти."] },
   it: { j: ["1 giorno", "3 giorni", "7 giorni"], atoi: "Tocca a te",
     tour: "{adv} ha mosso. Hai {j} per rispondere.", debut: "{adv} è entrato nella partita. Hai {j} per muovere.",
     attend: "La tua partita contro {adv} ti aspetta.", rappel: "Mancano {h} h",
     invite: ["{adv} ti invita", "Una partita per corrispondenza, {j} per mossa."],
-    fin: ["Partita finita", "La tua partita contro {adv} è finita. Vieni a vedere il risultato."] },
+    fin: ["Partita finita", "La tua partita contro {adv} è finita. Vieni a vedere il risultato."],
+    tournoi: [["Torneo del sabato", "Torneo della domenica"], "Il torneo inizia tra 10 minuti. Puoi già entrare."] },
   tr: { j: ["1 gün", "3 gün", "7 gün"], atoi: "Sıra sende",
     tour: "{adv} hamlesini yaptı. Cevap vermek için {j} süren var.", debut: "{adv} oyuna katıldı. Hamle yapmak için {j} süren var.",
     attend: "{adv} ile oyunun seni bekliyor.", rappel: "{h} saat kaldı",
     invite: ["{adv} seni davet ediyor", "Yazışmalı bir oyun, hamle başına {j}."],
-    fin: ["Oyun bitti", "{adv} ile oyunun sona erdi. Gel, sonuca bak."] },
+    fin: ["Oyun bitti", "{adv} ile oyunun sona erdi. Gel, sonuca bak."],
+    tournoi: [["Cumartesi turnuvası", "Pazar turnuvası"], "Turnuva 10 dakika sonra başlıyor. Artık katılabilirsin."] },
   pl: { j: ["1 dzień", "3 dni", "7 dni"], atoi: "Twój ruch",
     tour: "{adv} wykonał ruch. Masz {j} na odpowiedź.", debut: "{adv} dołączył do partii. Masz {j} na ruch.",
     attend: "Twoja partia przeciwko {adv} czeka na ciebie.", rappel: "Zostało {h} godz.",
     invite: ["{adv} cię zaprasza", "Partia korespondencyjna, {j} na ruch."],
-    fin: ["Partia zakończona", "Twoja partia przeciwko {adv} dobiegła końca. Zobacz wynik."] },
+    fin: ["Partia zakończona", "Twoja partia przeciwko {adv} dobiegła końca. Zobacz wynik."],
+    tournoi: [["Turniej sobotni", "Turniej niedzielny"], "Turniej zaczyna się za 10 minut. Możesz już wejść."] },
   id: { j: ["1 hari", "3 hari", "7 hari"], atoi: "Giliranmu",
     tour: "{adv} sudah melangkah. Kamu punya {j} untuk membalas.", debut: "{adv} sudah bergabung. Kamu punya {j} untuk melangkah.",
     attend: "Permainanmu melawan {adv} menunggumu.", rappel: "Tinggal {h} jam",
     invite: ["{adv} mengundangmu", "Permainan korespondensi, {j} per langkah."],
-    fin: ["Permainan selesai", "Permainanmu melawan {adv} sudah selesai. Yuk, lihat hasilnya."] }
+    fin: ["Permainan selesai", "Permainanmu melawan {adv} sudah selesai. Yuk, lihat hasilnya."],
+    tournoi: [["Turnamen Sabtu", "Turnamen Minggu"], "Turnamen dimulai 10 menit lagi. Kamu sudah bisa masuk."] }
 };
 /* Le titre et le corps d'un avis. d : { adv, cad, h? }. */
 export function composer(langue, genre, d) {
@@ -225,6 +236,7 @@ export function composer(langue, genre, d) {
   const mettre = s => s.replace("{adv}", adv).replace("{j}", j).replace("{h}", String(d.h || 0));
   if (genre === "invite" || genre === "fin") return { t: mettre(T[genre][0]), c: mettre(T[genre][1]) };
   if (genre === "rappel") return { t: mettre(T.rappel), c: mettre(T.attend) };
+  if (genre === "tournoi") return { t: T.tournoi[0][d.dimanche ? 1 : 0], c: T.tournoi[1] };
   return { t: T.atoi, c: mettre(T[genre] || T.attend) };
 }
 
@@ -268,7 +280,7 @@ export async function cleSiPret(env, now) {
 async function appareils(env, compte) {
   return (await env.DB.prepare(
     "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau FROM abonnements a JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id " +
-    "WHERE a.compte_id = ?1 ORDER BY a.cree DESC LIMIT ?2"
+    "WHERE a.compte_id = ?1 AND a.corr = 1 ORDER BY a.cree DESC LIMIT ?2"
   ).bind(compte, APPAREILS_MAX).all()).results || [];
 }
 async function pousser(env, a, genre, d, now) {
@@ -338,8 +350,8 @@ export async function rattraper(env, dernier, now) {
       "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau, a.compte_id AS moi, x.partie, x.b, x.n, x.pour, x.cad, x.etat, x.trait, x.echeance AS ech, x.res, x.vu, x.cree, cb.pseudo AS pb, cn.pseudo AS pn " +
       "FROM correspondances x JOIN abonnements a ON (x.etat = 1 AND a.compte_id = x.trait) OR (x.etat = 0 AND a.compte_id = x.pour) OR (x.etat = 2 AND a.compte_id IN (x.b, x.n)) " +
       "JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id LEFT JOIN comptes cb ON cb.id = x.b LEFT JOIN comptes cn ON cn.id = x.n " +
-      "WHERE (x.etat = 1 AND x.echeance > ?1 AND (x.echeance < ?2 OR x.echeance > ?3 + CASE x.cad WHEN 6 THEN 86400000 WHEN 7 THEN 259200000 ELSE 604800000 END)) " +
-      "OR (x.etat = 0 AND x.pour <> 0 AND x.cree > ?3 AND x.echeance > ?1) OR (x.etat = 2 AND x.res <> 'refus' AND x.echeance > ?3 + ?4) " +
+      "WHERE a.corr = 1 AND ((x.etat = 1 AND x.echeance > ?1 AND (x.echeance < ?2 OR x.echeance > ?3 + CASE x.cad WHEN 6 THEN 86400000 WHEN 7 THEN 259200000 ELSE 604800000 END)) " +
+      "OR (x.etat = 0 AND x.pour <> 0 AND x.cree > ?3 AND x.echeance > ?1) OR (x.etat = 2 AND x.res <> 'refus' AND x.echeance > ?3 + ?4)) " +
       "ORDER BY x.echeance LIMIT 400"
     ).bind(now, now + 36 * H, debut, CORR_GARDE).all()).results || [];
     let n = 0, envois = 0;
@@ -365,13 +377,30 @@ export async function rattraper(env, dernier, now) {
 }
 
 /* ---------- La route /api/partie/notifs ---------- */
-/* POST { abonner: { endpoint, p256dh, auth, langue, fuseau } }  cet appareil veut etre prevenu
+/* POST { abonner: { endpoint, p256dh, auth, langue, fuseau, corr } }  cet appareil veut etre prevenu
+        (corr : 1 = aussi des parties par correspondance, 0 = seulement du
+        rappel des tournois ; 1 si absent, comme avant le 01/12)
    POST { retirer: endpoint }                                    il ne le veut plus
+   POST { rappel: 0 a 3 }   le rappel des tournois du compte (1 samedi,
+        2 dimanche, 3 les deux, 0 aucun). Une ligne par membre, aucun texte.
    s : la session (id du compte, empreinte du jeton). Rend { ok } ou { erreur }. */
+export const RAPPEL_SAMEDI = 1, RAPPEL_DIMANCHE = 2;
+/* Le rappel du compte (0 sans rappel, ou sans la table). */
+export async function rappelLire(env, compte) {
+  try { const r = await env.DB.prepare("SELECT jours FROM rappels_tournoi WHERE compte_id = ?1").bind(compte).first(); return r ? r.jours | 0 : 0; } catch (e) { return 0; }
+}
 export async function notifsEcrire(env, s, d, now) {
   if (!d || typeof d !== "object") return { erreur: "requete", statut: 400 };
   if (!pret(env)) return { erreur: "indisponible", statut: 503 };
   try {
+    if (d.rappel !== undefined) {
+      const j = d.rappel;
+      if (!Number.isInteger(j) || j < 0 || j > 3) return { erreur: "requete", statut: 400 };
+      if (j === 0) await env.DB.prepare("DELETE FROM rappels_tournoi WHERE compte_id = ?1").bind(s.id).run();
+      else await env.DB.prepare("INSERT INTO rappels_tournoi (compte_id, jours, cree) VALUES (?1, ?2, ?3) ON CONFLICT(compte_id) DO UPDATE SET jours = ?2")
+        .bind(s.id, j, now).run();
+      return { ok: true, rappel: j };
+    }
     if (typeof d.retirer === "string") {
       await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1 AND compte_id = ?2").bind(d.retirer.slice(0, 1000), s.id).run();
       return { ok: true };
@@ -380,13 +409,14 @@ export async function notifsEcrire(env, s, d, now) {
     if (!a || typeof a !== "object" || !adresseAcceptee(a.endpoint) || !clesValides(a.p256dh, a.auth)) return { erreur: "requete", statut: 400 };
     const langue = LANGUES.includes(a.langue) ? a.langue : "en";
     const fuseau = Number.isInteger(a.fuseau) && a.fuseau >= -720 && a.fuseau <= 840 ? a.fuseau : 0;
+    const corr = a.corr === 0 ? 0 : 1;
     /* Rien n'a change depuis la derniere visite : aucune ecriture. */
-    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
-    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau) return { ok: true };
+    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau, corr FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
+    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau && deja.corr === corr) return { ok: true };
     await env.DB.prepare(
-      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) " +
-      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8"
-    ).bind(a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now).run();
+      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree, corr) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) " +
+      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8, corr = ?9"
+    ).bind(a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now, corr).run();
     /* Cinq appareils au plus par membre : les plus anciens laissent la place. */
     if (!deja || deja.compte_id !== s.id) {
       await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1 AND endpoint NOT IN (SELECT endpoint FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC LIMIT ?2)").bind(s.id, APPAREILS_MAX).run();
@@ -394,6 +424,40 @@ export async function notifsEcrire(env, s, d, now) {
     tableVue = true;
     return { ok: true };
   } catch (e) { return { erreur: "indisponible", statut: 503 }; }
+}
+
+/* ---------- Le rappel des tournois (2026-12-01, rappels.js) ---------- */
+/* Le lot suivant d'appareils a prevenir : membres qui ont demande ce jour
+   (bit : RAPPEL_SAMEDI ou RAPPEL_DIMANCHE), session encore ouverte, fiche
+   publique, pas eleve d'une Classe (meme regle que l'entree au tournoi,
+   functions/api/tournoi/regles.js). Tri par adresse : la suite repart de la
+   derniere adresse servie. Sans les tables des classes, personne n'est dans
+   une classe. */
+export const RAPPELS_PAR_LOT = ENVOIS_PAR_BALAYAGE;
+export async function rappelsLot(env, bit, apres) {
+  const base = "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau, c.pseudo FROM rappels_tournoi r JOIN abonnements a ON a.compte_id = r.compte_id " +
+    "JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id JOIN comptes c ON c.id = r.compte_id " +
+    "WHERE (r.jours & ?1) <> 0 AND c.prive = 0 AND a.endpoint > ?2";
+  const classe = " AND NOT EXISTS (SELECT 1 FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id WHERE m.compte_id = r.compte_id AND g.sorte = 1)";
+  const fin = " ORDER BY a.endpoint LIMIT ?3";
+  try { return (await env.DB.prepare(base + classe + fin).bind(bit, apres || "", RAPPELS_PAR_LOT).all()).results || []; }
+  catch (e) {
+    if (!/no such table: groupe/i.test(String(e && e.message))) throw e;
+    return (await env.DB.prepare(base + fin).bind(bit, apres || "", RAPPELS_PAR_LOT).all()).results || [];
+  }
+}
+/* Un rappel, sur un appareil : jamais la nuit de l'appareil (22 h - 8 h,
+   choix d'Alexandre du 01/12). Urgence high (sinon un iPhone verrouille le
+   garde pour plus tard) ; il ne sert plus a rien une fois le tournoi fini.
+   t : { id, fin, dimanche }. Rend 1 si parti. */
+export async function rappelEnvoyer(env, a, t, now) {
+  if (!pret(env) || nuit(now, a.fuseau)) return 0;
+  const texte = composer(a.langue, "tournoi", { dimanche: t.dimanche });
+  const etat = await envoyer(env, a, { t: texte.t, c: texte.c, id: "", g: "tournoi", l: LANGUES.includes(a.langue) ? a.langue : "en" }, {
+    now, sujet: "t" + String(t.id).replace(/[^0-9]/g, ""), ttl: Math.max(60, Math.floor((t.fin - now) / 1000)), urgence: "high"
+  });
+  if (etat === "parti") { try { await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).run(); } catch (e) {} }
+  return etat === "ok" ? 1 : 0;
 }
 
 /* Pour les tests : repartir d'un serveur qui n'a encore rien vu. */

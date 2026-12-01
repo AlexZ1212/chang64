@@ -39,6 +39,7 @@
  *
  * Tout ce que fait l'arene passe par une file (serie) : deux evenements ne se
  * melangent jamais, meme quand l'un attend la base ou une partie. */
+import { rappelLire, cleSiPret } from "./notifs.js";
 import {
   tournoiParId, tournoisAutour, tournoiFerme, tournoiSortis, tournoiBlocages, classer, tournoiEcrire, tournoiCompteurs,
   TOURNOI_MAX, TOURNOI_PROLONGATION, TOURNOI_ARENE_GARDE, POINTS, VAINQUEUR_MIN, PODIUM_MIN
@@ -69,8 +70,8 @@ export const nomArene = id => "arene-" + id;
                        tournoi sur le vrai Cloudflare avant de l'annoncer.
    Les autres membres recoivent alors la meme reponse que s'il etait eteint. */
 const reglage = env => String((env && env.TOURNOIS) || "").trim();
-const eteint = env => { const v = reglage(env); return !v || v === "0"; };
-const ouvertA = (env, pseudo) => {
+export const eteint = env => { const v = reglage(env); return !v || v === "0"; };
+export const ouvertA = (env, pseudo) => {
   const v = reglage(env);
   if (v === "1") return true;
   if (!v || v === "0" || typeof pseudo !== "string" || !pseudo) return false;
@@ -95,7 +96,10 @@ export async function areneRepondre(request, env, url, route, now, o) {
     const { prochain, dernier } = tournoisAutour(now);
     const rep = {
       actif: 1, h: now, max: TOURNOI_MAX, seuils: { vainqueur: VAINQUEUR_MIN, podium: PODIUM_MIN },
-      prochain, ferme: (await tournoiFerme(env, s.id)) || null, arene: null
+      prochain, ferme: (await tournoiFerme(env, s.id)) || null, arene: null,
+      /* Rappel des tournois (2026-12-01, rappels.js) : les jours choisis par le
+         membre, et la cle des notifications (null tant qu'elles ne sont pas en place). */
+      rappel: await rappelLire(env, s.id), cle: await cleSiPret(env, now)
     };
     /* L'arene a regarder : celle du prochain tournoi des que l'on peut y
        entrer ; sinon celle du dernier, tant qu'elle existe (ecran de fin). */

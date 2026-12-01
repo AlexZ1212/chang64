@@ -79,3 +79,19 @@ if (typeof abonner === "function") abonner("menu:vue", "tournoi", {
 document.addEventListener("click", ev => {
   if (ev.target.closest && ev.target.closest("[data-vue-tournois]")) menuVue("tournois");
 });
+
+/* Rappel des tournois (2026-12-01) : la notification touchee ouvre l'arene du
+   prochain tournoi (le lien #tournoi, notifs.js), ou Jouer s'il n'y en a pas. */
+function tnAllerAuTournoi() {
+  if (typeof setMode === "function") setMode("jouer");
+  if (typeof lotCharger !== "function") return;
+  lotCharger("tournoi").then(ok => {
+    if (!ok || typeof tnLire !== "function") return;
+    tnLire(true).then(j => {
+      if (!j || !j.actif || !j.prochain || typeof tnMaintenant !== "function" || tnMaintenant() < j.prochain.inscription - 15 * 60e3) { if (typeof tnCarteMaj === "function") tnCarteMaj(); return; }
+      TN.vue = j.prochain.id;
+      setMode("tournoi");
+      if (typeof goTop === "function") goTop();
+    });
+  });
+}

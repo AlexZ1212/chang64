@@ -541,6 +541,8 @@ async function nettoyer(env, now) {
   await tournoisNettoyer(env, now);
   /* Notifications (2026-11-28) : les abonnements d'un compte disparu, ou d'une session qui n'existe plus. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id NOT IN (SELECT id FROM comptes) OR jeton NOT IN (SELECT hash FROM jetons)").run(); } catch (e) {}
+  /* Rappel des tournois (2026-12-01) : celui d'un compte disparu. */
+  try { await env.DB.prepare("DELETE FROM rappels_tournoi WHERE compte_id NOT IN (SELECT id FROM comptes)").run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM creations WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM essais WHERE jour < ?1").bind(new Date(now).toISOString().slice(0, 10)).run(); } catch (e) {}
   try { await env.DB.prepare("DELETE FROM pseudos_quittes WHERE jusqu < ?1").bind(now).run(); } catch (e) {}
@@ -782,7 +784,10 @@ async function rExporter(s, env) {
   /* Notifications (2026-11-28) : ce qui est garde pour chaque appareil
      abonne, sans les deux cles de chiffrement (elles ne disent rien de lui). */
   let notifs = [];
-  try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; } catch (e) {}
+  try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree, corr FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; } catch (e) {}
+  /* Rappel des tournois (2026-12-01) : les jours choisis, s'il y en a. */
+  let rappel = null;
+  try { rappel = await env.DB.prepare("SELECT jours, cree FROM rappels_tournoi WHERE compte_id = ?1").bind(s.id).first(); } catch (e) {}
   const export_ = {
     site: "chang64.com",
     a_propos: "Tout ce que chang64 garde sur ce compte. Le code et le code de secours ne sont gardes que sous forme d'empreintes, illisibles : ils ne figurent pas ici. Aucune adresse IP, aucun e-mail, aucun nom n'est enregistre.",
@@ -809,7 +814,8 @@ async function rExporter(s, env) {
     classes_et_clubs: await groupesExporter(env, s.id),
     /* Tournois (2026-11-30) : son rang et ses points a chaque tournoi joue. */
     tournois: await tournoisExporter(env, s.id),
-    notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau })),
+    notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau, parties_par_correspondance: x.corr !== 0 })),
+    rappel_des_tournois: rappel ? { samedi: !!(rappel.jours & 1), dimanche: !!(rappel.jours & 2), depuis_le: new Date(rappel.cree).toISOString() } : null,
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
     reponses_aux_enquetes: enquetes.map(x => ({ le: new Date(x.cree).toISOString(), question: x.question, note: x.note, commentaire: x.commentaire, langue: x.langue })),
@@ -844,6 +850,8 @@ async function effacer(env, id, now) {
   await tournoisEffacer(env, id);
   /* Notifications (2026-11-28) : plus aucun appareil n'est prevenu. */
   try { await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
+  /* Rappel des tournois (2026-12-01). */
+  try { await env.DB.prepare("DELETE FROM rappels_tournoi WHERE compte_id = ?1").bind(id).run(); } catch (e) {}
   /* Parties par correspondance (2026-11-21) : invitations, recherches et
      parties finies partent tout de suite. Une partie en cours reste le temps
      que l'adversaire revienne : le serveur des parties la lui donne gagnee,

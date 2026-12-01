@@ -1322,6 +1322,15 @@ div.corr-item:hover{border-color:var(--rule)}
 #menuTournoisVue{scrollbar-width:none}
 #menuTournoisVue::-webkit-scrollbar{display:none}
 #menuTournoisVue .tn-liste .cpj-nom{overflow:hidden;text-overflow:ellipsis}
+/* Rappel des tournois (2026-12-01) : le lien dans la carte de Jouer, a cote de « Les regles → », et les interrupteurs de Mes tournois. */
+.tn-liens{display:flex;flex-wrap:wrap;column-gap:20px}
+.tn-liens .jouer-go{display:inline-block}
+.mt-rappel{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.mt-rappel .adapte{margin:0 0 6px}
+.mt-rappel .cp-note{margin:4px 0 8px}
+.mt-rappel .notifs-carte{margin-top:0}
+.mt-cloche{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:6px}
+.mt-rappel-etat{margin:0 0 10px;font-size:13.5px;color:var(--chalk)}
 .tn-liste .cpj-nom{overflow-wrap:normal;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .tn-liste li .tn-pts{flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--chalk);min-width:6ch;text-align:right}
 .tn-liste li .tn-nb{flex:none;min-width:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sage);text-align:right}

@@ -87,6 +87,8 @@ function morceaux() {
     /* Onglet Apprendre : chemin de chapitres, test de placement (2026-11-22). */
     ["apprendre", fs.readFileSync(path.join(__dirname, "apprendre.js"), "utf8").replace("__CHEMIN_PLAN__", require("./chemin_build.js").plan())
       .replace("__CHEMIN_TEST__", String(require("./chemin_build.js").positionsTest()))],
+    /* Les sections du chemin (2026-12-01) : titres, repli des sections finies. */
+    ["chemin_sections", fs.readFileSync(path.join(__dirname, "chemin_sections.js"), "utf8")],
     /* « Tes parties » dans Analyser, et le raccourci de Jouer (2026-11-29). */
     ["parties", fs.readFileSync(path.join(__dirname, "parties.js"), "utf8")],
     /* Signaler un exercice une fois fini (2026-11-24). */

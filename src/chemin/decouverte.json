@@ -1,0 +1,302 @@
+{
+ "id": "decouverte",
+ "theme": "Double attack",
+ "titre": {
+  "en": "Discovered check and double check",
+  "fr": "La découverte et l'échec double"
+ },
+ "desc": {
+  "en": "One piece steps aside and unmasks another: discovered check, double check, the battery.",
+  "fr": "Une pièce s'écarte et en démasque une autre : l'échec à la découverte, l'échec double, la batterie."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "Discovered check",
+    "fr": "L'échec à la découverte"
+   },
+   "intro": {
+    "en": "In chapter 5, your piece stepped aside to unmask an attack. When what it unmasks is a check, it is even stronger: your opponent must save the king first. Meanwhile, the piece that stepped aside attacks whatever it wants.",
+    "fr": "Au chapitre 5, ta pièce s'écartait pour démasquer une attaque. Quand ce qu'elle démasque est un échec, c'est encore plus fort : l'adversaire doit d'abord sauver son roi. Pendant ce temps, la pièce qui s'est écartée attaque ce qu'elle veut."
+   },
+   "exos": [
+    {
+     "fen": "4k3/pp3ppp/8/8/q3N3/2P5/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4c5"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f8",
+      "c5a4"
+     ],
+     "consigne": {
+      "en": "Your rook aims at the black king, but your knight is in the way. Move it aside with check, and attack the queen at the same time.",
+      "fr": "Ta tour vise le roi noir, mais ton cavalier est devant. Écarte-le avec échec, et attaque la dame en même temps."
+     },
+     "faux": {
+      "*": {
+       "en": "Your knight must leave the e-file and attack the black queen, both in one move.",
+       "fr": "Ton cavalier doit quitter la colonne e et attaquer la dame noire, les deux en un seul coup."
+      }
+     },
+     "apres": {
+      "en": "Black had to deal with the check: there was no time to save the queen.",
+      "fr": "Les Noirs devaient parer l'échec : ils n'ont pas eu le temps de sauver leur dame."
+     }
+    },
+    {
+     "fen": "4k3/pp4pp/8/5p1q/4B3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4f3"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f7",
+      "f3h5"
+     ],
+     "consigne": {
+      "en": "This time your bishop blocks your rook's file. Move it with check, to a square where it attacks the black queen.",
+      "fr": "Cette fois, c'est ton fou qui bouche la colonne de ta tour. Déplace-le avec échec, sur une case d'où il attaque la dame noire."
+     },
+     "faux": {
+      "*": {
+       "en": "Your bishop must leave the e-file and attack the queen on h5, both in one move.",
+       "fr": "Ton fou doit quitter la colonne e et attaquer la dame en h5, les deux en un seul coup."
+      }
+     },
+     "apres": {
+      "en": "The king had to move, and your bishop took the queen.",
+      "fr": "Le roi a dû bouger, et ton fou a pris la dame."
+     }
+    },
+    {
+     "fen": "4k3/pp1R1pp1/7p/1B6/7q/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d7d4"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f8",
+      "d4h4"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king, but your rook is in the way. Move the rook with check, to a square where it attacks the queen.",
+      "fr": "Ton fou vise le roi noir, mais ta tour est devant. Déplace ta tour avec échec, sur une case d'où elle attaque la dame."
+     },
+     "faux": {
+      "*": {
+       "en": "Your rook must clear your bishop's diagonal and attack the queen on h4, both in one move.",
+       "fr": "Ta tour doit libérer la diagonale de ton fou et attaquer la dame en h4, les deux en un seul coup."
+      }
+     },
+     "apres": {
+      "en": "The black king had to move, and your rook took the queen.",
+      "fr": "Le roi noir a dû bouger, et ta tour a pris la dame."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Double check",
+    "fr": "L'échec double"
+   },
+   "intro": {
+    "en": "When the piece that steps aside also gives check, the king is attacked twice. Taking one of the two pieces or blocking is not enough: only the king can move. Your piece may even land on a defended square, nobody will take it.",
+    "fr": "Quand la pièce qui s'écarte donne aussi échec, le roi est attaqué deux fois. Prendre une des deux pièces ou se mettre devant ne suffit pas : seul le roi peut bouger. Ta pièce peut même aller sur une case défendue, personne ne la prendra."
+   },
+   "exos": [
+    {
+     "fen": "2q1k3/ppp2ppp/8/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8d8",
+      "d6c8"
+     ],
+     "consigne": {
+      "en": "Your knight can give check itself as it steps aside. Find the square where it gives double check and also attacks the queen.",
+      "fr": "Ton cavalier peut donner échec lui-même en s'écartant. Trouve la case où il donne échec double et attaque aussi la dame."
+     },
+     "faux": {
+      "e4f6": {
+       "en": "That is a double check, but from f6 your knight does not attack the queen.",
+       "fr": "C'est bien un échec double, mais de f6 ton cavalier n'attaque pas la dame."
+      },
+      "*": {
+       "en": "Look for a square where your knight hits both the king and the queen.",
+       "fr": "Cherche une case d'où ton cavalier touche à la fois le roi et la dame."
+      }
+     },
+     "apres": {
+      "en": "The c7 pawn could have taken your knight, but not during a double check: the king had to move, and the queen fell.",
+      "fr": "Le pion c7 aurait pu prendre ton cavalier, mais pas pendant un échec double : le roi a dû bouger, et la dame est tombée."
+     }
+    },
+    {
+     "fen": "6k1/1p4pp/8/3N3q/8/1B6/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d5f6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "g8h8",
+      "f6h5"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king through your knight. Move the knight to give double check, attacking the queen at the same time.",
+      "fr": "Ton fou vise le roi noir à travers ton cavalier. Déplace le cavalier pour donner un échec double, et attaque la dame en même temps."
+     },
+     "faux": {
+      "d5f4": {
+       "en": "That is a single check: the black queen can block on f7. With a double check, it could not.",
+       "fr": "C'est un échec simple : la dame noire peut se mettre devant, en f7. Avec un échec double, elle n'aurait pas pu."
+      },
+      "*": {
+       "en": "Look for a square where your knight checks the king and hits the queen.",
+       "fr": "Cherche une case d'où ton cavalier donne échec au roi et touche la dame."
+      }
+     },
+     "apres": {
+      "en": "The g7 pawn attacked f6, but during a double check it could not take. The king moved, and the queen fell.",
+      "fr": "Le pion g7 attaquait f6, mais pendant un échec double il ne pouvait pas prendre. Le roi a bougé, et la dame est tombée."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Mate by double check",
+    "fr": "Le mat par échec double"
+   },
+   "intro": {
+    "en": "A double check is often mate, even when the king has defenders: they can neither capture nor block. All it takes is that the king has no free square left.",
+    "fr": "Un échec double est souvent mat, même quand le roi a des défenseurs : ils ne peuvent ni prendre ni se mettre devant. Il suffit que le roi n'ait plus de case libre."
+   },
+   "exos": [
+    {
+     "fen": "2r4k/5p1p/6p1/4R3/8/8/1B3PPP/6K1 w - - 0 1",
+     "sol": [
+      "e5e8"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your bishop is hidden behind your rook on the long diagonal. Checkmate in one move.",
+      "fr": "Ton fou est caché derrière ta tour, sur la grande diagonale. Fais échec et mat en un coup."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Look for the square where your rook gives check together with your bishop.",
+       "fr": "Ce n'est pas mat. Cherche la case où ta tour donne échec en même temps que ton fou."
+      }
+     },
+     "apres": {
+      "en": "Check from the rook and the bishop at once. The black rook could take on e8, but the bishop's check would remain: it is mate.",
+      "fr": "Échec de la tour et du fou en même temps. La tour noire pouvait prendre en e8, mais l'échec du fou serait resté : c'est mat."
+     }
+    },
+    {
+     "fen": "3qkb2/3p1pp1/8/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4d6",
+      "e4f6"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your rook aims at the black king behind your knight. Checkmate in one move: there are two good squares.",
+      "fr": "Ta tour vise le roi noir derrière ton cavalier. Fais échec et mat en un coup : il y a deux bonnes cases."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your knight must give check too.",
+       "fr": "Ce n'est pas mat. Ton cavalier doit donner échec lui aussi."
+      }
+     },
+     "apres": {
+      "en": "The king is boxed in by its own pieces, and the double check rules out taking your knight or blocking.",
+      "fr": "Le roi est entouré de ses propres pièces, et l'échec double interdit de prendre ton cavalier ou de se mettre devant."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The battery",
+    "fr": "La batterie"
+   },
+   "intro": {
+    "en": "Two pieces on the same line form a battery: the front one strikes, the one behind protects it. The king cannot take a protected piece.",
+    "fr": "Deux pièces sur la même ligne forment une batterie : celle de devant frappe, celle de derrière la protège. Le roi ne peut pas prendre une pièce protégée."
+   },
+   "exos": [
+    {
+     "fen": "5rk1/pp3pp1/7p/q7/8/8/PPQ2PPP/1B4K1 w - - 0 1",
+     "sol": [
+      "c2h7"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your queen and bishop are lined up on the diagonal towards the black king. Checkmate in one move.",
+      "fr": "Ta dame et ton fou sont alignés sur la diagonale qui mène au roi noir. Fais échec et mat en un coup."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Move your queen along your bishop's diagonal, up to the king.",
+       "fr": "Ce n'est pas mat. Avance ta dame sur la diagonale de ton fou, jusqu'au roi."
+      }
+     },
+     "apres": {
+      "en": "Your queen goes right next to the king, protected by your bishop behind it.",
+      "fr": "Ta dame se colle au roi, protégée par ton fou resté derrière elle."
+     }
+    },
+    {
+     "fen": "r2q2k1/5p1p/6p1/8/8/2Q5/1B3PPP/6K1 w - - 0 1",
+     "sol": [
+      "c3g7",
+      "c3h8"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Same idea on the long diagonal: your queen in front, your bishop behind. Checkmate in one move, there are two good squares.",
+      "fr": "Même idée sur la grande diagonale : ta dame devant, ton fou derrière. Fais échec et mat en un coup, il y a deux bonnes cases."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Move your queen along the long diagonal, up to the king.",
+       "fr": "Ce n'est pas mat. Avance ta dame sur la grande diagonale, jusqu'au roi."
+      }
+     },
+     "apres": {
+      "en": "Your bishop protects your queen along the whole diagonal: the king cannot take it.",
+      "fr": "Ton fou protège ta dame à travers toute la diagonale : le roi ne peut pas la prendre."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqk1nr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a stronger computer, without a bishop",
+   "fr": "Le boss : l'ordinateur plus fort, sans un fou"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2: it starts a bishop down. On every move, check whether one of your pieces can step aside with check. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2 : il commence avec un fou de moins. À chaque coup, regarde si une de tes pièces peut s'écarter avec échec. Pas de pendule, et tu peux reprendre un coup."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to unmask a check.",
+   "fr": "Boss battu. Tu sais démasquer un échec."
+  }
+ }
+}

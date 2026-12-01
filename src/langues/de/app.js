@@ -1776,5 +1776,11 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Erinnere mich um {time}, wenn der Einlass öffnet",
 "On Saturday":"Samstags",
 "On Sunday":"Sonntags",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Eine Mitteilung auf diesem Gerät, nie zwischen 22 und 8 Uhr. Du kannst sie jederzeit abschalten."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Eine Mitteilung auf diesem Gerät, nie zwischen 22 und 8 Uhr. Du kannst sie jederzeit abschalten.",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"Abschnitt {n}",
+"All chapters finished":"Alle Kapitel geschafft",
+"Lessons done, bosses beaten":"Lektionen geschafft, Bosse besiegt",
+"Lessons done":"Lektionen geschafft",
+"Review →":"Wiederholen →"
 };

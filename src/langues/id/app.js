@@ -1774,5 +1774,11 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Ingatkan aku pukul {time}, saat pendaftaran dibuka",
 "On Saturday":"Hari Sabtu",
 "On Sunday":"Hari Minggu",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Satu notifikasi di perangkat ini, tidak pernah antara pukul 22.00 dan 08.00. Bisa kamu matikan kapan saja."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Satu notifikasi di perangkat ini, tidak pernah antara pukul 22.00 dan 08.00. Bisa kamu matikan kapan saja.",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"Bagian {n}",
+"All chapters finished":"Semua bab selesai",
+"Lessons done, bosses beaten":"Pelajaran selesai, bos dikalahkan",
+"Lessons done":"Pelajaran selesai",
+"Review →":"Ulangi →"
 };

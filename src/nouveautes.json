@@ -2,6 +2,49 @@
  {
   "d": "2026-12-01",
   "en": [
+   "The Tactics section in Learn",
+   "After the nine chapters of the basics, the path goes on with four tactics chapters: discovered check and double check, deflecting and overloading, two-move combinations, mate in three. They open once chapter 9 is done. When all the chapters of the basics are done, they fold into a single card. If you got everything right in the placement test, you go straight to chapter 10."
+  ],
+  "fr": [
+   "La section Tactique dans Apprendre",
+   "Après les neuf chapitres des bases, le chemin continue avec quatre chapitres de tactique : la découverte et l’échec double, détourner et surcharger, les combinaisons en deux coups, le mat en trois. Ils s’ouvrent une fois le chapitre 9 fini. Quand tous les chapitres des bases sont finis, ils se rangent dans une seule carte. Si tu as tout trouvé au test de placement, tu entres directement au chapitre 10."
+  ],
+  "es": [
+   "La sección Táctica en Aprender",
+   "Después de los nueve capítulos de lo básico, el camino sigue con cuatro capítulos de táctica: el jaque descubierto y el jaque doble, desviar y sobrecargar, las combinaciones en dos jugadas, el mate en tres. Se abren una vez terminado el capítulo 9. Cuando todos los capítulos de lo básico están terminados, se agrupan en una sola tarjeta. Si acertaste todo en la prueba de nivel, entras directamente en el capítulo 10."
+  ],
+  "pt": [
+   "A seção Tática em Aprender",
+   "Depois dos nove capítulos do básico, o caminho continua com quatro capítulos de tática: o xeque descoberto e o xeque duplo, desviar e sobrecarregar, as combinações em dois lances, o mate em três. Eles se abrem quando o capítulo 9 estiver concluído. Quando todos os capítulos do básico estão concluídos, eles se juntam em um único cartão. Se você acertou tudo no teste de nível, entra direto no capítulo 10."
+  ],
+  "de": [
+   "Der Abschnitt Taktik in Lernen",
+   "Nach den neun Kapiteln der Grundlagen geht der Weg mit vier Taktik-Kapiteln weiter: Abzugsschach und Doppelschach, Ablenken und Überlasten, Kombinationen in zwei Zügen, Matt in drei. Sie öffnen sich, sobald Kapitel 9 geschafft ist. Wenn alle Kapitel der Grundlagen geschafft sind, werden sie zu einer einzigen Karte zusammengefasst. Wenn du im Einstufungstest alles gefunden hast, steigst du direkt bei Kapitel 10 ein."
+  ],
+  "ru": [
+   "Раздел «Тактика» во вкладке «Учиться»",
+   "После девяти глав основ путь продолжается четырьмя главами тактики: вскрытый шах и двойной шах, отвлечение и перегрузка, комбинации в два хода, мат в три хода. Они открываются, когда пройдена глава 9. Когда все главы основ пройдены, они собираются в одну карточку. Если ты решил всё в тесте на уровень, ты сразу начинаешь с главы 10."
+  ],
+  "it": [
+   "La sezione Tattica in Impara",
+   "Dopo i nove capitoli delle basi, il percorso continua con quattro capitoli di tattica: lo scacco di scoperta e lo scacco doppio, deviare e sovraccaricare, le combinazioni in due mosse, il matto in tre. Si aprono una volta finito il capitolo 9. Quando tutti i capitoli delle basi sono finiti, si raccolgono in una sola scheda. Se hai trovato tutto nel test di livello, entri direttamente al capitolo 10."
+  ],
+  "tr": [
+   "Öğren sekmesinde Taktik bölümü",
+   "Temellerin dokuz bölümünden sonra yol, dört taktik bölümüyle devam ediyor: açarak şah ve çifte şah, saptırma ve aşırı yükleme, iki hamlelik kombinasyonlar, üç hamlede mat. 9. bölüm bitince açılırlar. Temellerin tüm bölümleri bitince tek bir kartta toplanırlar. Seviye testinde her şeyi bulduysan doğrudan 10. bölümden başlarsın."
+  ],
+  "pl": [
+   "Część Taktyka w zakładce Ucz się",
+   "Po dziewięciu rozdziałach podstaw ścieżka prowadzi dalej przez cztery rozdziały taktyki: szach z odsłony i podwójny szach, odciąganie i przeciążenie, kombinacje w dwóch ruchach, mat w trzech ruchach. Otwierają się po ukończeniu rozdziału 9. Gdy wszystkie rozdziały podstaw są ukończone, mieszczą się na jednej karcie. Jeśli w teście poziomującym znalazłeś wszystko, zaczynasz od razu od rozdziału 10."
+  ],
+  "id": [
+   "Bagian Taktik di Belajar",
+   "Setelah sembilan bab dasar-dasar, jalur berlanjut dengan empat bab taktik: skak terbuka dan skak ganda, membelokkan dan membebani, kombinasi dua langkah, skakmat dalam tiga langkah. Bab-bab ini terbuka setelah bab 9 selesai. Saat semua bab dasar-dasar selesai, semuanya dirangkum dalam satu kartu. Kalau kamu menemukan semuanya di tes penempatan, kamu langsung mulai di bab 10."
+  ]
+ },
+ {
+  "d": "2026-12-01",
+  "en": [
    "Streak freezes in the calendar",
    "A day saved by a freeze now shows in blue in the daily puzzle calendar, with a small snowflake. A missed day that a freeze is about to save has a dotted blue outline until you solve today’s puzzle. In Menu, Daily goal, four short lines explain how freezes work: you have nothing to do, they turn on by themselves."
   ],

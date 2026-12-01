@@ -249,7 +249,13 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
   console.log("--- Test de placement reussi en entier (cas d'Alexandre, 24/11) ---");
   w = await ouvrir("fr", avec({ "chang64:chemin": { v: 2, c: {}, o: [], p: { t: 1, n: 19, q: 19, e: "fin" } } }));
   $ = id => w.document.getElementById(id); ev = s => w.eval(s);
-  T("rien commence : le bouton reste, « Revoir le chemin »", !$("heroDebut").classList.contains("hide") && !$("heroDebut").classList.contains("attente") && net($("heroDebut").textContent) === "Revoir le chemin", $("heroDebut").className + " " + $("heroDebut").textContent);
+  /* Depuis la section Tactique (01/12), « tout trouve » d'avant ouvre le
+     premier chapitre que le test ne couvre pas, au lieu de laisser la porte
+     fermee. */
+  const PLAN = require("../chemin/plan.json"), HORS = PLAN.sections && PLAN.sections.length > 1 ? PLAN.chapitres.indexOf(PLAN.sections[1].de) : -1;
+  const attendu = HORS >= 0 ? "Commencer le chapitre " + (HORS + 1) : "Revoir le chemin";
+  T("rien commence : le bouton reste, « " + attendu + " »", !$("heroDebut").classList.contains("hide") && !$("heroDebut").classList.contains("attente") && net($("heroDebut").textContent) === attendu, $("heroDebut").className + " " + $("heroDebut").textContent);
+  if (HORS >= 0) T("l'ancien « tout trouve » devient une entree au chapitre " + (HORS + 1) + ", ouvert", ev("chemin.p.e") === PLAN.chapitres[HORS] && ev("cheminOuvert(" + HORS + ")") === true && (HORS + 1 >= PLAN.chapitres.length || ev("cheminOuvert(" + (HORS + 1) + ")") === false), ev("chemin.p.e"));
   w.close();
   w = await ouvrir("fr", avec({ "chang64:chemin": { v: 2, c: { finales: { e: 2, x: 0, f: [0, 1] } }, o: [], p: { t: 1, n: 19, q: 19, e: "fin" } } }));
   $ = id => w.document.getElementById(id); ev = s => w.eval(s);

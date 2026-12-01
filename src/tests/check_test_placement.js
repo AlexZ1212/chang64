@@ -24,7 +24,12 @@ const dit = x => JSON.stringify(x);
 /* Le nombre de positions et de chapitres vient des fichiers : le test suit
    les chapitres qui sortent (12 positions et 4 chapitres au 22/11). */
 const PLACEMENT = require("../chemin/placement.json").positions;
-const N = PLACEMENT.length, NC = require("../chemin/plan.json").chapitres.length;
+/* HORS : le premier chapitre que le test ne couvre pas (section Tactique,
+   2026-12-01) ; qui trouve tout y entre. Sans lui, « au-dela des chapitres
+   sortis » (NC = le nombre de chapitres). */
+const PLAN = require("../chemin/plan.json");
+const HORS = PLAN.sections && PLAN.sections.length > 1 ? PLAN.chapitres.indexOf(PLAN.sections[1].de) : -1;
+const N = PLACEMENT.length, NC = HORS >= 0 ? HORS : PLAN.chapitres.length;
 const vide = n => Array(n).fill("-").join(" ");
 const tous = Array(N).fill(1);
 const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.setItem(k, typeof o[k] === "string" ? o[k] : JSON.stringify(o[k])); } });
@@ -145,13 +150,15 @@ async function passer(w, reponses) {
   T("toutes les positions vues, toutes trouvees", vues === N && ev("test.res.score") === N && ev("test.fin") === true, vues + " / " + ev("test.res && test.res.score"));
   T("test complet : aucune phrase d'arret, toutes les pastilles vertes", $("testArret").classList.contains("hide") && [...$("testPastilles").children].every(i => i.className === "bon") && !w.__aLEnvers);
   lignes = [...w.document.querySelectorAll("#testLignes .test-ligne")].map(l => net(l.textContent));
-  T("au-dela des chapitres sortis : ils restent ouverts, Resoudre est indique", /restent ouverts/.test(lignes[0]) && /Résoudre/.test(lignes[0]), lignes[0]);
+  if (HORS >= 0) T("tout trouve : il entre au chapitre " + (HORS + 1) + ", le premier que le test ne couvre pas", /commences au chapitre/.test(lignes[0]) && lignes[0].includes(" " + (HORS + 1) + " ") && /restent ouverts/.test(lignes[0]), lignes[0]);
+  else T("au-dela des chapitres sortis : ils restent ouverts, Resoudre est indique", /restent ouverts/.test(lignes[0]) && /Résoudre/.test(lignes[0]), lignes[0]);
   T("palier 6 a 1450, ordinateur Serieux a 1600", /Palier 6 \| niveau exercices 1450/.test(lignes[1]) && /Sérieux/.test(lignes[2]) && /1600/.test(lignes[2]), lignes.slice(1).join(" || "));
-  T("le bouton ramene au chemin", net($("btnTestAppliquer").textContent) === "Retour au chemin");
+  T(HORS >= 0 ? "le bouton propose ce chapitre" : "le bouton ramene au chemin", net($("btnTestAppliquer").textContent) === (HORS >= 0 ? "Commencer le chapitre " + (HORS + 1) : "Retour au chemin"), $("btnTestAppliquer").textContent);
   $("btnTestAppliquer").click(); await pause(500);
   T("les reglages sont appliques", ev("prog.level") === 6 && ev("prog.rating") === 1450 && ev("botLevel") === 3 && ev("prog.ratingHistory[prog.ratingHistory.length-1].r") === 1450);
   T("la force retenue est gardee pour les prochaines visites", JSON.parse(w.localStorage.getItem("chang64:chemin")).p.f === 3);
-  T("retour a l'onglet ; l'accueil propose « Revoir le chemin » (24/11 : le bouton reste toujours)", ev("mode") === "apprendre" && ev("cheminCourant()") === -1 && !$("heroDebut").classList.contains("hide") && net($("heroDebut").textContent) === "Revoir le chemin", $("heroDebut").textContent);
+  if (HORS >= 0) T("le chapitre " + (HORS + 1) + " s'ouvre ; l'accueil propose de le continuer", ev("mode") === "debut" && ev("leconCh") === PLAN.chapitres[HORS] && ev("cheminCourant()") === HORS && ev("cheminOuvert(" + HORS + ")") === true && ev("cheminOuvert(" + (HORS - 1) + ")") === true, ev("mode") + " " + ev("leconCh"));
+  else T("retour a l'onglet ; l'accueil propose « Revoir le chemin » (24/11 : le bouton reste toujours)", ev("mode") === "apprendre" && ev("cheminCourant()") === -1 && !$("heroDebut").classList.contains("hide") && net($("heroDebut").textContent) === "Revoir le chemin", $("heroDebut").textContent);
   T("la progression des exercices est enregistree", JSON.parse(w.localStorage.getItem("chang64:progress")).rating === 1450);
   w.close();
 

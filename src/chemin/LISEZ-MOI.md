@@ -8,14 +8,32 @@ on construit le site.
 
 | Fichier | Rôle |
 |---|---|
-| `plan.json` | L'ordre des chapitres (`chapitres`) et, tant que des chapitres restent à sortir, la phrase « À venir » (`aVenir`, 10 langues). Le chemin est complet depuis le 22/11 : `aVenir` a été retiré, la ligne ne s'affiche plus. |
+| `plan.json` | L'ordre des chapitres (`chapitres`), les sections (`sections`, voir plus bas) et, tant que des chapitres restent à sortir, la phrase « À venir » (`aVenir`, 10 langues ; sans elle, la ligne ne s'affiche pas). |
 | `debut.json` | Le chapitre 1, « Je débute ». Son contenu est dans l'application (`ui3.js`, `debutEtapes`) : ce fichier ne porte que son titre et sa description (`"integre": true`). |
-| `regles.json`, `securite.json`, `mats.json`, `menaces.json`, `clouer.json`, `ouverture.json`, `finales.json`, `mat2.json` | Un chapitre chacun (chapitres 2 à 9). |
+| `regles.json`, `securite.json`, `mats.json`, `menaces.json`, `clouer.json`, `ouverture.json`, `finales.json`, `mat2.json` | Un chapitre chacun (chapitres 2 à 9, section « Les bases »). |
+| `decouverte.json` | Chapitre 10, premier de la section « Tactique » (2026-12-01). |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
 "pt": "…", "de": "…", "ru": "…", "it": "…", "tr": "…", "pl": "…", "id": "…" }`.
 Une langue absente retombe sur l'anglais, et la construction le signale.
+
+## Les sections (2026-12-01)
+
+`plan.json` range les chapitres en sections : `{ "id", "de", "titre", "desc" }`,
+`de` étant le premier chapitre de la section. La première commence au
+chapitre 1, les suivantes dans l'ordre du chemin ; la construction s'arrête
+sinon. Dans l'onglet (`chemin_sections.js`), chaque section a son titre
+(« Section 1 », puis son nom et sa phrase) ; la numérotation des chapitres
+continue. Une section dont tous les chapitres sont passés se replie en une
+carte, sauf la dernière ; la carte se déplie au toucher, jusqu'à ce qu'on
+quitte l'onglet.
+
+Le test de placement ne couvre que les chapitres qui ont des positions (les
+bases). Les chapitres d'après sont marqués `h` dans `CHEMIN_PLAN` : le test
+ne les fait jamais sauter, et qui trouve tout entre au premier d'entre eux
+(un ancien résultat « fin » aussi). « Tombeur de boss » et « Sommet » restent
+les badges des bases (décision d'Alexandre du 01/12).
 
 ## Un chapitre
 
@@ -40,7 +58,10 @@ Une langue absente retombe sur l'anglais, et la construction le signale.
   `fen`, sans pendule. `niveau` : 1 (700), 2 (1100), 3 (1600) ou 4 (1900).
   Le contrôle admet : une pièce ou deux pions de moins chez les Noirs, la
   position de départ à égalité (chapitre 7), une finale (`"finale": true`,
-  chapitre 8 : roi et dame contre roi seul), et le niveau 2 pour le dernier boss.
+  chapitre 8 : roi et dame contre roi seul), et le niveau 2 pour le chapitre 9.
+  Section Tactique : une échelle fixe (`BOSS_TACTIQUE` dans
+  `tests/check_chemin_positions.js`) : niveau 2 sans un fou, niveau 2 avec deux
+  pions de moins, niveau 2 à égalité, niveau 3 sans un cavalier.
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la
@@ -87,6 +108,7 @@ soit vrai** :
 | `sansPat` | `true` : « joue un coup qui ne fait pas pat, n'importe lequel ». `sol` liste exactement les coups qui ne font pas pat, `pat` ceux qui le font, chacun avec sa raison dans `faux` ; aucun coup accepté ne doit donner une pièce. La construction s'arrête sinon. |
 | `interdit` | Ces coups sont illégaux (un roque interdit). |
 | `suiteMat` | La `suite` finit par un mat. |
+| `controleSuite` | Par Stockfish (2026-12-01) : chaque coup de la `suite` est l'un des meilleurs, la défense de l'ordinateur comme le coup que le joueur rejoue. Avec une `suite`, une seule solution : la suite part du premier coup de `sol`. |
 | `nonDefendues`, `defendues` | Les cases citées portent une pièce que les Noirs ne peuvent pas, ou peuvent, reprendre. |
 | `compte` | `{ "case": "d5", "attaquants": 2, "defenseurs": 1 }`. |
 
@@ -106,7 +128,10 @@ position. Quand un chapitre sort, donner son `id` à deux positions.
 1. Écrire `chemin/<id>.json` sur le modèle de `regles.json`.
 2. Ajouter `"<id>"` à la liste `chapitres` de `plan.json`, et retirer son sujet
    de la phrase `aVenir`.
-3. Rattacher deux positions du test (`placement.json`) à ce chapitre.
+3. Pour un chapitre des bases seulement : rattacher deux positions du test
+   (`placement.json`) à ce chapitre. Les sections suivantes n'ont pas de
+   position. Ajouter aussi son `id` à `CHAPITRES_CONNUS`
+   (`functions/api/groupe/regles.js`) : `check_groupes_serveur` l'exige.
 4. `node build_site.js` : la construction s'arrête si une position est fausse
    pour le moteur de règles (coup illégal, mat annoncé à tort, suite injouable).
 5. `node tests/check_chemin_positions.js` : le contrôle par Stockfish et les

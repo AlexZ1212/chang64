@@ -1774,5 +1774,11 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Giriş açıldığında, saat {time}'de bana haber ver",
 "On Saturday":"Cumartesi",
 "On Sunday":"Pazar",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Bu cihazda bir bildirim, asla 22.00 ile 08.00 arasında değil. İstediğin zaman kapatabilirsin."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Bu cihazda bir bildirim, asla 22.00 ile 08.00 arasında değil. İstediğin zaman kapatabilirsin.",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"{n}. kısım",
+"All chapters finished":"Tüm bölümler bitti",
+"Lessons done, bosses beaten":"Dersler bitti, boss'lar yenildi",
+"Lessons done":"Dersler bitti",
+"Review →":"Gözden geçir →"
 };

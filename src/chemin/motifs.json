@@ -59,8 +59,8 @@
      },
      "faux": {
       "*": {
-       "en": "Start with a knight check that also guards g8.",
-       "fr": "Commence par un échec de cavalier qui garde aussi g8."
+       "en": "Start with a knight check: it will push the king into the corner.",
+       "fr": "Commence par un échec de cavalier : il poussera le roi dans le coin."
       }
      },
      "apres": {
@@ -119,13 +119,13 @@
      },
      "faux": {
       "*": {
-       "en": "Start with a knight check that guards g8.",
-       "fr": "Commence par un échec de cavalier qui garde g8."
+       "en": "Start with a knight check, from the square where it will guard g8 and g6.",
+       "fr": "Commence par un échec de cavalier, depuis la case d'où il gardera g8 et g6."
       }
      },
      "apres": {
-      "en": "The knight on e7 guards g8 and g6, the g7 pawn blocks the rest: your rook mates on the h-file.",
-      "fr": "Le cavalier en e7 garde g8 et g6, le pion g7 bouche le reste : ta tour fait mat sur la colonne h."
+      "en": "Your knight on e7 guards g8 and g6, the g7 pawn blocks the rest: your rook mates on the h-file.",
+      "fr": "Ton cavalier en e7 garde g8 et g6, le pion g7 bouche le reste : ta tour fait mat sur la colonne h."
      }
     }
    ]
@@ -157,8 +157,8 @@
       }
      },
      "apres": {
-      "en": "The a6 bishop checks through b7, the f4 bishop guards b8 and c7, and the black pieces block d7 and d8: that is Boden's mate.",
-      "fr": "Le fou a6 fait échec par b7, le fou f4 garde b8 et c7, et les pièces noires bouchent d7 et d8 : c'est le mat de Boden."
+      "en": "Your a6 bishop checks through b7, your f4 bishop guards b8 and c7, and the black pieces block d7 and d8: that is Boden's mate.",
+      "fr": "Ton fou a6 fait échec par b7, ton fou f4 garde b8 et c7, et les pièces noires bouchent d7 et d8 : c'est le mat de Boden."
      }
     },
     {

@@ -316,6 +316,18 @@
       "*": {
        "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
        "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup."
+      },
+      "d2e3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
+      },
+      "d2f2": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
+      },
+      "e1e3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
       }
      },
      "apres": {
@@ -338,6 +350,18 @@
       "*": {
        "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
        "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup."
+      },
+      "e2d3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
+      },
+      "e2c2": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
+      },
+      "d1d3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds."
       }
      },
      "apres": {

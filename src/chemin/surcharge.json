@@ -32,8 +32,8 @@
       "c5e7"
      ],
      "consigne": {
-      "en": "The e7 bishop defends the c5 knight, but it also guards the back rank. Take the knight, then keep going.",
-      "fr": "Le fou e7 défend le cavalier c5, mais il garde aussi la dernière rangée. Prends le cavalier, puis continue."
+      "en": "The e7 bishop defends the c5 knight, but it also guards d8 and f8, on the back rank. Take the knight, then keep going.",
+      "fr": "Le fou e7 défend le cavalier c5, mais il garde aussi d8 et f8, sur la dernière rangée. Prends le cavalier, puis continue."
      },
      "faux": {
       "*": {
@@ -42,8 +42,8 @@
       }
      },
      "apres": {
-      "en": "If the bishop takes back on c5, your rook checks on d8 and mates. The bishop could not guard everything: you won the knight, then the bishop.",
-      "fr": "Si le fou reprend en c5, ta tour fait échec en d8 et mat. Le fou ne pouvait pas tout garder : tu as gagné le cavalier, puis le fou."
+      "en": "If the bishop takes back on c5, your rook checks on d8, and it is mate on the next move. The bishop could not guard everything: you won the knight, then the bishop.",
+      "fr": "Si le fou reprend en c5, ta tour fait échec en d8, et c'est mat au coup suivant. Le fou ne pouvait pas tout garder : tu as gagné le cavalier, puis le fou."
      }
     },
     {
@@ -61,8 +61,8 @@
       "d5g8"
      ],
      "consigne": {
-      "en": "The f7 bishop defends the d5 knight, but it also guards the back rank. Give a check that forces it to choose, then make the most of it.",
-      "fr": "Le fou f7 défend le cavalier d5, mais il garde aussi la dernière rangée. Donne un échec qui l'oblige à choisir, puis profites-en."
+      "en": "The f7 bishop defends the d5 knight, but it also guards e8 and g8, on the back rank. Give a check that forces it to choose, then make the most of it.",
+      "fr": "Le fou f7 défend le cavalier d5, mais il garde aussi e8 et g8, sur la dernière rangée. Donne un échec qui l'oblige à choisir, puis profites-en."
      },
      "faux": {
       "*": {

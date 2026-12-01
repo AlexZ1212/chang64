@@ -99,8 +99,8 @@
       "h5h7"
      ],
      "consigne": {
-      "en": "The f6 knight is the only defender of h7. Offer it your rook with check, then mate.",
-      "fr": "Le cavalier f6 est seul à défendre h7. Offre-lui ta tour avec échec, puis fais mat."
+      "en": "The f6 knight defends h7, the square where your queen wants to mate. Offer it your rook with check, then mate.",
+      "fr": "Le cavalier f6 défend h7, la case où ta dame veut faire mat. Offre-lui ta tour avec échec, puis fais mat."
      },
      "faux": {
       "*": {
@@ -126,8 +126,8 @@
       "a5a7"
      ],
      "consigne": {
-      "en": "Same idea on the other side: the c6 knight is the only defender of a7. Offer it your rook with check, then mate.",
-      "fr": "Même idée de l'autre côté : le cavalier c6 est seul à défendre a7. Offre-lui ta tour avec échec, puis fais mat."
+      "en": "Same idea on the other side: the c6 knight defends a7. Offer it your rook with check, then mate.",
+      "fr": "Même idée de l'autre côté : le cavalier c6 défend a7. Offre-lui ta tour avec échec, puis fais mat."
      },
      "faux": {
       "*": {

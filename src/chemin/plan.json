@@ -9,7 +9,10 @@
     "ouverture",
     "finales",
     "mat2",
-    "decouverte"
+    "decouverte",
+    "detourner",
+    "surcharge",
+    "motifs"
   ],
   "aVenir": {
     "en": "Coming next: strategy, endgames, openings.",
@@ -68,16 +71,16 @@
         "id": "Taktik"
       },
       "desc": {
-        "en": "The moves that win: unmask, deflect, combine, mate in three.",
-        "fr": "Les coups qui gagnent : découvrir, détourner, combiner, mater en trois.",
-        "es": "Las jugadas que ganan: descubrir, desviar, combinar, dar mate en tres.",
-        "pt": "Os lances que ganham: descobrir, desviar, combinar, dar mate em três.",
-        "de": "Die Züge, die gewinnen: abziehen, ablenken, kombinieren, Matt in drei.",
-        "ru": "Ходы, которые выигрывают: вскрыть, отвлечь, скомбинировать, поставить мат в три хода.",
-        "it": "Le mosse che vincono: scoprire, deviare, combinare, dare matto in tre.",
-        "tr": "Kazandıran hamleler: açmak, saptırmak, birleştirmek, üç hamlede mat.",
-        "pl": "Ruchy, które wygrywają: odsłonić, odciągnąć, połączyć, dać mata w trzech ruchach.",
-        "id": "Langkah yang menang: membuka, membelokkan, menggabungkan, skakmat dalam tiga langkah."
+        "en": "The moves that win: unmask, deflect, overload, mate.",
+        "fr": "Les coups qui gagnent : découvrir, détourner, surcharger, mater.",
+        "es": "Las jugadas que ganan: descubrir, desviar, sobrecargar, dar mate.",
+        "pt": "Os lances que ganham: descobrir, desviar, sobrecarregar, dar mate.",
+        "de": "Die Züge, die gewinnen: abziehen, ablenken, überlasten, mattsetzen.",
+        "ru": "Ходы, которые выигрывают: вскрыть, отвлечь, перегрузить, заматовать.",
+        "it": "Le mosse che vincono: scoprire, deviare, sovraccaricare, dare matto.",
+        "tr": "Kazandıran hamleler: açmak, saptırmak, aşırı yüklemek, mat etmek.",
+        "pl": "Ruchy, które wygrywają: odsłonić, odciągnąć, przeciążyć, dać mata.",
+        "id": "Langkah yang menang: membuka, membelokkan, membebani, skakmat."
       }
     }
   ]

@@ -119,7 +119,7 @@ async function controlerExo(sf, ex, nom) {
 
 /* Les boss de la section Tactique : pieces noires en moins (lettres triees)
    et niveau de l'ordinateur. */
-const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, combinaisons: { manque: "", niveau: 2 }, mat3: { manque: "n", niveau: 3 } };
+const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 } };
 (async () => {
   const D = CHEMIN.charger();
   T("le chemin se charge et passe le controle du moteur de regles", (() => { try { CHEMIN.controler(D); return true; } catch (e) { return e.message; } })() === true);

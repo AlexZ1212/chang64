@@ -1,0 +1,326 @@
+{
+ "id": "motifs",
+ "theme": "Mate in three",
+ "titre": {
+  "en": "Mating patterns",
+  "fr": "Les mats de motif"
+ },
+ "desc": {
+  "en": "Five mates to recognise at a glance: Arabian, Anastasia, Boden, epaulette, rook and bishop.",
+  "fr": "Cinq mats à reconnaître d'un coup d'œil : arabe, Anastasie, Boden, l'épaulette, la tour et le fou."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "The Arabian mate",
+    "fr": "Le mat arabe"
+   },
+   "intro": {
+    "en": "The rook and knight work together in the corner: the knight guards the escape square and protects the rook, the rook mates next to the king.",
+    "fr": "La tour et le cavalier travaillent ensemble dans le coin : le cavalier garde la case de fuite et protège la tour, la tour fait mat à côté du roi."
+   },
+   "exos": [
+    {
+     "fen": "7k/1R6/5N2/8/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "b7h7"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "The black king is in the corner. Mate in one with your rook, protected by your knight.",
+      "fr": "Le roi noir est dans le coin. Fais mat en un coup avec ta tour, protégée par ton cavalier."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your rook must go right next to the king, where your knight protects it.",
+       "fr": "Ce n'est pas mat. Ta tour doit se coller au roi, là où ton cavalier la protège."
+      }
+     },
+     "apres": {
+      "en": "The rook sits next to the king, the knight protects it and guards g8: that is the Arabian mate.",
+      "fr": "La tour colle au roi, le cavalier la protège et garde g8 : c'est le mat arabe."
+     }
+    },
+    {
+     "fen": "5bk1/pR6/8/8/4N3/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "e4f6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "g8h8",
+      "b7h7"
+     ],
+     "consigne": {
+      "en": "First drive the black king into the corner with a knight check, then give the Arabian mate.",
+      "fr": "Pousse d'abord le roi noir dans le coin avec un échec de cavalier, puis fais le mat arabe."
+     },
+     "faux": {
+      "*": {
+       "en": "Start with a knight check that also guards g8.",
+       "fr": "Commence par un échec de cavalier qui garde aussi g8."
+      }
+     },
+     "apres": {
+      "en": "The knight drove the king to h8 and guards g8: your rook mates on h7.",
+      "fr": "Le cavalier a chassé le roi en h8 et garde g8 : ta tour fait mat en h7."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Anastasia's mate",
+    "fr": "Le mat d'Anastasie"
+   },
+   "intro": {
+    "en": "The knight closes the exit, and the king is stuck on the edge by its own pawn: the rook mates along the edge file.",
+    "fr": "Le cavalier ferme la sortie, et le roi est coincé sur le bord par son propre pion : la tour fait mat sur la colonne du bord."
+   },
+   "exos": [
+    {
+     "fen": "8/4N1pk/8/R7/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "a5h5"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your knight guards g8 and g6, the g7 pawn boxes in its own king. Mate with your rook.",
+      "fr": "Ton cavalier garde g8 et g6, le pion g7 enferme son roi. Fais mat avec ta tour."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Bring your rook to the king's file.",
+       "fr": "Ce n'est pas mat. Amène ta tour sur la colonne du roi."
+      }
+     },
+     "apres": {
+      "en": "The rook reaches the h-file: the king can go neither up, nor down, nor sideways.",
+      "fr": "La tour arrive sur la colonne h : le roi ne peut ni avancer, ni reculer, ni s'écarter."
+     }
+    },
+    {
+     "fen": "5rk1/p4pp1/8/3N4/8/R7/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d5e7"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "g8h7",
+      "a3h3"
+     ],
+     "consigne": {
+      "en": "First give a knight check that boxes in the black king, then mate on the h-file.",
+      "fr": "Donne d'abord un échec de cavalier qui enferme le roi noir, puis fais mat sur la colonne h."
+     },
+     "faux": {
+      "*": {
+       "en": "Start with a knight check that guards g8.",
+       "fr": "Commence par un échec de cavalier qui garde g8."
+      }
+     },
+     "apres": {
+      "en": "The knight on e7 guards g8 and g6, the g7 pawn blocks the rest: your rook mates on the h-file.",
+      "fr": "Le cavalier en e7 garde g8 et g6, le pion g7 bouche le reste : ta tour fait mat sur la colonne h."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Boden's mate",
+    "fr": "Le mat de Boden"
+   },
+   "intro": {
+    "en": "Two bishops crossing in front of a king castled on the queen side: one gives check, the other guards the escape squares.",
+    "fr": "Deux fous qui se croisent devant un roi roqué du côté de la dame : l'un fait échec, l'autre garde les cases de fuite."
+   },
+   "exos": [
+    {
+     "fen": "2kr4/p2n4/2p5/8/5B2/8/4BPPP/6K1 w - - 0 1",
+     "sol": [
+      "e2a6"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your f4 bishop guards b8 and c7. Mate with your other bishop.",
+      "fr": "Ton fou f4 garde b8 et c7. Fais mat avec ton autre fou."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your other bishop must give check through b7.",
+       "fr": "Ce n'est pas mat. Ton autre fou doit faire échec par la case b7."
+      }
+     },
+     "apres": {
+      "en": "The a6 bishop checks through b7, the f4 bishop guards b8 and c7, and the black pieces block d7 and d8: that is Boden's mate.",
+      "fr": "Le fou a6 fait échec par b7, le fou f4 garde b8 et c7, et les pièces noires bouchent d7 et d8 : c'est le mat de Boden."
+     }
+    },
+    {
+     "fen": "2kr4/pp1n4/2p5/7q/5B2/5Q2/4BPPP/6K1 w - - 0 1",
+     "sol": [
+      "f3c6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "b7c6",
+      "e2a6"
+     ],
+     "consigne": {
+      "en": "The b7 pawn shields the black king. Offer your queen on c6 to make it capture, then mate with your two bishops.",
+      "fr": "Le pion b7 protège le roi noir. Offre ta dame en c6 pour l'obliger à prendre, puis fais mat avec tes deux fous."
+     },
+     "faux": {
+      "*": {
+       "en": "Offer your queen with check to the b7 pawn: it will have to take it.",
+       "fr": "Offre ta dame avec échec au pion b7 : il devra la prendre."
+      }
+     },
+     "apres": {
+      "en": "The b7 pawn took your queen: the a6 diagonal opened, and your two bishops mate.",
+      "fr": "Le pion b7 a pris ta dame : la diagonale de a6 s'est ouverte, et tes deux fous font mat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The epaulette mate",
+    "fr": "Le mat de l'épaulette"
+   },
+   "intro": {
+    "en": "The king is flanked by its two rooks, like two epaulettes: they block the side squares, and the queen mates from the front.",
+    "fr": "Le roi est entouré de ses deux tours, comme de deux épaulettes : elles lui bouchent les cases du côté, et la dame fait mat de face."
+   },
+   "exos": [
+    {
+     "fen": "3rkr2/8/8/8/8/1Q6/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "b3e6"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "The black rooks block d8 and f8. Mate with your queen.",
+      "fr": "Les tours noires bouchent d8 et f8. Fais mat avec ta dame."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your queen must check from the front, two squares ahead of the king.",
+       "fr": "Ce n'est pas mat. Ta dame doit faire échec de face, deux cases devant le roi."
+      }
+     },
+     "apres": {
+      "en": "Your queen checks from the front and guards d7, e7 and f7: the rooks block the rest.",
+      "fr": "Ta dame fait échec de face et garde d7, e7 et f7 : les tours bouchent le reste."
+     }
+    },
+    {
+     "fen": "2rkr3/8/8/8/8/Q7/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "a3d6"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Same picture, one file over: find the mate.",
+      "fr": "Même dessin, une colonne plus loin : trouve le mat."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your queen must check from the front, two squares ahead of the king.",
+       "fr": "Ce n'est pas mat. Ta dame doit faire échec de face, deux cases devant le roi."
+      }
+     },
+     "apres": {
+      "en": "Your queen guards c7, d7 and e7, the rooks block c8 and e8: mate.",
+      "fr": "Ta dame garde c7, d7 et e7, les tours bouchent c8 et e8 : mat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Rook and bishop",
+    "fr": "La tour et le fou"
+   },
+   "intro": {
+    "en": "The bishop holds the long diagonal down to the corner, the rook closes the file next to it: the king in the corner has no square left.",
+    "fr": "Le fou tient la grande diagonale jusqu'au coin, la tour ferme la colonne d'à côté : le roi dans le coin n'a plus de case."
+   },
+   "exos": [
+    {
+     "fen": "7k/7p/8/8/8/8/3B1P1P/6RK w - - 0 1",
+     "sol": [
+      "d2c3"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your rook holds the g-file. Mate with your bishop.",
+      "fr": "Ta tour tient la colonne g. Fais mat avec ton fou."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your bishop must check along the long diagonal.",
+       "fr": "Ce n'est pas mat. Ton fou doit faire échec sur la grande diagonale."
+      }
+     },
+     "apres": {
+      "en": "The bishop checks along the long diagonal, the rook guards g8 and g7, and the h7 pawn blocks the rest.",
+      "fr": "Le fou fait échec sur la grande diagonale, la tour garde g8 et g7, et le pion h7 bouche le reste."
+     }
+    },
+    {
+     "fen": "6k1/p4p1p/8/8/8/B7/5P1P/R6K w - - 0 1",
+     "sol": [
+      "a1g1"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "g8h8",
+      "a3b2",
+      "f7f6",
+      "b2f6"
+     ],
+     "consigne": {
+      "en": "Mate in three: start with a rook check, then bring your bishop to the long diagonal.",
+      "fr": "Mat en trois coups : commence par un échec de tour, puis amène ton fou sur la grande diagonale."
+     },
+     "faux": {
+      "*": {
+       "en": "Start with a rook check on the g-file.",
+       "fr": "Commence par un échec de tour sur la colonne g."
+      }
+     },
+     "apres": {
+      "en": "The rook pushed the king into the corner, the bishop came to the long diagonal, and the f6 pawn only delayed the mate.",
+      "fr": "La tour a poussé le roi dans le coin, le fou est venu sur la grande diagonale, et le pion f6 n'a fait que retarder le mat."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 3,
+  "titre": {
+   "en": "The boss: an even stronger computer, without a knight",
+   "fr": "Le boss : l'ordinateur encore plus fort, sans un cavalier"
+  },
+  "intro": {
+   "en": "Last boss of the section: the computer plays at level 3, but starts a knight down. Watch for the mates you have just learned. No clock, and you can take back a move.",
+   "fr": "Dernier boss de la section : l'ordinateur joue au niveau 3, mais commence avec un cavalier de moins. Guette les mats que tu viens d'apprendre. Pas de pendule, et tu peux reprendre un coup."
+  },
+  "gagne": {
+   "en": "Boss beaten. You have finished the Tactics section.",
+   "fr": "Boss battu. Tu as fini la section Tactique."
+  }
+ }
+}

@@ -2,18 +2,18 @@
  "id": "decouverte",
  "theme": "Double attack",
  "titre": {
-  "en": "Discovered check and double check",
-  "fr": "La découverte et l'échec double"
+  "en": "Discovered check",
+  "fr": "L'échec à la découverte"
  },
  "desc": {
-  "en": "One piece steps aside and unmasks another: discovered check, double check, the battery.",
-  "fr": "Une pièce s'écarte et en démasque une autre : l'échec à la découverte, l'échec double, la batterie."
+  "en": "One piece steps aside, another gives check behind it. And the double check, where only the king can move.",
+  "fr": "Une pièce s'écarte, une autre donne échec derrière elle. Et l'échec double, où seul le roi peut bouger."
  },
  "etapes": [
   {
    "titre": {
-    "en": "Discovered check",
-    "fr": "L'échec à la découverte"
+    "en": "The piece that steps aside attacks",
+    "fr": "La pièce qui s'écarte attaque"
    },
    "intro": {
     "en": "In chapter 5, your piece stepped aside to unmask an attack. When what it unmasks is a check, it is even stronger: your opponent must save the king first. Meanwhile, the piece that stepped aside attacks whatever it wants.",
@@ -96,6 +96,70 @@
      "apres": {
       "en": "The black king had to move, and your rook took the queen.",
       "fr": "Le roi noir a dû bouger, et ta tour a pris la dame."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Unmasking with a pawn",
+    "fr": "Démasquer avec un pion"
+   },
+   "intro": {
+    "en": "A pawn can step aside too. As it moves forward, it opens the line of your bishop or rook: that is check, and at the same time the pawn attacks the squares diagonally in front of it.",
+    "fr": "Un pion peut aussi s'écarter. En avançant, il ouvre la ligne de ton fou ou de ta tour : c'est échec, et le pion attaque en même temps les cases en diagonale devant lui."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp1q1r1p/8/4P3/8/8/1B3PPP/R5K1 w - - 0 1",
+     "sol": [
+      "e5e6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "h8g8",
+      "e6d7"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king, but your e5 pawn is in the way. Push it: discovered check, and the pawn attacks two pieces.",
+      "fr": "Ton fou vise le roi noir, mais ton pion e5 est devant. Avance-le : échec à la découverte, et le pion attaque deux pièces."
+     },
+     "faux": {
+      "*": {
+       "en": "This move does not open your bishop's diagonal. Look at what stands between your bishop and the black king.",
+       "fr": "Ce coup n'ouvre pas la diagonale de ton fou. Regarde ce qui se trouve entre ton fou et le roi noir."
+      }
+     },
+     "apres": {
+      "en": "Black had to deal with the check, and your pawn took the queen.",
+      "fr": "Les Noirs ont dû parer l'échec, et ton pion a pris la dame."
+     }
+    },
+    {
+     "fen": "8/p3q3/6pp/R2P3k/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d5d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e7g5",
+      "a5g5"
+     ],
+     "consigne": {
+      "en": "Your rook aims at the black king along the fifth rank, but your d5 pawn is in the way. Push it with check: it attacks the queen too.",
+      "fr": "Ta tour vise le roi noir sur la cinquième rangée, mais ton pion d5 est devant. Avance-le avec échec : il attaque aussi la dame."
+     },
+     "faux": {
+      "*": {
+       "en": "This move does not open your rook's rank. Your d5 pawn is the one that must move.",
+       "fr": "Ce coup n'ouvre pas la rangée de ta tour. C'est ton pion d5 qui doit avancer."
+      }
+     },
+     "apres": {
+      "en": "The black queen stepped in front of your rook to block the check, and your rook took it. Had the king moved, your pawn would have taken the queen.",
+      "fr": "La dame noire s'est mise devant ta tour pour parer l'échec, et ta tour l'a prise. Si le roi avait bougé, ton pion aurait pris la dame."
      }
     }
    ]
@@ -229,55 +293,56 @@
   },
   {
    "titre": {
-    "en": "The battery",
-    "fr": "La batterie"
+    "en": "Seeing the discovery coming",
+    "fr": "Voir venir la découverte"
    },
    "intro": {
-    "en": "Two pieces on the same line form a battery: the front one strikes, the one behind protects it. The king cannot take a protected piece.",
-    "fr": "Deux pièces sur la même ligne forment une batterie : celle de devant frappe, celle de derrière la protège. Le roi ne peut pas prendre une pièce protégée."
+    "en": "The same weapon can be used against you. When an enemy piece stands in front of a rook or bishop aimed at your king, the threat is already there: take your king off the line before the piece steps aside.",
+    "fr": "La même arme peut servir contre toi. Quand une pièce adverse est devant une tour ou un fou qui vise ton roi, la menace est déjà là : enlève ton roi de la ligne avant qu'elle s'écarte."
    },
    "exos": [
     {
-     "fen": "5rk1/pp3pp1/7p/q7/8/8/PPQ2PPP/1B4K1 w - - 0 1",
+     "fen": "3r2k1/b4ppp/8/8/3n4/8/PPPQ2PP/4R1K1 w - - 0 1",
      "sol": [
-      "c2h7"
+      "g1h1",
+      "g1f1"
      ],
-     "mat": true,
+     "controle": "meilleur",
      "consigne": {
-      "en": "Your queen and bishop are lined up on the diagonal towards the black king. Checkmate in one move.",
-      "fr": "Ta dame et ton fou sont alignés sur la diagonale qui mène au roi noir. Fais échec et mat en un coup."
+      "en": "The black bishop aims at your king through the knight on d4. If the knight steps aside, that is check. Put your king to safety first.",
+      "fr": "Le fou noir vise ton roi à travers le cavalier d4. Si le cavalier s'écarte, c'est échec. Mets ton roi à l'abri avant."
      },
      "faux": {
       "*": {
-       "en": "That is not mate. Move your queen along your bishop's diagonal, up to the king.",
-       "fr": "Ce n'est pas mat. Avance ta dame sur la diagonale de ton fou, jusqu'au roi."
+       "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
+       "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup."
       }
      },
      "apres": {
-      "en": "Your queen goes right next to the king, protected by your bishop behind it.",
-      "fr": "Ta dame se colle au roi, protégée par ton fou resté derrière elle."
+      "en": "Now the knight may step aside: it is no longer check.",
+      "fr": "Le cavalier peut bien s'écarter maintenant : ce n'est plus échec."
      }
     },
     {
-     "fen": "r2q2k1/5p1p/6p1/8/8/2Q5/1B3PPP/6K1 w - - 0 1",
+     "fen": "1k2r3/ppp4b/8/8/4n3/8/PP2QPPP/1K1R4 w - - 0 1",
      "sol": [
-      "c3g7",
-      "c3h8"
+      "b1a1",
+      "b1c1"
      ],
-     "mat": true,
+     "controle": "meilleur",
      "consigne": {
-      "en": "Same idea on the long diagonal: your queen in front, your bishop behind. Checkmate in one move, there are two good squares.",
-      "fr": "Même idée sur la grande diagonale : ta dame devant, ton fou derrière. Fais échec et mat en un coup, il y a deux bonnes cases."
+      "en": "Same idea on the other side: the black bishop aims at your king through the knight on e4. Put your king to safety before the knight steps aside.",
+      "fr": "Même idée de l'autre côté : le fou noir vise ton roi à travers le cavalier e4. Mets ton roi à l'abri avant que le cavalier s'écarte."
      },
      "faux": {
       "*": {
-       "en": "That is not mate. Move your queen along the long diagonal, up to the king.",
-       "fr": "Ce n'est pas mat. Avance ta dame sur la grande diagonale, jusqu'au roi."
+       "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
+       "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup."
       }
      },
      "apres": {
-      "en": "Your bishop protects your queen along the whole diagonal: the king cannot take it.",
-      "fr": "Ton fou protège ta dame à travers toute la diagonale : le roi ne peut pas la prendre."
+      "en": "Now the knight may step aside: it is no longer check.",
+      "fr": "Le cavalier peut bien s'écarter maintenant : ce n'est plus échec."
      }
     }
    ]

@@ -1,0 +1,359 @@
+{
+ "id": "detourner",
+ "theme": "Deflection",
+ "titre": {
+  "en": "Deflection",
+  "fr": "Détourner"
+ },
+ "desc": {
+  "en": "Force the defending piece to leave its square: what it guarded falls.",
+  "fr": "Force la pièce qui défend à quitter sa case : ce qu'elle gardait tombe."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "Deflecting with a check",
+    "fr": "Détourner par un échec"
+   },
+   "intro": {
+    "en": "A piece defends an important square. Give a check that only this piece can block: to protect its king, it leaves its post, and the square it guarded is free.",
+    "fr": "Une pièce défend une case importante. Donne un échec que seule elle peut parer : pour protéger son roi, elle quitte sa place, et la case qu'elle gardait est libre."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp3rpp/8/q4N2/8/2Q5/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e1e8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f7f8",
+      "c3g7"
+     ],
+     "consigne": {
+      "en": "The black rook on f7 guards g7, the square where your queen wants to mate. Give a check that forces it off the seventh rank, then mate.",
+      "fr": "La tour noire f7 protège g7, la case où ta dame veut faire mat. Donne un échec qui l'oblige à quitter la septième rangée, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the f7 rook can block.",
+       "fr": "Cherche un échec que seule la tour f7 peut parer."
+      }
+     },
+     "apres": {
+      "en": "To block the check, the rook had to leave the seventh rank: mate came right after.",
+      "fr": "Pour parer l'échec, la tour a dû quitter la septième rangée : le mat est venu juste après."
+     }
+    },
+    {
+     "fen": "k7/ppr3pp/8/2N4q/8/5Q2/PPP5/1K1R4 w - - 0 1",
+     "sol": [
+      "d1d8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "c7c8",
+      "f3b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the c7 rook guards b7. Force it off the seventh rank, then mate.",
+      "fr": "Même idée de l'autre côté : la tour c7 protège b7. Oblige-la à quitter la septième rangée, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the c7 rook can block.",
+       "fr": "Cherche un échec que seule la tour c7 peut parer."
+      }
+     },
+     "apres": {
+      "en": "To block the check, the rook had to leave the seventh rank: mate came right after.",
+      "fr": "Pour parer l'échec, la tour a dû quitter la septième rangée : le mat est venu juste après."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting with an offer",
+    "fr": "Détourner par une offrande"
+   },
+   "intro": {
+    "en": "Sometimes you have to give a piece away. The defender must take it, otherwise things get worse: by taking it, it leaves the square it guarded.",
+    "fr": "Parfois, il faut donner une pièce. Le défenseur doit la prendre, sinon c'est pire pour lui : en la prenant, il quitte la case qu'il gardait."
+   },
+   "exos": [
+    {
+     "fen": "6k1/pp3ppp/q4n2/6NQ/8/B7/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e1e8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f6e8",
+      "h5h7"
+     ],
+     "consigne": {
+      "en": "The f6 knight is the only defender of h7. Offer it your rook with check, then mate.",
+      "fr": "Le cavalier f6 est seul à défendre h7. Offre-lui ta tour avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Offer a piece to the f6 knight, with check: it will have to take it.",
+       "fr": "Offre une pièce au cavalier f6, avec échec : il devra la prendre."
+      }
+     },
+     "apres": {
+      "en": "The knight took your rook: it no longer defended h7, and it is mate.",
+      "fr": "Le cavalier a pris ta tour : il ne défendait plus h7, et c'est mat."
+     }
+    },
+    {
+     "fen": "1k6/ppp3pp/2n4q/QN6/8/7B/PPP5/1K1R4 w - - 0 1",
+     "sol": [
+      "d1d8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "c6d8",
+      "a5a7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the c6 knight is the only defender of a7. Offer it your rook with check, then mate.",
+      "fr": "Même idée de l'autre côté : le cavalier c6 est seul à défendre a7. Offre-lui ta tour avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Offer a piece to the c6 knight, with check: it will have to take it.",
+       "fr": "Offre une pièce au cavalier c6, avec échec : il devra la prendre."
+      }
+     },
+     "apres": {
+      "en": "The knight took your rook: it no longer defended a7, and it is mate.",
+      "fr": "Le cavalier a pris ta tour : il ne défendait plus a7, et c'est mat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting the queen",
+    "fr": "Détourner la dame"
+   },
+   "intro": {
+    "en": "The enemy queen is often the last defender. Give a check that only she can answer: she must leave her square, and what she guarded falls.",
+    "fr": "La dame adverse est souvent la dernière à défendre. Donne un échec qu'elle seule peut parer : elle doit quitter sa case, et ce qu'elle gardait tombe."
+   },
+   "exos": [
+    {
+     "fen": "7k/q6p/8/5N2/8/8/5PQP/1R5K w - - 0 1",
+     "sol": [
+      "b1b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The black queen guards g7, where your queen wants to mate. Give a check only she can answer, then mate.",
+      "fr": "La dame noire garde g7, où ta dame veut faire mat. Donne un échec que seule elle peut parer, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the black queen can answer.",
+       "fr": "Cherche un échec que seule la dame noire peut parer."
+      }
+     },
+     "apres": {
+      "en": "The black queen took your rook: she no longer guarded g7. Your queen mates, protected by your knight.",
+      "fr": "La dame noire a pris ta tour : elle ne gardait plus g7. Ta dame fait mat, protégée par ton cavalier."
+     }
+    },
+    {
+     "fen": "k7/p6q/8/2N5/8/8/PQP5/K5R1 w - - 0 1",
+     "sol": [
+      "g1g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the black queen guards b7. Force her away, then mate.",
+      "fr": "Même idée de l'autre côté : la dame noire garde b7. Oblige-la à partir, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the black queen can answer.",
+       "fr": "Cherche un échec que seule la dame noire peut parer."
+      }
+     },
+     "apres": {
+      "en": "The black queen took your rook: she no longer guarded b7. Your queen mates, protected by your knight.",
+      "fr": "La dame noire a pris ta tour : elle ne gardait plus b7. Ta dame fait mat, protégée par ton cavalier."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting a pawn",
+    "fr": "Détourner un pion"
+   },
+   "intro": {
+    "en": "A pawn defends too. If you force it to capture, it leaves its file, and the file opens up for your pieces.",
+    "fr": "Un pion aussi défend. Si tu l'obliges à prendre, il quitte sa colonne, et la colonne s'ouvre pour tes pièces."
+   },
+   "exos": [
+    {
+     "fen": "6rk/pp4pp/8/8/5N2/3Q4/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "f4g6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g6",
+      "d3h3"
+     ],
+     "consigne": {
+      "en": "The black king is boxed in, and the h7 pawn blocks the h-file. Find the check that forces this pawn to capture, then mate.",
+      "fr": "Le roi noir est enfermé, et le pion h7 bouche la colonne h. Trouve l'échec qui oblige ce pion à prendre, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a knight check that only the h7 pawn can take.",
+       "fr": "Cherche un échec de cavalier que seul le pion h7 peut prendre."
+      }
+     },
+     "apres": {
+      "en": "The pawn took your knight and left the h-file: your queen mates on it.",
+      "fr": "Le pion a pris ton cavalier et a quitté la colonne h : ta dame y fait mat."
+     }
+    },
+    {
+     "fen": "kr6/pp6/8/8/2NQ4/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "c4b6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b6",
+      "d4a1"
+     ],
+     "consigne": {
+      "en": "Same idea on the other edge: the a7 pawn blocks the a-file. Force it to capture, then mate.",
+      "fr": "Même idée sur l'autre bord : le pion a7 bouche la colonne a. Oblige-le à prendre, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a knight check that only the a7 pawn can take.",
+       "fr": "Cherche un échec de cavalier que seul le pion a7 peut prendre."
+      }
+     },
+     "apres": {
+      "en": "The pawn took your knight: the a-file opened, and your queen mates on it.",
+      "fr": "Le pion a pris ton cavalier : la colonne a s'est ouverte, et ta dame y fait mat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting to promote",
+    "fr": "Détourner pour aller à dame"
+   },
+   "intro": {
+    "en": "When an enemy piece guards the square where your pawn wants to promote, deflect it: once it has gone, the pawn gets through.",
+    "fr": "Quand une pièce adverse garde la case où ton pion veut faire dame, détourne-la : une fois partie, le pion passe."
+   },
+   "exos": [
+    {
+     "fen": "3r1r1k/3Q2pp/4P3/8/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "e6e7"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "d8a8",
+      "e7f8q"
+     ],
+     "consigne": {
+      "en": "Your queen is attacked, but your e6 pawn can attack both black rooks. Push it.",
+      "fr": "Ta dame est attaquée, mais ton pion e6 peut attaquer les deux tours noires. Avance-le."
+     },
+     "faux": {
+      "*": {
+       "en": "Your e6 pawn attacks d8 and f8 if it moves forward: that is the move to play.",
+       "fr": "Ton pion e6 attaque d8 et f8 s'il avance : c'est lui qu'il faut jouer."
+      }
+     },
+     "apres": {
+      "en": "The d8 rook ran away, but your pawn took the f8 rook while promoting. Had the d8 rook taken your queen, this pawn would have promoted with mate.",
+      "fr": "La tour d8 s'est sauvée, mais ton pion a pris la tour f8 en faisant dame. Si la tour d8 avait pris ta dame, ce pion faisait dame et mat."
+     }
+    },
+    {
+     "fen": "1r4k1/1P3ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1",
+     "sol": [
+      "c1c8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "b8c8",
+      "b7c8q"
+     ],
+     "consigne": {
+      "en": "The b8 rook blocks your b7 pawn. Offer it your rook with check: if it takes, your pawn gets through.",
+      "fr": "La tour b8 bloque ton pion b7. Offre-lui ta tour avec échec : si elle la prend, ton pion passe."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the b8 rook can answer.",
+       "fr": "Cherche un échec que seule la tour b8 peut parer."
+      }
+     },
+     "apres": {
+      "en": "The rook took yours and left b8: your pawn promotes, and it is mate.",
+      "fr": "La tour a pris la tienne et a quitté b8 : ton pion fait dame, et c'est mat."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqkbnr/pp1ppp1p/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a stronger computer, two pawns down",
+   "fr": "Le boss : l'ordinateur plus fort, avec deux pions de moins"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2: it starts two pawns down. When one of its pieces defends something, ask yourself how to force it away. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2 : il commence avec deux pions de moins. Quand une de ses pièces défend quelque chose, demande-toi comment l'obliger à partir. Pas de pendule, et tu peux reprendre un coup."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to deflect a defender.",
+   "fr": "Boss battu. Tu sais détourner un défenseur."
+  }
+ }
+}

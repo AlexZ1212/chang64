@@ -1,0 +1,357 @@
+{
+ "id": "surcharge",
+ "theme": "Winning move",
+ "titre": {
+  "en": "The overloaded piece",
+  "fr": "La pièce surchargée"
+ },
+ "desc": {
+  "en": "A piece that must defend everything at once defends nothing. And the defender you remove.",
+  "fr": "Une pièce qui doit tout défendre à la fois ne défend plus rien. Et le défenseur qu'on élimine."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "Spotting the overloaded piece",
+    "fr": "Repérer la pièce surchargée"
+   },
+   "intro": {
+    "en": "An overloaded piece defends two things at once. To find it, look at each enemy defender and ask yourself what else it guards. If it cannot do everything, take what it defends.",
+    "fr": "Une pièce surchargée défend deux choses à la fois. Pour la trouver, regarde chaque défenseur adverse et demande-toi ce qu'il garde d'autre. S'il ne peut pas tout faire, prends ce qu'il défend."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp2b1pp/8/2n5/8/Q6P/5PP1/3R2K1 w - - 0 1",
+     "sol": [
+      "a3c5"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "h7h6",
+      "c5e7"
+     ],
+     "consigne": {
+      "en": "The e7 bishop defends the c5 knight, but it also guards the back rank. Take the knight, then keep going.",
+      "fr": "Le fou e7 défend le cavalier c5, mais il garde aussi la dernière rangée. Prends le cavalier, puis continue."
+     },
+     "faux": {
+      "*": {
+       "en": "Find the black piece that defends two things, and take one of them.",
+       "fr": "Cherche la pièce noire qui défend deux choses, et prends l'une d'elles."
+      }
+     },
+     "apres": {
+      "en": "If the bishop takes back on c5, your rook checks on d8 and mates. The bishop could not guard everything: you won the knight, then the bishop.",
+      "fr": "Si le fou reprend en c5, ta tour fait échec en d8 et mat. Le fou ne pouvait pas tout garder : tu as gagné le cavalier, puis le fou."
+     }
+    },
+    {
+     "fen": "7k/pp3bpp/8/3n4/8/7P/Q4PP1/2R3K1 w - - 0 1",
+     "sol": [
+      "c1c8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f7g8",
+      "a2d5",
+      "a7a6",
+      "d5g8"
+     ],
+     "consigne": {
+      "en": "The f7 bishop defends the d5 knight, but it also guards the back rank. Give a check that forces it to choose, then make the most of it.",
+      "fr": "Le fou f7 défend le cavalier d5, mais il garde aussi la dernière rangée. Donne un échec qui l'oblige à choisir, puis profites-en."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the f7 bishop can block.",
+       "fr": "Cherche un échec que seul le fou f7 peut parer."
+      }
+     },
+     "apres": {
+      "en": "The bishop had to step in front of its king: it no longer defended the knight. Your queen took it, then mated on g8, protected by your rook.",
+      "fr": "Le fou a dû se mettre devant son roi : il ne défendait plus le cavalier. Ta dame l'a pris, puis a fait mat en g8, protégée par ta tour."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Breaking the overloaded piece",
+    "fr": "Faire craquer la pièce surchargée"
+   },
+   "intro": {
+    "en": "When a piece guards two things, take one of them with check: it must take back, and it lets go of the other.",
+    "fr": "Quand une pièce garde deux choses, prends l'une d'elles avec échec : elle doit reprendre, et elle lâche l'autre."
+   },
+   "exos": [
+    {
+     "fen": "Rb5k/1r5p/8/3p1N2/8/8/6QP/7K w - - 0 1",
+     "sol": [
+      "a8b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "b7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The b7 rook defends the b8 bishop and the g7 square. Take the bishop with check, then mate.",
+      "fr": "La tour b7 défend le fou b8 et la case g7. Prends le fou avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the b7 rook defends, with check.",
+       "fr": "Prends ce que défend la tour b7, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The rook had to take back on b8: it no longer guarded g7, and your queen mates there.",
+      "fr": "La tour a dû reprendre en b8 : elle ne gardait plus g7, et ta dame y fait mat."
+     }
+    },
+    {
+     "fen": "k5bR/p5r1/8/2N1p3/8/8/PQ6/K7 w - - 0 1",
+     "sol": [
+      "h8g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "g7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the g7 rook defends the g8 bishop and the b7 square. Take the bishop with check, then mate.",
+      "fr": "Même idée de l'autre côté : la tour g7 défend le fou g8 et la case b7. Prends le fou avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the g7 rook defends, with check.",
+       "fr": "Prends ce que défend la tour g7, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The rook had to take back on g8: it no longer guarded b7, and your queen mates there.",
+      "fr": "La tour a dû reprendre en g8 : elle ne gardait plus b7, et ta dame y fait mat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The overloaded queen",
+    "fr": "La dame surchargée"
+   },
+   "intro": {
+    "en": "Even the queen cannot be everywhere. When she guards two things, take one with check: she must take back, and the other falls.",
+    "fr": "Même la dame ne peut pas être partout. Quand elle garde deux choses, prends l'une avec échec : elle doit reprendre, et l'autre tombe."
+   },
+   "exos": [
+    {
+     "fen": "1r5k/q6p/8/5N2/8/8/5PQP/1R5K w - - 0 1",
+     "sol": [
+      "b1b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The black queen defends the b8 rook and the g7 square. Take the rook with check, then mate.",
+      "fr": "La dame noire défend la tour b8 et la case g7. Prends la tour avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the black queen defends, with check.",
+       "fr": "Prends ce que défend la dame noire, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The queen had to take back on b8: she no longer guarded g7, and your queen mates there, protected by your knight.",
+      "fr": "La dame a dû reprendre en b8 : elle ne gardait plus g7, et ta dame y fait mat, protégée par ton cavalier."
+     }
+    },
+    {
+     "fen": "k5r1/p6q/8/2N5/8/8/PQP5/K5R1 w - - 0 1",
+     "sol": [
+      "g1g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the black queen defends the g8 rook and the b7 square. Take the rook with check, then mate.",
+      "fr": "Même idée de l'autre côté : la dame noire défend la tour g8 et la case b7. Prends la tour avec échec, puis fais mat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the black queen defends, with check.",
+       "fr": "Prends ce que défend la dame noire, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The queen had to take back on g8: she no longer guarded b7, and your queen mates there, protected by your knight.",
+      "fr": "La dame a dû reprendre en g8 : elle ne gardait plus b7, et ta dame y fait mat, protégée par ton cavalier."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The overloaded king",
+    "fr": "Le roi surchargé"
+   },
+   "intro": {
+    "en": "The king can defend too, but it can only be in one place. If it alone protects two pieces, take one with check: it takes back, and the other falls.",
+    "fr": "Le roi peut défendre, lui aussi, mais il ne peut être qu'à un endroit. S'il protège seul deux pièces, prends l'une avec échec : il reprend, et l'autre tombe."
+   },
+   "exos": [
+    {
+     "fen": "8/pp3k2/4b1np/8/2B5/8/PP5P/6RK w - - 0 1",
+     "sol": [
+      "c4e6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "f7e6",
+      "g1g6"
+     ],
+     "consigne": {
+      "en": "The black king alone defends the e6 bishop and the g6 knight. Take the bishop with check, then keep going.",
+      "fr": "Le roi noir est seul à défendre le fou e6 et le cavalier g6. Prends le fou avec échec, puis continue."
+     },
+     "faux": {
+      "*": {
+       "en": "Take one of the two pieces the king defends, with check.",
+       "fr": "Prends une des deux pièces que défend le roi, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The king took back on e6 and no longer defended the knight: your rook took it, with check.",
+      "fr": "Le roi a repris en e6 et ne défendait plus le cavalier : ta tour l'a pris, avec échec."
+     }
+    },
+    {
+     "fen": "8/2k3pp/pn1b4/8/5B2/8/P5PP/KR6 w - - 0 1",
+     "sol": [
+      "f4d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "c7d6",
+      "b1b6"
+     ],
+     "consigne": {
+      "en": "Same idea: the black king alone defends the d6 bishop and the b6 knight. Take the bishop with check, then keep going.",
+      "fr": "Même idée : le roi noir est seul à défendre le fou d6 et le cavalier b6. Prends le fou avec échec, puis continue."
+     },
+     "faux": {
+      "*": {
+       "en": "Take one of the two pieces the king defends, with check.",
+       "fr": "Prends une des deux pièces que défend le roi, avec échec."
+      }
+     },
+     "apres": {
+      "en": "The king took back on d6 and no longer defended the knight: your rook took it, with check.",
+      "fr": "Le roi a repris en d6 et ne défendait plus le cavalier : ta tour l'a pris, avec échec."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Removing a protected defender",
+    "fr": "Éliminer le défenseur protégé"
+   },
+   "intro": {
+    "en": "In chapter 6, the defender stood alone and could be taken in one move. Here it is protected: trade it off first, then take what it guarded.",
+    "fr": "Au chapitre 6, le défenseur était seul et se prenait en un coup. Ici, il est protégé : échange-le d'abord, puis prends ce qu'il gardait."
+   },
+   "exos": [
+    {
+     "fen": "8/p4pkp/5np1/3r2B1/8/3Q4/P4PPP/6K1 w - - 0 1",
+     "sol": [
+      "g5f6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "g7f6",
+      "d3d5"
+     ],
+     "consigne": {
+      "en": "The f6 knight alone defends the d5 rook, and the king protects it. Trade it off, then take the rook.",
+      "fr": "Le cavalier f6 est seul à défendre la tour d5, et le roi le protège. Échange-le, puis prends la tour."
+     },
+     "faux": {
+      "*": {
+       "en": "First trade off the defender of the d5 rook.",
+       "fr": "Échange d'abord le défenseur de la tour d5."
+      }
+     },
+     "apres": {
+      "en": "Your bishop took the knight with check, the king took back, and the d5 rook was no longer defended.",
+      "fr": "Ton fou a pris le cavalier avec échec, le roi a repris, et la tour d5 n'était plus défendue."
+     }
+    },
+    {
+     "fen": "8/pkp4p/1pn5/1B2r3/8/4Q3/PPP4P/1K6 w - - 0 1",
+     "sol": [
+      "b5c6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "b7c6",
+      "e3e5"
+     ],
+     "consigne": {
+      "en": "Same idea: the c6 knight, protected by the king, alone defends the e5 rook. Trade it off, then take the rook.",
+      "fr": "Même idée : le cavalier c6, protégé par le roi, est seul à défendre la tour e5. Échange-le, puis prends la tour."
+     },
+     "faux": {
+      "*": {
+       "en": "First trade off the defender of the e5 rook.",
+       "fr": "Échange d'abord le défenseur de la tour e5."
+      }
+     },
+     "apres": {
+      "en": "Your bishop took the knight with check, the king took back, and the e5 rook was no longer defended.",
+      "fr": "Ton fou a pris le cavalier avec échec, le roi a repris, et la tour e5 n'était plus défendue."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a real game against a stronger computer",
+   "fr": "Le boss : une vraie partie contre l'ordinateur plus fort"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2, on equal terms, from the start of the game. Look for enemy pieces that defend two things at once. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2, à égalité, depuis le début de la partie. Cherche les pièces adverses qui défendent deux choses à la fois. Pas de pendule, et tu peux reprendre un coup."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to spot an overloaded piece.",
+   "fr": "Boss battu. Tu sais repérer une pièce surchargée."
+  }
+ }
+}

@@ -11,7 +11,7 @@ on construit le site.
 | `plan.json` | L'ordre des chapitres (`chapitres`), les sections (`sections`, voir plus bas) et, tant que des chapitres restent à sortir, la phrase « À venir » (`aVenir`, 10 langues ; sans elle, la ligne ne s'affiche pas). |
 | `debut.json` | Le chapitre 1, « Je débute ». Son contenu est dans l'application (`ui3.js`, `debutEtapes`) : ce fichier ne porte que son titre et sa description (`"integre": true`). |
 | `regles.json`, `securite.json`, `mats.json`, `menaces.json`, `clouer.json`, `ouverture.json`, `finales.json`, `mat2.json` | Un chapitre chacun (chapitres 2 à 9, section « Les bases »). |
-| `decouverte.json` | Chapitre 10, premier de la section « Tactique » (2026-12-01). |
+| `decouverte.json`, `detourner.json`, `surcharge.json`, `motifs.json` | Chapitres 10 à 13, section « Tactique » (2026-12-01). |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",

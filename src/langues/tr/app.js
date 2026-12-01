@@ -1733,5 +1733,15 @@ module.exports = {
 "This tournament is over.":"Bu turnuva bitti.",
 "The tournament is open in another tab.":"Turnuva başka bir sekmede açık.",
 "Connection lost. Open the tournament again in a moment.":"Bağlantı koptu. Turnuvayı birazdan yeniden aç.",
-"Join the tournament":"Turnuvaya katıl"
+"Join the tournament":"Turnuvaya katıl",
+"My tournaments":"Turnuvalarım",
+"Next tournament":"Sonraki turnuva",
+"See the tournament":"Turnuvayı gör",
+"Tournaments":"Turnuvalar",
+"Podiums":"Podyumlar",
+"First places":"Birincilikler",
+"Your tournaments":"Turnuvaların",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Henüz turnuva oynamadın. Her cumartesi ve pazar saat {time}'de bir turnuva var: tüm üyelere açık, 30 dakikalık bir Blitz arenası.",
+"Your results are kept for one year.":"Sonuçların bir yıl saklanır.",
+"The first 50 are shown.":"İlk 50 gösteriliyor."
 };

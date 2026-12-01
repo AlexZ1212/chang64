@@ -1735,5 +1735,15 @@ module.exports = {
 "This tournament is over.":"Этот турнир окончен.",
 "The tournament is open in another tab.":"Турнир открыт в другой вкладке.",
 "Connection lost. Open the tournament again in a moment.":"Связь потеряна. Открой турнир снова чуть позже.",
-"Join the tournament":"Войти в турнир"
+"Join the tournament":"Войти в турнир",
+"My tournaments":"Мои турниры",
+"Next tournament":"Следующий турнир",
+"See the tournament":"Открыть турнир",
+"Tournaments":"Турниры",
+"Podiums":"Призовые места",
+"First places":"Первые места",
+"Your tournaments":"Твои турниры",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Ты ещё не играл в турнирах. Турнир проходит каждую субботу и каждое воскресенье в {time}: 30-минутная блиц-арена, открытая для всех участников.",
+"Your results are kept for one year.":"Твои результаты хранятся один год.",
+"The first 50 are shown.":"Показаны первые 50."
 };

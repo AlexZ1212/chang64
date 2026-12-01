@@ -1733,5 +1733,15 @@ module.exports = {
 "This tournament is over.":"Ten turniej się skończył.",
 "The tournament is open in another tab.":"Turniej jest otwarty w innej karcie.",
 "Connection lost. Open the tournament again in a moment.":"Połączenie utracone. Otwórz turniej ponownie za chwilę.",
-"Join the tournament":"Wchodzę do turnieju"
+"Join the tournament":"Wchodzę do turnieju",
+"My tournaments":"Moje turnieje",
+"Next tournament":"Następny turniej",
+"See the tournament":"Zobacz turniej",
+"Tournaments":"Turnieje",
+"Podiums":"Podia",
+"First places":"1. miejsca",
+"Your tournaments":"Twoje turnieje",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Nie grałeś jeszcze w turnieju. Turniej jest w każdą sobotę i niedzielę o {time}: 30-minutowa arena Blitz otwarta dla wszystkich członków.",
+"Your results are kept for one year.":"Twoje wyniki są przechowywane przez rok.",
+"The first 50 are shown.":"Pokazano pierwszych 50."
 };

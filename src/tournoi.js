@@ -34,3 +34,48 @@ function tnJouer() {
 /* L'arene : un ecran de l'onglet Jouer. Son contenu est dessine par le lot. */
 if ($("pane-tournoi")) ecranDeclarer("tournoi", { onglets: ["tab-jouer"], blocs: ["pane-tournoi"], habille: "corps",
   ouvrir() { if (typeof lotCharger === "function") lotCharger("tournoi").then(ok => { if (ok && typeof tnAreneOuvrir === "function") tnAreneOuvrir(); }); } });
+
+/* ---------- « Mes tournois » dans le menu (2026-12-01, phase 4) ----------
+   La ligne se montre a un membre connecte une fois les tournois ouverts :
+   le meme repere que les badges des tournois (bxEtat().c.tournois, pose
+   par tnLire quand le serveur des parties repond actif: 1, garde avec le
+   compte). Tant que l'interrupteur TOURNOIS est eteint, rien ne le pose et
+   la ligne reste cachee, comme la carte dans Jouer. Le samedi et le
+   dimanche, ouvrir le menu demande au serveur s'il y a un tournoi (au plus
+   une fois par minute, tnLire) ; les autres jours, aucune requete.
+   La vue elle-meme est dessinee par mes_tournois.js, dans le lot
+   « tournoi », qui vient a la premiere ouverture. */
+function tnMenuOuvert() { return !!(typeof cp !== "undefined" && cp && typeof bxEtat === "function" && bxEtat().c.tournois); }
+function tnMenuLigne() { const l = $("menuTournoisLigne"); if (l) l.hidden = !tnMenuOuvert(); }
+if (typeof abonner === "function") abonner("menu:ouvrir", "tournoi", () => {
+  tnMenuLigne();
+  if (typeof cp === "undefined" || !cp || tnMenuOuvert() || !tnJourDeTournoi(Date.now()) || typeof lotCharger !== "function") return;
+  lotCharger("tournoi").then(ok => { if (ok && typeof tnLire === "function") tnLire(false).then(tnMenuLigne); });
+});
+if (typeof abonner === "function") abonner("menu:vue", "tournoi", {
+  avant(ev) {
+    const v = $("menuTournoisVue");
+    if (ev.args[0] !== "tournois") { if (v) v.hidden = true; return; }
+    ev.args = ["accueil"];
+    return { v: v };
+  },
+  apres(ev, g) {
+    if (!g || !g.v) return;
+    const v = g.v, tiroir = $("menuTiroir");
+    for (const e of document.querySelectorAll("#menuTiroir .tiroir-vue")) e.hidden = e !== v;
+    $("menuRetour").hidden = false;
+    $("menuTitre").textContent = t("My tournaments");
+    poserHtml(v, '<p class="cp-note cp-centre">' + echapper(t("Loading…")) + "</p>"); v.scrollTop = 0;
+    if (!mouvementCalme() && v.animate) v.animate([{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,.7,.3,1)" });
+    ev.resultat = undefined;
+    const ok = typeof lotCharger === "function" ? lotCharger("tournoi") : Promise.resolve(false);
+    ok.then(pret => {
+      if (v.hidden || !tiroir || tiroir.hidden) return;
+      if (!pret || typeof mtVue !== "function") { poserHtml(v, '<p class="cp-msg">' + echapper(t("No connection. Check your network and try again.")) + "</p>"); return; }
+      mtVue("liste");
+    });
+  }
+});
+document.addEventListener("click", ev => {
+  if (ev.target.closest && ev.target.closest("[data-vue-tournois]")) menuVue("tournois");
+});

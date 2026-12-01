@@ -1733,5 +1733,15 @@ module.exports = {
 "This tournament is over.":"Turnamen ini sudah selesai.",
 "The tournament is open in another tab.":"Turnamen terbuka di tab lain.",
 "Connection lost. Open the tournament again in a moment.":"Koneksi terputus. Buka turnamen lagi sebentar lagi.",
-"Join the tournament":"Ikut turnamen"
+"Join the tournament":"Ikut turnamen",
+"My tournaments":"Turnamenku",
+"Next tournament":"Turnamen berikutnya",
+"See the tournament":"Lihat turnamen",
+"Tournaments":"Turnamen",
+"Podiums":"Podium",
+"First places":"Juara 1",
+"Your tournaments":"Turnamenmu",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Kamu belum pernah ikut turnamen. Ada satu setiap Sabtu dan Minggu pukul {time}: arena Blitz 30 menit yang terbuka untuk semua anggota.",
+"Your results are kept for one year.":"Hasilmu disimpan selama satu tahun.",
+"The first 50 are shown.":"Ditampilkan 50 teratas."
 };

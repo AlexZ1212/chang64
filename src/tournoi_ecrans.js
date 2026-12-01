@@ -75,7 +75,8 @@ function tnDuree(ms) {
   if (s >= 3600) return t("{h} h {m} min", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) });
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
-function tnMeta(p) { return tnHeure(p.debut) + " · " + t("{n} min", { n: Math.round((p.fin - p.debut) / 60000) }) + " · Blitz 5+3"; }
+/* Des virgules, jamais de « · » comme separateur (regle d Alexandre, rappelee le 01/12). */
+function tnMeta(p) { return tnHeure(p.debut) + ", " + t("{n} min", { n: Math.round((p.fin - p.debut) / 60000) }) + ", Blitz 5+3"; }
 const tnJoueurs = n => t(n === 1 ? "{n} player" : "{n} players", { n });
 const tnEnCours = n => t(n === 1 ? "{n} game in progress" : "{n} games in progress", { n });
 
@@ -350,7 +351,7 @@ function tnAreneHtml() {
       '<p class="tn-ligne">' + echapper(tnJoueurs(tnNb(m.nb))) + "</p>" + tnRegles() + tnBouton("sortir", "Leave the tournament");
   }
   const tuiles = [[{ fin: m.fin }, "Left"], [moi.rang ? moi.rang : "–", "Rank"], [tnNb(moi.pts), "Points"]];
-  const sous = "Blitz 5+3 · " + tnJoueurs(tnNb(m.nb)) + " · " + tnEnCours(tnNb(m.jeu));
+  const sous = "Blitz 5+3, " + tnJoueurs(tnNb(m.nb)) + ", " + tnEnCours(tnNb(m.jeu));
   let milieu = "";
   if (m.arrete || m.phase === "fini") milieu = tnStatut(t("The tournament is over.")) + (moi.rang ? tnBouton("resultat", "See the result", true) : "");
   else if (moi.sorti) milieu = tnStatut(t("You no longer play in this tournament: your profile is private, or you are in a class."));

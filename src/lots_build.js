@@ -24,8 +24,9 @@ const LOTS = [
   ["compte", ["compte_ecrans.js", "classes_ecrans.js"]],
   /* Tournois du week-end (2026-11-30, phase 4) : la carte de Jouer, l'arene,
      le bandeau de la partie, la fin. Demande par tournoi.js (demarrage) le
-     samedi et le dimanche seulement. */
-  ["tournoi", ["tournoi_ecrans.js"]]
+     samedi et le dimanche seulement, et par « Mes tournois » dans le menu
+     (mes_tournois.js, 2026-12-01). */
+  ["tournoi", ["tournoi_ecrans.js", "mes_tournois.js"]]
 ];
 const PREFIXE = "/prog/lot-";
 /* Ce que la construction ajoute a la fin d'un lot. */

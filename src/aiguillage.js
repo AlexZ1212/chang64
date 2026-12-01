@@ -99,8 +99,9 @@ const AIG_ORDRE = {
      ["accueil"] pour montrer leur vue : les abonnes plus a l'interieur et le
      coeur voient « accueil ». Tant que ce lot n'est pas venu, compte_lot
      (compte.js) ouvre ces trois vues de la meme facon, sur « Chargement… »,
-     et fait venir le lot. */
-  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "classes", "compte_lot", "webapp", "defis", "objectif"],
+     et fait venir le lot. « tournoi » (tournoi.js, 2026-12-01) ouvre de la
+     meme facon « Mes tournois » et fait venir le lot « tournoi ». */
+  "menu:vue": ["compte_duels", "compte_joueurs", "compte", "classes", "tournoi", "compte_lot", "webapp", "defis", "objectif"],
   /* Partie contre l'ordinateur enregistree (saveFinishedGame, ui2.js). Chaque
      abonne note gameSaved dans « avant » : il ne reagit dans « apres » que si
      la partie vient d'etre enregistree par cet appel. */
@@ -160,8 +161,8 @@ const AIG_ORDRE = {
   "menu:point": ["compte_duels", "classes"],
   /* Tiroir du menu ouvert (menuOuvrir, menu.js). Apres le coeur :
      compte_lot fait venir les ecrans du compte en fond, compte_duels relit
-     les defis entre membres. */
-  "menu:ouvrir": ["compte_duels", "compte_lot", "classes"],
+     les defis entre membres ; tournoi montre ou cache « Mes tournois ». */
+  "menu:ouvrir": ["compte_duels", "compte_lot", "classes", "tournoi"],
   /* Un ecran de « Mon compte » dessine (cpVue, compte.js ; e.args = [ecran,
      donnees]). Apres le coeur : pays relit le pays et la fiche privee du
      serveur sur l'ecran « connecte ». */

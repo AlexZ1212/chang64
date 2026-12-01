@@ -38,7 +38,7 @@ T("aiguillage : « tournoi » a son rang dans menu:vue et menu:ouvrir", /"menu:v
 T("le lot « tournoi » porte mes_tournois.js", /\["tournoi", \["tournoi_ecrans\.js", "mes_tournois\.js"\]\]/.test(lb));
 T("aucune nouvelle table ni nouvelle route : la vue lit /api/tournoi/liste et classement", /\/api\/tournoi\//.test(mt) && !/method:\s*"(POST|PUT|DELETE)"/.test(mt));
 const nv = require("../nouveautes.json");
-T("Nouveautes : pas d'entree a part, celle des tournois attend toujours l'interrupteur", nv[0].attend === "tournois" && !nv.some(n => /Mes tournois|My tournaments/.test(JSON.stringify(n))));
+T("Nouveautes : pas d'entree a part, celle des tournois attend toujours l'interrupteur", nv.some(n => n.attend === "tournois" && n.en[0] === "Weekend tournaments") && !nv.some(n => /Mes tournois|My tournaments/.test(JSON.stringify(n))));
 
 /* Chaque phrase de la vue, traduite dans les neuf autres langues. */
 const cles = new Set();

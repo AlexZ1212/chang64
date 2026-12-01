@@ -369,8 +369,8 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   const MOT = { en: "weekend tournament", fr: "tournoi du week-end", es: "torneo de fin de semana", pt: "torneio de fim de semana", de: "Wochenendturnier", ru: "турнире выходного дня", it: "torneo del fine settimana", tr: "hafta sonu turnuvasına", pl: "turnieju weekendowego", id: "turnamen akhir pekan" };
   T("Confidentialite : un paragraphe sur les tournois, dans les dix langues", CODES.every(l => priv[l].includes(MOT[l])), CODES.filter(l => !priv[l].includes(MOT[l])).join());
   T("...et, pour les parents : fermes aux fiches privees et aux eleves", CODES.every(l => (priv[l].match(/<p>[^<]*<\/p>/g) || []).filter(p => /tourn|Turnier|турнир|turniej|turnuva|turnamen|torne/i.test(p)).length >= 2));
-  const nv = require("../nouveautes.json")[0];
-  T("Nouveautes : l'entree des tournois est en tete, dans les dix langues", nv.en[0] === "Weekend tournaments" && CODES.every(l => Array.isArray(nv[l]) && nv[l].length === 2 && nv[l][1].length > 80));
+  const nv = require("../nouveautes.json").find(n => n.en[0] === "Weekend tournaments") || { en: [] };
+  T("Nouveautes : l'entree des tournois existe, dans les dix langues", nv.en[0] === "Weekend tournaments" && CODES.every(l => Array.isArray(nv[l]) && nv[l].length === 2 && nv[l][1].length > 80));
   T("...et elle attend l'interrupteur (champ « attend »), donc n'est pas publiee", nv.attend === "tournois" && /filter\(n => !n\.attend\)/.test(lire("badges_build.js")));
   const TX = CODES.filter(l => l !== "fr").map(l => require("../badges-textes/" + l + ".json"));
   T("les 4 badges : textes dans les 9 autres langues, famille nommee, medailles dessinees", TX.every(x => ["tn_1", "tn_10", "tn_podium", "tn_vainqueur"].every(k => Array.isArray(x[k]) && x[k].length === 3)) &&

@@ -150,7 +150,7 @@
       "titre": "Analyser et coach",
       "tests": [
         "check_analyse_position_perso", "check_parties_analyser", "check_coach_cas", "check_coach_exercices",
-        "check_coach_pourquoi", "check_coach_revue", "check_import_pgn", "check_lien_position",
+        "check_coach_pourquoi", "check_coach_revue", "check_coach_mat2_vitesse", "check_import_pgn", "check_lien_position",
         "check_pgn_analyser", "check_revue_pas_a_pas", "uitest7"
       ],
       "sources": [

@@ -300,22 +300,24 @@
   }
 
   /* ---------- P5. Erreurs a revoir ---------- */
+  /* Depuis le 01/12 (chantier 20) : plus de phrase « Ce qui revient le
+     plus » a part. Le mot du coach (renderMistakeQueue, ui2.js) dit deja
+     quel motif revient le plus, avec les vrais nombres ; s'il a une lecon,
+     on la pose dedans, avec une phrase qui y renvoie. Pas de mot du coach
+     (moins de 3 erreurs, egalite) : pas de lecon non plus. */
   function erreursLecon() {
     const box = $i("mistakeGrid");
-    if (!box || !box.firstChild || typeof prog === "undefined" || !prog || !Array.isArray(prog.mistakeQueue)) return;
+    if (!box || !box.firstChild) return;
     quandPret(() => {
-      if (!box.firstChild || box.querySelector(".lecons-revient")) return;
-      const now = Date.now(), par = {};
-      prog.mistakeQueue.filter(m => (m.due || 0) <= now && m.theme && MOTIF_LECON[m.theme]).forEach(m => { par[m.theme] = (par[m.theme] || 0) + 1; });
-      const th = Object.keys(par).sort((a, b) => par[b] - par[a] || t(a).localeCompare(t(b)))[0];
-      if (!th) return;
-      const v = voletHtml(MOTIF_LECON[th], t("To understand: {lesson}", { lesson: entree(MOTIF_LECON[th]).t }));
+      const c = box.querySelector(".erreurs-coach[data-motif]");
+      if (!c || c.querySelector(".lecons-revient")) return;
+      const cle = MOTIF_LECON[c.dataset.motif];
+      const v = cle ? voletHtml(cle, t("To understand: {lesson}", { lesson: (entree(cle) || {}).t || "" })) : "";
       if (!v) return;
       const d = document.createElement("div");
       d.className = "lecons-revient";
-      poserHtml(d, '<p class="lecons-phrase">' + ech(t("What comes back most: {pattern}.", { pattern: t(th) })) + "</p>" + v);
-      const avant = box.querySelector(".erreurs-maitrise");
-      box.insertBefore(d, avant || null);
+      poserHtml(d, '<p class="lecons-phrase">' + ech(t("Look at the lesson before redoing them.")) + "</p>" + v);
+      (c.querySelector(".erreurs-coach-texte") || c).appendChild(d);
     });
   }
   if (typeof renderMistakeQueue === "function") {

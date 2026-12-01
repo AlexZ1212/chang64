@@ -480,7 +480,13 @@ const S = {
   ligue_groupe: [F("users-three"), "bronze"],
   ligue_monte: [P("p", G) + A("caret-double-up"), "argent"],
   ligue_tour: [P("r", G) + T("7", 17, -7, 14.5), "or"],
-  ligue_dame: [P("q", G) + A("crown"), "or"]
+  ligue_dame: [P("q", G) + A("crown"), "or"],
+  /* Erreurs a revoir (chantier 20, 01/12) : exercices rates sus par coeur.
+     Memoire d'elephant : l'elephant exact du logo (E, oeil creuse), le cerveau
+     au-dessus du dos, dans l'anneau ; medaille sans relief clair (planche.js). */
+  err_1: [F("brain"), "bronze"],
+  err_10: [P("n", G) + A("arrow-counter-clockwise"), "argent"],
+  err_50: [E("translate(2 8) scale(.76)") + `<g data-accent="1">${F("brain", "translate(-6 -15) scale(.32)")}</g>`, "or"]
 };
 const C = require(path.join(RACINE, "src/badges-catalogue.js"));
 const absents = C.map(b => b[0]).filter(id => !S[id]);

@@ -1774,5 +1774,16 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Giriş açıldığında, saat {time}'de bana haber ver",
 "On Saturday":"Cumartesi",
 "On Sunday":"Pazar",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Bu cihazda bir bildirim, asla 22.00 ile 08.00 arasında değil. İstediğin zaman kapatabilirsin."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Bu cihazda bir bildirim, asla 22.00 ile 08.00 arasında değil. İstediğin zaman kapatabilirsin.",
+/* Erreurs a revoir plus lisibles (chantier 20, 01/12) */
+"The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Yanlış yaptığın bulmacalar buraya geri gelir. Birini birkaç gün arayla beş kez çöz, artık onu ezbere bilirsin.",
+"to review today":"bugün tekrar edilecek",
+"will come back later":"daha sonra gelecek",
+"known by heart":"ezbere biliniyor",
+"Review it":"Tekrar et",
+"Review all {n}":"{n} bulmacayı tekrar et",
+"The coach's word":"Antrenörün sözü",
+"What comes back most often: {pattern}, {n} of your {total} mistakes.":"En sık geri gelen: {pattern}, {total} hatandan {n} tanesi.",
+"Look at the lesson before redoing them.":"Tekrar çözmeden önce derse göz at.",
+"Next medal: {n} of {total}":"Sonraki madalya: {n}/{total}"
 };

@@ -2844,7 +2844,9 @@ function exerciceFini(won,msg){
       const mi=prog.mistakeQueue.findIndex(m=>m.id===puzzle.id);
       if(mi!==-1){
         const m=prog.mistakeQueue[mi];
-        if(m.box>=5)prog.mistakeQueue.splice(mi,1);
+        /* 5e reussite : sue par coeur, comptee pour la pastille et les
+           medailles des erreurs (bxErreurSue, badges.js, 01/12). */
+        if(m.box>=5){prog.mistakeQueue.splice(mi,1);if(typeof bxErreurSue==="function")bxErreurSue();}
         else{
           const delayDays=(typeof SRS_DELAYS_DAYS!=="undefined"&&SRS_DELAYS_DAYS[m.box-1])||1;
           m.box++;m.due=Date.now()+delayDays*86400000;

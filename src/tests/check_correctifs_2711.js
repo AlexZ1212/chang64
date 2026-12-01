@@ -64,8 +64,9 @@ const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
   console.log("--- 19. Rien ne se lit sous le degrade des rangees qui defilent ---");
   {
     const css = lire("template.html");
-    T("rangee des pastilles d'erreurs : degrade colle au bord, sur toute la hauteur, sans arrondi", /\.erreurs-defile::before,\.erreurs-defile::after\{top:0;bottom:0;width:44px;border-radius:0\}/.test(css) && /\.erreurs-defile::before\{left:0;/.test(css) && /\.erreurs-defile::after\{right:0;/.test(css));
-    T("toutes les rangees : partie opaque plus large (44 px, opaque a 70 %)", /\.defile::before,\.defile::after\{[^}]*width:44px/.test(css) && (css.match(/var\(--ink\) 70%,transparent/g) || []).length === 4);
+    /* 01/12 (chantier 20) : la rangee des motifs d'Erreurs a revoir est retiree (choix d'Alexandre), son degrade avec elle. */
+    T("rangee des pastilles d'erreurs retiree : plus de degrade a regler", !/\.erreurs-defile/.test(css));
+    T("toutes les rangees : partie opaque plus large (44 px, opaque a 70 %)", /\.defile::before,\.defile::after\{[^}]*width:44px/.test(css) && (css.match(/var\(--ink\) 70%,transparent/g) || []).length === 2);
   }
 
   console.log("--- 1. Ma progression : ni cesure ni grand interligne ---");
@@ -131,7 +132,7 @@ const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
   {
     const css = lire("template.html");
     T("la variable --jauge vaut 6 px", /:root\{--jauge:6px\}/.test(css));
-    for (const sel of [".ap-barre", ".progressbar", ".stats-barre", ".erreurs-barre i", ".defi-barre", ".cpl-jauge"]) {
+    for (const sel of [".ap-barre", ".progressbar", ".stats-barre", ".defi-barre", ".cpl-jauge"]) {
       const m = css.match(new RegExp(sel.replace(/[.]/g, "\\.").replace(/ /g, " ") + "\\{[^}]*\\}"));
       T(sel + " : height:var(--jauge)", m && /height:var\(--jauge\)/.test(m[0]) && !/border:1px/.test(m[0]), m && m[0].slice(0, 80));
     }

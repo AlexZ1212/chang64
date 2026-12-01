@@ -80,7 +80,7 @@ function bxMedaille(id,gagne){
     '<circle r="55" fill="url(#'+i+'t)"/><circle r="47" fill="url(#'+i+'f)"/>'+
     '<circle r="43" fill="none" stroke="'+m.grave+'" stroke-opacity=".35" stroke-width="1"/>'+
     '<circle r="47" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>'+
-    (gagne?'<rect class="bx-relief" x="-60" y="-60" width="120" height="120" transform="translate(0 .9)" fill="#fff" opacity=".45" mask="url(#'+i+'m)"/>':"")+
+    (gagne&&!(md&&md[2]==="sans-relief")?'<rect class="bx-relief" x="-60" y="-60" width="120" height="120" transform="translate(0 .9)" fill="#fff" opacity=".45" mask="url(#'+i+'m)"/>':"")+
     '<rect class="bx-grave" x="-60" y="-60" width="120" height="120" fill="'+m.grave+'" mask="url(#'+i+'m)"/>'+
     (gagne?'<g clip-path="url(#'+i+'c)"><rect class="bx-reflet" x="-22" y="-80" width="30" height="160" fill="url(#'+i+'r)" transform="rotate(22)" opacity=".7"/></g>':"")+
     "</svg>";
@@ -97,6 +97,12 @@ function bxEtat(){
 }
 function bxMarquer(id){const b=bxEtat();if(!b.f[id]){b.f[id]=1;return true;}return false;}
 function bxCle(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+/* Un exercice rate vient d'etre reussi une 5e fois, a quelques jours d'ecart :
+   il sort de la file des erreurs (finishPuzzle, ui.js). Avant le 01/12 rien
+   n'en gardait la trace ; ce compteur nourrit la pastille « sus par coeur »
+   et les medailles err_*. Appele en fin d'exercice : la fenetre Bravo
+   arrive donc a la fin, jamais pendant. */
+function bxErreurSue(){const b=bxEtat();b.c.errSues=(typeof b.c.errSues==="number"?b.c.errSues:0)+1;if(typeof checkBadges==="function")checkBadges();}
 function bxVerifier(){if(typeof checkBadges==="function")checkBadges();saveProg();}
 /* Une activite (exercice reussi, partie ou finale terminee, Makruk...) :
    jour d'activite, jour de la semaine, jours speciaux, week-end, retour. */
@@ -144,6 +150,9 @@ function bxAcquis(id){
   if(id==="sem_toute")return BX_JOURS.every(j=>b.f["sem_"+j]);
   if(id==="jeu_10")return (b.c.vic||0)>=10;
   if((r=id.match(/^ouv_(5|15|30)$/)))return (Array.isArray(b.c.ouvFam)?b.c.ouvFam.length:0)>=+r[1];
+  /* Erreurs a revoir (chantier 20, 01/12) : exercices rates sus par coeur,
+     compte par bxErreurSue a la 5e reussite espacee. */
+  if((r=id.match(/^err_(\d+)$/)))return (b.c.errSues||0)>=+r[1];
   /* Defis de la semaine (defis.js). */
   if(id==="defi_1")return (b.c.defisFaits||0)>=1;
   if(id==="defi_10")return (b.c.defisFaits||0)>=10;

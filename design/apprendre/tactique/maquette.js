@@ -7,18 +7,18 @@
 (function () {
   const sections = [
     { avant: "debut", nom: "Les bases", desc: "Les règles, les premiers mats, les premières tactiques. 9 chapitres." },
-    { avant: "decouverte", nom: "Tactique", desc: "Les coups qui gagnent : découvrir, détourner, combiner, mater en trois. 4 chapitres." }
+    { avant: "decouverte", nom: "Tactique", desc: "Les coups qui gagnent : découvrir, détourner, surcharger, mater. 4 chapitres." }
   ];
   const chapitres = [
-    { id: "decouverte", titre: "La découverte et l'échec double", desc: "Une pièce s'écarte et en démasque une autre : l'échec à la découverte, l'échec double, la batterie." },
-    { id: "detourner", titre: "Détourner et surcharger", desc: "Une pièce qui défend trop de choses, ou qu'on attire ailleurs, laisse tomber ce qu'elle gardait." },
-    { id: "combinaisons", titre: "Les combinaisons en deux coups", desc: "Un premier coup qui force, puis celui qui gagne. Et le coup tranquille, qui ne donne ni échec ni prise." },
-    { id: "mat3", titre: "Le mat en trois", desc: "Trois coups qui forcent le mat, et les mats célèbres : arabe, Anastasie, Boden, le legs de Philidor." }
+    { id: "decouverte", titre: "L'échec à la découverte", desc: "Une pièce s'écarte, une autre donne échec derrière elle. Et l'échec double, où seul le roi peut bouger." },
+    { id: "detourner", titre: "Détourner", desc: "Force la pièce qui défend à quitter sa case : ce qu'elle gardait tombe." },
+    { id: "surcharge", titre: "La pièce surchargée", desc: "Une pièce qui doit tout défendre à la fois ne défend plus rien. Et le défenseur qu'on élimine." },
+    { id: "motifs", titre: "Les mats de motif", desc: "Cinq mats à reconnaître d'un coup d'œil : arabe, Anastasie, Boden, l'épaulette, la tour et le fou." }
   ];
   /* Position verifiee par Stockfish (profondeur 14) : Cc5+ et Cc3+ gagnent
      la dame, tout autre coup perd la partie (-540 et moins). */
   const lecon1 = {
-    titre: "L'échec à la découverte",
+    titre: "La pièce qui s'écarte attaque",
     intro: "Quand ta pièce s'écarte et démasque un échec, l'adversaire doit d'abord sauver son roi. Pendant ce temps, la pièce qui s'est écartée peut attaquer ce qu'elle veut.",
     exos: [{
       fen: "r3k3/pp3ppp/8/8/q3N3/8/5PPP/4R1K1 w - - 0 1",
@@ -28,7 +28,7 @@
       apres: "Les Noirs doivent d'abord parer l'échec. Ta pièce qui s'est écartée prend la dame au coup suivant."
     }]
   };
-  const autres = ["L'échec double", "Le mat par échec double", "La batterie", "Les rayons X"].map(t => ({ titre: t, intro: "…", exos: [lecon1.exos[0]] }));
+  const autres = ["Démasquer avec un pion", "L'échec double", "Le mat par échec double", "Voir venir la découverte"].map(t => ({ titre: t, intro: "…", exos: [lecon1.exos[0]] }));
   const boss = {
     titre: "Le boss : l'ordinateur plus fort, sans un fou",
     intro: "Bats l'ordinateur au niveau 2 : il commence avec un fou de moins. Cherche les pièces que tu peux écarter avec échec. Pas de pendule, et tu peux reprendre un coup.",

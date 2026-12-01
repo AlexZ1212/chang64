@@ -202,6 +202,8 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
       /* Quitter l'ecran d'une partie par correspondance referme son fil : elle
          attend sur le serveur, et ne retient ni l'onglet Jouer ni les fenetres. */
       if (e.args[0] !== "friend" && directId && directEstCorr()) directQuitter(mode !== "friend");
+      /* Une partie en direct finie ne garde pas #partie= hors de son ecran (direct_ecran.js). */
+      else if (e.args[0] !== "friend" && directId && typeof directLienMaj === "function") directLienMaj(e.args[0]);
     },
     apres(e) {
       /* Arriver sur Jouer relit la liste (2026-11-28 : elle attendait jusqu'a

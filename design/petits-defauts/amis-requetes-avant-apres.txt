@@ -1,0 +1,2 @@
+AVANT | chargement (7 s) : [4077] | liste perimee, Contre un ami + menu + panneau dans la meme seconde : [8182,8264]
+APRES | chargement (7 s) : [4081] | liste perimee, Contre un ami + menu + panneau dans la meme seconde : [8166]

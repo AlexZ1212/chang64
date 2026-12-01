@@ -311,6 +311,7 @@ function directRecu(e) {
   if (e.phase !== "attente") directHasard = null;
   if ((neuve && e.phase !== "attente") || debutee) { try { SON.debut(); } catch (x) {} }
   if (mode === "friend") directMontrer();
+  directLienMaj();
   /* Par correspondance, chaque etat peut changer la liste et la pastille. */
   if (e.cad[0] >= 86400 && typeof corrBientot === "function") corrBientot();
   /* Badges des parties entre membres : seulement une fois la partie finie (badges_membres.js). */
@@ -484,6 +485,21 @@ function directBrancher(id) {
     }
   });
   directPanneau();
+}
+/* #partie= dans l'adresse (2026-12-01) : il ramene a une partie qu'on joue
+   encore, pas a une partie finie. Hors de l'ecran de la partie, une partie
+   finie ne garde plus son adresse : recharger depuis Apprendre rouvrait sa
+   fenetre de fin. Une revanche qui commence la remet (meme partie, n neuf),
+   seulement si l'adresse n'a pas d'autre fragment. Appele en quittant
+   l'ecran (corr.js) et a chaque etat recu. */
+function directLienMaj(versEcran) {
+  if (!directId || !directE) return;
+  const ecran = versEcran || mode, ici = location.hash.match(DIRECT_LIEN);
+  if (directE.phase === "fin" && ecran !== "friend") {
+    if (ici && ici[1] === directId) { try { window.history.replaceState(null, "", location.pathname + location.search); } catch (x) {} }
+  } else if ((directE.phase === "debut" || directE.phase === "jeu") && !location.hash) {
+    try { window.history.replaceState(null, "", location.pathname + location.search + "#partie=" + directId); } catch (x) {}
+  }
 }
 function directQuitter(silence) {
   if (directHasard && !silence) { directHasard = null; directChercherFin(); }

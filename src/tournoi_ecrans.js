@@ -92,6 +92,8 @@ async function tnLire(force) {
     else if (r.ok && d && typeof d.actif === "number") {
       TN.j = d;
       if (typeof d.h === "number") TN.ecart = d.h - Date.now();
+      /* Rappel des tournois : la cle des notifications du site (notifs.js). */
+      if (d.cle && typeof notifsCle === "function") notifsCle(d.cle);
     }
   } catch (e) {}
   /* Les badges des tournois ne se montrent qu'une fois les tournois ouverts (bxVisible). */
@@ -140,7 +142,15 @@ function tnCarteHtml(c) {
     '<span class="tn-quand">' + quand + "</span>" +
     (desc ? '<span class="jouer-desc">' + echapper(desc) + "</span>" : "") +
     (ferme ? '<span class="tn-ferme">' + echapper(ferme) + "</span>" : "") +
-    (go ? '<span class="jouer-go">' + echapper(go) + "</span>" : "") + "</span>";
+    (go || tnRappelLien() ? '<span class="tn-liens">' + (go ? '<span class="jouer-go">' + echapper(go) + "</span>" : "") + tnRappelLien() + "</span>" : "") + "</span>";
+}
+/* Rappel des tournois (2026-12-01, choix d'Alexandre : DANS la carte, a cote
+   de « Les regles → ») : il ouvre « Mes tournois » sur les deux interrupteurs.
+   Pas pour une porte fermee, ni sans notifications possibles sur l'appareil. */
+function tnRappelLien() {
+  const j = TN.j;
+  if (!j || !j.actif || j.ferme || !j.cle || typeof notifsCas !== "function" || notifsCas() === "non") return "";
+  return '<span class="jouer-go tn-rappel" data-tn-rappel="1">' + tnE(j.rappel ? "Reminder on →" : "Notify me →") + "</span>";
 }
 function tnFermePhrase(f) {
   if (f === "prive") return t("Tournaments are open to all members. Your private profile closes them.");
@@ -379,6 +389,7 @@ function tnClassement(m) {
 }
 document.addEventListener("click", ev => {
   const c = ev.target.closest && ev.target.closest("#tnCarte");
+  if (c && ev.target.closest("[data-tn-rappel]")) { TN.rappelOuvrir = true; if (typeof menuOuvrir === "function") { menuOuvrir(); menuVue("tournois"); } return; }
   if (c) { tnCarteClic(); return; }
   const b = ev.target.closest && ev.target.closest("[data-tn]");
   if (!b || !b.closest("#pane-tournoi")) return;

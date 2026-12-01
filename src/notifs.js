@@ -24,6 +24,12 @@
  * Ce que l'appareil retient (localStorage, chang64:notifs) : le choix (oui ou
  * non), si la carte a deja ete montree, et le pseudo qui a choisi. Un autre
  * compte sur le meme appareil repart de zero.
+ *
+ * Rappel des tournois (2026-12-01, QCM d'Alexandre : reglages separes) : le
+ * meme abonnement de l'appareil sert aussi au rappel (mes_tournois.js). Le
+ * serveur sait, par appareil, si les avis de la correspondance sont voulus
+ * (corr). rt : cet appareil s'est abonne pour le rappel. Eteindre l'un ne
+ * retire l'abonnement que si l'autre n'en a plus besoin.
  */
 const NOTIFS_GARDE = "chang64:notifs";
 let notifsServeur = "";       /* la cle publique du site ; vide = pas de notifications */
@@ -93,10 +99,12 @@ async function notifsAbonnement(creer) {
   return sub;
 }
 function notifsFuseau() { return -new Date().getTimezoneOffset(); }
-async function notifsEnvoyer(sub) {
+/* corr : les avis de la correspondance sont voulus sur cet appareil (1) ou non (0). */
+async function notifsEnvoyer(sub, corr) {
   const j = sub.toJSON ? sub.toJSON() : {};
   if (!j.endpoint || !j.keys) return false;
-  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau() } });
+  if (corr === undefined) corr = notifsChoix().v === "oui" ? 1 : 0;
+  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau(), corr: corr } });
   return !!(r && r.ok);
 }
 /* Le membre le demande : c'est ici, et seulement ici, que le navigateur pose
@@ -110,7 +118,7 @@ async function notifsActiver() {
     if (p === "default") p = await new Promise(r => { const x = Notification.requestPermission(r); if (x && x.then) x.then(r, () => r("default")); });
     if (p === "granted") {
       const sub = await notifsAbonnement(true);
-      if (!sub || !(await notifsEnvoyer(sub))) throw new Error("abonnement");
+      if (!sub || !(await notifsEnvoyer(sub, 1))) throw new Error("abonnement");
       const o = notifsChoix();
       o.v = "oui"; o.carte = 1;
       notifsSuivi = true;   /* le serveur vient de le recevoir */
@@ -127,7 +135,9 @@ async function notifsCouper() {
   notifsOccupe = true; notifsMessage = "";
   try {
     const sub = await notifsAbonnement(false);
-    if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
+    /* L'appareil sert encore au rappel des tournois : il reste abonne, sans les avis de la correspondance. */
+    if (sub && notifsChoix().rt) await notifsEnvoyer(sub, 0);
+    else if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
   } catch (e) {}
   const o = notifsChoix();
   o.v = "non"; o.carte = 1;
@@ -142,13 +152,50 @@ async function notifsCouper() {
    la page ne peut pas le savoir, elle redit donc l'abonnement une fois par
    chargement). Le serveur n'ecrit que si quelque chose a change. */
 async function notifsSuivre() {
-  if (notifsSuivi || notifsOccupe || !notifsAllumees()) return;
+  if (notifsSuivi || notifsOccupe || !(notifsAllumees() || notifsRappelAllume())) return;
   notifsSuivi = true;
   try {
     const sub = await notifsAbonnement(true);
     if (!sub) return;
     await notifsEnvoyer(sub);
   } catch (e) {}
+}
+
+/* ---------- Le rappel des tournois (2026-12-01, mes_tournois.js) ---------- */
+function notifsRappelAllume() {
+  return notifsCas() === "pret" && Notification.permission === "granted" && !!notifsChoix().rt;
+}
+/* oui : abonner l'appareil pour le rappel (la fenetre du navigateur ne s'ouvre
+   qu'ici, apres un geste du membre) ; non : il n'en a plus besoin, et
+   l'abonnement part si la correspondance n'en veut pas non plus. Rend vrai
+   si l'appareil est pret. */
+async function notifsRappelAppareil(oui) {
+  if (notifsOccupe) return false;
+  notifsOccupe = true;
+  let fait = false;
+  try {
+    if (oui) {
+      if (notifsCas() !== "pret") throw new Error("cas");
+      let p = Notification.permission;
+      if (p === "default") p = await new Promise(r => { const x = Notification.requestPermission(r); if (x && x.then) x.then(r, () => r("default")); });
+      if (p === "granted") {
+        const sub = await notifsAbonnement(true);
+        if (!sub || !(await notifsEnvoyer(sub))) throw new Error("abonnement");
+        const o = notifsChoix(); o.rt = 1; notifsGarder(o);
+        notifsSuivi = true;
+        fait = true;
+      }
+    } else {
+      const o = notifsChoix(); o.rt = 0; notifsGarder(o);
+      if (o.v !== "oui") {
+        const sub = await notifsAbonnement(false);
+        if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
+      }
+      fait = true;
+    }
+  } catch (e) {}
+  notifsOccupe = false;
+  return fait;
 }
 
 /* ---------- L'interrupteur, sous la liste des parties ---------- */
@@ -244,6 +291,8 @@ function notifsPartie(e) {
 /* Un toucher sur une notification, page deja ouverte (message du service worker). */
 function notifsToucher(d) {
   if (!d || d.c64 !== "notif") return;
+  /* Le rappel des tournois : l'arene (tournoi.js). */
+  if (d.g === "tournoi") { if (typeof tnAllerAuTournoi === "function") tnAllerAuTournoi(); return; }
   try {
     if (typeof corrEnPartie === "function" && corrEnPartie()) { if (typeof corrActualiser === "function") corrActualiser(); return; }
     if (typeof d.id === "string" && /^[a-z2-9]{12}$/.test(d.id) && d.g !== "invite" && typeof corrOuvrir === "function") corrOuvrir(d.id);
@@ -275,10 +324,13 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
     /* Revenu des reglages : l'autorisation a peut-etre change. */
     if (!document.hidden) notifsRendre();
   });
-  /* Notification touchee, application fermee : elle s'ouvre sur #parties. */
+  /* Notification touchee, application fermee : elle s'ouvre sur #parties
+     (ou #tournoi pour le rappel des tournois). */
   const versParties = () => {
-    if (location.hash !== "#parties") return;
+    if (location.hash !== "#parties" && location.hash !== "#tournoi") return;
+    const tournoi = location.hash === "#tournoi";
     try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (tournoi && typeof tnAllerAuTournoi === "function") { tnAllerAuTournoi(); return; }
     setMode("jouer"); if (typeof goTop === "function") goTop();
   };
   if (document.readyState === "complete") setTimeout(versParties, 0);

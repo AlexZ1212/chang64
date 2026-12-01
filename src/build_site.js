@@ -2452,7 +2452,8 @@ self.addEventListener("notificationclick",e=>{
   const d=e.notification.data||{};
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
-  const url=base+(id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Rappel des tournois (2026-12-01) : l'arene. */
+  const url=base+(d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

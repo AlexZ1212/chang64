@@ -62,7 +62,79 @@ function mtProchain(j) {
   return mtSect(now >= p.debut ? "In progress" : "Next tournament") +
     '<div class="cpd-carte mt-prochain"><p class="cpd-titre">' + echapper(tnTitre(p.debut)) + "</p>" +
     '<p class="mt-meta">' + echapper(mtJour(p.debut)) + '</p><p class="mt-meta">' + echapper(tnMeta(p)) + "</p>" + etat +
-    (bouton ? '<div class="cpd-boutons"><button type="button" class="btn primary" data-mt-ouvrir="' + echapper(p.id) + '">' + mtE(bouton) + "</button></div>" : "") + "</div>";
+    (bouton ? '<div class="cpd-boutons"><button type="button" class="btn primary" data-mt-ouvrir="' + echapper(p.id) + '">' + mtE(bouton) + "</button></div>" : "") +
+    (mtRappelPossible() ? '<div class="mt-rappel" id="mtRappel">' + mtRappelHtml() + "</div>" : "") + "</div>";
+}
+
+/* ---------- Le rappel des tournois (2026-12-01) ----------
+   Choix d'Alexandre (QCM du 01/12) : deux interrupteurs, « Le samedi » et
+   « Le dimanche » ; reglages separes de ceux de la correspondance ; jamais la
+   nuit de l'appareil. Le rappel est garde avec le compte (serveur des
+   parties, rappels_tournoi) ; l'appareil, lui, doit etre abonne aux
+   notifications (notifs.js, notifsRappelAppareil). Si elles ne sont pas
+   encore permises, la carte « Autoriser » d'abord, comme pour la
+   correspondance. */
+const MT_RP = { ouvert: false, occupe: false, msg: "" };
+const MT_CLOCHE = '<svg class="mt-cloche" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg>';
+function mtRappelPossible() {
+  const j = TN.j;
+  return !!(j && j.actif && j.prochain && !j.ferme && j.cle && typeof notifsCas === "function" && notifsCas() !== "non");
+}
+/* L'heure ou le rappel part : 16 h 50 a Paris, dite a l'heure de l'appareil. */
+const mtRappelHeure = () => tnHeure(TN.j.prochain.inscription);
+function mtRappelHtml() {
+  const j = TN.j, jours = j.rappel | 0, heure = mtRappelHeure(), cas = notifsCas();
+  const msg = MT_RP.msg ? '<p class="cp-msg" role="status">' + echapper(MT_RP.msg) + "</p>" : "";
+  if (!MT_RP.ouvert) {
+    if (!jours) return msg + '<div class="cpd-boutons"><button type="button" class="btn" data-mt-rp="ouvrir">' + MT_CLOCHE + mtE("Notify me") + "</button></div>";
+    const quand = jours === 3 ? "Notified on Saturday and Sunday at {time}" : jours === 1 ? "Notified on Saturday at {time}" : "Notified on Sunday at {time}";
+    return '<p class="mt-rappel-etat">' + MT_CLOCHE + echapper(t(quand, { time: heure })) + "</p>" + msg +
+      '<div class="cpd-boutons"><button type="button" class="btn" data-mt-rp="ouvrir">' + mtE("Change") + "</button></div>";
+  }
+  const carte = (texte, sous, oui, non) => '<div class="notifs-carte"><b>' + mtE(texte) + "</b>" + (sous ? "<span>" + mtE(sous) + "</span>" : "") +
+    '<span class="notifs-boutons"><button type="button" class="btn primary" data-mt-rp="' + oui[0] + '">' + mtE(oui[1]) + '</button><button type="button" class="btn" data-mt-rp="fermer">' + mtE(non) + "</button></span></div>";
+  if (cas === "ios") return carte("On iPhone and iPad, install chang64 to be notified.", "", ["installer", "See how"], "No thanks");
+  if (cas === "bloque") return '<div class="notifs-carte"><b>' + mtE("Notifications are blocked for chang64 in your browser settings.") + "</b><span>" + echapper(t(notifsAideEtapes())) + "</span>" +
+    '<span class="notifs-boutons"><button type="button" class="btn" data-mt-rp="fermer">' + mtE("Close") + "</button></span></div>";
+  if (Notification.permission !== "granted") return msg + carte("To be notified, allow notifications on this device.", "On this device, never between 10 pm and 8 am.", ["autoriser", "Allow"], "No thanks");
+  const bascule = (bit, txt) => '<button type="button" class="adapte cp-prive" role="switch" data-mt-rp="jour" data-mt-rp-j="' + bit + '" aria-checked="' + ((jours & bit) ? "true" : "false") + '"' +
+    (MT_RP.occupe ? " disabled" : "") + '><span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte">' + mtE(txt) + "</span></button>";
+  return '<p class="cpd-titre mt-rappel-titre">' + echapper(t("Notify me at {time}, when entry opens", { time: heure })) + "</p>" +
+    bascule(1, "On Saturday") + bascule(2, "On Sunday") + msg +
+    '<p class="cp-note">' + mtE("A notification on this device, never between 10 pm and 8 am. You can remove it at any time.") + "</p>" +
+    '<div class="cpd-boutons"><button type="button" class="btn" data-mt-rp="fermer">' + mtE("Close") + "</button></div>";
+}
+function mtRappelRendre() { const b = $("mtRappel"); if (b) poserHtml(b, mtRappelHtml()); }
+async function mtRappelGeste(b) {
+  const a = b.dataset.mtRp;
+  MT_RP.msg = "";
+  if (a === "ouvrir") { MT_RP.ouvert = true; mtRappelRendre(); return; }
+  if (a === "fermer") { MT_RP.ouvert = false; mtRappelRendre(); return; }
+  if (a === "installer") { if (typeof notifsInstaller === "function") notifsInstaller(); return; }
+  if (MT_RP.occupe) return;
+  if (a === "autoriser") {
+    MT_RP.occupe = true; mtRappelRendre();
+    const ok = await notifsRappelAppareil(true);
+    MT_RP.occupe = false;
+    if (!ok && Notification.permission !== "denied") MT_RP.msg = t("Notifications could not be turned on. Try again later.");
+    mtRappelRendre();
+    return;
+  }
+  if (a === "jour") {
+    const avant = TN.j.rappel | 0, jours = avant ^ (+b.dataset.mtRpJ & 3);
+    MT_RP.occupe = true; mtRappelRendre();
+    let ok = true;
+    /* Un jour allume : l'appareil doit etre abonne (sans rien demander, la permission est donnee). */
+    if (jours && !notifsRappelAllume()) ok = await notifsRappelAppareil(true);
+    if (ok) { const r = await directPoster("notifs", { rappel: jours }); ok = !!(r && r.ok); }
+    if (ok) {
+      TN.j.rappel = jours;
+      if (!jours) await notifsRappelAppareil(false);
+    } else MT_RP.msg = t("Notifications could not be turned on. Try again later.");
+    MT_RP.occupe = false;
+    mtRappelRendre();
+    if (typeof tnCarteDessiner === "function") tnCarteDessiner();
+  }
 }
 
 /* ---------- Les ecrans ---------- */
@@ -76,6 +148,8 @@ async function mtVue(ecran, d) {
     return;
   }
   if (ecran === "liste") {
+    /* Venu du lien « Me prevenir → » de la carte de Jouer : les interrupteurs tout de suite. */
+    if (TN.rappelOuvrir) { TN.rappelOuvrir = false; MT_RP.ouvert = true; MT_RP.msg = ""; }
     const [j, r] = await Promise.all([tnLire(false), mtApi("liste")]);
     if (r.s !== 200) { poser(t("My tournaments"), mtProchain(j) + '<p class="cp-msg">' + echapper(mtErreur(r)) + "</p>"); return; }
     const l = r.j || {}, miens = Array.isArray(l.miens) ? l.miens : [], c = l.compteurs || {};
@@ -114,6 +188,8 @@ async function mtVue(ecran, d) {
   }
 }
 document.addEventListener("click", ev => {
+  const rp = ev.target.closest && ev.target.closest("#menuTournoisVue [data-mt-rp]");
+  if (rp) { mtRappelGeste(rp); return; }
   const b = ev.target.closest && ev.target.closest("#menuTournoisVue [data-mt], #menuTournoisVue [data-mt-ouvrir]");
   if (!b) return;
   if (b.dataset.mtOuvrir) {

@@ -2511,6 +2511,22 @@ function repriseApres(p,sq){
     return g.moves().some(x=>x.to===i);
   }catch(e){return true;}
 }
+/* La piece posee sur sq apres le premier coup de la solution : {piece:"n",
+   promo} (promo : ce premier coup est une promotion qui arrive sur sq). */
+function pieceApres(p,sq){
+  try{
+    const g=new Game(p.fen),m=g.moves().find(x=>g.uci(x)===p.sol[0]);if(!m)return null;
+    g.makeMove(m);
+    const rangees=g.fen().split(" ")[0].split("/"),r=rangees[8-+sq[1]];if(!r)return null;
+    let col=0;
+    for(const ch of r){
+      if(/\d/.test(ch)){col+=+ch;continue;}
+      if(col===sq.charCodeAt(0)-97)return {piece:ch.toLowerCase(),promo:p.sol[0].length===5&&p.sol[0].slice(2,4)===sq};
+      col++;
+    }
+    return null;
+  }catch(e){return null;}
+}
 /* Point « exercice:explication » (aiguillage.js, 2026-11-29) : pourquoi.js y
    ajoute le clouage des coups silencieux. */
 function explainSentence(p){return aiguiller("exercice:explication",this,arguments,explicationExercice);}
@@ -2525,8 +2541,16 @@ function explicationExercice(p){
     case "Double attack": {
       if(!ex.targets||ex.targets.length<2)return "";
       const [a,b]=ex.targets;
-      return t("The piece on {from} attacks both {p1} and {p2} at once.",
-        {from:ex.from,p1:groupe(a.piece,a.sq),p2:groupe(b.piece,b.sq)});
+      const cibles={from:ex.from,p1:groupe(a.piece,a.sq),p2:groupe(b.piece,b.sq)};
+      /* La piece qui attaque est nommee (2026-12-01) : « Le pion en e5 »,
+         jamais « la piece » (un pion n'est pas une piece) ; apres une
+         promotion, « la nouvelle dame ». Lue sur l'echiquier apres le premier
+         coup de la solution ; introuvable, l'ancienne phrase. */
+      const qui=pieceApres(p,ex.from);
+      if(qui&&qui.promo&&(qui.piece==="q"||qui.piece==="n"))
+        return t(qui.piece==="q"?"The new queen on {from} attacks both {p1} and {p2} at once.":"The new knight on {from} attacks both {p1} and {p2} at once.",cibles);
+      if(qui)return t("{attacker} attacks both {p1} and {p2} at once.",Object.assign(cibles,{attacker:groupe(qui.piece,ex.from)}));
+      return t("The piece on {from} attacks both {p1} and {p2} at once.",cibles);
     }
     case "Pin":
     case "Skewer":
@@ -2627,7 +2651,7 @@ function phraseLigne(p){
   const gain=suiteV?"":phraseGain(b),premier=b.san[0],dernier=b.san[b.san.length-1],plusieurs=b.san.length>1;
   if(p.theme==="Quiet move"){
     const base=t("{move} captures nothing and gives no check.",{move:premier});
-    if(suiteV&&!b.mat){const ps=phraseSuite(suiteV);if(ps)return base+" "+ps;}
+    if(suiteV&&!b.mat){const ps=phraseSuite(suiteV,b.san[1]);if(ps)return base+" "+ps;}
     if(b.mat)return base+" "+t("It prepares checkmate.");
     if(gain&&plusieurs)return base+" "+t("It prepares {last}, which wins {gain}.",{last:dernier,gain:gain});
     if(gain)return base+" "+t("Yet it wins {gain}.",{gain:gain});
@@ -2658,12 +2682,23 @@ function phraseLigne(p){
      Stockfish apres le coup (explain.suite, meme outil, mode --suites),
      coupee au premier coup a nous qui mate ou gagne du materiel et le garde
      apres la reponse adverse. Sans elle, silence. */
-  if(!b.mat&&(!parts.length||suiteV)&&p.explain&&p.explain.suite){const ps=phraseSuite(p.explain.suite);if(ps)parts.push(ps);}
+  if(!b.mat&&(!parts.length||suiteV)&&p.explain&&p.explain.suite){const ps=phraseSuite(p.explain.suite,b.san[1]);if(ps)parts.push(ps);}
   return parts.join(" ");
 }
-function phraseSuite(su){
+/* rejouee : la reponse adverse que la solution rejoue a l'ecran. Si la suite
+   de Stockfish part d'une autre reponse, la phrase le dit (« Si l'adversaire
+   joue plutot … ») au lieu d'annoncer une « meilleure defense » que le
+   joueur ne voit pas jouer (2026-12-01, p193181, p87177). */
+function phraseSuite(su,rejouee){
   if(!su||!su.san||!(su.san.length>=2||su.matEn))return "";
-  const reponse=su.san[0],ligne=su.san.slice(1).join(" ");
+  const reponse=su.san[0],ligne=su.san.slice(1).join(" "),net=x=>String(x||"").replace(/[+#!?]/g,"");
+  if(rejouee&&net(rejouee)!==net(reponse)){
+    if(su.matEn)return t("If the opponent plays {reply} instead, mate is forced in {n} moves.",{reply:reponse,n:su.matEn});
+    if(su.avantage)return t("If the opponent plays {reply} instead, after {next} the advantage stays decisive.",{reply:reponse,next:su.san[1]});
+    if(su.mat)return t("If the opponent plays {reply} instead, the continuation {line} mates.",{reply:reponse,line:ligne});
+    const g2=phraseGain({gagne:su.gagne||{},perdu:su.perdu||{}});
+    return g2?t("If the opponent plays {reply} instead, the continuation {line} wins {gain}.",{reply:reponse,line:ligne,gain:g2}):"";
+  }
   /* Repli des coups de position au gain lointain (2026-10-26) : mat force
      annonce par Stockfish, ou avantage d'au moins deux pions apres la
      meilleure defense. */

@@ -46,7 +46,7 @@ abonner("exercice:fini","objectif",{
         if(c.objDernier!==auj){
           c.objSerie=c.objDernier===bxCle(hier)?(c.objSerie||0)+1:1;
           c.objDernier=auj;
-          if(c.objSerie%OBJ_JOURS_GEL===0&&c.gels<OBJ_GELS_MAX){c.gels++;objAnnoncer("gel",t("Freeze earned!"),t("It will save your streak if you miss a day."));}
+          if(c.objSerie%OBJ_JOURS_GEL===0&&c.gels<OBJ_GELS_MAX){c.gels++;objAnnoncer("gel",t("Freeze earned!"),t("It protects your streak by itself if you miss a day. Tap to learn more."),gelExpliquer);}
         }
         bxMarquer("obj_atteint");
         /* Petite annonce (2026-11-24, demande d'Alexandre) : en fin d'exercice,
@@ -73,11 +73,18 @@ abonner("exercice:fini","objectif",{
       const manques=Math.round((new Date(cle+"T12:00:00")-new Date(prog.lastDay+"T12:00:00"))/864e5)-1;
       if(manques>=1&&manques<=c.gels){
         c.gels-=manques;
+        /* Jours geles (2026-12-01) : notes pour le calendrier. Un jour gele
+           ne se rattrape pas et son gel n'est jamais rendu (Alexandre, 30/11). */
+        gelNoter(gelManques(prog.lastDay,cle));
         const hier=new Date(auj);hier.setDate(hier.getDate()-1);
         prog.lastDay=bxCle(hier);
         bxMarquer("obj_gel");
         objAnnoncer("gel",t("Streak saved!"),t("A freeze was used, your streak continues."));
         objMaj(false);
+      }else if(manques>c.gels&&c.gels>0){
+        /* Plus de jours manques que de gels (choix d'Alexandre du 01/12) : rien
+           n'est depense, la serie recommence, mais on le dit. */
+        objAnnoncer("gel",t("Your streak starts over"),t(c.gels===1?"{n} days were missing and you had 1 freeze. It is kept for next time.":"{n} days were missing and you had {g} freezes. They are kept for next time.",{n:manques,g:c.gels}),gelExpliquer);
       }
     }
     return av.apply(this,arguments);
@@ -181,7 +188,7 @@ function objVue(){
     '</div><p class="objv-note">'+echapper(t("Reach your goal {n} days in a row to earn a streak freeze.",{n:OBJ_JOURS_GEL}))+" "+echapper(t("A perfect week of challenges earns one too."))+"</p></div>"+
     '<div class="objv-bloc objv-gels"><p class="objv-titre">'+echapper(t("Freezes in reserve"))+'</p><div class="objv-flocons">'+
     Array.from({length:OBJ_GELS_MAX},(_,i)=>'<span class="'+(i<c.gels?"plein":"")+'">'+flocon+"</span>").join("")+
-    "</div></div>"+
+    "</div>"+gelAideHtml()+"</div>"+
     '<div class="objv-actions"><button type="button" class="btn primary" data-objectif-aller="exos">'+echapper(t("Go to puzzles"))+"</button>"+
     '<button type="button" class="btn" data-objectif-aller="prefs">'+echapper(t("Change the goal"))+"</button></div>");
   /* L'anneau et les jours se remplissent a l'ouverture. */
@@ -205,4 +212,57 @@ function objVue(){
     }
     if(v)v.hidden=true;
   }});
+}
+
+/* ==========================================================
+   JOURS GELES ET EXPLICATION DES GELS (2026-12-01)
+   ========================================================== */
+/* prog.gelJours : les jours sauves par un gel (cles AAAA-MM-JJ), les 60
+   derniers, pour le calendrier de l'Exercice du jour (ui2.js). Reunis entre
+   appareils par la synchronisation du compte (cpFusionProg, compte.js). */
+function gelJours(){return typeof prog!=="undefined"&&prog&&Array.isArray(prog.gelJours)?prog.gelJours:[];}
+function gelNoter(cles){
+  if(!cles.length)return;
+  prog.gelJours=Array.from(new Set(gelJours().concat(cles))).filter(k=>typeof k==="string").sort().slice(-60);
+}
+/* Les jours entre deux cles, bornes exclues (400 au plus). */
+function gelManques(depuis,jusque){
+  const out=[],d=new Date(depuis+"T12:00:00"),fin=new Date(jusque+"T12:00:00");
+  if(isNaN(d.getTime())||isNaN(fin.getTime()))return out;
+  for(d.setDate(d.getDate()+1);d<fin&&out.length<400;d.setDate(d.getDate()+1))out.push(bxCle(d));
+  return out;
+}
+/* Ce que le calendrier montre tant que l'Exercice du jour d'aujourd'hui
+   n'est pas reussi : les jours manques depuis le dernier jour de la serie.
+   prets : assez de gels, ils serviront (pointille bleu). Sinon pas de
+   pointille : la serie recommencera, gels gardes (choix du 01/12).
+   Le calendrier se dessine aussi au demarrage, avant que les constantes de
+   ce fichier existent (OBJ_CHOIX, OBJ_ICONES) : d'ou les try. */
+function gelAttente(){
+  const vide={prets:[],manques:0,gels:0};
+  try{
+    if(typeof prog==="undefined"||!prog||!prog.lastDay||!(prog.days>0))return vide;
+    const auj=bxCle(new Date());
+    if(prog.lastDay>=auj)return vide;
+    const m=gelManques(prog.lastDay,auj),g=objEtat().gels;
+    if(!m.length)return vide;
+    return {prets:m.length<=g?m:[],manques:m.length,gels:g};
+  }catch(e){return vide;}
+}
+function gelFlocon(){try{return '<svg class="cal-flocon" viewBox="0 0 256 256" aria-hidden="true">'+OBJ_ICONES.gel+"</svg>";}catch(e){return "";}}
+/* Un toucher sur l'annonce d'un gel ouvre l'explication (Objectif du jour). */
+function gelExpliquer(){
+  if(typeof menuOuvrir!=="function"||typeof menuVue!=="function")return;
+  menuOuvrir();menuVue("objectif");
+  setTimeout(()=>{const a=document.querySelector("#menuObjectifVue .objv-gel-aide");if(a&&a.scrollIntoView)a.scrollIntoView({block:"center"});},mouvementCalme()?0:320);
+}
+/* Explication des gels, sous « Gels en reserve » (demande d'Alexandre du
+   30/11 : « Ils s'activent automatiquement ? »). */
+function gelAideHtml(){
+  return '<ul class="objv-gel-aide">'+[
+    echapper(t("A freeze protects your streak of daily puzzle days.")),
+    "<b>"+echapper(t("You have nothing to do."))+"</b> "+echapper(t("If you miss a day, a freeze turns on by itself when you come back and solve the daily puzzle. One freeze per missed day.")),
+    echapper(t("You earn one every {n} days your goal is reached, or with a perfect week of challenges.",{n:OBJ_JOURS_GEL})),
+    echapper(t("You keep {n} at most.",{n:OBJ_GELS_MAX}))
+  ].map(x=>"<li><span>"+x+"</span></li>").join("")+"</ul>";
 }

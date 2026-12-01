@@ -1735,6 +1735,15 @@ header>*{min-width:0}
    ses voisines. */
 .cal-day.streak{border-color:var(--jade)}
 .cal-day.future{opacity:.3}
+/* Gels (2026-12-01) : un jour sauve par un gel se dessine comme un jour passe
+   reussi, en bleu glace au lieu du laiton, avec un petit flocon dans le coin ;
+   le jour qu'un gel va sauver, en pointille bleu. Rien de transparent : la
+   teinte est un aplat calcule sur le fond. Ils ne se touchent pas. */
+.cal-day.gele,.cal-day.gel-pret{position:relative;color:#9FD9F2;font-weight:600}
+.cal-day.gele{background-color:#213137;border:1px solid #7FCBEF}
+.cal-day.gel-pret{border:1px dashed #7FCBEF}
+.cal-day .cal-flocon{position:absolute;top:2px;right:2px;width:10px;height:10px;fill:#9FD9F2}
+#calGelNote[hidden]{display:none}
 /* Legende : sans elle, cinq etats a deviner. Les pastilles reprennent
    exactement les memes classes que les cases, pour qu'un futur changement de
    style ne puisse pas desynchroniser la legende de ce qu'elle explique. */
@@ -2841,6 +2850,11 @@ html[data-mouvement="calme"] .popin-medaille,html[data-mouvement="calme"] .bilan
 .objv-flocons svg{width:22px;height:22px;fill:var(--sage);opacity:.45}
 .objv-flocons span.plein{background:radial-gradient(circle at 35% 30%,#E3F6FF,#5AB0DE 55%,#1D5F86)}
 .objv-flocons span.plein svg{fill:#fff;opacity:1}
+/* Comment marchent les gels (2026-12-01) : quatre points sous les gels en reserve. */
+.objv-gel-aide{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:var(--sage)}
+.objv-gel-aide li{display:flex;gap:8px}
+.objv-gel-aide li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background-color:#7FCBEF}
+.objv-gel-aide b{color:var(--chalk);font-weight:600}
 .objv-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 4px 4px}
 .objv-actions .btn{flex:1 1 140px}
 html[data-mouvement="calme"] .objv-jours span,html[data-mouvement="calme"] .objv-anneau .obj-plein{transition:none!important}
@@ -4715,6 +4729,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <p class="sub" id="calendarSub">Every day you've solved the puzzle of the day. Tap a highlighted day to see it again.</p>
       <div id="calFull"></div>
       <div class="cal-legend" id="calLegend"></div>
+      <p class="note" id="calGelNote" hidden></p>
       <p class="note" id="calBackWrap"><a href="#" id="calBackLink">Back</a></p>
     </div>
   </div>

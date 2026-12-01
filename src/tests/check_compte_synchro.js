@@ -128,6 +128,14 @@ const { fausseD1 } = require("../serveur_local.js");
   T("series separees par un trou : la plus recente", f.days === 2 && f.lastDay === "2026-11-11");
   f = F({ days: 4, lastDay: "2026-11-11" }, { days: 9, lastDay: "2026-11-11" }, null, false);
   T("meme dernier jour : la plus longue", f.days === 9);
+  /* Jours sauves par un gel (2026-12-01) : reunis, tries, 60 au plus, rien d'autre qu'une date. */
+  {
+    const vieux = Array.from({ length: 59 }, (_, i) => "2026-09-" + String(1 + (i % 30)).padStart(2, "0") + (i < 30 ? "" : "x"));
+    const g = F({ gelJours: ["2026-11-20", "2026-11-21", 5] }, { gelJours: ["2026-11-21", "2026-11-28"].concat(vieux) }, null, false);
+    T("jours geles reunis, tries, 60 au plus", Array.isArray(g.gelJours) && g.gelJours.length <= 60 && g.gelJours.slice(-3).join() === "2026-11-20,2026-11-21,2026-11-28" && g.gelJours.every(x => /^\d{4}-\d\d-\d\d$/.test(x)), JSON.stringify(g.gelJours && g.gelJours.slice(-4)));
+    const h = F({ days: 2 }, { days: 3 }, null, false);
+    T("sans jours geles des deux cotes : pas de champ ajoute", !("gelJours" in h));
+  }
   f = F({ mistakeQueue: [{ id: 1, box: 2, ts: 1 }, { id: 2, box: 1, ts: 2 }] }, { mistakeQueue: [{ id: 1, box: 4, ts: 1 }, { id: 3, box: 1, ts: 3 }] }, { mistakeQueue: [{ id: 1, box: 2, ts: 1 }, { id: 3, box: 1, ts: 3 }, { id: 4, box: 5, ts: 0 }] }, false);
   T("file des erreurs : la plus avancee, et ce qui en est sorti n'y revient pas", f.mistakeQueue.map(x => x.id + ":" + x.box).join() === "1:4,2:1", JSON.stringify(f.mistakeQueue));
   f = F({ bx: { c: { vic: 5, gels: 1, jour: "2026-11-16", jourN: 4, ouvFam: ["a"], defis: { lundi: "2026-11-16", p: [3, 0, 8], ok: [false, false, true], jours: ["a"], objJours: [] } } } },

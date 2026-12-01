@@ -74,7 +74,7 @@ function defiNoter(type,valeur){
       if(s.ok.every(Boolean)){
         c.semParfaites++;
         const g=objEtat();
-        if(g.gels<OBJ_GELS_MAX){g.gels++;objAnnoncer("parfait",t("Perfect week!"),t("You earn a streak freeze."));}
+        if(g.gels<OBJ_GELS_MAX){g.gels++;objAnnoncer("parfait",t("Perfect week!"),t("You earn a streak freeze. It protects your streak by itself if you miss a day."),typeof gelExpliquer==="function"?gelExpliquer:null);}
         else objAnnoncer("parfait",t("Perfect week!"),t("All three challenges completed."));
       }
     }

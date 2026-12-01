@@ -30,6 +30,9 @@
 const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h}] dans l'ordre du chemin (s : section, h : hors du test) */
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
+/* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
+   « Tacticien » valide par Alexandre). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -488,7 +491,7 @@ if (typeof renderResult === "function") {
 });
 
 /* ---------- Badges du chemin (2026-11-23, liste validee par Alexandre) ----------
-   Quatorze badges, famille « apprendre » du catalogue :
+   Dix-neuf badges (quatorze le 23/11, cinq de tactique le 01/12), famille « apprendre » :
    - ch_<chapitre> : toutes les lecons du chapitre sont reussies (chapitres 2 a
      9 ; le chapitre 1 a deja les siens, famille « debut »). Le boss n'est pas
      demande, et le test de placement ne donne aucun badge de chapitre : il
@@ -496,6 +499,7 @@ if (typeof renderResult === "function") {
    - boss_1 : un boss battu ; boss_net : un boss battu sans avoir perdu contre
      lui avant ; boss_tous : tous les boss battus ;
    - chemin_fini : les lecons de tous les chapitres des bases, « Je debute » compris ;
+   - tactique_fini (« Tacticien », 01/12) : les lecons des quatre chapitres de tactique ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a
@@ -523,6 +527,11 @@ function cheminBadgesIds() {
      decision d'Alexandre du 01/12 : leurs textes disent « des bases ». */
   if (bossBases.length && bossBases.every(e => e.boss)) ids.push("boss_tous");
   if (tous) ids.push("chemin_fini");
+  /* Un badge par section apres les bases (2026-12-01) : toutes ses lecons finies. */
+  for (const k in CHEMIN_SECTION_BADGE) {
+    const L = CHEMIN_PLAN.map((c, i) => i).filter(i => CHEMIN_PLAN[i].s === +k);
+    if (L.length && L.every(i => cheminEtat(i).fini)) ids.push(CHEMIN_SECTION_BADGE[k]);
+  }
   const p = chemin.p;
   if (p && p.t) {
     ids.push("test_fait");

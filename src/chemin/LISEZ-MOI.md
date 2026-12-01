@@ -141,8 +141,9 @@ position. Quand un chapitre sort, donner son `id` à deux positions.
 7. Une entrée en tête de `nouveautes.json`.
 8. Le badge du chapitre : une ligne `ch_<id>` dans `badges-catalogue.js` (famille `apprendre`), sa
    médaille (`design/badges/symboles.js`, puis `src/badges-medailles.json`), ses textes dans les
-   neuf fichiers de `badges-textes/`. Les badges « Tombeur de boss » et « Sommet » disent
-   « huit boss » et « neuf chapitres » : à corriger dans les dix langues.
+   neuf fichiers de `badges-textes/`. « Tombeur de boss » et « Sommet » ne comptent que les
+   bases (huit boss, neuf chapitres). Une nouvelle section a son badge : `CHEMIN_SECTION_BADGE`
+   dans `apprendre.js` (rang de section → identifiant, « Tacticien » pour la section 2).
    `node tests/check_badges_apprendre.js` échoue tant que ce n'est pas fait.
 
 Les tests lisent le nombre de chapitres et de positions dans `plan.json` et

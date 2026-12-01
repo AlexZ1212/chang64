@@ -176,8 +176,14 @@ function statsFamilles(dir){
 /* Une pastille : la barre montre sa famille. Une famille sans partie le dit
    en une phrase, plutot qu'une pastille grisee qu'on ne peut pas toucher. */
 function statsFamillesBrancher(e,dir){
-  const rangee=e.querySelector(".tc-cats"),zone=e.querySelector("#menuDirectBilan"),f=statsFamillesLire(dir);
-  if(!rangee||!zone||!f)return;
+  const f=statsFamillesLire(dir);
+  if(!f)return;
+  statsRangeeBrancher(e.querySelector(".tc-cats"),e.querySelector("#menuDirectBilan"),c=>c?f[c]:[statsNb(dir.v),statsNb(dir.n),statsNb(dir.d)]);
+}
+/* Une rangee de pastilles et sa zone : toucher une pastille montre la barre
+   de sa sorte (lire(c) rend [gagnees, nulles, perdues] ; c vide : toutes). */
+function statsRangeeBrancher(rangee,zone,lire){
+  if(!rangee||!zone)return;
   rangee.addEventListener("click",ev=>{
     const b=ev.target&&ev.target.closest?ev.target.closest("button[data-f]"):null;
     if(!b||!rangee.contains(b))return;
@@ -185,7 +191,7 @@ function statsFamillesBrancher(e,dir){
     /* Une pastille a moitie hors de la rangee se recentre, comme dans le choix des cadences. */
     if(rangee.clientWidth&&(b.offsetLeft<rangee.scrollLeft||b.offsetLeft+b.offsetWidth>rangee.scrollLeft+rangee.clientWidth))
       rangee.scrollLeft=Math.max(0,b.offsetLeft-(rangee.clientWidth-b.offsetWidth)/2);
-    const c=b.dataset.f,x=c?f[c]:[statsNb(dir.v),statsNb(dir.n),statsNb(dir.d)];
+    const x=lire(b.dataset.f);
     poserHtml(zone,statsBilan(x[0],x[1],x[2])||'<div class="stats-bilan"><p class="stats-vide">'+echapper(t("No game of this kind yet."))+"</p></div>");
   });
   if(typeof defileBrancher==="function")defileBrancher(rangee);
@@ -194,14 +200,41 @@ function statsFamillesBrancher(e,dir){
    toutes sortes confondues). Ni les parties d'entrainement du chemin, ni
    celles parties d'une position preparee : elles ne comptent pas non plus
    pour l'Elo. */
-function statsOrdiBilan(){
+/* Par cadence (chantier 10, 2026-12-01, choix d'Alexandre sur maquette : A
+   aux quatre questions) : la meme rangee de pastilles qu'entre membres, une
+   seule barre, sans Elo par cadence. Les pastilles suivent le choix des
+   cadences de Jouer (Bullet, Blitz, Rapide, Classique, Sans pendule ; « Par
+   jour » ne se joue qu'entre amis). Rien de nouveau n'est garde : la cadence
+   se lit sur le « 3+2 » de chaque partie (vide : Sans pendule). */
+function statsOrdiCadences(){
+  return typeof TC_CATS!=="undefined"?TC_CATS.filter(c=>c.id!=="daily").map(c=>[c.id,c.label]):[];
+}
+function statsOrdiCadence(g){
+  const m=/^(\d+)\+(\d+)$/.exec(String(g&&g.tc||"").trim());
+  if(!m)return "none";
+  const a=+m[1],b=+m[2],c=typeof TC_CATS!=="undefined"?TC_CATS.find(x=>x.id!=="daily"&&x.id!=="none"&&x.items.some(it=>it[0]===a&&it[1]===b)):null;
+  if(c)return c.id;
+  /* Une cadence qui n'est plus proposee : rangee par sa duree estimee. */
+  const min=a+b*2/3;
+  return min<3?"bullet":min<8?"blitz":min<25?"rapid":"classical";
+}
+function statsOrdiCompter(cat){
   let v=0,n=0,d=0;
   const l=typeof history!=="undefined"&&Array.isArray(history)?history:[];
   for(const g of l){
     if(!g||g.ent||g.fen||(typeof partieSorte==="function"?partieSorte(g,"jeu"):g.k)!=="o")continue;
+    if(cat&&statsOrdiCadence(g)!==cat)continue;
     if(g.r==="win")v++;else if(g.r==="draw")n++;else if(g.r==="loss")d++;
   }
-  return statsBilan(v,n,d);
+  return [v,n,d];
+}
+function statsOrdiBilan(){
+  const x=statsOrdiCompter(""),total=statsBilan(x[0],x[1],x[2]);
+  if(!total)return "";
+  return '<div class="defile stats-cadences"><div class="tc-cats" role="group" aria-label="'+echapper(t("Time control"))+'">'+
+    '<button type="button" data-f="" aria-pressed="true">'+echapper(t("All"))+"</button>"+
+    statsOrdiCadences().map(([c,nom])=>'<button type="button" data-f="'+c+'" aria-pressed="false">'+echapper(t(nom))+"</button>").join("")+
+    '</div></div><div id="menuOrdiZone" aria-live="polite">'+total+"</div>";
 }
 function menuStats(){
   ensureProgFields();
@@ -253,6 +286,7 @@ function menuStats(){
       if(e&&h)statsFamillesBrancher(e,d);
     }).catch(()=>{});
   }
+  if(ordi){const e=menuEl("menuOrdiBilan");if(e)statsRangeeBrancher(e.querySelector(".tc-cats"),e.querySelector("#menuOrdiZone"),statsOrdiCompter);}
   drawRatingGraph(menuEl("menuRatingGraph"));
   if(typeof eloCourbe==="function")eloCourbe(menuEl("menuEloGraph"));
   if(membre)menuJoursGraphe(menuEl("menuJoursGraph"));

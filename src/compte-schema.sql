@@ -424,9 +424,26 @@ CREATE TABLE IF NOT EXISTS abonnements (
   -- en minutes (pour le silence de 22 h a 8 h).
   langue TEXT NOT NULL DEFAULT 'en',
   fuseau INTEGER NOT NULL DEFAULT 0,
-  cree INTEGER NOT NULL
+  cree INTEGER NOT NULL,
+  -- Les avis des parties par correspondance, voulus sur cet appareil (2026-12-01) :
+  -- 0 quand l appareil ne s est abonne que pour le rappel des tournois. Ajoutee
+  -- en production par : ALTER TABLE abonnements ADD COLUMN corr INTEGER NOT NULL DEFAULT 1;
+  corr INTEGER NOT NULL DEFAULT 1
 );
 CREATE INDEX IF NOT EXISTS abonnements_compte ON abonnements (compte_id);
+
+-- Rappel des tournois du week-end (2026-12-01, SQL accepte par Alexandre) : les
+-- jours ou un membre veut etre prevenu, a 16 h 50 heure de Paris, que l entree
+-- du tournoi ouvre. Ecrite par le Worker des parties (route /api/partie/notifs,
+-- worker-parties/rappels.js). Une ligne par membre, aucun texte libre. Elle part
+-- quand le membre eteint les deux jours, et avec le compte. Sans cette table, il
+-- n y a simplement pas de rappel.
+CREATE TABLE IF NOT EXISTS rappels_tournoi (
+  compte_id INTEGER PRIMARY KEY,
+  -- 1 = samedi, 2 = dimanche, 3 = les deux.
+  jours INTEGER NOT NULL CHECK (jours BETWEEN 1 AND 3),
+  cree INTEGER NOT NULL
+);
 
 -- ---------------------------------------------------------------------------
 -- Classes et clubs (2026-11-30, phase 4 ; SQL accepte par Alexandre et execute

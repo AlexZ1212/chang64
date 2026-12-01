@@ -28,7 +28,8 @@ globalThis.WebSocketRequestResponsePair = class { constructor(q, r) { this.reque
 class FauxWS {
   constructor() { this.pair = null; this.recus = []; this.ferme = false; this.attache = null; }
   send(m) { if (this.ferme) throw new Error("ferme"); this.pair.recus.push(m); if (this.pair.surMessage) this.pair.surMessage(m); }
-  close() { this.ferme = true; if (this.pair.surFermeture) this.pair.surFermeture(); }
+  /* raison : gardee pour les tests (« annule », « sorti », « onglets », « fin »). */
+  close(code, raison) { this.ferme = true; this.raison = raison || ""; if (this.pair.surFermeture) this.pair.surFermeture(); }
   serializeAttachment(a) { this.attache = JSON.parse(JSON.stringify(a)); }
   deserializeAttachment() { return this.attache; }
   /* Cote test : dernier message recu, decode. */

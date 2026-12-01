@@ -30,10 +30,10 @@
  * « tournoi.podium », « tournoi.v »). Tant que ces tables n'existent pas, le
  * tournoi se joue quand meme : seul l'historique n'est pas garde.
  *
- * LE TOURNOI DE CLASSE viendra plus tard (colonne groupe_id). Ce qui est
- * « public » ici tient en trois fonctions, a doubler le moment venu :
- * tournoiFerme (qui entre), tournoiSortis (qui sort en cours de route) et le
- * calendrier. L'arene elle-meme ne suppose rien. */
+ * LE TOURNOI DE CLASSE (2026-12, colonne groupe_id) a ses propres regles, en
+ * bas de ce fichier : qui entre (les membres de la classe, et son
+ * enseignant), qui sort en cours de route, et une annonce ecrite au
+ * lancement a la place du calendrier. L'arene elle-meme est la meme. */
 const MIN = 60e3, HEURE = 3600e3, JOUR = 864e5;
 export const TOURNOI_CAD = 1;                   /* 5+3, numero de CADENCES dans worker-parties/index.js (jamais renumeroter) */
 export const TOURNOI_DUREE = 30 * MIN;          /* apres, plus aucune partie ne commence */
@@ -185,7 +185,10 @@ export function classer(joueurs) {
 export async function tournoiEcrire(env, t, classes) {
   if (!classes.length) return true;
   const liste = JSON.stringify(classes.map(x => [x.id, x.rang, x.pts, x.v, x.n, x.d]));
-  const pasEcrit = "NOT EXISTS (SELECT 1 FROM tournois WHERE id = ?1)";
+  /* « Pas encore ecrit » : aucune ligne FINIE. Un tournoi de classe a deja sa
+     ligne d'annonce (etat 0) ; elle passe a « fini » dans la derniere
+     instruction du lot. */
+  const pasEcrit = "NOT EXISTS (SELECT 1 FROM tournois WHERE id = ?1 AND etat = 2)";
   const compteur = (cle, condition) => env.DB.prepare(
     "INSERT INTO stats (compte_id, cle, valeur) SELECT json_extract(j.value, '$[0]'), ?3, 1 FROM json_each(?2) j WHERE " + pasEcrit + condition +
     " ON CONFLICT(compte_id, cle) DO UPDATE SET valeur = valeur + 1"
@@ -204,8 +207,10 @@ export async function tournoiEcrire(env, t, classes) {
     "SELECT ?1, json_extract(j.value, '$[0]'), json_extract(j.value, '$[1]'), json_extract(j.value, '$[2]'), json_extract(j.value, '$[3]'), json_extract(j.value, '$[4]'), json_extract(j.value, '$[5]') " +
     "FROM json_each(?2) j WHERE " + pasEcrit
   ).bind(t.id, liste));
-  lot.push(env.DB.prepare("INSERT OR IGNORE INTO tournois (id, debut, cad, groupe_id, etat, joueurs) VALUES (?1, ?2, ?3, ?4, 2, ?5)")
-    .bind(t.id, t.debut, t.cad, t.groupe || 0, classes.length));
+  lot.push(env.DB.prepare(
+    "INSERT INTO tournois (id, debut, cad, groupe_id, etat, joueurs) VALUES (?1, ?2, ?3, ?4, 2, ?5) " +
+    "ON CONFLICT(id) DO UPDATE SET etat = 2, joueurs = excluded.joueurs WHERE tournois.etat <> 2"
+  ).bind(t.id, t.debut, t.cad, t.groupe || 0, classes.length));
   try {
     const res = await env.DB.batch(lot);
     if (Array.isArray(res) && res.some(x => x && x.success === false)) return false;
@@ -247,6 +252,16 @@ export async function tournoisNettoyer(env, now) {
       env.DB.prepare("DELETE FROM tournois WHERE debut < ?1").bind(now - TOURNOI_GARDE)
     ]);
   } catch (e) {}
+  /* Tournois de classe : une annonce que personne n'a jouee, ce qui reste
+     d'une classe supprimee, et les resultats d'un tournoi disparu. A part :
+     une base sans les tables des classes ne gene pas le menage ci-dessus. */
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM tournois WHERE groupe_id <> 0 AND etat = 0 AND debut < ?1").bind(now - 2 * JOUR),
+      env.DB.prepare("DELETE FROM tournois WHERE groupe_id <> 0 AND groupe_id NOT IN (SELECT id FROM groupes)"),
+      env.DB.prepare("DELETE FROM tournois_joueurs WHERE tournoi_id NOT IN (SELECT id FROM tournois)")
+    ]);
+  } catch (e) {}
 }
 
 /* ---------- Export ---------- */
@@ -259,4 +274,154 @@ export async function tournoisExporter(env, id) {
     ).bind(id).all()).results || [];
     return l.map(x => ({ joue_le: new Date(x.debut).toISOString(), sorte: x.g ? "classe" : "public", rang: x.rang, joueurs_classes: x.joueurs, points: x.points, gagnees: x.v, nulles: x.n, perdues: x.d }));
   } catch (e) { return null; }
+}
+
+/* ====================== LE TOURNOI DE CLASSE ======================
+   Decisions d'Alexandre (cahier 2.5, puis QCM du 01/12, « A partout ») :
+   - ouvert aux seuls membres d'une classe ou d'un club, lance par
+     l'enseignant, maintenant ou a une heure choisie ; meme arene, aucun
+     inconnu ; les eleves proteges y entrent (leur fiche privee ne ferme que
+     les tournois publics) ;
+   - cadences : Blitz 3+2, Blitz 5+3, Rapide 10+5 ; duree : 20, 30, 45 ou 60
+     minutes, et l'enseignant peut terminer avant l'heure ;
+   - les parties comptent pour l'Elo, comme toute partie entre membres ; les
+     quatre badges des tournois, memes compteurs, memes seuils ;
+   - l'enseignant suit sans jouer, et peut entrer s'il le veut ;
+   - un seul tournoi annonce ou en cours par classe, programme 7 jours a
+     l'avance au plus, 3 lances par jour et par classe ;
+   - le classement n'est lu que par la classe et son enseignant ;
+   - pas de notification ;
+   - un plafond pour tout le site : 300 « places » par jour, 150 le samedi et
+     le dimanche (une place = un membre de la classe pour 30 minutes). C'est
+     la moitie de ce que l'offre gratuite de Cloudflare laisse ecrire par
+     jour, et la moitie de cela les jours ou le tournoi public peut prendre
+     l'autre moitie.
+   Une ANNONCE est ecrite dans tournois au lancement (etat 0, colonne duree en
+   minutes) : c'est elle que lisent « Mes classes » et « Ma classe ». Aucun
+   texte libre : un tournoi de classe n'a pas de nom. */
+export const CLASSE_ID = /^c[a-z2-9]{12}$/;          /* « c » puis l'identifiant d'une partie */
+export const CLASSE_CADENCES = [9, 1, 10];           /* Blitz 3+2, Blitz 5+3, Rapide 10+5 (numeros de CADENCES, worker-parties/index.js) */
+export const CLASSE_DUREES = [20, 30, 45, 60];       /* minutes */
+export const CLASSE_DELAI = 3 * MIN;                 /* « maintenant » : la premiere partie part 3 minutes apres, le temps que chacun entre */
+export const CLASSE_AVANCE = 7 * JOUR;               /* programme au plus 7 jours a l'avance */
+export const CLASSE_PAR_JOUR = 3;                    /* tournois lances par classe en 24 heures */
+export const CLASSE_PLACES = 300;                    /* places par jour pour tout le site... */
+export const CLASSE_PLACES_WEEKEND = 150;            /* ...et le samedi et le dimanche (jour du temps universel) */
+export const CLASSE_PLACES_MIN = 10;                 /* une classe encore presque vide compte pour dix */
+export const CLASSE_TOP = 101;                       /* le classement part en entier : 100 membres et l'enseignant */
+
+const classeTournoi = l => ({
+  id: l.id, debut: l.debut, fin: l.debut + l.duree * MIN, inscription: l.debut - TOURNOI_INSCRIPTION, cad: l.cad, duree: l.duree,
+  groupe: l.g, prof: l.prof, sorte: l.sorte, etat: l.etat, joueurs: l.joueurs
+});
+/* L'annonce d'un tournoi de classe, ou null s'il n'existe pas. Leve une
+   erreur si la base ne repond pas : l'appelant ne laisse alors entrer
+   personne. */
+export async function tournoiClasseLire(env, id) {
+  if (typeof id !== "string" || !CLASSE_ID.test(id)) return null;
+  const l = await env.DB.prepare(
+    "SELECT t.id, t.debut, t.cad, t.duree, t.groupe_id AS g, t.etat, t.joueurs, g.prof, g.sorte FROM tournois t JOIN groupes g ON g.id = t.groupe_id WHERE t.id = ?1 AND t.groupe_id <> 0"
+  ).bind(id).first();
+  return l ? classeTournoi(l) : null;
+}
+/* Ce que ce compte est pour ce tournoi : "prof" (l'enseignant de la classe),
+   "membre", ou "" (ni l'un ni l'autre : il n'entre pas, et le tournoi
+   n'existe pas pour lui). Leve une erreur si la base ne repond pas. */
+export async function tournoiClasseRole(env, t, id) {
+  if (t.prof === id) return "prof";
+  return (await env.DB.prepare("SELECT 1 AS x FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(t.groupe, id).first()) ? "membre" : "";
+}
+/* En cours de tournoi : parmi ces comptes, ceux qui ne sont plus de la classe
+   (ils l'ont quittee, l'enseignant les a retires, compte supprime). Une
+   fiche privee ne fait sortir personne : c'est le tournoi des eleves
+   proteges. Rend un Set, ou null si la base ne repond pas. */
+export async function tournoiClasseSortis(env, groupe, ids) {
+  ids = Array.from(new Set((ids || []).filter(Number.isInteger)));
+  if (!ids.length) return new Set();
+  try {
+    const gardes = new Set(((await env.DB.prepare(
+      "SELECT c.id FROM comptes c WHERE c.id IN (SELECT value FROM json_each(?1)) AND (" +
+      "EXISTS (SELECT 1 FROM groupes g WHERE g.id = ?2 AND g.prof = c.id) OR EXISTS (SELECT 1 FROM groupes_membres m WHERE m.groupe_id = ?2 AND m.compte_id = c.id))"
+    ).bind(JSON.stringify(ids), groupe).all()).results || []).map(x => x.id));
+    return new Set(ids.filter(i => !gardes.has(i)));
+  } catch (e) { return null; }
+}
+/* Le plafond du site pour le jour (temps universel) d'un instant. */
+export function classePlaces(ms) {
+  const j = new Date(ms).getUTCDay();
+  return j === 6 || j === 0 ? CLASSE_PLACES_WEEKEND : CLASSE_PLACES;
+}
+/* Lancer : l'annonce est ecrite, tous les plafonds dans l'insertion elle-meme
+   (deux envois simultanes ne passent pas entre les mailles).
+   d : { id, g groupe, prof, debut, cad, duree }.
+   Rend "" si le tournoi est annonce, sinon pourquoi il ne l'est pas :
+   "groupe" (pas l'enseignant de ce groupe), "deja" (un tournoi est annonce ou
+   en cours), "trop" (3 en 24 heures), "plein" (plus de place ce jour-la sur
+   le site), "indisponible" (base en panne, ou colonne duree absente). */
+export async function tournoiClasseCreer(env, d, now) {
+  const jour = Math.floor(d.debut / JOUR) * JOUR;
+  const membres = "(SELECT COUNT(*) FROM groupes_membres m WHERE m.groupe_id = ";
+  const dejaSql = "EXISTS (SELECT 1 FROM tournois x WHERE x.groupe_id = ?5 AND x.etat = 0 AND x.debut + x.duree * 60000 > ?7)";
+  const tropSql = "(SELECT COUNT(*) FROM tournois x WHERE x.groupe_id = ?5 AND x.debut > ?2 - 86400000 AND x.debut < ?2 + 86400000) >= ?8";
+  /* Minutes de jeu promises ce jour-la sur tout le site, ce tournoi compris. */
+  const pleinSql = "(SELECT COALESCE(SUM(MAX(?11, " + membres + "x.groupe_id)) * x.duree), 0) FROM tournois x WHERE x.groupe_id <> 0 AND x.debut >= ?9 AND x.debut < ?9 + 86400000) " +
+    "+ MAX(?11, " + membres + "?5)) * ?4 > ?10 * 30";
+  const lier = sql => env.DB.prepare(sql).bind(d.id, d.debut, d.cad, d.duree, d.g, d.prof, now, CLASSE_PAR_JOUR, jour, classePlaces(d.debut), CLASSE_PLACES_MIN);
+  try {
+    const fait = await lier(
+      "INSERT INTO tournois (id, debut, cad, groupe_id, etat, joueurs, duree) SELECT ?1, ?2, ?3, g.id, 0, 0, ?4 FROM groupes g " +
+      "WHERE g.id = ?5 AND g.prof = ?6 AND NOT " + dejaSql + " AND NOT " + tropSql + " AND NOT (" + pleinSql + ") RETURNING id"
+    ).first();
+    if (fait) return "";
+    const p = await lier(
+      "SELECT EXISTS (SELECT 1 FROM groupes g WHERE g.id = ?5 AND g.prof = ?6) AS prof, " + dejaSql + " AS deja, " + tropSql + " AS trop, (" + pleinSql + ") AS plein, ?1 AS a, ?3 AS b"
+    ).first();
+    if (!p || !p.prof) return "groupe";
+    return p.deja ? "deja" : p.trop ? "trop" : p.plein ? "plein" : "indisponible";
+  } catch (e) { return "indisponible"; }
+}
+/* Annuler, avant le debut : l'annonce disparait. Sert aussi quand personne
+   n'a joue : rien n'est garde. Rend true si elle a ete effacee. */
+export async function tournoiClasseAnnuler(env, id) {
+  try { return !!(await env.DB.prepare("DELETE FROM tournois WHERE id = ?1 AND groupe_id <> 0 AND etat = 0 RETURNING id").bind(id).first()); } catch (e) { return false; }
+}
+/* Terminer avant l'heure : la duree de l'annonce est ramenee a ce qui a ete
+   joue (en minutes entieres, arrondies vers le bas : l'annonce ne doit plus
+   compter comme « en cours »), pour que la classe puisse en lancer un autre
+   et que les listes disent vrai. La ligne peut deja etre « finie » : sans
+   partie en cours, l'arene arrete et garde le classement dans le meme geste. */
+export async function tournoiClasseRaccourcir(env, id, now) {
+  try {
+    await env.DB.prepare("UPDATE tournois SET duree = MAX(0, MIN(duree, CAST((?2 - debut) / 60000 AS INTEGER))) WHERE id = ?1 AND groupe_id <> 0").bind(id, now).run();
+  } catch (e) {}
+}
+/* Ce que « Mes classes » et « Ma classe » montrent : pour ces classes, le
+   tournoi annonce ou en cours (un par classe au plus), et les derniers
+   tournois finis, avec le rang du compte s'il y a joue.
+   Rend { numero de classe: { cours: {...} ou null, finis: [...] } }.
+   Vide sans les tables ou sans la colonne duree : pas de tournoi a montrer. */
+export async function tournoisClasseListe(env, groupes, compte, now, finis) {
+  const out = {};
+  groupes = Array.from(new Set((groupes || []).filter(Number.isInteger)));
+  for (const g of groupes) out[g] = { cours: null, finis: [] };
+  if (!groupes.length) return out;
+  try {
+    const j = JSON.stringify(groupes);
+    /* Annonce ou en cours : jusqu'a la fin de la prolongation, pour que
+       l'ecran de fin se retrouve ; ensuite la ligne est finie ou effacee. */
+    for (const l of ((await env.DB.prepare(
+      "SELECT id, debut, cad, duree, groupe_id AS g FROM tournois WHERE groupe_id IN (SELECT value FROM json_each(?1)) AND etat = 0 AND debut + duree * 60000 + ?3 > ?2 ORDER BY debut DESC"
+    ).bind(j, now, TOURNOI_PROLONGATION).all()).results || [])) {
+      out[l.g].cours = { id: l.id, debut: l.debut, fin: l.debut + l.duree * MIN, inscription: l.debut - TOURNOI_INSCRIPTION, cad: l.cad };
+    }
+    if (finis > 0) {
+      for (const l of ((await env.DB.prepare(
+        "SELECT t.id, t.debut, t.cad, t.duree, t.joueurs, t.groupe_id AS g, (SELECT rang FROM tournois_joueurs WHERE tournoi_id = t.id AND compte_id = ?2) AS rang " +
+        "FROM tournois t WHERE t.groupe_id IN (SELECT value FROM json_each(?1)) AND t.etat = 2 ORDER BY t.debut DESC LIMIT ?3"
+      ).bind(j, compte, 4 * finis * groupes.length).all()).results || [])) {
+        if (out[l.g].finis.length < finis) out[l.g].finis.push({ id: l.id, debut: l.debut, cad: l.cad, duree: l.duree, joueurs: l.joueurs, rang: l.rang || 0 });
+      }
+    }
+  } catch (e) {}
+  return out;
 }

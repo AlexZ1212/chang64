@@ -67,6 +67,11 @@
  *   (deux joueurs deja assis, champ ar), qui la previennent a leur fin.
  *   Dans une partie de tournoi : premier coup en 30 secondes sinon defaite
  *   (fin "absence"), abandonner est toujours une defaite, pas de revanche.
+ * Tournoi de classe (2026-12, arene.js) : la meme arene, pour une classe.
+ *   GET  /api/partie/tournoi-classe[?id=]   ouvert ou non ; ou en est ce tournoi
+ *   POST /api/partie/tournoi-classe         {g, quand, cad, duree} -> {id, debut, fin}
+ *   POST /api/partie/tournoi-classe-fin     {id} -> {ok, fait}
+ *   Rien ne change dans une partie : c'est une partie de tournoi.
  *
  * Messages recus (JSON) : {t:"coup", c:"e2e4"} {t:"abandon"} {t:"nulle"}
  *   {t:"nulle-non"} {t:"revanche"} {t:"loin"} {t:"la"} (la page est cachee, ou
@@ -586,7 +591,8 @@ async function repondre(request, env, ctx) {
     return o.fetch(new Request("https://partie/ws", { headers: h }));
   }
   /* Tournois du week-end (2026-11-30) : la carte et l'entree dans l'arene (arene.js). */
-  if (route === "tournoi" || route === "tournoi-ws") return areneRepondre(request, env, url, route, now, { sessionLire, memeOrigine, json, erreur, niveau, objet });
+  /* Tournoi de classe (2026-12) : lancer, annuler ou terminer, ou il en est (arene.js). */
+  if (route === "tournoi" || route === "tournoi-ws" || route === "tournoi-classe" || route === "tournoi-classe-fin") return areneRepondre(request, env, url, route, now, { sessionLire, memeOrigine, json, erreur, niveau, objet, idTirer });
   return erreur("inconnu", 404);
 }
 

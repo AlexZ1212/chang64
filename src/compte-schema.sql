@@ -511,7 +511,8 @@ CREATE INDEX IF NOT EXISTS epreuves_resultats_compte ON epreuves_resultats (comp
 -- execute en production le 30/11). L'arene vit dans le serveur des parties
 -- (worker-parties/arene.js) : pendant le tournoi RIEN n'est ecrit ici. Les
 -- deux tables sont ecrites une seule fois, a la fin (functions/api/tournoi/
--- regles.js, tournoiEcrire). Aucun texte libre. Les compteurs des badges vont
+-- regles.js, tournoiEcrire) ; seul le tournoi de classe ecrit en plus son
+-- annonce au lancement (etat 0, groupe_id = la classe). Aucun texte libre. Les compteurs des badges vont
 -- dans stats (« tournoi.n », « tournoi.podium », « tournoi.v »). Sans ces
 -- tables, le tournoi se joue quand meme : seul l'historique n'est pas garde.
 
@@ -524,10 +525,14 @@ CREATE TABLE IF NOT EXISTS tournois (
   cad INTEGER NOT NULL,
   -- 0 = tournoi public ; plus tard, le numero de la classe (tournoi de classe).
   groupe_id INTEGER NOT NULL DEFAULT 0,
-  -- 2 = fini (0 = annonce, 1 = en cours : pour le tournoi de classe a venir).
+  -- 2 = fini ; 0 = annonce (tournoi de classe : la ligne est ecrite au lancement).
   etat INTEGER NOT NULL DEFAULT 0,
   -- Nombre de joueurs classes.
-  joueurs INTEGER NOT NULL DEFAULT 0
+  joueurs INTEGER NOT NULL DEFAULT 0,
+  -- Tournoi de classe (2026-12) : la duree de l arene, en minutes. 30 pour ceux
+  -- du week-end. Ajoutee en production par :
+  --   ALTER TABLE tournois ADD COLUMN duree INTEGER NOT NULL DEFAULT 30;
+  duree INTEGER NOT NULL DEFAULT 30
 );
 CREATE INDEX IF NOT EXISTS tournois_groupe ON tournois (groupe_id, debut);
 

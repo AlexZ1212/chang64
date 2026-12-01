@@ -204,11 +204,35 @@ export function membreSortirSql(env, groupe, compte) {
     env.DB.prepare("DELETE FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(groupe, compte)
   ];
 }
+/* Tournois de classe (2026-12, tables tournois et tournois_joueurs) : ils
+   suivent la classe. A part des lots ci-dessus, et sans jamais lever
+   d'erreur : une base sans ces tables ne doit empecher ni de quitter une
+   classe ni de la supprimer (le menage des tournois rattrape ce qui
+   resterait, functions/api/tournoi/regles.js).
+   - les groupes choisis par « condition » disparaissent : leurs tournois et
+     tous leurs resultats partent ; a appeler AVANT d'effacer les groupes ;
+   - un membre sort d'un groupe : ses resultats aux tournois de ce groupe
+     partent, comme ses resultats d'epreuves. Les badges gagnes restent. */
+export async function tournoisGroupesEffacer(env, condition, ...parametres) {
+  const g = "(SELECT id FROM groupes WHERE " + condition + ")";
+  try {
+    await env.DB.batch([
+      "DELETE FROM tournois_joueurs WHERE tournoi_id IN (SELECT id FROM tournois WHERE groupe_id <> 0 AND groupe_id IN " + g + ")",
+      "DELETE FROM tournois WHERE groupe_id <> 0 AND groupe_id IN " + g
+    ].map(sql => env.DB.prepare(sql).bind(...parametres)));
+  } catch (e) {}
+}
+export async function tournoisMembreEffacer(env, groupe, compte) {
+  try {
+    await env.DB.prepare("DELETE FROM tournois_joueurs WHERE compte_id = ?2 AND tournoi_id IN (SELECT id FROM tournois WHERE groupe_id = ?1 AND groupe_id <> 0)").bind(groupe, compte).run();
+  } catch (e) {}
+}
 /* Suppression d'un compte : ses appartenances, ses resultats d'epreuves, et
    les groupes dont il est l'enseignant (avec leurs membres, leurs epreuves et
    tous leurs resultats). Les comptes de ses eleves restent a eux ; leur fiche
    reste privee, mais plus rien ne la verrouille. */
 export async function groupesEffacer(env, id) {
+  await tournoisGroupesEffacer(env, "prof = ?1", id);
   try {
     await env.DB.batch([
       env.DB.prepare("DELETE FROM epreuves_resultats WHERE compte_id = ?1").bind(id),
@@ -220,6 +244,7 @@ export async function groupesEffacer(env, id) {
    d'un compte disparu, les epreuves finies depuis 60 jours, les classes sans
    activite depuis un an. */
 export async function groupesNettoyer(env, now) {
+  await tournoisGroupesEffacer(env, "prof NOT IN (SELECT id FROM comptes) OR vu < ?1", now - GROUPE_INACTIF);
   try {
     await env.DB.batch(
       groupesEffacerSql(env, "prof NOT IN (SELECT id FROM comptes) OR vu < ?1", now - GROUPE_INACTIF).concat([

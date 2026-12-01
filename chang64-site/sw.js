@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612010548-e8d607a01a";
-const DATA_CACHE="chang64-data-d80b4b5d4cce";
+const CACHE="chang64-202612010628-13939d53f6";
+const DATA_CACHE="chang64-data-1e0f2185bec4";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -69,7 +69,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.8dd852b0cc.js","/prog/app-fonctions-ecrans.80b66ff4d6.js","/prog/app-fonctions-membres.b9f0ddd3b5.js","/prog/app-demarrage.8a19676627.js","/prog/lecons.733d326c44.js","/prog/lot-coach.9721e91233.js","/prog/lot-compte.9628139def.js","/prog/lot-tournoi.8b60409566.js"];
+const PROG=["/prog/app-fonctions-socle.8dd852b0cc.js","/prog/app-fonctions-ecrans.80b66ff4d6.js","/prog/app-fonctions-membres.b94b487187.js","/prog/app-demarrage.919753f055.js","/prog/lecons.733d326c44.js","/prog/lot-coach.9721e91233.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.c2ddf753af.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -176,7 +176,8 @@ self.addEventListener("notificationclick",e=>{
   const d=e.notification.data||{};
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
-  const url=base+(id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Rappel des tournois (2026-12-01) : l'arene. */
+  const url=base+(d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

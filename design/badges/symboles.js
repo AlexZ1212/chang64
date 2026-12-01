@@ -342,6 +342,13 @@ const S = {
   chemin_fini: [F("mountains", "translate(0 5)") + F("flag", "translate(3 -14) scale(.42)"), "or"],
   test_fait: [F("map-pin"), "bronze"],
   test_parfait: [F("exam"), "or"],
+  /* Section Tactique (01/12, a valider sur planche) : un badge par chapitre
+     10 a 13, et un pour la section entiere. */
+  ch_decouverte: [P("r", G) + A("eye"), "argent"],
+  ch_detourner: [P("b", G) + A("arrow-elbow-right-down"), "argent"],
+  ch_surcharge: [P("q", G) + A("barbell"), "or"],
+  ch_motifs: [P("k", G) + A("puzzle-piece"), "or"],
+  tactique_fini: [F("strategy"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

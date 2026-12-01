@@ -31,7 +31,7 @@ const MIN = 60e3;
 export const RAPPEL_AVANCE = 5 * MIN;     /* un passage un peu en avance compte encore */
 export const RAPPEL_PAUSE = 2000;         /* entre deux lots */
 export const RAPPEL_DUREE = 15 * MIN;     /* passe ce delai, l'envoi s'arrete la ou il en est */
-export const CRONS_RAPPEL = ["50 14 * * 6,0", "50 15 * * 6,0"];
+export const CRONS_RAPPEL = ["50 14 * * sat,sun", "50 15 * * sat,sun"];
 export const nomRappels = id => "rappels-" + id;
 
 /* Le tournoi dont l'entree ouvre maintenant, ou null. Fonction pure. */

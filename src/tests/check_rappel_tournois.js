@@ -62,7 +62,8 @@ function dechiffrer(a, corps) {
   T("le dimanche est reconnu", (R.tournoiARappeler(Date.UTC(2026, 11, 6, 15, 50)) || {}).dimanche === true);
   T("un mardi : rien", R.tournoiARappeler(Date.UTC(2026, 11, 1, 15, 50)) === null);
   const wr = lire("worker-parties/wrangler.toml");
-  T("wrangler.toml : les deux declencheurs, en plus de celui de chaque heure", /crons = \["17 \* \* \* \*", "50 14 \* \* 6,0", "50 15 \* \* 6,0"\]/.test(wr) && R.CRONS_RAPPEL.every(c => wr.includes('"' + c + '"')));
+  T("wrangler.toml : jours en toutes lettres (chez Cloudflare 1 = dimanche), jamais en chiffres", !/\* \* [0-9,]+"/.test(wr));
+  T("wrangler.toml : les deux declencheurs, en plus de celui de chaque heure", /crons = \["17 \* \* \* \*", "50 14 \* \* sat,sun", "50 15 \* \* sat,sun"\]/.test(wr) && R.CRONS_RAPPEL.every(c => wr.includes('"' + c + '"')));
 
   /* ===== 2. La base : le rappel, corr, les lots ===== */
   const paire = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });

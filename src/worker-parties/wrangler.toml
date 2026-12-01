@@ -21,7 +21,7 @@ routes = [
 # Rappel des tournois (2026-12-01, rappels.js) : 16 h 50 a Paris, le samedi
 # et le dimanche, en ete (14 h 50 UTC) comme en hiver (15 h 50 UTC) ; le
 # Worker ne fait rien au passage qui ne tombe pas a 16 h 50 a Paris.
-crons = ["17 * * * *", "50 14 * * 6,0", "50 15 * * 6,0"]
+crons = ["17 * * * *", "50 14 * * sat,sun", "50 15 * * sat,sun"]
 
 # Tournois du week-end (2026-11-30, arene.js) : rien a declarer ici. L'arene
 # est un objet de la meme classe que les parties (nom « arene-<id> »), donc

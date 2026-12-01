@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202611302153-8d821a6ba4";
-const DATA_CACHE="chang64-data-8aa45f61b7ed";
+const CACHE="chang64-202612010548-e8d607a01a";
+const DATA_CACHE="chang64-data-d80b4b5d4cce";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -69,7 +69,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.55af3f7f71.js","/prog/app-fonctions-ecrans.d1c651dd40.js","/prog/app-fonctions-membres.a255ed782c.js","/prog/app-demarrage.44954e756c.js","/prog/lecons.733d326c44.js","/prog/lot-coach.9721e91233.js","/prog/lot-compte.9628139def.js","/prog/lot-tournoi.4bc382d549.js"];
+const PROG=["/prog/app-fonctions-socle.8dd852b0cc.js","/prog/app-fonctions-ecrans.80b66ff4d6.js","/prog/app-fonctions-membres.b9f0ddd3b5.js","/prog/app-demarrage.8a19676627.js","/prog/lecons.733d326c44.js","/prog/lot-coach.9721e91233.js","/prog/lot-compte.9628139def.js","/prog/lot-tournoi.8b60409566.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));

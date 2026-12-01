@@ -74,6 +74,9 @@ let bxN=0;
 function bxMedaille(id,gagne){
   const md=bxMedailles&&bxMedailles[id];
   const metal=gagne&&md?md[0]:"ombre",m=BX_METAUX[metal],sym=md?md[1].replace(/var\(--oeil\)/g,"#000"):"",i="bxm"+(++bxN);
+  /* Pas de reflet clair sous l'elephant du logo : il tracait un liseré entre
+     sa tete et son corps (01/12, remarque d'Alexandre). */
+  const relief=gagne&&sym.indexOf('data-elephant="1"')<0;
   return '<svg class="bx-medaille bx-'+metal+'" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><defs>'+
     '<radialGradient id="'+i+'f" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="'+m.face[0]+'"/><stop offset=".45" stop-color="'+m.face[1]+'"/><stop offset="1" stop-color="'+m.face[2]+'"/></radialGradient>'+
     '<linearGradient id="'+i+'t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+m.tranche[0]+'"/><stop offset="1" stop-color="'+m.tranche[1]+'"/></linearGradient>'+
@@ -84,7 +87,7 @@ function bxMedaille(id,gagne){
     '<circle r="55" fill="url(#'+i+'t)"/><circle r="47" fill="url(#'+i+'f)"/>'+
     '<circle r="43" fill="none" stroke="'+m.grave+'" stroke-opacity=".35" stroke-width="1"/>'+
     '<circle r="47" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>'+
-    (gagne?'<rect class="bx-relief" x="-60" y="-60" width="120" height="120" transform="translate(0 .9)" fill="#fff" opacity=".45" mask="url(#'+i+'m)"/>':"")+
+    (relief?'<rect class="bx-relief" x="-60" y="-60" width="120" height="120" transform="translate(0 .9)" fill="#fff" opacity=".45" mask="url(#'+i+'m)"/>':"")+
     '<rect class="bx-grave" x="-60" y="-60" width="120" height="120" fill="'+m.grave+'" mask="url(#'+i+'m)"/>'+
     (gagne?'<g clip-path="url(#'+i+'c)"><rect class="bx-reflet" x="-22" y="-80" width="30" height="160" fill="url(#'+i+'r)" transform="rotate(22)" opacity=".7"/></g>':"")+
     "</svg>";

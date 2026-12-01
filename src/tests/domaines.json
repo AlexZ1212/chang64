@@ -196,7 +196,7 @@
     "badges": {
       "titre": "Badges, defis, menu, statistiques, nouveautes",
       "tests": [
-        "check_ajustements_2411", "check_badges_membres", "check_correctifs_2711",
+        "check_ajustements_2411", "check_badges_membres", "check_medailles_anneau", "check_correctifs_2711",
         "check_defi_apercu", "check_petits_defauts", "check_petits_points_2811",
         "check_statistiques", "check_stats_cadences"
       ],

@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-01",
+  "en": [
+   "Streak freezes in the calendar",
+   "A day saved by a freeze now shows in blue in the daily puzzle calendar, with a small snowflake. A missed day that a freeze is about to save has a dotted blue outline until you solve today’s puzzle. In Menu, Daily goal, four short lines explain how freezes work: you have nothing to do, they turn on by themselves."
+  ],
+  "fr": [
+   "Les gels dans le calendrier",
+   "Un jour sauvé par un gel apparaît maintenant en bleu dans le calendrier de l’Exercice du jour, avec un petit flocon. Un jour manqué qu’un gel va sauver a un contour bleu en pointillé, jusqu’à ce que tu réussisses l’Exercice du jour. Dans Menu, Objectif du jour, quatre lignes expliquent les gels : tu n’as rien à faire, ils s’activent tout seuls."
+  ],
+  "es": [
+   "Las congelaciones en el calendario",
+   "Un día salvado por una congelación aparece ahora en azul en el calendario del Ejercicio del día, con un pequeño copo. Un día fallado que una congelación va a salvar tiene un borde azul punteado hasta que resuelvas el Ejercicio del día. En Menú, Objetivo del día, cuatro líneas explican las congelaciones: no tienes que hacer nada, se activan solas."
+  ],
+  "pt": [
+   "Os congelamentos no calendário",
+   "Um dia salvo por um congelamento agora aparece em azul no calendário do Exercício do dia, com um pequeno floco. Um dia perdido que um congelamento vai salvar tem um contorno azul pontilhado até você resolver o Exercício do dia. Em Menu, Meta do dia, quatro linhas explicam os congelamentos: você não precisa fazer nada, eles são ativados sozinhos."
+  ],
+  "de": [
+   "Frost-Schutz im Kalender",
+   "Ein Tag, den ein Frost-Schutz gerettet hat, erscheint jetzt blau im Kalender der Tagesaufgaben, mit einer kleinen Schneeflocke. Ein verpasster Tag, den ein Frost-Schutz gleich retten wird, hat einen blau gepunkteten Rand, bis du die Aufgabe des Tages löst. Unter Menü, Tagesziel erklären vier Zeilen den Frost-Schutz: Du musst nichts tun, er springt von selbst ein."
+  ],
+  "ru": [
+   "Заморозки в календаре",
+   "День, спасённый заморозкой, теперь отмечен в календаре задач дня синим цветом и маленькой снежинкой. Пропущенный день, который заморозка вот-вот спасёт, обведён синим пунктиром, пока ты не решишь задачу дня. В разделе «Меню», «Цель дня» четыре строки объясняют, как работают заморозки: тебе ничего не нужно делать, они включаются сами."
+  ],
+  "it": [
+   "I congelamenti nel calendario",
+   "Un giorno salvato da un congelamento ora appare in blu nel calendario degli esercizi del giorno, con un piccolo fiocco di neve. Un giorno saltato che un congelamento sta per salvare ha un bordo blu tratteggiato finché non risolvi l’Esercizio del giorno. In Menu, Obiettivo del giorno, quattro righe spiegano i congelamenti: non devi fare nulla, si attivano da soli."
+  ],
+  "tr": [
+   "Takvimde seri dondurmaları",
+   "Bir dondurmayla kurtarılan gün artık günün bulmacası takviminde küçük bir kar tanesiyle mavi görünüyor. Bir dondurmanın kurtarmak üzere olduğu kaçırılmış gün, günün bulmacasını çözene kadar mavi noktalı bir çerçeveyle gösteriliyor. Menü, Günlük hedef bölümünde dört kısa satır dondurmaları anlatıyor: hiçbir şey yapmana gerek yok, kendiliğinden devreye giriyorlar."
+  ],
+  "pl": [
+   "Zamrożenia w kalendarzu",
+   "Dzień uratowany przez zamrożenie jest teraz niebieski w kalendarzu zadań dnia, z małym płatkiem śniegu. Opuszczony dzień, który zamrożenie zaraz uratuje, ma niebieską przerywaną ramkę, dopóki nie rozwiążesz zadania dnia. W Menu, Cel dnia, cztery krótkie zdania wyjaśniają zamrożenia: nie musisz nic robić, włączają się same."
+  ],
+  "id": [
+   "Pembeku di kalender",
+   "Hari yang diselamatkan pembeku kini tampil biru di kalender teka-teki harian, dengan kepingan salju kecil. Hari terlewat yang akan diselamatkan pembeku punya garis tepi biru putus-putus sampai kamu memecahkan teka-teki hari ini. Di Menu, Target harian, empat baris singkat menjelaskan pembeku: kamu tidak perlu melakukan apa-apa, pembeku aktif dengan sendirinya."
+  ]
+ },
+ {
   "d": "2026-11-30",
   "attend": "tournois",
   "en": [

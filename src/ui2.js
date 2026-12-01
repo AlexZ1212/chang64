@@ -2255,8 +2255,19 @@ function serieEnCours(){
   const d=new Date();
   const cle=n=>calDateKey(n.getFullYear(),n.getMonth(),n.getDate());
   if(prog.lastDay!==cle(d))d.setDate(d.getDate()-1);
+  /* Des jours manques que les gels vont couvrir (2026-12-01) : la serie n'est
+     pas rompue, elle finit toujours a prog.lastDay. */
+  if(prog.lastDay!==cle(d)&&typeof gelAttente==="function"&&gelAttente().prets.length)d.setTime(new Date(prog.lastDay+"T12:00:00").getTime());
   if(prog.lastDay!==cle(d))return vus;
-  for(let i=0;i<prog.days&&prog.dailyLog[cle(d)];i++){vus.add(cle(d));d.setDate(d.getDate()-1);}
+  /* Un jour sauve par un gel (2026-12-01) ne compte pas dans prog.days mais
+     ne coupe pas la serie : on le saute, sans l'entourer (il garde son bleu). */
+  const geles=new Set(typeof gelJours==="function"?gelJours():[]);
+  for(let i=0,garde=0;i<prog.days&&garde<800;garde++){
+    const k=cle(d);
+    if(prog.dailyLog[k]){vus.add(k);i++;}
+    else if(!geles.has(k))break;
+    d.setDate(d.getDate()-1);
+  }
   return vus;
 }
 function renderCalendarGrid(containerId,monthOffset,opts){
@@ -2301,11 +2312,23 @@ function renderCalendarGrid(containerId,monthOffset,opts){
   for(const d of wk)html+='<div class="cal-dow">'+d+"</div>";
   for(let i=0;i<startWeekday;i++)html+='<div class="cal-day empty"></div>';
   const serie=serieEnCours();
+  /* Gels (2026-12-01) : jour sauve par un gel (bleu plein, ne se rattrape
+     pas, le gel n'est pas rendu), ou jour manque qu'un gel couvrira des que
+     l'Exercice du jour d'aujourd'hui sera reussi (pointille bleu). */
+  const geles=new Set(typeof gelJours==="function"?gelJours():[]);
+  const prets=new Set(typeof gelAttente==="function"?gelAttente().prets:[]);
+  const flocon=typeof gelFlocon==="function"?gelFlocon():"";
   for(let d=1;d<=daysInMonth;d++){
     const key=calDateKey(y,m,d);
     const done=!!prog.dailyLog[key];
     const isFuture=key>todayStr;
     const isToday=key===todayStr;
+    const gele=!done&&!isFuture&&!isToday&&geles.has(key);
+    const pret=!done&&!gele&&!isFuture&&!isToday&&prets.has(key);
+    if(gele||pret){
+      html+='<div class="cal-day '+(gele?"gele":"gel-pret")+'" role="img" aria-label="'+t(gele?"{d}, saved by a freeze":"{d}, a freeze will save it",{d:key})+'">'+flocon+d+"</div>";
+      continue;
+    }
     /* "Manque, mais rattrapable" (item 1) : jour PASSE (pas aujourd'hui,
        pas futur -- inutile de proposer un rattrapage pour un jour qui
        n'est pas encore termine) et jamais coche. Style distinct de "done"
@@ -2382,6 +2405,8 @@ function renderCalendarLegend(){
        juste au-dessus ("Solved today"). */
     ["cal-day done",t("Solved, earlier day")],
     ["cal-day missed",t("Not solved")],
+    ["cal-day gel-pret",t("A freeze will save it")],
+    ["cal-day gele",t("Saved by a freeze")],
     ["cal-day done streak",t("Current streak")],
     ["cal-day future",t("Upcoming")]
   ];
@@ -2402,6 +2427,16 @@ function renderFullCalendar(){
      etait systematiquement ramene au mois courant. */
   renderCalendarGrid("calFull",calFullOffset,{nav:true,onNav:o=>{calFullOffset=o;}});
   renderCalendarLegend();
+  /* Sous la legende, tant que des jours manques attendent l'Exercice du jour
+     (2026-12-01) : ce que les gels vont faire, ou pourquoi ils ne serviront pas. */
+  const gn=$("calGelNote");
+  if(gn){
+    const a=typeof gelAttente==="function"?gelAttente():{prets:[],manques:0,gels:0};
+    let x="";
+    if(a.prets.length)x=t(a.manques===1?"You missed 1 day. Solve today's puzzle and a freeze will save your streak.":"You missed {n} days. Solve today's puzzle and {n} freezes will save your streak.",{n:a.manques});
+    else if(a.manques>a.gels&&a.gels>0)x=t(a.gels===1?"You missed {n} days and have only 1 freeze. Your streak will start over, your freeze is kept.":"You missed {n} days and have only {g} freezes. Your streak will start over, your freezes are kept.",{n:a.manques,g:a.gels});
+    gn.textContent=x;gn.hidden=!x;
+  }
 }
 /* Classement : un exercice rate compte des la premiere erreur, le premier
    indice ou la solution demandee (2026-11-16). Avant, il ne comptait qu'a la

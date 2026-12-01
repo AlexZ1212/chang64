@@ -74,7 +74,7 @@
       "titre": "Exercices (Resoudre), exercice du jour",
       "tests": [
         "check_actions_exercices", "check_bandes_niveaux", "check_bilan_sprint_partie",
-        "check_bouton_suivant", "check_calendrier_etats", "check_chargement_exercices",
+        "check_bouton_suivant", "check_calendrier_etats", "check_gels", "check_chargement_exercices",
         "check_chargement_tardif", "check_collecte_difficulte", "check_coups_equivalents",
         "check_ecran_exercice", "check_enonce_gain_mat", "check_entrainement_motif",
         "check_exercice_rejoue", "check_exercices_interface", "check_finales_articles",

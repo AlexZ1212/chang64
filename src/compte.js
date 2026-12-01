@@ -194,6 +194,8 @@ function cpFusionProg(l,d,b,distantRecent){
     o.badges=cpUnion(R.badges,A.badges).filter(x=>typeof x==="string").sort((x,y)=>(o.badgeDates[x]||0)-(o.badgeDates[y]||0)||rang[x]-rang[y]);
   }
   if(l.dailyLog||d.dailyLog)o.dailyLog=Object.assign({},cpObjet(l.dailyLog),cpObjet(d.dailyLog));
+  /* Jours sauves par un gel (2026-12-01) : reunis, tries, les 60 derniers. */
+  if(l.gelJours||d.gelJours)o.gelJours=cpUnion(l.gelJours,d.gelJours).filter(x=>typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)).sort().slice(-60);
   {
     const x=l.dailyRes,y=d.dailyRes;
     if(x&&y&&x.k&&y.k)o.dailyRes=x.k!==y.k?(x.k>y.k?x:y):(cpNombre(x.f)-cpNombre(y.f)||cpNombre(x.i)-cpNombre(y.i))<=0?x:y;

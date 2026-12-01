@@ -28,7 +28,15 @@
  *   - recompenses, podium et badges a la fin seulement : les badges des
  *     parties du tournoi sont notes en chemin et annonces a la fin
  *     (badges_membres.js) ;
- *   - tous les comptes a rebours se calculent contre l'heure du serveur. */
+ *   - tous les comptes a rebours se calculent contre l'heure du serveur.
+ *
+ * Tournoi de classe (2026-12, QCM d'Alexandre du 01/12) : la meme arene, pour
+ * une classe ou un club. Ce qui change ici : le titre et la cadence, une
+ * seconde carte dans Jouer (#tnCarteClasse, dessinee d'apres la liste des
+ * classes, sans rien demander au serveur des parties), et la vue de
+ * l'enseignant, qui regarde sans jouer (TN.cl.voir) : qui est entre, tout le
+ * classement, « Montrer en grand », « Terminer maintenant », « Jouer aussi ».
+ * Cherchez tnClasse(). */
 const TN_PING = 25000, TN_LECTURE = 60000, TN_RETOUR = 3000, TN_ESSAIS = 8;
 const TN_COUPE = "M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z";
 /* Ce que la page sait du tournoi.
@@ -42,6 +50,14 @@ let tnWs = null, tnVoulu = false, tnEchecs = 0, tnMinuteur = 0, tnBattement = 0,
 function tnMaintenant() { return Date.now() + TN.ecart; }
 const tnE = s => echapper(t(s));
 const tnNb = x => (typeof x === "number" && isFinite(x) ? x : 0);
+/* Le tournoi de classe ouvert dans l'arene, ou null (tournoi du week-end).
+   TN.cl : { id, debut, fin, inscription, cad, g, sorte, role, nom, chez, voir },
+   donne par classes_ecrans.js (clTournois) a tnClasseOuvrir. */
+function tnClasse() { return TN.cl && TN.cl.id === TN.id ? TN.cl : null; }
+/* Les cadences des tournois : le 5+3 du week-end, et celles que l'enseignant
+   choisit (numeros du serveur des parties). */
+function tnCadence(cad) { return cad === 9 ? "Blitz 3+2" : cad === 10 ? t("Rapid") + " 10+5" : "Blitz 5+3"; }
+function tnTitreArene(debut) { const c = tnClasse(); return c ? t(c.sorte === 2 ? "Club tournament" : "Class tournament") : tnTitre(debut); }
 
 /* ---------- Le picto ----------
    Grammaire des pictos de Jouer (pictos_build.js) : le pion de « Contre un
@@ -76,7 +92,11 @@ function tnDuree(ms) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 /* Separateur « | », jamais « · » (choix d Alexandre, 01/12 : « plus joli »). */
-function tnMeta(p) { return tnHeure(p.debut) + " | " + t("{n} min", { n: Math.round((p.fin - p.debut) / 60000) }) + " | Blitz 5+3"; }
+function tnMeta(p) {
+  /* Un tournoi de classe termine avant l'heure dure ce qu'il a dure ; termine dans sa premiere minute, la duree ne se dit pas. */
+  const n = Math.round((p.fin - p.debut) / 60000);
+  return tnHeure(p.debut) + (n > 0 ? " | " + t("{n} min", { n }) : "") + " | " + tnCadence(p.cad);
+}
 const tnJoueurs = n => t(n === 1 ? "{n} player" : "{n} players", { n });
 const tnEnCours = n => t(n === 1 ? "{n} game in progress" : "{n} games in progress", { n });
 
@@ -171,9 +191,71 @@ function tnCarteDessiner() {
 }
 /* Appele par tournoi.js a chaque arrivee sur Jouer. */
 async function tnCarteMaj() {
-  await tnLire(false);
+  /* Un jour de semaine, le lot n'est la que pour un tournoi de classe : rien
+     n'est demande au serveur des parties. */
+  if (typeof tnJourDeTournoi !== "function" || tnJourDeTournoi(Date.now()) || tnFilOuvert()) await tnLire(false);
   tnCarteDessiner();
+  tnCarteClasseDessiner();
   tnTicDemarrer();
+}
+/* ---------- Tournoi de classe : sa carte dans Jouer ----------
+   Dessinee d'apres la liste des classes (classes_ecrans.js, clTournois), deja
+   lue pour le menu : aucune requete de plus. De 12 heures avant le debut a la
+   fin du tournoi ; ensuite le classement se retrouve dans « Ma classe ». */
+let tnCarteClDessin = "";
+function tnCarteClasseDessiner() {
+  const el = $("tnCarteClasse"); if (!el) return;
+  const l = typeof clTournois === "function" ? clTournois() : [];
+  if (!TN.lu && !TN.m && typeof clEcart === "function") TN.ecart = clEcart();
+  const now = tnMaintenant();
+  const x = l.filter(y => now < y.fin && now > y.debut - 12 * 3600e3).sort((a, b) => a.debut - b.debut)[0] || null;
+  TN.carteCl = x;
+  if (!x) { el.classList.add("hide"); tnCarteClDessin = ""; return; }
+  const prof = x.role === "prof", ouvert = now >= x.inscription;
+  const quand = now < x.debut ? echapper(t("Starts in {time}", { time: "\u0001" })).replace("\u0001", tnCompte(x.debut))
+    : echapper(t("In progress")) + ", " + echapper(t("{time} left", { time: "\u0001" })).replace("\u0001", tnCompte(x.fin));
+  const go = prof ? t("Follow →") : ouvert ? t("Join →") : "";
+  const h = tnPicto(true) + '<span class="jouer-texte"><b>' + tnE(x.sorte === 2 ? "Club tournament" : "Class tournament") + "</b>" +
+    '<span class="tn-meta">' + echapper(String(prof ? x.nom : x.chez)) + '</span><span class="tn-meta">' + echapper(tnMeta(x)) + "</span>" +
+    '<span class="tn-quand">' + quand + "</span>" +
+    (!prof && !ouvert ? '<span class="jouer-desc">' + echapper(t("Entry opens at {time}.", { time: tnHeure(x.inscription) })) + "</span>" : "") +
+    (go ? '<span class="tn-liens"><span class="jouer-go">' + echapper(go) + "</span></span>" : "") + "</span>";
+  el.classList.remove("hide");
+  if (h !== tnCarteClDessin) { poserHtml(el, h); tnCarteClDessin = h; }
+  tnComptes(el);
+}
+/* Entrer dans le tournoi d'une classe (carte de Jouer, « Ma classe », « Mes
+   classes »). voir : l'enseignant regarde sans jouer. */
+function tnClasseOuvrir(x, voir) {
+  if (!x || !x.id) return;
+  const avant = TN.cl;
+  if (TN.id !== x.id || !avant || !!avant.voir !== !!voir) tnFilFermer();
+  TN.cl = Object.assign({}, x, { voir: !!voir });
+  TN.vue = x.id; TN.refus = "";
+  if (typeof menuFermer === "function") menuFermer();
+  if (typeof mode !== "undefined" && mode === "tournoi") tnAreneOuvrir(); else setMode("tournoi");
+  if (typeof goTop === "function") goTop();
+}
+/* Ou en est ce tournoi de classe, quand le fil est refuse (le navigateur ne
+   voit pas pourquoi) : le serveur des parties le dit. */
+async function tnClasseRefus(id) {
+  try {
+    const rep = await fetch(directAdresse("tournoi-classe?id=" + encodeURIComponent(id)), { credentials: "same-origin", headers: (typeof directEntetes !== "undefined" && directEntetes) || {} });
+    const d = await rep.json().catch(() => null);
+    if (rep.status === 401) return "session";
+    if (rep.status === 404) return "disparu";
+    if (rep.status === 503) return "indisponible";
+    if (!rep.ok || !d) return "";
+    if (!d.actif) return "ferme";
+    if (typeof d.h === "number") TN.ecart = d.h - Date.now();
+    const t0 = d.tournoi, a = d.arene;
+    if (!t0) return "disparu";
+    if (tnMaintenant() < t0.inscription) return "tot";
+    if (t0.etat === 2 && !a) return "fini";
+    if (a && !a.inscrit && (a.phase === "prolongation" || a.phase === "fini")) return "fini";
+    if (!a && tnMaintenant() >= t0.fin) return "fini";
+  } catch (e) {}
+  return "";
 }
 function tnCarteClic() {
   const c = TN.carte; if (!c || c.etat === "ferme" || c.etat === "complet") return;
@@ -196,7 +278,7 @@ function tnBrancher() {
   tnMinuteur = 0;
   if (!tnVoulu) return;
   let ws;
-  try { ws = new WebSocket(directAdresse("tournoi-ws?id=" + TN.id, true)); } catch (e) { return tnRetenter(); }
+  try { ws = new WebSocket(directAdresse("tournoi-ws?id=" + TN.id + (tnClasse() && TN.cl.voir ? "&voir=1" : ""), true)); } catch (e) { return tnRetenter(); }
   tnWs = ws;
   ws.onopen = () => {
     clearInterval(tnBattement);
@@ -216,9 +298,11 @@ function tnBrancher() {
     clearInterval(tnBattement); tnWs = null;
     /* Fermetures voulues par le serveur : sortie, quatrieme onglet, arene effacee. */
     const raison = ev && ev.code === 1000 ? ev.reason : "";
-    if (raison === "sorti" || raison === "onglets" || raison === "fin") {
+    if (raison === "sorti" || raison === "onglets" || raison === "fin" || raison === "annule") {
       tnVoulu = false;
-      if (raison !== "sorti") TN.refus = raison;
+      /* Tournoi de classe annule par l'enseignant : il n'existe plus. */
+      if (raison === "annule") { TN.refus = "disparu"; TN.m = null; }
+      else if (raison !== "sorti") TN.refus = raison;
       else { TN.m = null; TN.id = ""; }
       tnRendre(); return;
     }
@@ -229,7 +313,10 @@ function tnBrancher() {
 /* Un fil refuse ne dit pas pourquoi au navigateur : on le demande a la carte. */
 async function tnRetenter() {
   tnEchecs++;
-  if (!tnRecuUnFois) {
+  if (!tnRecuUnFois && tnClasse()) {
+    const refus = await tnClasseRefus(TN.id);
+    if (refus) { tnVoulu = false; TN.refus = refus; tnRendre(); return; }
+  } else if (!tnRecuUnFois) {
     const j = await tnLire(true);
     const p = j && j.prochain, a = j && j.arene;
     let refus = "";
@@ -279,7 +366,7 @@ function tnAreneOuvrir() {
   const id = TN.vue || TN.id || (TN.carte && TN.carte.p && TN.carte.p.id) || "";
   TN.vue = "";
   if (!id) { setMode("jouer"); return; }
-  const j = TN.j, p = j && j.prochain;
+  const j = TN.j, p = (TN.cl && TN.cl.id === id ? TN.cl : null) || (j && j.prochain);
   /* Avant l'ouverture des inscriptions : on montre les regles, sans entrer. */
   if (p && p.id === id && tnMaintenant() < p.inscription) { TN.id = id; TN.apercu = 1; tnRendre(); tnTicDemarrer(); return; }
   TN.apercu = 0;
@@ -314,12 +401,15 @@ function tnRendre() {
   if (typeof mode === "undefined" || mode !== "tournoi") return;
   const p = $("pane-tournoi"); if (!p) return;
   const h = tnAreneHtml();
-  if (h !== TN.dessin || !p.firstChild) { poserHtml(p, '<div class="panel tn-arene">' + h + "</div>"); TN.dessin = h; }
+  if (h !== TN.dessin || !p.firstChild) { poserHtml(p, '<div class="panel tn-arene">' + h + "</div>"); TN.dessin = h; if (p.querySelector(".tn-metal")) tnMetaux(); }
   tnComptes(p);
+  tnGrandMaj();
 }
 function tnTete(sous, tuiles) {
-  const m = TN.m, j = TN.j, debut = m ? m.debut : j && j.prochain ? j.prochain.debut : tnMaintenant();
-  return '<div class="tn-tete">' + tnPicto(false) + '<div class="tn-tete-texte"><h2>' + echapper(tnTitre(debut)) + "</h2><small>" + echapper(sous) + "</small></div></div>" +
+  const m = TN.m, j = TN.j, c = tnClasse(), debut = m ? m.debut : c ? c.debut : j && j.prochain ? j.prochain.debut : tnMaintenant();
+  /* L'enseignant lit le nom qu'il a donne a sa classe, que lui seul connait. */
+  if (c && c.role === "prof" && c.nom) sous = c.nom + (sous ? " | " + sous : "");
+  return '<div class="tn-tete">' + tnPicto(false) + '<div class="tn-tete-texte"><h2>' + echapper(tnTitreArene(debut)) + "</h2><small>" + echapper(sous) + "</small></div></div>" +
     (tuiles ? '<div class="rushbar">' + tuiles.map(x => '<span class="rushitem">' + (x[0] && x[0].fin ? tnCompte(x[0].fin) : "<b>" + echapper(String(x[0])) + "</b>") + "<span>" + tnE(x[1]) + "</span></span>").join("") + "</div>" : "");
 }
 /* Un compte a rebours : rempli chaque seconde par tnComptes, sans redessiner. */
@@ -332,45 +422,135 @@ function tnComptes(racine) {
 function tnAttente(quand, legende) { return '<div class="cpl-attente">' + tnCompte(quand) + "<span>" + tnE(legende) + "</span></div>"; }
 const tnStatut = txt => '<div class="status" role="status">' + echapper(txt) + "</div>";
 const tnBouton = (action, txt, primaire) => '<div class="btnrow"><button type="button" class="btn' + (primaire ? " primary" : "") + '" data-tn="' + action + '">' + tnE(txt) + "</button></div>";
+/* Plusieurs boutons sur une ligne : [[action, texte, primaire], ...]. */
+const tnBoutons = l => '<div class="btnrow">' + l.map(x => '<button type="button" class="btn' + (x[2] ? " primary" : "") + '" data-tn="' + x[0] + '">' + tnE(x[1]) + "</button>").join("") + "</div>";
+/* Le podium : les trois premiers du classement, sur les trois metaux du site
+   (poses par tnMetaux une fois dans la page). */
+function tnPodium(top) {
+  top = Array.isArray(top) ? top : [];
+  const marche = (x, rang) => x ? '<div class="tn-marche m' + rang + '"><span class="popin-medaille tn-metal" data-metal="' + ["or", "argent", "bronze"][rang - 1] + '" aria-hidden="true"></span><span class="tn-nom">' + echapper(String(x[1])) + "</span><i>" + rang + "</i></div>" : '<div class="tn-marche m' + rang + '"></div>';
+  return '<div class="tn-podium">' + marche(top[1], 2) + marche(top[0], 1) + marche(top[2], 3) + "</div>";
+}
+function tnMetaux() {
+  const poser = () => {
+    if (typeof bxMedailles === "undefined" || !bxMedailles || !bxMedailles.mp_victoire || typeof bxMedaille !== "function") return;
+    for (const e of document.querySelectorAll(".tn-metal")) {
+      const md = bxMedailles.mp_victoire, avant = md[0];
+      md[0] = e.dataset.metal;
+      try { poserHtml(e, bxMedaille("mp_victoire", true)); } finally { md[0] = avant; }
+    }
+  };
+  poser();
+  if (typeof bxCharger === "function") bxCharger().then(poser);
+}
+/* ---------- Tournoi de classe : la vue de l'enseignant ---------- */
+/* Les gestes de l'enseignant : annuler avant le debut, terminer pendant ; et,
+   s'il regarde, entrer pour jouer. */
+function tnProf(m, voir) {
+  if (m.phase !== "avant" && m.phase !== "jeu") return "";
+  return (voir ? '<p class="tn-prof">' + tnE("You are watching without playing.") + "</p>" : "") +
+    tnBoutons((voir ? [["jouerAussi", "Play too"]] : []).concat([["finir", m.phase === "avant" ? "Cancel the tournament" : "End now"]]));
+}
+/* Il regarde : qui est entre, puis tout le classement en direct, et a la fin le podium. */
+function tnProfHtml(m) {
+  const meta = { debut: m.debut, fin: m.fin, cad: m.cad };
+  if (m.phase === "avant") {
+    const ins = Array.isArray(m.ins) ? m.ins : [];
+    return tnTete(tnMeta(meta)) + tnAttente(m.debut, "before the first game") + '<p class="tn-ligne">' + echapper(tnJoueurs(tnNb(m.nb))) + "</p>" +
+      (ins.length ? '<div class="cl-themes tn-entres">' + ins.map(p => "<span>" + echapper(String(p)) + "</span>").join("") + "</div>" : "") + tnProf(m, true);
+  }
+  const fini = m.arrete || m.phase === "fini";
+  let milieu;
+  if (fini) milieu = tnStatut(t("The tournament is over.")) + (tnNb(m.n) ? tnPodium(m.top) : "") + tnBoutons((tnNb(m.n) ? [["grand", "Show it large", 1]] : []).concat([["classe", "Back"]]));
+  else if (m.phase === "prolongation") milieu = tnStatut(t(tnNb(m.jeu) === 1 ? "No new games. Provisional ranking: 1 game still in progress." : "No new games. Provisional ranking: {n} games still in progress.", { n: tnNb(m.jeu) })) + tnBoutons([["grand", "Show it large"]]);
+  else milieu = tnBoutons([["grand", "Show it large"], ["finir", "End now"]]) +
+    '<p class="tn-prof">' + tnE("You are watching without playing.") + ' <button type="button" class="linkbtn" data-tn="jouerAussi">' + tnE("Play too") + "</button></p>";
+  return (fini ? tnTete(tnCadence(m.cad) + " | " + tnJoueurs(tnNb(m.nb))) : tnTete(tnMeta(meta), [[{ fin: m.fin }, "Left"], [tnNb(m.nb), "Players"], [tnNb(m.jeu), "In progress"]])) + milieu +
+    '<p class="eyebrow">' + tnE("Ranking") + "</p>" + tnClassement(m) +
+    '<p class="cp-note">' + echapper(tnJoueurs(tnNb(m.n))) + ". " + tnE("The dot: playing now.") + "</p>";
+}
+/* « Montrer en grand » : le classement dans la grande fenetre du site (celle
+   du tableau de la classe), tenu a jour tant qu'elle est ouverte. */
+function tnGrandCorps(m) { return '<div data-tn-grand="1">' + (m.arrete || m.phase === "fini" ? tnPodium(m.top) : "") + tnClassement(m) + "</div>"; }
+function tnGrand() {
+  const m = TN.m, c = tnClasse(); if (!m || typeof clGrand !== "function") return;
+  TN.grand = tnGrandCorps(m);
+  clGrand((c && c.nom ? c.nom + " | " : "") + tnTitreArene(m.debut), TN.grand);
+  tnMetaux();
+}
+function tnGrandMaj() {
+  if (!TN.grand || !TN.m) return;
+  const g = $("cpjGrand"), e = g && g.classList.contains("ouvert") ? g.querySelector("[data-tn-grand]") : null;
+  if (!e) { TN.grand = ""; return; }
+  const h = tnGrandCorps(TN.m);
+  if (h === TN.grand) return;
+  TN.grand = h;
+  poserHtml(e.parentNode, h); tnMetaux();
+}
+/* Retour a la classe : son tableau pour l'enseignant, « Ma classe » pour un membre. */
+function tnVersClasse() {
+  const c = tnClasse();
+  tnFilFermer();
+  setMode("jouer");
+  if (!c || typeof menuOuvrir !== "function" || typeof clVue !== "function") return;
+  menuOuvrir();
+  if (c.role === "prof") { menuVue("classes"); clVue("tableau", c.g); } else { menuVue("maClasse"); clVue("maClasse", c.g); }
+}
+/* Annuler ou terminer : deux appuis, comme pour supprimer une epreuve. */
+async function tnFinir(b) {
+  const c = tnClasse(), m = TN.m; if (!c || c.role !== "prof") return;
+  const avant = !m || m.phase === "avant";
+  if (b.dataset.arme !== "1") { b.dataset.arme = "1"; b.textContent = t(avant ? "Tap again to cancel" : "Tap again to end"); return; }
+  b.disabled = true;
+  const rep = await directPoster("tournoi-classe-fin", { id: c.id });
+  if (typeof clOublier === "function") clOublier();
+  if (rep && rep.fait === "annule") { tnVersClasse(); return; }
+  if (!rep || !rep.ok) { b.disabled = false; b.dataset.arme = ""; b.textContent = t(avant ? "Cancel the tournament" : "End now"); }
+}
 function tnRegles() {
   return '<p class="cp-note">' + tnE("Keep this page open: you are only paired while it is.") +
     ' <button type="button" class="info-tip" aria-expanded="false" aria-controls="tnRegles" aria-label="' + tnE("More info") + '">i</button></p>' +
     '<p class="info-tip-pop hide" id="tnRegles">' + tnE("Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.") + "</p>";
 }
 function tnAreneHtml() {
-  const now = tnMaintenant(), j = TN.j, m = TN.m;
+  const now = tnMaintenant(), j = TN.j, m = TN.m, c = tnClasse(), pm = c || (j && j.prochain);
   if (TN.refus) {
     const R = { session: "Create a free account to play in tournaments.", ferme: "There is no tournament right now.", prive: tnFermePhrase("prive"), classe: tnFermePhrase("classe"),
-      indisponible: tnFermePhrase("indisponible"), tot: "Entry opens 10 minutes before the start.", complet: "Full: 300 players are already in.", fini: "This tournament is over.",
+      indisponible: tnFermePhrase("indisponible"), tot: "Entry opens 10 minutes before the start.", complet: "Full: 300 players are already in.", fini: "This tournament is over.", disparu: "This tournament no longer exists.",
       onglets: "The tournament is open in another tab.", limite: "Live games are closed until tomorrow. The rest of the site still works.", reseau: "Connection lost. Open the tournament again in a moment." };
-    return tnTete(j && j.prochain ? tnMeta(j.prochain) : "") + tnStatut(t(R[TN.refus] || R.reseau)) + tnBouton("jouer", "Back");
+    return tnTete(pm && TN.refus !== "disparu" ? tnMeta(pm) : "") + tnStatut(t(R[TN.refus] || R.reseau)) + tnBouton(c ? "classe" : "jouer", "Back");
   }
   if (TN.apercu) {
-    const p = j && j.prochain;
+    const p = pm;
     if (!p) return tnTete("") + tnBouton("jouer", "Back");
     /* Les inscriptions ouvrent pendant qu'on lit les regles : un bouton, on
        n'entre pas sans l'avoir demande. */
     if (now >= p.inscription) return tnTete(tnMeta(p)) + tnAttente(p.debut, "before the first game") + tnRegles() + tnBouton("entrer", "Join the tournament", true);
     return tnTete(tnMeta(p)) + tnAttente(p.debut, "before the first game") +
-      '<p class="tn-ligne">' + echapper(t("Entry opens at {time}.", { time: tnHeure(p.inscription) })) + "</p>" + tnRegles();
+      '<p class="tn-ligne">' + echapper(t("Entry opens at {time}.", { time: tnHeure(p.inscription) })) + "</p>" + (c && c.voir ? "" : tnRegles()) +
+      (c && c.role === "prof" ? tnBoutons([["finir", "Cancel the tournament"]]) : "");
   }
-  if (!m) return tnTete(j && j.prochain ? tnMeta(j.prochain) : "") + tnStatut(t(tnVoulu && tnEchecs ? "Connection lost. Reconnecting…" : "Entering the tournament…"));
-  const moi = m.moi || {}, meta = { debut: m.debut, fin: m.fin };
+  if (!m) return tnTete(pm ? tnMeta(pm) : "") + tnStatut(t(tnVoulu && tnEchecs ? "Connection lost. Reconnecting…" : "Entering the tournament…"));
+  /* L'enseignant qui regarde : sa propre vue. */
+  if (c && c.voir && !m.moi) return tnProfHtml(m);
+  const moi = m.moi || {}, meta = { debut: m.debut, fin: m.fin, cad: m.cad }, prof = c && c.role === "prof";
   if (m.phase === "avant") {
     return tnTete(tnMeta(meta)) + tnAttente(m.debut, "before the first game") +
-      '<p class="tn-ligne">' + echapper(tnJoueurs(tnNb(m.nb))) + "</p>" + tnRegles() + tnBouton("sortir", "Leave the tournament");
+      '<p class="tn-ligne">' + echapper(tnJoueurs(tnNb(m.nb))) + "</p>" + tnRegles() + tnBouton("sortir", "Leave the tournament") + (prof ? tnProf(m, false) : "");
   }
   const tuiles = [[{ fin: m.fin }, "Left"], [moi.rang ? moi.rang : "–", "Rank"], [tnNb(moi.pts), "Points"]];
-  const sous = "Blitz 5+3 | " + tnJoueurs(tnNb(m.nb)) + " | " + tnEnCours(tnNb(m.jeu));
+  const sous = tnCadence(m.cad) + " | " + tnJoueurs(tnNb(m.nb)) + " | " + tnEnCours(tnNb(m.jeu));
   let milieu = "";
   if (m.arrete || m.phase === "fini") milieu = tnStatut(t("The tournament is over.")) + (moi.rang ? tnBouton("resultat", "See the result", true) : "");
-  else if (moi.sorti) milieu = tnStatut(t("You no longer play in this tournament: your profile is private, or you are in a class."));
+  else if (moi.sorti) milieu = tnStatut(t(c ? "You are no longer in this class." : "You no longer play in this tournament: your profile is private, or you are in a class."));
   else if (moi.partie) milieu = tnStatut(t("Your game is in progress.")) + tnBouton("partie", "Back to my game", true);
   else if (m.phase === "prolongation") milieu = tnStatut(t(tnNb(m.jeu) === 1 ? "No new games. Provisional ranking: 1 game still in progress." : "No new games. Provisional ranking: {n} games still in progress.", { n: tnNb(m.jeu) }));
   else if (moi.pause) milieu = tnStatut(t(moi.office ? "You are on a break: you did not play your first move twice in a row. Resume when you are ready." : "You are on a break: you will not be paired.")) + tnBouton("reprise", "Resume", true);
   else if (moi.libre && moi.libre > now) milieu = tnAttente(moi.libre, "before your next game") + tnBouton("pause", "Take a break");
   else milieu = tnStatut(t("Looking for your opponent… Games in progress will finish soon.")) + tnBouton("pause", "Take a break");
-  return tnTete(m.phase === "jeu" || m.phase === "prolongation" ? sous : tnMeta(meta), tuiles) + milieu +
+  /* L'enseignant qui joue garde la main sur la fin du tournoi. */
+  if (prof && m.phase === "jeu") milieu += '<p class="tn-prof"><button type="button" class="linkbtn" data-tn="finir">' + tnE("End now") + "</button></p>";
+  return tnTete(m.phase === "jeu" || m.phase === "prolongation" ? sous : c ? tnCadence(m.cad) + " | " + tnJoueurs(tnNb(m.nb)) : tnMeta(meta), tuiles) + milieu +
     '<p class="eyebrow">' + tnE("Ranking") + "</p>" + tnClassement(m) +
     '<p class="cp-note">' + echapper(tnJoueurs(tnNb(m.n))) + ". " + tnE("The dot: playing now.") + "</p>";
 }
@@ -388,6 +568,8 @@ function tnClassement(m) {
   return '<ol class="cpj-liste tn-liste">' + lignes.join("") + "</ol>";
 }
 document.addEventListener("click", ev => {
+  const cc = ev.target.closest && ev.target.closest("#tnCarteClasse");
+  if (cc) { const x = TN.carteCl; if (x && (x.role === "prof" || tnMaintenant() >= x.inscription)) tnClasseOuvrir(x, x.role === "prof"); return; }
   const c = ev.target.closest && ev.target.closest("#tnCarte");
   if (c && ev.target.closest("[data-tn-rappel]")) { TN.rappelOuvrir = true; if (typeof menuOuvrir === "function") { menuOuvrir(); menuVue("tournois"); } return; }
   if (c) { tnCarteClic(); return; }
@@ -395,6 +577,10 @@ document.addEventListener("click", ev => {
   if (!b || !b.closest("#pane-tournoi")) return;
   const a = b.dataset.tn;
   if (a === "jouer") { TN.refus = ""; setMode("jouer"); return; }
+  if (a === "classe") { TN.refus = ""; tnVersClasse(); return; }
+  if (a === "grand") { tnGrand(); return; }
+  if (a === "finir") { tnFinir(b); return; }
+  if (a === "jouerAussi" && tnClasse()) { TN.cl.voir = false; tnFilFermer(); tnFilOuvrir(TN.id); tnRendre(); return; }
   if (a === "sortir") { tnEnvoyer({ t: "sortir" }); return; }
   if (a === "entrer" && TN.id) { TN.apercu = 0; tnFilOuvrir(TN.id); tnRendre(); return; }
   if (a === "pause" || a === "reprise") { b.disabled = true; tnEnvoyer({ t: a }); return; }
@@ -422,7 +608,7 @@ function tnBandeau() {
 function tnTicDemarrer() { if (!TN.tic) TN.tic = setInterval(tnTic, 1000); }
 function tnTic() {
   if (typeof mode === "undefined") return;
-  if (mode === "jouer") tnCarteDessiner();
+  if (mode === "jouer") { tnCarteDessiner(); tnCarteClasseDessiner(); }
   if (mode === "tournoi") tnRendre();
   tnBandeau();
   if (tnDansPartie() && directE.phase === "fin") {
@@ -436,28 +622,18 @@ function tnTic() {
 /* ---------- La fin : le podium, puis les badges ---------- */
 function tnFinOuvrir() {
   const m = TN.m; if (!m || typeof duelOuvrir !== "function") return;
-  const moi = m.moi || {}, top = Array.isArray(m.top) ? m.top : [];
-  const marche = (x, rang) => x ? '<div class="tn-marche m' + rang + '"><span class="popin-medaille tn-metal" data-metal="' + ["or", "argent", "bronze"][rang - 1] + '" aria-hidden="true"></span><span class="tn-nom">' + echapper(String(x[1])) + "</span><i>" + rang + "</i></div>" : '<div class="tn-marche m' + rang + '"></div>';
+  const moi = m.moi || {}, top = Array.isArray(m.top) ? m.top : [], c = tnClasse();
   const v = tnNb(moi.v), n = tnNb(moi.n), d = tnNb(moi.d);
   const bilan = [t(v === 1 ? "{n} win" : "{n} wins", { n: v }), t(n === 1 ? "{n} draw" : "{n} draws", { n }), t(d === 1 ? "{n} loss" : "{n} losses", { n: d }), t(tnNb(moi.pts) === 1 ? "{n} point" : "{n} points", { n: tnNb(moi.pts) })].join(", ");
   const elo = moi.elo0 && moi.elo ? moi.elo0 + " → " + moi.elo : "–";
   TN.finOuverte = true;
-  duelOuvrir('<p class="bilan-entete">' + echapper(t(tnParis(m.debut).samedi ? "Saturday tournament finished" : "Sunday tournament finished")) + '</p><h2 id="duelTitre">' +
+  duelOuvrir('<p class="bilan-entete">' + echapper(t(c ? (c.sorte === 2 ? "Club tournament finished" : "Class tournament finished") : tnParis(m.debut).samedi ? "Saturday tournament finished" : "Sunday tournament finished")) + '</p><h2 id="duelTitre">' +
     echapper(moi.rang ? t("Rank {n} of {m}", { n: moi.rang, m: tnNb(m.n) }) : t("The tournament is over.")) + "</h2>" + '<p class="bilan-sous">' + echapper(bilan) + "</p>" +
-    '<div class="tn-podium">' + marche(top[1], 2) + marche(top[0], 1) + marche(top[2], 3) + "</div>" +
-    '<div class="bilan-tuiles"><div class="bilan-tuile tn-elo" style="--i:0"><b>' + echapper(elo) + "</b><span>" + tnE("Blitz Elo") + '</span></div><div class="bilan-tuile" style="--i:1"><b>' + tnNb(moi.parties) + "</b><span>" + tnE("Games") + "</span></div></div>" +
+    tnPodium(top) +
+    '<div class="bilan-tuiles"><div class="bilan-tuile tn-elo" style="--i:0"><b>' + echapper(elo) + "</b><span>" + tnE(m.cad === 10 ? "Rapid Elo" : "Blitz Elo") + '</span></div><div class="bilan-tuile" style="--i:1"><b>' + tnNb(moi.parties) + "</b><span>" + tnE("Games") + "</span></div></div>" +
     '<div class="duel-boutons"><button type="button" class="btn" data-duel-fermer data-tn-fin="parties" data-duel-premier>' + tnE("Review my games") + '</button><button type="button" class="btn" data-duel-fermer data-tn-fin="fermer">' + tnE("Close") + "</button></div>");
   /* Les trois metaux du site, sur la medaille de la victoire (mp_victoire). */
-  const poser = () => {
-    if (typeof bxMedailles === "undefined" || !bxMedailles || !bxMedailles.mp_victoire || typeof bxMedaille !== "function") return;
-    for (const e of document.querySelectorAll(".tn-metal")) {
-      const md = bxMedailles.mp_victoire, avant = md[0];
-      md[0] = e.dataset.metal;
-      try { poserHtml(e, bxMedaille("mp_victoire", true)); } finally { md[0] = avant; }
-    }
-  };
-  poser();
-  if (typeof bxCharger === "function") bxCharger().then(poser);
+  tnMetaux();
   for (const b of document.querySelectorAll("[data-tn-fin]")) b.addEventListener("click", () => {
     TN.finOuverte = false;
     if (b.dataset.tnFin === "parties") { setMode("parties"); if (typeof goTop === "function") goTop(); }

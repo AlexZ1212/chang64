@@ -27,7 +27,12 @@ function tnJourDeTournoi(ms) {
 function tnJouer() {
   const c = $("tnCarte"); if (!c) return;
   const enCours = typeof tnFilOuvert === "function" && tnFilOuvert();
-  if (!enCours && !tnJourDeTournoi(Date.now())) { c.classList.add("hide"); return; }
+  /* Tournoi de classe (2026-12) : la liste des classes dit s'il y en a un
+     (cp.tnClasse, classes_ecrans.js) ; elle est relue en arrivant sur Jouer,
+     une fois par minute au plus, et redessine Jouer si quelque chose change. */
+  const membre = typeof cp !== "undefined" && cp, cl = $("tnCarteClasse");
+  if (membre && (cp.groupes || cp.crees) && typeof clListeCharger === "function") clListeCharger();
+  if (!enCours && !(membre && cp.tnClasse) && !tnJourDeTournoi(Date.now())) { c.classList.add("hide"); if (cl) cl.classList.add("hide"); return; }
   if (typeof lotCharger !== "function") return;
   lotCharger("tournoi").then(ok => { if (ok && typeof tnCarteMaj === "function") tnCarteMaj(); });
 }

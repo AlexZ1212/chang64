@@ -1751,5 +1751,15 @@ module.exports = {
 "You have nothing to do.":"Hiçbir şey yapmana gerek yok.",
 "If you miss a day, a freeze turns on by itself when you come back and solve the daily puzzle. One freeze per missed day.":"Bir gün kaçırırsan, geri gelip günün bulmacasını çözdüğünde bir dondurma kendiliğinden devreye girer. Kaçırılan her gün için bir dondurma.",
 "You earn one every {n} days your goal is reached, or with a perfect week of challenges.":"Hedefine ulaştığın her {n} günde bir tane ya da kusursuz bir görev haftasıyla bir tane kazanırsın.",
-"You keep {n} at most.":"En fazla {n} tane saklayabilirsin."
+"You keep {n} at most.":"En fazla {n} tane saklayabilirsin.",
+"My tournaments":"Turnuvalarım",
+"Next tournament":"Sonraki turnuva",
+"See the tournament":"Turnuvayı gör",
+"Tournaments":"Turnuvalar",
+"Podiums":"Podyumlar",
+"First places":"Birincilikler",
+"Your tournaments":"Turnuvaların",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Henüz turnuva oynamadın. Her cumartesi ve pazar saat {time}'de bir turnuva var: tüm üyelere açık, 30 dakikalık bir Blitz arenası.",
+"Your results are kept for one year.":"Sonuçların bir yıl saklanır.",
+"The first 50 are shown.":"İlk 50 gösteriliyor."
 };

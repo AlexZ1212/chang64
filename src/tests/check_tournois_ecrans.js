@@ -193,7 +193,8 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   const ORDRE = require("vm").runInNewContext(lire("aiguillage.js") + "\nAIG_ORDRE;");
   T("« tournoi » a son rang pour le point « ecran »", (ORDRE.ecran || []).includes("tournoi"));
   const LOTS = require("../lots_build.js").LOTS;
-  T("tournoi_ecrans.js est le lot « tournoi »", JSON.stringify((LOTS.find(l => l[0] === "tournoi") || [])[1]) === JSON.stringify(["tournoi_ecrans.js"]));
+  /* Depuis le 01/12, « Mes tournois » (mes_tournois.js) voyage dans le meme lot. */
+  T("tournoi_ecrans.js est le lot « tournoi » (avec mes_tournois.js)", JSON.stringify((LOTS.find(l => l[0] === "tournoi") || [])[1]) === JSON.stringify(["tournoi_ecrans.js", "mes_tournois.js"]));
   T("la porte d'entree (tournoi.js) part avec le demarrage, apres jouer.js", /\["jouer",[^\n]*\n[^\n]*\n\s*\["tournoi", fs\.readFileSync\(path\.join\(__dirname, "tournoi\.js"\)/.test(lire("badges_build.js")));
   const SRC_TN = lire("tournoi_ecrans.js").replace(/\/\*[\s\S]*?\*\//g, "");
   T("le lot ne remplace aucune fonction (pas d'enveloppe)", !/\b[A-Za-z_$][\w$]*\s*=\s*function\s*\(/.test(SRC_TN) && !/window\[[^\]]+\]\s*=/.test(SRC_TN));
@@ -226,7 +227,7 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   A.TN.lu = 0;
   A.setMode("home"); A.setMode("jouer"); await avancer(1500);
   T("samedi 16 h 40, interrupteur allume : la carte est la, en tete de Jouer", carteVisible(A) && carte(A).parentElement.firstElementChild === carte(A) && !!carte(A).closest("#pane-jouer"));
-  T("titre, cadence et compte a rebours", /^Tournoi du samedi/.test(net(carte(A).textContent)) && /30 min · Blitz 5\+3/.test(net(carte(A).textContent)) && /Commence dans (19:5\d|20:00)/.test(carteTexte(A)), carteTexte(A));
+  T("titre, cadence et compte a rebours", /^Tournoi du samedi/.test(net(carte(A).textContent)) && /30 min \| Blitz 5\+3/.test(net(carte(A).textContent)) && !/·/.test(carte(A).textContent) && /Commence dans (19:5\d|20:00)/.test(carteTexte(A)), carteTexte(A));
   const avantCompte = carteTexte(A).match(/Commence dans (\d+):(\d\d)/), noeud = carte(A).querySelector("[data-tn-fin]");
   T("avant les inscriptions : les regles, et l'heure d'ouverture", /Inscription 10 minutes avant/.test(net(carte(A).textContent)) && /Les règles →/.test(net(carte(A).textContent)));
   T("le picto de 56 px (pion et coupe) dans son carre", !!carte(A).querySelector(".picto.grand svg"));

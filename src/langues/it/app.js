@@ -1751,5 +1751,15 @@ module.exports = {
 "You have nothing to do.":"Non devi fare nulla.",
 "If you miss a day, a freeze turns on by itself when you come back and solve the daily puzzle. One freeze per missed day.":"Se salti un giorno, un congelamento si attiva da solo quando torni e risolvi l'Esercizio del giorno. Un congelamento per ogni giorno saltato.",
 "You earn one every {n} days your goal is reached, or with a perfect week of challenges.":"Ne guadagni uno ogni {n} giorni con l'obiettivo raggiunto, o con una settimana perfetta di sfide.",
-"You keep {n} at most.":"Ne tieni al massimo {n}."
+"You keep {n} at most.":"Ne tieni al massimo {n}.",
+"My tournaments":"I miei tornei",
+"Next tournament":"Prossimo torneo",
+"See the tournament":"Vedi il torneo",
+"Tournaments":"Tornei",
+"Podiums":"Podi",
+"First places":"1° posti",
+"Your tournaments":"I tuoi tornei",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Non hai ancora giocato un torneo. Ce n'è uno ogni sabato e ogni domenica alle {time}, un'arena Blitz di 30 minuti aperta a tutti i membri.",
+"Your results are kept for one year.":"I tuoi risultati restano salvati per un anno.",
+"The first 50 are shown.":"Sono mostrati i primi 50."
 };

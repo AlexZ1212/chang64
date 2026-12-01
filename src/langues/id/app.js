@@ -1751,5 +1751,15 @@ module.exports = {
 "You have nothing to do.":"Kamu tidak perlu melakukan apa-apa.",
 "If you miss a day, a freeze turns on by itself when you come back and solve the daily puzzle. One freeze per missed day.":"Jika kamu melewatkan satu hari, pembeku aktif dengan sendirinya saat kamu kembali dan memecahkan teka-teki hari ini. Satu pembeku untuk setiap hari yang terlewat.",
 "You earn one every {n} days your goal is reached, or with a perfect week of challenges.":"Kamu mendapat satu setiap {n} hari targetmu tercapai, atau dengan minggu tantangan yang sempurna.",
-"You keep {n} at most.":"Kamu menyimpan paling banyak {n}."
+"You keep {n} at most.":"Kamu menyimpan paling banyak {n}.",
+"My tournaments":"Turnamenku",
+"Next tournament":"Turnamen berikutnya",
+"See the tournament":"Lihat turnamen",
+"Tournaments":"Turnamen",
+"Podiums":"Podium",
+"First places":"Juara 1",
+"Your tournaments":"Turnamenmu",
+"You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Kamu belum pernah ikut turnamen. Ada satu setiap Sabtu dan Minggu pukul {time}: arena Blitz 30 menit yang terbuka untuk semua anggota.",
+"Your results are kept for one year.":"Hasilmu disimpan selama satu tahun.",
+"The first 50 are shown.":"Ditampilkan 50 teratas."
 };

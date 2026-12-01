@@ -75,7 +75,8 @@ function tnDuree(ms) {
   if (s >= 3600) return t("{h} h {m} min", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) });
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
-function tnMeta(p) { return tnHeure(p.debut) + " · " + t("{n} min", { n: Math.round((p.fin - p.debut) / 60000) }) + " · Blitz 5+3"; }
+/* Separateur « | », jamais « · » (choix d Alexandre, 01/12 : « plus joli »). */
+function tnMeta(p) { return tnHeure(p.debut) + " | " + t("{n} min", { n: Math.round((p.fin - p.debut) / 60000) }) + " | Blitz 5+3"; }
 const tnJoueurs = n => t(n === 1 ? "{n} player" : "{n} players", { n });
 const tnEnCours = n => t(n === 1 ? "{n} game in progress" : "{n} games in progress", { n });
 
@@ -350,7 +351,7 @@ function tnAreneHtml() {
       '<p class="tn-ligne">' + echapper(tnJoueurs(tnNb(m.nb))) + "</p>" + tnRegles() + tnBouton("sortir", "Leave the tournament");
   }
   const tuiles = [[{ fin: m.fin }, "Left"], [moi.rang ? moi.rang : "–", "Rank"], [tnNb(moi.pts), "Points"]];
-  const sous = "Blitz 5+3 · " + tnJoueurs(tnNb(m.nb)) + " · " + tnEnCours(tnNb(m.jeu));
+  const sous = "Blitz 5+3 | " + tnJoueurs(tnNb(m.nb)) + " | " + tnEnCours(tnNb(m.jeu));
   let milieu = "";
   if (m.arrete || m.phase === "fini") milieu = tnStatut(t("The tournament is over.")) + (moi.rang ? tnBouton("resultat", "See the result", true) : "");
   else if (moi.sorti) milieu = tnStatut(t("You no longer play in this tournament: your profile is private, or you are in a class."));
@@ -366,7 +367,7 @@ function tnAreneHtml() {
 function tnLigne(r, p, pts, n, joue, moi) {
   return "<li" + (moi ? ' class="cpj-moi"' : "") + '><span class="cpj-rang">' + echapper(String(r)) + '</span><span class="cpj-nom">' + echapper(String(p)) +
     (moi ? " <em>(" + tnE("You") + ")</em>" : "") + "</span>" + '<span class="' + (joue ? "tn-joue" : "tn-libre") + '"></span>' +
-    '<span class="tn-nb">' + echapper(t("{n} g.", { n: tnNb(n) })) + '</span><b class="tn-pts">' + echapper(t(tnNb(pts) === 1 ? "{n} pt" : "{n} pts", { n: tnNb(pts) })) + "</b></li>";
+    '<span class="tn-nb">' + echapper(t(tnNb(n) === 1 ? "{n} game" : "{n} games", { n: tnNb(n) })) + '</span><b class="tn-pts">' + echapper(t(tnNb(pts) === 1 ? "{n} pt" : "{n} pts", { n: tnNb(pts) })) + "</b></li>";
 }
 function tnClassement(m) {
   const moi = m.moi || {}, top = Array.isArray(m.top) ? m.top : [];

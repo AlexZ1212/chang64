@@ -1308,8 +1308,22 @@ div.corr-item:hover{border-color:var(--rule)}
 .tn-arene .status{margin-bottom:12px}
 .tn-arene .cp-note,.tn-ligne{text-align:center}
 .tn-ligne{margin:0 0 12px;font-size:13px;color:var(--sage)}
+/* Mes tournois, vue du menu (2026-12-01, mes_tournois.js) : les cartes des defis entre membres, les tuiles de la fiche, les lignes de « Tes parties ». */
+.mt-prochain .mt-meta{margin:0 0 4px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--sage);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.mt-prochain .mt-meta::-webkit-scrollbar{display:none}
+.mt-prochain .cp-note,.mt-prochain .cp-msg{margin:8px 0 10px}
+.mt-tuiles{margin:0 8px 6px}
+.mt-liste{margin:0 8px 10px}
+.mt-centre{text-align:center}
+#menuTournoisVue .mt-meta.mt-centre{margin:0 0 4px;font-size:13px;color:var(--sage)}
+.mt-rang{margin:6px 0 2px;text-align:center;font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:600;color:var(--chalk)}
+#menuTournoisVue .tn-liste{margin:0 8px 10px}
+/* Remarques du 01/12 : aucune barre de defilement visible ; les points alignes a droite (« 1 pt » comme « 10 pts ») ; un pseudo long se coupe avec « … ». */
+#menuTournoisVue{scrollbar-width:none}
+#menuTournoisVue::-webkit-scrollbar{display:none}
+#menuTournoisVue .tn-liste .cpj-nom{overflow:hidden;text-overflow:ellipsis}
 .tn-liste .cpj-nom{overflow-wrap:normal;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.tn-liste li .tn-pts{flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--chalk)}
+.tn-liste li .tn-pts{flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--chalk);min-width:6ch;text-align:right}
 .tn-liste li .tn-nb{flex:none;min-width:40px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sage);text-align:right}
 .tn-liste li .tn-joue,.tn-liste li .tn-libre{flex:none;width:8px;height:8px;border-radius:50%}
 .tn-liste li .tn-joue{background-color:var(--brass)}
@@ -4941,6 +4955,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
              l enseignant. Montrees par le lot du compte, une fois la liste lue. -->
         <button type="button" class="tiroir-lien" data-vue-ma-classe="1" id="menuMaClasseLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z"/></svg><span data-t="My class">My class</span><span class="burger-point" id="menuMaClassePoint" hidden></span></button>
         <button type="button" class="tiroir-lien" data-vue-classes="1" id="menuClassesLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><span data-t="My classes">My classes</span><span class="tiroir-detail" id="menuClassesDetail"></span></button>
+        <!-- Mes tournois (2026-12-01, phase 4, tournoi.js et mes_tournois.js) : l historique
+             des tournois du week-end et le prochain. Montree a un membre connecte
+             une fois les tournois ouverts (interrupteur TOURNOIS du Worker). -->
+        <button type="button" class="tiroir-lien" data-vue-tournois="1" id="menuTournoisLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M112.41,102.53a8,8,0,0,1,5.06-10.12l12-4A8,8,0,0,1,140,96v40a8,8,0,0,1-16,0V107.1l-1.47.49A8,8,0,0,1,112.41,102.53ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16h8V104A16,16,0,0,1,40,88H80V56A16,16,0,0,1,96,40h64a16,16,0,0,1,16,16v72h40a16,16,0,0,1,16,16v56h8A8,8,0,0,1,248,208Zm-72-64v56h40V144ZM96,200h64V56H96Zm-56,0H80V104H40Z"/></svg><span data-t="My tournaments">My tournaments</span></button>
         <p class="tiroir-section" data-t="My progress">My progress</p>
         <button type="button" class="tiroir-lien" data-vue-objectif="1"><svg class="obj-anneau tiroir-ico" id="menuObjectifAnneau" viewBox="0 0 36 36" aria-hidden="true"><circle class="obj-fond" cx="18" cy="18" r="15"/><circle class="obj-plein" cx="18" cy="18" r="15" pathLength="100"/><path class="obj-coche" d="M12 18.5l4 4 8-9" pathLength="1"/></svg><span data-t="Daily goal">Daily goal</span><span class="tiroir-detail" id="menuObjectif"></span></button>
         <button type="button" class="tiroir-lien" data-vue-defis="1"><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.32,48.75A8,8,0,0,0,218.76,50c-28,24.22-51.72,12.48-79.21-1.13C111.07,34.76,78.78,18.79,42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,28.49,14.09,60.77,30.06,96.79-1.13a8,8,0,0,0,2.76-6V56A8,8,0,0,0,227.32,48.75ZM216,71.6v40.65c-14,11.06-27,13.22-40,10.88V79.34A60.05,60.05,0,0,0,216,71.6Zm-56,3.76v43c-6.66-2.67-13.43-6-20.45-9.48-8.82-4.37-18-8.91-27.55-12.18v-43c6.66,2.66,13.43,6,20.45,9.48C141.27,67.55,150.46,72.09,160,75.36ZM96,48.91V92.69a60.06,60.06,0,0,0-40,7.75V59.78C70,48.72,83,46.57,96,48.91ZM86.58,152A60.06,60.06,0,0,0,56,160.43V119.78c14-11.06,27-13.22,40-10.88v43.8A65.61,65.61,0,0,0,86.58,152ZM112,156.67v-43c6.66,2.66,13.43,6,20.45,9.48,8.82,4.37,18,8.9,27.55,12.17v43c-6.66-2.67-13.43-6-20.45-9.48C130.73,164.47,121.54,159.94,112,156.67Zm64,26.45v-43.8a65.61,65.61,0,0,0,9.42.72A60.11,60.11,0,0,0,216,131.57v40.68C202,183.31,189,185.46,176,183.12Z"/></svg><span data-t="Weekly challenges">Weekly challenges</span><span class="tiroir-detail" id="menuDefis"></span></button>
@@ -5007,6 +5025,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <div class="tiroir-vue" id="menuJoueursVue" hidden></div>
       <div class="tiroir-vue" id="menuDefisMembresVue" hidden></div>
       <div class="tiroir-vue" id="menuClassesVue" hidden></div>
+      <div class="tiroir-vue" id="menuTournoisVue" hidden></div>
       <div class="tiroir-vue" id="menuLanguesVue" hidden><!--__LANGSWITCH__--></div>
     </aside>
   </div>

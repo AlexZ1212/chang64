@@ -227,7 +227,7 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   A.TN.lu = 0;
   A.setMode("home"); A.setMode("jouer"); await avancer(1500);
   T("samedi 16 h 40, interrupteur allume : la carte est la, en tete de Jouer", carteVisible(A) && carte(A).parentElement.firstElementChild === carte(A) && !!carte(A).closest("#pane-jouer"));
-  T("titre, cadence et compte a rebours", /^Tournoi du samedi/.test(net(carte(A).textContent)) && /30 min, Blitz 5\+3/.test(net(carte(A).textContent)) && !/·/.test(carte(A).textContent) && /Commence dans (19:5\d|20:00)/.test(carteTexte(A)), carteTexte(A));
+  T("titre, cadence et compte a rebours", /^Tournoi du samedi/.test(net(carte(A).textContent)) && /30 min \| Blitz 5\+3/.test(net(carte(A).textContent)) && !/·/.test(carte(A).textContent) && /Commence dans (19:5\d|20:00)/.test(carteTexte(A)), carteTexte(A));
   const avantCompte = carteTexte(A).match(/Commence dans (\d+):(\d\d)/), noeud = carte(A).querySelector("[data-tn-fin]");
   T("avant les inscriptions : les regles, et l'heure d'ouverture", /Inscription 10 minutes avant/.test(net(carte(A).textContent)) && /Les règles →/.test(net(carte(A).textContent)));
   T("le picto de 56 px (pion et coupe) dans son carre", !!carte(A).querySelector(".picto.grand svg"));

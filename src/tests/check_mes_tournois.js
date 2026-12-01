@@ -124,7 +124,7 @@ let maintenant = MARDI, cas = {}, appels = [];
   T("la vue s'ouvre, titre « Mes tournois »", !vue().hidden && net($("menuTitre").textContent) === "Mes tournois" && $("menuAccueil").hidden);
   T("sans tournoi : le prochain (samedi 5 decembre, 17:00) et la phrase d'accueil", /Prochain tournoi/i.test(txt) && /samedi 5 décembre/.test(txt) && /Tu n'as pas encore joué de tournoi/.test(txt) && /17:00|17 h/.test(txt), txt.slice(0, 300));
   T("...en semaine, pas de bouton vers l'arene", !vue().querySelector("[data-mt-ouvrir]"));
-  T("...des virgules, jamais de point median comme separateur", /17:00, 30 min, Blitz 5\+3/.test(txt) && !/·/.test(vue().textContent), txt.slice(0, 200));
+  T("...le separateur « | », jamais de point median (choix d'Alexandre, 01/12)", /17:00 \| 30 min \| Blitz 5\+3/.test(txt) && !/·/.test(vue().textContent), txt.slice(0, 200));
   T("...ni compteurs ni lignes", !vue().querySelector(".mt-tuiles") && !vue().querySelector(".history-item"));
 
   /* Plusieurs tournois. */
@@ -133,7 +133,7 @@ let maintenant = MARDI, cas = {}, appels = [];
   const items = vue().querySelectorAll(".history-item");
   T("plusieurs tournois : une ligne par tournoi, du plus recent au plus ancien", items.length === 3 && /dimanche/.test(net(items[0].textContent)) && /samedi/.test(net(items[1].textContent)));
   T("...la pastille du rang, verte sur le podium", items[0].querySelector(".res").textContent === "2" && items[0].querySelector(".res.win") && items[1].querySelector(".res.draw"));
-  T("...le rang sur le nombre de joueurs, les points et le bilan avec des virgules", /2e sur 23/.test(net(items[0].textContent)) && /9 pts/.test(net(items[0].textContent)) && /4 victoires, 1 nulle, 1 défaite/.test(net(items[0].textContent)), net(items[0].textContent));
+  T("...le rang sur le nombre de joueurs et les points (separes par « | »), le bilan avec des virgules", / \| 2e sur 23 \| 9 pts/.test(net(items[0].textContent)) &&/4 victoires, 1 nulle, 1 défaite/.test(net(items[0].textContent)), net(items[0].textContent));
   T("...les trois compteurs", net(vue().querySelector(".mt-tuiles").textContent).replace(/\s/g, "") === "3Tournois2Podiums11resplaces");
   T("...et la duree de conservation", /Tes résultats sont gardés un an/.test(txt));
 
@@ -141,6 +141,7 @@ let maintenant = MARDI, cas = {}, appels = [];
   items[0].click(); await pause(300);
   const lis = vue().querySelectorAll(".tn-liste li");
   T("le classement : ses lignes, la mienne en avant", lis.length === 12 && lis[1].classList.contains("cpj-moi") && /Anna/.test(net(lis[1].textContent)));
+  T("...le nombre de parties ecrit en entier (« 5 parties », pas « 5 p. »)", /5 parties/.test(net(lis[0].textContent)) && !/\d p\./.test(net(vue().textContent)), net(lis[0].textContent));
   T("...mon rang en tete et le titre du tournoi", /2e sur 12/.test(net(vue().textContent)) && /Tournoi du dimanche/.test(net($("menuTitre").textContent)), net(vue().textContent).slice(0, 120) + " / " + $("menuTitre").textContent);
   T("...pas de « 50 premiers » quand tout le monde est la", !/50 premiers/.test(net(vue().textContent)));
   vue().querySelector('[data-mt="liste"]').click(); await pause(300);

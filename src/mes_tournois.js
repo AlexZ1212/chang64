@@ -91,7 +91,7 @@ async function mtVue(ecran, d) {
         return '<button type="button" class="history-item" data-mt="classement" data-mt-d="' + echapper(String(x.id)) + '">' +
           '<span class="res ' + (podium ? "win" : "draw") + '">' + echapper(x.rang ? String(x.rang) : "–") + "</span>" +
           '<span class="meta"><b>' + echapper(tnTitre(x.debut)) + "</b>" +
-          "<span>" + echapper(fmtDate(x.debut)) + " | " + echapper(x.rang ? t("Rank {n} of {m}", { n: x.rang, m: tnNb(x.joueurs) }) : tnJoueurs(tnNb(x.joueurs))) + " | " + echapper(mtPts(x.points)) + "</span>" +
+          "<span>" + echapper(fmtDate(x.debut) + " | " + (x.rang ? t("Rank {n} of {m}", { n: x.rang, m: tnNb(x.joueurs) }) : tnJoueurs(tnNb(x.joueurs))) + " | " + mtPts(x.points)) + "</span>" +
           '<span class="ouv">' + echapper(mtBilan(x)) + "</span></span></button>";
       }).join("") + "</div>";
       h += mtNote(mtE("Your results are kept for one year."));

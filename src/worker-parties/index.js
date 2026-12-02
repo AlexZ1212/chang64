@@ -69,7 +69,7 @@
  *   (fin "absence"), abandonner est toujours une defaite, pas de revanche.
  *
  * Messages recus (JSON) : {t:"coup", c:"e2e4"} {t:"abandon"} {t:"nulle"}
- *   {t:"nulle-non"} {t:"revanche"} {t:"loin"} {t:"la"} (la page est cachee, ou
+ *   {t:"nulle-non"} {t:"revanche"} {t:"revanche-non"} {t:"loin"} {t:"la"} (la page est cachee, ou
  *   revenue : sert seulement a savoir s'il faut prevenir) ; le texte "ping" recoit "pong" sans
  *   reveiller l'objet.
  * Message envoye : {t:"etat", ...} a chaque changement (voir vue()), ou
@@ -810,7 +810,7 @@ export class Partie {
   nouvelle(now) {
     const p = this.p, base = CADENCES[p.cad][0] * 1000;
     p.coups = []; p.t = { b: base, n: base }; p.maj = now; p.phase = "debut";
-    p.fin = null; p.finA = 0; p.nulle = null; p.nulleA = { b: -1, n: -1 }; p.rev = { b: false, n: false };
+    p.fin = null; p.finA = 0; p.nulle = null; p.nulleA = { b: -1, n: -1 }; p.rev = { b: false, n: false }; p.revNon = null;
     p.elo = null; p.cpt = null; p.vu = 0;
     this.jeu = null;
   }
@@ -926,7 +926,7 @@ export class Partie {
       t: "etat", id: p.id, n: p.n, cad: CADENCES[p.cad], moi,
       b: p.j.b ? p.j.b.p : null, nr: p.j.n ? p.j.n.p : null,
       coups: p.coups, tb: p.t.b, tn: p.t.n, maj: p.maj, h: now,
-      phase: p.phase, fin: p.fin, nulle: p.nulle, rev: p.rev, la,
+      phase: p.phase, fin: p.fin, nulle: p.nulle, rev: p.rev, revNon: p.revNon || null, la,
       /* Partie de tournoi : l'identifiant du tournoi (pas de revanche, retour a l'arene). */
       ar: p.ar || null,
       /* Elo entre membres : la variation de chacun, une fois la partie comptee. */
@@ -1195,13 +1195,18 @@ export class Partie {
         /* Par correspondance, pas de revanche dans le meme objet : l'autre n'est
            pas la pour repondre. Une nouvelle invitation la remplace. */
         /* En tournoi non plus : c'est l'arene qui apparie. */
-        if (p.phase !== "fin" || p.rev[moi] || corr(p.cad) || p.ar) return;
-        p.rev[moi] = true;
+        /* Refusee (revanche-non) : on ne redemande pas. Celui qui a refuse
+           peut, lui, changer d'avis et la proposer. */
+        if (p.phase !== "fin" || p.rev[moi] || p.revNon === autre(moi) || corr(p.cad) || p.ar) return;
+        p.rev[moi] = true; p.revNon = null;
         if (p.rev.b && p.rev.n) {
           p.j = { b: p.j.n, n: p.j.b };
           p.n++;
           this.nouvelle(now);
         }
+      } else if (d.t === "revanche-non") {
+        if (p.phase !== "fin" || !p.rev[autre(moi)] || p.rev[moi]) return;
+        p.rev[autre(moi)] = false; p.revNon = moi;
       } else return;
 
       await this.planifier(this.echeance(), now);

@@ -132,7 +132,7 @@ const etat = plus => Object.assign({ t: "etat", id: "abcdefghjkmn", n: 1, cad: [
   recevoir(etat({ phase: "fin", coups: ["e2e4", "e7e5", "d1h5", "e8e7", "h5e5"], fin: { r: "1-0", m: "mat" }, rev: { b: false, n: true } }));
   T("la ligne de « Tes parties » nomme l'adversaire", /| Bob | 10+0 |/.test(w.document.getElementById("historyList").textContent));
   T("elle n'y entre qu'une fois", w.eval("history.length") === avant + 1);
-  T("l'adversaire veut une revanche : c'est dit", /veut une revanche/.test($("directStatus").textContent.replace(/[  ]/g, " ")));
+  T("l'adversaire propose une revanche : c'est dit", /te propose une revanche/.test($("directStatus").textContent.replace(/[  ]/g, " ")));
   T("les fenetres peuvent revenir apres la fin", w.eval("directOccupe()") === false);
   $("resultNew").click();
   T("Revanche part au serveur", fil.envois.includes('{"t":"revanche"}'));

@@ -10,8 +10,8 @@
      est sous la pendule de l'adversaire, entiere a l'ecran sans defiler,
      sans debordement ni mot coupe ;
    - fin de partie, revanche demandee par l'adversaire : « X veut une
-     revanche. » dans la fenetre de fin, au-dessus de Revanche, a l'ecran ;
-     puis « Tu as demande une revanche. » et « X a quitte la partie. » ;
+     revanche. » dans la fenetre de fin, au-dessus des boutons, a l'ecran ;
+     puis proposee par moi, adversaire parti, refusee ;
    - partie contre l'ordinateur : ni la rangee ni la ligne de revanche.
    Outils de mesure : ceux de mesure_correctifs_2711.js (relus, pas recopies). */
 const fs = require("fs"), path = require("path");
@@ -63,17 +63,18 @@ const dedans = sel => `(function(){const e=document.querySelector(${JSON.stringi
       if ((l === "fr" || l === "de" || l === "ru") && elargi) await c.capture(path.join(SORTIE, "nulle-" + l + "-" + L + ".png"));
     }
     /* 2. Fin, revanche demandee par l'adversaire, puis par moi, puis adversaire parti. */
-    for (const [nom, rev, la, attendu] of [["revanche demandee", "{b:false,n:true}", "{b:true,n:true}", "Lea"], ["revanche envoyee", "{b:true,n:false}", "{b:true,n:true}", ""], ["adversaire parti", "{b:true,n:false}", "{b:true,n:false}", "Lea"]]) {
+    for (const [nom, rev, la, attendu] of [["revanche demandee", "{b:false,n:true}", "{b:true,n:true}", "Lea"], ["revanche envoyee", "{b:true,n:false}", "{b:true,n:true}", ""], ["adversaire parti", "{b:true,n:false}", "{b:true,n:false}", "Lea"], ["revanche refusee", "{b:false,n:false},revNon:'n'", "{b:true,n:true}", "Lea"]]) {
       await c.js(ETAT("fin", rev, la)); await c.attendre(1500);
       /* Un badge gagne en fin de partie s'ouvre par-dessus : on le ferme. */
       await c.js(`(function(){if(typeof bravoFile!=="undefined")bravoFile=[];if(typeof bravoFermer==="function")bravoFermer();return 1})()`); await c.attendre(500); await c.js(OUTILS);
       const p = [...await c.js(`__m.deborde("#resultBanner .result-card")`), ...await c.js(`__m.cesures("#resultRevanche")`), ...await c.js(`__m.debuts("#resultRevanche")`)];
       const v = await c.js(dedans("#resultRevanche")); if (v !== "ok") p.push("ligne de revanche " + v);
-      const ordre = await c.js(`(function(){const a=document.getElementById("resultRevanche"),b=document.getElementById("resultNew");return !!(a&&b)&&a.getBoundingClientRect().bottom<=b.getBoundingClientRect().top+1})()`);
+      const ordre = await c.js(`(function(){const a=document.getElementById("resultRevanche"),b=["resultRevancheOui","resultNew","resultAnalyse"].map(x=>document.getElementById(x)).find(x=>x.getClientRects().length);return !!(a&&b)&&a.getBoundingClientRect().bottom<=b.getBoundingClientRect().top+1})()`);
       if (!ordre) p.push("la ligne n'est pas au-dessus de Revanche");
       const txt = await c.js(`document.getElementById("resultRevanche").textContent`);
       if (attendu && !txt.includes(attendu)) p.push("texte sans le nom : « " + txt + " »");
       if (await c.js(`!document.getElementById("directNulleRangee").classList.contains("hide")`)) p.push("la rangee de nulle reste affichee en fin de partie");
+      for (const q of await c.js(`__m.cesures("#resultBanner .btn")`)) p.push(q);
       dire(nom, p);
       if (nom === "revanche demandee" && (l === "fr" || l === "de" || l === "ru") && elargi) await c.capture(path.join(SORTIE, "revanche-" + l + "-" + L + ".png"));
     }

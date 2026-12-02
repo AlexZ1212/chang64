@@ -608,6 +608,8 @@ let finWasRushSprint=false;
 let finSonnee=null;
 function renderResult(show){
   const b=$("resultBanner"); if(!b)return;
+  /* La revanche n'appartient qu'aux parties en direct, qui la reposent juste apres (direct_ecran.js). */
+  if(typeof directRevancheRaz==="function")directRevancheRaz();
   if(show&&resultInfo){
     if(mode==="play")saveFinishedGame();
     else if(typeof directActif==="function"&&directActif())directEnregistrer();
@@ -635,8 +637,6 @@ function renderResult(show){
   $("resultTitle").textContent=resultInfo.title;
   $("resultSub").textContent=resultInfo.sub;
   const enDirect=typeof directActif==="function"&&directActif();
-  /* La ligne de revanche n'appartient qu'aux parties en direct (direct_ecran.js). */
-  {const rr=$("resultRevanche");if(rr&&!enDirect)rr.classList.add("hide");}
   /* En direct aussi la partie se revoit (2026-11-21), des qu'elle est gardee
      dans « Tes parties » : pas une partie annulee ou sans coups. */
   $("resultAnalyse").classList.toggle("hide",(mode!=="play"&&mode!=="friend")||(enDirect&&!directPartieGardee()));
@@ -683,6 +683,8 @@ $("resultClose").onclick=()=>{
     const ba=$("btnRushAgain"); if(ba)ba.classList.remove("hide");
   }
   finWasRushSprint=false;
+  /* Fenetre masquee : ce qu'elle disait revient sous l'echiquier. */
+  if(typeof directPanneau==="function")directPanneau();
 };
 /* Bandeau de fin generique, reutilise pour Chang Sprint et les coordonnees.
    Le message ne vivait que dans la barre de statut, facile a manquer, et le

@@ -6,8 +6,10 @@
    proposee et la revanche etaient sous l'echiquier, invisibles sans defiler.
    - nulle : une rangee « X propose la nulle. [Accepter] [Refuser] » sous la
      pendule de l'adversaire ; ses boutons font ce que font ceux du panneau ;
-   - fin : « X veut une revanche. », « Tu as demande une revanche. » ou
-     « X a quitte la partie. » dans la fenetre de fin, au-dessus de Revanche ;
+   - fin (2026-12-02) : « X te propose une revanche. » avec Accepter et Refuser,
+     « Tu as propose une revanche. », « X a refuse la revanche. » ou « X a
+     quitte la partie. » dans la fenetre de fin, et jamais deux fois : sous
+     l'echiquier seulement quand la fenetre est masquee ;
    - rien de tout ca contre l'ordinateur, dans un tournoi ni par
      correspondance. La mise en page a 360 et 768 px, dans les 10 langues :
      mesure_nulle_revanche.js (vrai Chrome). */
@@ -42,10 +44,25 @@ const ETAT = (phase, rev, la, plus) => `(function(){directJeu=new Game();directS
 
   console.log("--- Revanche dans la fenetre de fin ---");
   ev(ETAT("fin", "{b:false,n:true}", "{b:true,n:true}")); await attendre(50);
-  T("l'adversaire veut une revanche : la ligne le dit", !cache("resultRevanche") && texte("resultRevanche") === "Lea veut une revanche.", texte("resultRevanche"));
+  T("l'adversaire propose une revanche : la ligne le dit", !cache("resultRevanche") && texte("resultRevanche") === "Lea te propose une revanche.", texte("resultRevanche"));
+  T("Accepter et Refuser a la place de Revanche", !cache("resultRevancheDuo") && cache("resultNew") && texte("resultRevancheOui") === "Accepter" && texte("resultRevancheNon") === "Refuser");
+  T("rien n'est repete sous l'echiquier : ni message ni Revanche, Quitter reste", cache("directStatus") && cache("btnDirectRevanche") && cache("btnDirectRevancheNon") && !cache("btnDirectQuitter"));
+  ev(`window.__oui=0;window.__non=0;directF={revanche(){window.__oui++},revancheNon(){window.__non++},fermer(){},reste(){return 600000}};1`);
+  $("resultRevancheOui").click(); $("resultRevancheNon").click();
+  T("Accepter et Refuser partent au serveur", ev("window.__oui") === 1 && ev("window.__non") === 1, ev("window.__oui") + "/" + ev("window.__non"));
+  $("resultClose").click(); await attendre(50);
+  T("fenetre masquee : le message et ses deux boutons sont sous l'echiquier", !cache("directStatus") && texte("directStatus") === "Lea te propose une revanche." && !cache("btnDirectRevanche") && texte("btnDirectRevanche") === "Accepter" && !cache("btnDirectRevancheNon") && cache("btnDirectQuitter"), texte("directStatus") + " / " + texte("btnDirectRevanche"));
+  $("btnDirectRevanche").click(); $("btnDirectRevancheNon").click();
+  T("ses boutons repondent aussi", ev("window.__oui") === 2 && ev("window.__non") === 2);
+  ev(ETAT("fin", "{b:false,n:false}", "{b:true,n:true}", '{revNon:"b"}')); await attendre(50);
+  T("j'ai refuse : la fenetre redevient ordinaire", cache("resultRevanche") && cache("resultRevancheDuo") && !cache("resultNew") && texte("resultNew") === "Revanche" && !$("resultNew").disabled);
+  ev(ETAT("fin", "{b:false,n:false}", "{b:true,n:true}", '{revNon:"n"}')); await attendre(50);
+  T("l'adversaire a refuse : c'est dit, et on ne redemande pas", texte("resultRevanche") === "Lea a refusé la revanche." && cache("resultNew") && cache("resultRevancheDuo"), texte("resultRevanche"));
+  $("resultClose").click(); await attendre(50);
+  T("refus, fenetre masquee : dit sous l'echiquier, sans Revanche, Quitter la", texte("directStatus") === "Lea a refusé la revanche." && cache("btnDirectRevanche") && !cache("btnDirectQuitter"));
   T("la rangee de nulle n'est plus la en fin de partie", cache("directNulleRangee"));
   ev(ETAT("fin", "{b:true,n:false}", "{b:true,n:true}")); await attendre(50);
-  T("j'ai demande la revanche : « Tu as demandé une revanche. »", texte("resultRevanche") === "Tu as demandé une revanche.", texte("resultRevanche"));
+  T("j'ai propose la revanche : la phrase, et le bouton attend", texte("resultRevanche") === "Tu as proposé une revanche." && $("resultNew").disabled && texte("resultNew") === "En attente de Lea", texte("resultRevanche") + " / " + texte("resultNew"));
   ev(ETAT("fin", "{b:true,n:false}", "{b:true,n:false}")); await attendre(50);
   T("l'adversaire est parti : la ligne le dit", /^Lea a quitté la partie/.test(texte("resultRevanche")), texte("resultRevanche"));
   ev(ETAT("fin", "{b:false,n:false}", "{b:true,n:true}")); await attendre(50);
@@ -58,7 +75,7 @@ const ETAT = (phase, rev, la, plus) => `(function(){directJeu=new Game();directS
   console.log("--- Ailleurs ---");
   ev(ETAT("fin", "{b:false,n:true}", "{b:true,n:true}")); await attendre(50);
   ev(`directQuitter(true);setMode("play");1`); await attendre(50);
-  T("quitter la partie : ni rangee ni ligne", cache("directNulleRangee") && cache("resultRevanche"));
+  T("quitter la partie : ni rangee ni ligne, et le bouton de la fenetre est remis", cache("directNulleRangee") && cache("resultRevanche") && cache("resultRevancheDuo") && !cache("resultNew") && !$("resultNew").disabled);
   ev(ETAT("jeu", "{b:false,n:false}", "{b:true,n:true}", '{nulle:"n"}'));
   ev(`setMode("apprendre");1`); await attendre(50);
   T("autre ecran pendant une nulle proposee : la rangee ne suit pas", cache("directNulleRangee"));

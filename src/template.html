@@ -897,9 +897,11 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    vit sous l'echiquier, dans le panneau du message : dans la carte, elle la
    faisait deborder de l'echiquier sur un telephone de 360 px. */
 .result-elo{margin:-6px 0 14px;font-size:13px;color:var(--sage)}
-/* Revanche d'une partie en direct, dans la fenetre de fin (2026-12-01) :
-   au-dessus de Revanche, sur fond laiton, pour qu'on la voie sans defiler. */
-.result-revanche{margin:-4px 0 12px;padding:8px 12px;border-radius:var(--r);background-color:rgba(var(--brass-rgb),.16);color:var(--brass);font-size:14px;font-weight:600;line-height:1.35}
+/* Revanche d'une partie en direct, dans la fenetre de fin : une phrase simple,
+   sans fond (2026-12-02, Alexandre : « on dirait un bouton »). */
+.result-revanche{margin:0 0 14px;color:var(--chalk);font-size:15.5px;font-weight:600;line-height:1.35}
+.result .result-revanche-duo{flex-direction:row;margin-bottom:8px}
+.result .result-revanche-duo .btn{min-width:0}
 /* Nulle proposee par l'adversaire, sous sa pendule (2026-12-01). */
 .direct-nulle{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
 .direct-nulle-texte{flex:1 1 140px;min-width:0}
@@ -3694,6 +3696,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <span id="resultSub"></span>
             <!-- Revanche d'une partie en direct (2026-12-01) : demandee, en attente, ou adversaire parti. -->
             <p class="result-revanche hide" id="resultRevanche"></p>
+            <div class="result-actions result-revanche-duo hide" id="resultRevancheDuo"><button class="btn primary" type="button" id="resultRevancheOui">Accept</button><button class="btn" type="button" id="resultRevancheNon">Decline</button></div>
             <p class="result-elo hide" id="resultElo"></p>
             <div class="rushHistory hide" id="rushHistory"></div>
             <p class="note hide" id="rushHistoryNote">Tap ✓ or ✗ to see how it was solved.</p>
@@ -4556,6 +4559,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <button class="btn hide" id="btnDirectRefuser">Decline</button>
             <button class="btn danger hide" id="btnDirectAbandon">Resign</button>
             <button class="btn primary hide" id="btnDirectRevanche">Rematch</button>
+            <button class="btn hide" id="btnDirectRevancheNon">Decline</button>
             <button class="btn hide" id="btnDirectAnnuler">Cancel the invitation</button>
             <button class="btn hide" id="btnDirectQuitter">Leave</button>
           </div>

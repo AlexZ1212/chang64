@@ -112,7 +112,7 @@ module.exports = {
 "Use the arrow keys to step through the game.":"Utilise les flèches du clavier pour parcourir la partie.",
 "Game start":"Début",
 "Pick a colour, pick a strength, and off you go.":"Choisis ta couleur, choisis la force du moteur, et c'est parti.",
-"White to move.":"Trait aux Blancs.","Black to move.":"Trait aux Noirs.","Game over.":"Partie terminée.",
+"White to move.":"Les Blancs jouent.","Black to move.":"Les Noirs jouent.","Game over.":"Partie terminée.",
 "Even position":"Position équilibrée",
 "White slightly better":"Les Blancs sont un peu mieux","Black slightly better":"Les Noirs sont un peu mieux",
 "White is better":"Les Blancs ont l'avantage","Black is better":"Les Noirs ont l'avantage",
@@ -266,7 +266,6 @@ module.exports = {
 "Previous move":"Coup précédent",
 "Next move":"Coup suivant",
 "See full results":"Voir tous les résultats",
-"Tap ✓ or ✗ to see how it was solved.":"Touche un ✓ ou un ✗ pour revoir comment le résoudre.",
 "Exercise {n}, solved":"Exercice {n}, réussi",
 "Exercise {n}, missed":"Exercice {n}, raté",
 "Puzzle of the day | ":"Exercice du jour | ",
@@ -278,8 +277,7 @@ module.exports = {
 "({delta} puzzle rating)":"({delta} niveau exercices)",
 
 /* --- rush --- */
-"Chang Sprint":"Chang Sprint","Left":"Restant","Score":"Score","Strikes":"Vies",
-"Time is up.":["Temps écoulé : le chrono a parlé.","Temps écoulé ! Le chrono gagne cette manche.","Ding ! Le temps est écoulé."],"Three misses.":["Trois ratés, le Sprint s'arrête là.","Troisième raté, fin du Sprint.","Trois faux pas, le Sprint est terminé."],"Stopped.":"Arrêté.","You cleared every puzzle.":["Tu as épuisé tous les exercices. Rupture de stock !","Tous les exercices sont résolus. Il va falloir en dénicher d'autres !","Plus un seul exercice en stock. Impressionnant."],
+"Chang Sprint":"Chang Sprint","Left":"Restant","Time is up.":["Temps écoulé : le chrono a parlé.","Temps écoulé ! Le chrono gagne cette manche.","Ding ! Le temps est écoulé."],"Three misses.":["Trois ratés, le Sprint s'arrête là.","Troisième raté, fin du Sprint.","Trois faux pas, le Sprint est terminé."],"Stopped.":"Arrêté.","You cleared every puzzle.":["Tu as épuisé tous les exercices. Rupture de stock !","Tous les exercices sont résolus. Il va falloir en dénicher d'autres !","Plus un seul exercice en stock. Impressionnant."],
 "{why} Score: {score}, a new personal best.":"{why} Score : {score}, nouveau record personnel.",
 "{why} Score: {score} (best: {best}).":"{why} Score : {score} (record : {best}).",
 
@@ -310,8 +308,8 @@ module.exports = {
 "Endgames":"Finales","Five you should know":"Les cinq à connaître","Endgame":"Finale","Moves used":"Coups joués","Target":"Objectif","Your best":"Ton record","New position":"Nouvelle position",
 "Pick an endgame below.":"Choisis une finale ci-dessous.",
 "Could not build a position, try again.":"Impossible de construire une position, réessaie.",
-"New position. White to move.":"Nouvelle position. Trait aux Blancs.",
-"White to move. Mate within {n} moves.":"Trait aux Blancs. Mat en {n} coups maximum.",
+"New position. White to play.":"Nouvelle position. Les Blancs jouent.",
+"White to play. Mate within {n} moves.":"Les Blancs jouent. Mat en {n} coups maximum.",
 "Checkmate in {n} moves. Well done.":["Échec et mat en {n} coups. Du travail de manuel.","Échec et mat en {n} coups. Propre comme une leçon.","Échec et mat en {n} coups. Le roi seul n'avait aucune chance."],
 "Stalemate. The lone king escaped with a draw.":["Pat ! Le roi seul ne peut plus bouger sans être en échec : il s'en tire avec la nulle.","Pat. Le roi s'est faufilé vers la nulle, attention aux dernières cases.","Pat : le roi n'a plus de coup et n'est pas en échec. C'est nulle, laisse-lui une case la prochaine fois."],
 "You lost your material. Draw.":"Tu as perdu ton matériel. Nulle.",
@@ -361,7 +359,7 @@ module.exports = {
 "Diagonal":"Diagonale","Long diagonal":"Grande diagonale","Hanging piece":"Pièce en prise",
 "Promotion":"Promotion","Central knight":"Cavalier central","Advanced knight":"Cavalier avancé",
 "Mate defence":"Défense du mat","Opposition":"Opposition","Castling":"Roque","Doubled rooks":"Doublement des tours",
-"Opera Game finish":"Finale de l'Opéra","Scholar's mate":"Mat du berger","Black to move":"Trait aux Noirs",
+"Opera Game finish":"Finale de l'Opéra","Scholar's mate":"Mat du berger","Black to move":"Les Noirs jouent",
 
 /* --- origine du nom --- */
 "The elephant on the board":"L'éléphant sur l'échiquier",
@@ -1655,5 +1653,17 @@ module.exports = {
 "All chapters finished":"Tous les chapitres sont finis",
 "Lessons done, bosses beaten":"Leçons finies, boss battus",
 "Lessons done":"Leçons finies",
-"Review →":"Revoir →"
+"Review →":"Revoir →",
+"Minutes":"Minutes",
+"Lives":"Vies",
+"{n} life left":"{n} vie restante",
+"{n} lives left":"{n} vies restantes",
+"solved":{"one":"résolu","other":"résolus"},
+"Missed, on to the next one.":"Raté, au suivant.",
+"puzzle solved":"exercice résolu",
+"puzzles solved":{"one":"exercice résolu","other":"exercices résolus"},
+"your best yet":"ton meilleur score",
+"best: {n}":"record : {n}",
+"Tap a dot to see that puzzle again.":"Touche une pastille pour revoir l'exercice.",
+"Review my mistakes":"Revoir mes erreurs"
 };

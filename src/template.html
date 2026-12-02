@@ -3182,6 +3182,7 @@ body[data-entrainement="sprint"]:has(#readyBanner:not(.hide)) #exPanel>#sprintIn
 @media(max-width:860px){.rush-on #rushLauncher{background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0}}
 /* Un seul entrainement a l'ecran : en Sprint, pas la carte des Coordonnees, et inversement. */
 body[data-entrainement="sprint"] #coordLauncher,body[data-entrainement="coord"] #rushLauncher{display:none}
+/* La feuille du Chang Sprint est dans sprint.js (2026-12-02). */
 /* Seule carte affichee pendant les Coordonnees : elle demarre au niveau de
    l'echiquier, sans les 14 px d'ecart entre deux cartes (2026-11-18). */
 body[data-entrainement="coord"] #coordLauncher{margin-top:0}
@@ -3626,9 +3627,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
            temps restant doit rester sous les yeux pendant qu'on joue, pas
            sous l'echiquier ou il faut le chercher. -->
       <div class="rushbar hide" id="rushBar">
-        <span class="rushitem"><b id="rushTime">3:00</b><span>Left</span></span>
-        <span class="rushitem"><b id="rushScore">0</b><span>Score</span></span>
-        <span class="rushitem"><b id="rushStrikes">✗✗✗</b><span>Strikes</span></span>
+        <span class="rushitem rush-score"><b id="rushScore">0</b><span id="rushScoreMot"></span></span>
+        <span class="rushitem rush-temps"><b id="rushTime" role="timer">3:00</b><span class="visually-hidden">Left</span></span>
+        <span class="rushitem rush-vies"><span id="rushStrikes" role="img"></span></span>
+        <i id="rushFil" aria-hidden="true"></i>
       </div>
       <div class="coordhud hide" id="coordHud">
         <div class="chud-target">
@@ -3696,7 +3698,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <p class="result-revanche hide" id="resultRevanche"></p>
             <p class="result-elo hide" id="resultElo"></p>
             <div class="rushHistory hide" id="rushHistory"></div>
-            <p class="note hide" id="rushHistoryNote">Tap ✓ or ✗ to see how it was solved.</p>
+            <p class="note hide" id="rushHistoryNote">Tap a dot to see that puzzle again.</p>
             <div class="result-actions">
               <button class="btn primary" id="resultNew">New game</button>
               <button class="btn" id="resultAnalyse">Review</button>
@@ -4414,7 +4416,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
                des qu'un exercice normal se charge (loadPuzzle(), ui.js) :
                jamais un bouton qui reste en permanence dans Defis, juste un
                raccourci le temps d'y revenir. -->
-          <div class="btnrow" style="margin-top:10px">
+          <div class="btnrow barre-actions">
             <button type="button" class="btn primary hide" id="btnRushAgain">Play Chang Sprint again</button>
           </div>
         </div>

@@ -1,0 +1,61 @@
+/* Maquette du Chang Sprint (2026-12-02) : posee sur le site construit. */
+#rushBar{align-items:center;gap:0;margin:0;padding:8px 14px 10px;background:var(--slate);border:1px solid var(--rule);border-radius:var(--r-l);display:grid;grid-template-columns:1fr auto 1fr;position:relative;overflow:hidden}
+#rushBar .rushitem{background:none;border:0;padding:0;min-width:0}
+#rushBar .rushitem:nth-child(1){order:2}
+#rushBar .rushitem:nth-child(2){order:1;text-align:left}
+#rushBar .rushitem:nth-child(3){order:3}
+#rushTime{font-size:28px!important;line-height:34px;font-variant-numeric:tabular-nums}
+#rushBar .rushitem:nth-child(1) span,#rushBar .rushitem:nth-child(3) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rushScore{display:inline!important;font-size:20px!important;margin-right:6px}
+#rushBar .rushitem:nth-child(2) span{font-size:12.5px;letter-spacing:0;text-transform:none}
+#rushStrikes{display:flex!important;gap:6px;justify-content:flex-end}
+#rushStrikes i{position:relative;width:22px;height:22px;border-radius:50%;box-sizing:border-box;background:var(--brass)}
+#rushStrikes i.ko{background:var(--slate);border:1.5px solid var(--brick)}
+#rushStrikes i.ko::after{content:"";position:absolute;inset:0;margin:auto;width:62%;height:62%;background:var(--brick);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M4.5 4.5l7 7M11.5 4.5l-7 7%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}
+#mqFil{position:absolute;left:0;bottom:0;height:3px;background:var(--brass)}
+#mqFil.urgent{background:var(--brick)}
+#mqCol:empty,#mqCol:has(#rushBar.hide){display:none}
+@media(min-width:861px){
+  #appLayout[data-mode="train"] .board-frame{max-width:calc(100svh - 190px);margin-inline:auto}
+  #mqCol{margin-bottom:14px}
+  #mqCol #rushBar:not(.hide){display:block;padding:18px 16px 22px;text-align:center}
+  #mqCol #rushBar .rushitem{text-align:center}
+  #mqCol #rushTime{font-size:44px!important;line-height:52px}
+  #mqCol #rushScore{font-size:24px!important}
+  #mqCol #rushStrikes{justify-content:center;margin-top:10px}
+  #mqCol #rushStrikes i{width:26px;height:26px}
+  body.mq-b #mqCol{display:none}
+  body.mq-b #appLayout[data-mode="train"] .board-frame{max-width:calc(100svh - 270px)}
+}
+/* sous l'echiquier */
+.rush-on #exPanel #exCode,.rush-on #exPanel .exRow,.rush-on #exPanel .mq-code{display:none}
+#mqSuite{margin:10px 0 0;padding:0;justify-content:safe center;scrollbar-width:none}
+#mqSuite button{width:24px;height:24px;cursor:default}
+/* depart */
+#readyBanner .mq-picto{display:grid;margin:0 auto 10px}
+#readyBanner .mq-picto svg{margin:0}
+.mq-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+.mq-tuiles div{background:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:8px 4px}
+.mq-tuiles strong{display:block;font:600 18px 'JetBrains Mono',monospace;color:var(--chalk)}
+.mq-tuiles em{font-style:normal;font-size:12px;color:var(--sage)}
+#readyBanner.sp #readySub{display:none}
+/* fin */
+#resultBanner.sp .result-card{padding:12px 16px;max-width:360px}
+#resultBanner.sp #resultTitle{font-size:20px;margin:0}
+#resultBanner.sp.rec #resultTitle,#resultBanner.sp.rec .mq-score{color:var(--brass)}
+#resultBanner.sp .mq-score{font:700 48px/54px 'JetBrains Mono',monospace;color:var(--chalk)}
+#resultBanner.sp #resultSub{margin-bottom:6px;font-size:13px}
+#resultBanner.sp .rushHistory{justify-content:safe center;scrollbar-width:none;margin:2px 0 0;padding:2px 0 4px}
+#resultBanner.sp #rushHistoryNote{margin:0 0 10px;font-size:12.5px}
+#resultBanner.sp .result-actions{flex-direction:row}
+#resultBanner.sp .result-actions .btn{min-height:44px;padding:8px 6px;line-height:1.15;width:auto}
+#resultBanner.sp #resultClose{margin-top:6px}
+/* revue */
+.reviewing-rush .reviewNav{justify-content:center}
+.reviewing-rush .reviewNav button:not(.linkbtn){width:44px;height:44px;border-radius:50%;padding:0}
+.reviewing-rush .reviewNav #btnRushSummary{margin:0 auto;flex-basis:100%;text-align:center}
+.reviewing-rush #reviewPos,.reviewing-rush #solPos{min-width:130px;text-align:center}
+#rushLauncher{text-align:center}
+.rush-on #exPanel .theme-row{display:none}
+#readyBanner .mq-picto svg,#readyBanner .mq-picto{color:var(--brass)}
+#readyBanner .mq-picto svg *{color:inherit}

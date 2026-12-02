@@ -174,8 +174,8 @@ function renderEgStatus(){
   if(!eg||!eg.statusKind)return;
   const st=$("egStatus");
   const MSG={
-    "new":()=>t("New position. White to move."),
-    "chip":()=>t("White to move. Mate within {n} moves.",{n:eg.scen.budget}),
+    "new":()=>t("New position. White to play."),
+    "chip":()=>t("White to play. Mate within {n} moves.",{n:eg.scen.budget}),
     "your-move":()=>t("Your move. {n} moves left.",{n:eg.scen.budget-eg.moves}),
     "checkmate":()=>t("Checkmate in {n} moves. Well done.",{n:eg.moves}),
     "stalemate-lone":()=>t("Stalemate. The lone king escaped with a draw."),

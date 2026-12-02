@@ -694,6 +694,7 @@ let finAction=null;
 function effacerBilanSprint(){
   const rh=$("rushHistory"); if(rh){poserHtml(rh,"");rh.classList.add("hide");}
   const no=$("rushHistoryNote"); if(no)no.classList.add("hide");
+  if(typeof sprintFinCache==="function")sprintFinCache();
 }
 function showFin(titre,sousTitre,libelleRejouer,action){
   const b=$("resultBanner"); if(!b)return;
@@ -2768,7 +2769,7 @@ function rushRender(){
     el.classList.remove("urgent");
   }
   $("rushScore").textContent=rush.score;
-  $("rushStrikes").textContent="\u2717".repeat(3-rush.strikes)||"–";
+  sprintBandeau(left);
   if(left<=0)rushEnd(t("Time is up."));
 }
 function startRush(){
@@ -2826,6 +2827,8 @@ function startRush(){
   /* 100 ms : sans cela, les dixiemes sauteraient de 3 en 3. */
   rush.timer=setInterval(rushRender,100);
   rushRender();
+  /* Aussi ici : quand la file arrivait apres le clic sur Commencer, le bouton Abandonner ne s'affichait pas. */
+  if(typeof desarmerRush==="function")desarmerRush();
 }
 function rushNext(){
   if(!rush)return;
@@ -2837,7 +2840,7 @@ function rushNext(){
      l'overlay de lancement : la repeter ici a chaque exercice n'apprend rien.
      Le statut sert donc a ce qu'il fait le reste du temps, indiquer quoi
      chercher. */
-  $("exStatus").textContent=t("Find the winning move.");
+  sprintConsigne();
 }
 function rushEnd(why){
   if(!rush)return;
@@ -2866,7 +2869,7 @@ function rushEnd(why){
   const titre=best?t("New personal best"):t("Sprint over");
   const sousTitre=best?t("Score: {score}. Your best yet.",{score:score})
       :t("Score: {score}. Your best is {best}.",{score:score,best:prog.rushBest});
-  lastRushSummary={titre,sousTitre};
+  lastRushSummary={titre,sousTitre,score,record:best,best:prog.rushBest};
   showFin(titre,sousTitre,t("Play again"),()=>{
     moveExPanelToRush();
     if(typeof setMode==="function")setMode("train");
@@ -2877,6 +2880,7 @@ function rushEnd(why){
      qu'on sait vraiment qu'il s'agit d'une fin de Chang Sprint. */
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
+  sprintFin(lastRushSummary);
   const st=$("exStatus");st.className="status "+(best?"win":"");
   st.textContent=best?t("{why} Score: {score}, a new personal best.",{why:why,score:score}):t("{why} Score: {score} (best: {best}).",{why:why,score:score,best:prog.rushBest});
   puzzleDone=true;majBoutonSuivant();
@@ -2903,7 +2907,7 @@ function renderRushHistory(history){
     box.appendChild(b);
   });
   box.classList.remove("hide");
-  if(note){poserHtml(note,symbolesHtml(echapper(t("Tap ✓ or ✗ to see how it was solved."))));note.classList.remove("hide");}
+  if(note){note.textContent=t("Tap a dot to see that puzzle again.");note.classList.remove("hide");}
   updateRushHistoryScrollHint(box);
 }
 /* Curseur de la revue : les coups de la solution, leur SAN, et le nombre de
@@ -3050,6 +3054,7 @@ if($("btnRushSummary"))$("btnRushSummary").onclick=()=>{
   });
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
+  sprintFin(lastRushSummary);
 };
 /* Meme action que "Play again" dans le bandeau de fin (voir rushEnd) :
    relance directement, sans repasser par le menu Resoudre ni l'ecran
@@ -3127,6 +3132,8 @@ function onPuzzleWrong(){
   ensureProgFields();
   if(rush){
     rush.strikes++;rush.history.push({id:puzzle.id,correct:false});rushRender();
+    if(!rush)return;   /* la pendule vient de tomber a zero */
+    sprintErreur();
     if(rush.strikes>=3){rushEnd(t("Three misses."));return;}
     setTimeout(()=>{if(rush)rushNext();},750);
   }
@@ -3294,6 +3301,7 @@ function beginRushFlow(){
       if(typeof desarmerRush==="function")desarmerRush();   /* passe en abandon */
     },
     t("Start"),t("Chang Sprint"));
+  sprintDepart();
 }
 if($("btnGoRush"))$("btnGoRush").onclick=()=>{
   /* sprint en cours : le bouton abandonne, apres confirmation */
@@ -3455,6 +3463,7 @@ function showReadyFor(sousTitre,action,libelle,titre,secondaryLibelle,secondaryA
   const fin=$("resultBanner");
   if(fin&&!fin.classList.contains("hide")){fin.className="result hide";finAction=null;}
   readyAction=action||null;
+  if(typeof sprintDepartCache==="function")sprintDepartCache();
   readySecondaryAction=secondaryAction||null;
   /* La bulle "sauvegarde automatique" n'a de sens que pour le choix de
      reprise (showResumeChoice, qui la reactive juste apres cet appel) :
@@ -3499,6 +3508,7 @@ function showReadyFor(sousTitre,action,libelle,titre,secondaryLibelle,secondaryA
   try{$("readyStart").focus({preventScroll:true});}catch(e){try{$("readyStart").focus();}catch(e2){}}
 }
 function showReady(tcTxt){
+  if(typeof sprintDepartCache==="function")sprintDepartCache();
   readyAction=null;
   readySecondaryAction=null;
   const tb=$("tipResumeBtn");

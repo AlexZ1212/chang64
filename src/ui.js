@@ -3497,7 +3497,7 @@ function liensAppliquer(d){
     if(typeof startEndgame==="function"&&ENDGAMES.some(e=>e.id===d.id)){
       startEndgame(d.id);
       const st=$("egStatus");st.className="status";
-      st.textContent=t("White to move. Mate within {n} moves.",{n:ENDGAMES.find(e=>e.id===d.id).budget});
+      st.textContent=t("White to play. Mate within {n} moves.",{n:ENDGAMES.find(e=>e.id===d.id).budget});
     }
     return true;
   }

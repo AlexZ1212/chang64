@@ -1,0 +1,4 @@
+const sharp=require("../../src/node_modules/sharp"),fs=require("fs"),path=require("path");
+(async()=>{const d="reel";const mk=async(fl,W,C,out)=>{const ims=[];for(const f of fl)ims.push(await sharp(path.join(d,f)).resize({width:W}).toBuffer({resolveWithObject:true}));const H=Math.max(...ims.map(i=>i.info.height)),r=Math.ceil(ims.length/C);await sharp({create:{width:C*(W+10),height:r*(H+10),channels:3,background:"#888"}}).composite(ims.map((m,i)=>({input:m.data,left:(i%C)*(W+10),top:Math.floor(i/C)*(H+10)}))).png().toFile(out);};
+const a=fs.readdirSync(d);for(const n of ["360","768","1280"])await mk(a.filter(f=>f.endsWith("-fr-"+n+".png")),n=="360"?330:n=="768"?400:620,n=="1280"?3:4,"reel-fr-"+n+".png");
+await mk(a.filter(f=>/(de|ru|id)-360/.test(f)),250,6,"reel-langues-360.png");await mk(a.filter(f=>/^theme/.test(f)),250,5,"reel-themes.png");})();

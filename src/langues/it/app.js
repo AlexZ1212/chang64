@@ -1463,6 +1463,10 @@ module.exports = {
 "Review the path":"Ripassa il percorso",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Tocca a te: gioca la mossa successiva dell'idea.",
+"Another good move, almost as strong.":"Buona mossa anche questa, quasi altrettanto forte.",
+"This move can be played, but there is a better one.":"Questa mossa si può giocare, ma ce n'è una migliore.",
+"That is not the next move of your idea. Try again.":"Non è la mossa successiva della tua idea. Riprova.",
+"This move costs you dearly. Try again.":"Questa mossa ti costa cara. Riprova.",
 /* Carre : partie en cours ailleurs (2026-11-24) */
 "Game in progress: back to the game":"Partita in corso: torna alla partita",
 /* Liens vers les lecons (lecons.js, 2026-11-28) */

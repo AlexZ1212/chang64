@@ -2297,6 +2297,25 @@ function debutEssai(m,ex){
   else if(!dansSuite&&(ex.mat||second)){game.makeMove(m);bon=game.isCheckmate();game.undoMove();}
   const reperes=()=>dansSuite?{}:debutMarques(ex);
   selected=-1;
+  /* Section Strategie (2026-12-02, QCM d'Alexandre : « A partout ») : plusieurs
+     coups peuvent etre bons. ex.aussi : les coups presque aussi bons que l'idee
+     de la lecon, acceptes (releve de Stockfish, chemin/LISEZ-MOI.md) ;
+     ex.fautes : les coups qui coutent vraiment cher, seuls a garder le message
+     d'erreur ; tout autre coup se joue, mais il y a mieux : ni rouge, ni son. */
+  if(!bon&&ex.aussi){
+    if(!dansSuite&&ex.aussi.includes(uci)){
+      game.makeMove(m);lastMove=m;marks={};legalCache=[];
+      debutReussi({apres:t("Another good move, almost as strong.")+(ex.idee?" "+ex.idee:"")});
+      render();
+      return;
+    }
+    if(dansSuite||!(ex.fautes||[]).includes(uci)){
+      marks=reperes();
+      debutStatut("",dansSuite?t("That is not the next move of your idea. Try again."):t("This move can be played, but there is a better one.")+" "+(ex.mieux||ex.consigne));
+      render();
+      return;
+    }
+  }
   if(!bon){
     const g=lecon.gen;
     SON.erreur();
@@ -2304,7 +2323,7 @@ function debutEssai(m,ex){
     boardEl.classList.add("shake");
     setTimeout(()=>boardEl.classList.remove("shake"),340);
     /* faux : la raison propre a ce coup, ou "*" pour tout autre coup faux. */
-    debutStatut("lose",dansSuite?t("Not quite. Try again.")+" "+t("Your turn: play the next move of the idea."):second?t("Not quite. Try again.")+" "+(ex.ensuite||ex.consigne):(ex.faux&&(ex.faux[uci]||ex.faux["*"]))||t("Not quite. Try again.")+" "+ex.consigne);
+    debutStatut("lose",dansSuite?t("Not quite. Try again.")+" "+t("Your turn: play the next move of the idea."):second?t("Not quite. Try again.")+" "+(ex.ensuite||ex.consigne):(ex.faux&&(ex.faux[uci]||ex.faux["*"]))||(ex.aussi?t("This move costs you dearly. Try again."):t("Not quite. Try again."))+" "+(ex.mieux||ex.consigne));
     setTimeout(()=>{if(g===lecon.gen&&mode==="debut"&&!lecon.ok){marks=reperes();render();}},700);
     return;
   }

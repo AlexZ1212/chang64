@@ -1465,6 +1465,10 @@ module.exports = {
 "Review the path":"Repasar el camino",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Te toca: juega la siguiente jugada de la idea.",
+"Another good move, almost as strong.":"También es una buena jugada, casi igual de fuerte.",
+"This move can be played, but there is a better one.":"Esta jugada se puede hacer, pero hay una mejor.",
+"That is not the next move of your idea. Try again.":"Esa no es la siguiente jugada de tu idea. Inténtalo de nuevo.",
+"This move costs you dearly. Try again.":"Esta jugada te sale cara. Inténtalo de nuevo.",
 /* Carre : partie en cours ailleurs (2026-11-24) */
 "Game in progress: back to the game":"Partida en curso: volver a la partida",
 /* Liens vers les lecons (lecons.js, 2026-11-28) */

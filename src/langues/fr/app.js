@@ -1315,6 +1315,10 @@ module.exports = {
 "Review the path":"Revoir le chemin",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"À toi : joue la suite de l'idée.",
+"Another good move, almost as strong.":"Bon coup aussi, presque aussi fort.",
+"This move can be played, but there is a better one.":"Ce coup se joue, mais il y a mieux.",
+"That is not the next move of your idea. Try again.":"Ce n'est pas la suite de ton idée. Essaie encore.",
+"This move costs you dearly. Try again.":"Ce coup te coûte cher. Essaie encore.",
 /* Carre : partie en cours ailleurs (2026-11-24) */
 "Game in progress: back to the game":"Partie en cours : retour à la partie",
 /* Liens vers les lecons (lecons.js, 2026-11-28) */

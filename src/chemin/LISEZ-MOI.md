@@ -12,6 +12,7 @@ on construit le site.
 | `debut.json` | Le chapitre 1, « Je débute ». Son contenu est dans l'application (`ui3.js`, `debutEtapes`) : ce fichier ne porte que son titre et sa description (`"integre": true`). |
 | `regles.json`, `securite.json`, `mats.json`, `menaces.json`, `clouer.json`, `ouverture.json`, `finales.json`, `mat2.json` | Un chapitre chacun (chapitres 2 à 9, section « Les bases »). |
 | `decouverte.json`, `detourner.json`, `surcharge.json`, `motifs.json` | Chapitres 10 à 13, section « Tactique » (2026-12-01). |
+| `actives.json`, `echanges.json`, `planifier.json` | Chapitres 14 à 16, section « Stratégie » (2026-12-02). |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -61,7 +62,8 @@ les badges des bases (décision d'Alexandre du 01/12).
   chapitre 8 : roi et dame contre roi seul), et le niveau 2 pour le chapitre 9.
   Section Tactique : une échelle fixe (`BOSS_TACTIQUE` dans
   `tests/check_chemin_positions.js`) : niveau 2 sans un fou, niveau 2 avec deux
-  pions de moins, niveau 2 à égalité, niveau 3 sans un cavalier.
+  pions de moins, niveau 2 à égalité, niveau 3 sans un cavalier. Section
+  Stratégie : niveau 3 avec deux pions de moins, un pion de moins, à égalité.
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la
@@ -111,6 +113,26 @@ soit vrai** :
 | `controleSuite` | Par Stockfish (2026-12-01) : chaque coup de la `suite` est l'un des meilleurs, la défense de l'ordinateur comme le coup que le joueur rejoue. Avec une `suite`, une seule solution : la suite part du premier coup de `sol`. |
 | `nonDefendues`, `defendues` | Les cases citées portent une pièce que les Noirs ne peuvent pas, ou peuvent, reprendre. |
 | `compte` | `{ "case": "d5", "attaquants": 2, "defenseurs": 1 }`. |
+
+## Un exercice de stratégie (2026-12-02)
+
+En stratégie, plusieurs coups peuvent être bons : on ne dit jamais « faux » à un
+bon coup (QCM d'Alexandre du 02/12). Un exercice qui a le champ `aussi` (même
+vide) suit ces règles :
+
+| Champ | Sens |
+|---|---|
+| `sol` | L'idée de la leçon : réussi, avec `apres`. |
+| `aussi` | Les coups à 0,3 pion du meilleur : réussi aussi. La page dit « Bon coup aussi, presque aussi fort. », puis `idee`. |
+| `fautes` | Les coups qui perdent au moins 1,5 pion : message d'erreur, avec la raison de `faux` s'il y en a une. |
+| `idee` | Une phrase qui dit l'idée de la leçon (dix langues). |
+| `mieux` | L'indice affiché après tout autre coup : « Ce coup se joue, mais il y a mieux. », sans rouge ni son (dix langues). |
+| `suiteCalme` | La `suite` finit par un coup calme et non par une prise. |
+
+`aussi` et `fautes` se calculent avec Stockfish à la profondeur 18 :
+`node ../design/apprendre/strategie/releve.js` (depuis `src`). Quatre bons coups
+au plus, aucune prise parmi eux, et un vide net entre les bons coups et les
+autres ; sinon, changer la position.
 
 ## Le test de placement
 

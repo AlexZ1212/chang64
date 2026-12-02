@@ -352,6 +352,11 @@ const S = {
   ch_surcharge: [P("q", G) + A("barbell"), "or"],
   ch_motifs: [P("k", G) + A("puzzle-piece"), "or"],
   tactique_fini: [F("strategy"), "or"],
+  /* Section Strategie (02/12, a valider sur planche) : chapitres 14 a 16, et la section. */
+  ch_actives: [P("n", G) + A("alarm"), "argent"],
+  ch_echanges: [P("b", G) + A("swap"), "argent"],
+  ch_planifier: [P("k", G) + A("signpost"), "or"],
+  strategie_fini: [F("lightbulb-filament"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

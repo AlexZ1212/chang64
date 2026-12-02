@@ -71,7 +71,8 @@ async function controlerExo(sf, ex, nom) {
     for (const u of ex.suite) { const m = coup(h, u); if (!m) { jouable = false; break; } h.makeMove(m); }
     T(nom + " : la suite est jouable", jouable, ex.suite.join(" "));
     if (jouable && ex.suiteMat) T(nom + " : la suite finit par un mat", h.isCheckmate());
-    if (jouable && !ex.suiteMat) T(nom + " : la suite finit par une prise", h.history[h.history.length - 1].m.captured > 0);
+    if (jouable && ex.suiteCalme) T(nom + " : la suite finit par un coup calme (suiteCalme)", !h.history[h.history.length - 1].m.captured);
+    else if (jouable && !ex.suiteMat) T(nom + " : la suite finit par une prise", h.history[h.history.length - 1].m.captured > 0);
   }
   for (const c of ex.nonDefendues || []) { const r = reprises(ex, c); T(nom + " : " + c + " n'est pas defendue", r.length > 0 && r.every(x => x.n === 0), JSON.stringify(r)); }
   for (const c of ex.defendues || []) { const r = reprises(ex, c); T(nom + " : " + c + " est defendue", r.length > 0 && r.every(x => x.n > 0), JSON.stringify(r)); }
@@ -80,7 +81,7 @@ async function controlerExo(sf, ex, nom) {
     const r = reprises(ex, ex.compte.case), def = r.length ? Math.max(...r.map(x => x.n)) : 0;
     T(nom + " : " + ex.compte.attaquants + " attaquants et " + ex.compte.defenseurs + " defenseurs sur " + ex.compte.case, att === ex.compte.attaquants && def === ex.compte.defenseurs, att + " / " + def);
   }
-  if (!ex.controle && !Object.keys(ex.faux || {}).some(u => u !== "*")) return;
+  if (!ex.controle && !ex.aussi && !Object.keys(ex.faux || {}).some(u => u !== "*")) return;
   if (ex.mat && !ex.controle) return;
   if (ex.sansPat && !ex.controle) return;
   /* Stockfish : chaque coup legal, du meilleur au pire. */
@@ -98,6 +99,21 @@ async function controlerExo(sf, ex, nom) {
   } else if (ex.controle === "bon") {
     T(nom + " : Stockfish, la solution n'est pas une faute", minSol >= L[0].cp - 80, resume);
   }
+  /* Section Strategie (2026-12-02) : le releve des coups presque aussi bons
+     (aussi, a 0,3 pion du meilleur) et des vraies fautes (fautes, 1,5 pion
+     perdu) vient de Stockfish a la profondeur 18 ; ici, profondeur 14, avec
+     une marge pour le bruit. Aucune prise acceptee, quatre bons coups au plus. */
+  if (ex.aussi) {
+    const bons = ex.sol.concat(ex.aussi), reste = L.filter(x => !bons.includes(x.uci)), top = L[0].cp;
+    const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
+    T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
+    T(nom + " : strategie, le meilleur coup est l'idee de la lecon", ex.sol.includes(L[0].uci), resume);
+    T(nom + " : strategie, les coups acceptes sont tous presque aussi bons", bons.every(u => cp(u) >= top - 70), bons.map(u => u + ":" + cp(u)).join(" "));
+    T(nom + " : strategie, aucun coup refuse n'est aussi bon", !reste.length || reste[0].cp <= top - 25, resume);
+    const F = ex.fautes || [];
+    T(nom + " : strategie, les fautes coutent vraiment cher", F.every(u => cp(u) <= top - 110), F.filter(u => cp(u) > top - 110).map(u => u + ":" + cp(u)).join(" "));
+    T(nom + " : strategie, aucune faute n'est oubliee", reste.every(x => x.cp > top - 220 || F.includes(x.uci)), reste.filter(x => x.cp <= top - 220 && !F.includes(x.uci)).map(x => x.uci + ":" + x.cp).join(" "));
+  }
   /* controleSuite (section Tactique, 2026-12-01) : chaque coup de la suite
      est l'un des meilleurs, le tien comme la defense de l'ordinateur. Le
      joueur rejoue lui-meme ses coups de la suite : ils doivent etre justes,
@@ -108,6 +124,8 @@ async function controlerExo(sf, ex, nom) {
       const Lk = await sf.coups(Game, ex.fen, PROF, joues), ici = Lk.find(x => x.uci === ex.suite[k]);
       T(nom + " : Stockfish, coup " + (k + 1) + " de la suite (" + ex.suite[k] + ", " + (k % 2 ? "le tien" : "la defense") + ") parmi les meilleurs",
         !!ici && ici.cp >= Lk[0].cp - 60, Lk.slice(0, 4).map(x => x.uci + ":" + x.cp).join(" "));
+      /* Strategie : ton coup de la suite est seul aussi bon, le refus des autres est juste. */
+      if (ex.aussi && k % 2) T(nom + " : strategie, coup " + (k + 1) + " de la suite, aucun autre n'est aussi bon", Lk[0].uci === ex.suite[k] && (!Lk[1] || Lk[1].cp <= Lk[0].cp - 25), Lk.slice(0, 3).map(x => x.uci + ":" + x.cp).join(" "));
       joues.push(ex.suite[k]);
     }
   }
@@ -117,9 +135,11 @@ async function controlerExo(sf, ex, nom) {
   }
 }
 
-/* Les boss de la section Tactique : pieces noires en moins (lettres triees)
+/* Les boss des sections Tactique et Strategie : pieces noires en moins (lettres triees)
    et niveau de l'ordinateur. */
-const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 } };
+const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 },
+  /* Section Strategie (QCM du 02/12). */
+  actives: { manque: "pp", niveau: 3 }, echanges: { manque: "p", niveau: 3 }, planifier: { manque: "", niveau: 3 } };
 (async () => {
   const D = CHEMIN.charger();
   T("le chemin se charge et passe le controle du moteur de regles", (() => { try { CHEMIN.controler(D); return true; } catch (e) { return e.message; } })() === true);

@@ -67,6 +67,16 @@ function controlerExo(ex, ou) {
   }
   for (const u of Object.keys(ex.faux || {})) if (u !== "*" && !coup(g, u)) erreur("coup faux illegal " + u);
   for (const u of Object.keys(ex.faux || {})) if (ex.sol.includes(u)) erreur("le coup " + u + " est a la fois juste et faux");
+  /* Section Strategie (2026-12-02) : aussi (coups acceptes, presque aussi bons),
+     fautes (coups qui coutent cher) ; des coups legaux, chacun a sa place. */
+  if (ex.aussi) {
+    for (const u of ex.aussi.concat(ex.fautes || [])) if (!coup(g, u)) erreur("coup illegal dans aussi ou fautes " + u);
+    for (const u of ex.aussi) if (ex.sol.includes(u)) erreur("le coup " + u + " est a la fois l'idee et « aussi »");
+    for (const u of ex.fautes || []) if (ex.sol.includes(u) || ex.aussi.includes(u)) erreur("le coup " + u + " est a la fois accepte et une faute");
+    for (const u of Object.keys(ex.faux || {})) if (!(ex.fautes || []).includes(u)) erreur("le coup " + u + " a sa raison dans faux sans etre une faute");
+    if (!ex.idee || !ex.mieux) erreur("un exercice de strategie a ses textes idee et mieux");
+    if (ex.mat || ex.reponse || ex.sansPat) erreur("un exercice de strategie n'est ni un mat ni un pat");
+  } else if (ex.fautes || ex.idee || ex.mieux) erreur("fautes, idee et mieux vont avec aussi");
   /* Mat en deux (chapitre 9) : les solutions sont exactement les premiers
      coups qui forcent le mat au coup suivant contre toute defense ; il n'y a
      pas de mat en un ; la reponse noire prevue est legale apres chaque
@@ -169,9 +179,10 @@ function ecrire(OUT, ponct) {
     };
     const exo = ex => {
       const o = { fen: ex.fen, sol: ex.sol, consigne: tx(ex.consigne) };
-      for (const k of ["cible", "avant", "mat", "suite", "reponse"]) if (ex[k] !== undefined) o[k] = ex[k];
+      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes"]) if (ex[k] !== undefined) o[k] = ex[k];
       if (ex.ensuite) o.ensuite = tx(ex.ensuite);
       if (ex.apres) o.apres = tx(ex.apres);
+      for (const c of ["idee", "mieux"]) if (ex[c]) o[c] = tx(ex[c]);
       if (ex.faux) o.faux = Object.fromEntries(Object.entries(ex.faux).map(([u, v]) => [u, tx(v)]));
       return o;
     };

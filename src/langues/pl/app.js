@@ -1463,7 +1463,7 @@ module.exports = {
 "Review the path":"Powtórz ścieżkę",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Twój ruch: zagraj kolejny ruch tego pomysłu.",
-"Another good move, almost as strong.":"To też dobry ruch, prawie tak samo mocny.",
+"Another good move.":"To też dobry ruch.",
 "This move can be played, but there is a better one.":"Tak można zagrać, ale jest lepszy ruch.",
 "That is not the next move of your idea. Try again.":"To nie jest kolejny ruch twojego pomysłu. Spróbuj jeszcze raz.",
 "This move costs you dearly. Try again.":"Ten ruch drogo cię kosztuje. Spróbuj jeszcze raz.",

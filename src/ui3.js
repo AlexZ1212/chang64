@@ -2298,14 +2298,14 @@ function debutEssai(m,ex){
   const reperes=()=>dansSuite?{}:debutMarques(ex);
   selected=-1;
   /* Section Strategie (2026-12-02, QCM d'Alexandre : « A partout ») : plusieurs
-     coups peuvent etre bons. ex.aussi : les coups presque aussi bons que l'idee
+     coups peuvent etre bons. ex.aussi : les coups qui valent l'idee a 0,3 pion pres,
      de la lecon, acceptes (releve de Stockfish, chemin/LISEZ-MOI.md) ;
      ex.fautes : les coups qui coutent vraiment cher, seuls a garder le message
      d'erreur ; tout autre coup se joue, mais il y a mieux : ni rouge, ni son. */
   if(!bon&&ex.aussi){
     if(!dansSuite&&ex.aussi.includes(uci)){
       game.makeMove(m);lastMove=m;marks={};legalCache=[];
-      debutReussi({apres:t("Another good move, almost as strong.")+(ex.idee?" "+ex.idee:"")});
+      debutReussi({apres:t("Another good move.")+(ex.idee?" "+ex.idee:"")});
       render();
       return;
     }

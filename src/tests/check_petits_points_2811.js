@@ -85,7 +85,7 @@ const bravoOuvert = w => !w.document.getElementById("bravo").hidden;
     T("collection : « Chemin d'apprentissage » en premier, « Makruk » en dernier", titres[0] === "Chemin d'apprentissage" && titres[titres.length - 1] === "Makruk", titres.join(" | "));
     const cartes = [...w.document.querySelectorAll("#grilleTest .bx-carte")].map(x => x.dataset.bx);
     T("collection : Bébé robot juste avant Robot apprenti", cartes.indexOf("jeu_niv6") + 1 === cartes.indexOf("jeu_niv1") && cartes.indexOf("jeu_niv6") > 0);
-    T("le total visible suit : 295 (287, puis 3 medailles des erreurs a revoir et 5 badges de la section Tactique le 01/12)", ev("BADGES.filter(bxVisible).length") === 295, ev("BADGES.filter(bxVisible).length"));
+    T("le total visible suit : 299 (287, puis 3 medailles des erreurs a revoir et 5 badges de la section Tactique le 01/12, 4 de la section Strategie le 02/12)", ev("BADGES.filter(bxVisible).length") === 299, ev("BADGES.filter(bxVisible).length"));
   }
   T("rien au chargement", !ev("prog.badges.includes('jeu_niv6')") && !bravoOuvert(w));
   ev("setMode('play')"); await pause(200);

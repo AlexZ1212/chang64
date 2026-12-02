@@ -1465,7 +1465,7 @@ module.exports = {
 "Review the path":"Повторить путь",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Твой ход: сыграй следующий ход этой идеи.",
-"Another good move, almost as strong.":"Тоже хороший ход, почти такой же сильный.",
+"Another good move.":"Тоже хороший ход.",
 "This move can be played, but there is a better one.":"Так сыграть можно, но есть ход лучше.",
 "That is not the next move of your idea. Try again.":"Это не следующий ход твоей идеи. Попробуй ещё раз.",
 "This move costs you dearly. Try again.":"Этот ход обойдётся тебе дорого. Попробуй ещё раз.",

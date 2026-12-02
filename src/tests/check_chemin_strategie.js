@@ -36,7 +36,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
     $ = x => w.document.getElementById(x); ev = s => w.eval(s);
     ev("window.__sons=0;SON.erreur=function(){window.__sons++;};");
   };
-  const AUSSI = "Bon coup aussi, presque aussi fort.";
+  const AUSSI = "Bon coup aussi.";
   const jouer = async u => { w.__u = u; ev("(function(){const ex=leconEtapes()[lecon.e].exos[lecon.x];const m=legalCache.find(x=>game.uci(x)===window.__u);if(m)debutEssai(m,ex);})()"); await pause(20); };
   let nAussi = 0, nMieux = 0, nFautes = 0;
   for (const id of IDS) {

@@ -1463,7 +1463,7 @@ module.exports = {
 "Review the path":"Ulangi jalurnya",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Giliranmu: mainkan langkah berikutnya dari ide ini.",
-"Another good move, almost as strong.":"Ini juga langkah bagus, hampir sama kuatnya.",
+"Another good move.":"Ini juga langkah bagus.",
 "This move can be played, but there is a better one.":"Langkah ini bisa dimainkan, tetapi ada yang lebih baik.",
 "That is not the next move of your idea. Try again.":"Itu bukan langkah berikutnya dari idemu. Coba lagi.",
 "This move costs you dearly. Try again.":"Langkah ini merugikanmu. Coba lagi.",

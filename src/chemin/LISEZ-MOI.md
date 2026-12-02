@@ -123,7 +123,7 @@ vide) suit ces règles :
 | Champ | Sens |
 |---|---|
 | `sol` | L'idée de la leçon : réussi, avec `apres`. |
-| `aussi` | Les coups à 0,3 pion du meilleur : réussi aussi. La page dit « Bon coup aussi, presque aussi fort. », puis `idee`. |
+| `aussi` | Les coups à 0,3 pion du meilleur : réussi aussi. La page dit « Bon coup aussi. », puis `idee`. |
 | `fautes` | Les coups qui perdent au moins 1,5 pion : message d'erreur, avec la raison de `faux` s'il y en a une. |
 | `idee` | Une phrase qui dit l'idée de la leçon (dix langues). |
 | `mieux` | L'indice affiché après tout autre coup : « Ce coup se joue, mais il y a mieux. », sans rouge ni son (dix langues). |
@@ -165,7 +165,7 @@ position. Quand un chapitre sort, donner son `id` à deux positions.
    médaille (`design/badges/symboles.js`, puis `src/badges-medailles.json`), ses textes dans les
    neuf fichiers de `badges-textes/`. « Tombeur de boss » et « Sommet » ne comptent que les
    bases (huit boss, neuf chapitres). Une nouvelle section a son badge : `CHEMIN_SECTION_BADGE`
-   dans `apprendre.js` (rang de section → identifiant, « Tacticien » pour la section 2).
+   dans `apprendre.js` (rang de section → identifiant, « Tacticien » pour la section 2, « Stratège » pour la section 3).
    `node tests/check_badges_apprendre.js` échoue tant que ce n'est pas fait.
 
 Les tests lisent le nombre de chapitres et de positions dans `plan.json` et

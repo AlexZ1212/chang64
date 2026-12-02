@@ -1463,7 +1463,7 @@ module.exports = {
 "Review the path":"Yolu yeniden gözden geçir",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
 "Your turn: play the next move of the idea.":"Sıra sende: fikrin sonraki hamlesini oyna.",
-"Another good move, almost as strong.":"Bu da iyi bir hamle, neredeyse aynı güçte.",
+"Another good move.":"Bu da iyi bir hamle.",
 "This move can be played, but there is a better one.":"Bu hamle oynanabilir ama daha iyisi var.",
 "That is not the next move of your idea. Try again.":"Bu, fikrinin sonraki hamlesi değil. Tekrar dene.",
 "This move costs you dearly. Try again.":"Bu hamle sana pahalıya patlar. Tekrar dene.",

@@ -2530,7 +2530,70 @@ function pieceApres(p,sq){
 /* Point « exercice:explication » (aiguillage.js, 2026-11-29) : pourquoi.js y
    ajoute le clouage des coups silencieux. */
 function explainSentence(p){return aiguiller("exercice:explication",this,arguments,explicationExercice);}
+/* Idee principale (2026-12-01) : ce que le premier coup fait vraiment, lu sur
+   l'echiquier apres lui, jamais suppose. L'echec a la decouverte : une piece
+   a longue portee AUTRE que celle qui a bouge fait echec (p266647 : b1=D
+   decouvre la tour a2 ; la nouvelle dame est alors imprenable, et on ne le
+   dit que si aucune reponse legale ne la prend). Pas pour un mat (sa phrase
+   dit deja tout), ni pour un roque (la tour qui donne echec a bouge). */
 function explicationExercice(p){
+  const base=explicationTheme(p);
+  if(p.type==="mate")return base;
+  const dc=echecDecouverte(p);
+  if(!dc)return base;
+  let plus=t("{move} is a discovered check: {checker} gives check.",{move:dc.san,checker:dc.checker});
+  /* Un roi ne se prend jamais : rien a dire pour lui. */
+  if(dc.imprenable&&dc.piece!=="k")plus+=" "+t("{piece} cannot be taken.",{piece:groupe(dc.piece,dc.to)});
+  /* Le premier coup d'abord : c'est lui que l'echec a la decouverte decrit ;
+     il remplace « X donne echec : l'adversaire doit y repondre », plus vague. */
+  const vague=t("{move} gives check: the opponent must answer it before anything else.",{move:dc.san});
+  const reste=base.split(vague).join("").replace(/\s+/g," ").trim();
+  return reste?plus+" "+reste:plus;
+}
+function apresPremier(p){
+  try{
+    const g=new Game(p.fen),m=g.moves().find(x=>g.uci(x)===p.sol[0]);if(!m)return null;
+    const san=g.san(m);g.makeMove(m);return {g:g,m:m,san:san};
+  }catch(e){return null;}
+}
+const caseNom=i=>"abcdefgh"[i&7]+(8-(i>>4));
+function echecDecouverte(p){
+  const a=apresPremier(p);
+  if(!a||(a.m.flags&96)||!a.g.inCheck())return null;
+  const g=a.g,eux=g.turn,nous=eux^1,k=g.kingSq[eux];
+  for(const d of [-17,-16,-15,-1,1,15,16,17]){
+    const diag=d===-17||d===-15||d===15||d===17;
+    for(let q=k+d;!(q&0x88);q+=d){
+      const x=g.board[q];if(!x)continue;
+      if(pC(x)===nous&&q!==a.m.to){
+        const ty=pT(x);
+        if(ty===Q||(diag&&ty===BI)||(!diag&&ty===R))
+          return {san:a.san,checker:groupe(SYM[ty],caseNom(q)),to:caseNom(a.m.to),piece:SYM[pT(g.board[a.m.to])],
+            imprenable:!g.moves().some(y=>y.to===a.m.to)};
+      }
+      break;
+    }
+  }
+  return null;
+}
+/* La dame adverse qu'attaque la piece qui vient de bouger (coup tranquille,
+   p238490 : Bf6 attaque la dame en d4). Prises « en ligne » seulement : la
+   premiere piece rencontree dans chaque direction. */
+function dameAttaquee(p){
+  const a=apresPremier(p);if(!a)return null;
+  const g=a.g,to=a.m.to,x=g.board[to];if(!x)return null;
+  const nous=pC(x),ty=pT(x);
+  const voir=q=>{if(q&0x88)return null;const y=g.board[q];return y&&pC(y)!==nous&&pT(y)===Q?q:null;};
+  let vu=null;
+  if(ty===P){const av=nous===W?-16:16;vu=voir(to+av-1)!==null?to+av-1:voir(to+av+1)!==null?to+av+1:null;}
+  else if(ty===N||ty===K){for(const d of ty===N?OFF_N:OFF_K)if(voir(to+d)!==null){vu=to+d;break;}}
+  else for(const d of ty===BI?OFF_B:ty===R?OFF_R:OFF_K){
+    let q=to+d;while(!(q&0x88)&&!g.board[q])q+=d;
+    if(voir(q)!==null){vu=q;break;}
+  }
+  return vu===null?null:groupe("q",caseNom(vu));
+}
+function explicationTheme(p){
   const ex=p.explain||{};
   switch(p.theme){
     case "Winning capture":
@@ -2650,12 +2713,13 @@ function phraseLigne(p){
   const suiteV=p.explain&&p.explain.suite&&p.explain.suite.san?p.explain.suite:null;
   const gain=suiteV?"":phraseGain(b),premier=b.san[0],dernier=b.san[b.san.length-1],plusieurs=b.san.length>1;
   if(p.theme==="Quiet move"){
-    const base=t("{move} captures nothing and gives no check.",{move:premier});
+    /* La dame attaquee, quand c'est vrai, juste apres (2026-12-01). */
+    const dq=dameAttaquee(p),base=t("{move} captures nothing and gives no check.",{move:premier})+(dq?" "+t("{move} attacks {queen}.",{move:premier,queen:dq}):"");
     if(suiteV&&!b.mat){const ps=phraseSuite(suiteV,b.san[1]);if(ps)return base+" "+ps;}
     if(b.mat)return base+" "+t("It prepares checkmate.");
     if(gain&&plusieurs)return base+" "+t("It prepares {last}, which wins {gain}.",{last:dernier,gain:gain});
     if(gain)return base+" "+t("Yet it wins {gain}.",{gain:gain});
-    return base+" "+t("Yet it is the strongest move on the board.");
+    return dq?base:base+" "+t("Yet it is the strongest move on the board.");
   }
   const parts=[];
   if(b.promo)parts.push(t("The pawn promotes."));
@@ -3773,7 +3837,10 @@ function ecranPlateauFin(m){
 }
 ecranDeclarer("home",{blocs:["pane-home"],commun:true,ouvrir(){renderProgress();syncTC();}});
 ecranDeclarer("play",{onglets:["tab-play","tab-jouer"],blocs:["pane-play"],plateau:true,commun:true,ouvrir(opts){
-  if(opts.fresh)newGame();
+  /* Partie importee (Analyser, « Charger une partie ») : elle se pose elle-meme
+     (ui2.js) ; ni reprise de la partie sauvegardee, ni nouvelle partie. */
+  if(opts&&opts.revue){}
+  else if(opts.fresh)newGame();
   else if(mainGame&&mainStarted){game=mainGame;sanList=mainSan;lastMove=mainLast;gameStarted=true;flipped=mainFlipped;selected=-1;marks={};refreshGame();
       /* Coup de l'ordinateur interrompu par le changement d'onglet (lancerOrdi). */
     if(ordiEnSuspens===game&&game.turn!==myColor&&!gameOver()){ordiEnSuspens=null;lancerOrdi();}}

@@ -1102,10 +1102,17 @@ function loadPgn(text){
   /* Le chargement se fait depuis Analyser (2026-11-22) : la partie lue
      s'ouvre dans l'ecran de revue, celui de Jouer. L'onglet Analyser reste
      allume, comme pour « Jouer contre l'ordinateur depuis cette position ». */
+  /* Une partie contre l'ordinateur en cours (sauvegardee) ne doit pas ouvrir
+     sa fenetre « Tu as une partie en cours » sur la partie importee (01/12) :
+     l'ecran Jouer est ouvert en mode revue, il ne propose ni de reprendre ni
+     de recommencer ; la partie sauvegardee reste intacte pour plus tard. */
+  if(typeof awaitingStart!=="undefined")awaitingStart=false;
   if(mode!=="play"){
-    setMode("play");
+    setMode("play",{revue:true});
     markTab($("tab-play"),false);markTab($("tab-jouer"),false);markTab($("tab-edit"),true);
   }
+  if(typeof hideReady==="function")hideReady();
+  {const tb=$("tipResumeBtn");if(tb)tb.classList.add("hide");}
   clearAnalysis();
   isReviewGame=true;
   /* Une partie importee est une partie a l'ecran (2026-11-21) : sans cela,

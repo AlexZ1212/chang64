@@ -2999,9 +2999,12 @@ function exerciceRate(){
   if(typeof ensureProgFields==="function")ensureProgFields();
   if(puzzle){
     const existing=prog.mistakeQueue.find(m=>m.id===puzzle.id);
-    if(existing){existing.box=1;existing.due=Date.now();existing.ts=Date.now();}
+    if(existing){existing.box=1;existing.due=Date.now();existing.ts=Date.now();if(rush)existing.sp=1;}
     else{
-      prog.mistakeQueue.push({id:puzzle.id,theme:puzzle.theme,code:puzzle.code||"",ts:Date.now(),box:1,due:Date.now()});
+      const e={id:puzzle.id,theme:puzzle.theme,code:puzzle.code||"",ts:Date.now(),box:1,due:Date.now()};
+      /* sp : ratee pendant un Chang Sprint (2026-12-02, analyser_erreurs.js). */
+      if(rush)e.sp=1;
+      prog.mistakeQueue.push(e);
       if(prog.mistakeQueue.length>200)prog.mistakeQueue.shift();
     }
   }

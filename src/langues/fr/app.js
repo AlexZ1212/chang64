@@ -1665,5 +1665,14 @@ module.exports = {
 "your best yet":"ton meilleur score",
 "best: {n}":"record : {n}",
 "Tap a dot to see that puzzle again.":"Touche une pastille pour revoir l'exercice.",
-"Review my mistakes":"Revoir mes erreurs"
+"Review my mistakes":"Revoir mes erreurs",
+"Games and positions":"Parties et positions",
+"Your mistakes to review":"Tes erreurs à revoir",
+"Mistakes in games":"Erreurs en partie",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Tes coups ratés, un par un. Retrouve le bon coup, comme dans un exercice.",
+"Mistakes in puzzles":"Erreurs d'exercices",
+"The puzzles you missed come back, further apart each time, until you know them.":"Les exercices ratés reviennent, de plus en plus espacés, jusqu'à ce que tu les saches.",
+"Sprint mistakes":"Erreurs au Sprint",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Les exercices ratés au Chang Sprint, à refaire sans la pendule.",
+"Analyse a game":"Analyse une partie"
 };

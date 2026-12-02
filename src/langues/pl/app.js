@@ -1812,5 +1812,14 @@ module.exports = {
 "your best yet":"twój najlepszy wynik",
 "best: {n}":"rekord: {n}",
 "Tap a dot to see that puzzle again.":"Dotknij kółka, żeby zobaczyć zadanie.",
-"Review my mistakes":"Zobacz moje błędy"
+"Review my mistakes":"Zobacz moje błędy",
+"Games and positions":"Partie i pozycje",
+"Your mistakes to review":"Twoje błędy do powtórki",
+"Mistakes in games":"Błędy w partiach",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Twoje nieudane ruchy, jeden po drugim. Znajdź dobry ruch, jak w zadaniu.",
+"Mistakes in puzzles":"Błędy w zadaniach",
+"The puzzles you missed come back, further apart each time, until you know them.":"Nieudane zadania wracają coraz rzadziej, aż będziesz je znać.",
+"Sprint mistakes":"Błędy w Sprincie",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Zadania nieudane w Chang Sprint, tym razem bez zegara.",
+"Analyse a game":"Przeanalizuj partię"
 };

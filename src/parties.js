@@ -105,6 +105,8 @@ partiesSuivre("pane-charger", "charger");
 function partiesRetourCible() {
   const premier = id => { const p = $(id); return p && [...p.querySelectorAll(".panel")].find(x => !x.classList.contains("hide")); };
   const menu = () => { setMode("analyser"); goTop(); };
+  /* Une session lancee depuis « Tes erreurs a revoir » (analyser_erreurs.js). */
+  { const e = anaErrRetour(); if (e) return e; }
   if (mode === "parties") { const l = premier("pane-parties"); return l ? { libelle: t("Analyse"), lieu: l, aller: menu } : null; }
   if (mode === "charger") { const l = premier("pane-charger"); return l ? { libelle: t("Analyse"), lieu: l, aller: menu } : null; }
   if (mode === "edit") { const l = $("editIntro"); return l ? { libelle: t("Analyse"), lieu: l, aller: menu } : null; }
@@ -117,7 +119,7 @@ function partiesRetourCible() {
 }
 
 /* ---------- Les ecrans (registre, aiguillage.js) ---------- */
-ecranDeclarer("analyser", { onglets: ["tab-edit"], blocs: ["pane-analyser"], habille: "corps", ouvrir() { partiesMenuRendre(); } });
+ecranDeclarer("analyser", { onglets: ["tab-edit"], blocs: ["pane-analyser"], habille: "corps", ouvrir() { partiesMenuRendre(); anaErrRendre(); } });
 ecranDeclarer("parties", { onglets: ["tab-edit"], blocs: ["pane-parties"], habille: "corps", ouvrir() { partiesAnalyserRendre(); } });
 ecranDeclarer("charger", { onglets: ["tab-edit"], blocs: ["pane-charger"], habille: "corps" });
 

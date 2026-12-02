@@ -1,0 +1,717 @@
+{
+ "id": "surcharge",
+ "theme": "Winning move",
+ "titre": {
+  "en": "The overloaded piece",
+  "fr": "La pièce surchargée",
+  "es": "La pieza sobrecargada",
+  "pt": "A peça sobrecarregada",
+  "de": "Die überlastete Figur",
+  "ru": "Перегруженная фигура",
+  "it": "Il pezzo sovraccarico",
+  "tr": "Aşırı yüklenen taş",
+  "pl": "Przeciążona bierka",
+  "id": "Bidak yang terbebani"
+ },
+ "desc": {
+  "en": "A piece that must defend everything at once defends nothing. And the defender you remove.",
+  "fr": "Une pièce qui doit tout défendre à la fois ne défend plus rien. Et le défenseur qu'on élimine.",
+  "es": "Una pieza que tiene que defenderlo todo a la vez ya no defiende nada. Y el defensor que se elimina.",
+  "pt": "Uma peça que precisa defender tudo ao mesmo tempo não defende mais nada. E o defensor que se elimina.",
+  "de": "Eine Figur, die alles zugleich decken muss, deckt gar nichts mehr. Und der Verteidiger, den man beseitigt.",
+  "ru": "Фигура, которой нужно защищать всё сразу, не защищает ничего. И защитник, которого убирают.",
+  "it": "Un pezzo che deve difendere tutto insieme non difende più niente. E il difensore che si elimina.",
+  "tr": "Her şeyi aynı anda korumak zorunda olan taş hiçbir şeyi koruyamaz. Bir de ortadan kaldırılan savunucu.",
+  "pl": "Bierka, która musi bronić wszystkiego naraz, nie broni niczego. I obrońca, którego się usuwa.",
+  "id": "Bidak yang harus menjaga semuanya sekaligus tidak lagi menjaga apa pun. Juga pembela yang disingkirkan."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "Spotting the overloaded piece",
+    "fr": "Repérer la pièce surchargée",
+    "es": "Encontrar la pieza sobrecargada",
+    "pt": "Encontrar a peça sobrecarregada",
+    "de": "Die überlastete Figur erkennen",
+    "ru": "Найти перегруженную фигуру",
+    "it": "Trovare il pezzo sovraccarico",
+    "tr": "Aşırı yüklenen taşı bulmak",
+    "pl": "Znaleźć przeciążoną bierkę",
+    "id": "Menemukan bidak yang terbebani"
+   },
+   "intro": {
+    "en": "An overloaded piece defends two things at once. To find it, look at each enemy defender and ask yourself what else it guards. If it cannot do everything, take what it defends.",
+    "fr": "Une pièce surchargée défend deux choses à la fois. Pour la trouver, regarde chaque défenseur adverse et demande-toi ce qu'il garde d'autre. S'il ne peut pas tout faire, prends ce qu'il défend.",
+    "es": "Una pieza sobrecargada defiende dos cosas a la vez. Para encontrarla, mira cada defensor rival y pregúntate qué más guarda. Si no puede con todo, captura lo que defiende.",
+    "pt": "Uma peça sobrecarregada defende duas coisas ao mesmo tempo. Para encontrá-la, olhe cada defensor adversário e pergunte-se o que mais ele guarda. Se ele não dá conta de tudo, capture o que ele defende.",
+    "de": "Eine überlastete Figur deckt zwei Dinge zugleich. Um sie zu finden, schau dir jeden gegnerischen Verteidiger an und frag dich, was er sonst noch deckt. Schafft er nicht alles, schlag, was er deckt.",
+    "ru": "Перегруженная фигура защищает две вещи сразу. Чтобы её найти, посмотри на каждого защитника соперника и спроси себя, что ещё он охраняет. Если он не успевает всё, бери то, что он защищает.",
+    "it": "Un pezzo sovraccarico difende due cose insieme. Per trovarlo, guarda ogni difensore avversario e chiediti cos'altro controlla. Se non riesce a fare tutto, cattura ciò che difende.",
+    "tr": "Aşırı yüklenen taş aynı anda iki şeyi korur. Onu bulmak için rakibin her savunucusuna bak ve başka neyi koruduğunu düşün. Hepsine yetişemiyorsa koruduğu şeyi al.",
+    "pl": "Przeciążona bierka broni dwóch rzeczy naraz. Żeby ją znaleźć, spójrz na każdego obrońcę przeciwnika i zapytaj, czego jeszcze pilnuje. Jeśli nie da rady wszystkiemu, zbij to, czego broni.",
+    "id": "Bidak yang terbebani menjaga dua hal sekaligus. Untuk menemukannya, lihat setiap pembela lawan dan tanyakan apa lagi yang dijaganya. Kalau ia tidak sanggup menjaga semuanya, makan yang dijaganya."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp2b1pp/8/2n5/8/Q6P/5PP1/3R2K1 w - - 0 1",
+     "sol": [
+      "a3c5"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "h7h6",
+      "c5e7"
+     ],
+     "consigne": {
+      "en": "The e7 bishop defends the c5 knight, but it also guards d8 and f8, on the back rank. Take the knight, then keep going.",
+      "fr": "Le fou e7 défend le cavalier c5, mais il garde aussi d8 et f8, sur la dernière rangée. Prends le cavalier, puis continue.",
+      "es": "El alfil e7 defiende al caballo c5, pero también guarda d8 y f8, en la última fila. Captura el caballo y sigue.",
+      "pt": "O bispo e7 defende o cavalo c5, mas também guarda d8 e f8, na última fileira. Capture o cavalo e continue.",
+      "de": "Der Läufer e7 deckt den Springer c5, aber auch d8 und f8 auf der Grundreihe. Schlag den Springer und mach weiter.",
+      "ru": "Слон e7 защищает коня c5, но ещё охраняет d8 и f8 на последней горизонтали. Возьми коня и продолжай.",
+      "it": "L'alfiere e7 difende il cavallo c5, ma controlla anche d8 e f8, sull'ultima traversa. Cattura il cavallo e continua.",
+      "tr": "e7'deki fil c5'teki atı koruyor ama son sırada d8 ve f8'i de koruyor. Atı al ve devam et.",
+      "pl": "Goniec e7 broni skoczka c5, ale pilnuje też d8 i f8 na ostatniej linii. Zbij skoczka i graj dalej.",
+      "id": "Gajah e7 menjaga kuda c5, tetapi juga menjaga d8 dan f8 di baris terakhir. Makan kuda itu, lalu lanjutkan."
+     },
+     "faux": {
+      "*": {
+       "en": "Find the black piece that defends two things, and take one of them.",
+       "fr": "Cherche la pièce noire qui défend deux choses, et prends l'une d'elles.",
+       "es": "Busca la pieza negra que defiende dos cosas y captura una de ellas.",
+       "pt": "Procure a peça preta que defende duas coisas e capture uma delas.",
+       "de": "Such die schwarze Figur, die zwei Dinge deckt, und schlag eines davon.",
+       "ru": "Найди чёрную фигуру, которая защищает две вещи, и возьми одну из них.",
+       "it": "Cerca il pezzo nero che difende due cose e catturane una.",
+       "tr": "İki şeyi koruyan siyah taşı bul ve birini al.",
+       "pl": "Znajdź czarną bierkę, która broni dwóch rzeczy, i zbij jedną z nich.",
+       "id": "Cari bidak hitam yang menjaga dua hal, lalu makan salah satunya."
+      }
+     },
+     "apres": {
+      "en": "If the bishop takes back on c5, your rook checks on d8, and it is mate on the next move. The bishop could not guard everything: you won the knight, then the bishop.",
+      "fr": "Si le fou reprend en c5, ta tour fait échec en d8, et c'est mat au coup suivant. Le fou ne pouvait pas tout garder : tu as gagné le cavalier, puis le fou.",
+      "es": "Si el alfil recaptura en c5, tu torre da jaque en d8, y es mate en la jugada siguiente. El alfil no podía guardarlo todo: ganaste el caballo y luego el alfil.",
+      "pt": "Se o bispo recapturar em c5, sua torre dá xeque em d8, e é mate no lance seguinte. O bispo não podia guardar tudo: você ganhou o cavalo e depois o bispo.",
+      "de": "Schlägt der Läufer auf c5 zurück, gibt dein Turm auf d8 Schach, und im nächsten Zug ist es Matt. Der Läufer konnte nicht alles decken: Du hast den Springer gewonnen, dann den Läufer.",
+      "ru": "Если слон возьмёт обратно на c5, твоя ладья даст шах на d8, и следующим ходом будет мат. Слон не мог охранять всё: ты выиграл коня, а потом и слона.",
+      "it": "Se l'alfiere ricattura in c5, la tua torre dà scacco in d8, ed è matto alla mossa seguente. L'alfiere non poteva controllare tutto: hai vinto il cavallo, poi l'alfiere.",
+      "tr": "Fil c5'te geri alırsa kalen d8'de şah çeker ve bir sonraki hamlede mat olur. Fil her şeyi koruyamazdı: önce atı, sonra fili kazandın.",
+      "pl": "Jeśli goniec odbije na c5, twoja wieża da szacha na d8, a w następnym ruchu będzie mat. Goniec nie mógł pilnować wszystkiego: wygrałeś skoczka, a potem gońca.",
+      "id": "Kalau gajah memakan balik di c5, bentengmu memberi skak di d8, dan langkah berikutnya skakmat. Gajah tidak bisa menjaga semuanya: kamu memenangkan kuda, lalu gajah."
+     }
+    },
+    {
+     "fen": "7k/pp3bpp/8/3n4/8/7P/Q4PP1/2R3K1 w - - 0 1",
+     "sol": [
+      "c1c8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f7g8",
+      "a2d5",
+      "a7a6",
+      "d5g8"
+     ],
+     "consigne": {
+      "en": "The f7 bishop defends the d5 knight, but it also guards e8 and g8, on the back rank. Give a check that forces it to choose, then make the most of it.",
+      "fr": "Le fou f7 défend le cavalier d5, mais il garde aussi e8 et g8, sur la dernière rangée. Donne un échec qui l'oblige à choisir, puis profites-en.",
+      "es": "El alfil f7 defiende al caballo d5, pero también guarda e8 y g8, en la última fila. Da un jaque que lo obligue a elegir y aprovéchalo.",
+      "pt": "O bispo f7 defende o cavalo d5, mas também guarda e8 e g8, na última fileira. Dê um xeque que o obrigue a escolher e aproveite.",
+      "de": "Der Läufer f7 deckt den Springer d5, aber auch e8 und g8 auf der Grundreihe. Gib ein Schach, das ihn zur Wahl zwingt, und nutze es aus.",
+      "ru": "Слон f7 защищает коня d5, но ещё охраняет e8 и g8 на последней горизонтали. Объяви шах, который заставит его выбирать, и воспользуйся этим.",
+      "it": "L'alfiere f7 difende il cavallo d5, ma controlla anche e8 e g8, sull'ultima traversa. Dai uno scacco che lo costringa a scegliere, e approfittane.",
+      "tr": "f7'deki fil d5'teki atı koruyor ama son sırada e8 ve g8'i de koruyor. Onu seçim yapmaya zorlayan bir şah çek ve bundan yararlan.",
+      "pl": "Goniec f7 broni skoczka d5, ale pilnuje też e8 i g8 na ostatniej linii. Daj szacha, który zmusi go do wyboru, i wykorzystaj to.",
+      "id": "Gajah f7 menjaga kuda d5, tetapi juga menjaga e8 dan g8 di baris terakhir. Beri skak yang memaksanya memilih, lalu manfaatkan."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the f7 bishop can block.",
+       "fr": "Cherche un échec que seul le fou f7 peut parer.",
+       "es": "Busca un jaque que solo el alfil f7 pueda parar.",
+       "pt": "Procure um xeque de que só o bispo f7 possa defender.",
+       "de": "Such ein Schach, das nur der Läufer f7 abwehren kann.",
+       "ru": "Найди шах, от которого может закрыть только слон f7.",
+       "it": "Cerca uno scacco che solo l'alfiere f7 possa parare.",
+       "tr": "Yalnızca f7'deki filin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może zasłonić tylko goniec f7.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh gajah f7."
+      }
+     },
+     "apres": {
+      "en": "The bishop had to step in front of its king: it no longer defended the knight. Your queen took it, then mated on g8, protected by your rook.",
+      "fr": "Le fou a dû se mettre devant son roi : il ne défendait plus le cavalier. Ta dame l'a pris, puis a fait mat en g8, protégée par ta tour.",
+      "es": "El alfil tuvo que ponerse delante de su rey: ya no defendía al caballo. Tu dama lo capturó y luego dio mate en g8, protegida por tu torre.",
+      "pt": "O bispo teve de se colocar na frente do seu rei: não defendia mais o cavalo. Sua dama o capturou e depois deu mate em g8, protegida pela sua torre.",
+      "de": "Der Läufer musste sich vor seinen König stellen: Er deckte den Springer nicht mehr. Deine Dame hat ihn geschlagen und dann auf g8 mattgesetzt, gedeckt von deinem Turm.",
+      "ru": "Слону пришлось закрыть своего короля: он больше не защищал коня. Твой ферзь забрал коня, а потом поставил мат на g8 под защитой ладьи.",
+      "it": "L'alfiere ha dovuto mettersi davanti al suo re: non difendeva più il cavallo. La tua donna l'ha catturato, poi ha dato matto in g8, protetta dalla tua torre.",
+      "tr": "Fil şahının önüne geçmek zorunda kaldı: artık atı korumuyordu. Vezirin atı aldı, sonra kalenin korumasında g8'de mat etti.",
+      "pl": "Goniec musiał zasłonić swojego króla: przestał bronić skoczka. Twój hetman go zbił, a potem dał mata na g8, broniony przez wieżę.",
+      "id": "Gajah harus berdiri di depan rajanya: ia tidak lagi menjaga kuda. Menterimu memakan kuda itu, lalu memberi skakmat di g8, dilindungi bentengmu."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Breaking the overloaded piece",
+    "fr": "Faire craquer la pièce surchargée",
+    "es": "Hacer que la pieza sobrecargada ceda",
+    "pt": "Fazer a peça sobrecarregada ceder",
+    "de": "Die überlastete Figur knacken",
+    "ru": "Сломать перегруженную фигуру",
+    "it": "Far cedere il pezzo sovraccarico",
+    "tr": "Aşırı yüklenen taşı çökertmek",
+    "pl": "Złamać przeciążoną bierkę",
+    "id": "Mematahkan bidak yang terbebani"
+   },
+   "intro": {
+    "en": "When a piece guards two things, take one of them with check: it must take back, and it lets go of the other.",
+    "fr": "Quand une pièce garde deux choses, prends l'une d'elles avec échec : elle doit reprendre, et elle lâche l'autre.",
+    "es": "Cuando una pieza guarda dos cosas, captura una de ellas dando jaque: tiene que recapturar, y suelta la otra.",
+    "pt": "Quando uma peça guarda duas coisas, capture uma delas dando xeque: ela precisa recapturar, e solta a outra.",
+    "de": "Deckt eine Figur zwei Dinge, schlag eines davon mit Schach: Sie muss zurückschlagen und lässt das andere los.",
+    "ru": "Когда фигура охраняет две вещи, возьми одну из них с шахом: ей придётся взять обратно, и она отпустит другую.",
+    "it": "Quando un pezzo controlla due cose, catturane una dando scacco: deve ricatturare, e lascia l'altra.",
+    "tr": "Bir taş iki şeyi koruyorsa birini şah çekerek al: geri almak zorunda kalır ve ötekini bırakır.",
+    "pl": "Gdy bierka pilnuje dwóch rzeczy, zbij jedną z nich z szachem: musi odbić i puszcza drugą.",
+    "id": "Saat sebuah bidak menjaga dua hal, makan salah satunya sambil memberi skak: ia harus memakan balik, dan melepas yang lain."
+   },
+   "exos": [
+    {
+     "fen": "Rb5k/1r5p/8/3p1N2/8/8/6QP/7K w - - 0 1",
+     "sol": [
+      "a8b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "b7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The b7 rook defends the b8 bishop and the g7 square. Take the bishop with check, then mate.",
+      "fr": "La tour b7 défend le fou b8 et la case g7. Prends le fou avec échec, puis fais mat.",
+      "es": "La torre b7 defiende al alfil b8 y la casilla g7. Captura el alfil dando jaque y luego da mate.",
+      "pt": "A torre b7 defende o bispo b8 e a casa g7. Capture o bispo dando xeque e depois dê mate.",
+      "de": "Der Turm b7 deckt den Läufer b8 und das Feld g7. Schlag den Läufer mit Schach und setze dann matt.",
+      "ru": "Ладья b7 защищает слона b8 и поле g7. Возьми слона с шахом, а затем поставь мат.",
+      "it": "La torre b7 difende l'alfiere b8 e la casa g7. Cattura l'alfiere dando scacco, poi dai matto.",
+      "tr": "b7'deki kale b8'deki fili ve g7 karesini koruyor. Fili şah çekerek al, sonra mat et.",
+      "pl": "Wieża b7 broni gońca b8 i pola g7. Zbij gońca z szachem, a potem daj mata.",
+      "id": "Benteng b7 menjaga gajah b8 dan petak g7. Makan gajah itu sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the b7 rook defends, with check.",
+       "fr": "Prends ce que défend la tour b7, avec échec.",
+       "es": "Captura lo que defiende la torre b7, dando jaque.",
+       "pt": "Capture o que a torre b7 defende, dando xeque.",
+       "de": "Schlag mit Schach, was der Turm b7 deckt.",
+       "ru": "Возьми с шахом то, что защищает ладья b7.",
+       "it": "Cattura ciò che difende la torre b7, dando scacco.",
+       "tr": "b7 kalesinin koruduğu şeyi şah çekerek al.",
+       "pl": "Zbij z szachem to, czego broni wieża b7.",
+       "id": "Makan yang dijaga benteng b7, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The rook had to take back on b8: it no longer guarded g7, and your queen mates there.",
+      "fr": "La tour a dû reprendre en b8 : elle ne gardait plus g7, et ta dame y fait mat.",
+      "es": "La torre tuvo que recapturar en b8: ya no guardaba g7, y tu dama da mate allí.",
+      "pt": "A torre teve de recapturar em b8: ela não guardava mais g7, e sua dama dá mate ali.",
+      "de": "Der Turm musste auf b8 zurückschlagen: Er deckte g7 nicht mehr, und deine Dame setzt dort matt.",
+      "ru": "Ладье пришлось взять обратно на b8: она больше не охраняла g7, и там твой ферзь ставит мат.",
+      "it": "La torre ha dovuto ricatturare in b8: non controllava più g7, e la tua donna dà matto lì.",
+      "tr": "Kale b8 karesinde geri almak zorunda kaldı: artık g7 karesini korumuyordu ve vezirin orada mat ediyor.",
+      "pl": "Wieża musiała odbić na b8: przestała pilnować g7, a twój hetman daje tam mata.",
+      "id": "Benteng harus memakan balik di b8: ia tidak lagi menjaga g7, dan menterimu memberi skakmat di sana."
+     }
+    },
+    {
+     "fen": "k5bR/p5r1/8/2N1p3/8/8/PQ6/K7 w - - 0 1",
+     "sol": [
+      "h8g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "g7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the g7 rook defends the g8 bishop and the b7 square. Take the bishop with check, then mate.",
+      "fr": "Même idée de l'autre côté : la tour g7 défend le fou g8 et la case b7. Prends le fou avec échec, puis fais mat.",
+      "es": "La misma idea en el otro lado: la torre g7 defiende al alfil g8 y la casilla b7. Captura el alfil dando jaque y luego da mate.",
+      "pt": "A mesma ideia do outro lado: a torre g7 defende o bispo g8 e a casa b7. Capture o bispo dando xeque e depois dê mate.",
+      "de": "Dieselbe Idee auf der anderen Seite: Der Turm g7 deckt den Läufer g8 und das Feld b7. Schlag den Läufer mit Schach und setze dann matt.",
+      "ru": "Та же идея с другой стороны: ладья g7 защищает слона g8 и поле b7. Возьми слона с шахом, а затем поставь мат.",
+      "it": "Stessa idea dall'altra parte: la torre g7 difende l'alfiere g8 e la casa b7. Cattura l'alfiere dando scacco, poi dai matto.",
+      "tr": "Aynı fikir öbür tarafta: g7'deki kale g8'deki fili ve b7 karesini koruyor. Fili şah çekerek al, sonra mat et.",
+      "pl": "Ten sam pomysł po drugiej stronie: wieża g7 broni gońca g8 i pola b7. Zbij gońca z szachem, a potem daj mata.",
+      "id": "Ide yang sama di sisi lain: benteng g7 menjaga gajah g8 dan petak b7. Makan gajah itu sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the g7 rook defends, with check.",
+       "fr": "Prends ce que défend la tour g7, avec échec.",
+       "es": "Captura lo que defiende la torre g7, dando jaque.",
+       "pt": "Capture o que a torre g7 defende, dando xeque.",
+       "de": "Schlag mit Schach, was der Turm g7 deckt.",
+       "ru": "Возьми с шахом то, что защищает ладья g7.",
+       "it": "Cattura ciò che difende la torre g7, dando scacco.",
+       "tr": "g7 kalesinin koruduğu şeyi şah çekerek al.",
+       "pl": "Zbij z szachem to, czego broni wieża g7.",
+       "id": "Makan yang dijaga benteng g7, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The rook had to take back on g8: it no longer guarded b7, and your queen mates there.",
+      "fr": "La tour a dû reprendre en g8 : elle ne gardait plus b7, et ta dame y fait mat.",
+      "es": "La torre tuvo que recapturar en g8: ya no guardaba b7, y tu dama da mate allí.",
+      "pt": "A torre teve de recapturar em g8: ela não guardava mais b7, e sua dama dá mate ali.",
+      "de": "Der Turm musste auf g8 zurückschlagen: Er deckte b7 nicht mehr, und deine Dame setzt dort matt.",
+      "ru": "Ладье пришлось взять обратно на g8: она больше не охраняла b7, и там твой ферзь ставит мат.",
+      "it": "La torre ha dovuto ricatturare in g8: non controllava più b7, e la tua donna dà matto lì.",
+      "tr": "Kale g8 karesinde geri almak zorunda kaldı: artık b7 karesini korumuyordu ve vezirin orada mat ediyor.",
+      "pl": "Wieża musiała odbić na g8: przestała pilnować b7, a twój hetman daje tam mata.",
+      "id": "Benteng harus memakan balik di g8: ia tidak lagi menjaga b7, dan menterimu memberi skakmat di sana."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The overloaded queen",
+    "fr": "La dame surchargée",
+    "es": "La dama sobrecargada",
+    "pt": "A dama sobrecarregada",
+    "de": "Die überlastete Dame",
+    "ru": "Перегруженный ферзь",
+    "it": "La donna sovraccarica",
+    "tr": "Aşırı yüklenen vezir",
+    "pl": "Przeciążony hetman",
+    "id": "Menteri yang terbebani"
+   },
+   "intro": {
+    "en": "Even the queen cannot be everywhere. When she guards two things, take one with check: she must take back, and the other falls.",
+    "fr": "Même la dame ne peut pas être partout. Quand elle garde deux choses, prends l'une avec échec : elle doit reprendre, et l'autre tombe.",
+    "es": "Ni siquiera la dama puede estar en todas partes. Cuando guarda dos cosas, captura una dando jaque: tiene que recapturar, y la otra cae.",
+    "pt": "Nem a dama pode estar em todo lugar. Quando ela guarda duas coisas, capture uma dando xeque: ela precisa recapturar, e a outra cai.",
+    "de": "Selbst die Dame kann nicht überall sein. Deckt sie zwei Dinge, schlag eines mit Schach: Sie muss zurückschlagen, und das andere fällt.",
+    "ru": "Даже ферзь не может быть везде. Когда он охраняет две вещи, возьми одну с шахом: ему придётся взять обратно, и другая падёт.",
+    "it": "Nemmeno la donna può essere ovunque. Quando controlla due cose, catturane una dando scacco: deve ricatturare, e l'altra cade.",
+    "tr": "Vezir bile her yerde olamaz. İki şeyi koruyorsa birini şah çekerek al: geri almak zorunda kalır ve öteki düşer.",
+    "pl": "Nawet hetman nie może być wszędzie. Gdy pilnuje dwóch rzeczy, zbij jedną z szachem: musi odbić, a druga pada.",
+    "id": "Bahkan menteri tidak bisa ada di mana-mana. Saat ia menjaga dua hal, makan salah satunya sambil memberi skak: ia harus memakan balik, dan yang lain jatuh."
+   },
+   "exos": [
+    {
+     "fen": "1r5k/q6p/8/5N2/8/8/5PQP/1R5K w - - 0 1",
+     "sol": [
+      "b1b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The black queen defends the b8 rook and the g7 square. Take the rook with check, then mate.",
+      "fr": "La dame noire défend la tour b8 et la case g7. Prends la tour avec échec, puis fais mat.",
+      "es": "La dama negra defiende la torre b8 y la casilla g7. Captura la torre dando jaque y luego da mate.",
+      "pt": "A dama preta defende a torre b8 e a casa g7. Capture a torre dando xeque e depois dê mate.",
+      "de": "Die schwarze Dame deckt den Turm b8 und das Feld g7. Schlag den Turm mit Schach und setze dann matt.",
+      "ru": "Чёрный ферзь защищает ладью b8 и поле g7. Возьми ладью с шахом, а затем поставь мат.",
+      "it": "La donna nera difende la torre b8 e la casa g7. Cattura la torre dando scacco, poi dai matto.",
+      "tr": "Siyah vezir b8'deki kaleyi ve g7 karesini koruyor. Kaleyi şah çekerek al, sonra mat et.",
+      "pl": "Czarny hetman broni wieży b8 i pola g7. Zbij wieżę z szachem, a potem daj mata.",
+      "id": "Menteri hitam menjaga benteng b8 dan petak g7. Makan benteng itu sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the black queen defends, with check.",
+       "fr": "Prends ce que défend la dame noire, avec échec.",
+       "es": "Captura lo que defiende la dama negra, dando jaque.",
+       "pt": "Capture o que a dama preta defende, dando xeque.",
+       "de": "Schlag mit Schach, was die schwarze Dame deckt.",
+       "ru": "Возьми с шахом то, что защищает чёрный ферзь.",
+       "it": "Cattura ciò che difende la donna nera, dando scacco.",
+       "tr": "Siyah vezirin koruduğu şeyi şah çekerek al.",
+       "pl": "Zbij z szachem to, czego broni czarny hetman.",
+       "id": "Makan yang dijaga menteri hitam, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The queen had to take back on b8: she no longer guarded g7, and your queen mates there, protected by your knight.",
+      "fr": "La dame a dû reprendre en b8 : elle ne gardait plus g7, et ta dame y fait mat, protégée par ton cavalier.",
+      "es": "La dama tuvo que recapturar en b8: ya no guardaba g7, y tu dama da mate allí, protegida por tu caballo.",
+      "pt": "A dama teve de recapturar em b8: ela não guardava mais g7, e sua dama dá mate ali, protegida pelo seu cavalo.",
+      "de": "Die Dame musste auf b8 zurückschlagen: Sie deckte g7 nicht mehr, und deine Dame setzt dort matt, gedeckt von deinem Springer.",
+      "ru": "Ферзю пришлось взять обратно на b8: он больше не охранял g7, и там твой ферзь ставит мат под защитой коня.",
+      "it": "La donna ha dovuto ricatturare in b8: non controllava più g7, e la tua donna dà matto lì, protetta dal tuo cavallo.",
+      "tr": "Vezir b8 karesinde geri almak zorunda kaldı: artık g7 karesini korumuyordu ve vezirin, atının korumasında orada mat ediyor.",
+      "pl": "Hetman musiał odbić na b8: przestał pilnować g7, a twój hetman daje tam mata, broniony przez skoczka.",
+      "id": "Menteri harus memakan balik di b8: ia tidak lagi menjaga g7, dan menterimu memberi skakmat di sana, dilindungi kudamu."
+     }
+    },
+    {
+     "fen": "k5r1/p6q/8/2N5/8/8/PQP5/K5R1 w - - 0 1",
+     "sol": [
+      "g1g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the black queen defends the g8 rook and the b7 square. Take the rook with check, then mate.",
+      "fr": "Même idée de l'autre côté : la dame noire défend la tour g8 et la case b7. Prends la tour avec échec, puis fais mat.",
+      "es": "La misma idea en el otro lado: la dama negra defiende la torre g8 y la casilla b7. Captura la torre dando jaque y luego da mate.",
+      "pt": "A mesma ideia do outro lado: a dama preta defende a torre g8 e a casa b7. Capture a torre dando xeque e depois dê mate.",
+      "de": "Dieselbe Idee auf der anderen Seite: Die schwarze Dame deckt den Turm g8 und das Feld b7. Schlag den Turm mit Schach und setze dann matt.",
+      "ru": "Та же идея с другой стороны: чёрный ферзь защищает ладью g8 и поле b7. Возьми ладью с шахом, а затем поставь мат.",
+      "it": "Stessa idea dall'altra parte: la donna nera difende la torre g8 e la casa b7. Cattura la torre dando scacco, poi dai matto.",
+      "tr": "Aynı fikir öbür tarafta: siyah vezir g8'deki kaleyi ve b7 karesini koruyor. Kaleyi şah çekerek al, sonra mat et.",
+      "pl": "Ten sam pomysł po drugiej stronie: czarny hetman broni wieży g8 i pola b7. Zbij wieżę z szachem, a potem daj mata.",
+      "id": "Ide yang sama di sisi lain: menteri hitam menjaga benteng g8 dan petak b7. Makan benteng itu sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Take what the black queen defends, with check.",
+       "fr": "Prends ce que défend la dame noire, avec échec.",
+       "es": "Captura lo que defiende la dama negra, dando jaque.",
+       "pt": "Capture o que a dama preta defende, dando xeque.",
+       "de": "Schlag mit Schach, was die schwarze Dame deckt.",
+       "ru": "Возьми с шахом то, что защищает чёрный ферзь.",
+       "it": "Cattura ciò che difende la donna nera, dando scacco.",
+       "tr": "Siyah vezirin koruduğu şeyi şah çekerek al.",
+       "pl": "Zbij z szachem to, czego broni czarny hetman.",
+       "id": "Makan yang dijaga menteri hitam, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The queen had to take back on g8: she no longer guarded b7, and your queen mates there, protected by your knight.",
+      "fr": "La dame a dû reprendre en g8 : elle ne gardait plus b7, et ta dame y fait mat, protégée par ton cavalier.",
+      "es": "La dama tuvo que recapturar en g8: ya no guardaba b7, y tu dama da mate allí, protegida por tu caballo.",
+      "pt": "A dama teve de recapturar em g8: ela não guardava mais b7, e sua dama dá mate ali, protegida pelo seu cavalo.",
+      "de": "Die Dame musste auf g8 zurückschlagen: Sie deckte b7 nicht mehr, und deine Dame setzt dort matt, gedeckt von deinem Springer.",
+      "ru": "Ферзю пришлось взять обратно на g8: он больше не охранял b7, и там твой ферзь ставит мат под защитой коня.",
+      "it": "La donna ha dovuto ricatturare in g8: non controllava più b7, e la tua donna dà matto lì, protetta dal tuo cavallo.",
+      "tr": "Vezir g8 karesinde geri almak zorunda kaldı: artık b7 karesini korumuyordu ve vezirin, atının korumasında orada mat ediyor.",
+      "pl": "Hetman musiał odbić na g8: przestał pilnować b7, a twój hetman daje tam mata, broniony przez skoczka.",
+      "id": "Menteri harus memakan balik di g8: ia tidak lagi menjaga b7, dan menterimu memberi skakmat di sana, dilindungi kudamu."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "The overloaded king",
+    "fr": "Le roi surchargé",
+    "es": "El rey sobrecargado",
+    "pt": "O rei sobrecarregado",
+    "de": "Der überlastete König",
+    "ru": "Перегруженный король",
+    "it": "Il re sovraccarico",
+    "tr": "Aşırı yüklenen şah",
+    "pl": "Przeciążony król",
+    "id": "Raja yang terbebani"
+   },
+   "intro": {
+    "en": "The king can defend too, but it can only be in one place. If it alone protects two pieces, take one with check: it takes back, and the other falls.",
+    "fr": "Le roi peut défendre, lui aussi, mais il ne peut être qu'à un endroit. S'il protège seul deux pièces, prends l'une avec échec : il reprend, et l'autre tombe.",
+    "es": "El rey también puede defender, pero solo puede estar en un sitio. Si protege él solo dos piezas, captura una dando jaque: recaptura, y la otra cae.",
+    "pt": "O rei também pode defender, mas só pode estar num lugar. Se ele protege sozinho duas peças, capture uma dando xeque: ele recaptura, e a outra cai.",
+    "de": "Auch der König kann verteidigen, aber er kann nur an einem Ort sein. Deckt er allein zwei Figuren, schlag eine mit Schach: Er schlägt zurück, und die andere fällt.",
+    "ru": "Король тоже может защищать, но он может быть только в одном месте. Если он один защищает две фигуры, возьми одну с шахом: он возьмёт обратно, и другая падёт.",
+    "it": "Anche il re può difendere, ma può stare in un solo posto. Se protegge da solo due pezzi, catturane uno dando scacco: ricattura, e l'altro cade.",
+    "tr": "Şah da savunabilir ama yalnızca tek bir yerde olabilir. İki taşı tek başına koruyorsa birini şah çekerek al: geri alır ve öteki düşer.",
+    "pl": "Król też może bronić, ale może być tylko w jednym miejscu. Jeśli sam broni dwóch bierek, zbij jedną z szachem: odbije, a druga padnie.",
+    "id": "Raja juga bisa menjaga, tetapi ia hanya bisa berada di satu tempat. Kalau ia sendirian menjaga dua bidak, makan salah satunya sambil memberi skak: ia memakan balik, dan yang lain jatuh."
+   },
+   "exos": [
+    {
+     "fen": "8/pp3k2/4b1np/8/2B5/8/PP5P/6RK w - - 0 1",
+     "sol": [
+      "c4e6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "f7e6",
+      "g1g6"
+     ],
+     "consigne": {
+      "en": "The black king alone defends the e6 bishop and the g6 knight. Take the bishop with check, then keep going.",
+      "fr": "Le roi noir est seul à défendre le fou e6 et le cavalier g6. Prends le fou avec échec, puis continue.",
+      "es": "El rey negro es el único que defiende al alfil e6 y al caballo g6. Captura el alfil dando jaque y sigue.",
+      "pt": "O rei preto é o único que defende o bispo e6 e o cavalo g6. Capture o bispo dando xeque e continue.",
+      "de": "Der schwarze König deckt als Einziger den Läufer e6 und den Springer g6. Schlag den Läufer mit Schach und mach weiter.",
+      "ru": "Только чёрный король защищает слона e6 и коня g6. Возьми слона с шахом и продолжай.",
+      "it": "Il re nero è l'unico a difendere l'alfiere e6 e il cavallo g6. Cattura l'alfiere dando scacco e continua.",
+      "tr": "e6'daki fili ve g6'daki atı yalnızca siyah şah koruyor. Fili şah çekerek al ve devam et.",
+      "pl": "Tylko czarny król broni gońca e6 i skoczka g6. Zbij gońca z szachem i graj dalej.",
+      "id": "Hanya raja hitam yang menjaga gajah e6 dan kuda g6. Makan gajah itu sambil memberi skak, lalu lanjutkan."
+     },
+     "faux": {
+      "*": {
+       "en": "Take one of the two pieces the king defends, with check.",
+       "fr": "Prends une des deux pièces que défend le roi, avec échec.",
+       "es": "Captura una de las dos piezas que defiende el rey, dando jaque.",
+       "pt": "Capture uma das duas peças que o rei defende, dando xeque.",
+       "de": "Schlag mit Schach eine der beiden Figuren, die der König deckt.",
+       "ru": "Возьми с шахом одну из двух фигур, которые защищает король.",
+       "it": "Cattura uno dei due pezzi che difende il re, dando scacco.",
+       "tr": "Şahın koruduğu iki taştan birini şah çekerek al.",
+       "pl": "Zbij z szachem jedną z dwóch bierek, których broni król.",
+       "id": "Makan salah satu dari dua bidak yang dijaga raja, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The king took back on e6 and no longer defended the knight: your rook took it, with check.",
+      "fr": "Le roi a repris en e6 et ne défendait plus le cavalier : ta tour l'a pris, avec échec.",
+      "es": "El rey recapturó en e6 y ya no defendía al caballo: tu torre lo capturó, dando jaque.",
+      "pt": "O rei recapturou em e6 e não defendia mais o cavalo: sua torre o capturou, dando xeque.",
+      "de": "Der König hat auf e6 zurückgeschlagen und deckte den Springer nicht mehr: Dein Turm hat ihn mit Schach geschlagen.",
+      "ru": "Король взял обратно на e6 и больше не защищал коня: твоя ладья забрала его с шахом.",
+      "it": "Il re ha ricatturato in e6 e non difendeva più il cavallo: la tua torre l'ha catturato, dando scacco.",
+      "tr": "Şah e6 karesinde geri aldı ve artık atı korumuyordu: kalen onu şah çekerek aldı.",
+      "pl": "Król odbił na e6 i przestał bronić skoczka: twoja wieża go zbiła, dając szacha.",
+      "id": "Raja memakan balik di e6 dan tidak lagi menjaga kuda: bentengmu memakannya sambil memberi skak."
+     }
+    },
+    {
+     "fen": "8/2k3pp/pn1b4/8/5B2/8/P5PP/KR6 w - - 0 1",
+     "sol": [
+      "f4d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "c7d6",
+      "b1b6"
+     ],
+     "consigne": {
+      "en": "Same idea: the black king alone defends the d6 bishop and the b6 knight. Take the bishop with check, then keep going.",
+      "fr": "Même idée : le roi noir est seul à défendre le fou d6 et le cavalier b6. Prends le fou avec échec, puis continue.",
+      "es": "La misma idea: el rey negro es el único que defiende al alfil d6 y al caballo b6. Captura el alfil dando jaque y sigue.",
+      "pt": "A mesma ideia: o rei preto é o único que defende o bispo d6 e o cavalo b6. Capture o bispo dando xeque e continue.",
+      "de": "Dieselbe Idee: Der schwarze König deckt als Einziger den Läufer d6 und den Springer b6. Schlag den Läufer mit Schach und mach weiter.",
+      "ru": "Та же идея: только чёрный король защищает слона d6 и коня b6. Возьми слона с шахом и продолжай.",
+      "it": "Stessa idea: il re nero è l'unico a difendere l'alfiere d6 e il cavallo b6. Cattura l'alfiere dando scacco e continua.",
+      "tr": "Aynı fikir: d6'daki fili ve b6'daki atı yalnızca siyah şah koruyor. Fili şah çekerek al ve devam et.",
+      "pl": "Ten sam pomysł: tylko czarny król broni gońca d6 i skoczka b6. Zbij gońca z szachem i graj dalej.",
+      "id": "Ide yang sama: hanya raja hitam yang menjaga gajah d6 dan kuda b6. Makan gajah itu sambil memberi skak, lalu lanjutkan."
+     },
+     "faux": {
+      "*": {
+       "en": "Take one of the two pieces the king defends, with check.",
+       "fr": "Prends une des deux pièces que défend le roi, avec échec.",
+       "es": "Captura una de las dos piezas que defiende el rey, dando jaque.",
+       "pt": "Capture uma das duas peças que o rei defende, dando xeque.",
+       "de": "Schlag mit Schach eine der beiden Figuren, die der König deckt.",
+       "ru": "Возьми с шахом одну из двух фигур, которые защищает король.",
+       "it": "Cattura uno dei due pezzi che difende il re, dando scacco.",
+       "tr": "Şahın koruduğu iki taştan birini şah çekerek al.",
+       "pl": "Zbij z szachem jedną z dwóch bierek, których broni król.",
+       "id": "Makan salah satu dari dua bidak yang dijaga raja, sambil memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The king took back on d6 and no longer defended the knight: your rook took it, with check.",
+      "fr": "Le roi a repris en d6 et ne défendait plus le cavalier : ta tour l'a pris, avec échec.",
+      "es": "El rey recapturó en d6 y ya no defendía al caballo: tu torre lo capturó, dando jaque.",
+      "pt": "O rei recapturou em d6 e não defendia mais o cavalo: sua torre o capturou, dando xeque.",
+      "de": "Der König hat auf d6 zurückgeschlagen und deckte den Springer nicht mehr: Dein Turm hat ihn mit Schach geschlagen.",
+      "ru": "Король взял обратно на d6 и больше не защищал коня: твоя ладья забрала его с шахом.",
+      "it": "Il re ha ricatturato in d6 e non difendeva più il cavallo: la tua torre l'ha catturato, dando scacco.",
+      "tr": "Şah d6 karesinde geri aldı ve artık atı korumuyordu: kalen onu şah çekerek aldı.",
+      "pl": "Król odbił na d6 i przestał bronić skoczka: twoja wieża go zbiła, dając szacha.",
+      "id": "Raja memakan balik di d6 dan tidak lagi menjaga kuda: bentengmu memakannya sambil memberi skak."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Removing a protected defender",
+    "fr": "Éliminer le défenseur protégé",
+    "es": "Eliminar al defensor protegido",
+    "pt": "Eliminar o defensor protegido",
+    "de": "Den gedeckten Verteidiger beseitigen",
+    "ru": "Убрать защищённого защитника",
+    "it": "Eliminare il difensore protetto",
+    "tr": "Korunan savunucuyu ortadan kaldırmak",
+    "pl": "Usunąć bronionego obrońcę",
+    "id": "Menyingkirkan pembela yang dilindungi"
+   },
+   "intro": {
+    "en": "In chapter 6, the defender stood alone and could be taken in one move. Here it is protected: trade it off first, then take what it guarded.",
+    "fr": "Au chapitre 6, le défenseur était seul et se prenait en un coup. Ici, il est protégé : échange-le d'abord, puis prends ce qu'il gardait.",
+    "es": "En el capítulo 6, el defensor estaba solo y se capturaba en una jugada. Aquí está protegido: cámbialo primero y luego captura lo que guardaba.",
+    "pt": "No capítulo 6, o defensor estava sozinho e era capturado em um lance. Aqui ele está protegido: troque-o primeiro e depois capture o que ele guardava.",
+    "de": "In Kapitel 6 stand der Verteidiger allein und ließ sich in einem Zug schlagen. Hier ist er gedeckt: Tausch ihn zuerst, dann schlag, was er gedeckt hat.",
+    "ru": "В главе 6 защитник был один, и его можно было взять за один ход. Здесь он защищён: сначала разменяй его, а потом возьми то, что он охранял.",
+    "it": "Nel capitolo 6 il difensore era solo e si catturava in una mossa. Qui è protetto: cambialo prima, poi cattura ciò che controllava.",
+    "tr": "6. bölümde savunucu yalnızdı ve tek hamlede alınıyordu. Burada korunuyor: önce onu değiş, sonra koruduğu şeyi al.",
+    "pl": "W rozdziale 6 obrońca stał sam i dało się go zbić jednym ruchem. Tutaj jest broniony: najpierw go wymień, a potem zbij to, czego pilnował.",
+    "id": "Di bab 6, pembela berdiri sendirian dan bisa dimakan dalam satu langkah. Di sini ia dilindungi: tukar dulu pembela itu, lalu makan yang dijaganya."
+   },
+   "exos": [
+    {
+     "fen": "8/p4pkp/5np1/3r2B1/8/3Q4/P4PPP/6K1 w - - 0 1",
+     "sol": [
+      "g5f6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "g7f6",
+      "d3d5"
+     ],
+     "consigne": {
+      "en": "The f6 knight alone defends the d5 rook, and the king protects it. Trade it off, then take the rook.",
+      "fr": "Le cavalier f6 est seul à défendre la tour d5, et le roi le protège. Échange-le, puis prends la tour.",
+      "es": "El caballo f6 es el único que defiende la torre d5, y el rey lo protege. Cámbialo y luego captura la torre.",
+      "pt": "O cavalo f6 é o único que defende a torre d5, e o rei o protege. Troque-o e depois capture a torre.",
+      "de": "Der Springer f6 deckt als Einziger den Turm d5, und der König deckt ihn. Tausch ihn, dann schlag den Turm.",
+      "ru": "Только конь f6 защищает ладью d5, а коня защищает король. Разменяй коня, а потом возьми ладью.",
+      "it": "Il cavallo f6 è l'unico a difendere la torre d5, e il re lo protegge. Cambialo, poi cattura la torre.",
+      "tr": "d5'teki kaleyi yalnızca f6'daki at koruyor, atı da şah koruyor. Atı değiş, sonra kaleyi al.",
+      "pl": "Tylko skoczek f6 broni wieży d5, a skoczka chroni król. Wymień go, a potem zbij wieżę.",
+      "id": "Hanya kuda f6 yang menjaga benteng d5, dan raja melindungi kuda itu. Tukar kudanya, lalu makan bentengnya."
+     },
+     "faux": {
+      "*": {
+       "en": "First trade off the defender of the d5 rook.",
+       "fr": "Échange d'abord le défenseur de la tour d5.",
+       "es": "Cambia primero al defensor de la torre d5.",
+       "pt": "Troque primeiro o defensor da torre d5.",
+       "de": "Tausch zuerst den Verteidiger des Turms d5.",
+       "ru": "Сначала разменяй защитника ладьи d5.",
+       "it": "Cambia prima il difensore della torre d5.",
+       "tr": "Önce d5 kalesinin savunucusunu değiş.",
+       "pl": "Najpierw wymień obrońcę wieży d5.",
+       "id": "Tukar dulu pembela benteng d5."
+      }
+     },
+     "apres": {
+      "en": "Your bishop took the knight with check, the king took back, and the d5 rook was no longer defended.",
+      "fr": "Ton fou a pris le cavalier avec échec, le roi a repris, et la tour d5 n'était plus défendue.",
+      "es": "Tu alfil capturó al caballo dando jaque, el rey recapturó, y la torre d5 quedó sin defensa.",
+      "pt": "Seu bispo capturou o cavalo dando xeque, o rei recapturou, e a torre d5 ficou sem defesa.",
+      "de": "Dein Läufer hat den Springer mit Schach geschlagen, der König hat zurückgeschlagen, und der Turm d5 war nicht mehr gedeckt.",
+      "ru": "Твой слон взял коня с шахом, король взял обратно, и ладья d5 осталась без защиты.",
+      "it": "Il tuo alfiere ha catturato il cavallo dando scacco, il re ha ricatturato, e la torre d5 non era più difesa.",
+      "tr": "Filin atı şah çekerek aldı, şah geri aldı ve d5 kalesi korumasız kaldı.",
+      "pl": "Twój goniec zbił skoczka z szachem, król odbił, a wieża d5 została bez obrony.",
+      "id": "Gajahmu memakan kuda sambil memberi skak, raja memakan balik, dan benteng d5 tidak lagi dijaga."
+     }
+    },
+    {
+     "fen": "8/pkp4p/1pn5/1B2r3/8/4Q3/PPP4P/1K6 w - - 0 1",
+     "sol": [
+      "b5c6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "b7c6",
+      "e3e5"
+     ],
+     "consigne": {
+      "en": "Same idea: the c6 knight, protected by the king, alone defends the e5 rook. Trade it off, then take the rook.",
+      "fr": "Même idée : le cavalier c6, protégé par le roi, est seul à défendre la tour e5. Échange-le, puis prends la tour.",
+      "es": "La misma idea: el caballo c6, protegido por el rey, es el único que defiende la torre e5. Cámbialo y luego captura la torre.",
+      "pt": "A mesma ideia: o cavalo c6, protegido pelo rei, é o único que defende a torre e5. Troque-o e depois capture a torre.",
+      "de": "Dieselbe Idee: Der Springer c6, gedeckt vom König, deckt als Einziger den Turm e5. Tausch ihn, dann schlag den Turm.",
+      "ru": "Та же идея: только конь c6, которого защищает король, защищает ладью e5. Разменяй коня, а потом возьми ладью.",
+      "it": "Stessa idea: il cavallo c6, protetto dal re, è l'unico a difendere la torre e5. Cambialo, poi cattura la torre.",
+      "tr": "Aynı fikir: şahın koruduğu c6'daki at, e5'teki kaleyi koruyan tek taş. Atı değiş, sonra kaleyi al.",
+      "pl": "Ten sam pomysł: skoczek c6, chroniony przez króla, jako jedyny broni wieży e5. Wymień go, a potem zbij wieżę.",
+      "id": "Ide yang sama: kuda c6, yang dilindungi raja, satu-satunya penjaga benteng e5. Tukar kudanya, lalu makan bentengnya."
+     },
+     "faux": {
+      "*": {
+       "en": "First trade off the defender of the e5 rook.",
+       "fr": "Échange d'abord le défenseur de la tour e5.",
+       "es": "Cambia primero al defensor de la torre e5.",
+       "pt": "Troque primeiro o defensor da torre e5.",
+       "de": "Tausch zuerst den Verteidiger des Turms e5.",
+       "ru": "Сначала разменяй защитника ладьи e5.",
+       "it": "Cambia prima il difensore della torre e5.",
+       "tr": "Önce e5 kalesinin savunucusunu değiş.",
+       "pl": "Najpierw wymień obrońcę wieży e5.",
+       "id": "Tukar dulu pembela benteng e5."
+      }
+     },
+     "apres": {
+      "en": "Your bishop took the knight with check, the king took back, and the e5 rook was no longer defended.",
+      "fr": "Ton fou a pris le cavalier avec échec, le roi a repris, et la tour e5 n'était plus défendue.",
+      "es": "Tu alfil capturó al caballo dando jaque, el rey recapturó, y la torre e5 quedó sin defensa.",
+      "pt": "Seu bispo capturou o cavalo dando xeque, o rei recapturou, e a torre e5 ficou sem defesa.",
+      "de": "Dein Läufer hat den Springer mit Schach geschlagen, der König hat zurückgeschlagen, und der Turm e5 war nicht mehr gedeckt.",
+      "ru": "Твой слон взял коня с шахом, король взял обратно, и ладья e5 осталась без защиты.",
+      "it": "Il tuo alfiere ha catturato il cavallo dando scacco, il re ha ricatturato, e la torre e5 non era più difesa.",
+      "tr": "Filin atı şah çekerek aldı, şah geri aldı ve e5 kalesi korumasız kaldı.",
+      "pl": "Twój goniec zbił skoczka z szachem, król odbił, a wieża e5 została bez obrony.",
+      "id": "Gajahmu memakan kuda sambil memberi skak, raja memakan balik, dan benteng e5 tidak lagi dijaga."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a real game against a stronger computer",
+   "fr": "Le boss : une vraie partie contre l'ordinateur plus fort",
+   "es": "El jefe: una partida de verdad contra un ordenador más fuerte",
+   "pt": "O chefão: uma partida de verdade contra um computador mais forte",
+   "de": "Der Boss: eine echte Partie gegen einen stärkeren Computer",
+   "ru": "Босс: настоящая партия с компьютером посильнее",
+   "it": "Il boss: una vera partita contro un computer più forte",
+   "tr": "Boss: daha güçlü bilgisayara karşı gerçek bir oyun",
+   "pl": "Boss: prawdziwa partia z silniejszym komputerem",
+   "id": "Bos: permainan sungguhan melawan komputer yang lebih kuat"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2, on equal terms, from the start of the game. Look for enemy pieces that defend two things at once. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2, à égalité, depuis le début de la partie. Cherche les pièces adverses qui défendent deux choses à la fois. Pas de pendule, et tu peux reprendre un coup.",
+   "es": "Gana al ordenador en el nivel 2, en igualdad, desde el comienzo de la partida. Busca las piezas rivales que defienden dos cosas a la vez. Sin reloj, y puedes deshacer una jugada.",
+   "pt": "Vença o computador no nível 2, em igualdade, desde o início da partida. Procure as peças adversárias que defendem duas coisas ao mesmo tempo. Sem relógio, e você pode voltar um lance.",
+   "de": "Schlag den Computer auf Stufe 2, bei gleichem Material, von Beginn der Partie an. Such die gegnerischen Figuren, die zwei Dinge zugleich decken. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+   "ru": "Обыграй компьютер на уровне 2, при равных силах, с самого начала партии. Ищи фигуры соперника, которые защищают две вещи сразу. Без часов, и ход можно взять назад.",
+   "it": "Batti il computer al livello 2, ad armi pari, dall'inizio della partita. Cerca i pezzi avversari che difendono due cose insieme. Niente orologio, e puoi ritirare una mossa.",
+   "tr": "Bilgisayarı 2. seviyede, eşit güçlerle, oyunun en başından yen. Aynı anda iki şeyi koruyan rakip taşları ara. Saat yok ve hamleni geri alabilirsin.",
+   "pl": "Pokonaj komputer na poziomie 2, przy równym materiale, od początku partii. Szukaj bierek przeciwnika, które bronią dwóch rzeczy naraz. Bez zegara, a ruch można cofnąć.",
+   "id": "Kalahkan komputer di tingkat 2, dengan kekuatan seimbang, sejak awal permainan. Cari bidak lawan yang menjaga dua hal sekaligus. Tanpa jam, dan kamu boleh membatalkan langkah."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to spot an overloaded piece.",
+   "fr": "Boss battu. Tu sais repérer une pièce surchargée.",
+   "es": "Jefe derrotado. Sabes encontrar una pieza sobrecargada.",
+   "pt": "Chefão derrotado. Você sabe encontrar uma peça sobrecarregada.",
+   "de": "Boss besiegt. Du erkennst eine überlastete Figur.",
+   "ru": "Босс побеждён. Ты умеешь находить перегруженную фигуру.",
+   "it": "Boss battuto. Sai trovare un pezzo sovraccarico.",
+   "tr": "Boss yenildi. Aşırı yüklenen taşı bulmayı biliyorsun.",
+   "pl": "Boss pokonany. Umiesz znaleźć przeciążoną bierkę.",
+   "id": "Bos dikalahkan. Kamu tahu cara menemukan bidak yang terbebani."
+  }
+ }
+}

@@ -1785,5 +1785,11 @@ module.exports = {
 "The coach's word":"Antrenörün sözü",
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"En sık geri gelen: {pattern}, {total} hatandan {n} tanesi.",
 "Look at the lesson before redoing them.":"Tekrar çözmeden önce derse göz at.",
-"Next medal: {n} of {total}":"Sonraki madalya: {n}/{total}"
+"Next medal: {n} of {total}":"Sonraki madalya: {n}/{total}",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"{n}. kısım",
+"All chapters finished":"Tüm bölümler bitti",
+"Lessons done, bosses beaten":"Dersler bitti, boss'lar yenildi",
+"Lessons done":"Dersler bitti",
+"Review →":"Gözden geçir →"
 };

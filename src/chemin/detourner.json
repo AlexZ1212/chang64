@@ -1,0 +1,719 @@
+{
+ "id": "detourner",
+ "theme": "Deflection",
+ "titre": {
+  "en": "Deflection",
+  "fr": "Détourner",
+  "es": "Desviar",
+  "pt": "Desviar",
+  "de": "Ablenken",
+  "ru": "Отвлечение",
+  "it": "Deviare",
+  "tr": "Saptırma",
+  "pl": "Odciąganie",
+  "id": "Membelokkan"
+ },
+ "desc": {
+  "en": "Force the defending piece to leave its square: what it guarded falls.",
+  "fr": "Force la pièce qui défend à quitter sa case : ce qu'elle gardait tombe.",
+  "es": "Obliga a la pieza que defiende a dejar su casilla: lo que guardaba cae.",
+  "pt": "Obrigue a peça que defende a sair da sua casa: o que ela guardava cai.",
+  "de": "Zwinge die verteidigende Figur, ihr Feld zu verlassen: Was sie deckte, fällt.",
+  "ru": "Заставь защищающую фигуру уйти со своего поля: то, что она охраняла, падёт.",
+  "it": "Costringi il pezzo che difende a lasciare la sua casa: ciò che controllava cade.",
+  "tr": "Savunan taşı karesinden çıkmaya zorla: koruduğu şey düşer.",
+  "pl": "Zmuś bierkę, która broni, do opuszczenia pola: to, czego pilnowała, pada.",
+  "id": "Paksa bidak yang menjaga untuk meninggalkan petaknya: yang dijaganya akan jatuh."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "Deflecting with a check",
+    "fr": "Détourner par un échec",
+    "es": "Desviar con un jaque",
+    "pt": "Desviar com um xeque",
+    "de": "Ablenken mit Schach",
+    "ru": "Отвлечение шахом",
+    "it": "Deviare con uno scacco",
+    "tr": "Şahla saptırmak",
+    "pl": "Odciągnięcie szachem",
+    "id": "Membelokkan dengan skak"
+   },
+   "intro": {
+    "en": "A piece defends an important square. Give a check that only this piece can block: to protect its king, it leaves its post, and the square it guarded is free.",
+    "fr": "Une pièce défend une case importante. Donne un échec que seule elle peut parer : pour protéger son roi, elle quitte sa place, et la case qu'elle gardait est libre.",
+    "es": "Una pieza defiende una casilla importante. Da un jaque que solo ella pueda parar: para proteger a su rey deja su sitio, y la casilla que guardaba queda libre.",
+    "pt": "Uma peça defende uma casa importante. Dê um xeque de que só ela possa defender: para proteger o rei, ela sai do lugar, e a casa que guardava fica livre.",
+    "de": "Eine Figur deckt ein wichtiges Feld. Gib ein Schach, das nur sie abwehren kann: Um ihren König zu schützen, verlässt sie ihren Platz, und das Feld, das sie deckte, ist frei.",
+    "ru": "Фигура защищает важное поле. Объяви шах, от которого может закрыть только она: защищая короля, она уходит, и поле, которое она охраняла, освобождается.",
+    "it": "Un pezzo difende una casa importante. Dai uno scacco che solo lui possa parare: per proteggere il re lascia il suo posto, e la casa che controllava resta libera.",
+    "tr": "Bir taş önemli bir kareyi koruyor. Yalnızca onun karşılayabileceği bir şah çek: şahını korumak için yerini bırakır ve koruduğu kare boşalır.",
+    "pl": "Bierka broni ważnego pola. Daj szacha, przed którym tylko ona może zasłonić: żeby chronić króla, opuszcza swoje miejsce, a pole, którego pilnowała, zostaje wolne.",
+    "id": "Sebuah bidak menjaga petak penting. Beri skak yang hanya bisa ditangkis olehnya: untuk melindungi raja, ia meninggalkan tempatnya, dan petak yang dijaganya jadi kosong."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp3rpp/8/q4N2/8/2Q5/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e1e8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f7f8",
+      "c3g7"
+     ],
+     "consigne": {
+      "en": "The black rook on f7 guards g7, the square where your queen wants to mate. Give a check that forces it off the seventh rank, then mate.",
+      "fr": "La tour noire f7 protège g7, la case où ta dame veut faire mat. Donne un échec qui l'oblige à quitter la septième rangée, puis fais mat.",
+      "es": "La torre negra f7 protege g7, la casilla donde tu dama quiere dar mate. Da un jaque que la obligue a dejar la séptima fila y luego da mate.",
+      "pt": "A torre preta f7 protege g7, a casa onde sua dama quer dar mate. Dê um xeque que a obrigue a sair da sétima fileira e depois dê mate.",
+      "de": "Der schwarze Turm f7 deckt g7, das Feld, auf dem deine Dame mattsetzen will. Gib ein Schach, das ihn zwingt, die siebte Reihe zu verlassen, und setze dann matt.",
+      "ru": "Чёрная ладья f7 защищает g7, поле, где твой ферзь хочет поставить мат. Объяви шах, который заставит её уйти с седьмой горизонтали, а затем поставь мат.",
+      "it": "La torre nera f7 protegge g7, la casa dove la tua donna vuole dare matto. Dai uno scacco che la costringa a lasciare la settima traversa, poi dai matto.",
+      "tr": "f7'deki siyah kale, vezirinin mat etmek istediği g7 karesini koruyor. Onu yedinci sırayı bırakmaya zorlayan bir şah çek, sonra mat et.",
+      "pl": "Czarna wieża f7 broni g7, pola, na którym twój hetman chce dać mata. Daj szacha, który zmusi ją do opuszczenia siódmej linii, a potem daj mata.",
+      "id": "Benteng hitam f7 menjaga g7, petak tempat menterimu ingin memberi skakmat. Beri skak yang memaksanya meninggalkan baris ketujuh, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the f7 rook can block.",
+       "fr": "Cherche un échec que seule la tour f7 peut parer.",
+       "es": "Busca un jaque que solo la torre f7 pueda parar.",
+       "pt": "Procure um xeque de que só a torre f7 possa defender.",
+       "de": "Such ein Schach, das nur der Turm f7 abwehren kann.",
+       "ru": "Найди шах, от которого может закрыть только ладья f7.",
+       "it": "Cerca uno scacco che solo la torre f7 possa parare.",
+       "tr": "Yalnızca f7 kalesinin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może zasłonić tylko wieża f7.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh benteng f7."
+      }
+     },
+     "apres": {
+      "en": "To block the check, the rook had to leave the seventh rank: mate came right after.",
+      "fr": "Pour parer l'échec, la tour a dû quitter la septième rangée : le mat est venu juste après.",
+      "es": "Para parar el jaque, la torre tuvo que dejar la séptima fila: el mate llegó justo después.",
+      "pt": "Para se defender do xeque, a torre teve de sair da sétima fileira: o mate veio logo em seguida.",
+      "de": "Um das Schach abzuwehren, musste der Turm die siebte Reihe verlassen: Das Matt kam gleich danach.",
+      "ru": "Чтобы закрыться от шаха, ладье пришлось уйти с седьмой горизонтали: мат последовал сразу.",
+      "it": "Per parare lo scacco, la torre ha dovuto lasciare la settima traversa: il matto è arrivato subito dopo.",
+      "tr": "Şahı kesmek için kale yedinci sırayı bırakmak zorunda kaldı: mat hemen ardından geldi.",
+      "pl": "Żeby zasłonić się przed szachem, wieża musiała opuścić siódmą linię: mat przyszedł zaraz potem.",
+      "id": "Untuk menangkis skak, benteng harus meninggalkan baris ketujuh: skakmat datang tepat sesudahnya."
+     }
+    },
+    {
+     "fen": "k7/ppr3pp/8/2N4q/8/5Q2/PPP5/1K1R4 w - - 0 1",
+     "sol": [
+      "d1d8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "c7c8",
+      "f3b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the c7 rook guards b7. Force it off the seventh rank, then mate.",
+      "fr": "Même idée de l'autre côté : la tour c7 protège b7. Oblige-la à quitter la septième rangée, puis fais mat.",
+      "es": "La misma idea en el otro lado: la torre c7 protege b7. Oblígala a dejar la séptima fila y luego da mate.",
+      "pt": "A mesma ideia do outro lado: a torre c7 protege b7. Obrigue-a a sair da sétima fileira e depois dê mate.",
+      "de": "Dieselbe Idee auf der anderen Seite: Der Turm c7 deckt b7. Zwing ihn, die siebte Reihe zu verlassen, und setze dann matt.",
+      "ru": "Та же идея с другой стороны: ладья c7 защищает b7. Заставь её уйти с седьмой горизонтали, а затем поставь мат.",
+      "it": "Stessa idea dall'altra parte: la torre c7 protegge b7. Costringila a lasciare la settima traversa, poi dai matto.",
+      "tr": "Aynı fikir öbür tarafta: c7'deki kale b7'yi koruyor. Onu yedinci sırayı bırakmaya zorla, sonra mat et.",
+      "pl": "Ten sam pomysł po drugiej stronie: wieża c7 broni b7. Zmuś ją do opuszczenia siódmej linii, a potem daj mata.",
+      "id": "Ide yang sama di sisi lain: benteng c7 menjaga b7. Paksa ia meninggalkan baris ketujuh, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the c7 rook can block.",
+       "fr": "Cherche un échec que seule la tour c7 peut parer.",
+       "es": "Busca un jaque que solo la torre c7 pueda parar.",
+       "pt": "Procure um xeque de que só a torre c7 possa defender.",
+       "de": "Such ein Schach, das nur der Turm c7 abwehren kann.",
+       "ru": "Найди шах, от которого может закрыть только ладья c7.",
+       "it": "Cerca uno scacco che solo la torre c7 possa parare.",
+       "tr": "Yalnızca c7 kalesinin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może zasłonić tylko wieża c7.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh benteng c7."
+      }
+     },
+     "apres": {
+      "en": "To block the check, the rook had to leave the seventh rank: mate came right after.",
+      "fr": "Pour parer l'échec, la tour a dû quitter la septième rangée : le mat est venu juste après.",
+      "es": "Para parar el jaque, la torre tuvo que dejar la séptima fila: el mate llegó justo después.",
+      "pt": "Para se defender do xeque, a torre teve de sair da sétima fileira: o mate veio logo em seguida.",
+      "de": "Um das Schach abzuwehren, musste der Turm die siebte Reihe verlassen: Das Matt kam gleich danach.",
+      "ru": "Чтобы закрыться от шаха, ладье пришлось уйти с седьмой горизонтали: мат последовал сразу.",
+      "it": "Per parare lo scacco, la torre ha dovuto lasciare la settima traversa: il matto è arrivato subito dopo.",
+      "tr": "Şahı kesmek için kale yedinci sırayı bırakmak zorunda kaldı: mat hemen ardından geldi.",
+      "pl": "Żeby zasłonić się przed szachem, wieża musiała opuścić siódmą linię: mat przyszedł zaraz potem.",
+      "id": "Untuk menangkis skak, benteng harus meninggalkan baris ketujuh: skakmat datang tepat sesudahnya."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting with an offer",
+    "fr": "Détourner par une offrande",
+    "es": "Desviar con una ofrenda",
+    "pt": "Desviar com uma oferta",
+    "de": "Ablenken mit einem Opfer",
+    "ru": "Отвлечение жертвой",
+    "it": "Deviare con un'offerta",
+    "tr": "Taş vererek saptırmak",
+    "pl": "Odciągnięcie ofiarą",
+    "id": "Membelokkan dengan pengorbanan"
+   },
+   "intro": {
+    "en": "Sometimes you have to give a piece away. The defender must take it, otherwise things get worse: by taking it, it leaves the square it guarded.",
+    "fr": "Parfois, il faut donner une pièce. Le défenseur doit la prendre, sinon c'est pire pour lui : en la prenant, il quitte la case qu'il gardait.",
+    "es": "A veces hay que dar una pieza. El defensor tiene que capturarla, si no, le va peor: al capturarla, deja la casilla que guardaba.",
+    "pt": "Às vezes é preciso dar uma peça. O defensor tem de capturá-la, senão é pior para ele: ao capturá-la, ele sai da casa que guardava.",
+    "de": "Manchmal muss man eine Figur hergeben. Der Verteidiger muss sie schlagen, sonst wird es schlimmer für ihn: Beim Schlagen verlässt er das Feld, das er deckte.",
+    "ru": "Иногда нужно отдать фигуру. Защитник обязан её взять, иначе ему будет хуже: забирая её, он покидает поле, которое охранял.",
+    "it": "A volte bisogna dare un pezzo. Il difensore deve catturarlo, altrimenti è peggio per lui: catturandolo, lascia la casa che controllava.",
+    "tr": "Bazen bir taş vermek gerekir. Savunan taş onu almak zorundadır, yoksa daha kötüsü olur: onu alırken koruduğu kareyi bırakır.",
+    "pl": "Czasem trzeba oddać bierkę. Obrońca musi ją zbić, inaczej będzie gorzej: bijąc ją, opuszcza pole, którego pilnował.",
+    "id": "Kadang kamu harus memberikan satu bidak. Pembela harus memakannya, kalau tidak akan lebih buruk baginya: saat memakannya, ia meninggalkan petak yang dijaganya."
+   },
+   "exos": [
+    {
+     "fen": "6k1/pp3ppp/q4n2/6NQ/8/B7/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e1e8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "f6e8",
+      "h5h7"
+     ],
+     "consigne": {
+      "en": "The f6 knight defends h7, the square where your queen wants to mate. Offer it your rook with check, then mate.",
+      "fr": "Le cavalier f6 défend h7, la case où ta dame veut faire mat. Offre-lui ta tour avec échec, puis fais mat.",
+      "es": "El caballo f6 defiende h7, la casilla donde tu dama quiere dar mate. Ofrécele tu torre dando jaque y luego da mate.",
+      "pt": "O cavalo f6 defende h7, a casa onde sua dama quer dar mate. Ofereça a ele sua torre dando xeque e depois dê mate.",
+      "de": "Der Springer f6 deckt h7, das Feld, auf dem deine Dame mattsetzen will. Biete ihm deinen Turm mit Schach an und setze dann matt.",
+      "ru": "Конь f6 защищает h7, поле, где твой ферзь хочет поставить мат. Предложи ему ладью с шахом, а затем поставь мат.",
+      "it": "Il cavallo f6 difende h7, la casa dove la tua donna vuole dare matto. Offrigli la tua torre dando scacco, poi dai matto.",
+      "tr": "f6'daki at, vezirinin mat etmek istediği h7 karesini koruyor. Ona şah çekerek kaleni ver, sonra mat et.",
+      "pl": "Skoczek f6 broni h7, pola, na którym twój hetman chce dać mata. Podsuń mu wieżę z szachem, a potem daj mata.",
+      "id": "Kuda f6 menjaga h7, petak tempat menterimu ingin memberi skakmat. Tawarkan bentengmu kepadanya sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Offer a piece to the f6 knight, with check: it will have to take it.",
+       "fr": "Offre une pièce au cavalier f6, avec échec : il devra la prendre.",
+       "es": "Ofrece una pieza al caballo f6, dando jaque: tendrá que capturarla.",
+       "pt": "Ofereça uma peça ao cavalo f6, dando xeque: ele terá de capturá-la.",
+       "de": "Biete dem Springer f6 eine Figur mit Schach an: Er muss sie schlagen.",
+       "ru": "Предложи коню f6 фигуру с шахом: ему придётся её взять.",
+       "it": "Offri un pezzo al cavallo f6, dando scacco: dovrà catturarlo.",
+       "tr": "f6 atına şah çekerek bir taş ver: onu almak zorunda kalacak.",
+       "pl": "Podsuń skoczkowi f6 bierkę z szachem: będzie musiał ją zbić.",
+       "id": "Tawarkan satu bidak kepada kuda f6 sambil memberi skak: ia harus memakannya."
+      }
+     },
+     "apres": {
+      "en": "The knight took your rook: it no longer defended h7, and it is mate.",
+      "fr": "Le cavalier a pris ta tour : il ne défendait plus h7, et c'est mat.",
+      "es": "El caballo capturó tu torre: ya no defendía h7, y es mate.",
+      "pt": "O cavalo capturou sua torre: ele não defendia mais h7, e é mate.",
+      "de": "Der Springer hat deinen Turm geschlagen: Er deckte h7 nicht mehr, und es ist Matt.",
+      "ru": "Конь забрал твою ладью: он больше не защищал h7, и это мат.",
+      "it": "Il cavallo ha catturato la tua torre: non difendeva più h7, ed è matto.",
+      "tr": "At kaleni aldı: artık h7 karesini korumuyordu ve bu mat.",
+      "pl": "Skoczek zbił twoją wieżę: przestał bronić h7, i jest mat.",
+      "id": "Kuda memakan bentengmu: ia tidak lagi menjaga h7, dan ini skakmat."
+     }
+    },
+    {
+     "fen": "1k6/ppp3pp/2n4q/QN6/8/7B/PPP5/1K1R4 w - - 0 1",
+     "sol": [
+      "d1d8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "c6d8",
+      "a5a7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the c6 knight defends a7. Offer it your rook with check, then mate.",
+      "fr": "Même idée de l'autre côté : le cavalier c6 défend a7. Offre-lui ta tour avec échec, puis fais mat.",
+      "es": "La misma idea en el otro lado: el caballo c6 defiende a7. Ofrécele tu torre dando jaque y luego da mate.",
+      "pt": "A mesma ideia do outro lado: o cavalo c6 defende a7. Ofereça a ele sua torre dando xeque e depois dê mate.",
+      "de": "Dieselbe Idee auf der anderen Seite: Der Springer c6 deckt a7. Biete ihm deinen Turm mit Schach an und setze dann matt.",
+      "ru": "Та же идея с другой стороны: конь c6 защищает a7. Предложи ему ладью с шахом, а затем поставь мат.",
+      "it": "Stessa idea dall'altra parte: il cavallo c6 difende a7. Offrigli la tua torre dando scacco, poi dai matto.",
+      "tr": "Aynı fikir öbür tarafta: c6'daki at a7'yi koruyor. Ona şah çekerek kaleni ver, sonra mat et.",
+      "pl": "Ten sam pomysł po drugiej stronie: skoczek c6 broni a7. Podsuń mu wieżę z szachem, a potem daj mata.",
+      "id": "Ide yang sama di sisi lain: kuda c6 menjaga a7. Tawarkan bentengmu kepadanya sambil memberi skak, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Offer a piece to the c6 knight, with check: it will have to take it.",
+       "fr": "Offre une pièce au cavalier c6, avec échec : il devra la prendre.",
+       "es": "Ofrece una pieza al caballo c6, dando jaque: tendrá que capturarla.",
+       "pt": "Ofereça uma peça ao cavalo c6, dando xeque: ele terá de capturá-la.",
+       "de": "Biete dem Springer c6 eine Figur mit Schach an: Er muss sie schlagen.",
+       "ru": "Предложи коню c6 фигуру с шахом: ему придётся её взять.",
+       "it": "Offri un pezzo al cavallo c6, dando scacco: dovrà catturarlo.",
+       "tr": "c6 atına şah çekerek bir taş ver: onu almak zorunda kalacak.",
+       "pl": "Podsuń skoczkowi c6 bierkę z szachem: będzie musiał ją zbić.",
+       "id": "Tawarkan satu bidak kepada kuda c6 sambil memberi skak: ia harus memakannya."
+      }
+     },
+     "apres": {
+      "en": "The knight took your rook: it no longer defended a7, and it is mate.",
+      "fr": "Le cavalier a pris ta tour : il ne défendait plus a7, et c'est mat.",
+      "es": "El caballo capturó tu torre: ya no defendía a7, y es mate.",
+      "pt": "O cavalo capturou sua torre: ele não defendia mais a7, e é mate.",
+      "de": "Der Springer hat deinen Turm geschlagen: Er deckte a7 nicht mehr, und es ist Matt.",
+      "ru": "Конь забрал твою ладью: он больше не защищал a7, и это мат.",
+      "it": "Il cavallo ha catturato la tua torre: non difendeva più a7, ed è matto.",
+      "tr": "At kaleni aldı: artık a7 karesini korumuyordu ve bu mat.",
+      "pl": "Skoczek zbił twoją wieżę: przestał bronić a7, i jest mat.",
+      "id": "Kuda memakan bentengmu: ia tidak lagi menjaga a7, dan ini skakmat."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting the queen",
+    "fr": "Détourner la dame",
+    "es": "Desviar a la dama",
+    "pt": "Desviar a dama",
+    "de": "Die Dame ablenken",
+    "ru": "Отвлечение ферзя",
+    "it": "Deviare la donna",
+    "tr": "Veziri saptırmak",
+    "pl": "Odciągnięcie hetmana",
+    "id": "Membelokkan menteri"
+   },
+   "intro": {
+    "en": "The enemy queen is often the last defender. Give a check that only she can answer: she must leave her square, and what she guarded falls.",
+    "fr": "La dame adverse est souvent la dernière à défendre. Donne un échec qu'elle seule peut parer : elle doit quitter sa case, et ce qu'elle gardait tombe.",
+    "es": "La dama rival suele ser la última en defender. Da un jaque que solo ella pueda parar: tiene que dejar su casilla, y lo que guardaba cae.",
+    "pt": "A dama adversária muitas vezes é a última a defender. Dê um xeque de que só ela possa se defender: ela tem de sair da sua casa, e o que guardava cai.",
+    "de": "Die gegnerische Dame ist oft die letzte Verteidigerin. Gib ein Schach, das nur sie abwehren kann: Sie muss ihr Feld verlassen, und was sie deckte, fällt.",
+    "ru": "Ферзь соперника часто защищает последним. Объяви шах, от которого может защититься только он: ферзю придётся уйти, и то, что он охранял, падёт.",
+    "it": "La donna avversaria è spesso l'ultima a difendere. Dai uno scacco che solo lei possa parare: deve lasciare la sua casa, e ciò che controllava cade.",
+    "tr": "Rakibin veziri çoğu zaman son savunucudur. Yalnızca onun karşılayabileceği bir şah çek: karesini bırakmak zorunda kalır ve koruduğu şey düşer.",
+    "pl": "Hetman przeciwnika często broni jako ostatni. Daj szacha, przed którym tylko on może się obronić: musi opuścić swoje pole, a to, czego pilnował, pada.",
+    "id": "Menteri lawan sering menjadi pembela terakhir. Beri skak yang hanya bisa ditangkis olehnya: ia harus meninggalkan petaknya, dan yang dijaganya jatuh."
+   },
+   "exos": [
+    {
+     "fen": "7k/q6p/8/5N2/8/8/5PQP/1R5K w - - 0 1",
+     "sol": [
+      "b1b8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b8",
+      "g2g7"
+     ],
+     "consigne": {
+      "en": "The black queen guards g7, where your queen wants to mate. Give a check only she can answer, then mate.",
+      "fr": "La dame noire garde g7, où ta dame veut faire mat. Donne un échec que seule elle peut parer, puis fais mat.",
+      "es": "La dama negra guarda g7, donde tu dama quiere dar mate. Da un jaque que solo ella pueda parar y luego da mate.",
+      "pt": "A dama preta guarda g7, onde sua dama quer dar mate. Dê um xeque de que só ela possa se defender e depois dê mate.",
+      "de": "Die schwarze Dame deckt g7, wo deine Dame mattsetzen will. Gib ein Schach, das nur sie abwehren kann, und setze dann matt.",
+      "ru": "Чёрный ферзь охраняет g7, где твой ферзь хочет поставить мат. Объяви шах, от которого может защититься только он, а затем поставь мат.",
+      "it": "La donna nera controlla g7, dove la tua donna vuole dare matto. Dai uno scacco che solo lei possa parare, poi dai matto.",
+      "tr": "Siyah vezir, vezirinin mat etmek istediği g7'yi koruyor. Yalnızca onun karşılayabileceği bir şah çek, sonra mat et.",
+      "pl": "Czarny hetman pilnuje g7, gdzie twój hetman chce dać mata. Daj szacha, przed którym tylko on może się obronić, a potem daj mata.",
+      "id": "Menteri hitam menjaga g7, tempat menterimu ingin memberi skakmat. Beri skak yang hanya bisa ditangkis olehnya, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the black queen can answer.",
+       "fr": "Cherche un échec que seule la dame noire peut parer.",
+       "es": "Busca un jaque que solo la dama negra pueda parar.",
+       "pt": "Procure um xeque de que só a dama preta possa se defender.",
+       "de": "Such ein Schach, das nur die schwarze Dame abwehren kann.",
+       "ru": "Найди шах, от которого может защититься только чёрный ферзь.",
+       "it": "Cerca uno scacco che solo la donna nera possa parare.",
+       "tr": "Yalnızca siyah vezirin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może obronić tylko czarny hetman.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh menteri hitam."
+      }
+     },
+     "apres": {
+      "en": "The black queen took your rook: she no longer guarded g7. Your queen mates, protected by your knight.",
+      "fr": "La dame noire a pris ta tour : elle ne gardait plus g7. Ta dame fait mat, protégée par ton cavalier.",
+      "es": "La dama negra capturó tu torre: ya no guardaba g7. Tu dama da mate, protegida por tu caballo.",
+      "pt": "A dama preta capturou sua torre: ela não guardava mais g7. Sua dama dá mate, protegida pelo seu cavalo.",
+      "de": "Die schwarze Dame hat deinen Turm geschlagen: Sie deckte g7 nicht mehr. Deine Dame setzt matt, gedeckt von deinem Springer.",
+      "ru": "Чёрный ферзь забрал твою ладью: он больше не охранял g7. Твой ферзь ставит мат под защитой коня.",
+      "it": "La donna nera ha catturato la tua torre: non controllava più g7. La tua donna dà matto, protetta dal tuo cavallo.",
+      "tr": "Siyah vezir kaleni aldı: artık g7 karesini korumuyordu. Vezirin, atının korumasında mat ediyor.",
+      "pl": "Czarny hetman zbił twoją wieżę: przestał pilnować g7. Twój hetman daje mata, broniony przez skoczka.",
+      "id": "Menteri hitam memakan bentengmu: ia tidak lagi menjaga g7. Menterimu memberi skakmat, dilindungi kudamu."
+     }
+    },
+    {
+     "fen": "k7/p6q/8/2N5/8/8/PQP5/K5R1 w - - 0 1",
+     "sol": [
+      "g1g8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g8",
+      "b2b7"
+     ],
+     "consigne": {
+      "en": "Same idea on the other side: the black queen guards b7. Force her away, then mate.",
+      "fr": "Même idée de l'autre côté : la dame noire garde b7. Oblige-la à partir, puis fais mat.",
+      "es": "La misma idea en el otro lado: la dama negra guarda b7. Oblígala a irse y luego da mate.",
+      "pt": "A mesma ideia do outro lado: a dama preta guarda b7. Obrigue-a a sair e depois dê mate.",
+      "de": "Dieselbe Idee auf der anderen Seite: Die schwarze Dame deckt b7. Zwing sie weg und setze dann matt.",
+      "ru": "Та же идея с другой стороны: чёрный ферзь охраняет b7. Заставь его уйти, а затем поставь мат.",
+      "it": "Stessa idea dall'altra parte: la donna nera controlla b7. Costringila ad andarsene, poi dai matto.",
+      "tr": "Aynı fikir öbür tarafta: siyah vezir b7'yi koruyor. Onu oradan uzaklaştır, sonra mat et.",
+      "pl": "Ten sam pomysł po drugiej stronie: czarny hetman pilnuje b7. Zmuś go do odejścia, a potem daj mata.",
+      "id": "Ide yang sama di sisi lain: menteri hitam menjaga b7. Paksa ia pergi, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the black queen can answer.",
+       "fr": "Cherche un échec que seule la dame noire peut parer.",
+       "es": "Busca un jaque que solo la dama negra pueda parar.",
+       "pt": "Procure um xeque de que só a dama preta possa se defender.",
+       "de": "Such ein Schach, das nur die schwarze Dame abwehren kann.",
+       "ru": "Найди шах, от которого может защититься только чёрный ферзь.",
+       "it": "Cerca uno scacco che solo la donna nera possa parare.",
+       "tr": "Yalnızca siyah vezirin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może obronić tylko czarny hetman.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh menteri hitam."
+      }
+     },
+     "apres": {
+      "en": "The black queen took your rook: she no longer guarded b7. Your queen mates, protected by your knight.",
+      "fr": "La dame noire a pris ta tour : elle ne gardait plus b7. Ta dame fait mat, protégée par ton cavalier.",
+      "es": "La dama negra capturó tu torre: ya no guardaba b7. Tu dama da mate, protegida por tu caballo.",
+      "pt": "A dama preta capturou sua torre: ela não guardava mais b7. Sua dama dá mate, protegida pelo seu cavalo.",
+      "de": "Die schwarze Dame hat deinen Turm geschlagen: Sie deckte b7 nicht mehr. Deine Dame setzt matt, gedeckt von deinem Springer.",
+      "ru": "Чёрный ферзь забрал твою ладью: он больше не охранял b7. Твой ферзь ставит мат под защитой коня.",
+      "it": "La donna nera ha catturato la tua torre: non controllava più b7. La tua donna dà matto, protetta dal tuo cavallo.",
+      "tr": "Siyah vezir kaleni aldı: artık b7 karesini korumuyordu. Vezirin, atının korumasında mat ediyor.",
+      "pl": "Czarny hetman zbił twoją wieżę: przestał pilnować b7. Twój hetman daje mata, broniony przez skoczka.",
+      "id": "Menteri hitam memakan bentengmu: ia tidak lagi menjaga b7. Menterimu memberi skakmat, dilindungi kudamu."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting a pawn",
+    "fr": "Détourner un pion",
+    "es": "Desviar un peón",
+    "pt": "Desviar um peão",
+    "de": "Einen Bauern ablenken",
+    "ru": "Отвлечение пешки",
+    "it": "Deviare un pedone",
+    "tr": "Piyonu saptırmak",
+    "pl": "Odciągnięcie piona",
+    "id": "Membelokkan pion"
+   },
+   "intro": {
+    "en": "A pawn defends too. If you force it to capture, it leaves its file, and the file opens up for your pieces.",
+    "fr": "Un pion aussi défend. Si tu l'obliges à prendre, il quitte sa colonne, et la colonne s'ouvre pour tes pièces.",
+    "es": "Un peón también defiende. Si lo obligas a capturar, deja su columna, y la columna se abre para tus piezas.",
+    "pt": "Um peão também defende. Se você o obrigar a capturar, ele sai da coluna, e a coluna se abre para as suas peças.",
+    "de": "Auch ein Bauer verteidigt. Zwingst du ihn zum Schlagen, verlässt er seine Linie, und die Linie öffnet sich für deine Figuren.",
+    "ru": "Пешка тоже защищает. Если заставить её взять, она уходит со своей вертикали, и вертикаль открывается для твоих фигур.",
+    "it": "Anche un pedone difende. Se lo costringi a catturare, lascia la sua colonna, e la colonna si apre per i tuoi pezzi.",
+    "tr": "Piyon da savunur. Onu almaya zorlarsan sütununu bırakır ve o sütun taşlarına açılır.",
+    "pl": "Pion też broni. Jeśli zmusisz go do bicia, opuści swoją kolumnę, a kolumna otworzy się dla twoich bierek.",
+    "id": "Pion juga menjaga. Kalau kamu memaksanya memakan, ia meninggalkan kolomnya, dan kolom itu terbuka untuk bidak-bidakmu."
+   },
+   "exos": [
+    {
+     "fen": "6rk/pp4pp/8/8/5N2/3Q4/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "f4g6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "h7g6",
+      "d3h3"
+     ],
+     "consigne": {
+      "en": "The black king is boxed in, and the h7 pawn blocks the h-file. Find the check that forces this pawn to capture, then mate.",
+      "fr": "Le roi noir est enfermé, et le pion h7 bouche la colonne h. Trouve l'échec qui oblige ce pion à prendre, puis fais mat.",
+      "es": "El rey negro está encerrado, y el peón h7 tapa la columna h. Encuentra el jaque que obliga a ese peón a capturar y luego da mate.",
+      "pt": "O rei preto está preso, e o peão h7 bloqueia a coluna h. Encontre o xeque que obriga esse peão a capturar e depois dê mate.",
+      "de": "Der schwarze König ist eingesperrt, und der Bauer h7 versperrt die h-Linie. Finde das Schach, das diesen Bauern zum Schlagen zwingt, und setze dann matt.",
+      "ru": "Чёрный король заперт, а пешка h7 закрывает вертикаль h. Найди шах, который заставит эту пешку взять, а затем поставь мат.",
+      "it": "Il re nero è chiuso, e il pedone h7 blocca la colonna h. Trova lo scacco che costringe quel pedone a catturare, poi dai matto.",
+      "tr": "Siyah şah kapana kısılmış, h7 piyonu da h sütununu kapatıyor. Bu piyonu almaya zorlayan şahı bul, sonra mat et.",
+      "pl": "Czarny król jest zamknięty, a pion h7 zasłania kolumnę h. Znajdź szacha, który zmusi ten pion do bicia, a potem daj mata.",
+      "id": "Raja hitam terkurung, dan pion h7 menutup kolom h. Temukan skak yang memaksa pion itu memakan, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a knight check that only the h7 pawn can take.",
+       "fr": "Cherche un échec de cavalier que seul le pion h7 peut prendre.",
+       "es": "Busca un jaque de caballo que solo el peón h7 pueda capturar.",
+       "pt": "Procure um xeque de cavalo que só o peão h7 possa capturar.",
+       "de": "Such ein Springerschach, das nur der Bauer h7 schlagen kann.",
+       "ru": "Найди шах конём, который может снять только пешка h7.",
+       "it": "Cerca uno scacco di cavallo che solo il pedone h7 possa catturare.",
+       "tr": "Yalnızca h7 piyonunun alabileceği bir at şahı ara.",
+       "pl": "Szukaj szacha skoczkiem, którego może zbić tylko pion h7.",
+       "id": "Cari skak kuda yang hanya bisa dimakan oleh pion h7."
+      }
+     },
+     "apres": {
+      "en": "The pawn took your knight and left the h-file: your queen mates on it.",
+      "fr": "Le pion a pris ton cavalier et a quitté la colonne h : ta dame y fait mat.",
+      "es": "El peón capturó tu caballo y dejó la columna h: tu dama da mate por ella.",
+      "pt": "O peão capturou seu cavalo e saiu da coluna h: sua dama dá mate por ela.",
+      "de": "Der Bauer hat deinen Springer geschlagen und die h-Linie verlassen: Deine Dame setzt dort matt.",
+      "ru": "Пешка взяла твоего коня и ушла с вертикали h: по ней твой ферзь ставит мат.",
+      "it": "Il pedone ha catturato il tuo cavallo e ha lasciato la colonna h: la tua donna dà matto lì.",
+      "tr": "Piyon atını aldı ve h sütununu bıraktı: vezirin orada mat ediyor.",
+      "pl": "Pion zbił twojego skoczka i opuścił kolumnę h: twój hetman daje tam mata.",
+      "id": "Pion memakan kudamu dan meninggalkan kolom h: menterimu memberi skakmat di sana."
+     }
+    },
+    {
+     "fen": "kr6/pp6/8/8/2NQ4/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "c4b6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "a7b6",
+      "d4a1"
+     ],
+     "consigne": {
+      "en": "Same idea on the other edge: the a7 pawn blocks the a-file. Force it to capture, then mate.",
+      "fr": "Même idée sur l'autre bord : le pion a7 bouche la colonne a. Oblige-le à prendre, puis fais mat.",
+      "es": "La misma idea en el otro borde: el peón a7 tapa la columna a. Oblígalo a capturar y luego da mate.",
+      "pt": "A mesma ideia na outra borda: o peão a7 bloqueia a coluna a. Obrigue-o a capturar e depois dê mate.",
+      "de": "Dieselbe Idee am anderen Rand: Der Bauer a7 versperrt die a-Linie. Zwing ihn zum Schlagen und setze dann matt.",
+      "ru": "Та же идея на другом краю: пешка a7 закрывает вертикаль a. Заставь её взять, а затем поставь мат.",
+      "it": "Stessa idea sull'altro bordo: il pedone a7 blocca la colonna a. Costringilo a catturare, poi dai matto.",
+      "tr": "Aynı fikir öbür kenarda: a7 piyonu a sütununu kapatıyor. Onu almaya zorla, sonra mat et.",
+      "pl": "Ten sam pomysł na drugim skraju: pion a7 zasłania kolumnę a. Zmuś go do bicia, a potem daj mata.",
+      "id": "Ide yang sama di tepi lain: pion a7 menutup kolom a. Paksa ia memakan, lalu skakmat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a knight check that only the a7 pawn can take.",
+       "fr": "Cherche un échec de cavalier que seul le pion a7 peut prendre.",
+       "es": "Busca un jaque de caballo que solo el peón a7 pueda capturar.",
+       "pt": "Procure um xeque de cavalo que só o peão a7 possa capturar.",
+       "de": "Such ein Springerschach, das nur der Bauer a7 schlagen kann.",
+       "ru": "Найди шах конём, который может снять только пешка a7.",
+       "it": "Cerca uno scacco di cavallo che solo il pedone a7 possa catturare.",
+       "tr": "Yalnızca a7 piyonunun alabileceği bir at şahı ara.",
+       "pl": "Szukaj szacha skoczkiem, którego może zbić tylko pion a7.",
+       "id": "Cari skak kuda yang hanya bisa dimakan oleh pion a7."
+      }
+     },
+     "apres": {
+      "en": "The pawn took your knight: the a-file opened, and your queen mates on it.",
+      "fr": "Le pion a pris ton cavalier : la colonne a s'est ouverte, et ta dame y fait mat.",
+      "es": "El peón capturó tu caballo: la columna a se abrió, y tu dama da mate por ella.",
+      "pt": "O peão capturou seu cavalo: a coluna a se abriu, e sua dama dá mate por ela.",
+      "de": "Der Bauer hat deinen Springer geschlagen: Die a-Linie ist offen, und deine Dame setzt dort matt.",
+      "ru": "Пешка взяла твоего коня: вертикаль a открылась, и по ней твой ферзь ставит мат.",
+      "it": "Il pedone ha catturato il tuo cavallo: la colonna a si è aperta, e la tua donna dà matto lì.",
+      "tr": "Piyon atını aldı: a sütunu açıldı ve vezirin orada mat ediyor.",
+      "pl": "Pion zbił twojego skoczka: kolumna a się otworzyła, a twój hetman daje tam mata.",
+      "id": "Pion memakan kudamu: kolom a terbuka, dan menterimu memberi skakmat di sana."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Deflecting to promote",
+    "fr": "Détourner pour aller à dame",
+    "es": "Desviar para coronar",
+    "pt": "Desviar para promover",
+    "de": "Ablenken zur Umwandlung",
+    "ru": "Отвлечение ради превращения",
+    "it": "Deviare per promuovere",
+    "tr": "Vezir çıkmak için saptırmak",
+    "pl": "Odciągnięcie dla promocji",
+    "id": "Membelokkan untuk promosi"
+   },
+   "intro": {
+    "en": "When an enemy piece guards the square where your pawn wants to promote, deflect it: once it has gone, the pawn gets through.",
+    "fr": "Quand une pièce adverse garde la case où ton pion veut faire dame, détourne-la : une fois partie, le pion passe.",
+    "es": "Cuando una pieza rival guarda la casilla donde tu peón quiere coronar, desvíala: una vez que se va, el peón pasa.",
+    "pt": "Quando uma peça adversária guarda a casa onde seu peão quer ser promovido, desvie-a: depois que ela sai, o peão passa.",
+    "de": "Deckt eine gegnerische Figur das Feld, auf dem dein Bauer umwandeln will, lenk sie ab: Ist sie weg, kommt der Bauer durch.",
+    "ru": "Когда фигура соперника охраняет поле, где твоя пешка хочет превратиться, отвлеки её: как только она уйдёт, пешка пройдёт.",
+    "it": "Quando un pezzo avversario controlla la casa dove il tuo pedone vuole promuovere, deviarlo: una volta andato via, il pedone passa.",
+    "tr": "Rakip bir taş, piyonunun vezire çıkmak istediği kareyi koruyorsa onu saptır: o gidince piyon geçer.",
+    "pl": "Gdy bierka przeciwnika pilnuje pola, na którym twój pion chce się promować, odciągnij ją: kiedy odejdzie, pion przejdzie.",
+    "id": "Saat bidak lawan menjaga petak tempat pionmu ingin promosi, belokkan bidak itu: begitu ia pergi, pion bisa lewat."
+   },
+   "exos": [
+    {
+     "fen": "3r1r1k/3Q2pp/4P3/8/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "e6e7"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "d8a8",
+      "e7f8q"
+     ],
+     "consigne": {
+      "en": "Your queen is attacked, but your e6 pawn can attack both black rooks. Push it.",
+      "fr": "Ta dame est attaquée, mais ton pion e6 peut attaquer les deux tours noires. Avance-le.",
+      "es": "Tu dama está atacada, pero tu peón e6 puede atacar las dos torres negras. Avánzalo.",
+      "pt": "Sua dama está atacada, mas seu peão e6 pode atacar as duas torres pretas. Avance-o.",
+      "de": "Deine Dame wird angegriffen, aber dein Bauer e6 kann beide schwarzen Türme angreifen. Zieh ihn vor.",
+      "ru": "Твой ферзь под ударом, но твоя пешка e6 может напасть на обе чёрные ладьи. Продвинь её.",
+      "it": "La tua donna è attaccata, ma il tuo pedone e6 può attaccare le due torri nere. Avanzalo.",
+      "tr": "Vezirin tehdit altında ama e6 piyonun iki siyah kaleyi birden tehdit edebilir. Onu ilerlet.",
+      "pl": "Twój hetman jest atakowany, ale twój pion e6 może zaatakować obie czarne wieże. Przesuń go.",
+      "id": "Menterimu diserang, tetapi pion e6-mu bisa menyerang kedua benteng hitam. Majukan pion itu."
+     },
+     "faux": {
+      "*": {
+       "en": "Your e6 pawn attacks d8 and f8 if it moves forward: that is the move to play.",
+       "fr": "Ton pion e6 attaque d8 et f8 s'il avance : c'est lui qu'il faut jouer.",
+       "es": "Tu peón e6 ataca d8 y f8 si avanza: es la jugada.",
+       "pt": "Seu peão e6 ataca d8 e f8 se avançar: é ele que você deve jogar.",
+       "de": "Dein Bauer e6 greift d8 und f8 an, wenn er vorrückt: Diesen Zug musst du spielen.",
+       "ru": "Если пешка e6 продвинется, она нападёт на d8 и f8: ходить нужно ею.",
+       "it": "Il tuo pedone e6 attacca d8 e f8 se avanza: è lui che devi muovere.",
+       "tr": "e6 piyonun ilerlerse d8 ve f8'i tehdit eder: oynaman gereken o.",
+       "pl": "Twój pion e6, idąc do przodu, atakuje d8 i f8: to nim trzeba zagrać.",
+       "id": "Pion e6-mu menyerang d8 dan f8 jika maju: itulah langkah yang harus dimainkan."
+      }
+     },
+     "apres": {
+      "en": "The d8 rook ran away, but your pawn took the f8 rook while promoting. Had the d8 rook taken your queen, this pawn would have promoted with mate.",
+      "fr": "La tour d8 s'est sauvée, mais ton pion a pris la tour f8 en faisant dame. Si la tour d8 avait pris ta dame, ce pion faisait dame et mat.",
+      "es": "La torre d8 se salvó, pero tu peón capturó la torre f8 y coronó dama. Si la torre d8 hubiera capturado tu dama, ese peón coronaba con mate.",
+      "pt": "A torre d8 escapou, mas seu peão capturou a torre f8 e foi promovido a dama. Se a torre d8 tivesse capturado sua dama, esse peão seria promovido com mate.",
+      "de": "Der Turm d8 hat sich in Sicherheit gebracht, aber dein Bauer hat den Turm f8 geschlagen und ist zur Dame geworden. Hätte der Turm d8 deine Dame geschlagen, wäre dieser Bauer mit Matt zur Dame geworden.",
+      "ru": "Ладья d8 спаслась, но твоя пешка взяла ладью f8 и превратилась в ферзя. Если бы ладья d8 взяла твоего ферзя, эта пешка превратилась бы в ферзя с матом.",
+      "it": "La torre d8 si è salvata, ma il tuo pedone ha catturato la torre f8 ed è diventato donna. Se la torre d8 avesse catturato la tua donna, quel pedone sarebbe diventato donna dando matto.",
+      "tr": "d8'deki kale kurtuldu ama piyonun f8'deki kaleyi alarak vezire çıktı. d8'deki kale vezirini alsaydı bu piyon matla vezire çıkacaktı.",
+      "pl": "Wieża d8 uciekła, ale twój pion zbił wieżę f8 i zamienił się w hetmana. Gdyby wieża d8 zbiła twojego hetmana, ten pion zamieniłby się w hetmana z matem.",
+      "id": "Benteng d8 menyelamatkan diri, tetapi pionmu memakan benteng f8 sambil promosi menjadi menteri. Kalau benteng d8 memakan menterimu, pion itu promosi sambil memberi skakmat."
+     }
+    },
+    {
+     "fen": "1r4k1/1P3ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1",
+     "sol": [
+      "c1c8"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suiteMat": true,
+     "suite": [
+      "b8c8",
+      "b7c8q"
+     ],
+     "consigne": {
+      "en": "The b8 rook blocks your b7 pawn. Offer it your rook with check: if it takes, your pawn gets through.",
+      "fr": "La tour b8 bloque ton pion b7. Offre-lui ta tour avec échec : si elle la prend, ton pion passe.",
+      "es": "La torre b8 bloquea tu peón b7. Ofrécele tu torre dando jaque: si la captura, tu peón pasa.",
+      "pt": "A torre b8 bloqueia seu peão b7. Ofereça a ela sua torre dando xeque: se ela capturar, seu peão passa.",
+      "de": "Der Turm b8 blockiert deinen Bauern b7. Biete ihm deinen Turm mit Schach an: Schlägt er, kommt dein Bauer durch.",
+      "ru": "Ладья b8 блокирует твою пешку b7. Предложи ей свою ладью с шахом: если она возьмёт, пешка пройдёт.",
+      "it": "La torre b8 blocca il tuo pedone b7. Offrile la tua torre dando scacco: se la cattura, il tuo pedone passa.",
+      "tr": "b8'deki kale b7 piyonunu durduruyor. Ona şah çekerek kaleni ver: alırsa piyonun geçer.",
+      "pl": "Wieża b8 blokuje twojego piona b7. Podsuń jej swoją wieżę z szachem: jeśli ją zbije, pion przejdzie.",
+      "id": "Benteng b8 menahan pion b7-mu. Tawarkan bentengmu kepadanya sambil memberi skak: kalau ia memakannya, pionmu lewat."
+     },
+     "faux": {
+      "*": {
+       "en": "Look for a check that only the b8 rook can answer.",
+       "fr": "Cherche un échec que seule la tour b8 peut parer.",
+       "es": "Busca un jaque que solo la torre b8 pueda parar.",
+       "pt": "Procure um xeque de que só a torre b8 possa defender.",
+       "de": "Such ein Schach, das nur der Turm b8 abwehren kann.",
+       "ru": "Найди шах, от которого может закрыть только ладья b8.",
+       "it": "Cerca uno scacco che solo la torre b8 possa parare.",
+       "tr": "Yalnızca b8 kalesinin karşılayabileceği bir şah ara.",
+       "pl": "Szukaj szacha, przed którym może zasłonić tylko wieża b8.",
+       "id": "Cari skak yang hanya bisa ditangkis oleh benteng b8."
+      }
+     },
+     "apres": {
+      "en": "The rook took yours and left b8: your pawn promotes, and it is mate.",
+      "fr": "La tour a pris la tienne et a quitté b8 : ton pion fait dame, et c'est mat.",
+      "es": "La torre capturó la tuya y dejó b8: tu peón corona, y es mate.",
+      "pt": "A torre capturou a sua e saiu de b8: seu peão é promovido, e é mate.",
+      "de": "Der Turm hat deinen geschlagen und b8 verlassen: Dein Bauer wird zur Dame, und es ist Matt.",
+      "ru": "Ладья взяла твою и ушла с b8: пешка превращается в ферзя, и это мат.",
+      "it": "La torre ha catturato la tua e ha lasciato b8: il tuo pedone promuove, ed è matto.",
+      "tr": "Kale seninkini aldı ve b8'i bıraktı: piyonun vezire çıkıyor ve bu mat.",
+      "pl": "Wieża zbiła twoją i opuściła b8: twój pion się promuje, i jest mat.",
+      "id": "Benteng memakan bentengmu dan meninggalkan b8: pionmu promosi, dan ini skakmat."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqkbnr/pp1ppp1p/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a stronger computer, two pawns down",
+   "fr": "Le boss : l'ordinateur plus fort, avec deux pions de moins",
+   "es": "El jefe: un ordenador más fuerte, con dos peones de menos",
+   "pt": "O chefão: um computador mais forte, com dois peões a menos",
+   "de": "Der Boss: ein stärkerer Computer, zwei Bauern weniger",
+   "ru": "Босс: компьютер сильнее, без двух пешек",
+   "it": "Il boss: un computer più forte, con due pedoni in meno",
+   "tr": "Boss: daha güçlü bilgisayar, iki piyonu eksik",
+   "pl": "Boss: silniejszy komputer, bez dwóch pionów",
+   "id": "Bos: komputer yang lebih kuat, kurang dua pion"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2: it starts two pawns down. When one of its pieces defends something, ask yourself how to force it away. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2 : il commence avec deux pions de moins. Quand une de ses pièces défend quelque chose, demande-toi comment l'obliger à partir. Pas de pendule, et tu peux reprendre un coup.",
+   "es": "Gana al ordenador en el nivel 2: empieza con dos peones de menos. Cuando una de sus piezas defienda algo, pregúntate cómo obligarla a irse. Sin reloj, y puedes deshacer una jugada.",
+   "pt": "Vença o computador no nível 2: ele começa com dois peões a menos. Quando uma das peças dele defender alguma coisa, pergunte-se como obrigá-la a sair. Sem relógio, e você pode voltar um lance.",
+   "de": "Schlag den Computer auf Stufe 2: Er beginnt mit zwei Bauern weniger. Wenn eine seiner Figuren etwas deckt, überleg dir, wie du sie wegzwingst. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+   "ru": "Обыграй компьютер на уровне 2: он начинает без двух пешек. Когда его фигура что-то защищает, думай, как заставить её уйти. Без часов, и ход можно взять назад.",
+   "it": "Batti il computer al livello 2: parte con due pedoni in meno. Quando un suo pezzo difende qualcosa, chiediti come costringerlo ad andarsene. Niente orologio, e puoi ritirare una mossa.",
+   "tr": "Bilgisayarı 2. seviyede yen: oyuna iki piyonu eksik başlıyor. Taşlarından biri bir şeyi koruyorsa onu oradan nasıl uzaklaştıracağını düşün. Saat yok ve hamleni geri alabilirsin.",
+   "pl": "Pokonaj komputer na poziomie 2: zaczyna bez dwóch pionów. Gdy któraś z jego bierek czegoś broni, zastanów się, jak ją odciągnąć. Bez zegara, a ruch można cofnąć.",
+   "id": "Kalahkan komputer di tingkat 2: ia mulai dengan kekurangan dua pion. Saat salah satu bidaknya menjaga sesuatu, pikirkan cara memaksanya pergi. Tanpa jam, dan kamu boleh membatalkan langkah."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to deflect a defender.",
+   "fr": "Boss battu. Tu sais détourner un défenseur.",
+   "es": "Jefe derrotado. Sabes desviar a un defensor.",
+   "pt": "Chefão derrotado. Você sabe desviar um defensor.",
+   "de": "Boss besiegt. Du kannst einen Verteidiger ablenken.",
+   "ru": "Босс побеждён. Ты умеешь отвлекать защитника.",
+   "it": "Boss battuto. Sai deviare un difensore.",
+   "tr": "Boss yenildi. Bir savunucuyu saptırmayı biliyorsun.",
+   "pl": "Boss pokonany. Umiesz odciągnąć obrońcę.",
+   "id": "Bos dikalahkan. Kamu tahu cara membelokkan pembela."
+  }
+ }
+}

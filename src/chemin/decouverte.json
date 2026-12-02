@@ -1,0 +1,839 @@
+{
+ "id": "decouverte",
+ "theme": "Double attack",
+ "titre": {
+  "en": "Discovered check",
+  "fr": "L'échec à la découverte",
+  "es": "El jaque a la descubierta",
+  "pt": "O xeque descoberto",
+  "de": "Das Abzugsschach",
+  "ru": "Вскрытый шах",
+  "it": "Lo scacco di scoperta",
+  "tr": "Açarak şah",
+  "pl": "Szach z odsłony",
+  "id": "Skak terbuka"
+ },
+ "desc": {
+  "en": "One piece steps aside, another gives check behind it. And the double check, where only the king can move.",
+  "fr": "Une pièce s'écarte, une autre donne échec derrière elle. Et l'échec double, où seul le roi peut bouger.",
+  "es": "Una pieza se aparta y otra da jaque detrás de ella. Y el jaque doble, en el que solo el rey puede moverse.",
+  "pt": "Uma peça sai do caminho e outra dá xeque atrás dela. E o xeque duplo, em que só o rei pode se mexer.",
+  "de": "Eine Figur zieht weg, eine andere gibt dahinter Schach. Und das Doppelschach, bei dem nur der König ziehen kann.",
+  "ru": "Одна фигура уходит, другая за ней объявляет шах. И двойной шах, при котором может ходить только король.",
+  "it": "Un pezzo si sposta e un altro, dietro di lui, dà scacco. E lo scacco doppio, in cui solo il re può muoversi.",
+  "tr": "Bir taş kenara çekilir, arkasındaki başka bir taş şah çeker. Bir de yalnızca şahın kaçabildiği çifte şah.",
+  "pl": "Jedna bierka schodzi z drogi, a inna za nią daje szacha. I podwójny szach, przy którym może się ruszyć tylko król.",
+  "id": "Satu bidak menyingkir, bidak lain di belakangnya memberi skak. Juga skak ganda, saat hanya raja yang boleh bergerak."
+ },
+ "etapes": [
+  {
+   "titre": {
+    "en": "The piece that steps aside attacks",
+    "fr": "La pièce qui s'écarte attaque",
+    "es": "La pieza que se aparta ataca",
+    "pt": "A peça que sai do caminho ataca",
+    "de": "Die wegziehende Figur greift an",
+    "ru": "Ушедшая фигура нападает",
+    "it": "Il pezzo che si sposta attacca",
+    "tr": "Kenara çekilen taş saldırır",
+    "pl": "Bierka, która schodzi, atakuje",
+    "id": "Bidak yang menyingkir menyerang"
+   },
+   "intro": {
+    "en": "In chapter 5, your piece stepped aside to unmask an attack. When what it unmasks is a check, it is even stronger: your opponent must save the king first. Meanwhile, the piece that stepped aside attacks whatever it wants.",
+    "fr": "Au chapitre 5, ta pièce s'écartait pour démasquer une attaque. Quand ce qu'elle démasque est un échec, c'est encore plus fort : l'adversaire doit d'abord sauver son roi. Pendant ce temps, la pièce qui s'est écartée attaque ce qu'elle veut.",
+    "es": "En el capítulo 5, tu pieza se apartaba para destapar un ataque. Si lo que destapa es un jaque, es todavía más fuerte: el rival tiene que salvar primero a su rey. Mientras tanto, la pieza que se apartó ataca lo que quiere.",
+    "pt": "No capítulo 5, sua peça saía do caminho para descobrir um ataque. Quando o que ela descobre é um xeque, é ainda mais forte: o adversário precisa primeiro salvar o rei. Enquanto isso, a peça que saiu ataca o que quiser.",
+    "de": "In Kapitel 5 zog deine Figur weg, um einen Angriff freizulegen. Ist das, was sie freilegt, ein Schach, ist es noch stärker: Der Gegner muss zuerst seinen König retten. Währenddessen greift die weggezogene Figur an, was sie will.",
+    "ru": "В главе 5 твоя фигура уходила, чтобы открыть нападение. Если она открывает шах, это ещё сильнее: сопернику сначала нужно спасать короля. А ушедшая фигура тем временем нападает на что хочет.",
+    "it": "Nel capitolo 5 il tuo pezzo si spostava per scoprire un attacco. Se ciò che scopre è uno scacco, è ancora più forte: l'avversario deve prima salvare il re. Intanto il pezzo che si è spostato attacca quello che vuole.",
+    "tr": "5. bölümde taşın bir saldırıyı açmak için kenara çekiliyordu. Açtığı şey bir şahsa daha da güçlüdür: rakip önce şahını kurtarmak zorundadır. Bu arada kenara çekilen taş istediğine saldırır.",
+    "pl": "W rozdziale 5 twoja bierka schodziła z drogi, żeby odsłonić atak. Jeśli odsłania szacha, to jeszcze silniejsze: przeciwnik musi najpierw ratować króla. W tym czasie bierka, która zeszła, atakuje, co chce.",
+    "id": "Di bab 5, bidakmu menyingkir untuk membuka serangan. Kalau yang dibukanya adalah skak, itu lebih kuat lagi: lawan harus menyelamatkan rajanya dulu. Sementara itu, bidak yang menyingkir bisa menyerang apa saja."
+   },
+   "exos": [
+    {
+     "fen": "4k3/pp3ppp/8/8/q3N3/2P5/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4c5"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f8",
+      "c5a4"
+     ],
+     "consigne": {
+      "en": "Your rook aims at the black king, but your knight is in the way. Move it aside with check, and attack the queen at the same time.",
+      "fr": "Ta tour vise le roi noir, mais ton cavalier est devant. Écarte-le avec échec, et attaque la dame en même temps.",
+      "es": "Tu torre apunta al rey negro, pero tu caballo está delante. Apártalo dando jaque y ataca a la dama a la vez.",
+      "pt": "Sua torre mira o rei preto, mas seu cavalo está na frente. Tire-o do caminho dando xeque e ataque a dama ao mesmo tempo.",
+      "de": "Dein Turm zielt auf den schwarzen König, aber dein Springer steht davor. Zieh ihn mit Schach weg und greif gleichzeitig die Dame an.",
+      "ru": "Твоя ладья смотрит на чёрного короля, но перед ней стоит твой конь. Уведи его с шахом и одновременно напади на ферзя.",
+      "it": "La tua torre mira al re nero, ma il tuo cavallo è davanti. Spostalo dando scacco e attacca la donna nello stesso momento.",
+      "tr": "Kalen siyah şahı hedefliyor ama atın önünde duruyor. Atı şah çekerek kenara çek ve aynı anda veziri tehdit et.",
+      "pl": "Twoja wieża celuje w czarnego króla, ale przed nią stoi twój skoczek. Odsuń go z szachem i jednocześnie zaatakuj hetmana.",
+      "id": "Bentengmu mengincar raja hitam, tetapi kudamu ada di depannya. Pindahkan kuda sambil memberi skak, sekaligus serang menteri."
+     },
+     "faux": {
+      "*": {
+       "en": "Your knight must leave the e-file and attack the black queen, both in one move.",
+       "fr": "Ton cavalier doit quitter la colonne e et attaquer la dame noire, les deux en un seul coup.",
+       "es": "Tu caballo debe salir de la columna e y atacar a la dama negra, las dos cosas en una sola jugada.",
+       "pt": "Seu cavalo precisa sair da coluna e e atacar a dama preta, as duas coisas num só lance.",
+       "de": "Dein Springer muss die e-Linie verlassen und die schwarze Dame angreifen, beides mit einem Zug.",
+       "ru": "Твой конь должен уйти с вертикали e и напасть на чёрного ферзя, всё одним ходом.",
+       "it": "Il tuo cavallo deve lasciare la colonna e e attaccare la donna nera, tutte e due le cose in una sola mossa.",
+       "tr": "Atın e sütunundan çıkmalı ve siyah veziri tehdit etmeli, ikisi de tek hamlede.",
+       "pl": "Twój skoczek musi zejść z kolumny e i zaatakować czarnego hetmana, jednym ruchem.",
+       "id": "Kudamu harus keluar dari kolom e dan menyerang menteri hitam, keduanya dalam satu langkah."
+      }
+     },
+     "apres": {
+      "en": "Black had to deal with the check: there was no time to save the queen.",
+      "fr": "Les Noirs devaient parer l'échec : ils n'ont pas eu le temps de sauver leur dame.",
+      "es": "Las negras tenían que parar el jaque: no tuvieron tiempo de salvar a su dama.",
+      "pt": "As pretas precisavam se defender do xeque: não tiveram tempo de salvar a dama.",
+      "de": "Schwarz musste das Schach abwehren: Für die Rettung der Dame blieb keine Zeit.",
+      "ru": "Чёрным нужно было защищаться от шаха: спасти ферзя они не успели.",
+      "it": "Il Nero doveva parare lo scacco: non ha avuto il tempo di salvare la donna.",
+      "tr": "Siyah şahtan kurtulmak zorundaydı: vezirini kurtarmaya vakti olmadı.",
+      "pl": "Czarne musiały bronić się przed szachem: nie zdążyły uratować hetmana.",
+      "id": "Hitam harus menangkis skak dulu: tidak sempat menyelamatkan menterinya."
+     }
+    },
+    {
+     "fen": "4k3/pp4pp/8/5p1q/4B3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4f3"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f7",
+      "f3h5"
+     ],
+     "consigne": {
+      "en": "This time your bishop blocks your rook's file. Move it with check, to a square where it attacks the black queen.",
+      "fr": "Cette fois, c'est ton fou qui bouche la colonne de ta tour. Déplace-le avec échec, sur une case d'où il attaque la dame noire.",
+      "es": "Esta vez es tu alfil el que tapa la columna de tu torre. Muévelo dando jaque, a una casilla desde la que ataque a la dama negra.",
+      "pt": "Desta vez é seu bispo que bloqueia a coluna da sua torre. Mova-o dando xeque, para uma casa de onde ele ataque a dama preta.",
+      "de": "Diesmal versperrt dein Läufer die Linie deines Turms. Zieh ihn mit Schach auf ein Feld, von dem aus er die schwarze Dame angreift.",
+      "ru": "На этот раз вертикаль ладьи закрывает твой слон. Уведи его с шахом на поле, откуда он нападает на чёрного ферзя.",
+      "it": "Questa volta è il tuo alfiere a chiudere la colonna della torre. Spostalo dando scacco, su una casa da cui attacchi la donna nera.",
+      "tr": "Bu kez kalenin sütununu kapatan filin. Onu şah çekerek siyah veziri tehdit ettiği bir kareye götür.",
+      "pl": "Tym razem kolumnę wieży zasłania twój goniec. Przesuń go z szachem na pole, z którego atakuje czarnego hetmana.",
+      "id": "Kali ini gajahmu yang menutupi kolom bentengmu. Pindahkan gajah sambil memberi skak, ke petak tempat ia menyerang menteri hitam."
+     },
+     "faux": {
+      "*": {
+       "en": "Your bishop must leave the e-file and attack the queen on h5, both in one move.",
+       "fr": "Ton fou doit quitter la colonne e et attaquer la dame en h5, les deux en un seul coup.",
+       "es": "Tu alfil debe salir de la columna e y atacar a la dama en h5, las dos cosas en una sola jugada.",
+       "pt": "Seu bispo precisa sair da coluna e e atacar a dama em h5, as duas coisas num só lance.",
+       "de": "Dein Läufer muss die e-Linie verlassen und die Dame auf h5 angreifen, beides mit einem Zug.",
+       "ru": "Твой слон должен уйти с вертикали e и напасть на ферзя на h5, всё одним ходом.",
+       "it": "Il tuo alfiere deve lasciare la colonna e e attaccare la donna in h5, tutte e due le cose in una sola mossa.",
+       "tr": "Filin e sütunundan çıkmalı ve h5'teki veziri tehdit etmeli, ikisi de tek hamlede.",
+       "pl": "Twój goniec musi zejść z kolumny e i zaatakować hetmana na h5, jednym ruchem.",
+       "id": "Gajahmu harus keluar dari kolom e dan menyerang menteri di h5, keduanya dalam satu langkah."
+      }
+     },
+     "apres": {
+      "en": "The king had to move, and your bishop took the queen.",
+      "fr": "Le roi a dû bouger, et ton fou a pris la dame.",
+      "es": "El rey tuvo que moverse, y tu alfil capturó a la dama.",
+      "pt": "O rei teve de se mexer, e seu bispo capturou a dama.",
+      "de": "Der König musste ziehen, und dein Läufer hat die Dame geschlagen.",
+      "ru": "Королю пришлось отойти, и твой слон забрал ферзя.",
+      "it": "Il re ha dovuto muoversi e il tuo alfiere ha catturato la donna.",
+      "tr": "Şah kaçmak zorunda kaldı ve filin veziri aldı.",
+      "pl": "Król musiał się ruszyć, a twój goniec zbił hetmana.",
+      "id": "Raja harus bergerak, dan gajahmu memakan menteri."
+     }
+    },
+    {
+     "fen": "4k3/pp1R1pp1/7p/1B6/7q/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d7d4"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8f8",
+      "d4h4"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king, but your rook is in the way. Move the rook with check, to a square where it attacks the queen.",
+      "fr": "Ton fou vise le roi noir, mais ta tour est devant. Déplace ta tour avec échec, sur une case d'où elle attaque la dame.",
+      "es": "Tu alfil apunta al rey negro, pero tu torre está delante. Mueve la torre dando jaque, a una casilla desde la que ataque a la dama.",
+      "pt": "Seu bispo mira o rei preto, mas sua torre está na frente. Mova a torre dando xeque, para uma casa de onde ela ataque a dama.",
+      "de": "Dein Läufer zielt auf den schwarzen König, aber dein Turm steht davor. Zieh den Turm mit Schach auf ein Feld, von dem aus er die Dame angreift.",
+      "ru": "Твой слон смотрит на чёрного короля, но перед ним стоит твоя ладья. Уведи ладью с шахом на поле, откуда она нападает на ферзя.",
+      "it": "Il tuo alfiere mira al re nero, ma la tua torre è davanti. Sposta la torre dando scacco, su una casa da cui attacchi la donna.",
+      "tr": "Filin siyah şahı hedefliyor ama kalen önünde duruyor. Kaleni şah çekerek veziri tehdit ettiği bir kareye götür.",
+      "pl": "Twój goniec celuje w czarnego króla, ale przed nim stoi twoja wieża. Przesuń wieżę z szachem na pole, z którego atakuje hetmana.",
+      "id": "Gajahmu mengincar raja hitam, tetapi bentengmu ada di depannya. Pindahkan benteng sambil memberi skak, ke petak tempat ia menyerang menteri."
+     },
+     "faux": {
+      "*": {
+       "en": "Your rook must clear your bishop's diagonal and attack the queen on h4, both in one move.",
+       "fr": "Ta tour doit libérer la diagonale de ton fou et attaquer la dame en h4, les deux en un seul coup.",
+       "es": "Tu torre debe dejar libre la diagonal de tu alfil y atacar a la dama en h4, las dos cosas en una sola jugada.",
+       "pt": "Sua torre precisa liberar a diagonal do seu bispo e atacar a dama em h4, as duas coisas num só lance.",
+       "de": "Dein Turm muss die Diagonale deines Läufers freimachen und die Dame auf h4 angreifen, beides mit einem Zug.",
+       "ru": "Твоя ладья должна освободить диагональ слона и напасть на ферзя на h4, всё одним ходом.",
+       "it": "La tua torre deve liberare la diagonale dell'alfiere e attaccare la donna in h4, tutte e due le cose in una sola mossa.",
+       "tr": "Kalen filinin çaprazını açmalı ve h4'teki veziri tehdit etmeli, ikisi de tek hamlede.",
+       "pl": "Twoja wieża musi otworzyć przekątną gońca i zaatakować hetmana na h4, jednym ruchem.",
+       "id": "Bentengmu harus membuka diagonal gajahmu dan menyerang menteri di h4, keduanya dalam satu langkah."
+      }
+     },
+     "apres": {
+      "en": "The black king had to move, and your rook took the queen.",
+      "fr": "Le roi noir a dû bouger, et ta tour a pris la dame.",
+      "es": "El rey negro tuvo que moverse, y tu torre capturó a la dama.",
+      "pt": "O rei preto teve de se mexer, e sua torre capturou a dama.",
+      "de": "Der schwarze König musste ziehen, und dein Turm hat die Dame geschlagen.",
+      "ru": "Чёрному королю пришлось отойти, и твоя ладья забрала ферзя.",
+      "it": "Il re nero ha dovuto muoversi e la tua torre ha catturato la donna.",
+      "tr": "Siyah şah kaçmak zorunda kaldı ve kalen veziri aldı.",
+      "pl": "Czarny król musiał się ruszyć, a twoja wieża zbiła hetmana.",
+      "id": "Raja hitam harus bergerak, dan bentengmu memakan menteri."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Unmasking with a pawn",
+    "fr": "Démasquer avec un pion",
+    "es": "Destapar con un peón",
+    "pt": "Descobrir com um peão",
+    "de": "Mit einem Bauern abziehen",
+    "ru": "Вскрытие пешкой",
+    "it": "Scoprire con un pedone",
+    "tr": "Piyonla açmak",
+    "pl": "Odsłona pionem",
+    "id": "Membuka dengan pion"
+   },
+   "intro": {
+    "en": "A pawn can step aside too. As it moves forward, it opens the line of your bishop or rook: that is check, and at the same time the pawn attacks the squares diagonally in front of it.",
+    "fr": "Un pion peut aussi s'écarter. En avançant, il ouvre la ligne de ton fou ou de ta tour : c'est échec, et le pion attaque en même temps les cases en diagonale devant lui.",
+    "es": "Un peón también puede apartarse. Al avanzar, abre la línea de tu alfil o de tu torre: es jaque, y a la vez el peón ataca las casillas en diagonal delante de él.",
+    "pt": "Um peão também pode sair do caminho. Ao avançar, ele abre a linha do seu bispo ou da sua torre: é xeque, e ao mesmo tempo o peão ataca as casas na diagonal à frente dele.",
+    "de": "Auch ein Bauer kann wegziehen. Rückt er vor, öffnet er die Linie deines Läufers oder Turms: Das ist Schach, und zugleich greift der Bauer die Felder schräg vor sich an.",
+    "ru": "Пешка тоже может уйти с линии. Продвигаясь, она открывает линию твоего слона или ладьи: это шах, и одновременно пешка нападает на поля по диагонали перед собой.",
+    "it": "Anche un pedone può spostarsi. Avanzando apre la linea del tuo alfiere o della tua torre: è scacco, e intanto il pedone attacca le case in diagonale davanti a sé.",
+    "tr": "Piyon da kenara çekilebilir. İlerlediğinde filinin ya da kalenin yolunu açar: bu bir şahtır, piyon da aynı anda önündeki çapraz kareleri tehdit eder.",
+    "pl": "Pion też może zejść z drogi. Idąc do przodu, otwiera linię twojego gońca albo wieży: to szach, a pion jednocześnie atakuje pola po skosie przed sobą.",
+    "id": "Pion juga bisa menyingkir. Saat maju, ia membuka jalur gajah atau bentengmu: itu skak, dan sekaligus pion menyerang petak-petak diagonal di depannya."
+   },
+   "exos": [
+    {
+     "fen": "7k/pp1q1r1p/8/4P3/8/8/1B3PPP/R5K1 w - - 0 1",
+     "sol": [
+      "e5e6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "h8g8",
+      "e6d7"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king, but your e5 pawn is in the way. Push it: discovered check, and the pawn attacks two pieces.",
+      "fr": "Ton fou vise le roi noir, mais ton pion e5 est devant. Avance-le : échec à la découverte, et le pion attaque deux pièces.",
+      "es": "Tu alfil apunta al rey negro, pero tu peón e5 está delante. Avánzalo: jaque a la descubierta, y el peón ataca dos piezas.",
+      "pt": "Seu bispo mira o rei preto, mas seu peão e5 está na frente. Avance-o: xeque descoberto, e o peão ataca duas peças.",
+      "de": "Dein Läufer zielt auf den schwarzen König, aber dein Bauer e5 steht davor. Zieh ihn vor: Abzugsschach, und der Bauer greift zwei Figuren an.",
+      "ru": "Твой слон смотрит на чёрного короля, но перед ним стоит твоя пешка e5. Продвинь её: вскрытый шах, и пешка нападает на две фигуры.",
+      "it": "Il tuo alfiere mira al re nero, ma il tuo pedone e5 è davanti. Avanzalo: scacco di scoperta, e il pedone attacca due pezzi.",
+      "tr": "Filin siyah şahı hedefliyor ama e5 piyonun önünde duruyor. Onu ilerlet: açarak şah, üstelik piyon iki taşı tehdit ediyor.",
+      "pl": "Twój goniec celuje w czarnego króla, ale przed nim stoi twój pion e5. Przesuń go: szach z odsłony, a pion atakuje dwie bierki.",
+      "id": "Gajahmu mengincar raja hitam, tetapi pion e5-mu ada di depannya. Majukan pion itu: skak terbuka, dan pion menyerang dua bidak."
+     },
+     "faux": {
+      "*": {
+       "en": "This move does not open your bishop's diagonal. Look at what stands between your bishop and the black king.",
+       "fr": "Ce coup n'ouvre pas la diagonale de ton fou. Regarde ce qui se trouve entre ton fou et le roi noir.",
+       "es": "Esta jugada no abre la diagonal de tu alfil. Mira qué hay entre tu alfil y el rey negro.",
+       "pt": "Este lance não abre a diagonal do seu bispo. Veja o que há entre seu bispo e o rei preto.",
+       "de": "Dieser Zug öffnet die Diagonale deines Läufers nicht. Schau, was zwischen deinem Läufer und dem schwarzen König steht.",
+       "ru": "Этот ход не открывает диагональ твоего слона. Посмотри, что стоит между слоном и чёрным королём.",
+       "it": "Questa mossa non apre la diagonale del tuo alfiere. Guarda cosa c'è tra il tuo alfiere e il re nero.",
+       "tr": "Bu hamle filinin çaprazını açmıyor. Filinle siyah şah arasında ne olduğuna bak.",
+       "pl": "Ten ruch nie otwiera przekątnej twojego gońca. Zobacz, co stoi między gońcem a czarnym królem.",
+       "id": "Langkah ini tidak membuka diagonal gajahmu. Lihat apa yang ada di antara gajahmu dan raja hitam."
+      }
+     },
+     "apres": {
+      "en": "Black had to deal with the check, and your pawn took the queen.",
+      "fr": "Les Noirs ont dû parer l'échec, et ton pion a pris la dame.",
+      "es": "Las negras tuvieron que parar el jaque, y tu peón capturó a la dama.",
+      "pt": "As pretas tiveram de se defender do xeque, e seu peão capturou a dama.",
+      "de": "Schwarz musste das Schach abwehren, und dein Bauer hat die Dame geschlagen.",
+      "ru": "Чёрным пришлось защищаться от шаха, и твоя пешка забрала ферзя.",
+      "it": "Il Nero ha dovuto parare lo scacco e il tuo pedone ha catturato la donna.",
+      "tr": "Siyah şahtan kurtulmak zorunda kaldı ve piyonun veziri aldı.",
+      "pl": "Czarne musiały bronić się przed szachem, a twój pion zbił hetmana.",
+      "id": "Hitam harus menangkis skak, dan pionmu memakan menteri."
+     }
+    },
+    {
+     "fen": "8/p3q3/6pp/R2P3k/8/8/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d5d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e7g5",
+      "a5g5"
+     ],
+     "consigne": {
+      "en": "Your rook aims at the black king along the fifth rank, but your d5 pawn is in the way. Push it with check: it attacks the queen too.",
+      "fr": "Ta tour vise le roi noir sur la cinquième rangée, mais ton pion d5 est devant. Avance-le avec échec : il attaque aussi la dame.",
+      "es": "Tu torre apunta al rey negro en la quinta fila, pero tu peón d5 está delante. Avánzalo dando jaque: también ataca a la dama.",
+      "pt": "Sua torre mira o rei preto na quinta fileira, mas seu peão d5 está na frente. Avance-o dando xeque: ele também ataca a dama.",
+      "de": "Dein Turm zielt auf der fünften Reihe auf den schwarzen König, aber dein Bauer d5 steht davor. Zieh ihn mit Schach vor: Er greift auch die Dame an.",
+      "ru": "Твоя ладья смотрит на чёрного короля по пятой горизонтали, но перед ней стоит твоя пешка d5. Продвинь её с шахом: она нападает и на ферзя.",
+      "it": "La tua torre mira al re nero sulla quinta traversa, ma il tuo pedone d5 è davanti. Avanzalo dando scacco: attacca anche la donna.",
+      "tr": "Kalen beşinci sırada siyah şahı hedefliyor ama d5 piyonun önünde duruyor. Onu şah çekerek ilerlet: veziri de tehdit eder.",
+      "pl": "Twoja wieża celuje w czarnego króla na piątej linii, ale przed nią stoi twój pion d5. Przesuń go z szachem: atakuje też hetmana.",
+      "id": "Bentengmu mengincar raja hitam di baris kelima, tetapi pion d5-mu ada di depannya. Majukan pion itu sambil memberi skak: ia juga menyerang menteri."
+     },
+     "faux": {
+      "*": {
+       "en": "This move does not open your rook's rank. Your d5 pawn is the one that must move.",
+       "fr": "Ce coup n'ouvre pas la rangée de ta tour. C'est ton pion d5 qui doit avancer.",
+       "es": "Esta jugada no abre la fila de tu torre. Es tu peón d5 el que debe avanzar.",
+       "pt": "Este lance não abre a fileira da sua torre. É o seu peão d5 que precisa avançar.",
+       "de": "Dieser Zug öffnet die Reihe deines Turms nicht. Dein Bauer d5 muss vorrücken.",
+       "ru": "Этот ход не открывает горизонталь твоей ладьи. Двигаться должна твоя пешка d5.",
+       "it": "Questa mossa non apre la traversa della tua torre. È il tuo pedone d5 che deve avanzare.",
+       "tr": "Bu hamle kalenin sırasını açmıyor. İlerlemesi gereken d5 piyonun.",
+       "pl": "Ten ruch nie otwiera linii twojej wieży. To twój pion d5 musi ruszyć do przodu.",
+       "id": "Langkah ini tidak membuka baris bentengmu. Pion d5-mu yang harus maju."
+      }
+     },
+     "apres": {
+      "en": "The black queen stepped in front of your rook to block the check, and your rook took it. Had the king moved, your pawn would have taken the queen.",
+      "fr": "La dame noire s'est mise devant ta tour pour parer l'échec, et ta tour l'a prise. Si le roi avait bougé, ton pion aurait pris la dame.",
+      "es": "La dama negra se puso delante de tu torre para parar el jaque, y tu torre la capturó. Si el rey se hubiera movido, tu peón habría capturado a la dama.",
+      "pt": "A dama preta se colocou na frente da sua torre para se defender do xeque, e sua torre a capturou. Se o rei tivesse se mexido, seu peão teria capturado a dama.",
+      "de": "Die schwarze Dame hat sich vor deinen Turm gestellt, um das Schach abzuwehren, und dein Turm hat sie geschlagen. Wäre der König gezogen, hätte dein Bauer die Dame geschlagen.",
+      "ru": "Чёрный ферзь закрылся от шаха перед твоей ладьёй, и ладья его забрала. Если бы ушёл король, ферзя забрала бы пешка.",
+      "it": "La donna nera si è messa davanti alla tua torre per parare lo scacco, e la tua torre l'ha catturata. Se il re si fosse mosso, il tuo pedone avrebbe catturato la donna.",
+      "tr": "Siyah vezir şahı kesmek için kalenin önüne girdi ve kalen onu aldı. Şah kaçsaydı veziri piyonun alacaktı.",
+      "pl": "Czarny hetman zasłonił się przed szachem, stając przed twoją wieżą, a wieża go zbiła. Gdyby ruszył się król, hetmana zbiłby twój pion.",
+      "id": "Menteri hitam maju menghalangi bentengmu untuk menangkis skak, lalu bentengmu memakannya. Kalau raja yang bergerak, pionmu yang akan memakan menteri."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Double check",
+    "fr": "L'échec double",
+    "es": "El jaque doble",
+    "pt": "O xeque duplo",
+    "de": "Das Doppelschach",
+    "ru": "Двойной шах",
+    "it": "Lo scacco doppio",
+    "tr": "Çifte şah",
+    "pl": "Podwójny szach",
+    "id": "Skak ganda"
+   },
+   "intro": {
+    "en": "When the piece that steps aside also gives check, the king is attacked twice. Taking one of the two pieces or blocking is not enough: only the king can move. Your piece may even land on a defended square, nobody will take it.",
+    "fr": "Quand la pièce qui s'écarte donne aussi échec, le roi est attaqué deux fois. Prendre une des deux pièces ou se mettre devant ne suffit pas : seul le roi peut bouger. Ta pièce peut même aller sur une case défendue, personne ne la prendra.",
+    "es": "Cuando la pieza que se aparta también da jaque, el rey está atacado dos veces. Capturar una de las dos piezas o taparse no basta: solo el rey puede moverse. Tu pieza puede ir incluso a una casilla defendida, nadie la capturará.",
+    "pt": "Quando a peça que sai do caminho também dá xeque, o rei é atacado duas vezes. Capturar uma das duas peças ou bloquear não basta: só o rei pode se mexer. Sua peça pode até ir para uma casa defendida, ninguém vai capturá-la.",
+    "de": "Gibt die wegziehende Figur selbst auch Schach, wird der König doppelt angegriffen. Eine der beiden Figuren zu schlagen oder dazwischenzuziehen reicht nicht: Nur der König kann ziehen. Deine Figur darf sogar auf ein gedecktes Feld, niemand schlägt sie.",
+    "ru": "Если уходящая фигура тоже объявляет шах, король атакован дважды. Взять одну из двух фигур или закрыться нельзя: ходить может только король. Твоя фигура может встать даже на защищённое поле, её никто не возьмёт.",
+    "it": "Quando il pezzo che si sposta dà scacco anche lui, il re è attaccato due volte. Catturare uno dei due pezzi o mettersi in mezzo non basta: solo il re può muoversi. Il tuo pezzo può persino andare su una casa difesa, nessuno lo catturerà.",
+    "tr": "Kenara çekilen taş da şah çekerse şah iki kez saldırı altındadır. Taşlardan birini almak ya da araya girmek yetmez: yalnızca şah kaçabilir. Taşın korunan bir kareye bile gidebilir, kimse onu alamaz.",
+    "pl": "Gdy bierka, która schodzi, też daje szacha, król jest atakowany dwa razy. Zbicie jednej z dwóch bierek albo zasłona nie wystarczą: ruszyć może się tylko król. Twoja bierka może nawet stanąć na bronionym polu, nikt jej nie zbije.",
+    "id": "Saat bidak yang menyingkir juga memberi skak, raja diserang dua kali. Memakan salah satunya atau menghalangi tidak cukup: hanya raja yang boleh bergerak. Bidakmu bahkan boleh masuk ke petak yang dijaga, tidak ada yang bisa memakannya."
+   },
+   "exos": [
+    {
+     "fen": "2q1k3/ppp2ppp/8/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4d6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "e8d8",
+      "d6c8"
+     ],
+     "consigne": {
+      "en": "Your knight can give check itself as it steps aside. Find the square where it gives double check and also attacks the queen.",
+      "fr": "Ton cavalier peut donner échec lui-même en s'écartant. Trouve la case où il donne échec double et attaque aussi la dame.",
+      "es": "Tu caballo puede dar jaque él mismo al apartarse. Encuentra la casilla donde da jaque doble y además ataca a la dama.",
+      "pt": "Seu cavalo pode dar xeque ele mesmo ao sair do caminho. Encontre a casa em que ele dá xeque duplo e também ataca a dama.",
+      "de": "Dein Springer kann beim Wegziehen selbst Schach geben. Finde das Feld, auf dem er Doppelschach gibt und auch die Dame angreift.",
+      "ru": "Твой конь может, уходя, сам объявить шах. Найди поле, где он даёт двойной шах и ещё нападает на ферзя.",
+      "it": "Il tuo cavallo può dare scacco anche lui mentre si sposta. Trova la casa in cui dà scacco doppio e attacca anche la donna.",
+      "tr": "Atın kenara çekilirken kendisi de şah çekebilir. Çifte şah çektiği ve veziri de tehdit ettiği kareyi bul.",
+      "pl": "Twój skoczek może, schodząc z drogi, sam dać szacha. Znajdź pole, z którego daje podwójnego szacha i atakuje też hetmana.",
+      "id": "Kudamu bisa memberi skak sendiri saat menyingkir. Temukan petak tempat ia memberi skak ganda sekaligus menyerang menteri."
+     },
+     "faux": {
+      "e4f6": {
+       "en": "That is a double check, but from f6 your knight does not attack the queen.",
+       "fr": "C'est bien un échec double, mais de f6 ton cavalier n'attaque pas la dame.",
+       "es": "Es un jaque doble, sí, pero desde f6 tu caballo no ataca a la dama.",
+       "pt": "É mesmo um xeque duplo, mas de f6 seu cavalo não ataca a dama.",
+       "de": "Das ist zwar Doppelschach, aber von f6 aus greift dein Springer die Dame nicht an.",
+       "ru": "Это действительно двойной шах, но с f6 твой конь не нападает на ферзя.",
+       "it": "È proprio uno scacco doppio, ma da f6 il tuo cavallo non attacca la donna.",
+       "tr": "Bu gerçekten çifte şah, ama f6'dan atın veziri tehdit etmiyor.",
+       "pl": "To rzeczywiście podwójny szach, ale z f6 twój skoczek nie atakuje hetmana.",
+       "id": "Ini memang skak ganda, tetapi dari f6 kudamu tidak menyerang menteri."
+      },
+      "*": {
+       "en": "Look for a square where your knight hits both the king and the queen.",
+       "fr": "Cherche une case d'où ton cavalier touche à la fois le roi et la dame.",
+       "es": "Busca una casilla desde la que tu caballo alcance a la vez al rey y a la dama.",
+       "pt": "Procure uma casa de onde seu cavalo alcance ao mesmo tempo o rei e a dama.",
+       "de": "Such ein Feld, von dem aus dein Springer König und Dame zugleich erreicht.",
+       "ru": "Найди поле, откуда твой конь бьёт и короля, и ферзя.",
+       "it": "Cerca una casa da cui il tuo cavallo colpisca sia il re sia la donna.",
+       "tr": "Atının hem şaha hem vezire ulaştığı bir kare ara.",
+       "pl": "Szukaj pola, z którego twój skoczek sięga jednocześnie króla i hetmana.",
+       "id": "Cari petak tempat kudamu menjangkau raja dan menteri sekaligus."
+      }
+     },
+     "apres": {
+      "en": "The c7 pawn could have taken your knight, but not during a double check: the king had to move, and the queen fell.",
+      "fr": "Le pion c7 aurait pu prendre ton cavalier, mais pas pendant un échec double : le roi a dû bouger, et la dame est tombée.",
+      "es": "El peón c7 podría haber capturado a tu caballo, pero no durante un jaque doble: el rey tuvo que moverse, y la dama cayó.",
+      "pt": "O peão c7 poderia ter capturado seu cavalo, mas não durante um xeque duplo: o rei teve de se mexer, e a dama caiu.",
+      "de": "Der Bauer c7 hätte deinen Springer schlagen können, aber nicht bei einem Doppelschach: Der König musste ziehen, und die Dame ist gefallen.",
+      "ru": "Пешка c7 могла бы взять твоего коня, но не при двойном шахе: королю пришлось отойти, и ферзь пропал.",
+      "it": "Il pedone c7 avrebbe potuto catturare il tuo cavallo, ma non durante uno scacco doppio: il re ha dovuto muoversi e la donna è caduta.",
+      "tr": "c7 piyonu atını alabilirdi, ama çifte şah varken alamaz: şah kaçmak zorunda kaldı ve vezir düştü.",
+      "pl": "Pion c7 mógłby zbić twojego skoczka, ale nie przy podwójnym szachu: król musiał się ruszyć, a hetman padł.",
+      "id": "Pion c7 sebenarnya bisa memakan kudamu, tetapi tidak saat skak ganda: raja harus bergerak, dan menteri jatuh."
+     }
+    },
+    {
+     "fen": "6k1/1p4pp/8/3N3q/8/1B6/5PPP/6K1 w - - 0 1",
+     "sol": [
+      "d5f6"
+     ],
+     "controle": "meilleur",
+     "controleSuite": true,
+     "suite": [
+      "g8h8",
+      "f6h5"
+     ],
+     "consigne": {
+      "en": "Your bishop aims at the black king through your knight. Move the knight to give double check, attacking the queen at the same time.",
+      "fr": "Ton fou vise le roi noir à travers ton cavalier. Déplace le cavalier pour donner un échec double, et attaque la dame en même temps.",
+      "es": "Tu alfil apunta al rey negro a través de tu caballo. Mueve el caballo para dar jaque doble y ataca a la dama a la vez.",
+      "pt": "Seu bispo mira o rei preto através do seu cavalo. Mova o cavalo para dar xeque duplo e ataque a dama ao mesmo tempo.",
+      "de": "Dein Läufer zielt durch deinen Springer hindurch auf den schwarzen König. Zieh den Springer so, dass er Doppelschach gibt und gleichzeitig die Dame angreift.",
+      "ru": "Твой слон смотрит на чёрного короля сквозь твоего коня. Сходи конём так, чтобы дать двойной шах и одновременно напасть на ферзя.",
+      "it": "Il tuo alfiere mira al re nero attraverso il tuo cavallo. Sposta il cavallo per dare scacco doppio e attacca la donna nello stesso momento.",
+      "tr": "Filin, atının arkasından siyah şahı hedefliyor. Atını çifte şah çekecek ve aynı anda veziri tehdit edecek şekilde oyna.",
+      "pl": "Twój goniec celuje w czarnego króla przez twojego skoczka. Rusz skoczka tak, żeby dać podwójnego szacha i jednocześnie zaatakować hetmana.",
+      "id": "Gajahmu mengincar raja hitam melewati kudamu. Gerakkan kuda untuk memberi skak ganda, sekaligus serang menteri."
+     },
+     "faux": {
+      "d5f4": {
+       "en": "That is a single check: the black queen can block on f7. With a double check, it could not.",
+       "fr": "C'est un échec simple : la dame noire peut se mettre devant, en f7. Avec un échec double, elle n'aurait pas pu.",
+       "es": "Es un jaque simple: la dama negra puede taparse en f7. Con un jaque doble, no habría podido.",
+       "pt": "É um xeque simples: a dama preta pode se colocar na frente, em f7. Com um xeque duplo, ela não poderia.",
+       "de": "Das ist ein einfaches Schach: Die schwarze Dame kann sich auf f7 dazwischenstellen. Bei einem Doppelschach ginge das nicht.",
+       "ru": "Это простой шах: чёрный ферзь может закрыться на f7. При двойном шахе так нельзя.",
+       "it": "È uno scacco semplice: la donna nera può mettersi in mezzo, in f7. Con uno scacco doppio non avrebbe potuto.",
+       "tr": "Bu basit bir şah: siyah vezir f7'ye girip şahı kesebilir. Çifte şah olsaydı bunu yapamazdı.",
+       "pl": "To zwykły szach: czarny hetman może zasłonić na f7. Przy podwójnym szachu by nie mógł.",
+       "id": "Ini skak biasa: menteri hitam bisa menghalangi di f7. Kalau skak ganda, ia tidak bisa."
+      },
+      "*": {
+       "en": "Look for a square where your knight checks the king and hits the queen.",
+       "fr": "Cherche une case d'où ton cavalier donne échec au roi et touche la dame.",
+       "es": "Busca una casilla desde la que tu caballo dé jaque al rey y alcance a la dama.",
+       "pt": "Procure uma casa de onde seu cavalo dê xeque no rei e alcance a dama.",
+       "de": "Such ein Feld, von dem aus dein Springer dem König Schach gibt und die Dame erreicht.",
+       "ru": "Найди поле, откуда твой конь объявляет шах королю и бьёт ферзя.",
+       "it": "Cerca una casa da cui il tuo cavallo dia scacco al re e colpisca la donna.",
+       "tr": "Atının şaha şah çektiği ve vezire ulaştığı bir kare ara.",
+       "pl": "Szukaj pola, z którego twój skoczek daje szacha królowi i sięga hetmana.",
+       "id": "Cari petak tempat kudamu memberi skak kepada raja dan menjangkau menteri."
+      }
+     },
+     "apres": {
+      "en": "The g7 pawn attacked f6, but during a double check it could not take. The king moved, and the queen fell.",
+      "fr": "Le pion g7 attaquait f6, mais pendant un échec double il ne pouvait pas prendre. Le roi a bougé, et la dame est tombée.",
+      "es": "El peón g7 atacaba f6, pero durante un jaque doble no podía capturar. El rey se movió, y la dama cayó.",
+      "pt": "O peão g7 atacava f6, mas durante um xeque duplo não podia capturar. O rei se mexeu, e a dama caiu.",
+      "de": "Der Bauer g7 griff f6 an, durfte aber bei einem Doppelschach nicht schlagen. Der König ist gezogen, und die Dame ist gefallen.",
+      "ru": "Пешка g7 била поле f6, но при двойном шахе брать не могла. Король отошёл, и ферзь пропал.",
+      "it": "Il pedone g7 attaccava f6, ma durante uno scacco doppio non poteva catturare. Il re si è mosso e la donna è caduta.",
+      "tr": "g7 piyonu f6'yı tehdit ediyordu ama çifte şahta alamazdı. Şah kaçtı ve vezir düştü.",
+      "pl": "Pion g7 atakował f6, ale przy podwójnym szachu nie mógł bić. Król się ruszył, a hetman padł.",
+      "id": "Pion g7 menyerang f6, tetapi saat skak ganda ia tidak boleh memakan. Raja bergerak, dan menteri jatuh."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Mate by double check",
+    "fr": "Le mat par échec double",
+    "es": "El mate con jaque doble",
+    "pt": "O mate com xeque duplo",
+    "de": "Matt durch Doppelschach",
+    "ru": "Мат двойным шахом",
+    "it": "Il matto con scacco doppio",
+    "tr": "Çifte şahla mat",
+    "pl": "Mat podwójnym szachem",
+    "id": "Skakmat dengan skak ganda"
+   },
+   "intro": {
+    "en": "A double check is often mate, even when the king has defenders: they can neither capture nor block. All it takes is that the king has no free square left.",
+    "fr": "Un échec double est souvent mat, même quand le roi a des défenseurs : ils ne peuvent ni prendre ni se mettre devant. Il suffit que le roi n'ait plus de case libre.",
+    "es": "Un jaque doble suele ser mate, aunque el rey tenga defensores: no pueden ni capturar ni taparse. Basta con que el rey no tenga casillas libres.",
+    "pt": "Um xeque duplo muitas vezes é mate, mesmo quando o rei tem defensores: eles não podem capturar nem bloquear. Basta que o rei não tenha mais casas livres.",
+    "de": "Ein Doppelschach ist oft Matt, selbst wenn der König Verteidiger hat: Sie können weder schlagen noch dazwischenziehen. Es reicht, dass der König kein freies Feld mehr hat.",
+    "ru": "Двойной шах часто оказывается матом, даже если у короля есть защитники: они не могут ни взять, ни закрыть. Достаточно, чтобы у короля не было свободных полей.",
+    "it": "Uno scacco doppio è spesso matto, anche quando il re ha dei difensori: non possono né catturare né mettersi in mezzo. Basta che il re non abbia più case libere.",
+    "tr": "Çifte şah çoğu zaman mattır, şahın savunucuları olsa bile: ne alabilirler ne araya girebilirler. Şahın boş karesi kalmaması yeter.",
+    "pl": "Podwójny szach często jest matem, nawet gdy król ma obrońców: nie mogą ani bić, ani zasłaniać. Wystarczy, że król nie ma wolnego pola.",
+    "id": "Skak ganda sering kali skakmat, meski raja punya pembela: mereka tidak bisa memakan maupun menghalangi. Cukup raja tidak punya petak kosong lagi."
+   },
+   "exos": [
+    {
+     "fen": "2r4k/5p1p/6p1/4R3/8/8/1B3PPP/6K1 w - - 0 1",
+     "sol": [
+      "e5e8"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your bishop is hidden behind your rook on the long diagonal. Checkmate in one move.",
+      "fr": "Ton fou est caché derrière ta tour, sur la grande diagonale. Fais échec et mat en un coup.",
+      "es": "Tu alfil está escondido detrás de tu torre, en la gran diagonal. Da jaque mate en una jugada.",
+      "pt": "Seu bispo está escondido atrás da sua torre, na grande diagonal. Dê xeque-mate em um lance.",
+      "de": "Dein Läufer steht versteckt hinter deinem Turm, auf der langen Diagonale. Setze in einem Zug matt.",
+      "ru": "Твой слон спрятан за ладьёй на большой диагонали. Поставь мат в один ход.",
+      "it": "Il tuo alfiere è nascosto dietro la tua torre, sulla grande diagonale. Dai scacco matto in una mossa.",
+      "tr": "Filin büyük çaprazda kalenin arkasına gizlenmiş. Tek hamlede mat et.",
+      "pl": "Twój goniec ukrywa się za wieżą, na długiej przekątnej. Daj mata w jednym ruchu.",
+      "id": "Gajahmu bersembunyi di belakang bentengmu, di diagonal panjang. Skakmat dalam satu langkah."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Look for the square where your rook gives check together with your bishop.",
+       "fr": "Ce n'est pas mat. Cherche la case où ta tour donne échec en même temps que ton fou.",
+       "es": "No es mate. Busca la casilla donde tu torre da jaque a la vez que tu alfil.",
+       "pt": "Não é mate. Procure a casa em que sua torre dá xeque junto com seu bispo.",
+       "de": "Das ist kein Matt. Such das Feld, auf dem dein Turm zugleich mit deinem Läufer Schach gibt.",
+       "ru": "Это не мат. Найди поле, где ладья объявляет шах вместе со слоном.",
+       "it": "Non è matto. Cerca la casa in cui la tua torre dà scacco insieme al tuo alfiere.",
+       "tr": "Bu mat değil. Kalenin filinle birlikte şah çektiği kareyi ara.",
+       "pl": "To nie mat. Szukaj pola, z którego wieża daje szacha razem z gońcem.",
+       "id": "Ini bukan skakmat. Cari petak tempat bentengmu memberi skak bersamaan dengan gajahmu."
+      }
+     },
+     "apres": {
+      "en": "Check from the rook and the bishop at once. The black rook could take on e8, but the bishop's check would remain: it is mate.",
+      "fr": "Échec de la tour et du fou en même temps. La tour noire pouvait prendre en e8, mais l'échec du fou serait resté : c'est mat.",
+      "es": "Jaque de la torre y del alfil a la vez. La torre negra podía capturar en e8, pero el jaque del alfil habría seguido: es mate.",
+      "pt": "Xeque da torre e do bispo ao mesmo tempo. A torre preta podia capturar em e8, mas o xeque do bispo continuaria: é mate.",
+      "de": "Schach von Turm und Läufer zugleich. Der schwarze Turm konnte auf e8 schlagen, aber das Schach des Läufers wäre geblieben: Das ist Matt.",
+      "ru": "Шах ладьёй и слоном одновременно. Чёрная ладья могла взять на e8, но шах слона остался бы: это мат.",
+      "it": "Scacco della torre e dell'alfiere insieme. La torre nera poteva catturare in e8, ma lo scacco dell'alfiere sarebbe rimasto: è matto.",
+      "tr": "Kale ve fil aynı anda şah çekiyor. Siyah kale e8'de alabilirdi ama filin şahı sürerdi: bu mat.",
+      "pl": "Szach wieżą i gońcem naraz. Czarna wieża mogła bić na e8, ale szach gońca by został: to mat.",
+      "id": "Skak dari benteng dan gajah sekaligus. Benteng hitam bisa memakan di e8, tetapi skak gajah tetap ada: ini skakmat."
+     }
+    },
+    {
+     "fen": "3qkb2/3p1pp1/8/8/4N3/8/5PPP/4R1K1 w - - 0 1",
+     "sol": [
+      "e4d6",
+      "e4f6"
+     ],
+     "mat": true,
+     "consigne": {
+      "en": "Your rook aims at the black king behind your knight. Checkmate in one move: there are two good squares.",
+      "fr": "Ta tour vise le roi noir derrière ton cavalier. Fais échec et mat en un coup : il y a deux bonnes cases.",
+      "es": "Tu torre apunta al rey negro detrás de tu caballo. Da jaque mate en una jugada: hay dos casillas buenas.",
+      "pt": "Sua torre mira o rei preto atrás do seu cavalo. Dê xeque-mate em um lance: há duas casas boas.",
+      "de": "Dein Turm zielt hinter deinem Springer auf den schwarzen König. Setze in einem Zug matt: Es gibt zwei richtige Felder.",
+      "ru": "Твоя ладья смотрит на чёрного короля из-за коня. Поставь мат в один ход: подходят два поля.",
+      "it": "La tua torre mira al re nero dietro il tuo cavallo. Dai scacco matto in una mossa: ci sono due case giuste.",
+      "tr": "Kalen atının arkasından siyah şahı hedefliyor. Tek hamlede mat et: iki doğru kare var.",
+      "pl": "Twoja wieża celuje w czarnego króla zza skoczka. Daj mata w jednym ruchu: są dwa dobre pola.",
+      "id": "Bentengmu mengincar raja hitam dari belakang kudamu. Skakmat dalam satu langkah: ada dua petak yang benar."
+     },
+     "faux": {
+      "*": {
+       "en": "That is not mate. Your knight must give check too.",
+       "fr": "Ce n'est pas mat. Ton cavalier doit donner échec lui aussi.",
+       "es": "No es mate. Tu caballo también tiene que dar jaque.",
+       "pt": "Não é mate. Seu cavalo também precisa dar xeque.",
+       "de": "Das ist kein Matt. Auch dein Springer muss Schach geben.",
+       "ru": "Это не мат. Твой конь тоже должен объявить шах.",
+       "it": "Non è matto. Anche il tuo cavallo deve dare scacco.",
+       "tr": "Bu mat değil. Atın da şah çekmeli.",
+       "pl": "To nie mat. Twój skoczek też musi dać szacha.",
+       "id": "Ini bukan skakmat. Kudamu juga harus memberi skak."
+      }
+     },
+     "apres": {
+      "en": "The king is boxed in by its own pieces, and the double check rules out taking your knight or blocking.",
+      "fr": "Le roi est entouré de ses propres pièces, et l'échec double interdit de prendre ton cavalier ou de se mettre devant.",
+      "es": "El rey está rodeado de sus propias piezas, y el jaque doble no permite capturar tu caballo ni taparse.",
+      "pt": "O rei está cercado pelas próprias peças, e o xeque duplo impede capturar seu cavalo ou bloquear.",
+      "de": "Der König ist von eigenen Figuren umgeben, und das Doppelschach verbietet, deinen Springer zu schlagen oder dazwischenzuziehen.",
+      "ru": "Король окружён своими фигурами, а двойной шах не даёт ни взять коня, ни закрыться.",
+      "it": "Il re è circondato dai suoi pezzi, e lo scacco doppio impedisce di catturare il tuo cavallo o di mettersi in mezzo.",
+      "tr": "Şah kendi taşlarıyla çevrili, çifte şah da atını almayı ya da araya girmeyi engelliyor.",
+      "pl": "Król jest otoczony własnymi bierkami, a podwójny szach nie pozwala zbić skoczka ani zasłonić.",
+      "id": "Raja dikelilingi bidaknya sendiri, dan skak ganda membuat kudamu tidak bisa dimakan atau dihalangi."
+     }
+    }
+   ]
+  },
+  {
+   "titre": {
+    "en": "Seeing the discovery coming",
+    "fr": "Voir venir la découverte",
+    "es": "Ver venir la descubierta",
+    "pt": "Prever o xeque descoberto",
+    "de": "Den Abzug kommen sehen",
+    "ru": "Предвидеть вскрытие",
+    "it": "Vedere arrivare la scoperta",
+    "tr": "Açarak şahı önceden görmek",
+    "pl": "Przewidzieć odsłonę",
+    "id": "Melihat skak terbuka datang"
+   },
+   "intro": {
+    "en": "The same weapon can be used against you. When an enemy piece stands in front of a rook or bishop aimed at your king, the threat is already there: take your king off the line before the piece steps aside.",
+    "fr": "La même arme peut servir contre toi. Quand une pièce adverse est devant une tour ou un fou qui vise ton roi, la menace est déjà là : enlève ton roi de la ligne avant qu'elle s'écarte.",
+    "es": "La misma arma puede usarse contra ti. Cuando una pieza rival está delante de una torre o un alfil que apunta a tu rey, la amenaza ya existe: saca tu rey de la línea antes de que se aparte.",
+    "pt": "A mesma arma pode ser usada contra você. Quando uma peça adversária está na frente de uma torre ou de um bispo que mira seu rei, a ameaça já existe: tire seu rei da linha antes que ela saia do caminho.",
+    "de": "Dieselbe Waffe kann sich gegen dich richten. Steht eine gegnerische Figur vor einem Turm oder Läufer, der auf deinen König zielt, ist die Drohung schon da: Nimm deinen König von der Linie, bevor die Figur wegzieht.",
+    "ru": "То же оружие может обернуться против тебя. Если фигура соперника стоит перед ладьёй или слоном, которые смотрят на твоего короля, угроза уже есть: убери короля с линии, пока она не ушла.",
+    "it": "La stessa arma può essere usata contro di te. Quando un pezzo avversario è davanti a una torre o a un alfiere che mira al tuo re, la minaccia c'è già: togli il re dalla linea prima che si sposti.",
+    "tr": "Aynı silah sana karşı da kullanılabilir. Rakip bir taş, şahını hedefleyen bir kalenin ya da filin önündeyse tehdit zaten vardır: o taş kenara çekilmeden şahını o hattan çıkar.",
+    "pl": "Ta sama broń może zostać użyta przeciwko tobie. Gdy bierka przeciwnika stoi przed wieżą albo gońcem, który celuje w twojego króla, groźba już istnieje: zabierz króla z tej linii, zanim bierka zejdzie z drogi.",
+    "id": "Senjata yang sama bisa dipakai melawanmu. Saat bidak lawan berdiri di depan benteng atau gajah yang mengincar rajamu, ancamannya sudah ada: pindahkan rajamu dari jalur itu sebelum bidak tersebut menyingkir."
+   },
+   "exos": [
+    {
+     "fen": "3r2k1/b4ppp/8/8/3n4/8/PPPQ2PP/4R1K1 w - - 0 1",
+     "sol": [
+      "g1h1",
+      "g1f1"
+     ],
+     "controle": "meilleur",
+     "consigne": {
+      "en": "The black bishop aims at your king through the knight on d4. If the knight steps aside, that is check. Put your king to safety first.",
+      "fr": "Le fou noir vise ton roi à travers le cavalier d4. Si le cavalier s'écarte, c'est échec. Mets ton roi à l'abri avant.",
+      "es": "El alfil negro apunta a tu rey a través del caballo d4. Si el caballo se aparta, es jaque. Pon tu rey a salvo antes.",
+      "pt": "O bispo preto mira seu rei através do cavalo d4. Se o cavalo sair do caminho, é xeque. Coloque seu rei em segurança antes.",
+      "de": "Der schwarze Läufer zielt durch den Springer d4 hindurch auf deinen König. Zieht der Springer weg, ist es Schach. Bring deinen König vorher in Sicherheit.",
+      "ru": "Чёрный слон смотрит на твоего короля сквозь коня d4. Если конь уйдёт, будет шах. Спрячь короля заранее.",
+      "it": "L'alfiere nero mira al tuo re attraverso il cavallo d4. Se il cavallo si sposta, è scacco. Metti il re al sicuro prima.",
+      "tr": "Siyah fil, d4'teki atın arkasından şahını hedefliyor. At kenara çekilirse şah olur. Şahını önceden güvenli bir yere koy.",
+      "pl": "Czarny goniec celuje w twojego króla przez skoczka d4. Jeśli skoczek zejdzie z drogi, będzie szach. Schowaj króla wcześniej.",
+      "id": "Gajah hitam mengincar rajamu melewati kuda d4. Kalau kuda menyingkir, itu skak. Amankan rajamu lebih dulu."
+     },
+     "faux": {
+      "*": {
+       "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
+       "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup.",
+       "es": "Tu rey sigue en la diagonal del alfil negro: si el caballo se aparta, es jaque, y ya no eliges tu jugada.",
+       "pt": "Seu rei continua na diagonal do bispo preto: se o cavalo sair do caminho, é xeque, e você não escolhe mais o seu lance.",
+       "de": "Dein König bleibt auf der Diagonale des schwarzen Läufers: Zieht der Springer weg, ist es Schach, und du kannst deinen Zug nicht mehr frei wählen.",
+       "ru": "Твой король остаётся на диагонали чёрного слона: если конь уйдёт, будет шах, и выбирать ход ты уже не сможешь.",
+       "it": "Il tuo re resta sulla diagonale dell'alfiere nero: se il cavallo si sposta, è scacco, e non scegli più la tua mossa.",
+       "tr": "Şahın siyah filin çaprazında kalıyor: at kenara çekilirse şah olur ve hamleni artık sen seçemezsin.",
+       "pl": "Twój król zostaje na przekątnej czarnego gońca: jeśli skoczek zejdzie z drogi, będzie szach i nie wybierzesz już ruchu.",
+       "id": "Rajamu tetap di diagonal gajah hitam: kalau kuda menyingkir, itu skak, dan kamu tidak bisa lagi memilih langkahmu."
+      },
+      "d2e3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      },
+      "d2f2": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      },
+      "e1e3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      }
+     },
+     "apres": {
+      "en": "Now the knight may step aside: it is no longer check.",
+      "fr": "Le cavalier peut bien s'écarter maintenant : ce n'est plus échec.",
+      "es": "Ahora el caballo ya puede apartarse: no es jaque.",
+      "pt": "Agora o cavalo pode sair do caminho: não é mais xeque.",
+      "de": "Jetzt darf der Springer ruhig wegziehen: Es ist kein Schach mehr.",
+      "ru": "Теперь конь может уходить: шаха уже не будет.",
+      "it": "Ora il cavallo può pure spostarsi: non è più scacco.",
+      "tr": "Artık at kenara çekilebilir: şah olmaz.",
+      "pl": "Teraz skoczek może zejść z drogi: to już nie szach.",
+      "id": "Sekarang kuda boleh menyingkir: itu bukan skak lagi."
+     }
+    },
+    {
+     "fen": "1k2r3/ppp4b/8/8/4n3/8/PP2QPPP/1K1R4 w - - 0 1",
+     "sol": [
+      "b1a1",
+      "b1c1"
+     ],
+     "controle": "meilleur",
+     "consigne": {
+      "en": "Same idea on the other side: the black bishop aims at your king through the knight on e4. Put your king to safety before the knight steps aside.",
+      "fr": "Même idée de l'autre côté : le fou noir vise ton roi à travers le cavalier e4. Mets ton roi à l'abri avant que le cavalier s'écarte.",
+      "es": "La misma idea en el otro lado: el alfil negro apunta a tu rey a través del caballo e4. Pon tu rey a salvo antes de que el caballo se aparte.",
+      "pt": "A mesma ideia do outro lado: o bispo preto mira seu rei através do cavalo e4. Coloque seu rei em segurança antes que o cavalo saia do caminho.",
+      "de": "Dieselbe Idee auf der anderen Seite: Der schwarze Läufer zielt durch den Springer e4 hindurch auf deinen König. Bring deinen König in Sicherheit, bevor der Springer wegzieht.",
+      "ru": "Та же идея с другой стороны: чёрный слон смотрит на твоего короля сквозь коня e4. Спрячь короля, пока конь не ушёл.",
+      "it": "Stessa idea dall'altra parte: l'alfiere nero mira al tuo re attraverso il cavallo e4. Metti il re al sicuro prima che il cavallo si sposti.",
+      "tr": "Aynı fikir öbür tarafta: siyah fil, e4'teki atın arkasından şahını hedefliyor. At kenara çekilmeden şahını güvenli bir yere koy.",
+      "pl": "Ten sam pomysł po drugiej stronie: czarny goniec celuje w twojego króla przez skoczka e4. Schowaj króla, zanim skoczek zejdzie z drogi.",
+      "id": "Ide yang sama di sisi lain: gajah hitam mengincar rajamu melewati kuda e4. Amankan rajamu sebelum kuda menyingkir."
+     },
+     "faux": {
+      "*": {
+       "en": "Your king stays on the black bishop's diagonal: if the knight steps aside, that is check, and you no longer choose your move.",
+       "fr": "Ton roi reste sur la diagonale du fou noir : si le cavalier s'écarte, c'est échec, et tu ne choisis plus ton coup.",
+       "es": "Tu rey sigue en la diagonal del alfil negro: si el caballo se aparta, es jaque, y ya no eliges tu jugada.",
+       "pt": "Seu rei continua na diagonal do bispo preto: se o cavalo sair do caminho, é xeque, e você não escolhe mais o seu lance.",
+       "de": "Dein König bleibt auf der Diagonale des schwarzen Läufers: Zieht der Springer weg, ist es Schach, und du kannst deinen Zug nicht mehr frei wählen.",
+       "ru": "Твой король остаётся на диагонали чёрного слона: если конь уйдёт, будет шах, и выбирать ход ты уже не сможешь.",
+       "it": "Il tuo re resta sulla diagonale dell'alfiere nero: se il cavallo si sposta, è scacco, e non scegli più la tua mossa.",
+       "tr": "Şahın siyah filin çaprazında kalıyor: at kenara çekilirse şah olur ve hamleni artık sen seçemezsin.",
+       "pl": "Twój król zostaje na przekątnej czarnego gońca: jeśli skoczek zejdzie z drogi, będzie szach i nie wybierzesz już ruchu.",
+       "id": "Rajamu tetap di diagonal gajah hitam: kalau kuda menyingkir, itu skak, dan kamu tidak bisa lagi memilih langkahmu."
+      },
+      "e2d3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      },
+      "e2c2": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      },
+      "d1d3": {
+       "en": "Your piece steps in front of your king: if the knight steps aside, the black bishop pins it, and you lose it.",
+       "fr": "Ta pièce se met devant ton roi : si le cavalier s'écarte, elle est clouée par le fou noir, et tu la perds.",
+       "es": "Tu pieza se pone delante de tu rey: si el caballo se aparta, el alfil negro la clava, y la pierdes.",
+       "pt": "Sua peça se coloca na frente do seu rei: se o cavalo sair do caminho, o bispo preto a crava, e você a perde.",
+       "de": "Deine Figur stellt sich vor deinen König: Zieht der Springer weg, fesselt sie der schwarze Läufer, und du verlierst sie.",
+       "ru": "Твоя фигура встаёт перед королём: если конь уйдёт, чёрный слон её свяжет, и ты её потеряешь.",
+       "it": "Il tuo pezzo si mette davanti al re: se il cavallo si sposta, l'alfiere nero lo inchioda e lo perdi.",
+       "tr": "Taşın şahının önüne geçiyor: at kenara çekilirse siyah fil onu açmaza alır ve onu kaybedersin.",
+       "pl": "Twoja bierka staje przed królem: jeśli skoczek zejdzie z drogi, czarny goniec ją zwiąże i ją stracisz.",
+       "id": "Bidakmu berdiri di depan rajamu: kalau kuda menyingkir, gajah hitam memakunya, dan kamu kehilangan bidak itu."
+      }
+     },
+     "apres": {
+      "en": "Now the knight may step aside: it is no longer check.",
+      "fr": "Le cavalier peut bien s'écarter maintenant : ce n'est plus échec.",
+      "es": "Ahora el caballo ya puede apartarse: no es jaque.",
+      "pt": "Agora o cavalo pode sair do caminho: não é mais xeque.",
+      "de": "Jetzt darf der Springer ruhig wegziehen: Es ist kein Schach mehr.",
+      "ru": "Теперь конь может уходить: шаха уже не будет.",
+      "it": "Ora il cavallo può pure spostarsi: non è più scacco.",
+      "tr": "Artık at kenara çekilebilir: şah olmaz.",
+      "pl": "Teraz skoczek może zejść z drogi: to już nie szach.",
+      "id": "Sekarang kuda boleh menyingkir: itu bukan skak lagi."
+     }
+    }
+   ]
+  }
+ ],
+ "boss": {
+  "fen": "rnbqk1nr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "niveau": 2,
+  "titre": {
+   "en": "The boss: a stronger computer, without a bishop",
+   "fr": "Le boss : l'ordinateur plus fort, sans un fou",
+   "es": "El jefe: un ordenador más fuerte, sin un alfil",
+   "pt": "O chefão: um computador mais forte, sem um bispo",
+   "de": "Der Boss: ein stärkerer Computer, ohne einen Läufer",
+   "ru": "Босс: компьютер сильнее, без одного слона",
+   "it": "Il boss: un computer più forte, senza un alfiere",
+   "tr": "Boss: daha güçlü bilgisayar, bir fili eksik",
+   "pl": "Boss: silniejszy komputer, bez gońca",
+   "id": "Bos: komputer yang lebih kuat, tanpa satu gajah"
+  },
+  "intro": {
+   "en": "Beat the computer at level 2: it starts a bishop down. On every move, check whether one of your pieces can step aside with check. No clock, and you can take back a move.",
+   "fr": "Bats l'ordinateur au niveau 2 : il commence avec un fou de moins. À chaque coup, regarde si une de tes pièces peut s'écarter avec échec. Pas de pendule, et tu peux reprendre un coup.",
+   "es": "Gana al ordenador en el nivel 2: empieza con un alfil de menos. En cada jugada, mira si una de tus piezas puede apartarse dando jaque. Sin reloj, y puedes deshacer una jugada.",
+   "pt": "Vença o computador no nível 2: ele começa com um bispo a menos. A cada lance, veja se uma das suas peças pode sair do caminho dando xeque. Sem relógio, e você pode voltar um lance.",
+   "de": "Schlag den Computer auf Stufe 2: Er beginnt mit einem Läufer weniger. Schau bei jedem Zug, ob eine deiner Figuren mit Schach wegziehen kann. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+   "ru": "Обыграй компьютер на уровне 2: он начинает без одного слона. На каждом ходу смотри, может ли твоя фигура уйти с шахом. Без часов, и ход можно взять назад.",
+   "it": "Batti il computer al livello 2: parte con un alfiere in meno. A ogni mossa, guarda se un tuo pezzo può spostarsi dando scacco. Niente orologio, e puoi ritirare una mossa.",
+   "tr": "Bilgisayarı 2. seviyede yen: oyuna bir fili eksik başlıyor. Her hamlede taşlarından birinin şah çekerek kenara çekilip çekilemeyeceğine bak. Saat yok ve hamleni geri alabilirsin.",
+   "pl": "Pokonaj komputer na poziomie 2: zaczyna bez jednego gońca. W każdym ruchu sprawdzaj, czy któraś z twoich bierek może zejść z drogi z szachem. Bez zegara, a ruch można cofnąć.",
+   "id": "Kalahkan komputer di tingkat 2: ia mulai dengan kekurangan satu gajah. Di setiap langkah, lihat apakah salah satu bidakmu bisa menyingkir sambil memberi skak. Tanpa jam, dan kamu boleh membatalkan langkah."
+  },
+  "gagne": {
+   "en": "Boss beaten. You know how to unmask a check.",
+   "fr": "Boss battu. Tu sais démasquer un échec.",
+   "es": "Jefe derrotado. Sabes destapar un jaque.",
+   "pt": "Chefão derrotado. Você sabe descobrir um xeque.",
+   "de": "Boss besiegt. Du weißt, wie man ein Abzugsschach gibt.",
+   "ru": "Босс побеждён. Ты умеешь вскрывать шах.",
+   "it": "Boss battuto. Sai scoprire uno scacco.",
+   "tr": "Boss yenildi. Açarak şah çekmeyi biliyorsun.",
+   "pl": "Boss pokonany. Umiesz odsłonić szacha.",
+   "id": "Bos dikalahkan. Kamu tahu cara membuka skak."
+  }
+ }
+}

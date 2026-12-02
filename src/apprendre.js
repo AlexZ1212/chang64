@@ -27,9 +27,12 @@
  * debute » (ui3.js), qui joue le chapitre designe par lecon / leconCh.
  *
  * Colle apres jouer.js et avant navigation.js (badges_build.js). */
-const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss}] dans l'ordre du chemin */
+const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h}] dans l'ordre du chemin (s : section, h : hors du test) */
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
+/* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
+   « Tacticien » valide par Alexandre). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -50,6 +53,8 @@ let cheminOrigine = "home";    /* l'ecran ou la croix d'une lecon ramene */
 const leconsEtat = {};         /* etat a l'ecran des chapitres deja ouverts */
 
 function cheminIndex(id) { return CHEMIN_PLAN.findIndex(c => c.id === id); }
+/* Le premier chapitre que le test de placement ne couvre pas, ou -1. */
+function cheminHors() { return CHEMIN_PLAN.findIndex(c => c.h); }
 function cheminCh(id) { return cheminD ? cheminD.chapitres.find(c => c.id === id) || null : null; }
 function cheminEtapes(id) { const c = cheminCh(id); return c && c.etapes ? c.etapes : null; }
 
@@ -80,6 +85,14 @@ function cheminNormaliser(d) {
   if (Array.isArray(d.o)) o.o = d.o.filter(id => cheminIndex(id) >= 0);
   o.o = Array.from(new Set(o.o.concat(cheminHerite(d))));
   if (d.p && typeof d.p === "object") o.p = d.p;
+  /* « Tout trouve » au test (entree « fin ») date d'avant les chapitres que
+     le test ne couvre pas (2026-12-01, section Tactique) : le joueur entre au
+     premier d'entre eux, au lieu de rester devant une porte fermee. */
+  const hors = cheminHors();
+  if (o.p && o.p.e === "fin" && hors >= 0) {
+    o.p = Object.assign({}, o.p, { e: CHEMIN_PLAN[hors].id });
+    if (!o.o.includes(CHEMIN_PLAN[hors].id)) o.o.push(CHEMIN_PLAN[hors].id);
+  }
   return o;
 }
 async function cheminLire() {
@@ -478,14 +491,15 @@ if (typeof renderResult === "function") {
 });
 
 /* ---------- Badges du chemin (2026-11-23, liste validee par Alexandre) ----------
-   Quatorze badges, famille « apprendre » du catalogue :
+   Dix-neuf badges (quatorze le 23/11, cinq de tactique le 01/12), famille « apprendre » :
    - ch_<chapitre> : toutes les lecons du chapitre sont reussies (chapitres 2 a
      9 ; le chapitre 1 a deja les siens, famille « debut »). Le boss n'est pas
      demande, et le test de placement ne donne aucun badge de chapitre : il
      faut faire les lecons ;
    - boss_1 : un boss battu ; boss_net : un boss battu sans avoir perdu contre
      lui avant ; boss_tous : tous les boss battus ;
-   - chemin_fini : les lecons de tous les chapitres, « Je debute » compris ;
+   - chemin_fini : les lecons de tous les chapitres des bases, « Je debute » compris ;
+   - tactique_fini (« Tacticien », 01/12) : les lecons des quatre chapitres de tactique ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a
@@ -496,20 +510,28 @@ if (typeof renderResult === "function") {
    moments, et seulement la). Ce qui a ete merite avant ce lot, ou sur un autre
    appareil, entre dans la collection sans fenetre (cheminRattraper). */
 function cheminBadgesIds() {
-  const ids = [], avecBoss = [];
+  const ids = [], avecBoss = [], bossBases = [];
   let tous = true;
   for (let i = 0; i < CHEMIN_PLAN.length; i++) {
-    const c = CHEMIN_PLAN[i], e = cheminEtat(i);
-    if (!e.fini) tous = false;
+    const c = CHEMIN_PLAN[i], e = cheminEtat(i), bases = !(c.s > 0);
+    if (!e.fini && bases) tous = false;
     if (i < 1) continue;
     if (e.fini) ids.push("ch_" + c.id);
     if (c.boss) avecBoss.push(e);
+    if (c.boss && bases) bossBases.push(e);
   }
   const battus = avecBoss.filter(e => e.boss);
   if (battus.length) ids.push("boss_1");
   if (battus.some(e => !e.defaites)) ids.push("boss_net");
-  if (avecBoss.length && battus.length === avecBoss.length) ids.push("boss_tous");
+  /* « Tombeur de boss » et « Sommet » restent ceux des bases (section 1),
+     decision d'Alexandre du 01/12 : leurs textes disent « des bases ». */
+  if (bossBases.length && bossBases.every(e => e.boss)) ids.push("boss_tous");
   if (tous) ids.push("chemin_fini");
+  /* Un badge par section apres les bases (2026-12-01) : toutes ses lecons finies. */
+  for (const k in CHEMIN_SECTION_BADGE) {
+    const L = CHEMIN_PLAN.map((c, i) => i).filter(i => CHEMIN_PLAN[i].s === +k);
+    if (L.length && L.every(i => cheminEtat(i).fini)) ids.push(CHEMIN_SECTION_BADGE[k]);
+  }
   const p = chemin.p;
   if (p && p.t) {
     ids.push("test_fait");
@@ -714,6 +736,9 @@ function testCalculer() {
   };
   let entree = CHEMIN_PLAN.length;
   for (let i = 0; i < CHEMIN_PLAN.length && entree === CHEMIN_PLAN.length; i++) if (!acquis(i)) entree = i;
+  /* Le test ne fait jamais sauter un chapitre qu'il ne couvre pas (2026-12-01). */
+  const hors = cheminHors();
+  if (hors >= 0 && entree > hors) entree = hors;
   const palier = TEST_NIVEAUX[Math.round(score * 10 / P.length)] || TEST_NIVEAUX[0];
   const force = score * 10 / P.length >= 10 ? 3 : score * 10 / P.length >= 7 ? 2 : 1;
   /* Ce qui a deja ete gagne en jouant n'est jamais ecrase par le test. */
@@ -948,7 +973,7 @@ abonner("ecran", "apprendre", {
   avant(e) {
     const m = e.args[0], d = mode;
     if (d === "debut" && m !== "debut" && test.actif) testArreter();
-    if (d === "apprendre" && m !== "apprendre") apPartiesRanger();
+    if (d === "apprendre" && m !== "apprendre") { apPartiesRanger(); if (typeof cheminDeplies !== "undefined") cheminDeplies.clear(); }
     return d;
   },
   apres(e, d) { if (e.args[0] !== "apprendre" && d === "debut" && mode !== "debut") leconAjuster(true); }

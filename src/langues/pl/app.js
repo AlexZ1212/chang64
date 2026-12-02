@@ -1785,5 +1785,11 @@ module.exports = {
 "The coach's word":"Słowo trenera",
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Najczęściej wraca: {pattern}, {n} z {total} twoich błędów.",
 "Look at the lesson before redoing them.":"Zajrzyj do lekcji, zanim rozwiążesz je ponownie.",
-"Next medal: {n} of {total}":"Następny medal: {n} z {total}"
+"Next medal: {n} of {total}":"Następny medal: {n} z {total}",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"Część {n}",
+"All chapters finished":"Wszystkie rozdziały ukończone",
+"Lessons done, bosses beaten":"Lekcje ukończone, bossowie pokonani",
+"Lessons done":"Lekcje ukończone",
+"Review →":"Powtórz →"
 };

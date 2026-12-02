@@ -24,6 +24,7 @@ function charger() {
     if (c.id !== id) throw new Error("chemin/" + id + ".json : id attendu « " + id + " », trouve « " + c.id + " »");
     return c;
   });
+  if (!Array.isArray(plan.sections)) plan.sections = [];
   return { plan, chapitres, placement: lire("placement.json") };
 }
 
@@ -108,6 +109,18 @@ function controler(D) {
     if (c.boss) { try { new Game(c.boss.fen); } catch (e) { throw new Error("Chemin, chapitre " + c.id + " : position du boss illisible"); } }
   }
   const ids = D.chapitres.map(c => c.id);
+  /* Les sections du chemin (2026-12-01, « Les bases », « Tactique »...) :
+     chacune commence a un chapitre (de), dans l'ordre du chemin, la premiere
+     au chapitre 1. Sans section, le chemin reste une seule liste. */
+  let avant = -1;
+  D.plan.sections.forEach((s, k) => {
+    const ou = "Chemin, section " + (k + 1) + " : ", i = ids.indexOf(s.de);
+    if (i < 0) throw new Error(ou + "chapitre de depart inconnu " + s.de);
+    if (k === 0 && i !== 0) throw new Error(ou + "la premiere section commence au chapitre 1");
+    if (i <= avant) throw new Error(ou + "les sections ne suivent pas l'ordre du chemin");
+    if (!s.id || !s.titre || !s.desc) throw new Error(ou + "id, titre ou desc manquant");
+    avant = i;
+  });
   D.placement.positions.forEach((p, i) => {
     controlerExo(p, "test de placement, position " + (i + 1));
     if (p.chapitre && !ids.includes(p.chapitre)) throw new Error("Chemin, test de placement, position " + (i + 1) + " : chapitre inconnu " + p.chapitre);
@@ -118,7 +131,17 @@ function controler(D) {
 function plan() {
   const D = charger();
   controler(D);
-  return JSON.stringify(D.chapitres.map(c => c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 }));
+  /* s : la section du chapitre (son rang, a partir de 0) ; h : le chapitre
+     est au-dela de ce que couvre le test de placement (2026-12-01) : le test
+     ne peut pas le faire sauter, et qui a tout trouve y entre. */
+  const sec = sectionDe(D), couvert = Math.max(-1, ...D.placement.positions.map(p => D.chapitres.findIndex(c => c.id === p.chapitre)));
+  return JSON.stringify(D.chapitres.map((c, i) => Object.assign(c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 },
+    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {})));
+}
+/* Le rang de la section de chaque chapitre. */
+function sectionDe(D) {
+  const debuts = D.plan.sections.map(s => D.chapitres.findIndex(c => c.id === s.de));
+  return D.chapitres.map((c, i) => Math.max(0, debuts.filter(d => d <= i).length - 1));
 }
 /* Le nombre de positions du test de placement (jeton __CHEMIN_TEST__ de
    apprendre.js) : le badge « Sans faute » demande de les trouver toutes. */
@@ -163,6 +186,7 @@ function ecrire(OUT, ponct) {
         return o;
       }),
       aVenir: tx(D.plan.aVenir) || "",
+      sections: D.plan.sections.map(s => ({ id: s.id, de: s.de, titre: tx(s.titre), desc: tx(s.desc) })),
       placement: D.placement.positions.map(p => {
         const o = { fen: p.fen, sol: p.sol, ch: p.chapitre || "", ex: tx(p.explication) || "" };
         for (const k of ["avant", "mat"]) if (p[k] !== undefined) o[k] = p[k];

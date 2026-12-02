@@ -98,12 +98,28 @@ async function controlerExo(sf, ex, nom) {
   } else if (ex.controle === "bon") {
     T(nom + " : Stockfish, la solution n'est pas une faute", minSol >= L[0].cp - 80, resume);
   }
+  /* controleSuite (section Tactique, 2026-12-01) : chaque coup de la suite
+     est l'un des meilleurs, le tien comme la defense de l'ordinateur. Le
+     joueur rejoue lui-meme ses coups de la suite : ils doivent etre justes,
+     et la defense montree doit etre la plus tenace. */
+  if (ex.controleSuite && ex.suite) {
+    const joues = (ex.avant ? [ex.avant] : []).concat([ex.sol[0]]);
+    for (let k = 0; k < ex.suite.length; k++) {
+      const Lk = await sf.coups(Game, ex.fen, PROF, joues), ici = Lk.find(x => x.uci === ex.suite[k]);
+      T(nom + " : Stockfish, coup " + (k + 1) + " de la suite (" + ex.suite[k] + ", " + (k % 2 ? "le tien" : "la defense") + ") parmi les meilleurs",
+        !!ici && ici.cp >= Lk[0].cp - 60, Lk.slice(0, 4).map(x => x.uci + ":" + x.cp).join(" "));
+      joues.push(ex.suite[k]);
+    }
+  }
   for (const u of Object.keys(ex.faux || {})) {
     if (u === "*" || (ex.pat || []).includes(u)) continue;
     T(nom + " : Stockfish, le coup " + u + " est bien moins bon que la solution", cp(u) <= minSol - 150, u + ":" + cp(u) + " contre " + minSol);
   }
 }
 
+/* Les boss de la section Tactique : pieces noires en moins (lettres triees)
+   et niveau de l'ordinateur. */
+const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 } };
 (async () => {
   const D = CHEMIN.charger();
   T("le chemin se charge et passe le controle du moteur de regles", (() => { try { CHEMIN.controler(D); return true; } catch (e) { return e.message; } })() === true);
@@ -134,11 +150,19 @@ async function controlerExo(sf, ex, nom) {
     const compte = (x, coul) => x.fen().split(" ")[0].replace(/[^a-zA-Z]/g, "").split("").filter(p => (p === p.toUpperCase()) === (coul === "w")).sort().join("");
     T(c.id + " boss : les Blancs ont toutes leurs pieces et commencent", g.turn === 0 && compte(g, "w") === compte(depart, "w"));
     /* Handicap : une piece (chapitres 2 a 5) ou deux pions (chapitre 6). */
-    { const n = compte(depart, "b").length - compte(g, "b").length, pions = compte(depart, "b").replace(/[^p]/g, "").length - compte(g, "b").replace(/[^p]/g, "").length;
-      T(c.id + " boss : il manque aux Noirs une piece ou deux pions, ou rien (chapitre 7, a egalite)", n === 1 || (n === 2 && pions === 2) || (n === 0 && c.id === "ouverture"), compte(g, "b")); }
+    const manque = compte(depart, "b").split(""), reste = compte(g, "b").split("");
+    for (const x of reste) { const k = manque.indexOf(x); if (k >= 0) manque.splice(k, 1); }
+    const E = BOSS_TACTIQUE[c.id];
+    if (E) {
+      /* Section Tactique (decision d'Alexandre du 01/12) : une echelle fixe. */
+      T(c.id + " boss : il manque aux Noirs « " + E.manque + " », niveau " + E.niveau, manque.join("") === E.manque && c.boss.niveau === E.niveau, manque.join("") + " niveau " + c.boss.niveau);
+    } else {
+      const n = manque.length, pions = manque.filter(x => x === "p").length;
+      T(c.id + " boss : il manque aux Noirs une piece ou deux pions, ou rien (chapitre 7, a egalite)", n === 1 || (n === 2 && pions === 2) || (n === 0 && c.id === "ouverture"), compte(g, "b"));
+      /* Le dernier boss des bases (chapitre 9) joue un cran plus fort. */
+      T(c.id + " boss : niveau le plus facile (niveau 2 pour le chapitre 9)", c.boss.niveau === 1 || (c.boss.niveau === 2 && c.id === "mat2"));
+    }
     T(c.id + " boss : la partie est jouable (20 coups au depart)", g.moves().length === 20);
-    /* Le dernier boss (chapitre 9) joue un cran plus fort. */
-    T(c.id + " boss : niveau le plus facile (niveau 2 pour le dernier chapitre)", c.boss.niveau === 1 || (c.boss.niveau === 2 && c.id === "mat2"));
   }
 
   console.log("\n--- Test de placement ---");
@@ -146,7 +170,12 @@ async function controlerExo(sf, ex, nom) {
   T("au moins dix positions", P.length >= 10, String(P.length));
   const rang = p => p.chapitre ? D.chapitres.findIndex(c => c.id === p.chapitre) : D.chapitres.length;
   T("les positions suivent l'ordre des chapitres", P.every((p, i) => i === 0 || rang(p) >= rang(P[i - 1])), P.map(rang).join(""));
-  T("chaque chapitre sorti a au moins deux positions", D.chapitres.every(c => P.filter(p => p.chapitre === c.id).length >= 2));
+  /* Le test couvre les bases (decision d'Alexandre du 01/12 : test inchange
+     quand sort la section Tactique) ; les chapitres d'apres n'ont pas de
+     position, et qui trouve tout entre au premier d'entre eux. */
+  const finBases = D.plan.sections.length > 1 ? D.chapitres.findIndex(c => c.id === D.plan.sections[1].de) : D.chapitres.length;
+  T("chaque chapitre des bases a au moins deux positions", D.chapitres.slice(0, finBases).every(c => P.filter(p => p.chapitre === c.id).length >= 2));
+  T("aucune position pour les chapitres apres les bases", P.every(p => !p.chapitre || D.chapitres.findIndex(c => c.id === p.chapitre) < finBases));
   T("chaque position est controlee par Stockfish ou par un mat", P.every(p => p.mat || p.controle === "meilleur"));
   for (let i = 0; i < P.length; i++) await controlerExo(sf, P[i], "placement " + (i + 1));
   sf.fermer();
@@ -171,7 +200,7 @@ async function controlerExo(sf, ex, nom) {
   const vous = textes.filter(([, o]) => /\b(vous|votre|vos)\b/i.test(o.fr));
   T("le francais tutoie", vous.length === 0, vous.slice(0, 3).map(x => x[0]).join(" ; "));
   const longs = [];
-  D.chapitres.forEach(c => (c.etapes || []).forEach((et, i) => { for (const l of CODES) { if (et.intro[l].length > 420) longs.push(c.id + " " + (i + 1) + " " + l + " intro"); et.exos.forEach((ex, j) => { if (ex.consigne[l].length > 190) longs.push(c.id + " " + (i + 1) + "." + (j + 1) + " " + l); }); } }));
+  D.chapitres.forEach(c => (c.etapes || []).forEach((et, i) => { for (const l of CODES) { if ((et.intro[l] || "").length > 420) longs.push(c.id + " " + (i + 1) + " " + l + " intro"); et.exos.forEach((ex, j) => { if ((ex.consigne[l] || "").length > 190) longs.push(c.id + " " + (i + 1) + "." + (j + 1) + " " + l); }); } }));
   T("textes courts : une lecon tient sur un ecran de telephone", longs.length === 0, longs.slice(0, 5).join(" ; "));
 
   /* Le fichier construit : ponctuation francaise, et rien d'anglais ailleurs. */

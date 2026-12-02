@@ -1785,5 +1785,11 @@ module.exports = {
 "The coach's word":"Kata pelatih",
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Yang paling sering kembali: {pattern}, {n} dari {total} kesalahanmu.",
 "Look at the lesson before redoing them.":"Lihat pelajarannya sebelum mengerjakannya lagi.",
-"Next medal: {n} of {total}":"Medali berikutnya: {n} dari {total}"
+"Next medal: {n} of {total}":"Medali berikutnya: {n} dari {total}",
+/* Sections du chemin d'Apprendre (2026-12-01). */
+"Section {n}":"Bagian {n}",
+"All chapters finished":"Semua bab selesai",
+"Lessons done, bosses beaten":"Pelajaran selesai, bos dikalahkan",
+"Lessons done":"Pelajaran selesai",
+"Review →":"Ulangi →"
 };

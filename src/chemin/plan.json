@@ -1,3 +1,87 @@
 {
-  "chapitres": ["debut", "regles", "securite", "mats", "menaces", "clouer", "ouverture", "finales", "mat2"]
+  "chapitres": [
+    "debut",
+    "regles",
+    "securite",
+    "mats",
+    "menaces",
+    "clouer",
+    "ouverture",
+    "finales",
+    "mat2",
+    "decouverte",
+    "detourner",
+    "surcharge",
+    "motifs"
+  ],
+  "aVenir": {
+    "en": "Coming next: strategy, endgames, openings.",
+    "fr": "À venir : la stratégie, les finales, les ouvertures.",
+    "es": "Próximamente: la estrategia, los finales, las aperturas.",
+    "pt": "Em breve: a estratégia, os finais, as aberturas.",
+    "de": "Demnächst: Strategie, Endspiele, Eröffnungen.",
+    "ru": "Скоро: стратегия, эндшпили, дебюты.",
+    "it": "In arrivo: la strategia, i finali, le aperture.",
+    "tr": "Yakında: strateji, oyun sonları, açılışlar.",
+    "pl": "Wkrótce: strategia, końcówki, debiuty.",
+    "id": "Segera hadir: strategi, babak akhir, pembukaan."
+  },
+  "sections": [
+    {
+      "id": "bases",
+      "de": "debut",
+      "titre": {
+        "en": "The basics",
+        "fr": "Les bases",
+        "es": "Lo básico",
+        "pt": "O básico",
+        "de": "Die Grundlagen",
+        "ru": "Основы",
+        "it": "Le basi",
+        "tr": "Temeller",
+        "pl": "Podstawy",
+        "id": "Dasar-dasar"
+      },
+      "desc": {
+        "en": "The rules, the first checkmates, the first tactics.",
+        "fr": "Les règles, les premiers mats, les premières tactiques.",
+        "es": "Las reglas, los primeros mates, las primeras tácticas.",
+        "pt": "As regras, os primeiros mates, as primeiras táticas.",
+        "de": "Die Regeln, die ersten Matts, die ersten Taktiken.",
+        "ru": "Правила, первые маты, первая тактика.",
+        "it": "Le regole, i primi matti, le prime tattiche.",
+        "tr": "Kurallar, ilk matlar, ilk taktikler.",
+        "pl": "Zasady, pierwsze maty, pierwsza taktyka.",
+        "id": "Aturan, skak mat pertama, taktik pertama."
+      }
+    },
+    {
+      "id": "tactique",
+      "de": "decouverte",
+      "titre": {
+        "en": "Tactics",
+        "fr": "Tactique",
+        "es": "Táctica",
+        "pt": "Tática",
+        "de": "Taktik",
+        "ru": "Тактика",
+        "it": "Tattica",
+        "tr": "Taktik",
+        "pl": "Taktyka",
+        "id": "Taktik"
+      },
+      "desc": {
+        "en": "The moves that win: unmask, deflect, overload, mate.",
+        "fr": "Les coups qui gagnent : découvrir, détourner, surcharger, mater.",
+        "es": "Las jugadas que ganan: descubrir, desviar, sobrecargar, dar mate.",
+        "pt": "Os lances que ganham: descobrir, desviar, sobrecarregar, dar mate.",
+        "de": "Die Züge, die gewinnen: abziehen, ablenken, überlasten, mattsetzen.",
+        "ru": "Ходы, которые выигрывают: вскрыть, отвлечь, перегрузить, заматовать.",
+        "it": "Le mosse che vincono: scoprire, deviare, sovraccaricare, dare matto.",
+        "tr": "Kazandıran hamleler: açmak, saptırmak, aşırı yüklemek, mat etmek.",
+        "pl": "Ruchy, które wygrywają: odsłonić, odciągnąć, przeciążyć, dać mata.",
+        "id": "Langkah yang menang: membuka, membelokkan, membebani, skakmat."
+      }
+    }
+  ]
 }

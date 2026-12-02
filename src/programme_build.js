@@ -93,4 +93,11 @@ function recoller(html, lire, lots) {
     "\n" + [...tags.matchAll(/src="([^"]+)"/g)].map(x => sans(lire(x[1]))).join("") + (lots || []).map(sans).join("") + "</script>\n");
 }
 
-module.exports = { decouper, balises, recoller, empreinte, PREFIXE };
+/* Textes legaux (2026-12-02) : hors de la page, lus par fetch. jsdom n'en fait
+   pas : les suites les recoivent deja arrives, comme apres le chargement. */
+function recollerLegaux(html, lire) {
+  const m = /"legaux":"(\/data\/legaux-[a-z]+\.json)\?v=/.exec(html);
+  return m ? html.replace("</body>", () => "<script>legauxTextes=" + lire(m[1]).replace(/</g, String.fromCharCode(92) + "u003c") + "</script></body>") : html;
+}
+
+module.exports = { decouper, balises, recoller, recollerLegaux, empreinte, PREFIXE };

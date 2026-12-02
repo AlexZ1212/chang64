@@ -1,5 +1,5 @@
 {
- "_lire": "Textes des 4 badges de la section Finales, 10 langues, en attente de l'accord d'Alexandre sur la planche (../../badges/apprendre/planche-finales-360.png). Chaque entree : [nom, condition (finales_fini seulement), texte]. Rien n'est encore au catalogue.",
+ "_lire": "Textes des 4 badges de la section Finales, 10 langues, planche a montrer a Alexandre (../../badges/apprendre/planche-finales-360.png). Chaque entree : [nom, condition (finales_fini seulement), texte]. Reportes au catalogue et dans src/badges-textes par un commit a part (03/12).",
  "fr": {
   "ch_mattour": [
    "La bonne distance",

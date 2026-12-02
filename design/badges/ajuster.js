@@ -9,7 +9,7 @@ const sharp = require(path.join(__dirname, "..", "..", "src", "node_modules", "s
 const { sansContours } = require("./contours.js");
 const F = path.join(__dirname, "symboles.json");
 const S = JSON.parse(fs.readFileSync(F, "utf8"));
-const PX = 4, T = 48 * PX, RAYON = 23.5, MAXI = 1.5;
+const PX = 4, T = 48 * PX, RAYON = 23.5, MAXI = 1.5, RMAX = 42.3 / 1.45;
 async function masque(m) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="-24 -24 48 48" style="color:#000">${sansContours(m).replace(/var\(--oeil\)/g, "#000")}</svg>`;
   const { data } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -41,6 +41,16 @@ async function rapprocher(s) {
   for (let k = 0; k < 9; k++) { const t = (lo + hi) / 2; if (ecart(B, A, -t, t) >= 1.8) lo = t; else hi = t; }
   return reste + `<g data-accent="1" transform="translate(${(-lo).toFixed(2)} ${lo.toFixed(2)})">${m[1]}</g>`;
 }
+/* Rayon atteint dans la medaille (unites -60..60), blanc sur noir comme le
+   masque de bxMedaille : les contours noirs des pieces ne comptent pas. */
+async function rayonFin(m) {
+  const P = 8, N = 120 * P;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${N}" height="${N}" viewBox="-60 -60 120 120"><rect x="-60" y="-60" width="120" height="120" fill="#000"/><g transform="scale(1.45)" style="color:#fff">${m.replace(/var\(--oeil\)/g, "#000")}</g></svg>`;
+  const { data } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let r = 0;
+  for (let i = 0; i < N * N; i++) if (data[i * 4] > 100) { const d = Math.hypot((i % N + .5) / P - 60, ((i / N | 0) + .5) / P - 60); if (d > r) r = d; }
+  return r;
+}
 (async () => {
   let n = 0;
   for (const [id, v] of Object.entries(S)) {
@@ -63,8 +73,17 @@ async function rapprocher(s) {
     /* Une piece porte ses contours entre fill et transform (contours.js, 22/11) : sans [^>]*, elle
        n etait plus comptee, et une piece avec son accent restait plus petite que les autres. */
     const multi = (s.match(/<g fill="currentColor"[^>]* transform=/g) || []).length + (s.match(/<text/g) || []).length >= 2;
-    const k = Math.min(1.7, Math.max(1, (multi ? 26.5 : RAYON) / r));
-    if (k > 1.02 || Math.hypot(cx, cy) > .6) {
+    /* Rien ne passe sur l'anneau interieur (rayon 43 de la medaille, trait de 1 :
+       il commence a 42,5 ; le symbole y est grave a scale(1.45)) : un symbole
+       trop grand est REDUIT, c'est la seule exception a « jamais reduit » ; et
+       l'elephant du logo va jusqu'a cette limite : plus petit, sa tete se
+       confondait avec son corps (01/12, remarques d'Alexandre). */
+    const elephant = s.includes('data-elephant="1"');
+    let k = Math.min(RMAX / r, 1.7, Math.max(1, (elephant ? RMAX : multi ? 26.5 : RAYON) / r));
+    /* Pres de l'anneau, la mesure ci-dessus (4 px par unite) manque les pointes
+       fines (couronne) : on remesure finement, tel que le masque le voit. */
+    if (r * k * 1.45 > 40) { const f = await rayonFin(`<g transform="scale(${k}) translate(${-cx} ${-cy})">${s}</g>`); if (f > RMAX * 1.45) k *= RMAX * 1.45 / f; }
+    if (k > 1.02 || k < .998 || Math.hypot(cx, cy) > .6) {
       v.s = `<g data-cale="1" transform="scale(${k.toFixed(3)}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})">${s}</g>`;
       n++;
     } else v.s = s;

@@ -635,6 +635,8 @@ function renderResult(show){
   $("resultTitle").textContent=resultInfo.title;
   $("resultSub").textContent=resultInfo.sub;
   const enDirect=typeof directActif==="function"&&directActif();
+  /* La ligne de revanche n'appartient qu'aux parties en direct (direct_ecran.js). */
+  {const rr=$("resultRevanche");if(rr&&!enDirect)rr.classList.add("hide");}
   /* En direct aussi la partie se revoit (2026-11-21), des qu'elle est gardee
      dans « Tes parties » : pas une partie annulee ou sans coups. */
   $("resultAnalyse").classList.toggle("hide",(mode!=="play"&&mode!=="friend")||(enDirect&&!directPartieGardee()));
@@ -1100,10 +1102,17 @@ function loadPgn(text){
   /* Le chargement se fait depuis Analyser (2026-11-22) : la partie lue
      s'ouvre dans l'ecran de revue, celui de Jouer. L'onglet Analyser reste
      allume, comme pour « Jouer contre l'ordinateur depuis cette position ». */
+  /* Une partie contre l'ordinateur en cours (sauvegardee) ne doit pas ouvrir
+     sa fenetre « Tu as une partie en cours » sur la partie importee (01/12) :
+     l'ecran Jouer est ouvert en mode revue, il ne propose ni de reprendre ni
+     de recommencer ; la partie sauvegardee reste intacte pour plus tard. */
+  if(typeof awaitingStart!=="undefined")awaitingStart=false;
   if(mode!=="play"){
-    setMode("play");
+    setMode("play",{revue:true});
     markTab($("tab-play"),false);markTab($("tab-jouer"),false);markTab($("tab-edit"),true);
   }
+  if(typeof hideReady==="function")hideReady();
+  {const tb=$("tipResumeBtn");if(tb)tb.classList.add("hide");}
   clearAnalysis();
   isReviewGame=true;
   /* Une partie importee est une partie a l'ecran (2026-11-21) : sans cela,
@@ -1379,7 +1388,7 @@ function partieLigne(e){
     const cad=partieCadence(g,e.k);
     poserHtml(b,'<span class="res '+g.r+'">'+t(RES_LABEL[g.r])+'</span>'+
       '<span class="meta"><b>'+echapper(partieAdversaire(g,e.k))+'</b>'+
-      '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t("{n} moves",{n:moves})+'</span>'+
+      '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t(moves===1?"{n} move":"{n} moves",{n:moves})+'</span>'+
       (op?'<span class="ouv">'+echapper(op.name)+'</span>':"")+'</span>');
     return b;
 }

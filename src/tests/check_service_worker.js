@@ -109,7 +109,7 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
   let reseau=true;
   const taille=u=>{const f=SITE+new URL(u).pathname;return fs.existsSync(f)&&fs.statSync(f).isFile()?fs.statSync(f).size:10;};
   const bac={
-    caches,URL,Promise,console,location:{origin:ORIGINE},Response,Headers,
+    caches,URL,Promise,console,location:{origin:ORIGINE},Response,Headers,setTimeout,clearTimeout,   // un vrai service worker les a (minuteur des pages, 2026-12-01)
     fetch:r=>reseau?Promise.resolve(new Response(new Uint8Array(taille(r.url)),{status:200})):Promise.reject(new TypeError("hors ligne")),
     self:{addEventListener:(t,f)=>{ecouteurs[t]=f;},skipWaiting(){},clients:{claim(){}}}
   };

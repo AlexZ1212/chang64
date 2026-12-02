@@ -793,10 +793,25 @@ async function cppLire(pseudo){
    ami-ajouter, ami-retirer). On ajoute un joueur depuis sa fiche, sans
    demande : il n'est pas prevenu et personne d'autre ne voit la liste. Elle
    donne le tableau "Mes amis" de Meilleurs joueurs. Gardee une minute ici. */
-let cpaListe=null,cpaT=0,cpaPour="";
-async function cpaCharger(force){
-  if(!cp)return null;
-  if(!force&&cpaListe&&cpaPour===cp.pseudo&&Date.now()-cpaT<60000)return cpaListe;
+let cpaListe=null,cpaT=0,cpaPour="",cpaEnCours=null,cpaEnCoursPour="";
+/* Une seule requete a la fois (2026-12-01) : le minuteur de 6 s, le menu et
+   le panneau des parties en direct demandaient la liste ensemble, avant que
+   la premiere reponse soit gardee, et /api/compte/amis partait 2 ou 3 fois
+   a quelques millisecondes d'ecart. Un appel ordinaire reprend la requete
+   en cours ; force (apres un ajout ou un retrait) en lance une neuve, que les
+   suivants reprennent. */
+function cpaCharger(force){
+  if(!cp)return Promise.resolve(null);
+  /* La requete en cours d'abord : apres un ajout (force), elle est plus fraiche que la liste gardee. */
+  if(!force&&cpaEnCours&&cpaEnCoursPour===cp.pseudo)return cpaEnCours;
+  if(!force&&cpaListe&&cpaPour===cp.pseudo&&Date.now()-cpaT<60000)return Promise.resolve(cpaListe);
+  const p=cpaDemander();
+  cpaEnCours=p;cpaEnCoursPour=cp.pseudo;
+  const fini=()=>{if(cpaEnCours===p)cpaEnCours=null;};
+  p.then(fini,fini);
+  return p;
+}
+async function cpaDemander(){
   const r=await cpApi("GET","amis");
   if(r.s!==200||!cp)return null;
   cpaListe=r.j;cpaT=Date.now();cpaPour=cp.pseudo;

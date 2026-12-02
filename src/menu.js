@@ -346,18 +346,39 @@ function menuJoursGraphe(el){
       '<text x="'+padL+'" y="9" text-anchor="start" fill="var(--chalk)" font-size="8.5">'+echapper(t("{n} in 30 days",{n:total}))+"</text>";
   }
   poserHtml(el,'<svg viewBox="0 0 '+w+" "+h+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+echapper(t("Puzzles solved, last 30 days")+" : "+total)+'">'+s+"</svg>");
+  if(!total)menuJoursPhrase(el.querySelector("svg text"),w/2,h/2-10,w-20);
+}
+/* La phrase du graphique vide tient sur une ligne SVG, qui ne se coupe pas :
+   en russe et en indonesien (police elargie, Safari) elle sortait du cadre.
+   Trop large une fois dessinee (largeur mesuree par le navigateur, donc
+   juste dans chaque police), elle passe sur deux lignes coupees a l'espace
+   le plus proche du milieu, la seconde a la place de l'ancienne, au-dessus
+   du pointille (2026-12-01). Non dessinee (largeur 0) : rien ne change. */
+function menuJoursPhrase(x,cx,y,max){
+  if(!x||typeof x.getBBox!=="function")return;
+  let l=0;try{l=x.getBBox().width;}catch(e){return;}
+  const txt=x.textContent;
+  if(!(l>max)||txt.indexOf(" ")<0)return;
+  let k=-1;
+  for(let i=0;i<txt.length;i++)if(txt[i]===" "&&(k<0||Math.abs(i-txt.length/2)<Math.abs(k-txt.length/2)))k=i;
+  const ns="http://www.w3.org/2000/svg";
+  x.textContent="";
+  [txt.slice(0,k),txt.slice(k+1)].forEach((m,i)=>{const s=document.createElementNS(ns,"tspan");s.setAttribute("x",cx);s.setAttribute("y",y-12*(1-i));s.textContent=m;x.appendChild(s);});
 }
 function menuBadges(){
   /* Meme grille que la collection de Resoudre (renderBadges), dessinee ici. */
   const g=menuEl("menuBadgeGrid");if(g)renderBadges(g);
 }
+/* Les mots a tiret (de « QR-Code », ru « по-русски », id « teka-teki ») ne se
+   coupent pas sur leur tiret en fin de ligne : sansCoupure (ui2.js), comme
+   dans les explications des Statistiques (2026-12-01). */
 function menuListeNouveautes(){
   const el=menuEl("menuNouveautes");
   const dessiner=()=>{
     const vu=menuVu();
     poserHtml(el,(menuNouveautes||[]).map((n,i)=>
       '<article class="menu-nouveaute'+(i<MENU_NOMBRE-vu?" neuve":"")+'"><time datetime="'+n.d+'">'+echapper(fmtDayMonth(new Date(n.d+"T12:00:00"))+"/"+n.d.slice(0,4))+"</time>"+
-      "<h3>"+echapper(n.t)+"</h3><p>"+echapper(n.x)+"</p></article>").join(""));
+      "<h3>"+sansCoupure(echapper(n.t))+"</h3><p>"+sansCoupure(echapper(n.x))+"</p></article>").join(""));
     try{localStorage.setItem("chang64:nouveautesLues",String(MENU_NOMBRE));}catch(e){}
     menuPoint();
   };

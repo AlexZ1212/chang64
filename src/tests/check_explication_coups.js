@@ -9,7 +9,11 @@
    Verifie : les tournures (qualite, pluriels, genre, bilan negatif) ; puis
    sur toute la banque, en francais et en anglais, qu'aucune phrase n'est
    cassee, qu'aucune n'annonce un gain quand la ligne perd du materiel,
-   qu'une ligne qui mate le dit, et combien restent sans phrase. */
+   qu'une ligne qui mate le dit, et combien restent sans phrase.
+   Depuis le 2026-12-01, quand la suite de Stockfish part d'une autre reponse
+   que celle que la solution rejoue, la phrase dit « Si l'adversaire joue
+   plutot … » au lieu de « La meilleure defense est … » : les deux tournures
+   sont acceptees. */
 const path = require("path");
 const fs = require("fs"), jd = require("jsdom");
 const SITE = path.join(__dirname, "..", "site");
@@ -48,9 +52,9 @@ function reference(p) {
 (async () => {
   for (const [langue, att] of [
     ["fr-FR", { qualite: "la qualité", cp: "un cavalier contre un pion", deux: "deux pions", tour: "une tour", fou: "un fou",
-      dame: "la dame contre une tour", trois: "du matériel", gagne: /gagne|prépare le mat/, mat: /mat/, menace: /menace/, suite: /La meilleure défense est .* ; la suite .* (gagne|mate)/, repliMat: /meilleure défense.*le mat est forcé en/, repliAvantage: /La meilleure défense est .* ; après .*, l.avantage reste décisif/ }],
+      dame: "la dame contre une tour", trois: "du matériel", gagne: /gagne|prépare le mat/, mat: /mat/, menace: /menace/, suite: /(La meilleure défense est .* ; la suite|Si l'adversaire joue plutôt .*, la suite) .* (gagne|mate)/, repliMat: /(meilleure défense|Si l'adversaire joue plutôt).*le mat est forcé en/, repliAvantage: /(La meilleure défense est .* ; après .*, l.avantage reste décisif|Si l'adversaire joue plutôt .*, l.avantage reste décisif après)/ }],
     ["en-US", { qualite: "the exchange", cp: "a knight for a pawn", deux: "two pawns", tour: "a rook", fou: "a bishop",
-      dame: "the queen for a rook", trois: "material", gagne: /wins|prepares checkmate/, mat: /checkmate|mate in|mates/, menace: /threatens/, suite: /The best defence is .*; the continuation .* (wins|mates)/, repliMat: /best defence.*mate is forced in/, repliAvantage: /The best defence is .*; after .*, the advantage stays decisive/ }]]) {
+      dame: "the queen for a rook", trois: "material", gagne: /wins|prepares checkmate/, mat: /checkmate|mate in|mates/, menace: /threatens/, suite: /(The best defence is .*; the continuation|If the opponent plays .* instead, the continuation) .* (wins|mates)/, repliMat: /(best defence|If the opponent plays .* instead).*mate is forced in/, repliAvantage: /(The best defence is .*; after .*, the advantage stays decisive|If the opponent plays .* instead, after .* the advantage stays decisive)/ }]]) {
     const w = ouvrir(langue); await attendre(1500);
     console.log("\n--- " + langue + " : tournures ---");
     T("fonctions presentes", typeof w.phraseGain === "function" && typeof w.explainSentence === "function");

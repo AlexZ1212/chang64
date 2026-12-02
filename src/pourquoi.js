@@ -404,18 +404,38 @@
   function clouageDit(p, s) {
       try {
         if (!p || p.theme !== "Quiet move" || !s || !p.fen || !p.sol || !p.sol.length) return s;
-        const fin = t("Yet it is the strongest move on the board.");
-        if (s.slice(-fin.length) !== fin) return s;
+        let fin = t("Yet it is the strongest move on the board.");
+        /* Depuis le 01/12, un coup tranquille qui attaque la dame le dit
+           (« Re1 attaque la dame en e7. », ui.js) a la place de « Pourtant… ».
+           Si ce coup cloue cette dame, le clouage remplace la phrase ; s'il
+           cloue une autre piece, il vient apres. */
+        let garder = "";
+        if (s.slice(-fin.length) !== fin) {
+          if (typeof dameAttaquee !== "function") return s;
+          const dq = dameAttaquee(p);
+          if (!dq) return s;
+          const g0 = new Game(p.fen), m0 = g0.moves().find(x => g0.uci(x) === p.sol[0]);
+          if (!m0) return s;
+          const phrase = t("{move} attacks {queen}.", { move: g0.san(m0), queen: dq });
+          if (s.slice(-phrase.length) !== phrase) return s;
+          fin = phrase; garder = phrase;
+        }
         const c = clouage(Game, p.fen, p.sol[0]);
         if (!c) return s;
-        const piece = groupe(c.piece.p, c.piece.sq);
-        let dit = t("It pins {piece} to the king.", { piece: piece });
-        if (c.n != null && c.n > c.m) {
-          dit += " " + (c.m === 0 ? t("Nothing defends {piece}.", { piece: piece })
-            : c.m === 1 ? t("{piece} is attacked {n} times and defended only once.", { piece: piece, n: c.n })
-              : t("{piece} is attacked {n} times and defended {m} times.", { piece: piece, n: c.n, m: c.m }));
-        }
-        return s.slice(0, -fin.length) + dit;
+        /* Une autre piece clouee que la dame attaquee : on garde la phrase de la dame. */
+        if (garder && !(String(c.piece.p).toLowerCase() === "q" && garder.includes(c.piece.sq))) fin = "";
+        if (!fin) return s + " " + clouagePhrase(c);
+        return s.slice(0, -fin.length) + clouagePhrase(c);
       } catch (e) { return s; }
+  }
+  function clouagePhrase(c) {
+    const piece = groupe(c.piece.p, c.piece.sq);
+    let dit = t("It pins {piece} to the king.", { piece: piece });
+    if (c.n != null && c.n > c.m) {
+      dit += " " + (c.m === 0 ? t("Nothing defends {piece}.", { piece: piece })
+        : c.m === 1 ? t("{piece} is attacked {n} times and defended only once.", { piece: piece, n: c.n })
+          : t("{piece} is attacked {n} times and defended {m} times.", { piece: piece, n: c.n, m: c.m }));
+    }
+    return dit;
   }
 })();

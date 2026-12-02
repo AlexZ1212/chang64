@@ -2511,10 +2511,89 @@ function repriseApres(p,sq){
     return g.moves().some(x=>x.to===i);
   }catch(e){return true;}
 }
+/* La piece posee sur sq apres le premier coup de la solution : {piece:"n",
+   promo} (promo : ce premier coup est une promotion qui arrive sur sq). */
+function pieceApres(p,sq){
+  try{
+    const g=new Game(p.fen),m=g.moves().find(x=>g.uci(x)===p.sol[0]);if(!m)return null;
+    g.makeMove(m);
+    const rangees=g.fen().split(" ")[0].split("/"),r=rangees[8-+sq[1]];if(!r)return null;
+    let col=0;
+    for(const ch of r){
+      if(/\d/.test(ch)){col+=+ch;continue;}
+      if(col===sq.charCodeAt(0)-97)return {piece:ch.toLowerCase(),promo:p.sol[0].length===5&&p.sol[0].slice(2,4)===sq};
+      col++;
+    }
+    return null;
+  }catch(e){return null;}
+}
 /* Point « exercice:explication » (aiguillage.js, 2026-11-29) : pourquoi.js y
    ajoute le clouage des coups silencieux. */
 function explainSentence(p){return aiguiller("exercice:explication",this,arguments,explicationExercice);}
+/* Idee principale (2026-12-01) : ce que le premier coup fait vraiment, lu sur
+   l'echiquier apres lui, jamais suppose. L'echec a la decouverte : une piece
+   a longue portee AUTRE que celle qui a bouge fait echec (p266647 : b1=D
+   decouvre la tour a2 ; la nouvelle dame est alors imprenable, et on ne le
+   dit que si aucune reponse legale ne la prend). Pas pour un mat (sa phrase
+   dit deja tout), ni pour un roque (la tour qui donne echec a bouge). */
 function explicationExercice(p){
+  const base=explicationTheme(p);
+  if(p.type==="mate")return base;
+  const dc=echecDecouverte(p);
+  if(!dc)return base;
+  let plus=t("{move} is a discovered check: {checker} gives check.",{move:dc.san,checker:dc.checker});
+  /* Un roi ne se prend jamais : rien a dire pour lui. */
+  if(dc.imprenable&&dc.piece!=="k")plus+=" "+t("{piece} cannot be taken.",{piece:groupe(dc.piece,dc.to)});
+  /* Le premier coup d'abord : c'est lui que l'echec a la decouverte decrit ;
+     il remplace « X donne echec : l'adversaire doit y repondre », plus vague. */
+  const vague=t("{move} gives check: the opponent must answer it before anything else.",{move:dc.san});
+  const reste=base.split(vague).join("").replace(/\s+/g," ").trim();
+  return reste?plus+" "+reste:plus;
+}
+function apresPremier(p){
+  try{
+    const g=new Game(p.fen),m=g.moves().find(x=>g.uci(x)===p.sol[0]);if(!m)return null;
+    const san=g.san(m);g.makeMove(m);return {g:g,m:m,san:san};
+  }catch(e){return null;}
+}
+const caseNom=i=>"abcdefgh"[i&7]+(8-(i>>4));
+function echecDecouverte(p){
+  const a=apresPremier(p);
+  if(!a||(a.m.flags&96)||!a.g.inCheck())return null;
+  const g=a.g,eux=g.turn,nous=eux^1,k=g.kingSq[eux];
+  for(const d of [-17,-16,-15,-1,1,15,16,17]){
+    const diag=d===-17||d===-15||d===15||d===17;
+    for(let q=k+d;!(q&0x88);q+=d){
+      const x=g.board[q];if(!x)continue;
+      if(pC(x)===nous&&q!==a.m.to){
+        const ty=pT(x);
+        if(ty===Q||(diag&&ty===BI)||(!diag&&ty===R))
+          return {san:a.san,checker:groupe(SYM[ty],caseNom(q)),to:caseNom(a.m.to),piece:SYM[pT(g.board[a.m.to])],
+            imprenable:!g.moves().some(y=>y.to===a.m.to)};
+      }
+      break;
+    }
+  }
+  return null;
+}
+/* La dame adverse qu'attaque la piece qui vient de bouger (coup tranquille,
+   p238490 : Bf6 attaque la dame en d4). Prises « en ligne » seulement : la
+   premiere piece rencontree dans chaque direction. */
+function dameAttaquee(p){
+  const a=apresPremier(p);if(!a)return null;
+  const g=a.g,to=a.m.to,x=g.board[to];if(!x)return null;
+  const nous=pC(x),ty=pT(x);
+  const voir=q=>{if(q&0x88)return null;const y=g.board[q];return y&&pC(y)!==nous&&pT(y)===Q?q:null;};
+  let vu=null;
+  if(ty===P){const av=nous===W?-16:16;vu=voir(to+av-1)!==null?to+av-1:voir(to+av+1)!==null?to+av+1:null;}
+  else if(ty===N||ty===K){for(const d of ty===N?OFF_N:OFF_K)if(voir(to+d)!==null){vu=to+d;break;}}
+  else for(const d of ty===BI?OFF_B:ty===R?OFF_R:OFF_K){
+    let q=to+d;while(!(q&0x88)&&!g.board[q])q+=d;
+    if(voir(q)!==null){vu=q;break;}
+  }
+  return vu===null?null:groupe("q",caseNom(vu));
+}
+function explicationTheme(p){
   const ex=p.explain||{};
   switch(p.theme){
     case "Winning capture":
@@ -2525,8 +2604,16 @@ function explicationExercice(p){
     case "Double attack": {
       if(!ex.targets||ex.targets.length<2)return "";
       const [a,b]=ex.targets;
-      return t("The piece on {from} attacks both {p1} and {p2} at once.",
-        {from:ex.from,p1:groupe(a.piece,a.sq),p2:groupe(b.piece,b.sq)});
+      const cibles={from:ex.from,p1:groupe(a.piece,a.sq),p2:groupe(b.piece,b.sq)};
+      /* La piece qui attaque est nommee (2026-12-01) : « Le pion en e5 »,
+         jamais « la piece » (un pion n'est pas une piece) ; apres une
+         promotion, « la nouvelle dame ». Lue sur l'echiquier apres le premier
+         coup de la solution ; introuvable, l'ancienne phrase. */
+      const qui=pieceApres(p,ex.from);
+      if(qui&&qui.promo&&(qui.piece==="q"||qui.piece==="n"))
+        return t(qui.piece==="q"?"The new queen on {from} attacks both {p1} and {p2} at once.":"The new knight on {from} attacks both {p1} and {p2} at once.",cibles);
+      if(qui)return t("{attacker} attacks both {p1} and {p2} at once.",Object.assign(cibles,{attacker:groupe(qui.piece,ex.from)}));
+      return t("The piece on {from} attacks both {p1} and {p2} at once.",cibles);
     }
     case "Pin":
     case "Skewer":
@@ -2626,12 +2713,13 @@ function phraseLigne(p){
   const suiteV=p.explain&&p.explain.suite&&p.explain.suite.san?p.explain.suite:null;
   const gain=suiteV?"":phraseGain(b),premier=b.san[0],dernier=b.san[b.san.length-1],plusieurs=b.san.length>1;
   if(p.theme==="Quiet move"){
-    const base=t("{move} captures nothing and gives no check.",{move:premier});
-    if(suiteV&&!b.mat){const ps=phraseSuite(suiteV);if(ps)return base+" "+ps;}
+    /* La dame attaquee, quand c'est vrai, juste apres (2026-12-01). */
+    const dq=dameAttaquee(p),base=t("{move} captures nothing and gives no check.",{move:premier})+(dq?" "+t("{move} attacks {queen}.",{move:premier,queen:dq}):"");
+    if(suiteV&&!b.mat){const ps=phraseSuite(suiteV,b.san[1]);if(ps)return base+" "+ps;}
     if(b.mat)return base+" "+t("It prepares checkmate.");
     if(gain&&plusieurs)return base+" "+t("It prepares {last}, which wins {gain}.",{last:dernier,gain:gain});
     if(gain)return base+" "+t("Yet it wins {gain}.",{gain:gain});
-    return base+" "+t("Yet it is the strongest move on the board.");
+    return dq?base:base+" "+t("Yet it is the strongest move on the board.");
   }
   const parts=[];
   if(b.promo)parts.push(t("The pawn promotes."));
@@ -2658,12 +2746,23 @@ function phraseLigne(p){
      Stockfish apres le coup (explain.suite, meme outil, mode --suites),
      coupee au premier coup a nous qui mate ou gagne du materiel et le garde
      apres la reponse adverse. Sans elle, silence. */
-  if(!b.mat&&(!parts.length||suiteV)&&p.explain&&p.explain.suite){const ps=phraseSuite(p.explain.suite);if(ps)parts.push(ps);}
+  if(!b.mat&&(!parts.length||suiteV)&&p.explain&&p.explain.suite){const ps=phraseSuite(p.explain.suite,b.san[1]);if(ps)parts.push(ps);}
   return parts.join(" ");
 }
-function phraseSuite(su){
+/* rejouee : la reponse adverse que la solution rejoue a l'ecran. Si la suite
+   de Stockfish part d'une autre reponse, la phrase le dit (« Si l'adversaire
+   joue plutot … ») au lieu d'annoncer une « meilleure defense » que le
+   joueur ne voit pas jouer (2026-12-01, p193181, p87177). */
+function phraseSuite(su,rejouee){
   if(!su||!su.san||!(su.san.length>=2||su.matEn))return "";
-  const reponse=su.san[0],ligne=su.san.slice(1).join(" ");
+  const reponse=su.san[0],ligne=su.san.slice(1).join(" "),net=x=>String(x||"").replace(/[+#!?]/g,"");
+  if(rejouee&&net(rejouee)!==net(reponse)){
+    if(su.matEn)return t("If the opponent plays {reply} instead, mate is forced in {n} moves.",{reply:reponse,n:su.matEn});
+    if(su.avantage)return t("If the opponent plays {reply} instead, after {next} the advantage stays decisive.",{reply:reponse,next:su.san[1]});
+    if(su.mat)return t("If the opponent plays {reply} instead, the continuation {line} mates.",{reply:reponse,line:ligne});
+    const g2=phraseGain({gagne:su.gagne||{},perdu:su.perdu||{}});
+    return g2?t("If the opponent plays {reply} instead, the continuation {line} wins {gain}.",{reply:reponse,line:ligne,gain:g2}):"";
+  }
   /* Repli des coups de position au gain lointain (2026-10-26) : mat force
      annonce par Stockfish, ou avantage d'au moins deux pions apres la
      meilleure defense. */
@@ -3740,7 +3839,10 @@ function ecranPlateauFin(m){
 }
 ecranDeclarer("home",{blocs:["pane-home"],commun:true,ouvrir(){renderProgress();syncTC();}});
 ecranDeclarer("play",{onglets:["tab-play","tab-jouer"],blocs:["pane-play"],plateau:true,commun:true,ouvrir(opts){
-  if(opts.fresh)newGame();
+  /* Partie importee (Analyser, « Charger une partie ») : elle se pose elle-meme
+     (ui2.js) ; ni reprise de la partie sauvegardee, ni nouvelle partie. */
+  if(opts&&opts.revue){}
+  else if(opts.fresh)newGame();
   else if(mainGame&&mainStarted){game=mainGame;sanList=mainSan;lastMove=mainLast;gameStarted=true;flipped=mainFlipped;selected=-1;marks={};refreshGame();
       /* Coup de l'ordinateur interrompu par le changement d'onglet (lancerOrdi). */
     if(ordiEnSuspens===game&&game.turn!==myColor&&!gameOver()){ordiEnSuspens=null;lancerOrdi();}}

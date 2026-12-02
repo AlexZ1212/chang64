@@ -1,0 +1,16 @@
+/* Captures d'une partie en direct simulee : nulle proposee, puis fin avec revanche demandee. */
+const path=require("path");const {ouvrir}=require(path.join(process.argv[2],"tests/outils/chrome_sans_fenetre.js"));
+const BASE=process.argv[3],OUT=process.argv[4],MAQUETTE=process.argv[5]==="maquette";
+const MEMBRE=`localStorage.setItem("chang64:compte",JSON.stringify({pseudo:"Moi",cle:"moi",version:1,dev:"abc123",n:0,sync:0}));localStorage.setItem("chang64:progress",JSON.stringify({level:2,solved:20,best:4,rating:850,days:2,badges:["jeu_victoire","day_1"]}));`;
+const MAQ_JEU=`(function(){const ct=document.getElementById("clockTop");const d=document.createElement("div");d.className="status appel";d.id="__maqNulle";d.style.cssText="margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap";d.innerHTML='<span style="flex:1 1 140px">Lea propose la nulle.</span><button class="btn primary" style="padding:6px 12px">Accepter</button><button class="btn" style="padding:6px 12px">Refuser</button>';ct.after(d);return 1})()`;
+const MAQ_FIN=`(function(){const q=document.getElementById(\"__maqNulle\");if(q)q.remove();const s=document.getElementById("resultSub");const p=document.createElement("p");p.style.cssText="margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(224,169,59,.16);color:#F1C978;font-weight:600";p.textContent="Lea veut une revanche.";s.after(p);return 1})()`;
+const ETAT=`(function(fin){setMode("friend");directId="aaaaaaaaaaaa";directJeu=new Game();directSan=[];
+for(const u of ["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","d2d3","f8c5"]){const m=directJeu.moves().find(x=>"abcdefgh"[x.from&7]+(8-(x.from>>4))+"abcdefgh"[x.to&7]+(8-(x.to>>4))===u);directSan.push(directJeu.san?directJeu.san(m):u);directJeu.makeMove(m);}
+directE={phase:fin?"fin":"jeu",moi:"b",cad:[600,5],coups:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","d2d3","f8c5"],id:"aaaaaaaaaaaa",n:1,la:{b:true,n:true},rev:{b:false,n:!!fin},b:"Moi",nr:"Lea",nulle:fin?"":"n",tb:540000,tn:551000,fin:fin?{r:"0-1",m:"abandon"}:null};
+try{directMontrer();}catch(e){return "erreur "+e.message}window.scrollTo(0,0);return 1})`;
+(async()=>{const c=await ouvrir({largeur:360,hauteur:740});
+for(const [L,H] of [[360,740],[768,1024]]){await c.taille(L,H);await c.aller(BASE+"/fr/");await c.js(`localStorage.clear();${MEMBRE}1`);await c.aller(BASE+"/fr/");await c.attendre(1200);
+ console.log(L,"jeu",await c.js(ETAT+"(false)"));await c.attendre(500);await c.js(`(function(){if(typeof bravoFile!=="undefined")bravoFile=[];if(typeof bravoFermer==="function")bravoFermer();return 1})()`);await c.attendre(300);if(MAQUETTE)await c.js(MAQ_JEU);await c.capture(`${OUT}-nulle-${L}.png`);
+ console.log(L,"fin",await c.js(ETAT+"(true)"));await c.attendre(2000);await c.js(`(function(){if(typeof bravoFile!=="undefined")bravoFile=[];if(typeof bravoFermer==="function")bravoFermer();return 1})()`);await c.attendre(300);if(MAQUETTE)await c.js(MAQ_FIN);await c.capture(`${OUT}-fin-${L}.png`);
+ console.log(await c.js(`JSON.stringify({statut:(document.getElementById("directStatus")||{}).textContent,haut:Math.round(document.getElementById("directStatus").getBoundingClientRect().top),banniere:document.getElementById("resultBanner").className})`));}
+await c.fermer();process.exit(0);})();

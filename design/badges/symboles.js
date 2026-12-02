@@ -33,7 +33,9 @@ const formes = l => l.map(f => {
 const { TRAIT } = require("./contours.js");
 const P = (l, tr = "") => `<g fill="currentColor"${TRAIT} transform="${tr} translate(-24 -24) scale(1.0667)">${formes(ctx.PIECES[l])}</g>`;
 const MK = (l, tr = "") => `<g fill="currentColor"${TRAIT} transform="${tr} translate(-24 -24) scale(1.0667)">${formes(ctx.FORMES[l])}</g>`;
-const E = (tr = "") => `<g fill="currentColor" transform="${tr} translate(-24 -22) scale(.75)"><path fill-rule="evenodd" d="${ELEPHANT}"/></g>`;
+/* data-elephant : ajuster.js le grandit jusqu'a l'anneau et bxMedaille ne
+   dessine pas de reflet clair dessous (01/12). */
+const E = (tr = "") => `<g data-elephant="1" fill="currentColor" transform="${tr} translate(-24 -22) scale(.75)"><path fill-rule="evenodd" d="${ELEPHANT}"/></g>`;
 const manque = new Set();
 /* Les fleches en graisse "bold" : en "fill", leur tige est un simple trait
    fin, trop maigre une fois reduite (remarque d'Alexandre). */
@@ -205,7 +207,8 @@ const S = {
   total_730: [F("medal-military"), "or"],
   /* Classement */
   rating_900: [P("p"), "bronze"],
-  rating_1000: [P("p", "translate(-11 -10) scale(.38)") + P("n", "translate(11 -10) scale(.38)") + E("translate(-11 11) scale(.34)") + P("r", "translate(11 10) scale(.38)"), "bronze"],
+  /* 01/12 : les trois pieces en arc le long du bord, grand elephant au milieu (a .34 dans la grille, sa tete se confondait avec son corps). */
+  rating_1000: [P("p", "translate(-19 -7) scale(.38)") + P("n", "translate(0 -17) scale(.38)") + P("r", "translate(19 -7) scale(.38)") + E("translate(0 10) scale(.72)"), "bronze"],
   rating_1100: [P("q", G) + A("arrow-up-right"), "bronze"],
   rating_1200: [E(), "argent"],
   rating_1350: [P("n"), "argent"],
@@ -411,7 +414,8 @@ const S = {
   /* Saisons (15/11) : chacune ouvre un theme */
   saison_fetes: [P("k", G) + A("tree-evergreen"), "jade"],
   saison_valentin: [P("k", "translate(-9 2) scale(.6)") + P("q", "translate(9 2) scale(.6)"), "jade"],
-  saison_songkran: [E("translate(-5 5) scale(.82)") + A("drop"), "jade"],
+  /* 01/12 : elephant en grand, goutte dans le creux du dos (en haut a gauche). */
+  saison_songkran: [E("translate(5 6)") + F("drop", "translate(-15 -13) scale(.56)"), "jade"],
   saison_solstice: [F("sun-horizon"), "jade"],
   saison_mondial: [P("p", G) + A("globe-hemisphere-east"), "jade"],
   saison_turc: [P("n", G) + A("ghost"), "jade"],

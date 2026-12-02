@@ -34,7 +34,7 @@
     "socle": {
       "titre": "Socle technique, toujours lance",
       "tests": [
-        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker",
+        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker", "check_sw_reseau_dabord",
         "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
         "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "check_lots", "uitest"
       ],
@@ -115,7 +115,7 @@
 
     "explications": {
       "titre": "Explication des coups gagnants (lance check_explication_coups, 5 min)",
-      "tests": ["check_explication_coups"],
+      "tests": ["check_explication_coups", "check_explications_idees"],
       "sources": ["src/verif_explications.js", "src/menaces_coups_gagnants.js"]
     },
 
@@ -150,7 +150,7 @@
       "titre": "Analyser et coach",
       "tests": [
         "check_analyse_position_perso", "check_parties_analyser", "check_coach_cas", "check_coach_exercices",
-        "check_coach_pourquoi", "check_coach_revue", "check_import_pgn", "check_lien_position",
+        "check_coach_pourquoi", "check_coach_revue", "check_coach_mat2_vitesse", "check_import_pgn", "check_import_partie_en_cours", "check_lien_position",
         "check_pgn_analyser", "check_revue_pas_a_pas", "uitest7"
       ],
       "sources": [
@@ -166,7 +166,7 @@
         "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
         "check_correspondance_fil", "check_direct_sons", "check_duel_regle",
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
-        "check_groupes_parties", "check_notifs_serveur", "check_partie_directe",
+        "check_groupes_parties", "check_notifs_serveur", "check_partie_directe", "check_partie_lien_amis", "check_nulle_revanche",
         "check_partie_ecran", "check_partie_fil", "check_profil_membre",
         "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois"
       ],
@@ -196,7 +196,7 @@
     "badges": {
       "titre": "Badges, defis, menu, statistiques, nouveautes",
       "tests": [
-        "check_ajustements_2411", "check_badges_membres", "check_correctifs_2711",
+        "check_ajustements_2411", "check_badges_membres", "check_medailles_anneau", "check_correctifs_2711",
         "check_defi_apercu", "check_petits_defauts", "check_petits_points_2811",
         "check_statistiques", "check_stats_cadences", "check_stats_ordi_cadences"
       ],

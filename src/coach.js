@@ -82,7 +82,10 @@ const COACH=(function(){
     }
     return out;
   }
-  const estMat=g=>g.moves().length===0&&g.inCheck();
+  /* Echec d'abord : peu couteux, et sans echec pas de mat ; la liste des
+     coups (cher) seulement s'il y a echec. Meme reponse, bien plus vite
+     (2026-12-01, tests/check_coach_mat2_vitesse.js). */
+  const estMat=g=>g.inCheck()&&g.moves().length===0;
   function matsEn1(g){
     const out=[];
     for(const m of g.moves()){g.makeMove(m);const fin=estMat(g);g.undoMove();if(fin)out.push(m);}
@@ -93,9 +96,9 @@ const COACH=(function(){
     if(n<=0)return false;
     for(const m of g.moves()){
       g.makeMove(m);
-      const rep=g.moves();let ok;
-      if(!rep.length)ok=g.inCheck();
-      else if(n===1)ok=false;
+      let ok,rep;
+      if(n===1)ok=estMat(g);
+      else if(!(rep=g.moves()).length)ok=g.inCheck();
       else{ok=true;for(const r of rep){g.makeMove(r);const s=forceMat(g,n-1);g.undoMove();if(!s){ok=false;break;}}}
       g.undoMove();
       if(ok)return true;

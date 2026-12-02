@@ -414,7 +414,8 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
       }
     }
     T("traduits dans les 9 autres langues, servis dans chaque page", CODES.length === 10 && !manque.length, manque.slice(0, 6));
-    const sansService = CODES.filter(l => { const page = fs.readFileSync(path.join(SITE, l === "en" ? "" : l, "index.html"), "utf8"); return !(/Mozilla/.test(page) && /Google, Apple, Mozilla/.test(page)); });
+    /* Hors de la page depuis le 2026-12-02 : data/legaux-<langue>.json. */
+    const sansService = CODES.filter(l => !/Google, Apple, Mozilla/.test(JSON.parse(fs.readFileSync(path.join(SITE, "data", "legaux-" + l + ".json"), "utf8")).privacy));
     T("la page Confidentialite dit ce qui est garde pour les notifications, dans les 10 langues", !sansService.length, sansService);
     const nv = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8")).find(e => e.en[0] === "Know when it's your move");
     T("l'entree de nouveautes existe, dans les 10 langues, titre et texte", !!nv && CODES.every(l => Array.isArray(nv[l]) && nv[l].length === 2 && nv[l][0].length > 10 && nv[l][1].length > 80));

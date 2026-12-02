@@ -608,6 +608,8 @@ let finWasRushSprint=false;
 let finSonnee=null;
 function renderResult(show){
   const b=$("resultBanner"); if(!b)return;
+  /* La revanche n'appartient qu'aux parties en direct, qui la reposent juste apres (direct_ecran.js). */
+  if(typeof directRevancheRaz==="function")directRevancheRaz();
   if(show&&resultInfo){
     if(mode==="play")saveFinishedGame();
     else if(typeof directActif==="function"&&directActif())directEnregistrer();
@@ -635,8 +637,6 @@ function renderResult(show){
   $("resultTitle").textContent=resultInfo.title;
   $("resultSub").textContent=resultInfo.sub;
   const enDirect=typeof directActif==="function"&&directActif();
-  /* La ligne de revanche n'appartient qu'aux parties en direct (direct_ecran.js). */
-  {const rr=$("resultRevanche");if(rr&&!enDirect)rr.classList.add("hide");}
   /* En direct aussi la partie se revoit (2026-11-21), des qu'elle est gardee
      dans « Tes parties » : pas une partie annulee ou sans coups. */
   $("resultAnalyse").classList.toggle("hide",(mode!=="play"&&mode!=="friend")||(enDirect&&!directPartieGardee()));
@@ -683,6 +683,8 @@ $("resultClose").onclick=()=>{
     const ba=$("btnRushAgain"); if(ba)ba.classList.remove("hide");
   }
   finWasRushSprint=false;
+  /* Fenetre masquee : ce qu'elle disait revient sous l'echiquier. */
+  if(typeof directPanneau==="function")directPanneau();
 };
 /* Bandeau de fin generique, reutilise pour Chang Sprint et les coordonnees.
    Le message ne vivait que dans la barre de statut, facile a manquer, et le
@@ -694,6 +696,7 @@ let finAction=null;
 function effacerBilanSprint(){
   const rh=$("rushHistory"); if(rh){poserHtml(rh,"");rh.classList.add("hide");}
   const no=$("rushHistoryNote"); if(no)no.classList.add("hide");
+  if(typeof sprintFinCache==="function")sprintFinCache();
 }
 function showFin(titre,sousTitre,libelleRejouer,action){
   const b=$("resultBanner"); if(!b)return;
@@ -2768,7 +2771,7 @@ function rushRender(){
     el.classList.remove("urgent");
   }
   $("rushScore").textContent=rush.score;
-  $("rushStrikes").textContent="\u2717".repeat(3-rush.strikes)||"–";
+  sprintBandeau(left);
   if(left<=0)rushEnd(t("Time is up."));
 }
 function startRush(){
@@ -2826,6 +2829,8 @@ function startRush(){
   /* 100 ms : sans cela, les dixiemes sauteraient de 3 en 3. */
   rush.timer=setInterval(rushRender,100);
   rushRender();
+  /* Aussi ici : quand la file arrivait apres le clic sur Commencer, le bouton Abandonner ne s'affichait pas. */
+  if(typeof desarmerRush==="function")desarmerRush();
 }
 function rushNext(){
   if(!rush)return;
@@ -2837,7 +2842,7 @@ function rushNext(){
      l'overlay de lancement : la repeter ici a chaque exercice n'apprend rien.
      Le statut sert donc a ce qu'il fait le reste du temps, indiquer quoi
      chercher. */
-  $("exStatus").textContent=t("Find the winning move.");
+  sprintConsigne();
 }
 function rushEnd(why){
   if(!rush)return;
@@ -2866,7 +2871,7 @@ function rushEnd(why){
   const titre=best?t("New personal best"):t("Sprint over");
   const sousTitre=best?t("Score: {score}. Your best yet.",{score:score})
       :t("Score: {score}. Your best is {best}.",{score:score,best:prog.rushBest});
-  lastRushSummary={titre,sousTitre};
+  lastRushSummary={titre,sousTitre,score,record:best,best:prog.rushBest};
   showFin(titre,sousTitre,t("Play again"),()=>{
     moveExPanelToRush();
     if(typeof setMode==="function")setMode("train");
@@ -2877,6 +2882,7 @@ function rushEnd(why){
      qu'on sait vraiment qu'il s'agit d'une fin de Chang Sprint. */
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
+  sprintFin(lastRushSummary);
   const st=$("exStatus");st.className="status "+(best?"win":"");
   st.textContent=best?t("{why} Score: {score}, a new personal best.",{why:why,score:score}):t("{why} Score: {score} (best: {best}).",{why:why,score:score,best:prog.rushBest});
   puzzleDone=true;majBoutonSuivant();
@@ -2903,7 +2909,7 @@ function renderRushHistory(history){
     box.appendChild(b);
   });
   box.classList.remove("hide");
-  if(note){poserHtml(note,symbolesHtml(echapper(t("Tap ✓ or ✗ to see how it was solved."))));note.classList.remove("hide");}
+  if(note){note.textContent=t("Tap a dot to see that puzzle again.");note.classList.remove("hide");}
   updateRushHistoryScrollHint(box);
 }
 /* Curseur de la revue : les coups de la solution, leur SAN, et le nombre de
@@ -3050,6 +3056,7 @@ if($("btnRushSummary"))$("btnRushSummary").onclick=()=>{
   });
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
+  sprintFin(lastRushSummary);
 };
 /* Meme action que "Play again" dans le bandeau de fin (voir rushEnd) :
    relance directement, sans repasser par le menu Resoudre ni l'ecran
@@ -3127,6 +3134,8 @@ function onPuzzleWrong(){
   ensureProgFields();
   if(rush){
     rush.strikes++;rush.history.push({id:puzzle.id,correct:false});rushRender();
+    if(!rush)return;   /* la pendule vient de tomber a zero */
+    sprintErreur();
     if(rush.strikes>=3){rushEnd(t("Three misses."));return;}
     setTimeout(()=>{if(rush)rushNext();},750);
   }
@@ -3140,18 +3149,42 @@ const HOST={name:"Cloudflare, Inc.",address:"101 Townsend Street, San Francisco,
 const REGISTRAR={name:"OVH SAS",address:"2 rue Kellermann, 59100 Roubaix, France"};
 /* Textes legaux (2026-10-25) : gabarits a variables, pour que chaque langue
    n'ait qu'a traduire le texte sans toucher a l'identite de l'editeur ni de
-   l'hebergeur, qui restent definis ici une seule fois. Les langues ont leur
-   texte dans leur dictionnaire, sous les cles "@legal" et "@privacy"
-   (langues/<code>/app.js). L'anglais (legal_en.json) n'est plus dans le
-   script depuis le 2026-11-23 : il pesait 11 000 caracteres dans les dix
-   langues alors que seule la page anglaise s'en sert. build_site.js le pose
-   dans le bloc de langue de la page anglaise (PAGE_LANGUE.legal, .privacy),
-   et dans celui d'une langue a qui le texte manquerait. */
+   l'hebergeur, qui restent definis ici une seule fois. Sources : cles "@legal"
+   et "@privacy" de langues/<code>/app.js, legal_en.json pour l'anglais.
+   Hors de la page depuis le 2026-12-02 (data/legaux-<langue>.json, adresse
+   dans PAGE_LANGUE.legaux) : lus a l'ouverture de l'ecran, et d'avance au
+   repos pour rester lisibles hors ligne (le service worker les garde). */
+let legauxTextes=null,legauxAttente=null;
+function legauxCharger(){
+  if(legauxTextes)return Promise.resolve(legauxTextes);
+  if(!legauxAttente)legauxAttente=fetch(PAGE_LANGUE.legaux).then(r=>{if(!r.ok)throw new Error("legaux");return r.json();})
+    .then(x=>{if(!x||!x.legal||!x.privacy)throw new Error("legaux");legauxTextes=x;return x;})
+    .finally(()=>{legauxAttente=null;});
+  return legauxAttente;
+}
+/* D'avance, quand la page est au repos : une fois, jamais en economie de donnees. */
+setTimeout(()=>{
+  if(legauxTextes||!PAGE_LANGUE.legaux||(navigator.connection&&navigator.connection.saveData))return;
+  (window.requestIdleCallback||(f=>setTimeout(f,0)))(()=>{legauxCharger().catch(()=>{});});
+},8000);
 function renderLegal(){
+  if(!legauxTextes){
+    const dire=x=>{for(const id of ["legalBody","privacyBody"])poserHtml($(id),"<p>"+echapper(x)+"</p>");};
+    dire(t("Loading…"));
+    legauxCharger().then(()=>{
+      renderLegal();
+      /* Le texte du dessus vient d'arriver : on remet en vue le titre demande. */
+      if(mode==="legal"&&document.activeElement===$("privacyTitle"))goToSection("privacyTitle");
+    }).catch(()=>{
+      dire(t("No connection. Check your network and try again."));
+      window.addEventListener("online",()=>{if(mode==="legal")renderLegal();},{once:true});
+    });
+    return;
+  }
   const v={name:PUBLISHER.name,email:PUBLISHER.email,host:HOST.name,hostAddress:HOST.address,hostSite:HOST.site,
     registrar:REGISTRAR.name,registrarAddress:REGISTRAR.address};
-  poserHtml($("legalBody"),lierHtml(rendreGabarit(DICT["@legal"]||PAGE_LANGUE.legal||"",v)));
-  poserHtml($("privacyBody"),lierHtml(rendreGabarit(DICT["@privacy"]||PAGE_LANGUE.privacy||"",v)));
+  poserHtml($("legalBody"),lierHtml(rendreGabarit(legauxTextes.legal,v)));
+  poserHtml($("privacyBody"),lierHtml(rendreGabarit(legauxTextes.privacy,v)));
 }
 
 let isReviewGame=false;
@@ -3294,6 +3327,7 @@ function beginRushFlow(){
       if(typeof desarmerRush==="function")desarmerRush();   /* passe en abandon */
     },
     t("Start"),t("Chang Sprint"));
+  sprintDepart();
 }
 if($("btnGoRush"))$("btnGoRush").onclick=()=>{
   /* sprint en cours : le bouton abandonne, apres confirmation */
@@ -3455,6 +3489,7 @@ function showReadyFor(sousTitre,action,libelle,titre,secondaryLibelle,secondaryA
   const fin=$("resultBanner");
   if(fin&&!fin.classList.contains("hide")){fin.className="result hide";finAction=null;}
   readyAction=action||null;
+  if(typeof sprintDepartCache==="function")sprintDepartCache();
   readySecondaryAction=secondaryAction||null;
   /* La bulle "sauvegarde automatique" n'a de sens que pour le choix de
      reprise (showResumeChoice, qui la reactive juste apres cet appel) :
@@ -3499,6 +3534,7 @@ function showReadyFor(sousTitre,action,libelle,titre,secondaryLibelle,secondaryA
   try{$("readyStart").focus({preventScroll:true});}catch(e){try{$("readyStart").focus();}catch(e2){}}
 }
 function showReady(tcTxt){
+  if(typeof sprintDepartCache==="function")sprintDepartCache();
   readyAction=null;
   readySecondaryAction=null;
   const tb=$("tipResumeBtn");

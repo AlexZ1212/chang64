@@ -201,7 +201,7 @@ const H = w => {
   }
   T("rush bar visible", !a.$("rushBar").className.includes("hide"));
   T("timer running", /^[0-2]:\d\d$/.test(a.$("rushTime").textContent), a.$("rushTime").textContent);
-  T("three strikes shown", a.$("rushStrikes").textContent === "✗✗✗", a.$("rushStrikes").textContent);
+  T("three strikes shown", a.$("rushStrikes").querySelectorAll(".vie").length === 3, a.$("rushStrikes").innerHTML);
   const pz = a.cur();
   if (pz) {
     /* Mis a jour le 2026-10-25 : on ne jouait que pz.sol[0], le defaut deja

@@ -21,7 +21,7 @@
  *                       session finie
  *       sur.erreur(e)   "coup" (refuse) ou "limite"
  *       fil.coup("e2e4"), fil.abandon(), fil.nulle(), fil.nulleNon(),
- *       fil.revanche(), fil.fermer(), fil.reste(e, "b"|"n") (millisecondes)
+ *       fil.revanche(), fil.revancheNon(), fil.fermer(), fil.reste(e, "b"|"n") (millisecondes)
  *
  * Par correspondance (2026-11-21) : cadences 6, 7, 8 = 1, 3, 7 jours PAR COUP.
  * Meme fil, memes messages ; le temps restant (fil.reste) est alors celui du
@@ -181,6 +181,7 @@ function directOuvrir(id, sur) {
   fil.nulle = () => envoyer({ t: "nulle" });
   fil.nulleNon = () => envoyer({ t: "nulle-non" });
   fil.revanche = () => envoyer({ t: "revanche" });
+  fil.revancheNon = () => envoyer({ t: "revanche-non" });
   /* La page se cache (vrai) ou revient (faux) : sert aux notifications. */
   fil.loin = cachee => envoyer({ t: cachee ? "loin" : "la" });
   fil.fermer = () => {

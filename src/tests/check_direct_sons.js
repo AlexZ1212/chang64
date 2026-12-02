@@ -80,7 +80,7 @@ const net = x => String(x).replace(/\s+/g, " ").replace(/’/g, "'").trim();
   await recevoir({ phase: "fin", fin: { r: "1-0", m: "abandon" } });
   T("abandon de l'adversaire : le son de victoire", sons() === "fin:win", w.__sons.join());
   await recevoir({ rev: { b: false, n: true } });
-  T("il demande une revanche : son d'appel", sons() === "appel" && /veut une revanche/.test(net($("directStatus").textContent)));
+  T("il demande une revanche : son d'appel", sons() === "appel" && /te propose une revanche/.test(net($("directStatus").textContent)));
   await recevoir({ rev: { b: false, n: true }, la: { b: true, n: true } });
   T("sans resonner a l'etat suivant", sons() === "");
   await recevoir({ n: 2, moi: "n", b: "Lea", nr: "Moi", phase: "debut", fin: null, coups: [], rev: { b: false, n: false }, tb: 600000, tn: 600000 });

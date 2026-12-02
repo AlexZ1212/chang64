@@ -68,10 +68,10 @@ const LEGAL = JSON.parse(fs.readFileSync(path.join(SRC, "legal_en.json"), "utf8"
   console.log("--- Ils sont dans le bloc de langue de la page anglaise, et la seulement ---");
   const bEn = bloc(en);
   T("page anglaise : toutes les variantes de ton", JSON.stringify(bEn.ton) === JSON.stringify(TON));
-  T("page anglaise : mentions legales et confidentialite", bEn.legal === LEGAL.legal && bEn.privacy === LEGAL.privacy && LEGAL.legal.length > 2000 && LEGAL.privacy.length > 8000);
+  T("page anglaise : mentions legales et confidentialite hors de la page", bEn.legal === undefined && bEn.privacy === undefined && LEGAL.legal.length > 2000 && LEGAL.privacy.length > 8000);
   for (const l of CODES.filter(c => c !== "en")) {
     const b = bloc(page(l));
-    T(l + " : ses propres textes, rien d'anglais en plus", b.ton === undefined && b.legal === undefined && b.privacy === undefined && typeof b.dict["@legal"] === "string" && typeof b.dict["@privacy"] === "string" && Object.keys(TON).every(k => b.dict[k] !== undefined),
+    T(l + " : ses propres textes, rien d'anglais en plus", b.ton === undefined && b.legal === undefined && b.privacy === undefined && b.dict["@legal"] === undefined && b.dict["@privacy"] === undefined && Object.keys(TON).every(k => b.dict[k] !== undefined),
       Object.keys(TON).filter(k => b.dict[k] === undefined).slice(0, 3).join(" | "));
   }
 

@@ -34,7 +34,7 @@
     "socle": {
       "titre": "Socle technique, toujours lance",
       "tests": [
-        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker", "check_sw_reseau_dabord",
+        "check_sante_du_site", "check_poids_script", "check_textes_legaux", "check_csp", "check_service_worker", "check_sw_reseau_dabord",
         "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
         "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "check_lots", "uitest"
       ],
@@ -198,12 +198,12 @@
       "tests": [
         "check_ajustements_2411", "check_badges_membres", "check_medailles_anneau", "check_correctifs_2711",
         "check_defi_apercu", "check_petits_defauts", "check_petits_points_2811",
-        "check_statistiques", "check_stats_cadences", "check_stats_ordi_cadences"
+        "check_sprint_apparence", "check_statistiques", "check_stats_cadences", "check_stats_ordi_cadences"
       ],
       "sources": [
         "src/badges.js", "src/badges-catalogue.js", "src/badges-medailles.json",
         "src/badges_build.js", "src/badges_membres.js", "src/badges-textes/**",
-        "src/defis.js", "src/defi_build.js", "src/menu.js", "src/objectif.js", "src/bilan.js",
+        "src/defis.js", "src/sprint.js", "src/defi_build.js", "src/menu.js", "src/objectif.js", "src/bilan.js",
         "src/nouveautes.json", "src/pictos_build.js"
       ]
     },

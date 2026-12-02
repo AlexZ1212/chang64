@@ -30,16 +30,20 @@
    faire. lire() les recolle donc a la suite du programme, comme si le joueur
    les avait deja fait venir : les suites qui verifient le coach le trouvent
    en place, comme avant. lire(chemin, { sansLots: true }) rend la page d'une
-   premiere visite, sans eux (tests/check_lots.js). */
+   premiere visite, sans eux (tests/check_lots.js).
+
+   Textes legaux hors de la page (2026-12-02) : recolles de meme, sauf
+   { sansLegaux: true } (tests/check_textes_legaux.js). */
 const fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "..", "site");
-const { recoller } = require(path.join(__dirname, "..", "..", "programme_build.js"));
+const { recoller, recollerLegaux } = require(path.join(__dirname, "..", "..", "programme_build.js"));
 function lots() {
   return fs.readdirSync(path.join(SITE, "prog")).filter(f => /^lot-.+\.js$/.test(f)).sort()
     .map(f => fs.readFileSync(path.join(SITE, "prog", f), "utf8"));
 }
 function lire(chemin, o) {
-  return recoller(fs.readFileSync(chemin, "utf8"), src => fs.readFileSync(path.join(SITE, src), "utf8"), o && o.sansLots ? [] : lots());
+  const html = recoller(fs.readFileSync(chemin, "utf8"), src => fs.readFileSync(path.join(SITE, src), "utf8"), o && o.sansLots ? [] : lots());
+  return o && o.sansLegaux ? html : recollerLegaux(html, src => fs.readFileSync(path.join(SITE, src), "utf8"));
 }
 function fichierProg(nom) {
   const f = fs.readdirSync(path.join(SITE, "prog")).find(x => x.startsWith(nom + ".") && x.endsWith(".js"));

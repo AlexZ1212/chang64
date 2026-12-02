@@ -136,7 +136,9 @@ function directPanneau() {
   $("directNouveau").classList.toggle("hide", !membre || enJeu);
   /* Par correspondance, pas de lien a envoyer : l'invite est prevenu dans sa liste. */
   $("directLienBloc").classList.toggle("hide", !(enJeu && e && e.phase === "attente" && !parCorr));
-  $("directStatus").classList.toggle("hide", !enJeu && !directMessage);
+  /* Fenetre de fin ouverte : elle dit tout, rien n'est repete sous l'echiquier. */
+  const fenetre = directFenetreFin(), offerte = directRevancheEtat() === "recue";
+  $("directStatus").classList.toggle("hide", fenetre || (!enJeu && !directMessage));
   const jouee = e && (e.phase === "debut" || e.phase === "jeu"), finie = e && e.phase === "fin";
   $("btnDirectNulle").classList.toggle("hide", !(e && e.phase === "jeu" && e.nulle !== (e.moi === "b" ? "n" : "b")));
   $("btnDirectNulle").disabled = !!(e && e.nulle);
@@ -151,10 +153,12 @@ function directPanneau() {
   /* Partie d'un tournoi du week-end (e.ar, 2026-11-30) : pas de revanche,
      l'arene apparie ; « Retour au tournoi » a la place de « Quitter ». */
   const tournoi = !!(e && e.ar);
-  $("btnDirectRevanche").classList.toggle("hide", !finie || !e.fin.r || tournoi);
+  $("btnDirectRevanche").classList.toggle("hide", !finie || !e.fin.r || tournoi || fenetre || directRevancheEtat() === "refusee");
   $("btnDirectRevanche").disabled = !!(finie && (e.rev[e.moi] || directRevancheCorr === e.id));
+  $("btnDirectRevanche").textContent = t(offerte ? "Accept" : "Rematch");
+  $("btnDirectRevancheNon").classList.toggle("hide", !offerte || fenetre);
   /* Par correspondance on quitte l'ecran quand on veut : la partie attend sur le serveur. */
-  $("btnDirectQuitter").classList.toggle("hide", !(enJeu && (!jouee || parCorr)));
+  $("btnDirectQuitter").classList.toggle("hide", !(enJeu && (!jouee || parCorr)) || (offerte && !fenetre));
   $("btnDirectQuitter").textContent = t(parCorr ? "Back to my games" : tournoi ? "Back to the tournament" : "Leave");
   { const an = $("btnDirectAnnuler"); if (an) {
     an.classList.toggle("hide", !(parCorr && e.phase === "attente"));
@@ -175,18 +179,44 @@ function directNulleRangee() {
   r.classList.toggle("hide", !voir);
   if (voir) $("directNulleTexte").textContent = t("{name} offers a draw.", { name: directAdv() });
 }
-/* La revanche dans la fenetre de fin (2026-12-01) : « X veut une revanche. »,
-   « Tu as demande une revanche. », « X a quitte la partie. » ; elle etait
-   seulement sous l'echiquier. Pas de revanche dans un tournoi, ni par
-   correspondance (une nouvelle invitation, dite sous l'echiquier). */
-function directRevancheLigne(e, autre) {
+/* La revanche (2026-12-02, forme A choisie par Alexandre). Ou elle en est, vu
+   de moi : "recue" (Accepter, Refuser), "envoyee", "parti" (l'adversaire n'est
+   plus la), "refusee" (il a dit non : on ne redemande pas), ou "". Pas de
+   revanche dans un tournoi, ni par correspondance (une nouvelle invitation). */
+function directRevancheEtat() {
+  const e = directE;
+  if (!e || e.phase !== "fin" || !e.fin || !e.fin.r || e.ar || !e.rev || directEstCorr()) return "";
+  const autre = e.moi === "b" ? "n" : "b";
+  if (e.rev[e.moi]) return e.la[autre] ? "envoyee" : "parti";
+  if (e.rev[autre]) return "recue";
+  return e.revNon === autre ? "refusee" : "";
+}
+function directRevancheTexte() {
+  const s = { recue: "{name} offers a rematch.", envoyee: "You offered a rematch.", parti: "{name} has left the game. No rematch this time.", refusee: "{name} declined the rematch." }[directRevancheEtat()];
+  return s ? t(s, { name: directAdv() }) : "";
+}
+/* La fenetre de fin d'une partie en direct est-elle devant l'echiquier ? */
+function directFenetreFin() {
+  const b = $("resultBanner");
+  return !!(b && !b.classList.contains("hide") && mode === "friend" && directE && directE.phase === "fin" && !directEstCorr());
+}
+/* Dans la fenetre de fin : la phrase, puis Accepter et Refuser a la place de
+   Revanche, ou Revanche grisee en attendant la reponse. */
+function directRevancheLigne() {
   const el = $("resultRevanche"); if (!el) return;
-  let s = "";
-  if (e && e.phase === "fin" && e.fin && e.fin.r && !e.ar && !directEstCorr()) {
-    if (e.rev[autre] && !e.rev[e.moi]) s = t("{name} wants a rematch.", { name: directAdv() });
-    else if (e.rev[e.moi]) s = e.la[autre] ? t("You asked for a rematch.") : t("{name} has left the game. No rematch this time.", { name: directAdv() });
-  }
+  const etat = directRevancheEtat(), s = directRevancheTexte(), b = $("resultNew");
   el.textContent = s; el.classList.toggle("hide", !s);
+  $("resultRevancheDuo").classList.toggle("hide", etat !== "recue");
+  b.classList.toggle("hide", etat === "recue" || etat === "parti" || etat === "refusee");
+  b.disabled = etat === "envoyee";
+  if (etat === "envoyee") b.textContent = t("Waiting for {name}", { name: directAdv() });
+}
+/* La fenetre de fin est partagee (ordinateur, sprint, boss) : elle redevient
+   ordinaire a chaque rendu. */
+function directRevancheRaz() {
+  const el = $("resultRevanche"), b = $("resultNew"); if (!el) return;
+  el.classList.add("hide"); $("resultRevancheDuo").classList.add("hide");
+  b.classList.remove("hide"); b.disabled = false;
 }
 /* Mes amis en pastilles : un appui choisit l'ami a inviter (un second l'enleve).
    La liste vient du compte (cpaCharger, gardee une minute). */
@@ -316,6 +346,8 @@ function directSons(avant, e) {
     } else if (e.phase === "fin" && avant.phase === "fin") {
       /* Revanche demandee par l'adversaire. */
       if (e.rev && e.rev[autre] && !(avant.rev && avant.rev[autre]) && !e.rev[moi]) SON.appel();
+      /* La mienne est refusee. */
+      else if (e.revNon === autre && avant.revNon !== autre) SON.refus();
     }
   } catch (x) {}
 }
@@ -391,10 +423,11 @@ function directMontrer() {
     /* L'adversaire a quitte la partie alors que j'attends sa reponse : le dire
        tout de suite, sans laisser « Tu as demande une revanche » a l'ecran. */
     if (directEstCorr()) directDire(directRevancheCorr === e.id ? t("Invitation sent to {name}.", { name: directAdv() }) : motif, r === "win" ? "win" : r === "loss" ? "lose" : "");
-    else directDire(e.rev[autre] && !e.rev[e.moi] ? t("Your opponent wants a rematch.") : e.rev[e.moi] ? (e.la[autre] ? t("You asked for a rematch.") : t("{name} has left the game. No rematch this time.", { name: directAdv() })) : motif, r === "win" ? "win" : r === "loss" ? "lose" : "");
+    else directDire(directRevancheTexte() || motif, r === "win" ? "win" : r === "loss" ? "lose" : "");
     resultInfo = { kind: r === "win" ? "win" : r === "loss" ? "lose" : "draw", title: r === "win" ? t("You win") : r === "loss" ? t("You lose") : r === "draw" ? t("Draw") : t("Game cancelled"), sub: motif };
     renderResult(true);
-    directRevancheLigne(e, autre);
+    directRevancheLigne();
+    directPanneau();
     return;
   } else if (directCoupe) directDire(t("Connection lost. Reconnecting…"));
   else if (e.nulle === autre) directDire(t("Your opponent offers a draw."), "appel");
@@ -532,7 +565,7 @@ function directQuitter(silence) {
   const etait = !!directId;
   directF = null; directE = null; directId = ""; directJeu = null; directSan = [];
   directNulleRangee();
-  { const rr = $("resultRevanche"); if (rr) rr.classList.add("hide"); }
+  directRevancheRaz();
   if (typeof notifsCarte === "function") notifsCarte();
   if (DIRECT_LIEN.test(location.hash)) { try { window.history.replaceState(null, "", location.pathname + location.search); } catch (x) {} }
   if (!etait || silence) return;
@@ -691,6 +724,8 @@ if (DIRECT_OUVERT && document.getElementById("directPanel")) {
   if ($("btnDirectNulleOui")) $("btnDirectNulleOui").onclick = () => $("btnDirectAccepter").click();
   if ($("btnDirectNulleNon")) $("btnDirectNulleNon").onclick = () => $("btnDirectRefuser").click();
   $("btnDirectRevanche").onclick = () => { if (directEstCorr()) directRevancheInviter(); else if (directF) directF.revanche(); };
+  $("btnDirectRevancheNon").onclick = $("resultRevancheNon").onclick = () => { if (directF) directF.revancheNon(); };
+  $("resultRevancheOui").onclick = () => { if (directF) directF.revanche(); };
   /* Par correspondance, « Retour a mes parties » ramene a la liste de Jouer. */
   $("btnDirectQuitter").onclick = () => {
     if (directE && directE.ar && typeof tnRetour === "function") { tnRetour(); return; }

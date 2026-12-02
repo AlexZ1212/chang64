@@ -12,19 +12,20 @@
     "decouverte",
     "detourner",
     "surcharge",
-    "motifs"
+    "motifs",
+    "actives"
   ],
   "aVenir": {
-    "en": "Coming next: strategy, endgames, openings.",
-    "fr": "À venir : la stratégie, les finales, les ouvertures.",
-    "es": "Próximamente: la estrategia, los finales, las aperturas.",
-    "pt": "Em breve: a estratégia, os finais, as aberturas.",
-    "de": "Demnächst: Strategie, Endspiele, Eröffnungen.",
-    "ru": "Скоро: стратегия, эндшпили, дебюты.",
-    "it": "In arrivo: la strategia, i finali, le aperture.",
-    "tr": "Yakında: strateji, oyun sonları, açılışlar.",
-    "pl": "Wkrótce: strategia, końcówki, debiuty.",
-    "id": "Segera hadir: strategi, babak akhir, pembukaan."
+    "en": "Coming next: endgames, openings.",
+    "fr": "À venir : les finales, les ouvertures.",
+    "es": "Próximamente: los finales, las aperturas.",
+    "pt": "Em breve: os finais, as aberturas.",
+    "de": "Demnächst: Endspiele, Eröffnungen.",
+    "ru": "Скоро: эндшпили, дебюты.",
+    "it": "In arrivo: i finali, le aperture.",
+    "tr": "Yakında: oyun sonları, açılışlar.",
+    "pl": "Wkrótce: końcówki, debiuty.",
+    "id": "Segera hadir: babak akhir, pembukaan."
   },
   "sections": [
     {
@@ -81,6 +82,34 @@
         "tr": "Kazandıran hamleler: açmak, saptırmak, aşırı yüklemek, mat etmek.",
         "pl": "Ruchy, które wygrywają: odsłonić, odciągnąć, przeciążyć, dać mata.",
         "id": "Langkah yang menang: membuka, membelokkan, membebani, skakmat."
+      }
+    },
+    {
+      "id": "strategie",
+      "de": "actives",
+      "titre": {
+        "en": "Strategy",
+        "fr": "Stratégie",
+        "es": "Estrategia",
+        "pt": "Estratégia",
+        "de": "Strategie",
+        "ru": "Стратегия",
+        "it": "Strategia",
+        "tr": "Strateji",
+        "pl": "Strategia",
+        "id": "Strategi"
+      },
+      "desc": {
+        "en": "When there is nothing to take: place well, trade well, have a plan.",
+        "fr": "Quand rien n'est à prendre : bien placer, bien échanger, avoir un plan.",
+        "es": "Cuando no hay nada que capturar: colocar bien, cambiar bien, tener un plan.",
+        "pt": "Quando não há nada para capturar: posicionar bem, trocar bem, ter um plano.",
+        "de": "Wenn es nichts zu schlagen gibt: gut aufstellen, gut tauschen, einen Plan haben.",
+        "ru": "Когда нечего взять: хорошо расставить, удачно разменять, иметь план.",
+        "it": "Quando non c'è nulla da prendere: piazzare bene, cambiare bene, avere un piano.",
+        "tr": "Alınacak bir şey yokken: iyi yerleştirmek, iyi değişmek, bir planı olmak.",
+        "pl": "Gdy nie ma czego bić: dobrze ustawiać, dobrze wymieniać, mieć plan.",
+        "id": "Saat tak ada yang bisa dimakan: menempatkan, menukar, dan punya rencana."
       }
     }
   ]

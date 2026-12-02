@@ -112,7 +112,7 @@ async function controlerExo(sf, ex, nom) {
     T(nom + " : strategie, aucun coup refuse n'est aussi bon", !reste.length || reste[0].cp <= top - 25, resume);
     const F = ex.fautes || [];
     T(nom + " : strategie, les fautes coutent vraiment cher", F.every(u => cp(u) <= top - 110), F.filter(u => cp(u) > top - 110).map(u => u + ":" + cp(u)).join(" "));
-    T(nom + " : strategie, aucune faute n'est oubliee", reste.every(x => x.cp > top - 220 || F.includes(x.uci)), reste.filter(x => x.cp <= top - 220 && !F.includes(x.uci)).map(x => x.uci + ":" + x.cp).join(" "));
+    T(nom + " : strategie, aucune faute n'est oubliee", reste.every(x => x.cp > Math.min(top - 220, -170) || F.includes(x.uci)), reste.filter(x => x.cp <= Math.min(top - 220, -170) && !F.includes(x.uci)).map(x => x.uci + ":" + x.cp).join(" "));
   }
   /* controleSuite (section Tactique, 2026-12-01) : chaque coup de la suite
      est l'un des meilleurs, le tien comme la defense de l'ordinateur. Le

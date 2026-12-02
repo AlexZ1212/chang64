@@ -1,0 +1,497 @@
+{
+  "id": "actives",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Pieces that work",
+    "fr": "Des pièces qui travaillent"
+  },
+  "desc": {
+    "en": "Wake up the piece that does nothing, and give each one its best square.",
+    "fr": "Réveiller la pièce qui ne fait rien, et donner à chacune sa meilleure place."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The sleeping piece",
+        "fr": "La pièce endormie"
+      },
+      "intro": {
+        "en": "Sometimes there is nothing to take. Then look for your least useful piece: the one with the fewest possible moves. Waking it up is often the right move. Several moves can be good: they will all be accepted.",
+        "fr": "Parfois, il n'y a rien à prendre. Cherche alors ta pièce la moins utile : celle qui a le moins de coups possibles. La réveiller est souvent le bon coup. Plusieurs coups peuvent être bons : ils seront tous acceptés."
+      },
+      "exos": [
+        {
+          "fen": "2r5/pp3ppk/4nn1p/3p4/3P4/P1N4P/1P3PPK/3R3N w - - 0 1",
+          "sol": [
+            "h1g3"
+          ],
+          "consigne": {
+            "en": "One of your pieces has only one possible move. Find it, and wake it up.",
+            "fr": "Une de tes pièces n'a qu'un seul coup possible. Trouve-la, et réveille-la."
+          },
+          "apres": {
+            "en": "In the corner, your knight had only one move. From g3 it watches e4 and f5, near the centre.",
+            "fr": "Dans le coin, ton cavalier n'avait qu'un coup. De g3, il surveille e4 et f5, près du centre."
+          },
+          "aussi": [],
+          "fautes": [
+            "f2f4",
+            "c3b5",
+            "c3b1",
+            "c3a4",
+            "c3a2",
+            "c3e2",
+            "c3d5",
+            "c3e4",
+            "b2b3",
+            "b2b4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: bring the knight on h1 out of its corner.",
+            "fr": "L'idée de la leçon : sortir le cavalier h1 de son coin."
+          },
+          "mieux": {
+            "en": "Your knight on h1 is still asleep.",
+            "fr": "Ton cavalier h1 dort toujours."
+          }
+        },
+        {
+          "fen": "2r3k1/pp3p1p/3p1np1/2b1p3/4P3/3P1BP1/PP3P1P/2N1R1K1 w - - 0 1",
+          "sol": [
+            "c1b3",
+            "c1e2"
+          ],
+          "consigne": {
+            "en": "Which piece has the fewest moves, your bishop, your rook or your knight? Play it.",
+            "fr": "Quelle pièce a le moins de coups, ton fou, ta tour ou ton cavalier ? Joue-la."
+          },
+          "apres": {
+            "en": "On the first rank, your knight had only two moves. From b3 it attacks the black bishop; from e2 it can go to c3.",
+            "fr": "Sur la première rangée, ton cavalier n'avait que deux coups. De b3, il attaque le fou noir ; de e2, il peut aller en c3."
+          },
+          "aussi": [],
+          "fautes": [
+            "e1f1",
+            "f3e2",
+            "e1e2",
+            "b2b3",
+            "d3d4",
+            "b2b4",
+            "g1h1",
+            "f3g2",
+            "f3h1",
+            "f3d1",
+            "f3h5",
+            "f3g4",
+            "e1e3"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: bring out the knight on c1.",
+            "fr": "L'idée de la leçon : sortir le cavalier c1."
+          },
+          "mieux": {
+            "en": "Your knight on c1 is still asleep.",
+            "fr": "Ton cavalier c1 dort toujours."
+          }
+        },
+        {
+          "fen": "2r3k1/pp3pp1/2nb3p/3p4/3P4/P2N3P/1P3PP1/N2R2K1 w - - 0 1",
+          "sol": [
+            "a1c2",
+            "a1b3"
+          ],
+          "consigne": {
+            "en": "The black knight attacks your pawn on d4, and one of your pieces is asleep. Solve both with one move.",
+            "fr": "Le cavalier noir attaque ton pion d4, et une de tes pièces dort. Règle les deux en un coup."
+          },
+          "apres": {
+            "en": "Your knight has left the corner and defends the pawn on d4.",
+            "fr": "Ton cavalier est sorti du coin et défend le pion d4."
+          },
+          "aussi": [
+            "d1c1",
+            "d3e1"
+          ],
+          "fautes": [
+            "d3e5",
+            "g1h1",
+            "d1e1",
+            "d1f1",
+            "f2f4",
+            "d1d2",
+            "d1b1",
+            "g2g4",
+            "f2f3",
+            "b2b4",
+            "b2b3",
+            "d3b4",
+            "d3f4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: bring the knight on a1 out of the corner, through b3 or c2, to defend d4.",
+            "fr": "L'idée de la leçon : sortir le cavalier a1 du coin, par b3 ou c2, pour défendre d4."
+          },
+          "mieux": {
+            "en": "Your knight on a1 is still asleep.",
+            "fr": "Ton cavalier a1 dort toujours."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The knight in two hops",
+        "fr": "Le cavalier en deux bonds"
+      },
+      "intro": {
+        "en": "A knight moves in short hops. First choose where it should end up, then the way to get there. Here you play both hops.",
+        "fr": "Un cavalier avance par petits bonds. Choisis d'abord sa case d'arrivée, puis le chemin pour y aller. Ici, tu joues les deux bonds."
+      },
+      "exos": [
+        {
+          "fen": "5k2/3b1pp1/1p1p3p/p2Pp3/P3P3/1P3P2/5KPP/1N6 w - - 0 1",
+          "sol": [
+            "b1a3"
+          ],
+          "consigne": {
+            "en": "Your knight wants to go to c4. Go through a square from which it watches b5, so that the pawn on b6 cannot come and block the way.",
+            "fr": "Ton cavalier veut aller en c4. Passe par une case d'où il surveille b5, pour que le pion b6 ne vienne pas lui barrer la route."
+          },
+          "apres": {
+            "en": "On c4 your knight attacks the pawns on b6 and d6. On its way through a3 it was watching b5.",
+            "fr": "En c4, ton cavalier attaque les pions b6 et d6. En passant par a3, il surveillait b5."
+          },
+          "aussi": [],
+          "fautes": [
+            "f3f4",
+            "b3b4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight to a3, then to c4.",
+            "fr": "L'idée de la leçon : le cavalier en a3, puis en c4."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight watches b5 and can go to c4.",
+            "fr": "Cherche la case d'où ton cavalier surveille b5 et peut aller en c4."
+          },
+          "suite": [
+            "f8e7",
+            "a3c4"
+          ],
+          "suiteCalme": true,
+          "controleSuite": true
+        },
+        {
+          "fen": "5k2/4bpp1/1p1p3p/p2Pp3/P3P3/1P3P2/5KPP/5N2 w - - 0 1",
+          "sol": [
+            "f1e3"
+          ],
+          "consigne": {
+            "en": "Your knight attacks nothing. In two hops it can attack three pawns at once. Play the first one.",
+            "fr": "Ton cavalier n'attaque rien. En deux bonds, il peut attaquer trois pions à la fois. Joue le premier."
+          },
+          "apres": {
+            "en": "On f5 your knight attacks three pawns: d6, g7 and h6.",
+            "fr": "En f5, ton cavalier attaque trois pions : d6, g7 et h6."
+          },
+          "aussi": [],
+          "fautes": [
+            "f1g3",
+            "f2g1",
+            "f3f4",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight to e3, then to f5.",
+            "fr": "L'idée de la leçon : le cavalier en e3, puis en f5."
+          },
+          "mieux": {
+            "en": "Look where your knight can arrive in two hops.",
+            "fr": "Regarde où ton cavalier peut arriver en deux bonds."
+          },
+          "suite": [
+            "e7d8",
+            "e3f5"
+          ],
+          "suiteCalme": true,
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A long diagonal for the bishop",
+        "fr": "Une longue diagonale pour le fou"
+      },
+      "intro": {
+        "en": "A bishop sees far when nothing blocks its view. Look for a long diagonal for it, and ask which important square it guards from there.",
+        "fr": "Un fou voit loin quand rien ne lui bouche la vue. Cherche pour lui une longue diagonale, et demande-toi quelle case importante il garde de là."
+      },
+      "exos": [
+        {
+          "fen": "2r3k1/pp3pp1/5n1p/3p4/3P4/P6P/1P3PPK/3R1B2 w - - 0 1",
+          "sol": [
+            "f1d3"
+          ],
+          "consigne": {
+            "en": "The black rook wants to come to c2. Put your bishop on a square from which it guards c2 and sees far.",
+            "fr": "La tour noire veut entrer en c2. Mets ton fou sur une case d'où il garde c2 et voit loin."
+          },
+          "apres": {
+            "en": "From d3 your bishop has eleven squares in front of it, and it guards c2: if the rook comes there, you take it.",
+            "fr": "De d3, ton fou a onze cases devant lui, et il garde c2 : si la tour y entre, tu la prends."
+          },
+          "aussi": [],
+          "fautes": [
+            "f1a6",
+            "f1c4",
+            "d1c1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop to d3.",
+            "fr": "L'idée de la leçon : le fou en d3."
+          },
+          "mieux": {
+            "en": "Look for a square from which your bishop guards c2 and sees far.",
+            "fr": "Cherche une case d'où ton fou garde c2 et voit loin."
+          }
+        },
+        {
+          "fen": "r5k1/p4pp1/1p2pn1p/n2p4/3P4/1P2PN1P/P3BPP1/3R2K1 w - - 0 1",
+          "sol": [
+            "e2a6"
+          ],
+          "consigne": {
+            "en": "The black rook would like to go to c8, on the open file. Put your bishop on the diagonal that guards c8.",
+            "fr": "La tour noire aimerait aller en c8, sur la colonne ouverte. Mets ton fou sur la diagonale qui garde c8."
+          },
+          "apres": {
+            "en": "From a6 your bishop guards c8: if the black rook goes there, you take it.",
+            "fr": "De a6, ton fou garde c8 : si la tour noire y va, tu la prends."
+          },
+          "aussi": [
+            "d1c1"
+          ],
+          "fautes": [
+            "e3e4",
+            "f3g5",
+            "e2c4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop to a6, on the diagonal that guards c8.",
+            "fr": "L'idée de la leçon : le fou en a6, sur la diagonale qui garde c8."
+          },
+          "mieux": {
+            "en": "Look for the square from which your bishop guards c8.",
+            "fr": "Cherche la case d'où ton fou garde c8."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The rook on the open file",
+        "fr": "La tour sur la colonne ouverte"
+      },
+      "intro": {
+        "en": "A file is open when it has no pawns left. Your rook sees far on it: put it there before your opponent does.",
+        "fr": "Une colonne est ouverte quand elle n'a plus aucun pion. Ta tour y voit loin : mets-la dessus avant que l'adversaire y mette la sienne."
+      },
+      "exos": [
+        {
+          "fen": "5rk1/pp2np1p/2p3p1/4p3/4P3/2P1N2P/PP3PP1/4R1K1 w - - 0 1",
+          "sol": [
+            "e1d1"
+          ],
+          "consigne": {
+            "en": "Only one file has no pawns left. Put your rook on it.",
+            "fr": "Une seule colonne n'a plus de pion. Mets-y ta tour."
+          },
+          "apres": {
+            "en": "The d-file is yours. Next move, your rook can go to d7 and attack the knight and the pawn on b7.",
+            "fr": "La colonne d est à toi. Au prochain coup, ta tour peut aller en d7 et attaquer le cavalier et le pion b7."
+          },
+          "aussi": [],
+          "fautes": [
+            "e1f1",
+            "e3f1",
+            "e3c2",
+            "e3d1",
+            "g1h2",
+            "g1h1",
+            "f2f4",
+            "e3d5",
+            "e3f5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook to d1, on the file without pawns.",
+            "fr": "L'idée de la leçon : la tour en d1, sur la colonne sans pion."
+          },
+          "mieux": {
+            "en": "Look for the file without pawns, and put your rook on it.",
+            "fr": "Cherche la colonne sans pion, et mets-y ta tour."
+          }
+        },
+        {
+          "fen": "4r3/pp2npk1/2p3pp/4p3/4P3/2P2N1P/PP3PP1/5RK1 w - - 0 1",
+          "sol": [
+            "f1d1"
+          ],
+          "consigne": {
+            "en": "Each side has only one rook. Be the first to take the open file.",
+            "fr": "Les deux camps n'ont qu'une tour. Prends la colonne ouverte le premier."
+          },
+          "apres": {
+            "en": "Your rook holds the d-file. It can now enter Black's side of the board, on d7.",
+            "fr": "Ta tour tient la colonne d. Elle peut maintenant entrer dans le camp noir, en d7."
+          },
+          "aussi": [],
+          "fautes": [
+            "f3g5",
+            "f3d4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook to d1, on the file without pawns.",
+            "fr": "L'idée de la leçon : la tour en d1, sur la colonne sans pion."
+          },
+          "mieux": {
+            "en": "Look for the file without pawns, and put your rook on it.",
+            "fr": "Cherche la colonne sans pion, et mets-y ta tour."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Two rooks on the same file",
+        "fr": "Deux tours sur la même colonne"
+      },
+      "intro": {
+        "en": "A lone rook on an open file can be chased away or traded. Put the second one behind the first: they protect each other, and the file stays yours.",
+        "fr": "Une tour seule sur une colonne ouverte peut être chassée ou échangée. Mets la deuxième derrière la première : elles se protègent, et la colonne reste à toi."
+      },
+      "exos": [
+        {
+          "fen": "3r1r2/p4kpp/1pp2pn1/4p3/4P3/1PPRNP2/P4KPP/5R2 w - - 0 1",
+          "sol": [
+            "f1d1"
+          ],
+          "consigne": {
+            "en": "The d-file is open, and a black rook attacks yours. Bring your second rook behind the first one.",
+            "fr": "La colonne d est ouverte, et une tour noire attaque la tienne. Amène ta deuxième tour derrière la première."
+          },
+          "apres": {
+            "en": "Your two rooks protect each other on the d-file. If Black takes on d3, you take back and the file stays yours.",
+            "fr": "Tes deux tours se protègent sur la colonne d. Si les Noirs prennent en d3, tu reprends et la colonne reste à toi."
+          },
+          "aussi": [],
+          "fautes": [
+            "e3d5",
+            "d3d5",
+            "d3d4",
+            "f3f4",
+            "d3d7",
+            "g2g4",
+            "a2a4",
+            "c3c4",
+            "b3b4",
+            "e3f5",
+            "g2g3",
+            "f1a1",
+            "d3d6",
+            "h2h4",
+            "f1b1",
+            "h2h3",
+            "f1h1",
+            "f1e1",
+            "f1g1",
+            "f1c1",
+            "e3c4",
+            "a2a3",
+            "f2g1",
+            "f2e2",
+            "e3d1",
+            "e3c2",
+            "d3d2",
+            "f2e1",
+            "f2g3",
+            "e3g4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the second rook to d1, behind the first one.",
+            "fr": "L'idée de la leçon : la deuxième tour en d1, derrière la première."
+          },
+          "mieux": {
+            "en": "To keep the d-file, you need both your rooks on it.",
+            "fr": "Pour garder la colonne d, il te faut tes deux tours dessus."
+          }
+        },
+        {
+          "fen": "r2r2k1/p5pp/1p3p2/n1p1p3/4P3/1PP1NP2/P2R2PP/5RK1 w - - 0 1",
+          "sol": [
+            "f1d1"
+          ],
+          "consigne": {
+            "en": "A black rook attacks yours on the open file. Defend it without leaving the file.",
+            "fr": "Une tour noire attaque la tienne sur la colonne ouverte. Défends-la sans quitter la colonne."
+          },
+          "apres": {
+            "en": "Your second rook defends the first one. If Black takes on d2, you take back and the file stays yours.",
+            "fr": "Ta deuxième tour défend la première. Si les Noirs prennent en d2, tu reprends et la colonne reste à toi."
+          },
+          "aussi": [],
+          "fautes": [
+            "e3c4",
+            "b3b4",
+            "f3f4",
+            "c3c4",
+            "h2h3",
+            "d2d4",
+            "a2a4",
+            "f1b1",
+            "f1a1",
+            "a2a3",
+            "d2d6",
+            "f1e1",
+            "f1c1",
+            "e3f5",
+            "g2g4",
+            "h2h4",
+            "d2d3",
+            "g2g3",
+            "d2d7",
+            "g1h1",
+            "e3g4",
+            "g1f2",
+            "e3d1",
+            "e3c2"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the second rook to d1, behind the first one.",
+            "fr": "L'idée de la leçon : la deuxième tour en d1, derrière la première."
+          },
+          "mieux": {
+            "en": "To keep the d-file, you need both your rooks on it.",
+            "fr": "Pour garder la colonne d, il te faut tes deux tours dessus."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pp1ppp1p/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: level 3, two pawns down",
+      "fr": "Le boss : niveau 3, deux pions de moins"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, but starts two pawns down. When there is nothing to take, look for your least useful piece and give it work. No clock, and you can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, mais commence avec deux pions de moins. Quand rien n'est à prendre, cherche ta pièce la moins utile et donne-lui du travail. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. All your pieces are working.",
+      "fr": "Boss battu. Toutes tes pièces travaillent."
+    }
+  }
+}

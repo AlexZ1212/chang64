@@ -131,7 +131,7 @@ const CLES = ["The puzzles you got wrong come back here. Solve one five times, a
   const fr = require(path.join(SRC, "langues", "fr", "app.js"));
   T("aucun « · » dans les nouveaux textes", !CLES.some(k => /·/.test(JSON.stringify(fr[k]))));
   const N = JSON.parse(fs.readFileSync(path.join(SRC, "nouveautes.json"), "utf8"));
-  T("Nouveaute en tete, dans les 10 langues", /Erreurs à revoir/.test(N[0].fr[0]) && ["en"].concat(LANGUES).every(l => Array.isArray(N[0][l]) && N[0][l].length === 2 && N[0][l][1].length > 40));
+  T("Nouveaute presente, dans les 10 langues", (E => E && ["en"].concat(LANGUES).every(l => Array.isArray(E[l]) && E[l].length === 2 && E[l][1].length > 40))(N.find(e => /Erreurs à revoir/.test(e.fr[0]))));
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);

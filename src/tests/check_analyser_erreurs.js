@@ -82,6 +82,14 @@ const CARTES = ["anaErrPartie", "anaErrExercice", "anaErrSprint"];
   T("l'onglet Resoudre ouvre son menu, allume", w.eval("mode") === "puzzles" && w.eval("solveScreen") === "menu" && allume("tab-puzzles") && !allume("tab-edit") && w.eval("anaErr") === "");
   T("sans « ‹ Analyser »", retour() === "", retour());
 
+  console.log("Une erreur tiree d'une partie");
+  await menu(); $("anaErrPartie").click(); await pause(1500);
+  T("la carte parties ouvre la position de la partie", w.eval("puzzle.id") === "pjtest1" && propre($("exTheme").textContent) === "Tiré de ta partie", w.eval("puzzle.id") + " " + $("exTheme").textContent);
+  T("Analyser allume, « ‹ Analyser » en haut", allume("tab-edit") && retour() === "‹ Analyser", retour());
+  w.eval("nextPuzzle()"); await pause(400);
+  T("une seule position, puis retour au menu", w.eval("mode") === "analyser", w.eval("mode"));
+  $("tab-puzzles").click(); await pause(200);
+
   console.log("Resoudre melange toujours tout");
   T("la carte compte les quatre", propre($("subSolveMistakes").textContent) === "4 à revoir maintenant", $("subSolveMistakes").textContent);
   $("cardSolveMistakes").click(); await pause(700);

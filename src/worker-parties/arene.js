@@ -56,8 +56,9 @@ const GESTE = 2e3;                 /* pause, reprise : un geste toutes les 2 sec
 const TOP = 20;                    /* lignes du classement envoyees a tous */
 const SONDE = 30e3;                /* apres la fin, l'arene demande des nouvelles des parties qui trainent */
 const SONDES_PAR_PASSAGE = 15;
-const ECRITURE_ESSAIS = 6;         /* essais d'ecriture des resultats dans la base, espaces de 20 s */
+const ECRITURE_ESSAIS = 6;         /* premiers essais d'ecriture des resultats dans la base, espaces de 20 s */
 const ECRITURE_DELAI = 20e3;
+const ECRITURE_LENT = 10 * 60e3;   /* ensuite un essai toutes les 10 minutes, tant que l'arene existe (un jour) */
 const FILS_PAR_JOUEUR = 3;         /* onglets ouverts sur l'arene par un meme joueur */
 const LOT = 128;                   /* cles ecrites par appel (limite du stockage des objets) */
 
@@ -141,7 +142,7 @@ export async function areneRepondre(request, env, url, route, now, o) {
                  phase : "avant" (inscriptions), "jeu", "prolongation" (plus
                  d'appariement, les parties en cours finissent), "fini"
                  (classement arrete) ; ecrit : 0 pas encore, 1 resultats dans
-                 la base, -1 abandonne (base absente)
+                 la base ; essaiA : pas de nouvel essai d'ecriture avant
      "j:<n>"     un joueur : { id, p pseudo, elo a l'entree, e Elo courant,
                  pts, v, n, d, parties, g partie en cours, gc sa couleur,
                  ga son adversaire, adv dernier adversaire, bl fois avec les
@@ -395,18 +396,25 @@ export class Arene {
   arreter(now) {
     const m = this.m;
     for (const x of this.j.values()) if (x.g) { x.g = null; x.gc = null; x.ga = null; this.salir(x); }
-    m.phase = "fini"; m.finalA = now; m.ecrit = 0; m.essais = 0;
-    this.metaSale = true; this.diff = true; this.essaiA = 0;
+    m.phase = "fini"; m.finalA = now; m.ecrit = 0; m.essais = 0; m.essaiA = 0;
+    this.metaSale = true; this.diff = true;
   }
   /* Les resultats vont dans la base, une seule fois (tournoiEcrire porte sa
      propre garde). Une fiche devenue privee pendant le tournoi sort du
      classement avant l'ecriture. Puis les compteurs des badges sont relus,
-     pour l'ecran de fin de chacun. */
+     pour l'ecran de fin de chacun.
+     La base refuse (panne, limite du jour atteinte) : six essais rapproches,
+     puis un toutes les dix minutes tant que l'arene existe. Jusqu'au
+     2026-12-03 elle abandonnait apres deux minutes : le classement d'un
+     tournoi joue jusqu'au bout n'etait alors jamais garde, meme la base
+     revenue (et la limite du jour de Cloudflare ne se leve qu'a minuit en
+     temps universel). La date du prochain essai est gardee avec le tournoi :
+     un sommeil de l'objet ne la fait pas oublier. */
   async garder(now) {
     const m = this.m;
-    this.essaiA = now + ECRITURE_DELAI;
+    m.essaiA = now + ECRITURE_DELAI;
     this.metaSale = true;
-    const rate = () => { m.essais = (m.essais || 0) + 1; if (m.essais >= ECRITURE_ESSAIS) { m.ecrit = -1; this.diff = true; } };
+    const rate = () => { m.essais = (m.essais || 0) + 1; if (m.essais >= ECRITURE_ESSAIS) m.essaiA = now + ECRITURE_LENT; };
     let cl = this.classement();
     if (!cl.length) { m.ecrit = 1; this.diff = true; return; }
     const sortis = await tournoiSortis(this.env, cl.map(x => x.id));
@@ -444,7 +452,7 @@ export class Arene {
     } else if (m.phase === "prolongation") t = Math.min(m.fin + TOURNOI_PROLONGATION, now + SONDE);
     else {
       t = m.finalA + TOURNOI_ARENE_GARDE;
-      if (m.ecrit === 0) t = Math.min(t, Math.max(now + 1000, this.essaiA || 0));
+      if (m.ecrit === 0) t = Math.min(t, Math.max(now + 1000, m.essaiA || 0));
     }
     if (this.diff) t = Math.min(t, Math.max(now + 200, this.diffA + DIFFUSION));
     return t;
@@ -462,7 +470,7 @@ export class Arene {
     }
     if (m.phase === "fini") {
       if (now >= m.finalA + TOURNOI_ARENE_GARDE) return this.effacer();
-      if (m.ecrit === 0 && now >= (this.essaiA || 0)) await this.garder(now);
+      if (m.ecrit === 0 && now >= (m.essaiA || 0)) await this.garder(now);
     }
     /* Le classement : tout de suite s'il n'est pas parti depuis 2 secondes ;
        sinon seulement a ceux qu'il faut prevenir sans attendre (apparies,
@@ -588,4 +596,4 @@ export class Arene {
 }
 
 /* Pour les tests seulement. */
-export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, FILS_PAR_JOUEUR };
+export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, ECRITURE_LENT, FILS_PAR_JOUEUR };

@@ -631,7 +631,7 @@ const MIN = 60e3, HEURE = 3600e3;
   T("30 minutes apres la fin : le classement est arrete sans elle", garde("ar").phase === "fini" && !fiche("Lent").g && fiche("Lent").pts === 2 && fiche("Lente").pts === 0 && fiche("Lent").parties === 1);
   partieObj.alarme = geler;
   await passer(3 * MIN, 10e3);
-  T("base sans les tables des tournois : le tournoi s'est joue, le classement s'affiche, rien n'est garde (ni badge)", garde("ar").ecrit === -1 && vue("Lent").arrete === 1 && vue("Lent").garde === 0 && vue("Lent").moi.rang === 1 && vue("Lent").moi.cpt === null && !un("SELECT 1 AS x FROM stats WHERE compte_id = ?", J.Lent.id), dit(garde("ar")));
+  T("base sans les tables des tournois : le tournoi s'est joue, le classement s'affiche, rien n'est garde (ni badge)", garde("ar").ecrit === 0 && garde("ar").essais >= 6 && vue("Lent").arrete === 1 && vue("Lent").garde === 0 && vue("Lent").moi.rang === 1 && vue("Lent").moi.cpt === null && !un("SELECT 1 AS x FROM stats WHERE compte_id = ?", J.Lent.id), dit(garde("ar")));
   T("...la partie qui trainait a fini par compter pour l'Elo, pas pour le tournoi", fiche("Lent").parties === 1 && eloN("Lent") === 2 && fiche("Lent").pts === 2, dit([fiche("Lent"), eloN("Lent")]));
 
   /* ------------------------------------------------------------------ */

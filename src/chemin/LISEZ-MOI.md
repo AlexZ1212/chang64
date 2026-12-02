@@ -13,6 +13,7 @@ on construit le site.
 | `regles.json`, `securite.json`, `mats.json`, `menaces.json`, `clouer.json`, `ouverture.json`, `finales.json`, `mat2.json` | Un chapitre chacun (chapitres 2 à 9, section « Les bases »). |
 | `decouverte.json`, `detourner.json`, `surcharge.json`, `motifs.json` | Chapitres 10 à 13, section « Tactique » (2026-12-01). |
 | `actives.json`, `echanges.json`, `planifier.json` | Chapitres 14 à 16, section « Stratégie » (2026-12-02). |
+| `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -54,6 +55,8 @@ les badges des bases (décision d'Alexandre du 01/12).
   progression gardée chez le joueur : **ne jamais le changer une fois publié**.
 - `theme` (facultatif) : un motif de Résoudre (son nom anglais, par exemple
   `Knight fork`). L'écran du boss propose alors de s'y entraîner.
+- `finale` (facultatif, à la place de `theme`) : une finale jouable d'Explorer
+  (`kq`, `kr`, `krr`, `kbn`, `kp`). L'écran du boss propose « S'entraîner : … ».
 - `etapes` : 3 à 6 leçons, chacune de 2 à 4 exercices.
 - `boss` : la partie de fin de chapitre contre l'ordinateur, depuis la position
   `fen`, sans pendule. `niveau` : 1 (700), 2 (1100), 3 (1600) ou 4 (1900).
@@ -64,6 +67,9 @@ les badges des bases (décision d'Alexandre du 01/12).
   `tests/check_chemin_positions.js`) : niveau 2 sans un fou, niveau 2 avec deux
   pions de moins, niveau 2 à égalité, niveau 3 sans un cavalier. Section
   Stratégie : niveau 3 avec deux pions de moins, un pion de moins, à égalité.
+  Section Finales : trois finales gagnantes, niveau 4 (`BOSS_FINALE`). Contre un
+  boss `finale`, **une nulle compte comme une défaite** : à trois, la suite
+  s'ouvre (QCM du 02/12, chapitre 8 compris).
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la
@@ -106,6 +112,7 @@ soit vrai** :
 | Champ | Ce que le contrôle vérifie |
 |---|---|
 | `controle` | Par Stockfish. `"meilleur"` : les solutions sont les meilleurs coups et tout autre coup est nettement moins bon (à mettre dès que la consigne dit « prends », « le meilleur », « sauve »). `"premier"` : la solution est le premier choix du moteur. `"bon"` : la solution n'est pas une faute (pour un geste qu'on apprend, comme roquer). |
+| `table` | `true` : roi et tour contre roi, roi et pion contre roi, ou roi et tour contre roi et pion. Le contrôle calcule le résultat exact de chaque coup (`tests/outils/finales_controle.js`) : il est plus sûr que Stockfish, qui a laissé passer un deuxième coup gagnant. |
 | `pat` | Ces coups font pat, et eux seuls. |
 | `sansPat` | `true` : « joue un coup qui ne fait pas pat, n'importe lequel ». `sol` liste exactement les coups qui ne font pas pat, `pat` ceux qui le font, chacun avec sa raison dans `faux` ; aucun coup accepté ne doit donner une pièce. La construction s'arrête sinon. |
 | `interdit` | Ces coups sont illégaux (un roque interdit). |
@@ -133,6 +140,10 @@ vide) suit ces règles :
 `node ../design/apprendre/strategie/releve.js` (depuis `src`). Quatre bons coups
 au plus, aucune prise parmi eux, et un vide net entre les bons coups et les
 autres ; sinon, changer la position.
+
+Section Finales, chapitre 17 (roi et tour contre roi) : mêmes champs, mais tout
+coup ou presque gagne. `sol` est le mat le plus court, `fautes` les coups qui ne
+gagnent plus (tour perdue ou pat), et c'est `table` qui vérifie, pas Stockfish.
 
 ## Le test de placement
 

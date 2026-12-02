@@ -1,0 +1,331 @@
+{
+  "id": "roipions",
+  "finale": "kp",
+  "titre": {
+    "en": "The king and its pawns",
+    "fr": "Le roi et ses pions"
+  },
+  "desc": {
+    "en": "Queen a pawn, stop the other one, and choose the right path for your king.",
+    "fr": "Mener un pion à dame, arrêter celui de l'autre, et choisir le bon chemin pour ton roi."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The three squares to aim for",
+        "fr": "Les trois cases à viser"
+      },
+      "intro": {
+        "en": "Look two ranks ahead of your pawn: the square in front of it, and its two neighbours. If your king lands on one of the three, your pawn will queen. This is true up to the fourth rank, except for an edge pawn.",
+        "fr": "Regarde deux rangées devant ton pion : la case en face, et ses deux voisines. Si ton roi se pose sur l'une des trois, ton pion ira à dame. C'est vrai jusqu'à la quatrième rangée, sauf pour un pion du bord."
+      },
+      "exos": [
+        {
+          "fen": "8/8/1k6/8/4P3/2K5/8/8 w - - 0 1",
+          "sol": [
+            "c3d4"
+          ],
+          "controle": "meilleur",
+          "table": true,
+          "consigne": {
+            "en": "Your pawn is on e4: its three squares are d6, e6 and f6. Bring your king closer.",
+            "fr": "Ton pion est en e4 : ses trois cases sont d6, e6 et f6. Approche ton roi."
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would get in front of your pawn in time: the game would be a draw.",
+              "fr": "Le roi noir arriverait à temps devant ton pion : la partie serait nulle."
+            }
+          },
+          "apres": {
+            "en": "From d4, your king will reach one of the three squares, whatever Black plays.",
+            "fr": "De d4, ton roi arrivera sur l'une des trois cases, quoi que jouent les Noirs."
+          }
+        },
+        {
+          "fen": "8/8/3k4/8/K1P5/8/8/8 w - - 0 1",
+          "sol": [
+            "a4b5"
+          ],
+          "controle": "meilleur",
+          "table": true,
+          "consigne": {
+            "en": "Your pawn is on c4: its three squares are b6, c6 and d6. Find the right step.",
+            "fr": "Ton pion est en c4 : ses trois cases sont b6, c6 et d6. Trouve le bon pas."
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would guard the three squares: the game would be a draw.",
+              "fr": "Le roi noir garderait les trois cases : la partie serait nulle."
+            }
+          },
+          "apres": {
+            "en": "From b5, your king touches b6 and c6. If the black king goes to c7 to guard them, play your king to c5, facing it: it will have to give way.",
+            "fr": "De b5, ton roi touche b6 et c6. Si le roi noir va en c7 pour les garder, joue ton roi en c5, face à lui : il devra céder."
+          }
+        },
+        {
+          "fen": "8/8/8/2k5/8/8/4P3/4K3 w - - 0 1",
+          "sol": [
+            "e1f2"
+          ],
+          "controle": "meilleur",
+          "table": true,
+          "consigne": {
+            "en": "Your pawn is on e2: its three squares are d4, e4 and f4. The black king touches d4: go round the other side.",
+            "fr": "Ton pion est en e2 : ses trois cases sont d4, e4 et f4. Le roi noir touche d4 : passe de l'autre côté."
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would get in front of your pawn in time: the game would be a draw.",
+              "fr": "Le roi noir arriverait à temps devant ton pion : la partie serait nulle."
+            }
+          },
+          "apres": {
+            "en": "Through f2, your king will head for e4 or f4, far from the black king.",
+            "fr": "Par f2, ton roi ira vers e4 ou f4, loin du roi noir."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The edge pawn",
+        "fr": "Le pion du bord"
+      },
+      "intro": {
+        "en": "On the a- or h-file, the corner decides everything. If the enemy king settles there in front of your pawn, the game is a draw. When you attack, bar its way. When you defend, run to the corner.",
+        "fr": "Sur la colonne a ou h, le coin décide de tout. Si le roi adverse s'y installe devant ton pion, la partie est nulle. Quand tu attaques, barre-lui la route. Quand tu défends, cours vers le coin."
+      },
+      "exos": [
+        {
+          "fen": "3k4/8/1K6/8/P7/8/8/8 w - - 0 1",
+          "sol": [
+            "b6b7"
+          ],
+          "controle": "meilleur",
+          "table": true,
+          "consigne": {
+            "en": "The black king wants to go to the a8 corner. Bar its way.",
+            "fr": "Le roi noir veut aller dans le coin a8. Barre-lui la route."
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would reach the corner: the game would be a draw.",
+              "fr": "Le roi noir atteindrait le coin : la partie serait nulle."
+            }
+          },
+          "apres": {
+            "en": "Your king guards a8, b8 and c8: the black king will not get through, and your pawn will queen.",
+            "fr": "Ton roi garde a8, b8 et c8 : le roi noir ne passera pas, et ton pion ira à dame."
+          }
+        },
+        {
+          "fen": "8/8/8/8/p7/1k6/3K4/8 w - - 0 1",
+          "sol": [
+            "d2c1"
+          ],
+          "controle": "meilleur",
+          "table": true,
+          "consigne": {
+            "en": "The black pawn wants to get to a1. Save the draw: bring your king closer to the corner.",
+            "fr": "Le pion noir veut aller en a1. Sauve la nulle : approche ton roi du coin."
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would shut you out of the corner, and its pawn would queen.",
+              "fr": "Le roi noir te fermerait le coin, et son pion irait à dame."
+            }
+          },
+          "apres": {
+            "en": "From c1, your king touches b1 and b2, right by the corner: the black pawn will not queen.",
+            "fr": "De c1, ton roi touche b1 et b2, tout près du coin : le pion noir n'ira pas à dame."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Two pawns that protect each other",
+        "fr": "Deux pions qui se gardent"
+      },
+      "intro": {
+        "en": "Two neighbouring pawns can protect each other without your king. If your opponent pushes a pawn, go and stop it: yours will wait for you.",
+        "fr": "Deux pions voisins peuvent se garder sans ton roi. Si l'adversaire avance un pion, va l'arrêter : les tiens t'attendront."
+      },
+      "exos": [
+        {
+          "fen": "5k2/8/8/2P5/1P2K3/7p/8/8 w - - 0 1",
+          "sol": [
+            "e4f3"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your b4 pawn defends your c5 pawn. Go and stop the black pawn.",
+            "fr": "Ton pion b4 défend ton pion c5. Va arrêter le pion noir."
+          },
+          "faux": {
+            "*": {
+              "en": "The black pawn would queen.",
+              "fr": "Le pion noir irait à dame."
+            }
+          },
+          "apres": {
+            "en": "The h3 pawn will not get through any more. And if the black king goes to take b4, your c5 pawn will queen.",
+            "fr": "Le pion h3 ne passera plus. Et si le roi noir va prendre b4, ton pion c5 ira à dame."
+          }
+        },
+        {
+          "fen": "8/8/k7/8/2KPP1p1/8/8/8 w - - 0 1",
+          "sol": [
+            "c4d3"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your d4 and e4 pawns stand side by side. Go and stop the black pawn.",
+            "fr": "Tes pions d4 et e4 sont côte à côte. Va arrêter le pion noir."
+          },
+          "faux": {
+            "*": {
+              "en": "Your king would no longer catch the black pawn: you would lose your win.",
+              "fr": "Ton roi ne rattraperait plus le pion noir : tu perdrais ta victoire."
+            }
+          },
+          "apres": {
+            "en": "From d3, your king catches the g4 pawn, and it stays next to your pawns.",
+            "fr": "De d3, ton roi rattrape le pion g4, et il reste à côté de tes pions."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The pawn far from the king",
+        "fr": "Le pion loin du roi"
+      },
+      "intro": {
+        "en": "A passed pawn has no enemy pawn left to stop it. If it is far from the enemy king, that king has to run after it, and it leaves its other pawns alone.",
+        "fr": "Un pion passé n'a plus aucun pion adverse pour l'arrêter. S'il est loin du roi adverse, ce roi doit courir après lui, et il laisse ses autres pions seuls."
+      },
+      "exos": [
+        {
+          "fen": "8/8/6pp/8/4kP1P/P7/2K5/8 w - - 0 1",
+          "sol": [
+            "a3a4"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black king attacks your f4 pawn, but your a3 pawn is far from it. What do you play?",
+            "fr": "Le roi noir attaque ton pion f4, mais ton pion a3 est loin de lui. Que joues-tu ?"
+          },
+          "faux": {
+            "*": {
+              "en": "The black king would have time to take f4 and to stop your a-pawn: the win would slip away.",
+              "fr": "Le roi noir aurait le temps de prendre f4 et d'arrêter ton pion a : la victoire t'échapperait."
+            }
+          },
+          "apres": {
+            "en": "If the black king takes f4, it can no longer catch your a-pawn. If it runs after it, your king goes to help your pawns on the other side.",
+            "fr": "Si le roi noir prend f4, il ne rattrape plus ton pion a. S'il court après lui, ton roi va aider tes pions de l'autre côté."
+          }
+        },
+        {
+          "fen": "8/8/8/7p/1Pk3pP/6P1/3K4/8 w - - 0 1",
+          "sol": [
+            "d2e3"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your b4 pawn is lost. While the black king takes it, where does your king go?",
+            "fr": "Ton pion b4 est perdu. Pendant que le roi noir le prend, où va ton roi ?"
+          },
+          "faux": {
+            "*": {
+              "en": "Your king would not reach the black pawns fast enough: the win would slip away.",
+              "fr": "Ton roi n'arriverait pas assez vite sur les pions noirs : la victoire t'échapperait."
+            }
+          },
+          "apres": {
+            "en": "From e3, your king goes to f4 and attacks the g4 pawn. The black king is too far away to defend it.",
+            "fr": "De e3, ton roi va en f4 et attaque le pion g4. Le roi noir est trop loin pour le défendre."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "One path, two goals",
+        "fr": "Un chemin, deux buts"
+      },
+      "intro": {
+        "en": "For a king, the diagonal path is as short as the straight one. Choose the one that helps twice.",
+        "fr": "Pour un roi, le chemin en diagonale est aussi court que le chemin droit. Choisis celui qui sert deux fois."
+      },
+      "exos": [
+        {
+          "fen": "8/7K/7p/8/3P3k/8/8/8 w - - 0 1",
+          "sol": [
+            "h7g6"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "You can take the h6 pawn, but there is better: attack it, and bar the black king's way.",
+            "fr": "Tu peux prendre le pion h6, mais il y a mieux : attaque-le, et barre la route au roi noir."
+          },
+          "faux": {
+            "h7h6": {
+              "en": "The black king would catch your d4 pawn: the game would be a draw.",
+              "fr": "Le roi noir rattraperait ton pion d4 : la partie serait nulle."
+            },
+            "*": {
+              "en": "The black king would catch your d4 pawn: the game would be a draw.",
+              "fr": "Le roi noir rattraperait ton pion d4 : la partie serait nulle."
+            }
+          },
+          "apres": {
+            "en": "From g6, your king guards f5 and g5, and it still attacks h6. The black king will not catch your d4 pawn.",
+            "fr": "De g6, ton roi garde f5 et g5, et il attaque toujours h6. Le roi noir ne rattrapera pas ton pion d4."
+          }
+        },
+        {
+          "fen": "5k2/1K6/8/2p1P3/8/8/8/8 w - - 0 1",
+          "sol": [
+            "b7c6"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black pawn is running to queen. Save the draw: find the step that helps twice.",
+            "fr": "Le pion noir court vers la dame. Sauve la nulle : trouve le pas qui sert deux fois."
+          },
+          "faux": {
+            "*": {
+              "en": "The black pawn would queen, and your pawn would be stopped.",
+              "fr": "Le pion noir irait à dame, et ton pion serait arrêté."
+            }
+          },
+          "apres": {
+            "en": "From c6, your king attacks c5 and gets closer to d7, to help your e5 pawn. If the black pawn advances, your pawn will queen too.",
+            "fr": "De c6, ton roi attaque c5 et s'approche de d7, pour aider ton pion e5. Si le pion noir avance, ton pion ira à dame lui aussi."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "8/5pp1/4k2p/8/8/P3K2P/5PP1/8 w - - 0 1",
+    "niveau": 4,
+    "finale": true,
+    "titre": {
+      "en": "The boss: one pawn more",
+      "fr": "Le boss : un pion de plus"
+    },
+    "intro": {
+      "en": "The computer plays at its best level. You have one pawn more, far from its king. Advance your king, push that pawn at the right time, and make a queen, then checkmate. There is no clock, and you can take a move back.",
+      "fr": "L'ordinateur joue à son meilleur niveau. Tu as un pion de plus, loin de son roi. Fais avancer ton roi, pousse ce pion au bon moment, et fais une dame, puis mat. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You can lead a pawn to queen.",
+      "fr": "Boss battu. Tu sais mener un pion à dame."
+    }
+  }
+}

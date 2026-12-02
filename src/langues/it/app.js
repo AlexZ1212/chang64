@@ -1416,6 +1416,8 @@ module.exports = {
 "Lessons done. Beat the boss to open the next chapter →":"Lezioni finite. Batti il boss per aprire il capitolo successivo →",
 "Beat the boss to open the next chapter.":"Batti il boss per aprire il capitolo successivo.",
 "Losses against this boss: {n} of 3. At three, the next chapter opens anyway.":"Sconfitte contro questo boss: {n} su 3. Alla terza, il capitolo successivo si apre comunque.",
+"Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.":"Sconfitte e patte contro questo boss: {n} su 3. Alla terza, il capitolo successivo si apre comunque.",
+"Practise: {nom} →":"Allenati: {nom} →",
 "The next chapter is open. Come back and beat this boss whenever you like.":"Il capitolo successivo è aperto. Torna a battere questo boss quando vuoi.",
 "Chapter {n} is open":"Il capitolo {n} è aperto",
 "Try the boss again":"Riprova contro il boss",

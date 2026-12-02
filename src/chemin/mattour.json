@@ -1,0 +1,417 @@
+{
+  "id": "mattour",
+  "finale": "kr",
+  "titre": {
+    "en": "Mate with a rook",
+    "fr": "Mater avec une tour"
+  },
+  "desc": {
+    "en": "Box in the enemy king with your rook, bring your king closer, then checkmate.",
+    "fr": "Enfermer le roi adverse avec ta tour, approcher ton roi, puis faire mat."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Close the cage",
+        "fr": "Fermer la cage"
+      },
+      "intro": {
+        "en": "The enemy king cannot cross your rook's line: it is a cage. Look for the line that leaves it the least room.",
+        "fr": "Le roi adverse ne peut pas traverser la ligne de ta tour : c'est une cage. Cherche la ligne qui lui laisse le moins de place."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/7k/1K6/8/8/2R5 w - - 0 1",
+          "sol": [
+            "c1g1"
+          ],
+          "aussi": [],
+          "fautes": [],
+          "table": true,
+          "consigne": {
+            "en": "Box in the black king on the edge file.",
+            "fr": "Enferme le roi noir sur la colonne du bord."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook on g1, to box in the black king on the h-file.",
+            "fr": "L'idée de la leçon : ta tour en g1, pour enfermer le roi noir sur la colonne h."
+          },
+          "mieux": {
+            "en": "Look for the file right next to the black king.",
+            "fr": "Cherche la colonne juste à côté du roi noir."
+          },
+          "apres": {
+            "en": "Your rook holds the g-file: the black king can no longer leave the h-file.",
+            "fr": "Ta tour tient la colonne g : le roi noir ne peut plus quitter la colonne h."
+          }
+        },
+        {
+          "fen": "7R/8/8/8/6k1/8/8/6K1 w - - 0 1",
+          "sol": [
+            "h8f8"
+          ],
+          "aussi": [],
+          "fautes": [
+            "h8h3",
+            "h8h4",
+            "h8h5"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "The black king is on the g-file. Box it in between your rook and the edge.",
+            "fr": "Le roi noir est sur la colonne g. Enferme-le entre ta tour et le bord."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook on f8, to leave the black king only the g- and h-files.",
+            "fr": "L'idée de la leçon : ta tour en f8, pour ne laisser au roi noir que les colonnes g et h."
+          },
+          "mieux": {
+            "en": "Look for the file right next to the black king.",
+            "fr": "Cherche la colonne juste à côté du roi noir."
+          },
+          "apres": {
+            "en": "Your rook holds the f-file: the black king only has the g- and h-files left.",
+            "fr": "Ta tour tient la colonne f : il ne reste au roi noir que les colonnes g et h."
+          }
+        },
+        {
+          "fen": "8/8/8/8/1k6/8/R2K4/8 w - - 0 1",
+          "sol": [
+            "a2c2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "a2a5"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "Close the cage, on a square your king defends.",
+            "fr": "Ferme la cage, sur une case que ton roi défend."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook on c2, defended by your king.",
+            "fr": "L'idée de la leçon : ta tour en c2, défendue par ton roi."
+          },
+          "mieux": {
+            "en": "Look for the file right next to the black king, close to your own king.",
+            "fr": "Cherche la colonne juste à côté du roi noir, près de ton roi."
+          },
+          "apres": {
+            "en": "Your rook holds the c-file and your king defends it: the black king cannot chase it away.",
+            "fr": "Ta tour tient la colonne c, et ton roi la défend : le roi noir ne peut pas la chasser."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The attacked rook",
+        "fr": "La tour attaquée"
+      },
+      "intro": {
+        "en": "Is the enemy king attacking your rook? Move it away along the same line, or defend it with your king. Either way, the cage stays closed.",
+        "fr": "Le roi adverse attaque ta tour ? Éloigne-la sur la même ligne, ou défends-la avec ton roi. Dans les deux cas, la cage reste fermée."
+      },
+      "exos": [
+        {
+          "fen": "8/7k/6R1/8/8/8/6K1/8 w - - 0 1",
+          "sol": [
+            "g6g4",
+            "g6g3"
+          ],
+          "aussi": [
+            "g6g5"
+          ],
+          "fautes": [
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3",
+            "g6g7",
+            "g6g8",
+            "g6h6"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "The black king attacks your rook. Save it without leaving the g-file.",
+            "fr": "Le roi noir attaque ta tour. Sauve-la sans quitter la colonne g."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook further along the g-file, on g3 or g4.",
+            "fr": "L'idée de la leçon : ta tour plus loin sur la colonne g, en g3 ou g4."
+          },
+          "mieux": {
+            "en": "Your rook must stay on the g-file.",
+            "fr": "Ta tour doit rester sur la colonne g."
+          },
+          "apres": {
+            "en": "Your rook still holds the g-file: the black king stays boxed in on the h-file.",
+            "fr": "Ta tour tient toujours la colonne g : le roi noir reste enfermé sur la colonne h."
+          }
+        },
+        {
+          "fen": "8/8/8/8/8/3R4/4k3/1K6 w - - 0 1",
+          "sol": [
+            "b1c2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "d3d1",
+            "d3d2",
+            "d3e3",
+            "d3f3"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "The black king attacks your rook. This time, do not move it.",
+            "fr": "Le roi noir attaque ta tour. Cette fois, ne la bouge pas."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king on c2, to defend your rook.",
+            "fr": "L'idée de la leçon : ton roi en c2, pour défendre ta tour."
+          },
+          "mieux": {
+            "en": "Look for a way to defend your rook with your king.",
+            "fr": "Cherche comment défendre ta tour avec ton roi."
+          },
+          "apres": {
+            "en": "Your king defends your rook: the cage stays closed, and your king has come closer.",
+            "fr": "Ton roi défend ta tour : la cage reste fermée, et ton roi s'est approché."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Your king comes to help",
+        "fr": "Ton roi vient aider"
+      },
+      "intro": {
+        "en": "Your rook cannot checkmate on its own. When the cage is closed, leave your rook where it is and bring your king closer.",
+        "fr": "Ta tour ne peut pas faire mat toute seule. Quand la cage est fermée, laisse ta tour en place et approche ton roi."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/2R5/5k2/8/2K5/8 w - - 0 1",
+          "sol": [
+            "c2d3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "c5e5",
+            "c5f5",
+            "c5g5"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "Your rook closes the fifth rank. Bring your king closer.",
+            "fr": "Ta tour ferme la cinquième rangée. Approche ton roi."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king on d3, to help your rook.",
+            "fr": "L'idée de la leçon : ton roi en d3, pour aider ta tour."
+          },
+          "mieux": {
+            "en": "Your rook is well placed. Move your king towards the black king, diagonally.",
+            "fr": "Ta tour est bien placée. Avance ton roi vers le roi noir, en diagonale."
+          },
+          "apres": {
+            "en": "Your rook guards the fifth rank, and your king guards e3 and e4: the black king's cage has shrunk.",
+            "fr": "Ta tour garde la cinquième rangée, et ton roi garde e3 et e4 : la cage du roi noir a rétréci."
+          }
+        },
+        {
+          "fen": "6K1/8/8/7k/1R6/8/8/8 w - - 0 1",
+          "sol": [
+            "g8f7"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b4g4",
+            "b4h4"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "Your rook closes the fourth rank. Which way does your king go?",
+            "fr": "Ta tour ferme la quatrième rangée. Par où passe ton roi ?"
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king on f7, to help your rook.",
+            "fr": "L'idée de la leçon : ton roi en f7, pour aider ta tour."
+          },
+          "mieux": {
+            "en": "Your rook is well placed. Bring your king closer, to a square that touches g6.",
+            "fr": "Ta tour est bien placée. Approche ton roi, sur une case qui touche g6."
+          },
+          "apres": {
+            "en": "From f7, your king guards g6: the black king's cage has shrunk.",
+            "fr": "De f7, ton roi garde g6 : la cage du roi noir a rétréci."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The waiting move",
+        "fr": "Le coup d'attente"
+      },
+      "intro": {
+        "en": "Sometimes your pieces are well placed, but it is your move. Make a rook move that changes nothing: the enemy king will have to move.",
+        "fr": "Parfois, tes pièces sont bien placées, mais c'est à toi de jouer. Fais un coup de tour qui ne change rien : le roi adverse devra bouger."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/1R6/8/3K4/8/2k5 w - - 0 1",
+          "sol": [
+            "b5b6",
+            "b5b7",
+            "b5b8",
+            "b5b4",
+            "b5b3"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "Checkmate in two moves. First, wait one move with your rook, without leaving the b-file.",
+            "fr": "Fais mat en deux coups. Attends d'abord un coup avec ta tour, sans quitter la colonne b."
+          },
+          "reponse": "c1d1",
+          "ensuite": {
+            "en": "The black king had to step in front of yours. Checkmate.",
+            "fr": "Le roi noir a dû se mettre en face du tien. Fais mat."
+          },
+          "apres": {
+            "en": "Checkmate. The black king had only one square, d1, right in front of your king.",
+            "fr": "Mat. Le roi noir n'avait qu'une case, d1, juste en face de ton roi."
+          }
+        },
+        {
+          "fen": "8/8/7k/8/7K/8/8/6R1 w - - 0 1",
+          "sol": [
+            "g1g2",
+            "g1g3",
+            "g1g4",
+            "g1g5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "g1g6",
+            "g1g7"
+          ],
+          "table": true,
+          "consigne": {
+            "en": "The kings face each other, but it is your move. Make a waiting move, without opening the cage.",
+            "fr": "Les rois se font face, mais c'est à toi de jouer. Fais un coup d'attente, sans ouvrir la cage."
+          },
+          "idee": {
+            "en": "The idea of the lesson: a waiting move with your rook, on the g-file.",
+            "fr": "L'idée de la leçon : un coup d'attente de ta tour, sur la colonne g."
+          },
+          "mieux": {
+            "en": "Keep your king opposite, and your rook on the g-file.",
+            "fr": "Garde ton roi en face, et ta tour sur la colonne g."
+          },
+          "apres": {
+            "en": "The black king has only one move, h7: it steps back, and your king will be able to advance.",
+            "fr": "Le roi noir n'a plus qu'un coup, h7 : il recule, et ton roi pourra avancer."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The check at the right time",
+        "fr": "L'échec au bon moment"
+      },
+      "intro": {
+        "en": "Do the kings face each other, with one square between them, and is it your move? Give check along the enemy king's line: it has to step back.",
+        "fr": "Les rois se font face, avec une case entre eux, et c'est à toi ? Donne échec sur la ligne du roi adverse : il doit reculer."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/1k1K4/8/8/4R3 w - - 0 1",
+          "sol": [
+            "e1b1"
+          ],
+          "aussi": [],
+          "fautes": [],
+          "table": true,
+          "consigne": {
+            "en": "The kings face each other. Give the check that pushes the black king to the edge.",
+            "fr": "Les rois se font face. Donne l'échec qui pousse le roi noir vers le bord."
+          },
+          "idee": {
+            "en": "The idea of the lesson: check on b1, to push the black king to the edge.",
+            "fr": "L'idée de la leçon : échec en b1, pour pousser le roi noir au bord."
+          },
+          "mieux": {
+            "en": "Look for the check that pushes the black king to the edge.",
+            "fr": "Cherche l'échec qui pousse le roi noir vers le bord."
+          },
+          "apres": {
+            "en": "Your king guards c3, c4 and c5: the black king has to go to the a-file.",
+            "fr": "Ton roi garde c3, c4 et c5 : le roi noir doit aller sur la colonne a."
+          }
+        },
+        {
+          "fen": "8/7R/8/k7/3K4/8/8/8 w - - 0 1",
+          "sol": [
+            "d4c5"
+          ],
+          "aussi": [],
+          "fautes": [],
+          "table": true,
+          "consigne": {
+            "en": "Find the checkmate in three moves. First, put your king opposite the black king.",
+            "fr": "Trouve le mat en trois coups. D'abord, mets ton roi en face du roi noir."
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king on c5, opposite the black king.",
+            "fr": "L'idée de la leçon : ton roi en c5, en face du roi noir."
+          },
+          "mieux": {
+            "en": "Look for your king opposite the black king, then the wait, then the check.",
+            "fr": "Cherche ton roi en face du roi noir, puis l'attente, puis l'échec."
+          },
+          "apres": {
+            "en": "Your king opposite, a waiting move, then the check: it is checkmate.",
+            "fr": "Ton roi en face, un coup d'attente, puis l'échec : c'est mat."
+          },
+          "suite": [
+            "a5a4",
+            "h7h3",
+            "a4a5",
+            "h3a3"
+          ],
+          "suiteMat": true
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "8/p7/8/3k4/8/8/8/4K2R w - - 0 1",
+    "niveau": 4,
+    "finale": true,
+    "titre": {
+      "en": "The boss: your rook against a pawn",
+      "fr": "Le boss : ta tour contre un pion"
+    },
+    "intro": {
+      "en": "The computer plays at its best level, with a king and a pawn. Take the pawn, close the cage, then checkmate. Once the pawn is taken, you have 50 moves to checkmate. You can take a move back.",
+      "fr": "L'ordinateur joue à son meilleur niveau, avec un roi et un pion. Prends le pion, ferme la cage, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You can checkmate with a rook.",
+      "fr": "Boss battu. Tu sais faire mat avec une tour."
+    }
+  }
+}

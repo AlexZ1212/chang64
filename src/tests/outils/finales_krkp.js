@@ -2,7 +2,7 @@
    non (2026-12-02). Le pion descend. Apres la dame, les Blancs gagnent s'ils la
    prennent tout de suite, ou par un echec suivi de la prise ou du mat ; toute
    autre promotion compte comme non gagnee. */
-const t = require("./tables.js");
+const t = require("./finales_tables.js");
 const { F, R, D, ROI, rayons, voitTour, nom, num, I } = t, K = t.krk();
 const DD = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const RAY = Array.from({ length: 64 }, (_, s) => rayons(s, []));

@@ -1,6 +1,6 @@
 /* Table exacte : roi, fou et pion de la colonne a (blancs) contre roi, gain ou
    nulle (2026-12-02). Prouve les deux exercices « Le fou et le bon coin ». */
-const t = require("./tables.js");
+const t = require("./finales_tables.js");
 const { F, R, D, ROI, nom } = t, K = t.kpk();
 const diag = (s, bl) => { const o = []; for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) for (let x = F(s) + dx, y = R(s) + dy; x >= 0 && x < 8 && y >= 0 && y < 8; x += dx, y += dy) { const q = y * 8 + x; if (bl.includes(q)) break; o.push(q); } return o; };
 const voit = (b, q, bl) => b !== q && Math.abs(F(b) - F(q)) === Math.abs(R(b) - R(q)) && diag(b, bl.filter(z => z !== q)).includes(q);

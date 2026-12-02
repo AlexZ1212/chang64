@@ -6,7 +6,7 @@ const path = require("path"), fs = require("fs");
 require("os").setPriority(15);
 const SRC = path.join(__dirname, "..", "..", "..", "src");
 const { Game } = require(path.join(SRC, "engine.js")), { ouvrir } = require(path.join(SRC, "tests", "outils", "stockfish_node.js"));
-const t = require("./tables.js"), D = require("./textes.js"), kbpk = require("./kbpk.js"), krkp = require("./krkp.js");
+const t = require("../../../src/tests/outils/finales_tables.js"), D = require("./textes.js"), kbpk = require("../../../src/tests/outils/finales_kbpk.js"), krkp = require("../../../src/tests/outils/finales_krkp.js");
 const { num, nom } = t;
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) ok++; else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };

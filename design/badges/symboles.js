@@ -357,6 +357,11 @@ const S = {
   ch_echanges: [P("b", G) + A("swap"), "argent"],
   ch_planifier: [P("k", G) + A("signpost"), "or"],
   strategie_fini: [F("lightbulb-filament"), "or"],
+  /* Section Finales (02/12, a valider sur planche) : chapitres 17 a 19, et la section. */
+  ch_mattour: [P("r", G) + A("ruler"), "argent"],
+  ch_roipions: [P("p", G) + A("plant"), "argent"],
+  ch_contrepion: [P("b", G) + A("hand-palm"), "or"],
+  finales_fini: [F("ranking"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

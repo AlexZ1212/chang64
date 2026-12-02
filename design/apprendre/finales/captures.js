@@ -6,7 +6,7 @@
 const path = require("path"), fs = require("fs");
 const SRC = path.join(__dirname, "..", "..", "..", "src");
 const { ouvrir } = require(path.join(SRC, "tests", "outils", "chrome_sans_fenetre.js"));
-const t = require("./tables.js"), D = require("./textes.js");
+const t = require("../../../src/tests/outils/finales_tables.js"), D = require("./textes.js");
 const BASE = (process.argv[2] || "http://localhost:8064").replace(/\/$/, ""), TOUT = process.argv.includes("tout");
 const SORTIE = path.join(__dirname, "captures");
 fs.mkdirSync(SORTIE, { recursive: true });

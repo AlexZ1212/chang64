@@ -635,6 +635,8 @@ function renderResult(show){
   $("resultTitle").textContent=resultInfo.title;
   $("resultSub").textContent=resultInfo.sub;
   const enDirect=typeof directActif==="function"&&directActif();
+  /* La ligne de revanche n'appartient qu'aux parties en direct (direct_ecran.js). */
+  {const rr=$("resultRevanche");if(rr&&!enDirect)rr.classList.add("hide");}
   /* En direct aussi la partie se revoit (2026-11-21), des qu'elle est gardee
      dans « Tes parties » : pas une partie annulee ou sans coups. */
   $("resultAnalyse").classList.toggle("hide",(mode!=="play"&&mode!=="friend")||(enDirect&&!directPartieGardee()));
@@ -1379,7 +1381,7 @@ function partieLigne(e){
     const cad=partieCadence(g,e.k);
     poserHtml(b,'<span class="res '+g.r+'">'+t(RES_LABEL[g.r])+'</span>'+
       '<span class="meta"><b>'+echapper(partieAdversaire(g,e.k))+'</b>'+
-      '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t("{n} moves",{n:moves})+'</span>'+
+      '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t(moves===1?"{n} move":"{n} moves",{n:moves})+'</span>'+
       (op?'<span class="ouv">'+echapper(op.name)+'</span>':"")+'</span>');
     return b;
 }

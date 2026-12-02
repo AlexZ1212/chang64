@@ -891,6 +891,15 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    vit sous l'echiquier, dans le panneau du message : dans la carte, elle la
    faisait deborder de l'echiquier sur un telephone de 360 px. */
 .result-elo{margin:-6px 0 14px;font-size:13px;color:var(--sage)}
+/* Revanche d'une partie en direct, dans la fenetre de fin (2026-12-01) :
+   au-dessus de Revanche, sur fond laiton, pour qu'on la voie sans defiler. */
+.result-revanche{margin:-4px 0 12px;padding:8px 12px;border-radius:var(--r);background-color:rgba(var(--brass-rgb),.16);color:var(--brass);font-size:14px;font-weight:600;line-height:1.35}
+/* Nulle proposee par l'adversaire, sous sa pendule (2026-12-01). */
+.direct-nulle{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
+.direct-nulle-texte{flex:1 1 140px;min-width:0}
+/* Les deux boutons passent a la ligne ensemble, jamais un seul (360 px, police elargie). */
+.direct-nulle-boutons{display:flex;gap:8px;flex:0 0 auto}
+.direct-nulle .btn{flex:0 0 auto;padding:6px 12px;font-size:13px}
 .result .result-elo b{display:inline;font-family:inherit;font-size:15px;font-weight:700;color:var(--chalk);margin:0 4px 0 0}
 .elo-rappel{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--sage)}
 .elo-rappel .linkbtn{display:inline;padding:0;font-size:13px}
@@ -3644,6 +3653,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         </div>
         <span class="taken-slot" id="takenTop"></span>
       </div>
+      <!-- Nulle proposee par l'adversaire, partie en direct (2026-12-01, choix
+           d'Alexandre) : sous sa pendule, visible sans defiler ; l'echiquier
+           descend le temps de repondre (direct_ecran.js). -->
+      <div class="status appel direct-nulle hide" id="directNulleRangee" role="status"><span class="direct-nulle-texte" id="directNulleTexte"></span><span class="direct-nulle-boutons"><button class="btn primary" type="button" id="btnDirectNulleOui">Accept</button><button class="btn" type="button" id="btnDirectNulleNon">Decline</button></span></div>
       <div class="board-wrap">
         <div class="evalv hide" id="evalwrap">
           <b id="evalnum">0.0</b>
@@ -3681,6 +3694,8 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <div class="result-card">
             <b id="resultTitle"></b>
             <span id="resultSub"></span>
+            <!-- Revanche d'une partie en direct (2026-12-01) : demandee, en attente, ou adversaire parti. -->
+            <p class="result-revanche hide" id="resultRevanche"></p>
             <p class="result-elo hide" id="resultElo"></p>
             <div class="rushHistory hide" id="rushHistory"></div>
             <p class="note hide" id="rushHistoryNote">Tap ✓ or ✗ to see how it was solved.</p>

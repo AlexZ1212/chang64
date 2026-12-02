@@ -2840,8 +2840,7 @@ function rushNext(){
      l'overlay de lancement : la repeter ici a chaque exercice n'apprend rien.
      Le statut sert donc a ce qu'il fait le reste du temps, indiquer quoi
      chercher. */
-  $("exStatus").textContent=t("Find the winning move.");
-  sprintCouleur();
+  sprintConsigne();
 }
 function rushEnd(why){
   if(!rush)return;

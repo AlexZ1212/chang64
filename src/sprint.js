@@ -25,20 +25,11 @@ html[data-mouvement="calme"] #rushFil{display:none}
 @media(prefers-reduced-motion:reduce){#rushFil{display:none}}
 #sprintCol:not(:has(#rushBar:not(.hide))){display:none}
 .rush-suite{display:none}
-#sprintCouleur{display:none;position:relative;z-index:1;align-items:center;justify-content:center;gap:10px;width:100%;max-width:var(--sprint-cote,none);height:36px;margin:0 auto;box-sizing:border-box;overflow:hidden;font-size:16px;font-weight:600;white-space:nowrap;border:1px solid #8b9696;border-radius:var(--r);background-color:#EDE3D5;color:#14181a}
-#sprintCouleur.noirs{background-color:#14181a;color:#EDE3D5}
-#sprintCouleur svg{flex:none;display:block;width:28px;height:28px;border-radius:4px;background-color:#4A6A68}
-#sprintCouleur.noirs svg{background-color:#EDE3D5}
-body.rush-on[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)):has(#rushBar:not(.hide)) #sprintCouleur{display:flex}
-#sprintCouleur.change>*{animation:sprintCouleur .25s ease-out}
-@keyframes sprintCouleur{from{transform:translateY(100%)}}
-html[data-mouvement="calme"] #sprintCouleur>*{animation:none}
-@media(prefers-reduced-motion:reduce){#sprintCouleur>*{animation:none!important}}
-body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)) .board-frame{max-width:var(--sprint-cote,none);margin-inline:auto}
 .rush-on .rush-suite{display:flex;justify-content:safe center;gap:6px;height:24px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
 .rush-suite::-webkit-scrollbar{display:none}
 .rush-suite i{flex:none;width:24px;height:24px}
 .rush-on #exPanel .theme-row{display:none}
+.rush-on[data-entrainement="sprint"] #exStatus{font-size:14px}
 #readyBanner.sprint .result-card{display:flex;flex-direction:column}
 #readyBanner.sprint #readySub{display:none}
 #readyBanner.sprint .ready-sprint{display:contents}
@@ -52,8 +43,8 @@ body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)) .board-f
 .result-score{margin:0;font:700 48px/54px 'JetBrains Mono',monospace;color:var(--chalk)}
 #resultBanner.record #resultTitle,#resultBanner.record .result-score{color:var(--brass)}
 #resultBanner.sprint #resultSub{margin-bottom:6px;font-size:13px}
-#resultBanner.sprint .rushHistory{justify-content:safe center;margin:2px 0 0;padding:2px 0 4px;scrollbar-width:none}
-#resultBanner.sprint #rushHistoryNote{margin:0 0 10px;font-size:12.5px}
+#resultBanner.sprint .rushHistory,#resultBanner.sprint #rushHistoryNote{display:none}
+#resultBanner.sprint #resultSub{margin-bottom:12px;font-size:13px}
 #resultBanner.sprint .result-actions{flex-direction:row}
 #resultBanner.sprint .result-actions .btn{width:auto;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 4px;line-height:1.15;white-space:nowrap}
 #resultBanner.sprint #resultClose{margin-top:6px}
@@ -64,8 +55,6 @@ body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)) .board-f
 #rushLauncher{text-align:center}
 #rushLauncher .btnrow:not(:has(.btn:not(.hide))){display:none}
 @media(min-width:861px){
-  body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)){--sprint-cote:calc(100vh - 246px)}
-  @supports(height:1svh){body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)){--sprint-cote:calc(100svh - 246px)}}
   #sprintCol{margin-bottom:14px}
   #rushLauncher .btnrow:has(#btnRushAgain){margin-top:12px}
   #sprintCol #rushBar:not(.hide){display:flex;flex-direction:column;gap:6px;padding:18px 16px 22px}
@@ -81,22 +70,12 @@ body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)) .board-f
   body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)) #rushBar{display:grid!important}
 }
 @media(max-width:599px){
-  body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)){--sprint-cote:max(260px,calc(100vh - 380px))}
-  @supports(height:1svh){body[data-entrainement="sprint"] #appLayout:has(#pane-train:not(.hide)){--sprint-cote:max(260px,calc(100svh - 380px))}}
-  body.rush-on[data-entrainement="sprint"] #exPanel{padding:8px 12px}
-  #readyBanner.sprint .result-card,#resultBanner.sprint .result-card{flex:none;width:min(320px,calc(100vw - 40px));max-width:none}
+  body.rush-on[data-entrainement="sprint"] #exPanel{padding:8px}
+  body.rush-on[data-entrainement="sprint"] #exStatus{font-size:13.5px;padding-inline:6px;gap:6px}
 }
-@media(max-width:599px) and (max-height:720px){
-  #readyBanner.sprint .result-card{padding:8px 14px}
-  #readyBanner.sprint .picto{margin-bottom:4px}
-  #readyBanner.sprint .ready-tuiles{margin:6px 0 8px}
-  #readyBanner.sprint .ready-tuiles li{padding:4px}
-  #resultBanner.sprint .result-card{padding:6px 12px}
-  #resultBanner.sprint .result-score{font-size:34px;line-height:38px}
-  #resultBanner.sprint #resultSub{margin-bottom:2px}
-  #resultBanner.sprint #rushHistoryNote{margin-bottom:6px}
-  #resultBanner.sprint #resultClose{margin-top:2px;padding-block:2px}
-}
+/* Petit telephone : la rangee passerait sous le bouton Abandonner. */
+@media(max-width:400px){body.rush-on[data-entrainement="sprint"] #exStatus{font-size:12.5px}}
+@media(max-width:599px) and (max-height:720px){.rush-on .rush-suite{display:none}#rushBar{padding:2px 14px 5px}}
 `;document.head.appendChild(st);}
 
 /* Ce que la page n'a pas a porter (elle est pres de son plafond) : les
@@ -108,7 +87,6 @@ function sprintPoser(ou,html,avant){
   ou.parentNode.insertBefore(e.firstElementChild,avant?ou:ou.nextSibling);
 }
 sprintPoser($("rushBar"),'<span class="visually-hidden" id="rushAnnonce" role="status"></span>');
-sprintPoser(document.querySelector("#appLayout .board-side .board-wrap"),'<div id="sprintCouleur" role="status"></div>');
 sprintPoser($("tipResume"),'<div class="ready-sprint hide" id="readySprint"><div class="picto" id="readySprintPicto" aria-hidden="true"></div><ul class="ready-tuiles"><li><strong>3</strong><em>'+t("Minutes")+'</em></li><li><strong>3</strong><em>'+t("Lives")+'</em></li><li><strong id="readyRecord">0</strong><em>'+t("Best")+'</em></li></ul></div>',true);
 sprintPoser($("resultTitle"),'<p class="result-score hide" id="resultScore"></p>');
 sprintPoser($("resultAnalyse"),'<button class="btn hide" id="resultErreurs" type="button">'+t("Review my mistakes")+'</button>');
@@ -127,18 +105,12 @@ function sprintPlacer(){
 }
 if(SPRINT_LARGE&&SPRINT_LARGE.addEventListener)SPRINT_LARGE.addEventListener("change",sprintPlacer);
 
-/* La couleur a jouer, sous l'echiquier, a chaque exercice : le roi de la
-   couleur et deux mots. Reecrite a chaque fois pour que le lecteur d'ecran
-   la redise ; elle ne glisse que si la couleur a change. */
-function sprintCouleur(){
-  const e=$("sprintCouleur");if(!e||!rush)return;
-  const noirs=game.turn!==W,avant=e.dataset.c,c=noirs?"b":"w";
-  e.dataset.c=c;
-  e.classList.remove("change");
-  e.classList.toggle("noirs",noirs);
-  poserHtml(e,pieceSVG("k",c)+"<span>"+t(noirs?"Black to play":"White to play")+"</span>");
-  const svg=e.querySelector("svg");if(svg)svg.setAttribute("aria-hidden","true");
-  if(avant&&avant!==c){void e.offsetWidth;e.classList.add("change");}
+/* La consigne de chaque exercice, sur la ligne de l'elephant, avec la couleur
+   a jouer : la meme phrase que partout ailleurs. */
+function sprintConsigne(){
+  const st=$("exStatus");if(!st)return;
+  st.className="status";
+  st.textContent=t(game.turn===W?"White to play. Find the best move.":"Black to play. Find the best move.");
 }
 
 /* Le bandeau, dix fois par seconde : on n'ecrit que ce qui change. */
@@ -192,7 +164,6 @@ function sprintDepart(){
     $("rushTime").classList.remove("urgent");
     $("rushScore").textContent="0";
     $("rushAnnonce").textContent="";
-    delete $("sprintCouleur").dataset.c;
     sprintBandeau(180000);
   }
 }

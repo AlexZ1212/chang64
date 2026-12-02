@@ -15,16 +15,10 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
     T(l + " la phrase en double n'est plus affichee", w.getComputedStyle($("readySub")).display === "none");
     $("readyStart").click(); await dodo(900);
     T(l + " trois vies pleines", $("rushStrikes").querySelectorAll(".vie").length === 3 && !$("rushStrikes").querySelector(".croix-ko"));
-    for (const [k, mot] of [["b", fr ? "Les Noirs jouent" : "Black to play"], ["w", fr ? "Les Blancs jouent" : "White to play"]]) {
+    for (const [k, mot] of [["b", fr ? "Les Noirs jouent. Trouve le meilleur coup." : "Black to play. Find the best move."], ["w", fr ? "Les Blancs jouent. Trouve le meilleur coup." : "White to play. Find the best move."]]) {
       js("for(let i=0;i<200&&game.turn!==(" + JSON.stringify(k) + "==='w'?W:1-W);i++)rushNext()");
-      const e = $("sprintCouleur");
-      T(l + " bande " + k + " : le mot, le roi, le fond", net(e.textContent) === mot && e.classList.contains("noirs") === (k === "b") && !!e.querySelector("svg[aria-hidden=true]"), e.outerHTML.slice(0, 200));
-      T(l + " bande " + k + " : le bon roi", e.querySelector("svg").innerHTML === js("{const x=document.createElement('div');x.innerHTML=pieceSVG('k','" + k + "');x.firstElementChild.innerHTML}"));
-      T(l + " bande " + k + " : annoncee", e.getAttribute("role") === "status");
+      T(l + " la couleur a jouer sur la ligne de l'elephant : " + k, net($("exStatus").textContent) === mot && $("exStatus").className === "status", $("exStatus").textContent);
     }
-    T(l + " la bande est juste sous l'echiquier", $("sprintCouleur").previousElementSibling.classList.contains("board-wrap"));
-    const avant = $("sprintCouleur").firstElementChild; js("sprintCouleur()");
-    T(l + " bande reecrite meme si la couleur ne change pas", $("sprintCouleur").firstElementChild !== avant && !$("sprintCouleur").classList.contains("change"));
     js("rush.history=[];rush.score=0;rush.strikes=0;rushRender()");
     const fin = js("rush.endsAt");
     js("onPuzzleResult(true)"); js("rushRender()");
@@ -43,6 +37,7 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
     await dodo(900); js("onPuzzleWrong()"); await dodo(200);
     T(l + " fin a la troisieme erreur", js("rush===null") && !cache("resultBanner"));
     T(l + " score en grand et record", $("resultScore").textContent === "2" && net($("resultSub").textContent) === (fr ? "exercices résolus | record : 14" : "puzzles solved | best: 14"), $("resultSub").textContent);
+    T(l + " fin : sans pastilles", w.getComputedStyle($("rushHistory")).display === "none" && w.getComputedStyle($("rushHistoryNote")).display === "none");
     T(l + " bouton Revoir mes erreurs", !cache("resultErreurs"));
     $("resultErreurs").click(); await dodo(400);
     T(l + " il ouvre la premiere erreur", d.body.classList.contains("reviewing-rush") && js("reviewIdx") === 0);
@@ -72,8 +67,11 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
   T("sprint.js n'envoie rien et ne touche pas a la pendule", !/fetch\(|sendBeacon|setInterval|clearInterval|endsAt/.test(src));
   T("le bandeau du tournoi n'est pas vise", !/\.rushbar|tnBandeau/.test(src.replace(/\/\*[\s\S]*?\*\//g, "")));
   const page = fs.readFileSync(path.join(__dirname, "..", "template.html"), "utf8");
-  T("les morceaux du Sprint ne pesent plus dans la page", !/readySprint|resultErreurs|rushSuite|sprintCol|sprintCouleur/.test(page));
-  T("la bande ne glisse pas en mouvement reduit", src.includes('data-mouvement="calme"] #sprintCouleur>*{animation:none}') && src.includes("prefers-reduced-motion:reduce){#sprintCouleur>*{animation:none!important}"));
+  T("les morceaux du Sprint ne pesent plus dans la page", !/readySprint|resultErreurs|rushSuite|sprintCol/.test(page));
+  for (const l of ["fr", "tr", "pl", "id"]) {
+    const x = fs.readFileSync(path.join(__dirname, "..", "langues", l, "app.js"), "utf8");
+    T(l + " une seule facon de dire a qui de jouer", !/Trait aux (Blancs|Noirs)|Hamle sırası (Beyaz|Siyah)|Ruch (białych|czarnych)|Giliran (Putih|Hitam)/.test(x));
+  }
   T("mouvement reduit : pas de fil", src.includes("prefers-reduced-motion:reduce){#rushFil{display:none}}") && src.includes('data-mouvement="calme"] #rushFil{display:none}'));
   console.log(ok + " OK, " + ko + " FAIL"); process.exit(ko ? 1 : 0);
 })();

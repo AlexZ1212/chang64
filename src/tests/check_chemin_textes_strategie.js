@@ -136,7 +136,22 @@ const AFFIRME = {
   "15.5.1": [["Tu as un pion de plus", "enPlus", "P", 1], ["aucun pion noir ne peut arrêter ton pion b4", "libre", "b4"], ["Ton pion f2 défend ta tour", "att", "f2", "e3", 1], ["Sans les tours", "seulsPions", ["c3e3", "e5e3", "f2e3"]],
     ["ta tour en e3, défendue, pour échanger les tours", "offre", "c3e3", "e5e3"]],
   "15.5.2": [["Tu as un pion de plus", "enPlus", "P", 1], ["la dame noire est devant son roi", "vise", "e6", "g8"], ["Ta dame cloue la dame noire sur son roi", "cloueNoir", "c2c4", "e6"], ["ton pion b3 la défend", "att", "b3", "c4", 1],
-    ["Après l'échange, aucun pion noir ne peut arrêter ton pion b5", "libre", "b5"], ["pour clouer la dame noire et forcer l'échange", "perdOuEchange", "c2c4", "e6c4"], ["Cherche la case d'où ta dame cloue la dame noire", "seulCloue", "c2", "e6"]]
+    ["Après l'échange, aucun pion noir ne peut arrêter ton pion b5", "libre", "b5"], ["pour clouer la dame noire et forcer l'échange", "perdOuEchange", "c2c4", "e6c4"], ["Cherche la case d'où ta dame cloue la dame noire", "seulCloue", "c2", "e6"]],
+  "16.1.1": [["Tu peux roquer des deux côtés", "deuxRoques"], ["tes pions a2, b2 et c2 protègent ton roi", "pions", ["a2", "b2", "c2"]], ["tes pions g4 et h3 avaient déjà avancé", "pions", ["g4", "h3"]], ["roquer à gauche", "solVers", "c1"], ["derrière les pions a2, b2 et c2", "pions", ["a2", "b2", "c2"]],
+    ["Regarde quel côté a gardé ses pions en place", "pions", ["a2", "b2", "c2", "f2"]]],
+  "16.1.2": [["La dame et les tours noires sont à gauche", "aGauche", "qr"], ["tes pions f2, g2 et h2 protègent ton roi", "pions", ["f2", "g2", "h2"]], ["De quel côté roquer", "deuxRoques"], ["roquer à droite", "solVers", "g1"]],
+  "16.1.3": [["Regarde la colonne c : elle est ouverte", "ouverte", "c"], ["ton roi est derrière trois pions", "pions", ["f2", "g2", "h2"]], ["De quel côté roquer", "deuxRoques"], ["il serait sur la colonne c, avec la dame noire et une tour noire", "surColonne", "c", "qr"], ["roquer à droite", "solVers", "g1"]],
+  "16.2.1": [["en attaquant le cavalier f6", "seulPion", ["f6"]], ["Ton pion e5 attaque le cavalier f6", "att", "e5", "f6", 1], ["Si le pion d6 le prend, ton pion d4 reprend", "prend", ["e4e5", "d6e5"], "d4e5"], ["ton pion en e5, pour attaquer le cavalier f6", "solVers", "e5"], ["Cherche quel pion peut attaquer le cavalier f6", "seulPion", ["f6"]]],
+  "16.2.2": [["Deux avances de pion attaquent un cavalier noir", "pionsSur", "n", ["d4d5", "e4e5"]], ["Ton pion attaque le cavalier f6", "att", "e5", "f6", 1], ["En d5, il aurait attaqué le cavalier c6, qui aurait pu venir en e5", "prendPas", ["d4d5", "c6e5"]], ["ton pion en e5, pour attaquer le cavalier f6", "solVers", "e5"],
+    ["Cherche l'avance de pion qui attaque le cavalier f6", "seulPion", ["f6"]]],
+  "16.3.1": [["Aucune colonne n'est ouverte", "aucuneOuverte"], ["Avance le pion qui attaque b6 et d6", "seulPion", ["b6", "d6"]], ["Si le pion b6 prend, ton pion b4 reprend", "prend", ["c4c5", "b6c5"], "b4c5"], ["la colonne b s'ouvre pour ta tour b1", "ouvreApres", ["c4c5", "b6c5", "b4c5"], "b", 1],
+    ["ton pion en c5, contre les pions b6 et d6", "solVers", "c5"], ["Cherche l'avance de pion qui attaque b6 et d6", "seulPion", ["b6", "d6"]]],
+  "16.3.2": [["Tes deux tours attendent sur la colonne a, derrière ton pion", "deuxTours", "a", "a4"], ["Ton pion attaque le pion b6", "att", "a5", "b6", 1], ["la colonne a s'ouvre pour tes deux tours", "ouvreApres", ["a4a5", "h7h6", "a5b6", "a7b6"], "a", 2], ["ton pion en a5", "solVers", "a5"]],
+  "16.4.1": [["seul le pion e6 protège le roi noir de ta dame", "cloueDepart", "e2", "e6"], ["Le pion e6 est cloué sur le roi : il ne peut pas prendre", "illegal", "d4d5", "e6d5"], ["Si le pion c6 prend, ton pion c4 reprend", "prend", ["d4d5", "c6d5"], "c4d5"], ["ton pion en d5, contre le pion e6 cloué", "solVers", "d5"], ["Cherche quel pion peut attaquer le pion e6", "seulPion", ["e6"]]],
+  "16.4.2": [["Le roi noir n'a pas roqué", "roiEn", "e8"], ["le pion e6 est cloué par ta tour", "cloueDepart", "e1", "e6"], ["Ton pion attaque le cavalier c6", "att", "d5", "c6", 1], ["et le pion e6, qui ne peut pas prendre", "illegal", "d4d5", "e6d5"], ["Si le cavalier f6 prend, ta dame reprend", "prend", ["d4d5", "f6d5"], "b3d5"],
+    ["ton pion en d5, contre le pion e6 cloué", "solVers", "d5"], ["Cherche quel pion peut attaquer le pion e6", "seulPion", ["e6"]]],
+  "16.5.1": [["Amène-la d'abord sur la colonne ouverte", "seuleOuverte", "c"], ["La colonne c, puis c6, puis le pion d6", "ligneVers", ["c1", "c6", "d6"]], ["ta tour en c1, puis en c6, puis en d6", "ligneVers", ["c1", "c6", "d6"]], ["Cherche la colonne sans pion", "seuleOuverte", "c"], ["puis le pion d6", "prend", ["a1c1", "c7a6", "c1c6", "a8b8"], "c6d6"]],
+  "16.5.2": [["Par quelle colonne peut-elle entrer", "seuleOuverte", "d"], ["La colonne d, puis d7, puis le pion f7", "ligneVers", ["d1", "d7", "f7"]], ["ta tour en d1, puis en d7, puis en f7", "ligneVers", ["d1", "d7", "f7"]], ["Cherche la colonne sans pion", "seuleOuverte", "d"], ["puis le pion f7", "prend", ["a1d1", "c7e6", "d1d7", "e6c5"], "d7f7"]]
 };
 
 function verifier(cle, ex, a) {
@@ -178,7 +193,26 @@ function verifier(cle, ex, a) {
 /* Les affirmations propres aux chapitres 15 et 16 (materiel, roques, espace). */
 const aligne = (a, m, z) => { const [x0, y0] = xy(a), [x1, y1] = xy(m), [x2, y2] = xy(z); return Math.sign(x1 - x0) === Math.sign(x2 - x1) && Math.sign(y1 - y0) === Math.sign(y2 - y1); };
 const estCloue = (f, par, c) => { const b = Object.assign({}, plateau(f)); if (!b[c] || !attaque(b, par, c) || !aligne(par, c, roi(b, "b"))) return false; delete b[c]; return attaque(b, par, roi(b, "b")); };
+/* Les avances de pion (sans prise) qui attaquent toutes ces cases. */
+const avances = (ex, cases) => legaux(ex.fen).filter(u => plateau(ex.fen)[u.slice(0, 2)] === "P" && u[0] === u[2] && cases.every(c => attaque(plateau(apres(ex.fen, [u])), u.slice(2, 4), c)));
 const PLUS = {
+  deuxRoques: ex => [["e1c1", "e1g1"].every(u => legaux(ex.fen).includes(u))],
+  pions: (ex, F, [cases]) => [cases.every(c => plateau(ex.fen)[c] === "P")],
+  /* aGauche [types] : toutes ces pieces noires sont sur les colonnes a a c. */
+  aGauche: (ex, F, [ty]) => { const b = plateau(ex.fen), L = Object.keys(b).filter(s => ty.includes(b[s])); return [L.length === 3 && L.every(s => s[0] <= "c"), L.join(" ")]; },
+  surColonne: (ex, F, [col, ty]) => { const b = plateau(ex.fen); return [[...ty].every(t => Object.keys(b).some(s => b[s] === t && s[0] === col))]; },
+  seulPion: (ex, F, [cases]) => { const L = avances(ex, cases); return [L.join() === ex.sol.join(), L.join()]; },
+  /* pionsSur [piece, coups] : les avances de pion qui attaquent une piece noire de ce type sont exactement celles-la. */
+  pionsSur: (ex, F, [ty, coups]) => { const b = plateau(ex.fen), L = [...new Set(Object.keys(b).filter(s => b[s] === ty).flatMap(s => avances(ex, [s])))].sort(); return [L.join() === coups.join(), L.join()]; },
+  /* prendPas [coups] : la ligne est legale et aucun pion blanc ne peut prendre la piece arrivee. */
+  prendPas: (ex, F, [coups]) => { const f = apres(ex.fen, coups), c = coups[coups.length - 1].slice(2, 4); return [!!f && !legaux(f).some(u => u.slice(2, 4) === c && plateau(f)[u.slice(0, 2)] === "P")]; },
+  aucuneOuverte: ex => [[..."abcdefgh"].every(c => pions(ex.fen, c) > 0)],
+  /* ouvreApres [coups, colonne, n] : apres ces coups, la colonne n'a plus de pion et n de tes tours y sont. */
+  ouvreApres: (ex, F, [coups, col, n]) => { const f = apres(ex.fen, coups); return [!!f && pions(f, col) === 0 && Object.keys(plateau(f)).filter(s => plateau(f)[s] === "R" && s[0] === col).length === n]; },
+  deuxTours: (ex, F, [col, pion]) => { const b = plateau(ex.fen); return [b[pion] === "P" && Object.keys(b).filter(s => b[s] === "R" && s[0] === col && s[1] < pion[1]).length === 2]; },
+  cloueDepart: (ex, F, [par, c]) => [estCloue(ex.fen, par, c)],
+  illegal: (ex, F, [u, v]) => [!legaux(apres(ex.fen, [u])).includes(v)],
+  roiEn: (ex, F, [c]) => [plateau(ex.fen)[c] === "k"],
   /* enPlus [piece, n, moins] : tu as n pieces de ce type de plus (et une de « moins »), le reste est a egalite. */
   enPlus: (ex, F, [p, n, moins]) => { const v = Object.values(plateau(ex.fen)), d = q => v.filter(x => x === q).length - v.filter(x => x === q.toLowerCase()).length; return [["P", "N", "B", "R", "Q"].every(q => d(q) === (q === p ? n : q === moins ? -1 : 0)), "PNBRQ".split("").map(q => q + d(q)).join(" ")]; },
   /* seulsPions [coups] : apres ces coups, les Noirs n'ont plus que leur roi et des pions. */

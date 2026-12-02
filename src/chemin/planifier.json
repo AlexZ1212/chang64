@@ -1,0 +1,515 @@
+{
+  "id": "planifier",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Having a plan",
+    "fr": "Avoir un plan"
+  },
+  "desc": {
+    "en": "Keep your king safe, gain space, open a line, then play several moves with the same idea.",
+    "fr": "Mettre ton roi à l'abri, gagner de la place, ouvrir une ligne, puis jouer plusieurs coups dans la même idée."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Which side to castle?",
+        "fr": "De quel côté roquer ?"
+      },
+      "intro": {
+        "en": "Before castling, compare the two sides. Choose the one where your pawns are in place, far from the enemy pieces and the open files.",
+        "fr": "Avant de roquer, compare les deux côtés. Choisis celui où tes pions sont en place, loin des pièces adverses et des colonnes ouvertes."
+      },
+      "exos": [
+        {
+          "fen": "2kr3r/pp3ppp/2pq1n2/3p4/6P1/2NP3P/PPP1QP2/R3K2R w KQ - 0 1",
+          "sol": [
+            "e1c1"
+          ],
+          "consigne": {
+            "en": "You can castle on both sides. On which side have your pawns stayed in place?",
+            "fr": "Tu peux roquer des deux côtés. De quel côté tes pions sont-ils restés en place ?"
+          },
+          "apres": {
+            "en": "On the left, your pawns on a2, b2 and c2 protect your king. On the right, your pawns on g4 and h3 had already moved up.",
+            "fr": "À gauche, tes pions a2, b2 et c2 protègent ton roi. À droite, tes pions g4 et h3 avaient déjà avancé."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2d1",
+            "e1d2",
+            "e2f1",
+            "c3d1",
+            "f2f3",
+            "c3b5",
+            "e2e3",
+            "d3d4",
+            "h3h4",
+            "c3e4",
+            "f2f4",
+            "g4g5",
+            "a2a4",
+            "a1b1",
+            "c3d5",
+            "a1c1",
+            "h1g1",
+            "a2a3",
+            "b2b4",
+            "h1f1",
+            "a1d1",
+            "b2b3",
+            "c3b1",
+            "c3a4",
+            "h1h2",
+            "e2e4",
+            "e2e7",
+            "e2e5",
+            "e2e6",
+            "e2e8"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: castle on the left, behind the pawns on a2, b2 and c2.",
+            "fr": "L'idée de la leçon : roquer à gauche, derrière les pions a2, b2 et c2."
+          },
+          "mieux": {
+            "en": "Look which side has kept its pawns in place, and castle on that side.",
+            "fr": "Regarde quel côté a gardé ses pions en place, et roque de ce côté."
+          }
+        },
+        {
+          "fen": "1rr3k1/p4ppp/3ppn2/q7/3P4/2P1PN2/PP1Q1PPP/R3K2R w KQ - 0 1",
+          "sol": [
+            "e1g1"
+          ],
+          "consigne": {
+            "en": "The black queen and rooks are on the left side of the board. Which side should you castle?",
+            "fr": "La dame et les tours noires sont à gauche de l'échiquier. De quel côté roquer ?"
+          },
+          "apres": {
+            "en": "On the right, your pawns on f2, g2 and h2 protect your king, far from the black queen and rooks.",
+            "fr": "À droite, tes pions f2, g2 et h2 protègent ton roi, loin de la dame et des tours noires."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "e1d1",
+            "a1c1",
+            "g2g3",
+            "b2b4",
+            "e3e4",
+            "f3h4",
+            "a1d1",
+            "b2b3",
+            "h1f1",
+            "g2g4",
+            "d2d1",
+            "d2d3",
+            "h1g1",
+            "f3g1",
+            "e1e2",
+            "e1f1",
+            "f3g5",
+            "f3e5",
+            "e1c1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: castle on the right, far from the black queen and rooks.",
+            "fr": "L'idée de la leçon : roquer à droite, loin de la dame et des tours noires."
+          },
+          "mieux": {
+            "en": "Look where the black queen and rooks are, and castle on the other side.",
+            "fr": "Regarde où sont la dame et les tours noires, et roque de l'autre côté."
+          }
+        },
+        {
+          "fen": "2r2rk1/2q2ppp/2n1b3/p2p4/3PP3/P2B1N2/1PQ2PPP/R3K2R w KQ - 0 1",
+          "sol": [
+            "e1g1"
+          ],
+          "consigne": {
+            "en": "Look at the c-file: it is open. Which side should you castle?",
+            "fr": "Regarde la colonne c : elle est ouverte. De quel côté roquer ?"
+          },
+          "apres": {
+            "en": "On the right, your king is behind three pawns. On the other side, it would be on the c-file, with the black queen and a black rook.",
+            "fr": "À droite, ton roi est derrière trois pions. De l'autre côté, il serait sur la colonne c, avec la dame noire et une tour noire."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1c1",
+            "f3d2",
+            "a3a4",
+            "d3e2",
+            "e1f1",
+            "d3b5",
+            "g2g3",
+            "c2c5",
+            "h1g1",
+            "e1c1",
+            "e1d1",
+            "d3c4",
+            "f3g1",
+            "f3h4",
+            "d3f1",
+            "e1e2",
+            "a1a2",
+            "h1f1",
+            "c2b3",
+            "g2g4",
+            "f3e5",
+            "c2c6",
+            "e1d2",
+            "c2c4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: castle on the right, far from the c-file.",
+            "fr": "L'idée de la leçon : roquer à droite, loin de la colonne c."
+          },
+          "mieux": {
+            "en": "Look for the side where your king would be far from the c-file.",
+            "fr": "Cherche de quel côté ton roi serait loin de la colonne c."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Gaining space",
+        "fr": "Gagner de la place"
+      },
+      "intro": {
+        "en": "A well defended pawn that moves up takes squares away from your opponent. If it also attacks a piece, even better.",
+        "fr": "Un pion bien défendu qui avance prend des cases à l'adversaire. S'il attaque aussi une pièce, c'est encore mieux."
+      },
+      "exos": [
+        {
+          "fen": "3rr1k1/ppqb1ppp/1npppn2/8/2BPP3/2N2N2/PPP1QPPP/3RR1K1 w - - 0 1",
+          "sol": [
+            "e4e5"
+          ],
+          "consigne": {
+            "en": "Move a pawn up to gain space, while attacking the knight on f6.",
+            "fr": "Avance un pion pour gagner de la place, en attaquant le cavalier f6."
+          },
+          "apres": {
+            "en": "Your pawn on e5 attacks the knight on f6. If the pawn on d6 takes it, your pawn on d4 takes back.",
+            "fr": "Ton pion e5 attaque le cavalier f6. Si le pion d6 le prend, ton pion d4 reprend."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2g4",
+            "c3b1",
+            "c3a4",
+            "d1d3",
+            "c4a6",
+            "e2d2",
+            "e2e3",
+            "c4e6",
+            "c4b5",
+            "c3b5",
+            "d4d5",
+            "f3e5",
+            "c4d5",
+            "c3d5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to e5, to attack the knight on f6.",
+            "fr": "L'idée de la leçon : ton pion en e5, pour attaquer le cavalier f6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the knight on f6.",
+            "fr": "Cherche quel pion peut attaquer le cavalier f6."
+          }
+        },
+        {
+          "fen": "r2q1rk1/ppp1pppp/2np1n2/8/3PP3/2N2N2/PPP1QPPP/3RR1K1 w - - 0 1",
+          "sol": [
+            "e4e5"
+          ],
+          "consigne": {
+            "en": "Two pawn moves attack a black knight. Which one should you choose? Look where that knight could go.",
+            "fr": "Deux avances de pion attaquent un cavalier noir. Laquelle choisir ? Regarde où ce cavalier pourrait aller."
+          },
+          "apres": {
+            "en": "Your pawn attacks the knight on f6. A pawn on d5 would have attacked the knight on c6, which could have come to e5, in the centre.",
+            "fr": "Ton pion attaque le cavalier f6. En d5, il aurait attaqué le cavalier c6, qui aurait pu venir en e5, au centre."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2g4",
+            "f3d2",
+            "f3e5",
+            "e2a6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to e5, to attack the knight on f6.",
+            "fr": "L'idée de la leçon : ton pion en e5, pour attaquer le cavalier f6."
+          },
+          "mieux": {
+            "en": "Look for the pawn move that attacks the knight on f6.",
+            "fr": "Cherche l'avance de pion qui attaque le cavalier f6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Opening a line for your rooks",
+        "fr": "Ouvrir une ligne pour tes tours"
+      },
+      "intro": {
+        "en": "A rook likes open files. If there are none, open one: push a pawn against a black pawn, so that they get traded.",
+        "fr": "Une tour aime les colonnes ouvertes. S'il n'y en a pas, ouvres-en une : avance un pion contre un pion noir, pour qu'ils s'échangent."
+      },
+      "exos": [
+        {
+          "fen": "2r3k1/2r1n1pp/pppp1p2/3Pp3/PPP1P3/5P2/R2N2PP/1R4K1 w - - 0 1",
+          "sol": [
+            "c4c5"
+          ],
+          "consigne": {
+            "en": "No file is open. Move up the pawn that attacks b6 and d6 at once.",
+            "fr": "Aucune colonne n'est ouverte. Avance le pion qui attaque b6 et d6 à la fois."
+          },
+          "apres": {
+            "en": "If the pawn on b6 takes, your pawn on b4 takes back, and the b-file opens for your rook on b1.",
+            "fr": "Si le pion b6 prend, ton pion b4 reprend, et la colonne b s'ouvre pour ta tour b1."
+          },
+          "aussi": [],
+          "fautes": [
+            "g1h1",
+            "b1c1",
+            "a2c2"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to c5, against the pawns on b6 and d6.",
+            "fr": "L'idée de la leçon : ton pion en c5, contre les pions b6 et d6."
+          },
+          "mieux": {
+            "en": "Look for the pawn move that attacks b6 and d6.",
+            "fr": "Cherche l'avance de pion qui attaque b6 et d6."
+          }
+        },
+        {
+          "fen": "3r1r2/p1pn1kpp/1p1p1p2/4p3/PPP1P3/3PNP2/R5PP/R5K1 w - - 0 1",
+          "sol": [
+            "a4a5"
+          ],
+          "consigne": {
+            "en": "Your two rooks are waiting on the a-file, behind your pawn. Open the file for them.",
+            "fr": "Tes deux tours attendent sur la colonne a, derrière ton pion. Ouvre-leur la colonne."
+          },
+          "apres": {
+            "en": "Your pawn attacks the pawn on b6. If the pawns are traded on b6, the a-file opens for your two rooks.",
+            "fr": "Ton pion attaque le pion b6. Si les pions s'échangent en b6, la colonne a s'ouvre pour tes deux tours."
+          },
+          "aussi": [],
+          "fautes": [
+            "d3d4",
+            "c4c5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to a5, to open the a-file.",
+            "fr": "L'idée de la leçon : ton pion en a5, pour ouvrir la colonne a."
+          },
+          "mieux": {
+            "en": "Look for a way to open the a-file.",
+            "fr": "Cherche comment ouvrir la colonne a."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The king stuck in the middle",
+        "fr": "Le roi resté au milieu"
+      },
+      "intro": {
+        "en": "The black king has not castled yet? Open the lines in front of it while it is in the middle, where your pieces aim at it.",
+        "fr": "Le roi noir n'a pas encore roqué ? Ouvre les lignes devant lui pendant qu'il est au milieu, là où tes pièces le visent."
+      },
+      "exos": [
+        {
+          "fen": "r2qk2r/pp1n1ppp/2p1pn2/8/2PP4/3B1N2/PP2QPPP/3RR1K1 w - - 0 1",
+          "sol": [
+            "d4d5"
+          ],
+          "consigne": {
+            "en": "On the e-file, only the pawn on e6 shields the black king from your queen. Push a pawn against it.",
+            "fr": "Sur la colonne e, seul le pion e6 protège le roi noir de ta dame. Avance un pion contre lui."
+          },
+          "apres": {
+            "en": "The pawn on e6 is pinned to the king: it cannot take. If the pawn on c6 takes, your pawn on c4 takes back.",
+            "fr": "Le pion e6 est cloué sur le roi : il ne peut pas prendre. Si le pion c6 prend, ton pion c4 reprend."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2f1",
+            "d3h7",
+            "d3g6",
+            "e2e4",
+            "e2e6",
+            "e2e5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to d5, against the pinned pawn on e6.",
+            "fr": "L'idée de la leçon : ton pion en d5, contre le pion e6 cloué."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on e6.",
+            "fr": "Cherche quel pion peut attaquer le pion e6."
+          }
+        },
+        {
+          "fen": "r3k2r/ppq2ppp/2nppn2/8/3P4/1Q1B1N2/PPP2PPP/3RR1K1 w - - 0 1",
+          "sol": [
+            "d4d5"
+          ],
+          "consigne": {
+            "en": "The black king has not castled, and the pawn on e6 is pinned by your rook. Make the most of it with a pawn.",
+            "fr": "Le roi noir n'a pas roqué, et le pion e6 est cloué par ta tour. Profites-en avec un pion."
+          },
+          "apres": {
+            "en": "Your pawn attacks the knight on c6 and the pawn on e6, which cannot take. If the knight on f6 takes, your queen takes back.",
+            "fr": "Ton pion attaque le cavalier c6 et le pion e6, qui ne peut pas prendre. Si le cavalier f6 prend, ta dame reprend."
+          },
+          "aussi": [],
+          "fautes": [
+            "d3f5",
+            "b3b5",
+            "b3a4",
+            "d1b1",
+            "g1f1",
+            "b3c4",
+            "d1a1",
+            "e1f1",
+            "b3c3",
+            "g1h1",
+            "f3h4",
+            "f3g5",
+            "f3d2",
+            "d3a6",
+            "d3h7",
+            "e1e4",
+            "e1e6",
+            "d3g6",
+            "f3e5",
+            "e1e5",
+            "b3e6",
+            "b3b7",
+            "b3d5",
+            "b3b6",
+            "b3b4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your pawn to d5, against the pinned pawn on e6.",
+            "fr": "L'idée de la leçon : ton pion en d5, contre le pion e6 cloué."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on e6.",
+            "fr": "Cherche quel pion peut attaquer le pion e6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A plan in three moves",
+        "fr": "Un plan en trois coups"
+      },
+      "intro": {
+        "en": "A plan is several moves with the same idea. First look for where your piece wants to go, then for the way. Here you play all three moves.",
+        "fr": "Un plan, c'est plusieurs coups pour une même idée. Cherche d'abord où ta pièce veut arriver, puis le chemin. Ici, tu joues les trois coups."
+      },
+      "exos": [
+        {
+          "fen": "r5k1/2n2pp1/1p1p3p/p2Pp3/P3P3/1P3P1B/6PP/R4K2 w - - 0 1",
+          "sol": [
+            "a1c1"
+          ],
+          "consigne": {
+            "en": "Your rook wants to take the pawn on d6. First bring it to the open file.",
+            "fr": "Ta tour veut prendre le pion d6. Amène-la d'abord sur la colonne ouverte."
+          },
+          "apres": {
+            "en": "The c-file, then c6, then the pawn on d6: three moves with the same idea.",
+            "fr": "La colonne c, puis c6, puis le pion d6 : trois coups pour une même idée."
+          },
+          "aussi": [],
+          "fautes": [
+            "b3b4",
+            "h3c8",
+            "h3e6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your rook to c1, then to c6, then to d6.",
+            "fr": "L'idée de la leçon : ta tour en c1, puis en c6, puis en d6."
+          },
+          "mieux": {
+            "en": "Look for the file without pawns, and put your rook on it.",
+            "fr": "Cherche la colonne sans pion, et mets-y ta tour."
+          },
+          "suite": [
+            "c7a6",
+            "c1c6",
+            "a8b8",
+            "c6d6"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "r7/ppn2ppk/2p4p/4p3/4P3/2P4P/PP2BPP1/R5K1 w - - 0 1",
+          "sol": [
+            "a1d1"
+          ],
+          "consigne": {
+            "en": "Your rook wants to take the pawn on f7. Which file can it enter by? Play the first move.",
+            "fr": "Ta tour veut prendre le pion f7. Par quelle colonne peut-elle entrer ? Joue le premier coup."
+          },
+          "apres": {
+            "en": "The d-file, then d7, then the pawn on f7: your plan worked.",
+            "fr": "La colonne d, puis d7, puis le pion f7 : ton plan a marché."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2g4",
+            "c3c4",
+            "e2b5",
+            "e2a6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your rook to d1, then to d7, then to f7.",
+            "fr": "L'idée de la leçon : ta tour en d1, puis en d7, puis en f7."
+          },
+          "mieux": {
+            "en": "Look for the file without pawns, and put your rook on it.",
+            "fr": "Cherche la colonne sans pion, et mets-y ta tour."
+          },
+          "suite": [
+            "c7e6",
+            "d1d7",
+            "e6c5",
+            "d7f7"
+          ],
+          "controleSuite": true
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: level 3, all pieces on the board",
+      "fr": "Le boss : niveau 3, à égalité"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, with all its pieces. Keep your king safe, open a line for your rooks, and follow your plan. No clock, and you can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, avec toutes ses pièces. Mets ton roi à l'abri, ouvre une ligne pour tes tours, et suis ton plan. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to follow a plan.",
+      "fr": "Boss battu. Tu sais suivre un plan."
+    }
+  }
+}

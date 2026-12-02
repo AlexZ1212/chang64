@@ -1,0 +1,155 @@
+/* Chang Sprint, l'apparence seulement (2026-12-02, chantier 35).
+
+   Les regles, la pendule, le score et le record restent dans ui2.js
+   (startRush, rushRender, rushNext, rushEnd), qui appelle ces fonctions :
+   le bandeau d'une ligne, les vies en pastilles, la rangee des exercices
+   faits, la fenetre de depart et la fenetre de fin. Rien ici n'arrete ni ne
+   ralentit la pendule, rien n'est envoye. */
+
+/* La feuille de style voyage avec le programme et non dans la page : celle-ci
+   est pres de son plafond (check_poids_script.js). Tout vise #rushBar : le
+   bandeau du tournoi (.rushbar seule) garde ses trois boites. */
+{const st=document.createElement("style");st.id="sprintStyle";st.textContent=`
+#rushBar:not(.hide){position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0;padding:8px 14px 10px;overflow:hidden;background-color:var(--slate);border:1px solid var(--rule);border-radius:var(--r-l)}
+#rushBar .rushitem{min-width:0;padding:0;background:none;border:0}
+#rushBar .rush-score{display:flex;align-items:baseline;gap:6px;text-align:left}
+#rushBar .rush-score b{font-size:20px}
+#rushBar #rushScoreMot{font-size:12.5px;letter-spacing:0;text-transform:none;white-space:nowrap}
+#rushBar .rush-temps b{font-size:28px;line-height:34px;font-variant-numeric:tabular-nums}
+#rushStrikes{display:flex;gap:6px;justify-content:flex-end}
+#rushStrikes i{width:22px;height:22px;box-sizing:border-box;border-radius:50%}
+#rushStrikes .vie{background-color:var(--brass)}
+#rushFil{position:absolute;left:0;bottom:0;width:100%;height:3px;background-color:var(--brass)}
+#rushFil.urgent{background-color:var(--brick)}
+html[data-mouvement="calme"] #rushFil{display:none}
+@media(prefers-reduced-motion:reduce){#rushFil{display:none}}
+#sprintCol:not(:has(#rushBar:not(.hide))){display:none}
+.rush-suite{display:none}
+.rush-on .rush-suite{display:flex;justify-content:safe center;gap:6px;height:24px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.rush-suite::-webkit-scrollbar{display:none}
+.rush-suite i{flex:none;width:24px;height:24px}
+.rush-on #exPanel .theme-row{display:none}
+#readyBanner.sprint .result-card{display:flex;flex-direction:column}
+#readyBanner.sprint #readySub{display:none}
+#readyBanner.sprint .ready-sprint{display:contents}
+#readyBanner.sprint .picto{order:-1;align-self:center;margin-bottom:10px}
+.ready-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px;padding:0;list-style:none}
+.ready-tuiles li{min-width:0;padding:8px 4px;background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r)}
+.ready-tuiles strong{display:block;font:600 18px/1.3 'JetBrains Mono',monospace;color:var(--chalk)}
+.ready-tuiles em{display:block;font-size:12px;font-style:normal;color:var(--sage)}
+#resultBanner.sprint .result-card{padding:12px 16px;max-width:360px}
+#resultBanner.sprint #resultTitle{font-size:20px;margin:0}
+.result-score{margin:0;font:700 48px/54px 'JetBrains Mono',monospace;color:var(--chalk)}
+#resultBanner.record #resultTitle,#resultBanner.record .result-score{color:var(--brass)}
+#resultBanner.sprint #resultSub{margin-bottom:6px;font-size:13px}
+#resultBanner.sprint .rushHistory{justify-content:safe center;margin:2px 0 0;padding:2px 0 4px;scrollbar-width:none}
+#resultBanner.sprint #rushHistoryNote{margin:0 0 10px;font-size:12.5px}
+#resultBanner.sprint .result-actions{flex-direction:row}
+#resultBanner.sprint .result-actions .btn{width:auto;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 4px;line-height:1.15;white-space:nowrap}
+#resultBanner.sprint #resultClose{margin-top:6px}
+.reviewing-rush .reviewNav{justify-content:center}
+.reviewing-rush .reviewNav button:not(.linkbtn){width:44px;height:44px;padding:0;border-radius:50%}
+.reviewing-rush .reviewNav #btnRushSummary{flex-basis:100%;margin:0;text-align:center}
+.reviewing-rush #reviewPos,.reviewing-rush #solPos{min-width:130px;text-align:center}
+#rushLauncher{text-align:center}
+#rushLauncher .btnrow:not(:has(.btn:not(.hide))){display:none}
+@media(min-width:861px){
+  body[data-entrainement="sprint"] #appLayout[data-mode="train"] .board-frame{max-width:calc(100vh - 200px);max-width:calc(100svh - 200px);margin-inline:auto}
+  #sprintCol{margin-bottom:14px}
+  #rushLauncher .btnrow:has(#btnRushAgain){margin-top:12px}
+  #sprintCol #rushBar:not(.hide){display:flex;flex-direction:column;gap:6px;padding:18px 16px 22px}
+  #sprintCol .rush-temps{order:-1}
+  #sprintCol .rush-temps b{font-size:44px;line-height:52px}
+  #sprintCol .rush-score b{font-size:24px}
+  #sprintCol #rushStrikes{margin-top:4px}
+  #sprintCol #rushStrikes i{width:26px;height:26px}
+}
+@media(max-width:599px){
+  body[data-entrainement="sprint"] #appLayout[data-mode="train"] .board-frame{max-width:max(260px,calc(100vh - 340px));max-width:max(260px,calc(100svh - 340px));margin-inline:auto}
+}
+`;document.head.appendChild(st);}
+
+/* Grand ecran : le bandeau passe dans la colonne de droite et l'echiquier ne
+   bouge plus au depart. Sur telephone et tablette il reste au-dessus de
+   l'echiquier, sa place dans le document. */
+const SPRINT_LARGE=typeof matchMedia==="function"?matchMedia("(min-width:861px)"):null;
+function sprintPlacer(){
+  const bar=$("rushBar"),col=$("sprintCol"),cote=document.querySelector("#appLayout .board-side");
+  if(!bar||!col||!cote)return;
+  if(SPRINT_LARGE&&SPRINT_LARGE.matches){if(bar.parentNode!==col)col.appendChild(bar);}
+  else if(bar.parentNode!==cote)cote.insertBefore(bar,cote.firstElementChild);
+}
+if(SPRINT_LARGE&&SPRINT_LARGE.addEventListener)SPRINT_LARGE.addEventListener("change",sprintPlacer);
+
+/* Le bandeau, dix fois par seconde : on n'ecrit que ce qui change. */
+function sprintBandeau(reste){
+  const fil=$("rushFil");
+  if(fil){
+    const l=Math.round(reste/180)/10+"%";
+    if(fil.style.width!==l)fil.style.width=l;
+    fil.classList.toggle("urgent",reste<10000);
+  }
+  const mot=t("solved",{n:rush.score}),lab=$("rushScoreMot");
+  if(lab&&lab.textContent!==mot)lab.textContent=mot;
+  const v=$("rushStrikes"),k=String(rush.strikes);
+  if(v&&v.dataset.k!==k){
+    v.dataset.k=k;
+    poserHtml(v,[0,1,2].map(i=>'<i class="'+(i<3-rush.strikes?"vie":"croix-ko")+'"></i>').join(""));
+    v.setAttribute("aria-label",sprintVies());
+  }
+  const s=$("rushSuite"),n=String(rush.history.length);
+  if(s&&s.dataset.n!==n){
+    s.dataset.n=n;
+    poserHtml(s,rush.history.map(h=>'<i class="'+(h.correct?"coche-ok":"croix-ko")+'"></i>').join(""));
+    s.scrollLeft=s.scrollWidth;
+  }
+}
+function sprintVies(){
+  const n=Math.max(0,3-rush.strikes);
+  return t(n===1?"{n} life left":"{n} lives left",{n:n});
+}
+/* Une erreur : la phrase courte (l'exercice change aussitot) et les vies
+   restantes pour un lecteur d'ecran. */
+function sprintErreur(){
+  const st=$("exStatus");
+  if(st){st.className="status lose";st.textContent=t("Missed, on to the next one.");}
+  const a=$("rushAnnonce");
+  if(a)a.textContent=rush.strikes<3?sprintVies():"";
+}
+/* Fenetre de depart : les trois tuiles a la place de la phrase, deja dite
+   par la carte sous l'echiquier. */
+function sprintDepart(){
+  const b=$("readyBanner"),p=$("readySprintPicto"),src=document.querySelector("#cardSolveSprint .picto");
+  if(!b)return;
+  b.classList.add("sprint");
+  if(p&&src)poserHtml(p,src.innerHTML);
+  $("readySprint").classList.remove("hide");
+  $("readyRecord").textContent=prog.rushBest||0;
+}
+function sprintDepartCache(){
+  const b=$("readyBanner");if(!b)return;
+  b.classList.remove("sprint");
+  const r=$("readySprint");if(r)r.classList.add("hide");
+}
+/* Fenetre de fin, apres showFin() et renderRushHistory(). */
+function sprintFin(r){
+  const b=$("resultBanner");if(!b)return;
+  b.classList.add("sprint");
+  b.classList.toggle("record",!!r.record);
+  $("resultScore").textContent=r.score;
+  $("resultScore").classList.remove("hide");
+  $("resultSub").textContent=t(r.score===1?"puzzle solved":"puzzles solved",{n:r.score})+" | "+
+    (r.record?t("your best yet"):t("best: {n}",{n:r.best}));
+  const e=$("resultErreurs");
+  if(e)e.classList.toggle("hide",!lastRushHistory.some(h=>!h.correct));
+}
+function sprintFinCache(){
+  const b=$("resultBanner");if(!b)return;
+  b.classList.remove("sprint","record");
+  for(const id of ["resultScore","resultErreurs"]){const e=$(id);if(e)e.classList.add("hide");}
+}
+if($("resultErreurs"))$("resultErreurs").onclick=()=>{
+  const h=lastRushHistory.find(x=>!x.correct);
+  if(h)reviewRushPuzzle(h.id);
+};
+sprintPlacer();

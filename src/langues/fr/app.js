@@ -266,7 +266,6 @@ module.exports = {
 "Previous move":"Coup précédent",
 "Next move":"Coup suivant",
 "See full results":"Voir tous les résultats",
-"Tap ✓ or ✗ to see how it was solved.":"Touche un ✓ ou un ✗ pour revoir comment le résoudre.",
 "Exercise {n}, solved":"Exercice {n}, réussi",
 "Exercise {n}, missed":"Exercice {n}, raté",
 "Puzzle of the day | ":"Exercice du jour | ",
@@ -278,8 +277,7 @@ module.exports = {
 "({delta} puzzle rating)":"({delta} niveau exercices)",
 
 /* --- rush --- */
-"Chang Sprint":"Chang Sprint","Left":"Restant","Score":"Score","Strikes":"Vies",
-"Time is up.":["Temps écoulé : le chrono a parlé.","Temps écoulé ! Le chrono gagne cette manche.","Ding ! Le temps est écoulé."],"Three misses.":["Trois ratés, le Sprint s'arrête là.","Troisième raté, fin du Sprint.","Trois faux pas, le Sprint est terminé."],"Stopped.":"Arrêté.","You cleared every puzzle.":["Tu as épuisé tous les exercices. Rupture de stock !","Tous les exercices sont résolus. Il va falloir en dénicher d'autres !","Plus un seul exercice en stock. Impressionnant."],
+"Chang Sprint":"Chang Sprint","Left":"Restant","Time is up.":["Temps écoulé : le chrono a parlé.","Temps écoulé ! Le chrono gagne cette manche.","Ding ! Le temps est écoulé."],"Three misses.":["Trois ratés, le Sprint s'arrête là.","Troisième raté, fin du Sprint.","Trois faux pas, le Sprint est terminé."],"Stopped.":"Arrêté.","You cleared every puzzle.":["Tu as épuisé tous les exercices. Rupture de stock !","Tous les exercices sont résolus. Il va falloir en dénicher d'autres !","Plus un seul exercice en stock. Impressionnant."],
 "{why} Score: {score}, a new personal best.":"{why} Score : {score}, nouveau record personnel.",
 "{why} Score: {score} (best: {best}).":"{why} Score : {score} (record : {best}).",
 
@@ -1655,5 +1653,17 @@ module.exports = {
 "All chapters finished":"Tous les chapitres sont finis",
 "Lessons done, bosses beaten":"Leçons finies, boss battus",
 "Lessons done":"Leçons finies",
-"Review →":"Revoir →"
+"Review →":"Revoir →",
+"Minutes":"Minutes",
+"Lives":"Vies",
+"{n} life left":"{n} vie restante",
+"{n} lives left":"{n} vies restantes",
+"solved":{"one":"résolu","other":"résolus"},
+"Missed, on to the next one.":"Raté, au suivant.",
+"puzzle solved":"exercice résolu",
+"puzzles solved":{"one":"exercice résolu","other":"exercices résolus"},
+"your best yet":"ton meilleur score",
+"best: {n}":"record : {n}",
+"Tap a dot to see that puzzle again.":"Touche une pastille pour revoir l'exercice.",
+"Review my mistakes":"Revoir mes erreurs"
 };

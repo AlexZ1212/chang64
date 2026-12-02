@@ -3182,6 +3182,7 @@ body[data-entrainement="sprint"]:has(#readyBanner:not(.hide)) #exPanel>#sprintIn
 @media(max-width:860px){.rush-on #rushLauncher{background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0}}
 /* Un seul entrainement a l'ecran : en Sprint, pas la carte des Coordonnees, et inversement. */
 body[data-entrainement="sprint"] #coordLauncher,body[data-entrainement="coord"] #rushLauncher{display:none}
+/* La feuille du Chang Sprint est dans sprint.js (2026-12-02). */
 /* Seule carte affichee pendant les Coordonnees : elle demarre au niveau de
    l'echiquier, sans les 14 px d'ecart entre deux cartes (2026-11-18). */
 body[data-entrainement="coord"] #coordLauncher{margin-top:0}
@@ -3626,10 +3627,12 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
            temps restant doit rester sous les yeux pendant qu'on joue, pas
            sous l'echiquier ou il faut le chercher. -->
       <div class="rushbar hide" id="rushBar">
-        <span class="rushitem"><b id="rushTime">3:00</b><span>Left</span></span>
-        <span class="rushitem"><b id="rushScore">0</b><span>Score</span></span>
-        <span class="rushitem"><b id="rushStrikes">✗✗✗</b><span>Strikes</span></span>
+        <span class="rushitem rush-score"><b id="rushScore">0</b><span id="rushScoreMot"></span></span>
+        <span class="rushitem rush-temps"><b id="rushTime" role="timer">3:00</b><span class="visually-hidden">Left</span></span>
+        <span class="rushitem rush-vies"><span id="rushStrikes" role="img"></span></span>
+        <i id="rushFil" aria-hidden="true"></i>
       </div>
+      <span class="visually-hidden" id="rushAnnonce" role="status"></span>
       <div class="coordhud hide" id="coordHud">
         <div class="chud-target">
           <span class="chud-label" id="chudLabel">Find</span>
@@ -3672,6 +3675,15 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <div class="result-card">
             <b id="readyTitle">Ready?</b><button type="button" class="info-tip hide" id="tipResumeBtn" aria-expanded="false" aria-controls="tipResume" aria-label="More info">i</button>
             <span id="readySub"></span>
+            <!-- Chang Sprint (2026-12-02, sprint.js) : picto et tuiles a la place de la phrase. -->
+            <div class="ready-sprint hide" id="readySprint">
+              <div class="picto" id="readySprintPicto" aria-hidden="true"></div>
+              <ul class="ready-tuiles">
+                <li><strong>3</strong><em>Minutes</em></li>
+                <li><strong>3</strong><em>Lives</em></li>
+                <li><strong id="readyRecord">0</strong><em>Best</em></li>
+              </ul>
+            </div>
             <p class="info-tip-pop hide" id="tipResume">You can leave, your game will wait: it saves itself in this browser, ready to pick up again.</p>
             <!-- Choix de couleur, optionnel : masque par defaut (showReadyFor,
                  ui2.js), revele uniquement pour Coordonnees, seule epreuve ou
@@ -3691,15 +3703,17 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <div class="result hide" id="resultBanner" role="status" aria-live="polite">
           <div class="result-card">
             <b id="resultTitle"></b>
+            <p class="result-score hide" id="resultScore"></p>
             <span id="resultSub"></span>
             <!-- Revanche d'une partie en direct (2026-12-01) : demandee, en attente, ou adversaire parti. -->
             <p class="result-revanche hide" id="resultRevanche"></p>
             <p class="result-elo hide" id="resultElo"></p>
             <div class="rushHistory hide" id="rushHistory"></div>
-            <p class="note hide" id="rushHistoryNote">Tap ✓ or ✗ to see how it was solved.</p>
+            <p class="note hide" id="rushHistoryNote">Tap a dot to see that puzzle again.</p>
             <div class="result-actions">
               <button class="btn primary" id="resultNew">New game</button>
               <button class="btn" id="resultAnalyse">Review</button>
+              <button class="btn hide" id="resultErreurs" type="button">Review my mistakes</button>
             </div>
             <button class="linkbtn" id="resultClose">Dismiss</button>
           </div>
@@ -4106,6 +4120,8 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <p class="info-tip-pop hide" id="tipStrength"></p>
           <p class="quest hors-sprint review-hide" id="exQuest">Loading…</p>
           <div class="status" id="exStatus">Find the winning move.</div>
+          <!-- Les exercices deja faits pendant le Sprint (2026-12-02, sprint.js). -->
+          <div class="rush-suite" id="rushSuite" aria-hidden="true"></div>
           <p class="nextlock hide hors-sprint" id="nextLock">Play a move, or use Hint, to unlock the next puzzle.</p>
           <p class="explain hors-sprint" id="exExplain"></p>
           <p class="explain hors-sprint" id="exPedagogy"></p>
@@ -4378,6 +4394,8 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
              bloc a part entiere, au meme traitement visuel que Coordonnees
              et juste au-dessus, plutot que fondu dans la meme bordure que
              le contenu de l'exercice. -->
+        <!-- Sur grand ecran, le bandeau du Sprint vient ici (sprint.js). -->
+        <div id="sprintCol"></div>
         <div id="rushSlot"></div>
         <div class="panel" id="rushLauncher">
           <!-- Description retiree (2026-09-03) : deja dite sur la carte du
@@ -4414,7 +4432,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
                des qu'un exercice normal se charge (loadPuzzle(), ui.js) :
                jamais un bouton qui reste en permanence dans Defis, juste un
                raccourci le temps d'y revenir. -->
-          <div class="btnrow" style="margin-top:10px">
+          <div class="btnrow barre-actions">
             <button type="button" class="btn primary hide" id="btnRushAgain">Play Chang Sprint again</button>
           </div>
         </div>

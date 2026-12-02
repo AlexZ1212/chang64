@@ -496,7 +496,7 @@ setTimeout(async()=>{
     chips.map(c=>c.textContent).join(","));
   T("pastille ronde (24/11 : la coche d'Apprendre, pastilles rondes)", w.eval('getComputedStyle(document.querySelector("#rushHistory button")).borderRadius')==="50%");
   T("note expliquant qu'on peut toucher une pastille", !d.getElementById("rushHistoryNote").classList.contains("hide") &&
-    /solved|resoudre|resolu/i.test(d.getElementById("rushHistoryNote").textContent), d.getElementById("rushHistoryNote").textContent);
+    /puzzle again|revoir/i.test(d.getElementById("rushHistoryNote").textContent), d.getElementById("rushHistoryNote").textContent);
   chips[1].click();
   await new Promise(r=>setTimeout(r,300));
   T("la banniere se ferme au clic", d.getElementById("resultBanner").classList.contains("hide"));
@@ -590,7 +590,7 @@ setTimeout(async()=>{
   await new Promise(r=>setTimeout(r,600));
   const ban=d.getElementById("resultBanner");
   T("bandeau affiche a la fin du sprint", !ban.classList.contains("hide"));
-  T("le score est annonce", /Score/i.test(d.getElementById("resultSub").textContent),
+  T("le score est annonce", /^\d+$/.test(d.getElementById("resultScore").textContent)&&/puzzles? solved \| /.test(d.getElementById("resultSub").textContent),
     d.getElementById("resultSub").textContent);
   T("'Revoir la partie' masque pour une epreuve",
     d.getElementById("resultAnalyse").classList.contains("hide"));

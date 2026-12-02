@@ -117,7 +117,26 @@ const AFFIRME = {
   "14.5.1": [["La colonne d est ouverte", "ouverte", "d"], ["une tour noire attaque la tienne", "att", "d8", "d3", 0], ["Tes deux tours se protègent", "derriere", "d1", "d3", 1], ["Si les Noirs prennent en d3, tu reprends", "prend", ["f1d1", "d8d3"], "d1d3"],
     ["la colonne reste à toi", "gardeColonne", ["f1d1", "d8d3", "d1d3"], "d"], ["ta deuxième tour en d1", "solVers", "d1"], ["il te faut tes deux tours dessus", "pasDeuxTours", "d"]],
   "14.5.2": [["Une tour noire attaque la tienne sur la colonne ouverte", "att", "d8", "d2", 0], ["sur la colonne ouverte", "ouverte", "d"], ["Ta deuxième tour défend la première", "att", "d1", "d2", 1], ["Si les Noirs prennent en d2, tu reprends", "prend", ["f1d1", "d8d2"], "d1d2"],
-    ["la colonne reste à toi", "gardeColonne", ["f1d1", "d8d2", "d1d2"], "d"], ["ta deuxième tour en d1", "solVers", "d1"], ["il te faut tes deux tours dessus", "pasDeuxTours", "d"]]
+    ["la colonne reste à toi", "gardeColonne", ["f1d1", "d8d2", "d1d2"], "d"], ["ta deuxième tour en d1", "solVers", "d1"], ["il te faut tes deux tours dessus", "pasDeuxTours", "d"]],
+  "15.1.1": [["Tu as un cavalier de plus", "enPlus", "N", 1], ["Ton cavalier défend ta tour", "att", "b3", "d2", 1], ["il ne leur reste que leur roi et des pions", "seulsPions", ["d4d2", "c2d2", "b3d2"]], ["ta tour en d2, défendue, pour échanger les tours", "offre", "d4d2", "c2d2"]],
+  "15.1.2": [["Tu peux prendre le pion d4", "prend", [], "b3d4"], ["Tu as un cavalier contre un pion", "enPlus", "N", 1, "P"], ["Ton cavalier défend ta tour", "att", "b3", "d2", 1], ["il ne leur reste que leur roi et des pions", "seulsPions", ["d1d2", "c2d2", "b3d2"]],
+    ["ta tour en d2, défendue, pour échanger les tours", "offre", "d1d2", "c2d2"]],
+  "15.1.3": [["Tu as un cavalier de plus", "enPlus", "N", 1], ["la dame noire menace mat en e1", "ligneMat", ["a2a3", "e5e1"]], ["Ta dame garde e1", "att", "e3", "e1", 1], ["ton pion f2 la défend", "att", "f2", "e3", 1],
+    ["Si la dame noire prend ta tour a1, tu fais mat en e8", "ligneMat", ["b3e3", "e5a1", "e3e8"]], ["ta dame en e3, défendue, pour échanger les dames", "offre", "b3e3", "e5e3"], ["Cherche comment garder e1", "solVers", "e3"]],
+  "15.2.1": [["Tu as un pion de moins", "enPlus", "P", -1], ["la dame noire propose l'échange", "att", "b6", "e3", 0], ["attaque les pions a7 et f7 à la fois", "att", "e7", "a7", 1], ["attaque les pions a7 et f7 à la fois", "att", "e7", "f7", 1],
+    ["ta dame en e7", "solVers", "e7"], ["pour attaquer a7 et f7", "seul", "e3", ["a7", "f7"]], ["Refuse-le", "pasPrise", "e3e7"], ["Cherche la case d'où ta dame attaque a7 et f7", "seul", "e3", ["a7", "f7"]]],
+  "15.2.2": [["Encore un pion de moins", "enPlus", "P", -1], ["la dame noire attaque la tienne", "att", "e6", "e4", 0], ["attaque c6 et défend ton pion b2", "att", "c2", "c6", 1], ["attaque c6 et défend ton pion b2", "att", "c2", "b2", 1], ["Garde les dames", "pasPrise", "e4c2"],
+    ["ta dame en c2", "solVers", "c2"], ["pour attaquer c6 et défendre b2", "seul", "e4", ["c6", "b2"]], ["Cherche la case d'où ta dame attaque c6 et défend b2", "seul", "e4", ["c6", "b2"]]],
+  "15.3.1": [["Le fou noir attaque ta tour a1", "att", "e5", "a1", 0], ["ton fou n'a que trois cases", "ncases", "c1", 3, 0], ["le fou noir en avait douze", "ncases", "e5", 12, 0], ["Ton fou cache la tour", "natt", "e5", "a1", 1],
+    ["ton fou en b2, pour échanger les fous", "offre", "c1b2", "e5b2"], ["Cherche comment cacher ta tour", "solVers", "b2"]],
+  "15.3.2": [["Ton fou n'a qu'une case", "ncases", "d1", 1, 0], ["le fou noir en a onze", "ncases", "e4", 11, 0], ["Si les Noirs prennent en c2, ta dame reprend", "prend", ["d1c2", "e4c2"], "e2c2"], ["ton fou en c2, pour échanger les fous", "offre", "d1c2", "e4c2"]],
+  "15.4.1": [["menacent mat en g2", "ligneMat", ["d2b1", "g5g2"]], ["Ta dame garde g2", "att", "g4", "g2", 1], ["ton pion h3 la défend", "att", "h3", "g4", 1], ["il n'y a plus de mat en g2", "sansDame", ["a4g4", "g5g4", "h3g4"]], ["ta dame en g4, défendue, pour échanger les dames", "offre", "a4g4", "g5g4"]],
+  "15.4.2": [["Le fou noir veut venir en h3, puis la dame noire ferait mat en g2", "ligneMat", ["a3a4", "g4h3", "a4a5", "f3g2"]], ["Ton pion f2 défend ta dame", "att", "f2", "e3", 1], ["il n'y a plus de mat en g2", "sansDame", ["e1e3", "f3e3", "f2e3"]],
+    ["ta dame en e3, défendue, pour échanger les dames", "offre", "e1e3", "f3e3"]],
+  "15.5.1": [["Tu as un pion de plus", "enPlus", "P", 1], ["aucun pion noir ne peut arrêter ton pion b4", "libre", "b4"], ["Ton pion f2 défend ta tour", "att", "f2", "e3", 1], ["Sans les tours", "seulsPions", ["c3e3", "e5e3", "f2e3"]],
+    ["ta tour en e3, défendue, pour échanger les tours", "offre", "c3e3", "e5e3"]],
+  "15.5.2": [["Tu as un pion de plus", "enPlus", "P", 1], ["la dame noire est devant son roi", "vise", "e6", "g8"], ["Ta dame cloue la dame noire sur son roi", "cloueNoir", "c2c4", "e6"], ["ton pion b3 la défend", "att", "b3", "c4", 1],
+    ["Après l'échange, aucun pion noir ne peut arrêter ton pion b5", "libre", "b5"], ["pour clouer la dame noire et forcer l'échange", "perdOuEchange", "c2c4", "e6c4"], ["Cherche la case d'où ta dame cloue la dame noire", "seulCloue", "c2", "e6"]]
 };
 
 function verifier(cle, ex, a) {
@@ -157,7 +176,29 @@ function verifier(cle, ex, a) {
   T(nom + " : type inconnu", false);
 }
 /* Les affirmations propres aux chapitres 15 et 16 (materiel, roques, espace). */
+const aligne = (a, m, z) => { const [x0, y0] = xy(a), [x1, y1] = xy(m), [x2, y2] = xy(z); return Math.sign(x1 - x0) === Math.sign(x2 - x1) && Math.sign(y1 - y0) === Math.sign(y2 - y1); };
+const estCloue = (f, par, c) => { const b = Object.assign({}, plateau(f)); if (!b[c] || !attaque(b, par, c) || !aligne(par, c, roi(b, "b"))) return false; delete b[c]; return attaque(b, par, roi(b, "b")); };
 const PLUS = {
+  /* enPlus [piece, n, moins] : tu as n pieces de ce type de plus (et une de « moins »), le reste est a egalite. */
+  enPlus: (ex, F, [p, n, moins]) => { const v = Object.values(plateau(ex.fen)), d = q => v.filter(x => x === q).length - v.filter(x => x === q.toLowerCase()).length; return [["P", "N", "B", "R", "Q"].every(q => d(q) === (q === p ? n : q === moins ? -1 : 0)), "PNBRQ".split("").map(q => q + d(q)).join(" ")]; },
+  /* seulsPions [coups] : apres ces coups, les Noirs n'ont plus que leur roi et des pions. */
+  seulsPions: (ex, F, [coups]) => { const f = apres(ex.fen, coups); return [!!f && Object.values(plateau(f)).every(p => couleur(p) === "w" || /[kp]/.test(p))]; },
+  /* offre [coup, prise] : le coup est une idee ; la piece noire de meme valeur peut prendre, et tu reprends. */
+  offre: (ex, F, [u, v]) => { const f = apres(ex.fen, [u]), g = f && apres(f, [v]), b = plateau(ex.fen); return [ex.sol.includes(u) && !!g && VAL[b[u.slice(0, 2)].toLowerCase()] === VAL[b[v.slice(0, 2)]] && legaux(g).some(x => x.slice(2, 4) === v.slice(2, 4))]; },
+  ligneMat: (ex, F, [coups]) => { const l = ligne(ex.fen, coups); return [!!l && l.g.isCheckmate()]; },
+  /* pasPrise [coup] : apres ce coup, aucune piece noire ne peut prendre la piece jouee. */
+  pasPrise: (ex, F, [u]) => [!legaux(apres(ex.fen, [u])).some(v => v.slice(2, 4) === u.slice(2, 4))],
+  /* sansDame [coups] : apres ces coups, les Noirs n'ont plus de dame. */
+  sansDame: (ex, F, [coups]) => { const f = apres(ex.fen, coups); return [!!f && !Object.values(plateau(f)).includes("q")]; },
+  /* libre [case] : aucun pion noir devant ton pion, ni sur sa colonne ni sur les voisines. */
+  libre: (ex, F, [c]) => { const b = plateau(ex.fen); return [b[c] === "P" && !Object.keys(b).some(s => b[s] === "p" && Math.abs(xy(s)[0] - xy(c)[0]) <= 1 && xy(s)[1] > xy(c)[1])]; },
+  /* vise [a, c] : les deux cases sont alignees, rien entre elles. */
+  vise: (ex, F, [a, c]) => { const b = plateau(ex.fen); return [entre(a, c).every(s => !b[s]) && Math.abs(xy(a)[0] - xy(c)[0]) === Math.abs(xy(a)[1] - xy(c)[1])]; },
+  cloueNoir: (ex, F, [u, c]) => [estCloue(apres(ex.fen, [u]), u.slice(2, 4), c)],
+  /* seulCloue [de, c] : seules les idees clouent la piece noire de c. */
+  seulCloue: (ex, F, [de, c]) => { const L = legaux(ex.fen).filter(u => u.slice(0, 2) === de && estCloue(apres(ex.fen, [u]), u.slice(2, 4), c)); return [L.join() === ex.sol.join(), L.join()]; },
+  /* perdOuEchange [coup, prise] : apres ce coup, toute autre reponse que la prise laisse prendre la piece clouee. */
+  perdOuEchange: (ex, F, [u, v]) => { const f = apres(ex.fen, [u]), rate = legaux(f).filter(x => x !== v).filter(x => { const f2 = apres(f, [x]), q = Object.keys(plateau(f2)).find(s => plateau(f2)[s] === "q"); return !legaux(f2).some(y => y.slice(2, 4) === q); }); return [legaux(f).includes(v) && !rate.length, rate.join(" ")]; },
   materiel: (ex, F, [signe, ply]) => { const f = F[ply || 0], d = materiel(f, "w") - materiel(f, "b"); return [signe === ">" ? d > 0 : signe === "<" ? d < 0 : d === 0, d]; }
 };
 

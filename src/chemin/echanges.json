@@ -1,0 +1,575 @@
+{
+  "id": "echanges",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Trading at the right time",
+    "fr": "Échanger au bon moment"
+  },
+  "desc": {
+    "en": "Even at equal points, a trade can help you or hurt you. Choose which one to offer, and which one to avoid.",
+    "fr": "À points égaux, un échange peut t'aider ou te nuire. Choisis lequel proposer, et lequel éviter."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "You have more pieces: offer the trade",
+        "fr": "Tu as plus de pièces : propose l'échange"
+      },
+      "intro": {
+        "en": "You have an extra piece? Offer to trade the others: fewer are left on the other side to bother you. Put your piece face to face with theirs, on a defended square.",
+        "fr": "Tu as une pièce de plus ? Propose l'échange des autres : il en reste moins en face pour te gêner. Mets ta pièce face à la sienne, sur une case défendue."
+      },
+      "exos": [
+        {
+          "fen": "8/5pk1/6p1/7p/3R4/1N3P2/1Pr3P1/6K1 w - - 0 1",
+          "sol": [
+            "d4d2"
+          ],
+          "consigne": {
+            "en": "You are a knight up. Offer to trade rooks.",
+            "fr": "Tu as un cavalier de plus. Propose l'échange des tours."
+          },
+          "apres": {
+            "en": "Your knight defends your rook. If Black trades, they are left with only their king and pawns.",
+            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2g4",
+            "b3c5",
+            "b3a1",
+            "b3c1",
+            "d4g4",
+            "d4c4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your rook to d2, defended, to trade rooks.",
+            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours."
+          },
+          "mieux": {
+            "en": "Look for a defended square where you can offer to trade rooks.",
+            "fr": "Cherche une case défendue où proposer l'échange des tours."
+          }
+        },
+        {
+          "fen": "6k1/6p1/5p1p/8/3p4/1N3PP1/1Pr5/3R2K1 w - - 0 1",
+          "sol": [
+            "d1d2"
+          ],
+          "consigne": {
+            "en": "You have a knight against a pawn. You can take the pawn on d4, but there is better: what do you want to trade?",
+            "fr": "Tu as un cavalier contre un pion. Tu peux prendre le pion d4, mais il y a mieux : que veux-tu échanger ?"
+          },
+          "apres": {
+            "en": "Your knight defends your rook. If Black trades, they are left with only their king and pawns, against your knight and your pawns.",
+            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions, contre ton cavalier et tes pions."
+          },
+          "aussi": [],
+          "fautes": [
+            "b3c5",
+            "b3a1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your rook to d2, defended, to trade rooks.",
+            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours."
+          },
+          "mieux": {
+            "en": "Look for a defended square where you can offer to trade rooks.",
+            "fr": "Cherche une case défendue où proposer l'échange des tours."
+          }
+        },
+        {
+          "fen": "4r1k1/5ppp/8/3pq3/8/1Q6/P4PPP/R1N4K w - - 0 1",
+          "sol": [
+            "b3e3"
+          ],
+          "consigne": {
+            "en": "You are a knight up, but the black queen threatens mate on e1. Defend by offering to trade queens.",
+            "fr": "Tu as un cavalier de plus, mais la dame noire menace mat en e1. Défends-toi en proposant l'échange des dames."
+          },
+          "apres": {
+            "en": "Your queen guards e1, and your pawn on f2 defends it. If the black queen takes your rook on a1, you checkmate on e8.",
+            "fr": "Ta dame garde e1, et ton pion f2 la défend. Si la dame noire prend ta tour a1, tu fais mat en e8."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2g3",
+            "g2g4",
+            "h2h4",
+            "h2h3",
+            "c1e2",
+            "c1d3",
+            "b3b4",
+            "b3b5",
+            "b3c4",
+            "b3c3",
+            "b3d3",
+            "b3d1",
+            "b3a4",
+            "b3b6",
+            "b3b7",
+            "b3b8",
+            "b3d5",
+            "b3a3",
+            "b3f3",
+            "b3g3",
+            "b3h3",
+            "b3b2",
+            "b3b1",
+            "b3c2",
+            "a2a3",
+            "a2a4",
+            "f2f3",
+            "f2f4",
+            "a1b1",
+            "h1g1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to e3, defended, to trade queens.",
+            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames."
+          },
+          "mieux": {
+            "en": "Look for a way to guard e1 while offering to trade queens.",
+            "fr": "Cherche comment garder e1 en proposant l'échange des dames."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "You have less: keep your pieces",
+        "fr": "Tu as moins : garde tes pièces"
+      },
+      "intro": {
+        "en": "You are a pawn down? Keep your queen: as long as it is there, you can fight back. If your opponent offers a trade, say no.",
+        "fr": "Tu as un pion de moins ? Garde ta dame : tant qu'elle est là, tu peux te rattraper. Si l'adversaire propose l'échange, refuse-le."
+      },
+      "exos": [
+        {
+          "fen": "8/p4p1k/1qp3p1/7p/P6P/4Q1P1/5P2/6K1 w - - 0 1",
+          "sol": [
+            "e3e7"
+          ],
+          "consigne": {
+            "en": "You are a pawn down, and the black queen offers a trade. Refuse it, and attack the pawns on a7 and f7 at once.",
+            "fr": "Tu as un pion de moins, et la dame noire propose l'échange. Refuse-le, et attaque les pions a7 et f7 à la fois."
+          },
+          "apres": {
+            "en": "From e7 your queen attacks a7 and f7. In a pawn endgame, your missing pawn would have mattered much more.",
+            "fr": "De e7, ta dame attaque a7 et f7. Dans une finale de pions, ton pion de moins aurait compté bien plus."
+          },
+          "aussi": [],
+          "fautes": [
+            "e3e4",
+            "e3e5",
+            "e3c3",
+            "e3e8",
+            "e3d3",
+            "e3g5",
+            "e3e2",
+            "e3c1",
+            "e3a3",
+            "e3e1",
+            "e3b6",
+            "a4a5",
+            "g1g2",
+            "g1h2",
+            "g1f1",
+            "g1h1",
+            "g3g4",
+            "e3e6",
+            "e3c5",
+            "e3h6",
+            "e3b3",
+            "e3d4",
+            "f2f4",
+            "f2f3"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to e7, to attack a7 and f7.",
+            "fr": "L'idée de la leçon : ta dame en e7, pour attaquer a7 et f7."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen attacks a7 and f7.",
+            "fr": "Cherche la case d'où ta dame attaque a7 et f7."
+          }
+        },
+        {
+          "fen": "6k1/5p2/2p1q1p1/p6p/4Q2P/6P1/1P3PK1/8 w - - 0 1",
+          "sol": [
+            "e4c2"
+          ],
+          "consigne": {
+            "en": "A pawn down again, and the black queen attacks yours. Keep the queens: attack c6, and defend your pawn on b2.",
+            "fr": "Encore un pion de moins, et la dame noire attaque la tienne. Garde les dames : attaque c6, et défends ton pion b2."
+          },
+          "apres": {
+            "en": "From c2 your queen attacks c6 and defends your pawn on b2. You keep your best piece for later.",
+            "fr": "De c2, ta dame attaque c6 et défend ton pion b2. Tu gardes ta meilleure pièce pour la suite."
+          },
+          "aussi": [],
+          "fautes": [
+            "g2f3",
+            "e4d4",
+            "e4d3",
+            "e4f3",
+            "e4e3",
+            "f2f3",
+            "e4g6",
+            "e4c6",
+            "e4e5",
+            "e4d5",
+            "e4c4",
+            "e4e1",
+            "e4f5",
+            "e4b4",
+            "e4g4",
+            "e4e2",
+            "b2b3",
+            "g3g4",
+            "f2f4",
+            "g2f1",
+            "g2h2",
+            "b2b4",
+            "g2g1",
+            "g2h1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to c2, to attack c6 and defend b2.",
+            "fr": "L'idée de la leçon : ta dame en c2, pour attaquer c6 et défendre b2."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen attacks c6 and defends b2.",
+            "fr": "Cherche la case d'où ta dame attaque c6 et défend b2."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Your sleeping piece for their good one",
+        "fr": "Ta pièce endormie contre sa bonne pièce"
+      },
+      "intro": {
+        "en": "Two bishops are worth three points each, but one can sleep while the other works. Trade your sleeping bishop for the working one.",
+        "fr": "Deux fous valent trois points chacun, mais l'un peut dormir et l'autre travailler. Échange ton fou endormi contre le fou qui travaille."
+      },
+      "exos": [
+        {
+          "fen": "4r1k1/p4p2/1pq1p1p1/4b2p/7P/1P2P1P1/P3QP2/R1B3K1 w - - 0 1",
+          "sol": [
+            "c1b2"
+          ],
+          "consigne": {
+            "en": "The black bishop attacks your rook on a1, and your bishop has only three squares. Offer to trade bishops.",
+            "fr": "Le fou noir attaque ta tour a1, et ton fou n'a que trois cases. Propose l'échange des fous."
+          },
+          "apres": {
+            "en": "Your bishop shields the rook and offers the trade. It had only three squares, the black bishop had twelve: the trade helps you.",
+            "fr": "Ton fou cache la tour et propose l'échange. Il n'avait que trois cases, le fou noir en avait douze : l'échange t'aide."
+          },
+          "aussi": [],
+          "fautes": [
+            "e3e4",
+            "b3b4",
+            "a2a4",
+            "a1b1",
+            "c1a3",
+            "e2d3",
+            "g1h2",
+            "c1d2",
+            "e2e1",
+            "e2f1",
+            "a2a3",
+            "g3g4",
+            "e2a6",
+            "e2d1",
+            "e2d2",
+            "f2f3",
+            "e2b2",
+            "f2f4",
+            "e2c4",
+            "e2h5",
+            "e2b5",
+            "e2f3",
+            "e2g4",
+            "e2c2",
+            "g1f1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your bishop to b2, to trade bishops.",
+            "fr": "L'idée de la leçon : ton fou en b2, pour échanger les fous."
+          },
+          "mieux": {
+            "en": "Look for a way to shield your rook while offering to trade bishops.",
+            "fr": "Cherche comment cacher ta tour en proposant l'échange des fous."
+          }
+        },
+        {
+          "fen": "3r2k1/p4p2/1p1qp1p1/7p/4b2P/1P2P1P1/P3QP2/3BR1K1 w - - 0 1",
+          "sol": [
+            "d1c2"
+          ],
+          "consigne": {
+            "en": "Your bishop has only one square, the black bishop has eleven. Offer the trade.",
+            "fr": "Ton fou n'a qu'une case, le fou noir en a onze. Propose l'échange."
+          },
+          "apres": {
+            "en": "If Black takes on c2, your queen takes back: your sleeping bishop is gone, along with their active one.",
+            "fr": "Si les Noirs prennent en c2, ta dame reprend : ton fou endormi a disparu avec leur fou actif."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "e2f1",
+            "b3b4",
+            "a2a4",
+            "g3g4",
+            "g1h2",
+            "f2f4",
+            "e1f1",
+            "e2c4",
+            "g1f1",
+            "e2f3",
+            "e2b5",
+            "e2c2",
+            "e2h5",
+            "e2a6",
+            "e2g4",
+            "f2f3",
+            "e2d3",
+            "e2d2",
+            "e2b2"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your bishop to c2, to trade bishops.",
+            "fr": "L'idée de la leçon : ton fou en c2, pour échanger les fous."
+          },
+          "mieux": {
+            "en": "Look for a way to offer to trade bishops.",
+            "fr": "Cherche comment proposer l'échange des fous."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Trade the piece attacking your king",
+        "fr": "Échanger la pièce qui attaque ton roi"
+      },
+      "intro": {
+        "en": "An attack often needs the queen. If it aims at your king with another piece, offer to trade queens, on a defended square.",
+        "fr": "Une attaque a souvent besoin de la dame. Si elle vise ton roi avec une autre pièce, propose l'échange des dames, sur une case défendue."
+      },
+      "exos": [
+        {
+          "fen": "4r1k1/1p3pp1/2b1p2p/6q1/Q7/P3P2P/3N1PP1/5RK1 w - - 0 1",
+          "sol": [
+            "a4g4"
+          ],
+          "consigne": {
+            "en": "The black queen and bishop threaten mate on g2. Parry it by offering to trade queens.",
+            "fr": "La dame et le fou noirs menacent mat en g2. Pare en proposant l'échange des dames."
+          },
+          "apres": {
+            "en": "Your queen guards g2, and your pawn on h3 defends it. If Black trades, there is no more mate on g2.",
+            "fr": "Ta dame garde g2, et ton pion h3 la défend. Si les Noirs échangent, il n'y a plus de mat en g2."
+          },
+          "aussi": [],
+          "fautes": [
+            "a4c6",
+            "d2e4",
+            "d2f3",
+            "a4e4",
+            "e3e4",
+            "g2g4",
+            "g2g3",
+            "f2f3",
+            "a4a5",
+            "a4a6",
+            "a4a7",
+            "a4a8",
+            "a4b5",
+            "a4b4",
+            "a4c4",
+            "a4d4",
+            "a4f4",
+            "a4h4",
+            "a4b3",
+            "a4c2",
+            "a4d1",
+            "h3h4",
+            "d2c4",
+            "d2b3",
+            "d2b1",
+            "f2f4",
+            "f1e1",
+            "f1d1",
+            "f1c1",
+            "f1b1",
+            "f1a1",
+            "g1h2",
+            "g1h1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to g4, defended, to trade queens.",
+            "fr": "L'idée de la leçon : ta dame en g4, défendue, pour échanger les dames."
+          },
+          "mieux": {
+            "en": "Look for a defended square where you can offer to trade queens.",
+            "fr": "Cherche une case défendue où proposer l'échange des dames."
+          }
+        },
+        {
+          "fen": "6k1/1p3pp1/4p2p/8/3P2b1/P1B2qP1/5P1P/4Q1K1 w - - 0 1",
+          "sol": [
+            "e1e3"
+          ],
+          "consigne": {
+            "en": "The black bishop wants to come to h3, and then the black queen would mate on g2. Stop the attack by offering to trade queens.",
+            "fr": "Le fou noir veut venir en h3, puis la dame noire ferait mat en g2. Arrête l'attaque en proposant l'échange des dames."
+          },
+          "apres": {
+            "en": "Your pawn on f2 defends your queen. If Black trades, there is no more mate on g2.",
+            "fr": "Ton pion f2 défend ta dame. Si les Noirs échangent, il n'y a plus de mat en g2."
+          },
+          "aussi": [],
+          "fautes": [
+            "e1e5",
+            "e1f1",
+            "c3b4",
+            "c3a5",
+            "c3d2",
+            "c3b2",
+            "d4d5",
+            "a3a4",
+            "h2h4",
+            "e1e6",
+            "c3a1",
+            "e1c1",
+            "e1b1",
+            "h2h3",
+            "e1a1",
+            "e1d1",
+            "e1e2",
+            "e1e4",
+            "e1d2",
+            "g1f1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to e3, defended, to trade queens.",
+            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames."
+          },
+          "mieux": {
+            "en": "Look for a defended square where you can offer to trade queens.",
+            "fr": "Cherche une case défendue où proposer l'échange des dames."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Towards a won endgame",
+        "fr": "Vers la finale gagnée"
+      },
+      "intro": {
+        "en": "Before trading, look at what will be left. If you have an extra pawn, far from the other king, trade the last big piece: the pawn endgame is often won.",
+        "fr": "Avant d'échanger, regarde ce qu'il restera. Si tu as un pion de plus, loin de l'autre roi, échange la dernière grosse pièce : la finale de pions est souvent gagnée."
+      },
+      "exos": [
+        {
+          "fen": "8/4k1p1/5p2/4r2p/1P4P1/2R4P/5PK1/8 w - - 0 1",
+          "sol": [
+            "c3e3"
+          ],
+          "consigne": {
+            "en": "You have an extra pawn, and no black pawn can stop your pawn on b4. Offer to trade rooks.",
+            "fr": "Tu as un pion de plus, et aucun pion noir ne peut arrêter ton pion b4. Propose l'échange des tours."
+          },
+          "apres": {
+            "en": "Your pawn on f2 defends your rook. Without the rooks, the black king will have to run after your pawn on b4, and your king will be free on the other side.",
+            "fr": "Ton pion f2 défend ta tour. Sans les tours, le roi noir devra courir après ton pion b4, et ton roi sera libre de l'autre côté."
+          },
+          "aussi": [],
+          "fautes": [
+            "f2f4",
+            "g2h1",
+            "c3c5",
+            "b4b5",
+            "g4g5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your rook to e3, defended, to trade rooks.",
+            "fr": "L'idée de la leçon : ta tour en e3, défendue, pour échanger les tours."
+          },
+          "mieux": {
+            "en": "Look for a defended square where you can offer to trade rooks.",
+            "fr": "Cherche une case défendue où proposer l'échange des tours."
+          }
+        },
+        {
+          "fen": "6k1/6p1/4qp1p/1P6/5P2/1P4P1/2Q3K1/8 w - - 0 1",
+          "sol": [
+            "c2c4"
+          ],
+          "consigne": {
+            "en": "You have an extra pawn. Find the move that forces the queen trade: the black queen stands in front of its king.",
+            "fr": "Tu as un pion de plus. Trouve le coup qui force l'échange des dames : la dame noire est devant son roi."
+          },
+          "apres": {
+            "en": "Your queen pins the black queen to its king, and your pawn on b3 defends it. After the trade, no black pawn can stop your pawn on b5.",
+            "fr": "Ta dame cloue la dame noire sur son roi, et ton pion b3 la défend. Après l'échange, aucun pion noir ne peut arrêter ton pion b5."
+          },
+          "aussi": [],
+          "fautes": [
+            "c2c3",
+            "c2c1",
+            "g2g1",
+            "b5b6",
+            "f4f5",
+            "b3b4",
+            "c2c5",
+            "c2c6",
+            "c2c7",
+            "c2g6",
+            "c2b2",
+            "c2a2",
+            "c2f2",
+            "c2b1",
+            "g2h1",
+            "g3g4",
+            "c2h7",
+            "c2f5",
+            "c2e2",
+            "c2e4",
+            "c2c8"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: your queen to c4, to pin the black queen and force the trade.",
+            "fr": "L'idée de la leçon : ta dame en c4, pour clouer la dame noire et forcer l'échange."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen pins the black queen to its king.",
+            "fr": "Cherche la case d'où ta dame cloue la dame noire sur son roi."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pp1ppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: level 3, one pawn down",
+      "fr": "Le boss : niveau 3, un pion de moins"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, and starts one pawn down. If you win a piece, offer trades; if you lose one, avoid them. No clock, and you can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, et commence avec un pion de moins. Si tu gagnes une pièce, propose des échanges ; si tu en perds une, évite-les. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know when to trade.",
+      "fr": "Boss battu. Tu sais quand échanger."
+    }
+  }
+}

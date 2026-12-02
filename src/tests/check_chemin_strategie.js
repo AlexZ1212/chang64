@@ -29,15 +29,20 @@ const fini = n => {
 const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.setItem(k, JSON.stringify(o[k])); } });
 
 (async () => {
-  let w = await ouvrir("fr", avec(fini(CH.indexOf(IDS[0]))));
-  let $ = id => w.document.getElementById(id), ev = s => w.eval(s);
+  let w, $, ev;
+  const ouvrirA = async id => {
+    if (w) w.close();
+    w = await ouvrir("fr", avec(fini(CH.indexOf(id))));
+    $ = x => w.document.getElementById(x); ev = s => w.eval(s);
+    ev("window.__sons=0;SON.erreur=function(){window.__sons++;};");
+  };
   const AUSSI = "Bon coup aussi, presque aussi fort.";
-  ev("window.__sons=0;SON.erreur=function(){window.__sons++;};");
   const jouer = async u => { w.__u = u; ev("(function(){const ex=leconEtapes()[lecon.e].exos[lecon.x];const m=legalCache.find(x=>game.uci(x)===window.__u);if(m)debutEssai(m,ex);})()"); await pause(20); };
   let nAussi = 0, nMieux = 0, nFautes = 0;
   for (const id of IDS) {
     const c = require("../chemin/" + id + ".json");
     console.log("--- Chapitre « " + c.titre.fr + " » ---");
+    await ouvrirA(id);
     ev("cheminOuvrirChapitre(" + CH.indexOf(id) + ",'apprendre')");
     for (let i = 0; i < 60 && ev("leconCh") !== id; i++) await pause(50);
     await pause(200);

@@ -8,7 +8,7 @@
    bon » a 0,3 pion du meilleur (profondeur 18). Aucun coup ne doit changer de
    camp d'une profondeur a l'autre : les acceptes restent a moins de 0,45 pion
    aux deux, les refuses a plus de 0,45 aux deux. Une « faute » perd au moins
-   1,5 pion a la profondeur 18 (1,2 a la profondeur 14). Les coups qui perdent
+   1,6 pion a la profondeur 18 (1,4 a la profondeur 14), donc 1,5 avec une marge. Les coups qui perdent
    plus de 3 pions a la profondeur 14 ne sont pas rejoues a la 18. */
 const path = require("path"), fs = require("fs");
 require("os").setPriority(19);
@@ -33,7 +33,7 @@ async function relever(sf, fen, sol) {
       if (x.d18 > 30) R.ennuis.push(x.uci + " est entre les deux (" + x.d18 + ")");
       if (!sol.includes(x.uci)) R.aussi.push(x.uci);
       if (prises.has(x.uci)) R.ennuis.push(x.uci + " est une prise");
-    } else if (x.d18 >= 150 && x.d14 >= 120 && (x.p18 <= -100 || x.p18 <= refuse - 100)) R.fautes.push(x.uci);
+    } else if (x.d18 >= 160 && x.d14 >= 140 && (x.p18 <= -100 || x.p18 <= refuse - 100)) R.fautes.push(x.uci);
     if (x.p18 === t18 && !sol.includes(x.uci)) R.ennuis.push("le meilleur coup " + x.uci + " n'est pas l'idee");
   }
   for (const u of sol) if (!L.some(x => x.uci === u && x.d18 <= LIM)) R.ennuis.push("l'idee " + u + " n'est pas parmi les bons coups");

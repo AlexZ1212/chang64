@@ -1808,6 +1808,7 @@ module.exports = {
 "{n} life left":"Queda {n} vida",
 "{n} lives left":"Quedan {n} vidas",
 "solved":{"one":"resuelto","other":"resueltos"},
+"White to play":"Juegan las blancas","Black to play":"Juegan las negras",
 "Missed, on to the next one.":"Fallaste, al siguiente.",
 "puzzle solved":"ejercicio resuelto",
 "puzzles solved":{"one":"ejercicio resuelto","other":"ejercicios resueltos"},

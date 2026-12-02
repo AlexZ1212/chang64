@@ -1808,6 +1808,7 @@ module.exports = {
 "{n} life left":"Осталась {n} жизнь",
 "{n} lives left":{"one":"Осталась {n} жизнь","few":"Осталось {n} жизни","many":"Осталось {n} жизней","other":"Осталось {n} жизни"},
 "solved":{"one":"решена","few":"решены","many":"решено","other":"решено"},
+"White to play":"Ход белых","Black to play":"Ход чёрных",
 "Missed, on to the next one.":"Мимо, идём дальше.",
 "puzzle solved":"задача решена",
 "puzzles solved":{"one":"задача решена","few":"задачи решены","many":"задач решено","other":"задачи решены"},

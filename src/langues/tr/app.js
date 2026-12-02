@@ -1806,6 +1806,7 @@ module.exports = {
 "{n} life left":"{n} can kaldı",
 "{n} lives left":"{n} can kaldı",
 "solved":"çözüldü",
+"White to play":"Beyaz oynar","Black to play":"Siyah oynar",
 "Missed, on to the next one.":"Olmadı, sıradaki.",
 "puzzle solved":"bulmaca çözüldü",
 "puzzles solved":"bulmaca çözüldü",

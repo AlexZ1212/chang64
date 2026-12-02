@@ -1806,6 +1806,7 @@ module.exports = {
 "{n} life left":"Sisa {n} nyawa",
 "{n} lives left":"Sisa {n} nyawa",
 "solved":"terpecahkan",
+"White to play":"Putih jalan","Black to play":"Hitam jalan",
 "Missed, on to the next one.":"Meleset, lanjut.",
 "puzzle solved":"teka-teki terpecahkan",
 "puzzles solved":"teka-teki terpecahkan",

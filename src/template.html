@@ -3632,7 +3632,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <span class="rushitem rush-vies"><span id="rushStrikes" role="img"></span></span>
         <i id="rushFil" aria-hidden="true"></i>
       </div>
-      <span class="visually-hidden" id="rushAnnonce" role="status"></span>
       <div class="coordhud hide" id="coordHud">
         <div class="chud-target">
           <span class="chud-label" id="chudLabel">Find</span>
@@ -3675,15 +3674,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <div class="result-card">
             <b id="readyTitle">Ready?</b><button type="button" class="info-tip hide" id="tipResumeBtn" aria-expanded="false" aria-controls="tipResume" aria-label="More info">i</button>
             <span id="readySub"></span>
-            <!-- Chang Sprint (2026-12-02, sprint.js) : picto et tuiles a la place de la phrase. -->
-            <div class="ready-sprint hide" id="readySprint">
-              <div class="picto" id="readySprintPicto" aria-hidden="true"></div>
-              <ul class="ready-tuiles">
-                <li><strong>3</strong><em>Minutes</em></li>
-                <li><strong>3</strong><em>Lives</em></li>
-                <li><strong id="readyRecord">0</strong><em>Best</em></li>
-              </ul>
-            </div>
             <p class="info-tip-pop hide" id="tipResume">You can leave, your game will wait: it saves itself in this browser, ready to pick up again.</p>
             <!-- Choix de couleur, optionnel : masque par defaut (showReadyFor,
                  ui2.js), revele uniquement pour Coordonnees, seule epreuve ou
@@ -3703,7 +3693,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <div class="result hide" id="resultBanner" role="status" aria-live="polite">
           <div class="result-card">
             <b id="resultTitle"></b>
-            <p class="result-score hide" id="resultScore"></p>
             <span id="resultSub"></span>
             <!-- Revanche d'une partie en direct (2026-12-01) : demandee, en attente, ou adversaire parti. -->
             <p class="result-revanche hide" id="resultRevanche"></p>
@@ -3713,7 +3702,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <div class="result-actions">
               <button class="btn primary" id="resultNew">New game</button>
               <button class="btn" id="resultAnalyse">Review</button>
-              <button class="btn hide" id="resultErreurs" type="button">Review my mistakes</button>
             </div>
             <button class="linkbtn" id="resultClose">Dismiss</button>
           </div>
@@ -4120,8 +4108,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <p class="info-tip-pop hide" id="tipStrength"></p>
           <p class="quest hors-sprint review-hide" id="exQuest">Loading…</p>
           <div class="status" id="exStatus">Find the winning move.</div>
-          <!-- Les exercices deja faits pendant le Sprint (2026-12-02, sprint.js). -->
-          <div class="rush-suite" id="rushSuite" aria-hidden="true"></div>
           <p class="nextlock hide hors-sprint" id="nextLock">Play a move, or use Hint, to unlock the next puzzle.</p>
           <p class="explain hors-sprint" id="exExplain"></p>
           <p class="explain hors-sprint" id="exPedagogy"></p>
@@ -4394,8 +4380,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
              bloc a part entiere, au meme traitement visuel que Coordonnees
              et juste au-dessus, plutot que fondu dans la meme bordure que
              le contenu de l'exercice. -->
-        <!-- Sur grand ecran, le bandeau du Sprint vient ici (sprint.js). -->
-        <div id="sprintCol"></div>
         <div id="rushSlot"></div>
         <div class="panel" id="rushLauncher">
           <!-- Description retiree (2026-09-03) : deja dite sur la carte du

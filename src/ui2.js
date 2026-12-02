@@ -2841,6 +2841,7 @@ function rushNext(){
      Le statut sert donc a ce qu'il fait le reste du temps, indiquer quoi
      chercher. */
   $("exStatus").textContent=t("Find the winning move.");
+  sprintCouleur();
 }
 function rushEnd(why){
   if(!rush)return;

@@ -831,7 +831,11 @@ if (typeof handleDebutClick === "function") {
 }
 
 /* ---------- L'onglet ---------- */
-function apRendre() {
+/* L'onglet dessine (2026-12-02) : passe par le point « apprendre:rendu »
+   (aiguillage.js), ou chemin_sections.js pose les titres des sections apres
+   le coeur. */
+function apRendre(){return aiguiller("apprendre:rendu",this,arguments,apRendreSocle);}
+function apRendreSocle() {
   const pane = $("pane-apprendre"); if (!pane) return;
   /* Carte du test : tant qu'il n'a ete ni fait ni ecarte. */
   $("apTest").classList.toggle("hide", !!chemin.p);

@@ -67,9 +67,7 @@ function sectionsPoser() {
     liste.insertBefore(carte, li.nextSibling);
   });
 }
-if (typeof apRendre === "function") {
-  const av = apRendre;
-  apRendre = function () { const r = av.apply(this, arguments); try { sectionsPoser(); } catch (e) {} return r; };
-}
+/* Apres le dessin de l'onglet (point « apprendre:rendu », aiguillage.js). */
+abonner("apprendre:rendu", "chemin_sections", { apres() { try { sectionsPoser(); } catch (e) {} } });
 /* Quitter l'onglet replie a nouveau les sections finies : apprendre.js,
    abonne « apprendre » du point « ecran », vide cheminDeplies. */

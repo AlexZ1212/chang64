@@ -1776,5 +1776,16 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Напомнить в {time}, когда откроется вход",
 "On Saturday":"В субботу",
 "On Sunday":"В воскресенье",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Уведомление на этом устройстве, никогда с 22:00 до 8:00. Его можно отключить в любой момент."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Уведомление на этом устройстве, никогда с 22:00 до 8:00. Его можно отключить в любой момент.",
+/* Erreurs a revoir plus lisibles (chantier 20, 01/12) */
+"The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Нерешённые задачи возвращаются сюда. Реши одну пять раз с перерывом в несколько дней, и ты будешь знать её наизусть.",
+"to review today":"повторить сегодня",
+"will come back later":{"one":"вернётся позже","few":"вернутся позже","many":"вернутся позже","other":"вернутся позже"},
+"known by heart":{"one":"выучена наизусть","few":"выучены наизусть","many":"выучено наизусть","other":"выучено наизусть"},
+"Review it":"Повторить",
+"Review all {n}":"Повторить все ({n})",
+"The coach's word":"Слово тренера",
+"What comes back most often: {pattern}, {n} of your {total} mistakes.":"Чаще всего возвращается: {pattern}, {n} из {total} твоих ошибок.",
+"Look at the lesson before redoing them.":"Посмотри урок, прежде чем решать их снова.",
+"Next medal: {n} of {total}":"Следующая медаль: {n} из {total}"
 };

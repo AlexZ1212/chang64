@@ -235,7 +235,7 @@ function cpFusionProg(l,d,b,distantRecent){
   if(l.bx||d.bx){
     const xl=cpObjet(l.bx),xd=cpObjet(d.bx),xb=cpObjet(b.bx),cl=cpObjet(xl.c),cd=cpObjet(xd.c),cb=cpObjet(xb.c);
     const cR=distantRecent?cd:cl,cA=distantRecent?cl:cd,c=Object.assign({},cA,cR);
-    for(const k of ["vic","defisFaits","semParfaites"])if(typeof cl[k]==="number"||typeof cd[k]==="number")c[k]=cpPlus(cl[k],cd[k],cb[k],avecBase);
+    for(const k of ["vic","defisFaits","semParfaites","errSues"])if(typeof cl[k]==="number"||typeof cd[k]==="number")c[k]=cpPlus(cl[k],cd[k],cb[k],avecBase);
     if(typeof cl.defaite==="number"||typeof cd.defaite==="number")c.defaite=Math.max(cpNombre(cl.defaite),cpNombre(cd.defaite));
     if(cl.perduNiv||cd.perduNiv)c.perduNiv=Object.assign({},cpObjet(cl.perduNiv),cpObjet(cd.perduNiv));
     for(const k of ["langues","ouvFam"])if(cl[k]||cd[k])c[k]=cpUnion(cl[k],cd[k]);

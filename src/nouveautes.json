@@ -45,6 +45,49 @@
  {
   "d": "2026-12-01",
   "en": [
+   "Mistakes to review, clearer",
+   "The Mistakes to review screen now says what it is for. Three circles count what to review today, what will come back later and what you know by heart. The coach tells you which pattern comes back most. Three new medals reward the missed puzzles you end up knowing by heart."
+  ],
+  "fr": [
+   "Erreurs à revoir, plus claires",
+   "L’écran Erreurs à revoir dit maintenant à quoi il sert. Trois pastilles comptent ce qui est à revoir aujourd’hui, ce qui reviendra plus tard et ce que tu sais par cœur. Le coach te dit quel motif revient le plus. Trois nouvelles médailles récompensent les exercices ratés que tu finis par savoir par cœur."
+  ],
+  "es": [
+   "Errores para repasar, más claros",
+   "La pantalla Errores para repasar ahora dice para qué sirve. Tres círculos cuentan lo que hay que repasar hoy, lo que volverá más tarde y lo que te sabes de memoria. El entrenador te dice qué motivo vuelve más. Tres medallas nuevas premian los ejercicios fallados que acabas sabiendo de memoria."
+  ],
+  "pt": [
+   "Erros para revisar, mais claros",
+   "A tela Erros para revisar agora diz para que serve. Três círculos contam o que revisar hoje, o que vai voltar mais tarde e o que você sabe de cor. O treinador diz qual tema volta mais. Três novas medalhas premiam os exercícios errados que você acaba sabendo de cor."
+  ],
+  "de": [
+   "Fehler zum Wiederholen, übersichtlicher",
+   "Die Ansicht Fehler zum Wiederholen sagt jetzt, wozu sie dient. Drei Kreise zählen, was heute zu wiederholen ist, was später wiederkommt und was du auswendig kannst. Der Trainer sagt dir, welches Motiv am häufigsten zurückkommt. Drei neue Medaillen belohnen verpatzte Aufgaben, die du am Ende auswendig kannst."
+  ],
+  "ru": [
+   "Ошибки для повторения: понятнее",
+   "Экран «Ошибки для повторения» теперь объясняет, зачем он нужен. Три круга показывают, что повторить сегодня, что вернётся позже и что ты уже знаешь наизусть. Тренер подсказывает, какой мотив возвращается чаще всего. Три новые медали награждают за нерешённые задачи, которые ты теперь знаешь наизусть."
+  ],
+  "it": [
+   "Errori da ripassare, più chiari",
+   "La schermata Errori da ripassare ora dice a cosa serve. Tre cerchi contano cosa ripassare oggi, cosa tornerà più tardi e cosa sai a memoria. L’allenatore ti dice quale tema torna più spesso. Tre nuove medaglie premiano gli esercizi sbagliati che finisci per sapere a memoria."
+  ],
+  "tr": [
+   "Tekrar edilecek hatalar, daha anlaşılır",
+   "Tekrar edilecek hatalar ekranı artık ne işe yaradığını söylüyor. Üç daire bugün tekrar edilecekleri, daha sonra gelecekleri ve ezbere bildiklerini sayıyor. Antrenör en çok hangi motifin geri geldiğini söylüyor. Üç yeni madalya, sonunda ezbere bildiğin yanlış bulmacaları ödüllendiriyor."
+  ],
+  "pl": [
+   "Błędy do powtórki, czytelniej",
+   "Ekran Błędy do powtórki mówi teraz, do czego służy. Trzy kółka liczą, co powtórzyć dziś, co wróci później i co znasz już na pamięć. Trener mówi, który motyw wraca najczęściej. Trzy nowe medale nagradzają błędne zadania, które w końcu znasz na pamięć."
+  ],
+  "id": [
+   "Kesalahan untuk diulang, lebih jelas",
+   "Layar Kesalahan untuk diulang sekarang menjelaskan gunanya. Tiga lingkaran menghitung yang perlu diulang hari ini, yang akan kembali nanti, dan yang sudah kamu hafal. Pelatih memberi tahu motif mana yang paling sering kembali. Tiga medali baru menghargai teka-teki yang salah yang akhirnya kamu hafal."
+  ]
+ },
+ {
+  "d": "2026-12-01",
+  "en": [
    "Streak freezes in the calendar",
    "A day saved by a freeze now shows in blue in the daily puzzle calendar, with a small snowflake. A missed day that a freeze is about to save has a dotted blue outline until you solve today’s puzzle. In Menu, Daily goal, four short lines explain how freezes work: you have nothing to do, they turn on by themselves."
   ],

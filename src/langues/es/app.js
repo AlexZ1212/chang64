@@ -1776,5 +1776,16 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Avisarme a las {time}, cuando se abre la entrada",
 "On Saturday":"El sábado",
 "On Sunday":"El domingo",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Una notificación en este dispositivo, nunca entre las 22 h y las 8 h. Puedes quitarla cuando quieras."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Una notificación en este dispositivo, nunca entre las 22 h y las 8 h. Puedes quitarla cuando quieras.",
+/* Erreurs a revoir plus lisibles (chantier 20, 01/12) */
+"The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Los ejercicios que fallaste vuelven aquí. Resuelve uno cinco veces, con unos días de separación, y te lo sabrás de memoria.",
+"to review today":"para repasar hoy",
+"will come back later":{"one":"volverá más tarde","other":"volverán más tarde"},
+"known by heart":{"one":"sabido de memoria","other":"sabidos de memoria"},
+"Review it":"Repasarlo",
+"Review all {n}":"Repasar los {n}",
+"The coach's word":"Lo que dice el entrenador",
+"What comes back most often: {pattern}, {n} of your {total} mistakes.":"Lo que más vuelve: {pattern}, {n} de tus {total} errores.",
+"Look at the lesson before redoing them.":"Mira la lección antes de volver a hacerlos.",
+"Next medal: {n} of {total}":"Próxima medalla: {n} de {total}"
 };

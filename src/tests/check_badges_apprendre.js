@@ -149,7 +149,7 @@ async function passerTest(w, reponses) {
     /* Les 4 badges des tournois du week-end (30/11) sont caches comme ceux des
        ligues tant qu'aucun tournoi n'a ete annonce (bxVisible). */
     const visibles = CATALOGUE.filter(b => b[1] !== "ligues" && b[1] !== "tournois").length;
-    T("le total visible : tout le catalogue moins les 4 badges de ligue et les 4 des tournois", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 287, ev("BADGES.filter(bxVisible).length") + " / " + visibles);   /* 287 depuis le badge Tout doux (28/11) */
+    T("le total visible : tout le catalogue moins les 4 badges de ligue et les 4 des tournois", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 290, ev("BADGES.filter(bxVisible).length") + " / " + visibles);   /* 290 depuis les 3 medailles des erreurs a revoir (01/12) ; 287 depuis le badge Tout doux (28/11) */
     ev("menuOuvrir();menuVue('stats')"); await pause(400);
     const tuiles = [...w.document.querySelectorAll("#menuStats .menu-tuile")].map(x => net(x.textContent));
     T("Statistiques : la tuile Badges dit 0/" + visibles, tuiles.some(x => x.replace(/\s/g, "").includes("0/" + visibles)), tuiles.filter(x => /Badges/.test(x)).join(" | "));

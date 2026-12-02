@@ -2694,35 +2694,28 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 
 /* Objectif du jour (2026-11-15) : anneau laiton qui se remplit ; une fois
    atteint, il se ferme en jade avec une coche et une impulsion. */
-/* Erreurs a revoir (2026-11-18) : un chiffre, ce qu'il compte, les motifs
-   en cause et un bouton, a la place de la rangee de croix rouges. Meme
-   cadre que l'objectif du jour, juste au-dessus dans la colonne. */
-.erreurs-carte{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}
-.erreurs-n{flex:none;min-width:38px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;line-height:1;color:var(--brass)}
-.erreurs-texte{flex:1;min-width:0}
-.erreurs-texte b{display:block;font-size:15px;font-weight:600;line-height:1.3}
-/* 2026-11-24 (choix d'Alexandre : « A. Compteur + pastilles ») : les motifs
-   en pastilles rondes sur une ligne qui defile, une barre de maitrise en cinq
-   cases, et ce qui reviendra plus tard. */
-.erreurs-carte .btn{flex:none;width:auto;padding:10px 14px;font-size:14px}
-.erreurs-defile{margin:2px 0 0}
-/* 27/11 (capture d'Alexandre) : cette rangee n'a pas de cadre, contrairement
-   aux cadences. Le degrade, decale de 1 px et arrondi pour tenir dans un
-   cadre, laissait voir un bout de lettre au bord et le trait des pastilles
-   dessus et dessous. Ici il couvre tout, du bord jusqu'au milieu. */
-.erreurs-defile::before,.erreurs-defile::after{top:0;bottom:0;width:44px;border-radius:0}
-.erreurs-defile::before{left:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E"),linear-gradient(to right,var(--ink) 70%,transparent)}
-.erreurs-defile::after{right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E"),linear-gradient(to left,var(--ink) 70%,transparent)}
-.erreurs-pastilles{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:1px 0}
-.erreurs-pastilles::-webkit-scrollbar{display:none}
-.erreurs-pastille{flex:none;padding:5px 11px;border-radius:999px;background-color:var(--raise);border:1px solid var(--rule);font-size:13px;line-height:1.3;color:var(--chalk);white-space:nowrap}
-.erreurs-maitrise{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;line-height:1.4;color:var(--sage)}
-.erreurs-maitrise-nom{flex:none}
-.erreurs-barre{flex:none;display:inline-flex;gap:3px}
-.erreurs-barre i{display:block;width:14px;height:var(--jauge);border-radius:2px;background-color:var(--rule)}
-.erreurs-barre i.pleine{background-color:var(--brass)}
-.erreurs-presque{flex:none;white-space:nowrap}
-.erreurs-plus-tard{flex-basis:100%;margin:0;font-size:13px;line-height:1.4;color:var(--sage)}
+/* Erreurs a revoir, refait le 2026-12-01 (chantier 20, choix d'Alexandre) :
+   tout centre dans un bloc ; une phrase, trois pastilles rondes, le bouton,
+   le mot du coach, les medailles. Rien de transparent : bords en --survol. */
+.erreurs-carte{display:block;text-align:center;margin:0 0 12px;padding:16px 14px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}
+.erreurs-phrase{margin:0 auto 14px;max-width:34ch;font-size:14px;line-height:1.45;color:var(--chalk)}
+.erreurs-ronds{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
+.erreurs-rond{flex:0 1 92px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.erreurs-rond-n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;line-height:1;background-color:var(--raise);color:var(--chalk);border:2px solid var(--survol)}
+.erreurs-rond.maintenant .erreurs-rond-n{background-color:var(--brass);color:var(--on-brass);border-color:var(--brass)}
+.erreurs-rond.sues .erreurs-rond-n{color:var(--brass)}
+.erreurs-rond-nom{font-size:12.5px;line-height:1.25;color:var(--sage);overflow-wrap:break-word;max-width:100%}
+.erreurs-carte .btn{display:block;width:100%;max-width:280px;margin:0 auto 16px;padding:11px 14px;font-size:14px}
+.erreurs-coach{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0 0 14px;padding:12px;border-radius:12px;background-color:var(--raise);border:1px solid var(--survol)}
+.erreurs-coach-signe{flex:none;width:30px;height:auto;margin-top:2px;color:var(--brass)}
+.erreurs-coach-texte{flex:1;min-width:0}
+.erreurs-coach-texte b{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
+.erreurs-coach-texte p{margin:0;font-size:14px;line-height:1.45;color:var(--chalk);overflow-wrap:break-word}
+.erreurs-coach-texte .lecons-phrase{margin-top:6px}
+.erreurs-medailles{display:flex;justify-content:center;gap:14px;margin:4px 0 6px}
+.erreurs-medaille{display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;font-size:11.5px;color:var(--sage)}
+.erreurs-medaille svg{width:46px;height:46px}
+.erreurs-prochaine{margin:6px 0 0;font-size:13px;color:var(--sage)}
 /* Signaler un exercice (2026-11-24) : un lien discret sous l'explication, une
    fois l'exercice fini ; un petit choix de raisons, puis un merci. */
 .signaler{margin:6px 0 2px;text-align:center}
@@ -2739,7 +2732,6 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 .signaler-boutons{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .signaler-boutons .btn{flex:0 1 auto;width:auto}
 .signaler-merci{margin:6px 0 0;font-size:13px;color:var(--sage);text-align:center}
-.erreurs-note{margin:8px 0 12px}
 .objectif{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}
 .obj-anneau{flex:none;width:40px;height:40px;transform:rotate(-90deg)}
 .obj-fond{fill:none;stroke:var(--raise);stroke-width:4}
@@ -4254,7 +4246,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <div class="eyebrow">Mistakes to review<button type="button" class="info-tip" aria-expanded="false" aria-controls="tipMistakes" aria-label="More info">i</button></div>
             <p class="info-tip-pop hide" id="tipMistakes">Puzzles you've gotten wrong, from any mode. Each success spaces it out further before it comes back. Solve it enough times and it drops off this list for good.</p>
             <div class="erreurs-carte" id="mistakeGrid" role="group"></div>
-            <p class="note erreurs-note">Solve them: they will come back later, further and further apart.</p>
           </div>
           <!-- Le filtre par motif vivait ici (menu deroulant, 2026-09-03).
                Retire le 2026-09-07 et remplace par la carte "Par motif" du

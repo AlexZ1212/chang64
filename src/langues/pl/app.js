@@ -1774,5 +1774,16 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Przypomnij mi o {time}, gdy otworzą się zapisy",
 "On Saturday":"W sobotę",
 "On Sunday":"W niedzielę",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Powiadomienie na tym urządzeniu, nigdy między 22:00 a 8:00. Możesz je wyłączyć w każdej chwili."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Powiadomienie na tym urządzeniu, nigdy między 22:00 a 8:00. Możesz je wyłączyć w każdej chwili.",
+/* Erreurs a revoir plus lisibles (chantier 20, 01/12) */
+"The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Zadania z błędami wracają tutaj. Rozwiąż jedno pięć razy, w odstępach kilku dni, a będziesz je znać na pamięć.",
+"to review today":"do powtórki dziś",
+"will come back later":{"one":"wróci później","few":"wrócą później","many":"wróci później","other":"wróci później"},
+"known by heart":{"one":"opanowane na pamięć","few":"opanowane na pamięć","many":"opanowanych na pamięć","other":"opanowanego na pamięć"},
+"Review it":"Powtórz",
+"Review all {n}":"Powtórz wszystkie ({n})",
+"The coach's word":"Słowo trenera",
+"What comes back most often: {pattern}, {n} of your {total} mistakes.":"Najczęściej wraca: {pattern}, {n} z {total} twoich błędów.",
+"Look at the lesson before redoing them.":"Zajrzyj do lekcji, zanim rozwiążesz je ponownie.",
+"Next medal: {n} of {total}":"Następny medal: {n} z {total}"
 };

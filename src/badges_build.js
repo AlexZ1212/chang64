@@ -30,7 +30,7 @@ const COMPTE_PAGES = Object.fromEntries(CODES.map(c => [c, "/" + PAR_CODE[c].dir
    reste, les curiosites, et le Makruk, accessoire, en dernier. Dans une
    famille, l'ordre du catalogue. Une famille absente de la liste ferait
    echouer le build. */
-const ORDRE_FAMILLES = ["apprendre", "debut", "resolus", "serie", "ordinateur", "classement", "themes", "du_jour",
+const ORDRE_FAMILLES = ["apprendre", "debut", "resolus", "serie", "ordinateur", "classement", "themes", "erreurs", "du_jour",
   "finales", "ouvertures", "lecons", "ami", "membres", "parties_membres", "tournois", "ligues", "defis", "sprint", "coordonnees",
   "jours", "semaine", "saisons", "jours_speciaux", "exploits", "makruk"];
 function listeOrdonnee() {

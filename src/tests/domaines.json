@@ -81,7 +81,7 @@
         "check_finales_jouables", "check_hasard_exercices", "check_index_motifs",
         "check_jour_et_ids", "check_jour_suivant", "check_lien_code", "check_lien_motif",
         "check_motif_multi_niveaux", "check_motifs_minces", "check_ordre_exercices",
-        "check_partage_du_jour", "check_revision_erreurs", "check_sans_gonflage",
+        "check_partage_du_jour", "check_revision_erreurs", "check_erreurs_lisibles", "check_sans_gonflage",
         "check_titre_et_nombres", "check_vignette", "uitest2"
       ],
       "sources": [

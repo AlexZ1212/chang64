@@ -46,7 +46,7 @@ const plis = (n, fautes) => "(function(){const F=" + JSON.stringify(fautes) + ",
   T("elle est due tout de suite, au premier palier", e1 && e1.box === 1 && e1.due <= Date.now() && typeof e1.id === "string" && /^pj/.test(e1.id));
   T("le bloc du coach l'annonce", !cache("coachExoNote") && propre($("coachExoNote").textContent) === "1 position de cette partie est dans tes Erreurs à revoir.", $("coachExoNote").textContent);
   T("« Rejouer maintenant » est propose", !cache("btnCoachRejouer") && propre($("btnCoachRejouer").textContent) === "Rejouer maintenant", $("btnCoachRejouer").textContent);
-  T("la carte « Erreurs a revoir » compte les deux", !cache("mistakeSection") && propre(d.querySelector("#mistakeGrid .erreurs-n").textContent) === "2", $("mistakeGrid").textContent);
+  T("la carte « Erreurs a revoir » compte les deux", !cache("mistakeSection") && propre(d.querySelector("#mistakeGrid .erreurs-rond.maintenant .erreurs-rond-n").textContent) === "2", $("mistakeGrid").textContent);
   w.eval("(function(){const P=" + plis(10, { 6: { tag: "blunder", loss: 1200, best: "h5f7" } }) + ";finishAnalysis(P,coachPreparerSansMoteur(P));})()");
   await pause(100);
   T("relire la meme partie ne double pas l'entree", file().filter(m => m.pj).length === 1);

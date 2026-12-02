@@ -2601,81 +2601,82 @@ function renderMistakeQueue(){
   ensureProgFields();
   const sec=$("mistakeSection"),box=$("mistakeGrid");
   if(!sec||!box)return;
-  /* Seules les entrees ECHUES (due<=maintenant) se refont ici. Celles en
-     attente d'un prochain palier ne se rejouent pas avant leur tour ; depuis
-     le 2026-11-24 une ligne dit seulement combien reviendront, et quand.
-     (m.due||0) : entree plus ancienne sans champ due (avant cette session)
-     -> traitee comme echue immediatement, pas de migration necessaire. */
-  const now=Date.now();
-  const due=prog.mistakeQueue.filter(m=>(m.due||0)<=now);
-  if(!due.length){sec.classList.add("hide");poserHtml(box,"");return;}
-  /* Refait le 2026-11-24 (choix d'Alexandre par QCM : « A. Compteur +
-     pastilles ») : le nombre a refaire maintenant et « Revoir » (qui les
-     enchaine toutes, lancerRevision), les motifs en pastilles « x n » sur une
-     ligne qui defile (un nom ne se colle plus a son chiffre : « Mat en deux
-     1 »), une barre de maitrise sur toute la file, et ce qui reviendra plus
-     tard. Avant (2026-11-18) : le chiffre, le bouton et les motifs a la file. */
+  /* Refait le 2026-12-01 (chantier 20, choix d'Alexandre par QCM, « A »
+     partout) : une phrase qui dit a quoi sert l'ecran, trois pastilles
+     rondes (a revoir aujourd'hui | reviendront plus tard | sus par coeur),
+     le bouton qui les enchaine, le mot du coach sur le motif qui revient le
+     plus, et les trois medailles err_* avec la prochaine a gagner. La rangee
+     des motifs « x n » et la barre de maitrise (2026-11-24) sont retirees.
+     Seules les entrees ECHUES (due<=maintenant) se refont ; (m.due||0) :
+     une entree plus ancienne sans champ due est echue tout de suite.
+     « Sus par coeur » : compteur bx.c.errSues (badges.js, bxErreurSue),
+     pose a la 5e reussite espacee ; il part de 0 au 01/12, les exercices
+     sus avant n'etant connus nulle part. */
+  const now=Date.now(),tout=prog.mistakeQueue;
+  const due=tout.filter(m=>(m.due||0)<=now),attente=tout.length-due.length;
+  const sues=(prog.bx&&prog.bx.c&&typeof prog.bx.c.errSues==="number")?prog.bx.c.errSues:0;
+  /* Section cachee tant qu'il n'y a rien a dire : un « aucune erreur » en
+     permanence pour un nouveau visiteur serait du bruit. */
+  if(!tout.length&&!sues){sec.classList.add("hide");poserHtml(box,"");return;}
   poserHtml(box,"");
   const el=(balise,classe,texte)=>{const e=document.createElement(balise);if(classe)e.className=classe;if(texte!==undefined)e.textContent=texte;return e;};
-  box.appendChild(el("span","erreurs-n",String(due.length)));
-  const tx=el("div","erreurs-texte");
-  tx.appendChild(el("b","",t("to review now")));
-  box.appendChild(tx);
-  const b=el("button","btn primary",t("Review them"));
-  b.type="button";b.id="btnMistakes";
-  b.onclick=lancerRevision;
-  box.appendChild(b);
-  /* Les motifs, du plus frequent au moins frequent, tous : la ligne defile. */
-  const par={};
-  due.forEach(m=>{const k=m.theme||"";par[k]=(par[k]||0)+1;});
-  const rangee=el("div","erreurs-pastilles");
-  Object.keys(par).filter(Boolean).sort((a,b)=>par[b]-par[a]||t(a).localeCompare(t(b))).forEach(k=>{
-    rangee.appendChild(el("span","erreurs-pastille",t(k)+" × "+par[k]));
+  box.appendChild(el("p","erreurs-phrase",t("The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.")));
+  /* Trois pastilles rondes, le nombre dedans, ce qu'il compte dessous. */
+  const ronds=el("div","erreurs-ronds");
+  [["maintenant",due.length,"to review today"],["plus-tard",attente,"will come back later"],["sues",sues,"known by heart"]].forEach(([k,n,cle])=>{
+    const p=el("div","erreurs-rond "+k);
+    p.appendChild(el("span","erreurs-rond-n",String(n)));
+    p.appendChild(el("span","erreurs-rond-nom",t(cle,{n:n})));
+    ronds.appendChild(p);
   });
-  /* Meme enveloppe .defile que les rangees de cadences (degrade et chevron au
-     bord, pas de barre) ; ses indices suivent le defilement de la rangee. Pas
-     de defileBrancher : il ecoute la fenetre, et ce bloc se redessine souvent. */
-  if(rangee.children.length){
-    const env=el("div","defile erreurs-defile");
-    env.appendChild(rangee);box.appendChild(env);
-    if(typeof defileMaj==="function"){
-      rangee.addEventListener("scroll",()=>defileMaj(env),{passive:true});
-      requestAnimationFrame(()=>defileMaj(env));
-    }
+  box.appendChild(ronds);
+  if(due.length){
+    const b=el("button","btn primary",due.length===1?t("Review it"):t("Review all {n}",{n:due.length}));
+    b.type="button";b.id="btnMistakes";
+    b.onclick=lancerRevision;
+    box.appendChild(b);
   }
-  /* Maitrise, sur toute la file (echues ou non) : une erreur est sue apres
-     cinq reussites espacees (SRS_DELAYS_DAYS) ; box-1 reussites deja faites.
-     « Presque sues » : plus que une ou deux reussites a faire. */
-  const tout=prog.mistakeQueue;
-  const faites=tout.reduce((s,m)=>s+Math.max(0,Math.min(4,(m.box||1)-1)),0);
-  const cases=tout.length?Math.round(5*faites/(tout.length*5)):0;
-  const presque=tout.filter(m=>(m.box||1)>=4).length;
-  const mt=el("div","erreurs-maitrise");
-  mt.appendChild(el("span","erreurs-maitrise-nom",t("Mastery")));
-  const barre=el("span","erreurs-barre");
-  barre.setAttribute("role","img");
-  barre.setAttribute("aria-label",t("Mastery")+" "+cases+"/5");
-  for(let i=0;i<5;i++)barre.appendChild(el("i",i<cases?"pleine":""));
-  mt.appendChild(barre);
-  if(presque)mt.appendChild(el("span","erreurs-presque",t("{n} almost learned",{n:presque})));
-  box.appendChild(mt);
-  /* Ce qui reviendra plus tard : combien, et quand revient la premiere. */
-  const attente=tout.filter(m=>(m.due||0)>now);
-  if(attente.length){
-    const prochaine=new Date(Math.min.apply(null,attente.map(m=>m.due)));
-    const jour=d=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);
-    const ecart=jour(prochaine)-jour(new Date(now));
-    let phrase;
-    if(ecart<=0)phrase=t("{n} more will come back later today.",{n:attente.length});
-    else if(ecart===1)phrase=t("{n} more will come back tomorrow.",{n:attente.length});
-    else{
-      let date;
-      try{date=new Intl.DateTimeFormat(LANG_INTL,{day:"numeric",month:"long"}).format(prochaine);}catch(e){date=prochaine.toLocaleDateString();}
-      phrase=t("{n} more will come back later, the next one on {date}.",{n:attente.length,date:date});
-    }
-    box.appendChild(el("p","erreurs-plus-tard",phrase));
+  /* Mot du coach (choix d'Alexandre : des 3 erreurs dans la file, si un
+     motif en compte au moins 2 et plus que chacun des autres ; rien en cas
+     d'egalite). Il ne dit que ce qui est compte ici. La lecon du motif, s'il
+     en a une, est posee dedans par lecons.js (data-motif). */
+  const par={};
+  tout.forEach(m=>{if(m.theme)par[m.theme]=(par[m.theme]||0)+1;});
+  const rang=Object.keys(par).sort((a,b)=>par[b]-par[a]);
+  const motif=rang[0];
+  if(tout.length>=3&&motif&&par[motif]>=2&&(rang.length<2||par[motif]>par[rang[1]])){
+    const c=el("div","erreurs-coach");
+    c.dataset.motif=motif;
+    /* L'elephant du logo, avec son oeil : copie du signe de l'en-tete SANS
+       sa paupiere (l'animation du clin d'oeil), qui cacherait l'oeil ici. */
+    const signe=document.querySelector("svg.brandmark");
+    if(signe){const s=signe.cloneNode(true);s.querySelectorAll(".paupiere").forEach(x=>x.remove());s.setAttribute("class","erreurs-coach-signe");c.appendChild(s);}
+    const tx=el("div","erreurs-coach-texte");
+    tx.appendChild(el("b","",t("The coach's word")));
+    tx.appendChild(el("p","",t("What comes back most often: {pattern}, {n} of your {total} mistakes.",{pattern:t(motif),n:par[motif],total:tout.length})));
+    c.appendChild(tx);
+    box.appendChild(c);
   }
-  box.setAttribute("aria-label",t("{n} to review now",{n:due.length}));
+  /* Les trois medailles, gagnees en couleur, les autres dans le metal
+     « ombre » de la collection ; puis la prochaine a gagner. */
+  if(typeof bxMedaille==="function"){
+    const PALIERS=[1,10,50],med=el("div","erreurs-medailles");
+    med.setAttribute("aria-hidden","true");
+    PALIERS.forEach(n=>{
+      const id="err_"+n,gagne=Array.isArray(prog.badges)&&prog.badges.includes(id);
+      const d=el("div","erreurs-medaille"+(gagne?" gagnee":""));
+      poserHtml(d,bxMedaille(id,gagne));
+      d.appendChild(el("span","",String(n)));
+      med.appendChild(d);
+    });
+    box.appendChild(med);
+    /* Les dessins des medailles arrivent a la demande (badges.js, bxCharger) :
+       pas encore la, on redessine le bloc des qu'ils le sont. */
+    if(typeof bxMedailles!=="undefined"&&!bxMedailles&&typeof bxCharger==="function")bxCharger().then(ok=>{if(ok)renderMistakeQueue();});
+    const prochain=PALIERS.find(n=>sues<n);
+    if(prochain)box.appendChild(el("p","erreurs-prochaine",t("Next medal: {n} of {total}",{n:sues,total:prochain})));
+  }
+  box.setAttribute("aria-label",t("Mistakes to review"));
   sec.classList.remove("hide");
 }
 /* Recharge l'exercice rate EN MODE TENTATIVE normal (pas loadAndRevealSolution,

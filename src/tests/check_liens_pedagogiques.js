@@ -169,15 +169,21 @@ const poserAnalyse = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stri
 
   console.log("--- P5. Erreurs a revoir ---");
   {
-    ev("ensureProgFields();const n=Date.now()-1000;prog.mistakeQueue=[{id:'a',theme:'Knight fork',due:n,box:1},{id:'b',theme:'Knight fork',due:n,box:1},{id:'c',theme:'Pin',due:n,box:1},{id:'d',theme:'Mate in one',due:n,box:1},{id:'e',theme:'Mate in one',due:n,box:1},{id:'f',theme:'Mate in one',due:n,box:1}];renderMistakeQueue()");
+    /* 01/12 (chantier 20) : la lecon se pose dans le mot du coach, pour le
+       motif qu'il nomme ; plus de phrase « Ce qui revient le plus » a part. */
+    const file = l => ev("ensureProgFields();(function(){const n=Date.now()-1000;prog.mistakeQueue=" + JSON.stringify(l) + ".map((th,i)=>({id:'x'+i,theme:th,due:n,box:1}));renderMistakeQueue();})()");
+    file(["Knight fork", "Knight fork", "Knight fork", "Pin", "Mate in one", "Mate in one"]);
     await pause(30);
-    const r = $("mistakeGrid").querySelector(".lecons-revient");
-    T("« Ce qui revient le plus : Fourchette de cavalier. » (le motif le plus frequent qui a une lecon)", r && /Ce qui revient le plus : Fourchette de cavalier\./.test(propre(r.textContent)), r && r.textContent);
+    const r = $("mistakeGrid").querySelector(".erreurs-coach .lecons-revient");
+    T("la lecon est dans le mot du coach, avec sa phrase", r && /Regarde la leçon avant de les refaire\./.test(propre(r.textContent)), r && r.textContent);
     T("avec son volet", r && r.querySelector(".lecon-ligne[aria-controls]") && /La fourchette de cavalier/.test(propre(r.querySelector(".lecon-ligne").textContent)));
-    T("les pastilles ne changent pas (trois motifs)", $("mistakeGrid").querySelectorAll(".erreurs-pastille").length === 3);
-    ev("prog.mistakeQueue=[{id:'g',theme:'Winning move',due:Date.now()-1000,box:1}];renderMistakeQueue()");
+    T("plus de phrase a part hors du coach", $("mistakeGrid").querySelectorAll(".lecons-revient").length === 1);
+    file(["Winning move", "Winning move", "Pin"]);
     await pause(30);
-    T("seulement des motifs sans lecon : rien", !$("mistakeGrid").querySelector(".lecons-revient"));
+    T("motif sans lecon : le coach parle, sans lecon", !!$("mistakeGrid").querySelector(".erreurs-coach") && !$("mistakeGrid").querySelector(".lecons-revient"));
+    file(["Knight fork", "Knight fork", "Pin", "Pin"]);
+    await pause(30);
+    T("egalite : ni coach ni lecon", !$("mistakeGrid").querySelector(".erreurs-coach") && !$("mistakeGrid").querySelector(".lecons-revient"));
   }
 
   console.log("--- P7. La fiche d'un badge ---");
@@ -238,7 +244,7 @@ const poserAnalyse = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stri
     const wl = await page(l);
     const v = wl.LECONS.voletHtml("knight-fork");
     T(l + " : la ligne du volet est traduite", l === "en" ? /To understand: /.test(v) : !/To understand/.test(v), v.slice(0, 160));
-    const cles = ["Read the whole lesson", "Draw: not enough pieces left to checkmate.", "What comes back most: {pattern}.", "To go further", "Practise this endgame", "Open the chapter", "To understand"];
+    const cles = ["Read the whole lesson", "Draw: not enough pieces left to checkmate.", "Look at the lesson before redoing them.", "To go further", "Practise this endgame", "Open the chapter", "To understand"];
     T(l + " : les autres libelles aussi", l === "en" || cles.every(k => wl.eval("t(" + JSON.stringify(k) + ")") !== k), cles.filter(k => wl.eval("t(" + JSON.stringify(k) + ")") === k).join(" | "));
     wl.close();
   }

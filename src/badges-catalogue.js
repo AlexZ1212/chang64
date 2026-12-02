@@ -659,6 +659,14 @@ const BADGES_CATALOGUE = [
   ["defi_10","defis","10 défis réussis","Collectionneur de défis","une boîte à médailles",
    "Dix défis. Chaque semaine en apporte trois nouveaux."],
   ["defi_52","defis","52 défis réussis","Une année de défis","une couronne de feuilles",
-   "Cinquante-deux défis, autant que de semaines dans l'année."]
+   "Cinquante-deux défis, autant que de semaines dans l'année."],
+
+  /* ---------- Erreurs à revoir (3), chantier 20, 01/12 ---------- */
+  ["err_1","erreurs","1 exercice raté su par cœur","Par cœur","un cerveau",
+   "Revoir une erreur à quelques jours d'écart aide à la retenir. On appelle ça la répétition espacée."],
+  ["err_10","erreurs","10 exercices ratés sus par cœur","Dix revanches","un cavalier et une flèche de retour",
+   "Dix exercices ratés, dix revanches gagnées. Ceux-là ne reviendront plus."],
+  ["err_50","erreurs","50 exercices ratés sus par cœur","Mémoire d'éléphant","l'éléphant de chang64 et un cerveau",
+   "En thaï, chang veut dire éléphant. Et l'éléphant est connu pour sa mémoire."]
 ];
 if (typeof module !== "undefined") module.exports = BADGES_CATALOGUE;

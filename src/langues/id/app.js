@@ -1774,5 +1774,16 @@ module.exports = {
 "Notify me at {time}, when entry opens":"Ingatkan aku pukul {time}, saat pendaftaran dibuka",
 "On Saturday":"Hari Sabtu",
 "On Sunday":"Hari Minggu",
-"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Satu notifikasi di perangkat ini, tidak pernah antara pukul 22.00 dan 08.00. Bisa kamu matikan kapan saja."
+"A notification on this device, never between 10 pm and 8 am. You can remove it at any time.":"Satu notifikasi di perangkat ini, tidak pernah antara pukul 22.00 dan 08.00. Bisa kamu matikan kapan saja.",
+/* Erreurs a revoir plus lisibles (chantier 20, 01/12) */
+"The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Teka-teki yang salah kamu kerjakan kembali ke sini. Selesaikan satu teka-teki lima kali, dengan jeda beberapa hari, dan kamu akan hafal.",
+"to review today":"diulang hari ini",
+"will come back later":"akan kembali nanti",
+"known by heart":"sudah hafal",
+"Review it":"Ulangi",
+"Review all {n}":"Ulangi semua ({n})",
+"The coach's word":"Kata pelatih",
+"What comes back most often: {pattern}, {n} of your {total} mistakes.":"Yang paling sering kembali: {pattern}, {n} dari {total} kesalahanmu.",
+"Look at the lesson before redoing them.":"Lihat pelajarannya sebelum mengerjakannya lagi.",
+"Next medal: {n} of {total}":"Medali berikutnya: {n} dari {total}"
 };

@@ -91,12 +91,13 @@ function ouvrir(page, envois) {
   const bloc = $("mistakeGrid");
   T("bloc visible quand des erreurs sont echues", !$("mistakeSection").classList.contains("hide"));
   T("plus de rangee de croix", !bloc.querySelector(".loss") && !/[✗✕]/.test(bloc.textContent), bloc.textContent);
-  T("le chiffre ne compte que les erreurs echues", bloc.querySelector(".erreurs-n").textContent === "2", bloc.textContent);
-  T("dit ce que le chiffre compte", bloc.querySelector(".erreurs-texte b").textContent === "to review now");
-  /* 2026-11-24 : les motifs en pastilles « x n », detaches du nom. */
-  T("donne les motifs en cause", [...bloc.querySelectorAll(".erreurs-pastille")].map(e => e.textContent).join("|") === "x × 2", bloc.textContent);
+  /* 2026-12-01 (chantier 20) : trois pastilles rondes ; celle du jour ne
+     compte que les erreurs echues. Le detail : check_erreurs_lisibles.js. */
+  const rond = k => bloc.querySelector(".erreurs-rond." + k + " .erreurs-rond-n").textContent;
+  T("la pastille du jour ne compte que les erreurs echues", rond("maintenant") === "2" && rond("plus-tard") === "1", bloc.textContent);
+  T("dit ce qu'elle compte", bloc.querySelector(".erreurs-rond.maintenant .erreurs-rond-nom").textContent === "to review today");
   T("un seul bouton, qui lance la session", bloc.querySelectorAll("button").length === 1 && $("btnMistakes").onclick === w.eval("lancerRevision"));
-  T("la phrase sur le retour espace est la", /come back later/.test($("mistakeSection").textContent));
+  T("la phrase qui dit a quoi sert l'ecran est la", /come back here/.test($("mistakeSection").textContent));
   T("la bulle ne parle plus de toucher une croix", !/Tap one/.test($("tipMistakes").textContent));
 
   console.log("\n--- La session ---");

@@ -61,19 +61,14 @@ const net = s => String(s).replace(/\s+/g, " ").trim();
     {id:'p3',theme:'Pin',ts:now,box:1,due:now-1},{id:'p4',theme:'Mate in two',ts:now,box:3,due:now-1},
     {id:'p5',theme:'Skewer',ts:now,box:5,due:now+J}];renderMistakeQueue();})()`);
   const box = $("mistakeGrid");
-  T("visible, avec le nombre a revoir maintenant (4)", !cache("mistakeSection") && net(box.querySelector(".erreurs-n").textContent) === "4");
-  T("« Revoir » les enchaine", net($("btnMistakes").textContent) === "Revoir" && $("btnMistakes").onclick === w.lancerRevision);
-  const pastilles = [...box.querySelectorAll(".erreurs-pastille")].map(x => net(x.textContent));
-  T("les motifs en pastilles, le plus frequent d'abord, « x n » detache du nom", pastilles[0] === "Fourchette de cavalier × 2" && pastilles.length === 3 && pastilles.includes("Mat en deux coups × 1"), pastilles.join(" | "));
-  T("la rangee des pastilles defile (enveloppe .defile)", !!box.querySelector(".defile > .erreurs-pastilles"));
-  /* reussites deja faites : 0 + 3 + 0 + 2 + 4 = 9 sur 25 -> 2 cases */
-  T("barre de maitrise : 5 cases, 2 pleines", box.querySelectorAll(".erreurs-barre i").length === 5 && box.querySelectorAll(".erreurs-barre i.pleine").length === 2);
-  T("« 2 presque maîtrisées »", net(box.querySelector(".erreurs-presque").textContent) === "2 presque maîtrisées", box.querySelector(".erreurs-presque") && box.querySelector(".erreurs-presque").textContent);
-  T("ce qui reviendra plus tard : « 1 autre reviendra demain. »", net(box.querySelector(".erreurs-plus-tard").textContent) === "1 autre reviendra demain.", box.querySelector(".erreurs-plus-tard") && box.querySelector(".erreurs-plus-tard").textContent);
-  ev("(function(){const now=Date.now();prog.mistakeQueue.push({id:'p6',theme:'Pin',ts:now,box:1,due:now+5*864e5});renderMistakeQueue();})()");
-  T("deux en attente : pluriel", /^2 autres reviendront demain\.$/.test(net(box.querySelector(".erreurs-plus-tard").textContent)), box.querySelector(".erreurs-plus-tard").textContent);
-  ev("(function(){const now=Date.now();prog.mistakeQueue=prog.mistakeQueue.filter(m=>m.id!=='p5');prog.mistakeQueue.find(m=>m.id==='p6').due=now+5*864e5;renderMistakeQueue();})()");
-  T("la prochaine dans plusieurs jours : sa date", /^1 autre reviendra plus tard, le \d{1,2} [a-zéû]+\.$/.test(net(box.querySelector(".erreurs-plus-tard").textContent)), box.querySelector(".erreurs-plus-tard").textContent);
+  /* 2026-12-01 (chantier 20) : la rangee des motifs, la barre de maitrise et
+     la ligne « reviendra plus tard » sont remplacees par trois pastilles
+     rondes, le mot du coach et les medailles (check_erreurs_lisibles.js). */
+  const rond = k => net(box.querySelector(".erreurs-rond." + k + " .erreurs-rond-n").textContent);
+  T("visible, avec le nombre a revoir aujourd'hui (4)", !cache("mistakeSection") && rond("maintenant") === "4");
+  T("« Revoir les 4 » les enchaine", net($("btnMistakes").textContent) === "Revoir les 4" && $("btnMistakes").onclick === w.lancerRevision, $("btnMistakes").textContent);
+  T("plus de rangee de motifs ni de barre de maitrise", !box.querySelector(".erreurs-pastille,.erreurs-barre,.erreurs-plus-tard"));
+  T("1 reviendra plus tard", rond("plus-tard") === "1" && net(box.querySelector(".erreurs-rond.plus-tard .erreurs-rond-nom").textContent) === "reviendra plus tard");
 
   console.log("--- « Signaler cet exercice » ---");
   let envois = [], repond = true;

@@ -2827,6 +2827,8 @@ function startRush(){
   /* 100 ms : sans cela, les dixiemes sauteraient de 3 en 3. */
   rush.timer=setInterval(rushRender,100);
   rushRender();
+  /* Aussi ici : quand la file arrivait apres le clic sur Commencer, le bouton Abandonner ne s'affichait pas. */
+  if(typeof desarmerRush==="function")desarmerRush();
 }
 function rushNext(){
   if(!rush)return;

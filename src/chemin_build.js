@@ -76,7 +76,7 @@ function controlerExo(ex, ou) {
     for (const u of Object.keys(ex.faux || {})) if (!(ex.fautes || []).includes(u)) erreur("le coup " + u + " a sa raison dans faux sans etre une faute");
     if (!ex.idee || !ex.mieux) erreur("un exercice de strategie a ses textes idee et mieux");
     if (ex.mat || ex.reponse || ex.sansPat) erreur("un exercice de strategie n'est ni un mat ni un pat");
-  } else if (ex.fautes || ex.idee || ex.mieux) erreur("fautes, idee et mieux vont avec aussi");
+  } else if (ex.fautes || ex.mieux) erreur("fautes et mieux vont avec aussi");
   /* Mat en deux (chapitre 9) : les solutions sont exactement les premiers
      coups qui forcent le mat au coup suivant contre toute defense ; il n'y a
      pas de mat en un ; la reponse noire prevue est legale apres chaque

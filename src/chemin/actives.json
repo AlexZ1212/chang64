@@ -16,8 +16,8 @@
         "fr": "La pièce endormie"
       },
       "intro": {
-        "en": "Sometimes there is nothing to take. Then look for your least useful piece: the one with the fewest possible moves. Waking it up is often the right move. Several moves can be good: they will all be accepted.",
-        "fr": "Parfois, il n'y a rien à prendre. Cherche alors ta pièce la moins utile : celle qui a le moins de coups possibles. La réveiller est souvent le bon coup. Plusieurs coups peuvent être bons : ils seront tous acceptés."
+        "en": "Nothing to take? Look for your least useful piece, the one with the fewest possible moves, and wake it up. If there are several good moves, they are all accepted.",
+        "fr": "Rien à prendre ? Cherche ta pièce la moins utile, celle qui a le moins de coups possibles, et réveille-la. S'il y a plusieurs bons coups, ils sont tous acceptés."
       },
       "exos": [
         {
@@ -48,7 +48,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: bring the knight on h1 out of its corner.",
-            "fr": "L'idée de la leçon : sortir le cavalier h1 de son coin."
+            "fr": "L'idée de la leçon : sortir ton cavalier h1 de son coin."
           },
           "mieux": {
             "en": "Your knight on h1 is still asleep.",
@@ -87,7 +87,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: bring out the knight on c1.",
-            "fr": "L'idée de la leçon : sortir le cavalier c1."
+            "fr": "L'idée de la leçon : sortir ton cavalier c1."
           },
           "mieux": {
             "en": "Your knight on c1 is still asleep.",
@@ -106,7 +106,7 @@
           },
           "apres": {
             "en": "Your knight has left the corner and defends the pawn on d4.",
-            "fr": "Ton cavalier est sorti du coin et défend le pion d4."
+            "fr": "Ton cavalier est sorti du coin et défend ton pion d4."
           },
           "aussi": [
             "d1c1",
@@ -129,7 +129,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: bring the knight on a1 out of the corner, through b3 or c2, to defend d4.",
-            "fr": "L'idée de la leçon : sortir le cavalier a1 du coin, par b3 ou c2, pour défendre d4."
+            "fr": "L'idée de la leçon : sortir ton cavalier a1 du coin, par b3 ou c2, pour défendre d4."
           },
           "mieux": {
             "en": "Your knight on a1 is still asleep.",
@@ -168,7 +168,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the knight to a3, then to c4.",
-            "fr": "L'idée de la leçon : le cavalier en a3, puis en c4."
+            "fr": "L'idée de la leçon : ton cavalier en a3, puis en c4."
           },
           "mieux": {
             "en": "Look for the square from which your knight watches b5 and can go to c4.",
@@ -203,11 +203,11 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the knight to e3, then to f5.",
-            "fr": "L'idée de la leçon : le cavalier en e3, puis en f5."
+            "fr": "L'idée de la leçon : ton cavalier en e3, puis en f5."
           },
           "mieux": {
-            "en": "Look where your knight can arrive in two hops.",
-            "fr": "Regarde où ton cavalier peut arriver en deux bonds."
+            "en": "Look where your knight can arrive in two hops. Beware of g3: the black bishop would pin it from h4.",
+            "fr": "Regarde où ton cavalier peut arriver en deux bonds. Attention à g3 : le fou noir le clouerait depuis h4."
           },
           "suite": [
             "e7d8",
@@ -224,8 +224,8 @@
         "fr": "Une longue diagonale pour le fou"
       },
       "intro": {
-        "en": "A bishop sees far when nothing blocks its view. Look for a long diagonal for it, and ask which important square it guards from there.",
-        "fr": "Un fou voit loin quand rien ne lui bouche la vue. Cherche pour lui une longue diagonale, et demande-toi quelle case importante il garde de là."
+        "en": "A bishop sees far when nothing blocks its view. Find it a long diagonal, and ask which square it guards from there.",
+        "fr": "Un fou voit loin quand rien ne lui bouche la vue. Cherche-lui une longue diagonale, et demande-toi quelle case il garde de là."
       },
       "exos": [
         {
@@ -249,7 +249,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the bishop to d3.",
-            "fr": "L'idée de la leçon : le fou en d3."
+            "fr": "L'idée de la leçon : ton fou en d3."
           },
           "mieux": {
             "en": "Look for a square from which your bishop guards c2 and sees far.",
@@ -279,7 +279,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the bishop to a6, on the diagonal that guards c8.",
-            "fr": "L'idée de la leçon : le fou en a6, sur la diagonale qui garde c8."
+            "fr": "L'idée de la leçon : ton fou en a6, sur la diagonale qui garde c8."
           },
           "mieux": {
             "en": "Look for the square from which your bishop guards c8.",
@@ -308,8 +308,8 @@
             "fr": "Une seule colonne n'a plus de pion. Mets-y ta tour."
           },
           "apres": {
-            "en": "The d-file is yours. Next move, your rook can go to d7 and attack the knight and the pawn on b7.",
-            "fr": "La colonne d est à toi. Au prochain coup, ta tour peut aller en d7 et attaquer le cavalier et le pion b7."
+            "en": "The d-file is yours. Your rook threatens to go to d7, where it would attack the knight and the pawn on b7.",
+            "fr": "La colonne d est à toi. Ta tour menace d'aller en d7, où elle attaquerait le cavalier et le pion b7."
           },
           "aussi": [],
           "fautes": [
@@ -325,7 +325,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the rook to d1, on the file without pawns.",
-            "fr": "L'idée de la leçon : la tour en d1, sur la colonne sans pion."
+            "fr": "L'idée de la leçon : ta tour en d1, sur la colonne sans pion."
           },
           "mieux": {
             "en": "Look for the file without pawns, and put your rook on it.",
@@ -342,8 +342,8 @@
             "fr": "Les deux camps n'ont qu'une tour. Prends la colonne ouverte le premier."
           },
           "apres": {
-            "en": "Your rook holds the d-file. It can now enter Black's side of the board, on d7.",
-            "fr": "Ta tour tient la colonne d. Elle peut maintenant entrer dans le camp noir, en d7."
+            "en": "Your rook holds the d-file. It threatens to enter Black's side of the board, on d7.",
+            "fr": "Ta tour tient la colonne d. Elle menace d'entrer dans le camp noir, en d7."
           },
           "aussi": [],
           "fautes": [
@@ -352,7 +352,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the rook to d1, on the file without pawns.",
-            "fr": "L'idée de la leçon : la tour en d1, sur la colonne sans pion."
+            "fr": "L'idée de la leçon : ta tour en d1, sur la colonne sans pion."
           },
           "mieux": {
             "en": "Look for the file without pawns, and put your rook on it.",
@@ -419,7 +419,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the second rook to d1, behind the first one.",
-            "fr": "L'idée de la leçon : la deuxième tour en d1, derrière la première."
+            "fr": "L'idée de la leçon : ta deuxième tour en d1, derrière la première."
           },
           "mieux": {
             "en": "To keep the d-file, you need both your rooks on it.",
@@ -468,7 +468,7 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the second rook to d1, behind the first one.",
-            "fr": "L'idée de la leçon : la deuxième tour en d1, derrière la première."
+            "fr": "L'idée de la leçon : ta deuxième tour en d1, derrière la première."
           },
           "mieux": {
             "en": "To keep the d-file, you need both your rooks on it.",

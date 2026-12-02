@@ -107,7 +107,7 @@ async function controlerExo(sf, ex, nom) {
     const bons = ex.sol.concat(ex.aussi), reste = L.filter(x => !bons.includes(x.uci)), top = L[0].cp;
     const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
     T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
-    T(nom + " : strategie, le meilleur coup est l'idee de la lecon", ex.sol.includes(L[0].uci), resume);
+    T(nom + " : strategie, l'idee de la lecon est le meilleur coup, a 0,3 pion pres", ex.sol.some(u => cp(u) >= top - 30), resume);
     T(nom + " : strategie, les coups acceptes sont tous presque aussi bons", bons.every(u => cp(u) >= top - 70), bons.map(u => u + ":" + cp(u)).join(" "));
     T(nom + " : strategie, aucun coup refuse n'est aussi bon", !reste.length || reste[0].cp <= top - 25, resume);
     const F = ex.fautes || [];

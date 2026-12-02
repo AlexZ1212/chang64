@@ -193,7 +193,11 @@ const AIG_ORDRE = {
      apprendre remet le chemin au chapitre 1 pour #start, avant ; duel ouvre
      son defi et remplace le coeur ; badges note, apres, une ligne d'ouverture
      jouee depuis un lien (#line=). */
-  "lien:appliquer": ["apprendre", "duel", "badges"]
+  "lien:appliquer": ["apprendre", "duel", "badges"],
+  /* L'onglet Apprendre dessine (apRendre, apprendre.js, 2026-12-02). Apres le
+     coeur : chemin_sections pose les titres des sections et replie celles
+     qui sont finies. */
+  "apprendre:rendu": ["chemin_sections"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

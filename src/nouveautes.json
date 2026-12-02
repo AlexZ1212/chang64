@@ -2,6 +2,49 @@
  {
   "d": "2026-12-01",
   "en": [
+   "Your results by time control",
+   "In Menu, Statistics, Games against the computer, touch Bullet, Blitz, Rapid, Classical or No clock to see your wins, draws and losses at that time control. The numbers cover your latest saved games. For members."
+  ],
+  "fr": [
+   "Tes résultats par cadence",
+   "Dans Menu, Statistiques, Parties contre l’ordinateur, touche Bullet, Blitz, Rapide, Classique ou Sans pendule pour voir tes victoires, nulles et défaites à cette cadence. Les chiffres portent sur tes dernières parties gardées. Pour les membres."
+  ],
+  "es": [
+   "Tus resultados por ritmo",
+   "En Menú, Estadísticas, Partidas contra el ordenador, toca Bullet, Blitz, Rápidas, Clásicas o Sin reloj para ver tus victorias, tablas y derrotas a ese ritmo. Las cifras cuentan tus últimas partidas guardadas. Para los miembros."
+  ],
+  "pt": [
+   "Seus resultados por ritmo",
+   "Em Menu, Estatísticas, Partidas contra o computador, toque em Bullet, Blitz, Rápida, Clássica ou Sem relógio para ver suas vitórias, empates e derrotas nesse ritmo. Os números contam suas últimas partidas salvas. Para os membros."
+  ],
+  "de": [
+   "Deine Ergebnisse je Bedenkzeit",
+   "Unter Menü, Statistiken, Partien gegen den Computer tippst du auf Bullet, Blitz, Schnellschach, Klassisch oder Ohne Uhr und siehst deine Siege, Remis und Niederlagen in dieser Bedenkzeit. Gezählt werden deine letzten gespeicherten Partien. Für Mitglieder."
+  ],
+  "ru": [
+   "Твои результаты по контролю времени",
+   "В Меню, Статистика, Партии против компьютера нажми Пуля, Блиц, Рапид, Классика или Без часов, чтобы увидеть свои победы, ничьи и поражения при этом контроле. Считаются твои последние сохранённые партии. Для участников."
+  ],
+  "it": [
+   "I tuoi risultati per cadenza",
+   "In Menu, Statistiche, Partite contro il computer, tocca Bullet, Blitz, Rapid, Classica o Senza orologio per vedere vittorie, patte e sconfitte a quella cadenza. I numeri contano le tue ultime partite salvate. Per i membri."
+  ],
+  "tr": [
+   "Zaman kontrolüne göre sonuçların",
+   "Menü, İstatistikler, Bilgisayara karşı oyunlar bölümünde Bullet, Blitz, Rapid, Klasik veya Saatsiz’e dokun, o zaman kontrolündeki galibiyet, beraberlik ve yenilgilerini gör. Sayılar son kaydedilen oyunlarına göre. Üyeler için."
+  ],
+  "pl": [
+   "Twoje wyniki według tempa",
+   "W Menu, Statystyki, Partie z komputerem dotknij Bullet, Blitz, Rapid, Klasyczne lub Bez zegara, aby zobaczyć swoje wygrane, remisy i porażki w tym tempie. Liczby obejmują twoje ostatnie zapisane partie. Dla członków."
+  ],
+  "id": [
+   "Hasilmu per kontrol waktu",
+   "Di Menu, Statistik, Partai melawan komputer, sentuh Bullet, Blitz, Rapid, Klasik, atau Tanpa jam untuk melihat menang, remis, dan kalahmu di kontrol waktu itu. Angkanya dari partai terakhirmu yang tersimpan. Untuk anggota."
+  ]
+ },
+ {
+  "d": "2026-12-01",
+  "en": [
    "Streak freezes in the calendar",
    "A day saved by a freeze now shows in blue in the daily puzzle calendar, with a small snowflake. A missed day that a freeze is about to save has a dotted blue outline until you solve today’s puzzle. In Menu, Daily goal, four short lines explain how freezes work: you have nothing to do, they turn on by themselves."
   ],

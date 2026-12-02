@@ -32,8 +32,8 @@ const propre = s => String(s).replace(/[  ]/g, " ");
   $("tab-edit").click(); await pause(200);
   T("l'onglet ouvre le menu, sans echiquier", w.eval("mode") === "analyser" && !cache("pane-analyser") && cache("appLayout") && allume("tab-edit"));
   const titres = [...d.querySelectorAll("#pane-analyser .jouer-carte b")].map(b => propre(b.textContent));
-  T("trois cartes : Tes parties, Charger une partie, Editeur de position", titres.join("|") === "Tes parties|Charger une partie|Éditeur de position", titres.join("|"));
-  T("chaque carte porte son picto", d.querySelectorAll("#pane-analyser .picto.grand svg").length === 3);
+  T("trois cartes : Tes parties, Charger une partie, Editeur de position, puis les trois cartes d'erreurs (2026-12-02)", titres.join("|") === "Tes parties|Charger une partie|Éditeur de position|Erreurs en partie|Erreurs d'exercices|Erreurs au Sprint", titres.join("|"));
+  T("chaque carte porte son picto", d.querySelectorAll("#pane-analyser .picto.grand svg").length === 6);
   T("les cartes sont traduites", /^Voir mes parties/.test(propre(d.querySelector("#anaCarteParties .jouer-go").textContent)) && /^Ouvrir l'éditeur/.test(propre(d.querySelector("#anaCarteEditeur .jouer-go").textContent)));
 
   console.log("Sans aucune partie");

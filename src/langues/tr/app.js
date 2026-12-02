@@ -1818,5 +1818,14 @@ module.exports = {
 "your best yet":"en iyi skorun",
 "best: {n}":"rekor: {n}",
 "Tap a dot to see that puzzle again.":"Bulmacayı görmek için bir daireye dokun.",
-"Review my mistakes":"Hatalarımı gör"
+"Review my mistakes":"Hatalarımı gör",
+"Games and positions":"Oyunlar ve konumlar",
+"Your mistakes to review":"Tekrar edilecek hataların",
+"Mistakes in games":"Oyun hataları",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Kaçırdığın hamleler, teker teker. Doğru hamleyi bir bulmacadaki gibi bul.",
+"Mistakes in puzzles":"Bulmaca hataları",
+"The puzzles you missed come back, further apart each time, until you know them.":"Kaçırdığın bulmacalar, sen öğrenene kadar giderek daha seyrek geri gelir.",
+"Sprint mistakes":"Sprint hataları",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Chang Sprint'te kaçırdığın bulmacalar, bu kez saatsiz.",
+"Analyse a game":"Bir oyunu incele"
 };

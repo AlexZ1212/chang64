@@ -34,7 +34,7 @@
     "socle": {
       "titre": "Socle technique, toujours lance",
       "tests": [
-        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker",
+        "check_sante_du_site", "check_poids_script", "check_csp", "check_service_worker", "check_sw_reseau_dabord",
         "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
         "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "check_lots", "uitest"
       ],

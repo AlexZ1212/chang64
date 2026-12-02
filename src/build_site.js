@@ -2419,12 +2419,35 @@ self.addEventListener("fetch",e=>{
   /* Repli hors ligne dans la langue de la page demandee (2026-10-25) :
      l'accueil de cette langue s'il a deja ete visite, sinon "/". */
   const langue=/^\\/(${LANGUES.filter(l => l.code !== "en").map(l => l.code).join("|")})\\//.exec(url.pathname);
+  const repli=()=>(langue?caches.match("/"+langue[1]+"/"):Promise.resolve()).then(h=>h||caches.match("/"));
+  /* Les pages en RESEAU D'ABORD (2026-12-01, choix d'Alexandre). En cache
+     d'abord, la visite qui suivait une publication montrait encore l'ancienne
+     page : c'etait l'ancien service worker qui repondait, depuis son cache,
+     pendant que le nouveau s'installait (une version du 24/11 vue le 01/12).
+     La page vient maintenant du reseau, rangee au passage ; le cache ne sert
+     que si le reseau ne repond pas en 3 s, s'il echoue (hors ligne) ou s'il
+     rend une erreur. Une reponse redirigee n'est jamais rangee (le
+     navigateur la refuse pour une navigation, voir CORE). Le reste
+     (/prog/, /data/, images, polices) garde son cache, plus haut. */
+  if(page){
+    e.respondWith(new Promise(ok=>{
+      let fini=false;
+      const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
+      const depuisCache=()=>caches.match(cle).then(h=>h||repli());
+      const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
+      fetch(r).then(resp=>{
+        if(resp&&resp.ok&&!resp.redirected){const copy=resp.clone();caches.open(CACHE).then(c=>c.put(cle,copy)).catch(()=>{});rendre(resp);return;}
+        depuisCache().then(h=>rendre(h||resp));
+      }).catch(()=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ok(Response.error());}}));
+    }));
+    return;
+  }
   e.respondWith(
     caches.match(cle).then(hit=>hit||fetch(r).then(resp=>{
       const copy=resp.clone();
       caches.open(CACHE).then(c=>c.put(cle,copy)).catch(()=>{});
       return resp;
-    }).catch(()=>(langue?caches.match("/"+langue[1]+"/"):Promise.resolve()).then(h=>h||caches.match("/"))))
+    }).catch(repli))
   );
 });
 /* Notifications de la correspondance (2026-11-28). Le serveur des parties

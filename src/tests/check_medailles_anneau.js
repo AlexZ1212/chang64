@@ -37,7 +37,9 @@ function echelle(s) {
 console.log("--- L'elephant du logo ---");
 const ELEPHANTS = ["rating_1000", "rating_1200", "fete_0812", "saison_songkran"];
 const avecElephant = ids.filter(k => M[k][1].includes(LOGO.slice(0, 40)));
-T("les medailles a elephant sont les quatre attendues", JSON.stringify(avecElephant.sort()) === JSON.stringify(ELEPHANTS.slice().sort()), avecElephant);
+/* err_50 (Memoire d'elephant, Erreurs a revoir, 02/12) porte aussi l'elephant du logo ; son relief est retire par son drapeau "sans-relief". */
+T("les medailles a elephant sont les cinq attendues", JSON.stringify(avecElephant.sort()) === JSON.stringify(ELEPHANTS.concat("err_50").sort()), avecElephant);
+T("err_50 : pas de reflet clair sous l'elephant", !bxMedaille("err_50", true).includes("bx-relief"));
 for (const id of ELEPHANTS) {
   const s = M[id][1];
   T(id + " : trace du logo a l'identique, marque data-elephant", s.includes(`<path fill-rule="evenodd" d="${LOGO}"/>`) && s.includes('data-elephant="1"'));

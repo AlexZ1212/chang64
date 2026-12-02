@@ -14,7 +14,9 @@
       installee sur l'ecran d'accueil, start_url du manifeste) ;
    4. reseau qui ne repond pas : la page du cache arrive apres 3 s environ,
       pas d'attente sans fin ;
-   5. une erreur du serveur (500) ne remplace pas la bonne page du cache. */
+   5. une erreur du serveur (500) ne remplace pas la bonne page du cache ;
+   6. les textes de data/ (2026-12-02) : neufs des la premiere visite apres une
+      publication, malgre dix minutes de cache HTTP, et lisibles hors ligne. */
 const fs = require("fs"), path = require("path"), http = require("http");
 const { ouvrir } = require("./outils/chrome_sans_fenetre.js");
 const SITE = path.join(__dirname, "..", "site");
@@ -34,6 +36,11 @@ const srv = http.createServer((q, s) => {
   const f = path.join(SITE, p);
   if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); s.end(); return; }
   let b = fs.readFileSync(f);
+  /* Les chapitres disent leur publication, avec le cache HTTP du vrai site. */
+  if (p === "/data/chemin-fr.json") {
+    s.writeHead(200, { "content-type": "application/json", "cache-control": "public, max-age=600", etag: '"' + version + '"' });
+    s.end(JSON.stringify({ publication: version })); return;
+  }
   /* Une publication = un nom de cache neuf et une page qui dit laquelle elle est. */
   if (p === "/sw.js") b = Buffer.from(SW.replace(/const CACHE="([^"]+)"/, (m, x) => `const CACHE="${x}-${version}"`));
   if (p.endsWith("index.html")) b = Buffer.from(b.toString().replace("</head>", `<meta name="publication" content="${version}"><script>navigator.serviceWorker&&navigator.serviceWorker.register("/sw.js")</script></head>`));
@@ -50,18 +57,23 @@ const srv = http.createServer((q, s) => {
     console.log("--- 1. Publication A ---");
     await c.aller(ACC); await c.js("navigator.serviceWorker.ready.then(()=>1)"); await dodo(1500);
     await c.aller(U); await dodo(600); await c.aller(ACC); await dodo(600); await c.aller(U); await dodo(600);
+    const chap = () => c.js(`fetch("/data/chemin-fr.json").then(r=>r.json()).then(x=>x.publication).catch(()=>"echec")`);
+    T("A : les chapitres viennent de A", (await chap()) === "A", await chap());
+    await dodo(600);
     T("A : page sous le service worker", (await pub()) === "A" && await c.js("!!navigator.serviceWorker.controller"), await pub());
 
     console.log("--- 2. Publication B ---");
     version = "B";
     await c.aller(U); await dodo(800);
     T("premiere visite apres la publication : on voit B (avant : encore A)", (await pub()) === "B", await pub());
+    T("premiere visite apres la publication : les chapitres aussi viennent de B", (await chap()) === "B", await chap());
     await c.js("navigator.serviceWorker.ready.then(()=>1)"); await dodo(2000);
     await c.aller(U); await dodo(600); await c.aller(ACC); await dodo(600);
 
     console.log("--- 3. Hors ligne ---");
     etat = "coupe";
     await c.aller(U); await dodo(800);
+    T("hors ligne : les chapitres se lisent encore (B)", (await chap()) === "B", await chap());
     T("hors ligne : la page s'ouvre depuis le cache (B)", (await pub()) === "B" && (await c.js("document.body.innerText.length")) > 500, await pub());
     await c.aller(ACC); await dodo(800);
     T("hors ligne : l'accueil « / » (application installee) s'ouvre", (await pub()) === "B" && (await c.js("document.body.innerText.length")) > 500, await pub());

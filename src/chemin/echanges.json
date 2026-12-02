@@ -3,21 +3,53 @@
   "theme": "Quiet move",
   "titre": {
     "en": "Trading at the right time",
-    "fr": "Échanger au bon moment"
+    "fr": "Échanger au bon moment",
+    "es": "Cambiar en el momento justo",
+    "pt": "Trocar na hora certa",
+    "de": "Im richtigen Moment tauschen",
+    "ru": "Размен в нужный момент",
+    "it": "Cambiare al momento giusto",
+    "tr": "Doğru anda değişim",
+    "pl": "Wymiana w dobrym momencie",
+    "id": "Menukar di saat yang tepat"
   },
   "desc": {
     "en": "Even at equal points, a trade can help you or hurt you. Choose which one to offer, and which one to avoid.",
-    "fr": "À points égaux, un échange peut t'aider ou te nuire. Choisis lequel proposer, et lequel éviter."
+    "fr": "À points égaux, un échange peut t'aider ou te nuire. Choisis lequel proposer, et lequel éviter.",
+    "es": "Con los mismos puntos, un cambio puede ayudarte o perjudicarte. Elige cuál proponer y cuál evitar.",
+    "pt": "Com pontos iguais, uma troca pode ajudar ou atrapalhar você. Escolha qual propor e qual evitar.",
+    "de": "Bei gleichen Punkten kann ein Tausch dir helfen oder schaden. Wähle, welchen du anbietest und welchen du vermeidest.",
+    "ru": "При равных очках размен может помочь или навредить. Выбирай, какой предложить, а какого избежать.",
+    "it": "A parità di punti, un cambio può aiutarti o danneggiarti. Scegli quale proporre e quale evitare.",
+    "tr": "Puanlar eşitken bir değişim sana yarayabilir ya da zarar verebilir. Hangisini önereceğini, hangisinden kaçınacağını seç.",
+    "pl": "Przy równych punktach wymiana może ci pomóc albo zaszkodzić. Wybierz, którą zaproponować, a której uniknąć.",
+    "id": "Dengan poin yang sama, pertukaran bisa membantu atau merugikanmu. Pilih mana yang ditawarkan, mana yang dihindari."
   },
   "etapes": [
     {
       "titre": {
         "en": "You have more pieces: offer the trade",
-        "fr": "Tu as plus de pièces : propose l'échange"
+        "fr": "Tu as plus de pièces : propose l'échange",
+        "es": "Tienes más piezas: propón el cambio",
+        "pt": "Você tem mais peças: proponha a troca",
+        "de": "Du hast mehr Figuren: biete den Tausch an",
+        "ru": "У тебя больше фигур: предложи размен",
+        "it": "Hai più pezzi: proponi il cambio",
+        "tr": "Taşın daha çok: değişim öner",
+        "pl": "Masz więcej bierek: zaproponuj wymianę",
+        "id": "Bidakmu lebih banyak: tawarkan pertukaran"
       },
       "intro": {
         "en": "You have an extra piece? Offer to trade the others: fewer are left on the other side to bother you. Put your piece face to face with theirs, on a defended square.",
-        "fr": "Tu as une pièce de plus ? Propose l'échange des autres : il en reste moins en face pour te gêner. Mets ta pièce face à la sienne, sur une case défendue."
+        "fr": "Tu as une pièce de plus ? Propose l'échange des autres : il en reste moins en face pour te gêner. Mets ta pièce face à la sienne, sur une case défendue.",
+        "es": "¿Tienes una pieza de más? Propón cambiar las otras: quedarán menos enfrente para molestarte. Pon tu pieza frente a la suya, en una casilla defendida.",
+        "pt": "Você tem uma peça a mais? Proponha trocar as outras: sobram menos do outro lado para atrapalhar. Ponha sua peça diante da dele, em uma casa defendida.",
+        "de": "Du hast eine Figur mehr? Biete an, die anderen zu tauschen: Dann bleiben drüben weniger, die dich stören. Stell deine Figur der gegnerischen gegenüber, auf ein gedecktes Feld.",
+        "ru": "У тебя лишняя фигура? Предложи разменять остальные: у соперника останется меньше тех, кто мешает. Поставь свою фигуру напротив чужой, на защищённое поле.",
+        "it": "Hai un pezzo in più? Proponi di cambiare gli altri: dall'altra parte ne resteranno meno a darti fastidio. Metti il tuo pezzo di fronte al suo, su una casa difesa.",
+        "tr": "Bir taş fazlan mı var? Diğerlerini değişmeyi öner: karşıda seni rahatsız edecek daha az taş kalır. Taşını onunkinin karşısına, korunan bir kareye koy.",
+        "pl": "Masz o jedną bierkę więcej? Zaproponuj wymianę pozostałych: po drugiej stronie zostanie mniej tych, które ci przeszkadzają. Postaw swoją bierkę naprzeciw jego bierki, na bronionym polu.",
+        "id": "Kelebihan satu bidak? Tawarkan menukar yang lain: makin sedikit bidak lawan yang bisa mengganggumu. Taruh bidakmu berhadapan dengan bidaknya, di petak yang terlindungi."
       },
       "exos": [
         {
@@ -27,11 +59,27 @@
           ],
           "consigne": {
             "en": "You are a knight up. Offer to trade rooks.",
-            "fr": "Tu as un cavalier de plus. Propose l'échange des tours."
+            "fr": "Tu as un cavalier de plus. Propose l'échange des tours.",
+            "es": "Tienes un caballo de más. Propón el cambio de torres.",
+            "pt": "Você tem um cavalo a mais. Proponha a troca das torres.",
+            "de": "Du hast einen Springer mehr. Biete den Turmtausch an.",
+            "ru": "У тебя лишний конь. Предложи размен ладей.",
+            "it": "Hai un cavallo in più. Proponi il cambio delle torri.",
+            "tr": "Bir at fazlan var. Kale değişimi öner.",
+            "pl": "Masz o jednego skoczka więcej. Zaproponuj wymianę wież.",
+            "id": "Kamu kelebihan satu kuda. Tawarkan pertukaran benteng."
           },
           "apres": {
             "en": "Your knight defends your rook. If Black trades, they are left with only their king and pawns.",
-            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions."
+            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions.",
+            "es": "Tu caballo defiende tu torre. Si las negras cambian, solo les quedan el rey y peones.",
+            "pt": "Seu cavalo defende sua torre. Se as pretas trocarem, só restam a elas o rei e peões.",
+            "de": "Dein Springer deckt deinen Turm. Tauscht Schwarz, bleiben ihm nur der König und Bauern.",
+            "ru": "Твой конь защищает ладью. Если чёрные разменяются, у них останутся только король и пешки.",
+            "it": "Il tuo cavallo difende la tua torre. Se il Nero cambia, gli restano solo il re e dei pedoni.",
+            "tr": "Atın kaleni koruyor. Siyah değişirse elinde yalnızca şahı ve piyonlar kalır.",
+            "pl": "Twój skoczek broni wieży. Jeśli czarne się wymienią, zostanie im tylko król i piony.",
+            "id": "Kudamu melindungi bentengmu. Kalau Hitam menukar, yang tersisa hanya raja dan pion."
           },
           "aussi": [],
           "fautes": [
@@ -44,11 +92,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your rook to d2, defended, to trade rooks.",
-            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours."
+            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours.",
+            "es": "La idea de la lección: tu torre a d2, defendida, para cambiar las torres.",
+            "pt": "A ideia da lição: sua torre em d2, defendida, para trocar as torres.",
+            "de": "Die Idee der Lektion: dein Turm nach d2, gedeckt, um die Türme zu tauschen.",
+            "ru": "Идея урока: ладья на d2, под защитой, чтобы разменять ладьи.",
+            "it": "L'idea della lezione: la tua torre in d2, difesa, per cambiare le torri.",
+            "tr": "Dersin fikri: kaleleri değişmek için kalen korunan d2'ye.",
+            "pl": "Pomysł lekcji: wieża na d2, broniona, żeby wymienić wieże.",
+            "id": "Ide pelajaran ini: bentengmu ke d2, terlindungi, untuk menukar benteng."
           },
           "mieux": {
             "en": "Look for a defended square where you can offer to trade rooks.",
-            "fr": "Cherche une case défendue où proposer l'échange des tours."
+            "fr": "Cherche une case défendue où proposer l'échange des tours.",
+            "es": "Busca una casilla defendida donde proponer el cambio de torres.",
+            "pt": "Procure uma casa defendida onde propor a troca das torres.",
+            "de": "Such ein gedecktes Feld, auf dem du den Turmtausch anbieten kannst.",
+            "ru": "Найди защищённое поле, где можно предложить размен ладей.",
+            "it": "Cerca una casa difesa dove proporre il cambio delle torri.",
+            "tr": "Kale değişimi önerebileceğin, korunan bir kare ara.",
+            "pl": "Szukaj bronionego pola, na którym możesz zaproponować wymianę wież.",
+            "id": "Cari petak terlindungi untuk menawarkan pertukaran benteng."
           }
         },
         {
@@ -58,11 +122,27 @@
           ],
           "consigne": {
             "en": "You have a knight against a pawn. You can take the pawn on d4, but there is better: what do you want to trade?",
-            "fr": "Tu as un cavalier contre un pion. Tu peux prendre le pion d4, mais il y a mieux : que veux-tu échanger ?"
+            "fr": "Tu as un cavalier contre un pion. Tu peux prendre le pion d4, mais il y a mieux : que veux-tu échanger ?",
+            "es": "Tienes un caballo por un peón. Puedes capturar el peón d4, pero hay algo mejor: ¿qué quieres cambiar?",
+            "pt": "Você tem um cavalo por um peão. Pode capturar o peão d4, mas há algo melhor: o que você quer trocar?",
+            "de": "Du hast einen Springer gegen einen Bauern. Du kannst den Bauern d4 schlagen, aber es gibt Besseres: Was willst du tauschen?",
+            "ru": "У тебя конь за пешку. Можно взять пешку d4, но есть ход лучше: что ты хочешь разменять?",
+            "it": "Hai un cavallo contro un pedone. Puoi prendere il pedone d4, ma c'è di meglio: che cosa vuoi cambiare?",
+            "tr": "Bir piyona karşılık bir atın var. d4 piyonunu alabilirsin ama daha iyisi var: neyi değişmek istersin?",
+            "pl": "Masz skoczka za piona. Możesz zbić piona d4, ale jest coś lepszego: co chcesz wymienić?",
+            "id": "Kamu punya kuda lawan satu pion. Kamu bisa memakan pion d4, tetapi ada yang lebih baik: apa yang ingin kamu tukar?"
           },
           "apres": {
             "en": "Your knight defends your rook. If Black trades, they are left with only their king and pawns, against your knight and your pawns.",
-            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions, contre ton cavalier et tes pions."
+            "fr": "Ton cavalier défend ta tour. Si les Noirs échangent, il ne leur reste que leur roi et des pions, contre ton cavalier et tes pions.",
+            "es": "Tu caballo defiende tu torre. Si las negras cambian, solo les quedan el rey y peones, contra tu caballo y tus peones.",
+            "pt": "Seu cavalo defende sua torre. Se as pretas trocarem, só restam a elas o rei e peões, contra seu cavalo e seus peões.",
+            "de": "Dein Springer deckt deinen Turm. Tauscht Schwarz, bleiben ihm nur der König und Bauern gegen deinen Springer und deine Bauern.",
+            "ru": "Твой конь защищает ладью. Если чёрные разменяются, у них останутся только король и пешки против твоих коня и пешек.",
+            "it": "Il tuo cavallo difende la tua torre. Se il Nero cambia, gli restano solo il re e dei pedoni, contro il tuo cavallo e i tuoi pedoni.",
+            "tr": "Atın kaleni koruyor. Siyah değişirse, senin atına ve piyonlarına karşı elinde yalnızca şahı ve piyonlar kalır.",
+            "pl": "Twój skoczek broni wieży. Jeśli czarne się wymienią, zostanie im tylko król i piony przeciw twojemu skoczkowi i pionom.",
+            "id": "Kudamu melindungi bentengmu. Kalau Hitam menukar, yang tersisa hanya raja dan pion, melawan kuda dan pionmu."
           },
           "aussi": [],
           "fautes": [
@@ -71,11 +151,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your rook to d2, defended, to trade rooks.",
-            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours."
+            "fr": "L'idée de la leçon : ta tour en d2, défendue, pour échanger les tours.",
+            "es": "La idea de la lección: tu torre a d2, defendida, para cambiar las torres.",
+            "pt": "A ideia da lição: sua torre em d2, defendida, para trocar as torres.",
+            "de": "Die Idee der Lektion: dein Turm nach d2, gedeckt, um die Türme zu tauschen.",
+            "ru": "Идея урока: ладья на d2, под защитой, чтобы разменять ладьи.",
+            "it": "L'idea della lezione: la tua torre in d2, difesa, per cambiare le torri.",
+            "tr": "Dersin fikri: kaleleri değişmek için kalen korunan d2'ye.",
+            "pl": "Pomysł lekcji: wieża na d2, broniona, żeby wymienić wieże.",
+            "id": "Ide pelajaran ini: bentengmu ke d2, terlindungi, untuk menukar benteng."
           },
           "mieux": {
             "en": "Look for a defended square where you can offer to trade rooks.",
-            "fr": "Cherche une case défendue où proposer l'échange des tours."
+            "fr": "Cherche une case défendue où proposer l'échange des tours.",
+            "es": "Busca una casilla defendida donde proponer el cambio de torres.",
+            "pt": "Procure uma casa defendida onde propor a troca das torres.",
+            "de": "Such ein gedecktes Feld, auf dem du den Turmtausch anbieten kannst.",
+            "ru": "Найди защищённое поле, где можно предложить размен ладей.",
+            "it": "Cerca una casa difesa dove proporre il cambio delle torri.",
+            "tr": "Kale değişimi önerebileceğin, korunan bir kare ara.",
+            "pl": "Szukaj bronionego pola, na którym możesz zaproponować wymianę wież.",
+            "id": "Cari petak terlindungi untuk menawarkan pertukaran benteng."
           }
         },
         {
@@ -85,11 +181,27 @@
           ],
           "consigne": {
             "en": "You are a knight up, but the black queen threatens mate on e1. Defend by offering to trade queens.",
-            "fr": "Tu as un cavalier de plus, mais la dame noire menace mat en e1. Défends-toi en proposant l'échange des dames."
+            "fr": "Tu as un cavalier de plus, mais la dame noire menace mat en e1. Défends-toi en proposant l'échange des dames.",
+            "es": "Tienes un caballo de más, pero la dama negra amenaza mate en e1. Defiéndete proponiendo el cambio de damas.",
+            "pt": "Você tem um cavalo a mais, mas a dama preta ameaça mate em e1. Defenda-se propondo a troca das damas.",
+            "de": "Du hast einen Springer mehr, aber die schwarze Dame droht Matt auf e1. Verteidige dich, indem du den Damentausch anbietest.",
+            "ru": "У тебя лишний конь, но чёрный ферзь грозит матом на e1. Защитись, предложив размен ферзей.",
+            "it": "Hai un cavallo in più, ma la donna nera minaccia matto in e1. Difenditi proponendo il cambio delle donne.",
+            "tr": "Bir at fazlan var ama siyah vezir e1'de matla tehdit ediyor. Vezir değişimi önererek savun.",
+            "pl": "Masz o jednego skoczka więcej, ale czarny hetman grozi matem na e1. Broń się, proponując wymianę hetmanów.",
+            "id": "Kamu kelebihan satu kuda, tetapi menteri hitam mengancam skakmat di e1. Bertahanlah dengan menawarkan pertukaran menteri."
           },
           "apres": {
             "en": "Your queen guards e1, and your pawn on f2 defends it. If the black queen takes your rook on a1, you checkmate on e8.",
-            "fr": "Ta dame garde e1, et ton pion f2 la défend. Si la dame noire prend ta tour a1, tu fais mat en e8."
+            "fr": "Ta dame garde e1, et ton pion f2 la défend. Si la dame noire prend ta tour a1, tu fais mat en e8.",
+            "es": "Tu dama guarda e1, y tu peón f2 la defiende. Si la dama negra captura tu torre a1, das mate en e8.",
+            "pt": "Sua dama guarda e1, e seu peão f2 a defende. Se a dama preta capturar sua torre a1, você dá mate em e8.",
+            "de": "Deine Dame deckt e1, und dein Bauer f2 deckt sie. Schlägt die schwarze Dame deinen Turm a1, setzt du auf e8 matt.",
+            "ru": "Твой ферзь охраняет e1, а пешка f2 защищает его. Если чёрный ферзь возьмёт ладью a1, ты поставишь мат на e8.",
+            "it": "La tua donna controlla e1, e il tuo pedone f2 la difende. Se la donna nera prende la tua torre a1, dai matto in e8.",
+            "tr": "Vezirin e1'i, f2 piyonun da vezirini koruyor. Siyah vezir a1 kaleni alırsa e8'de mat edersin.",
+            "pl": "Twój hetman pilnuje e1, a pion f2 go broni. Jeśli czarny hetman zbije wieżę a1, dasz mata na e8.",
+            "id": "Menterimu menjaga e1, dan pionmu di f2 melindunginya. Kalau menteri hitam memakan bentengmu di a1, kamu skakmat di e8."
           },
           "aussi": [],
           "fautes": [
@@ -126,11 +238,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to e3, defended, to trade queens.",
-            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames."
+            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames.",
+            "es": "La idea de la lección: tu dama a e3, defendida, para cambiar las damas.",
+            "pt": "A ideia da lição: sua dama em e3, defendida, para trocar as damas.",
+            "de": "Die Idee der Lektion: deine Dame nach e3, gedeckt, um die Damen zu tauschen.",
+            "ru": "Идея урока: ферзь на e3, под защитой, чтобы разменять ферзей.",
+            "it": "L'idea della lezione: la tua donna in e3, difesa, per cambiare le donne.",
+            "tr": "Dersin fikri: vezirleri değişmek için vezirin korunan e3'e.",
+            "pl": "Pomysł lekcji: hetman na e3, broniony, żeby wymienić hetmany.",
+            "id": "Ide pelajaran ini: menterimu ke e3, terlindungi, untuk menukar menteri."
           },
           "mieux": {
             "en": "Look for a way to guard e1 while offering to trade queens.",
-            "fr": "Cherche comment garder e1 en proposant l'échange des dames."
+            "fr": "Cherche comment garder e1 en proposant l'échange des dames.",
+            "es": "Busca cómo guardar e1 proponiendo el cambio de damas.",
+            "pt": "Procure como guardar e1 propondo a troca das damas.",
+            "de": "Such einen Weg, e1 zu decken und dabei den Damentausch anzubieten.",
+            "ru": "Найди, как охранять e1 и при этом предложить размен ферзей.",
+            "it": "Cerca come controllare e1 proponendo il cambio delle donne.",
+            "tr": "Vezir değişimi önererek e1'i korumanın yolunu ara.",
+            "pl": "Szukaj sposobu, żeby pilnować e1 i zaproponować wymianę hetmanów.",
+            "id": "Cari cara menjaga e1 sambil menawarkan pertukaran menteri."
           }
         }
       ]
@@ -138,11 +266,27 @@
     {
       "titre": {
         "en": "You have less: keep your pieces",
-        "fr": "Tu as moins : garde tes pièces"
+        "fr": "Tu as moins : garde tes pièces",
+        "es": "Tienes menos: conserva tus piezas",
+        "pt": "Você tem menos: guarde suas peças",
+        "de": "Du hast weniger: behalte deine Figuren",
+        "ru": "У тебя меньше: береги фигуры",
+        "it": "Hai meno: tieni i tuoi pezzi",
+        "tr": "Sende daha az var: taşlarını tut",
+        "pl": "Masz mniej: zachowaj bierki",
+        "id": "Kamu kurang: simpan bidakmu"
       },
       "intro": {
         "en": "You are a pawn down? Keep your queen: as long as it is there, you can fight back. If your opponent offers a trade, say no.",
-        "fr": "Tu as un pion de moins ? Garde ta dame : tant qu'elle est là, tu peux te rattraper. Si l'adversaire propose l'échange, refuse-le."
+        "fr": "Tu as un pion de moins ? Garde ta dame : tant qu'elle est là, tu peux te rattraper. Si l'adversaire propose l'échange, refuse-le.",
+        "es": "¿Tienes un peón de menos? Conserva tu dama: mientras esté ahí, puedes recuperarte. Si tu rival propone el cambio, recházalo.",
+        "pt": "Você tem um peão a menos? Guarde sua dama: enquanto ela estiver ali, dá para se recuperar. Se o adversário propuser a troca, recuse.",
+        "de": "Du hast einen Bauern weniger? Behalte deine Dame: Solange sie da ist, kannst du aufholen. Bietet dein Gegner den Tausch an, lehn ihn ab.",
+        "ru": "У тебя на пешку меньше? Береги ферзя: пока он на доске, всё можно отыграть. Если соперник предлагает размен, откажись.",
+        "it": "Hai un pedone in meno? Tieni la donna: finché c'è, puoi recuperare. Se l'avversario propone il cambio, rifiutalo.",
+        "tr": "Bir piyon eksiğin mi var? Vezirini tut: o tahtadayken durumu toparlayabilirsin. Rakibin değişim önerirse reddet.",
+        "pl": "Masz o pion mniej? Zachowaj hetmana: dopóki jest, możesz odrobić straty. Jeśli przeciwnik proponuje wymianę, odmów.",
+        "id": "Kurang satu pion? Simpan menterimu: selama ia ada, kamu bisa mengejar. Kalau lawan menawarkan pertukaran, tolak."
       },
       "exos": [
         {
@@ -152,11 +296,27 @@
           ],
           "consigne": {
             "en": "You are a pawn down, and the black queen offers a trade. Refuse it, and attack the pawns on a7 and f7 at once.",
-            "fr": "Tu as un pion de moins, et la dame noire propose l'échange. Refuse-le, et attaque les pions a7 et f7 à la fois."
+            "fr": "Tu as un pion de moins, et la dame noire propose l'échange. Refuse-le, et attaque les pions a7 et f7 à la fois.",
+            "es": "Tienes un peón de menos, y la dama negra propone el cambio. Recházalo y ataca a la vez los peones a7 y f7.",
+            "pt": "Você tem um peão a menos, e a dama preta propõe a troca. Recuse e ataque ao mesmo tempo os peões a7 e f7.",
+            "de": "Du hast einen Bauern weniger, und die schwarze Dame bietet den Tausch an. Lehn ab und greif die Bauern a7 und f7 zugleich an.",
+            "ru": "У тебя на пешку меньше, и чёрный ферзь предлагает размен. Откажись и напади сразу на пешки a7 и f7.",
+            "it": "Hai un pedone in meno, e la donna nera propone il cambio. Rifiutalo e attacca insieme i pedoni a7 e f7.",
+            "tr": "Bir piyon eksiğin var ve siyah vezir değişim öneriyor. Reddet ve a7 ile f7 piyonlarını aynı anda tehdit et.",
+            "pl": "Masz o pion mniej, a czarny hetman proponuje wymianę. Odmów i zaatakuj naraz piony a7 i f7.",
+            "id": "Kamu kurang satu pion, dan menteri hitam menawarkan pertukaran. Tolak, dan serang pion a7 dan f7 sekaligus."
           },
           "apres": {
             "en": "From e7 your queen attacks a7 and f7. In a pawn endgame, your missing pawn would have mattered much more.",
-            "fr": "De e7, ta dame attaque a7 et f7. Dans une finale de pions, ton pion de moins aurait compté bien plus."
+            "fr": "De e7, ta dame attaque a7 et f7. Dans une finale de pions, ton pion de moins aurait compté bien plus.",
+            "es": "Desde e7, tu dama ataca a7 y f7. En un final de peones, tu peón de menos habría pesado mucho más.",
+            "pt": "De e7, sua dama ataca a7 e f7. Em um final de peões, seu peão a menos pesaria muito mais.",
+            "de": "Von e7 aus greift deine Dame a7 und f7 an. In einem Bauernendspiel hätte dein fehlender Bauer viel mehr gezählt.",
+            "ru": "С e7 твой ферзь нападает на a7 и f7. В пешечном эндшпиле недостающая пешка значила бы гораздо больше.",
+            "it": "Da e7 la tua donna attacca a7 e f7. In un finale di pedoni, il pedone in meno avrebbe pesato molto di più.",
+            "tr": "e7'den vezirin a7 ve f7'yi tehdit ediyor. Bir piyon oyun sonunda eksik piyonun çok daha ağır basardı.",
+            "pl": "Z e7 twój hetman atakuje a7 i f7. W końcówce pionowej brakujący pion znaczyłby o wiele więcej.",
+            "id": "Dari e7, menterimu menyerang a7 dan f7. Di akhir permainan pion, kekurangan satu pion akan jauh lebih terasa."
           },
           "aussi": [],
           "fautes": [
@@ -187,11 +347,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to e7, to attack a7 and f7.",
-            "fr": "L'idée de la leçon : ta dame en e7, pour attaquer a7 et f7."
+            "fr": "L'idée de la leçon : ta dame en e7, pour attaquer a7 et f7.",
+            "es": "La idea de la lección: tu dama a e7, para atacar a7 y f7.",
+            "pt": "A ideia da lição: sua dama em e7, para atacar a7 e f7.",
+            "de": "Die Idee der Lektion: deine Dame nach e7, um a7 und f7 anzugreifen.",
+            "ru": "Идея урока: ферзь на e7, чтобы напасть на a7 и f7.",
+            "it": "L'idea della lezione: la tua donna in e7, per attaccare a7 e f7.",
+            "tr": "Dersin fikri: a7 ve f7'yi tehdit etmek için vezirin e7'ye.",
+            "pl": "Pomysł lekcji: hetman na e7, żeby zaatakować a7 i f7.",
+            "id": "Ide pelajaran ini: menterimu ke e7, untuk menyerang a7 dan f7."
           },
           "mieux": {
             "en": "Look for the square from which your queen attacks a7 and f7.",
-            "fr": "Cherche la case d'où ta dame attaque a7 et f7."
+            "fr": "Cherche la case d'où ta dame attaque a7 et f7.",
+            "es": "Busca la casilla desde la que tu dama ataca a7 y f7.",
+            "pt": "Procure a casa de onde sua dama ataca a7 e f7.",
+            "de": "Such das Feld, von dem aus deine Dame a7 und f7 angreift.",
+            "ru": "Найди поле, откуда твой ферзь нападает на a7 и f7.",
+            "it": "Cerca la casa da cui la tua donna attacca a7 e f7.",
+            "tr": "Vezirinin a7 ve f7'yi tehdit ettiği kareyi ara.",
+            "pl": "Szukaj pola, z którego hetman atakuje a7 i f7.",
+            "id": "Cari petak tempat menterimu menyerang a7 dan f7."
           }
         },
         {
@@ -201,11 +377,27 @@
           ],
           "consigne": {
             "en": "A pawn down again, and the black queen attacks yours. Keep the queens: attack c6, and defend your pawn on b2.",
-            "fr": "Encore un pion de moins, et la dame noire attaque la tienne. Garde les dames : attaque c6, et défends ton pion b2."
+            "fr": "Encore un pion de moins, et la dame noire attaque la tienne. Garde les dames : attaque c6, et défends ton pion b2.",
+            "es": "Otra vez un peón de menos, y la dama negra ataca la tuya. Conserva las damas: ataca c6 y defiende tu peón b2.",
+            "pt": "De novo um peão a menos, e a dama preta ataca a sua. Mantenha as damas: ataque c6 e defenda seu peão b2.",
+            "de": "Wieder ein Bauer weniger, und die schwarze Dame greift deine an. Behalte die Damen: Greif c6 an und deck deinen Bauern b2.",
+            "ru": "Снова на пешку меньше, и чёрный ферзь нападает на твоего. Сохрани ферзей: напади на c6 и защити пешку b2.",
+            "it": "Ancora un pedone in meno, e la donna nera attacca la tua. Tieni le donne: attacca c6 e difendi il tuo pedone b2.",
+            "tr": "Yine bir piyon eksiğin var ve siyah vezir seninkini tehdit ediyor. Vezirleri tut: c6'yı tehdit et ve b2 piyonunu koru.",
+            "pl": "Znów o pion mniej, a czarny hetman atakuje twojego. Zachowaj hetmany: zaatakuj c6 i obroń piona b2.",
+            "id": "Lagi-lagi kurang satu pion, dan menteri hitam menyerang menterimu. Simpan menteri: serang c6, dan lindungi pionmu di b2."
           },
           "apres": {
             "en": "From c2 your queen attacks c6 and defends your pawn on b2. You keep your best piece for later.",
-            "fr": "De c2, ta dame attaque c6 et défend ton pion b2. Tu gardes ta meilleure pièce pour la suite."
+            "fr": "De c2, ta dame attaque c6 et défend ton pion b2. Tu gardes ta meilleure pièce pour la suite.",
+            "es": "Desde c2, tu dama ataca c6 y defiende tu peón b2. Conservas tu mejor pieza para lo que viene.",
+            "pt": "De c2, sua dama ataca c6 e defende seu peão b2. Você guarda sua melhor peça para depois.",
+            "de": "Von c2 aus greift deine Dame c6 an und deckt deinen Bauern b2. Du behältst deine beste Figur für später.",
+            "ru": "С c2 твой ферзь нападает на c6 и защищает пешку b2. Лучшая фигура остаётся у тебя на будущее.",
+            "it": "Da c2 la tua donna attacca c6 e difende il tuo pedone b2. Tieni il tuo pezzo migliore per il seguito.",
+            "tr": "c2'den vezirin c6'yı tehdit ediyor ve b2 piyonunu koruyor. En iyi taşını sonrası için saklıyorsun.",
+            "pl": "Z c2 twój hetman atakuje c6 i broni piona b2. Zachowujesz najlepszą bierkę na później.",
+            "id": "Dari c2, menterimu menyerang c6 dan melindungi pionmu di b2. Kamu menyimpan bidak terbaikmu untuk nanti."
           },
           "aussi": [],
           "fautes": [
@@ -236,11 +428,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to c2, to attack c6 and defend b2.",
-            "fr": "L'idée de la leçon : ta dame en c2, pour attaquer c6 et défendre b2."
+            "fr": "L'idée de la leçon : ta dame en c2, pour attaquer c6 et défendre b2.",
+            "es": "La idea de la lección: tu dama a c2, para atacar c6 y defender b2.",
+            "pt": "A ideia da lição: sua dama em c2, para atacar c6 e defender b2.",
+            "de": "Die Idee der Lektion: deine Dame nach c2, um c6 anzugreifen und b2 zu decken.",
+            "ru": "Идея урока: ферзь на c2, чтобы напасть на c6 и защитить b2.",
+            "it": "L'idea della lezione: la tua donna in c2, per attaccare c6 e difendere b2.",
+            "tr": "Dersin fikri: c6'yı tehdit edip b2'yi korumak için vezirin c2'ye.",
+            "pl": "Pomysł lekcji: hetman na c2, żeby zaatakować c6 i bronić b2.",
+            "id": "Ide pelajaran ini: menterimu ke c2, untuk menyerang c6 dan melindungi b2."
           },
           "mieux": {
             "en": "Look for the square from which your queen attacks c6 and defends b2.",
-            "fr": "Cherche la case d'où ta dame attaque c6 et défend b2."
+            "fr": "Cherche la case d'où ta dame attaque c6 et défend b2.",
+            "es": "Busca la casilla desde la que tu dama ataca c6 y defiende b2.",
+            "pt": "Procure a casa de onde sua dama ataca c6 e defende b2.",
+            "de": "Such das Feld, von dem aus deine Dame c6 angreift und b2 deckt.",
+            "ru": "Найди поле, откуда твой ферзь нападает на c6 и защищает b2.",
+            "it": "Cerca la casa da cui la tua donna attacca c6 e difende b2.",
+            "tr": "Vezirinin c6'yı tehdit ettiği ve b2'yi koruduğu kareyi ara.",
+            "pl": "Szukaj pola, z którego hetman atakuje c6 i broni b2.",
+            "id": "Cari petak tempat menterimu menyerang c6 dan melindungi b2."
           }
         }
       ]
@@ -248,11 +456,27 @@
     {
       "titre": {
         "en": "Your sleeping piece for their good one",
-        "fr": "Ta pièce endormie contre sa bonne pièce"
+        "fr": "Ta pièce endormie contre sa bonne pièce",
+        "es": "Tu pieza dormida por su buena pieza",
+        "pt": "Sua peça adormecida pela boa peça dele",
+        "de": "Deine schlafende Figur gegen die gute",
+        "ru": "Твоя спящая фигура на его хорошую",
+        "it": "Il tuo pezzo addormentato per il suo buono",
+        "tr": "Uyuyan taşına karşılık onun iyi taşı",
+        "pl": "Twoja śpiąca bierka za jego dobrą",
+        "id": "Bidak tidurmu ditukar bidak bagusnya"
       },
       "intro": {
         "en": "Two bishops are worth three points each, but one can sleep while the other works. Trade your sleeping bishop for the working one.",
-        "fr": "Deux fous valent trois points chacun, mais l'un peut dormir et l'autre travailler. Échange ton fou endormi contre le fou qui travaille."
+        "fr": "Deux fous valent trois points chacun, mais l'un peut dormir et l'autre travailler. Échange ton fou endormi contre le fou qui travaille.",
+        "es": "Dos alfiles valen tres puntos cada uno, pero uno puede dormir y el otro trabajar. Cambia tu alfil dormido por el alfil que trabaja.",
+        "pt": "Dois bispos valem três pontos cada, mas um pode dormir e o outro trabalhar. Troque seu bispo adormecido pelo bispo que trabalha.",
+        "de": "Zwei Läufer sind je drei Punkte wert, aber der eine kann schlafen und der andere arbeiten. Tausch deinen schlafenden Läufer gegen den, der arbeitet.",
+        "ru": "Два слона стоят по три очка, но один может спать, а другой работать. Разменяй своего спящего слона на работающего.",
+        "it": "Due alfieri valgono tre punti ciascuno, ma uno può dormire e l'altro lavorare. Cambia il tuo alfiere addormentato con quello che lavora.",
+        "tr": "İki filin her biri üç puan eder ama biri uyurken öteki çalışabilir. Uyuyan filini çalışan fille değiş.",
+        "pl": "Dwa gońce są warte po trzy punkty, ale jeden może spać, a drugi pracować. Wymień swojego śpiącego gońca na tego, który pracuje.",
+        "id": "Dua gajah masing-masing bernilai tiga poin, tetapi yang satu bisa tidur dan yang lain bekerja. Tukar gajahmu yang tidur dengan gajah yang bekerja."
       },
       "exos": [
         {
@@ -262,11 +486,27 @@
           ],
           "consigne": {
             "en": "The black bishop attacks your rook on a1, and your bishop has only three squares. Offer to trade bishops.",
-            "fr": "Le fou noir attaque ta tour a1, et ton fou n'a que trois cases. Propose l'échange des fous."
+            "fr": "Le fou noir attaque ta tour a1, et ton fou n'a que trois cases. Propose l'échange des fous.",
+            "es": "El alfil negro ataca tu torre a1, y tu alfil solo tiene tres casillas. Propón el cambio de alfiles.",
+            "pt": "O bispo preto ataca sua torre a1, e seu bispo só tem três casas. Proponha a troca dos bispos.",
+            "de": "Der schwarze Läufer greift deinen Turm a1 an, und dein Läufer hat nur drei Felder. Biete den Läufertausch an.",
+            "ru": "Чёрный слон нападает на ладью a1, а у твоего слона всего три поля. Предложи размен слонов.",
+            "it": "L'alfiere nero attacca la tua torre a1, e il tuo alfiere ha solo tre case. Proponi il cambio degli alfieri.",
+            "tr": "Siyah fil a1 kaleni tehdit ediyor ve filinin yalnızca üç karesi var. Fil değişimi öner.",
+            "pl": "Czarny goniec atakuje wieżę a1, a twój goniec ma tylko trzy pola. Zaproponuj wymianę gońców.",
+            "id": "Gajah hitam menyerang bentengmu di a1, dan gajahmu hanya punya tiga petak. Tawarkan pertukaran gajah."
           },
           "apres": {
             "en": "Your bishop shields the rook and offers the trade. It had only three squares, the black bishop had twelve: the trade helps you.",
-            "fr": "Ton fou cache la tour et propose l'échange. Il n'avait que trois cases, le fou noir en avait douze : l'échange t'aide."
+            "fr": "Ton fou cache la tour et propose l'échange. Il n'avait que trois cases, le fou noir en avait douze : l'échange t'aide.",
+            "es": "Tu alfil tapa la torre y propone el cambio. Solo tenía tres casillas, el alfil negro tenía doce: el cambio te ayuda.",
+            "pt": "Seu bispo cobre a torre e propõe a troca. Ele só tinha três casas, o bispo preto tinha doze: a troca ajuda você.",
+            "de": "Dein Läufer schirmt den Turm ab und bietet den Tausch an. Er hatte nur drei Felder, der schwarze Läufer zwölf: Der Tausch hilft dir.",
+            "ru": "Твой слон прикрывает ладью и предлагает размен. У него было всего три поля, у чёрного слона двенадцать: размен тебе на руку.",
+            "it": "Il tuo alfiere copre la torre e propone il cambio. Aveva solo tre case, l'alfiere nero dodici: il cambio ti aiuta.",
+            "tr": "Filin kaleyi kapatıyor ve değişim öneriyor. Onun yalnızca üç karesi vardı, siyah filin on iki: değişim senin işine yarar.",
+            "pl": "Twój goniec zasłania wieżę i proponuje wymianę. Miał tylko trzy pola, czarny goniec dwanaście: wymiana ci pomaga.",
+            "id": "Gajahmu menutupi benteng dan menawarkan pertukaran. Ia hanya punya tiga petak, gajah hitam dua belas: pertukaran ini membantumu."
           },
           "aussi": [],
           "fautes": [
@@ -298,11 +538,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your bishop to b2, to trade bishops.",
-            "fr": "L'idée de la leçon : ton fou en b2, pour échanger les fous."
+            "fr": "L'idée de la leçon : ton fou en b2, pour échanger les fous.",
+            "es": "La idea de la lección: tu alfil a b2, para cambiar los alfiles.",
+            "pt": "A ideia da lição: seu bispo em b2, para trocar os bispos.",
+            "de": "Die Idee der Lektion: dein Läufer nach b2, um die Läufer zu tauschen.",
+            "ru": "Идея урока: слон на b2, чтобы разменять слонов.",
+            "it": "L'idea della lezione: il tuo alfiere in b2, per cambiare gli alfieri.",
+            "tr": "Dersin fikri: filleri değişmek için filin b2'ye.",
+            "pl": "Pomysł lekcji: goniec na b2, żeby wymienić gońce.",
+            "id": "Ide pelajaran ini: gajahmu ke b2, untuk menukar gajah."
           },
           "mieux": {
             "en": "Look for a way to shield your rook while offering to trade bishops.",
-            "fr": "Cherche comment cacher ta tour en proposant l'échange des fous."
+            "fr": "Cherche comment cacher ta tour en proposant l'échange des fous.",
+            "es": "Busca cómo tapar tu torre proponiendo el cambio de alfiles.",
+            "pt": "Procure como cobrir sua torre propondo a troca dos bispos.",
+            "de": "Such einen Weg, deinen Turm abzuschirmen und dabei den Läufertausch anzubieten.",
+            "ru": "Найди, как прикрыть ладью и при этом предложить размен слонов.",
+            "it": "Cerca come coprire la tua torre proponendo il cambio degli alfieri.",
+            "tr": "Fil değişimi önererek kaleni kapatmanın yolunu ara.",
+            "pl": "Szukaj sposobu, żeby zasłonić wieżę i zaproponować wymianę gońców.",
+            "id": "Cari cara menutupi bentengmu sambil menawarkan pertukaran gajah."
           }
         },
         {
@@ -312,11 +568,27 @@
           ],
           "consigne": {
             "en": "Your bishop has only one square, the black bishop has eleven. Offer the trade.",
-            "fr": "Ton fou n'a qu'une case, le fou noir en a onze. Propose l'échange."
+            "fr": "Ton fou n'a qu'une case, le fou noir en a onze. Propose l'échange.",
+            "es": "Tu alfil solo tiene una casilla, el alfil negro tiene once. Propón el cambio.",
+            "pt": "Seu bispo só tem uma casa, o bispo preto tem onze. Proponha a troca.",
+            "de": "Dein Läufer hat nur ein Feld, der schwarze Läufer elf. Biete den Tausch an.",
+            "ru": "У твоего слона всего одно поле, у чёрного слона одиннадцать. Предложи размен.",
+            "it": "Il tuo alfiere ha una sola casa, l'alfiere nero ne ha undici. Proponi il cambio.",
+            "tr": "Filinin yalnızca bir karesi var, siyah filin on bir. Değişim öner.",
+            "pl": "Twój goniec ma tylko jedno pole, czarny goniec jedenaście. Zaproponuj wymianę.",
+            "id": "Gajahmu hanya punya satu petak, gajah hitam sebelas. Tawarkan pertukaran."
           },
           "apres": {
             "en": "If Black takes on c2, your queen takes back: your sleeping bishop is gone, along with their active one.",
-            "fr": "Si les Noirs prennent en c2, ta dame reprend : ton fou endormi a disparu avec leur fou actif."
+            "fr": "Si les Noirs prennent en c2, ta dame reprend : ton fou endormi a disparu avec leur fou actif.",
+            "es": "Si las negras capturan en c2, tu dama recaptura: tu alfil dormido ha desaparecido junto con su alfil activo.",
+            "pt": "Se as pretas capturarem em c2, sua dama recaptura: seu bispo adormecido sumiu junto com o bispo ativo delas.",
+            "de": "Schlägt Schwarz auf c2, schlägt deine Dame zurück: Dein schlafender Läufer ist weg, und der aktive schwarze auch.",
+            "ru": "Если чёрные возьмут на c2, твой ферзь возьмёт в ответ: спящий слон исчезнет вместе с их активным слоном.",
+            "it": "Se il Nero prende in c2, la tua donna riprende: il tuo alfiere addormentato è sparito insieme al suo alfiere attivo.",
+            "tr": "Siyah c2'de alırsa vezirin geri alır: uyuyan filin, onun etkin filiyle birlikte gider.",
+            "pl": "Jeśli czarne zbiją na c2, twój hetman odbije: śpiący goniec znika razem z ich aktywnym gońcem.",
+            "id": "Kalau Hitam memakan di c2, menterimu memakan balik: gajahmu yang tidur hilang bersama gajah aktif mereka."
           },
           "aussi": [],
           "fautes": [
@@ -343,11 +615,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your bishop to c2, to trade bishops.",
-            "fr": "L'idée de la leçon : ton fou en c2, pour échanger les fous."
+            "fr": "L'idée de la leçon : ton fou en c2, pour échanger les fous.",
+            "es": "La idea de la lección: tu alfil a c2, para cambiar los alfiles.",
+            "pt": "A ideia da lição: seu bispo em c2, para trocar os bispos.",
+            "de": "Die Idee der Lektion: dein Läufer nach c2, um die Läufer zu tauschen.",
+            "ru": "Идея урока: слон на c2, чтобы разменять слонов.",
+            "it": "L'idea della lezione: il tuo alfiere in c2, per cambiare gli alfieri.",
+            "tr": "Dersin fikri: filleri değişmek için filin c2'ye.",
+            "pl": "Pomysł lekcji: goniec na c2, żeby wymienić gońce.",
+            "id": "Ide pelajaran ini: gajahmu ke c2, untuk menukar gajah."
           },
           "mieux": {
             "en": "Look for a way to offer to trade bishops.",
-            "fr": "Cherche comment proposer l'échange des fous."
+            "fr": "Cherche comment proposer l'échange des fous.",
+            "es": "Busca cómo proponer el cambio de alfiles.",
+            "pt": "Procure como propor a troca dos bispos.",
+            "de": "Such einen Weg, den Läufertausch anzubieten.",
+            "ru": "Найди, как предложить размен слонов.",
+            "it": "Cerca come proporre il cambio degli alfieri.",
+            "tr": "Fil değişimi önermenin yolunu ara.",
+            "pl": "Szukaj sposobu, żeby zaproponować wymianę gońców.",
+            "id": "Cari cara menawarkan pertukaran gajah."
           }
         }
       ]
@@ -355,11 +643,27 @@
     {
       "titre": {
         "en": "Trade the piece attacking your king",
-        "fr": "Échanger la pièce qui attaque ton roi"
+        "fr": "Échanger la pièce qui attaque ton roi",
+        "es": "Cambiar la pieza que ataca a tu rey",
+        "pt": "Trocar a peça que ataca seu rei",
+        "de": "Die Figur tauschen, die deinen König angreift",
+        "ru": "Разменять фигуру, атакующую короля",
+        "it": "Cambiare il pezzo che attacca il tuo re",
+        "tr": "Şahına saldıran taşı değişmek",
+        "pl": "Wymienić bierkę, która atakuje króla",
+        "id": "Menukar bidak yang menyerang rajamu"
       },
       "intro": {
         "en": "An attack often needs the queen. If it aims at your king with another piece, offer to trade queens, on a defended square.",
-        "fr": "Une attaque a souvent besoin de la dame. Si elle vise ton roi avec une autre pièce, propose l'échange des dames, sur une case défendue."
+        "fr": "Une attaque a souvent besoin de la dame. Si elle vise ton roi avec une autre pièce, propose l'échange des dames, sur une case défendue.",
+        "es": "Un ataque suele necesitar la dama. Si apunta a tu rey junto con otra pieza, propón el cambio de damas, en una casilla defendida.",
+        "pt": "Um ataque costuma precisar da dama. Se ela mira seu rei junto com outra peça, proponha a troca das damas, em uma casa defendida.",
+        "de": "Ein Angriff braucht oft die Dame. Zielt sie zusammen mit einer anderen Figur auf deinen König, biete den Damentausch an, auf einem gedeckten Feld.",
+        "ru": "Атаке часто нужен ферзь. Если он вместе с другой фигурой целит в твоего короля, предложи размен ферзей на защищённом поле.",
+        "it": "Un attacco ha spesso bisogno della donna. Se mira al tuo re insieme a un altro pezzo, proponi il cambio delle donne, su una casa difesa.",
+        "tr": "Saldırı çoğu zaman vezire ihtiyaç duyar. Başka bir taşla birlikte şahını hedef alıyorsa, korunan bir karede vezir değişimi öner.",
+        "pl": "Atak często potrzebuje hetmana. Jeśli celuje w twojego króla razem z inną bierką, zaproponuj wymianę hetmanów na bronionym polu.",
+        "id": "Serangan sering membutuhkan menteri. Kalau ia mengincar rajamu bersama bidak lain, tawarkan pertukaran menteri di petak yang terlindungi."
       },
       "exos": [
         {
@@ -369,11 +673,27 @@
           ],
           "consigne": {
             "en": "The black queen and bishop threaten mate on g2. Parry it by offering to trade queens.",
-            "fr": "La dame et le fou noirs menacent mat en g2. Pare en proposant l'échange des dames."
+            "fr": "La dame et le fou noirs menacent mat en g2. Pare en proposant l'échange des dames.",
+            "es": "La dama y el alfil negros amenazan mate en g2. Páralo proponiendo el cambio de damas.",
+            "pt": "A dama e o bispo pretos ameaçam mate em g2. Defenda-se propondo a troca das damas.",
+            "de": "Die schwarze Dame und der schwarze Läufer drohen Matt auf g2. Wehr es ab, indem du den Damentausch anbietest.",
+            "ru": "Чёрные ферзь и слон грозят матом на g2. Отрази угрозу, предложив размен ферзей.",
+            "it": "La donna e l'alfiere neri minacciano matto in g2. Para la minaccia proponendo il cambio delle donne.",
+            "tr": "Siyah vezir ve fil g2'de matla tehdit ediyor. Vezir değişimi önererek karşıla.",
+            "pl": "Czarny hetman i czarny goniec grożą matem na g2. Obroń się, proponując wymianę hetmanów.",
+            "id": "Menteri dan gajah hitam mengancam skakmat di g2. Tangkis dengan menawarkan pertukaran menteri."
           },
           "apres": {
             "en": "Your queen guards g2, and your pawn on h3 defends it. If Black trades, there is no more mate on g2.",
-            "fr": "Ta dame garde g2, et ton pion h3 la défend. Si les Noirs échangent, il n'y a plus de mat en g2."
+            "fr": "Ta dame garde g2, et ton pion h3 la défend. Si les Noirs échangent, il n'y a plus de mat en g2.",
+            "es": "Tu dama guarda g2, y tu peón h3 la defiende. Si las negras cambian, ya no hay mate en g2.",
+            "pt": "Sua dama guarda g2, e seu peão h3 a defende. Se as pretas trocarem, não há mais mate em g2.",
+            "de": "Deine Dame deckt g2, und dein Bauer h3 deckt sie. Tauscht Schwarz, gibt es kein Matt mehr auf g2.",
+            "ru": "Твой ферзь охраняет g2, а пешка h3 защищает его. Если чёрные разменяются, мата на g2 больше нет.",
+            "it": "La tua donna controlla g2, e il tuo pedone h3 la difende. Se il Nero cambia, non c'è più matto in g2.",
+            "tr": "Vezirin g2'yi, h3 piyonun da vezirini koruyor. Siyah değişirse g2'de artık mat yok.",
+            "pl": "Twój hetman pilnuje g2, a pion h3 go broni. Jeśli czarne się wymienią, mata na g2 już nie ma.",
+            "id": "Menterimu menjaga g2, dan pionmu di h3 melindunginya. Kalau Hitam menukar, tak ada lagi skakmat di g2."
           },
           "aussi": [],
           "fautes": [
@@ -413,11 +733,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to g4, defended, to trade queens.",
-            "fr": "L'idée de la leçon : ta dame en g4, défendue, pour échanger les dames."
+            "fr": "L'idée de la leçon : ta dame en g4, défendue, pour échanger les dames.",
+            "es": "La idea de la lección: tu dama a g4, defendida, para cambiar las damas.",
+            "pt": "A ideia da lição: sua dama em g4, defendida, para trocar as damas.",
+            "de": "Die Idee der Lektion: deine Dame nach g4, gedeckt, um die Damen zu tauschen.",
+            "ru": "Идея урока: ферзь на g4, под защитой, чтобы разменять ферзей.",
+            "it": "L'idea della lezione: la tua donna in g4, difesa, per cambiare le donne.",
+            "tr": "Dersin fikri: vezirleri değişmek için vezirin korunan g4'e.",
+            "pl": "Pomysł lekcji: hetman na g4, broniony, żeby wymienić hetmany.",
+            "id": "Ide pelajaran ini: menterimu ke g4, terlindungi, untuk menukar menteri."
           },
           "mieux": {
             "en": "Look for a defended square where you can offer to trade queens.",
-            "fr": "Cherche une case défendue où proposer l'échange des dames."
+            "fr": "Cherche une case défendue où proposer l'échange des dames.",
+            "es": "Busca una casilla defendida donde proponer el cambio de damas.",
+            "pt": "Procure uma casa defendida onde propor a troca das damas.",
+            "de": "Such ein gedecktes Feld, auf dem du den Damentausch anbieten kannst.",
+            "ru": "Найди защищённое поле, где можно предложить размен ферзей.",
+            "it": "Cerca una casa difesa dove proporre il cambio delle donne.",
+            "tr": "Vezir değişimi önerebileceğin, korunan bir kare ara.",
+            "pl": "Szukaj bronionego pola, na którym możesz zaproponować wymianę hetmanów.",
+            "id": "Cari petak terlindungi untuk menawarkan pertukaran menteri."
           }
         },
         {
@@ -427,11 +763,27 @@
           ],
           "consigne": {
             "en": "The black bishop wants to come to h3, and then the black queen would mate on g2. Stop the attack by offering to trade queens.",
-            "fr": "Le fou noir veut venir en h3, puis la dame noire ferait mat en g2. Arrête l'attaque en proposant l'échange des dames."
+            "fr": "Le fou noir veut venir en h3, puis la dame noire ferait mat en g2. Arrête l'attaque en proposant l'échange des dames.",
+            "es": "El alfil negro quiere ir a h3, y luego la dama negra daría mate en g2. Para el ataque proponiendo el cambio de damas.",
+            "pt": "O bispo preto quer ir a h3, e depois a dama preta daria mate em g2. Pare o ataque propondo a troca das damas.",
+            "de": "Der schwarze Läufer will nach h3, dann würde die schwarze Dame auf g2 mattsetzen. Stopp den Angriff, indem du den Damentausch anbietest.",
+            "ru": "Чёрный слон хочет на h3, а потом чёрный ферзь поставил бы мат на g2. Останови атаку, предложив размен ферзей.",
+            "it": "L'alfiere nero vuole venire in h3, poi la donna nera darebbe matto in g2. Ferma l'attacco proponendo il cambio delle donne.",
+            "tr": "Siyah fil h3'e gelmek istiyor, sonra siyah vezir g2'de mat ederdi. Vezir değişimi önererek saldırıyı durdur.",
+            "pl": "Czarny goniec chce przyjść na h3, a potem czarny hetman dałby mata na g2. Zatrzymaj atak, proponując wymianę hetmanów.",
+            "id": "Gajah hitam ingin ke h3, lalu menteri hitam akan skakmat di g2. Hentikan serangan dengan menawarkan pertukaran menteri."
           },
           "apres": {
             "en": "Your pawn on f2 defends your queen. If Black trades, there is no more mate on g2.",
-            "fr": "Ton pion f2 défend ta dame. Si les Noirs échangent, il n'y a plus de mat en g2."
+            "fr": "Ton pion f2 défend ta dame. Si les Noirs échangent, il n'y a plus de mat en g2.",
+            "es": "Tu peón f2 defiende tu dama. Si las negras cambian, ya no hay mate en g2.",
+            "pt": "Seu peão f2 defende sua dama. Se as pretas trocarem, não há mais mate em g2.",
+            "de": "Dein Bauer f2 deckt deine Dame. Tauscht Schwarz, gibt es kein Matt mehr auf g2.",
+            "ru": "Пешка f2 защищает твоего ферзя. Если чёрные разменяются, мата на g2 больше нет.",
+            "it": "Il tuo pedone f2 difende la tua donna. Se il Nero cambia, non c'è più matto in g2.",
+            "tr": "f2 piyonun vezirini koruyor. Siyah değişirse g2'de artık mat yok.",
+            "pl": "Pion f2 broni twojego hetmana. Jeśli czarne się wymienią, mata na g2 już nie ma.",
+            "id": "Pionmu di f2 melindungi menterimu. Kalau Hitam menukar, tak ada lagi skakmat di g2."
           },
           "aussi": [],
           "fautes": [
@@ -458,11 +810,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to e3, defended, to trade queens.",
-            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames."
+            "fr": "L'idée de la leçon : ta dame en e3, défendue, pour échanger les dames.",
+            "es": "La idea de la lección: tu dama a e3, defendida, para cambiar las damas.",
+            "pt": "A ideia da lição: sua dama em e3, defendida, para trocar as damas.",
+            "de": "Die Idee der Lektion: deine Dame nach e3, gedeckt, um die Damen zu tauschen.",
+            "ru": "Идея урока: ферзь на e3, под защитой, чтобы разменять ферзей.",
+            "it": "L'idea della lezione: la tua donna in e3, difesa, per cambiare le donne.",
+            "tr": "Dersin fikri: vezirleri değişmek için vezirin korunan e3'e.",
+            "pl": "Pomysł lekcji: hetman na e3, broniony, żeby wymienić hetmany.",
+            "id": "Ide pelajaran ini: menterimu ke e3, terlindungi, untuk menukar menteri."
           },
           "mieux": {
             "en": "Look for a defended square where you can offer to trade queens.",
-            "fr": "Cherche une case défendue où proposer l'échange des dames."
+            "fr": "Cherche une case défendue où proposer l'échange des dames.",
+            "es": "Busca una casilla defendida donde proponer el cambio de damas.",
+            "pt": "Procure uma casa defendida onde propor a troca das damas.",
+            "de": "Such ein gedecktes Feld, auf dem du den Damentausch anbieten kannst.",
+            "ru": "Найди защищённое поле, где можно предложить размен ферзей.",
+            "it": "Cerca una casa difesa dove proporre il cambio delle donne.",
+            "tr": "Vezir değişimi önerebileceğin, korunan bir kare ara.",
+            "pl": "Szukaj bronionego pola, na którym możesz zaproponować wymianę hetmanów.",
+            "id": "Cari petak terlindungi untuk menawarkan pertukaran menteri."
           }
         }
       ]
@@ -470,11 +838,27 @@
     {
       "titre": {
         "en": "Towards a won endgame",
-        "fr": "Vers la finale gagnée"
+        "fr": "Vers la finale gagnée",
+        "es": "Hacia el final ganado",
+        "pt": "Rumo ao final ganho",
+        "de": "Auf dem Weg ins gewonnene Endspiel",
+        "ru": "К выигранному эндшпилю",
+        "it": "Verso il finale vinto",
+        "tr": "Kazanılmış oyun sonuna doğru",
+        "pl": "Ku wygranej końcówce",
+        "id": "Menuju akhir permainan yang menang"
       },
       "intro": {
         "en": "Before trading, look at what will be left. If you have an extra pawn, far from the other king, trade the last big piece: the pawn endgame is often won.",
-        "fr": "Avant d'échanger, regarde ce qu'il restera. Si tu as un pion de plus, loin de l'autre roi, échange la dernière grosse pièce : la finale de pions est souvent gagnée."
+        "fr": "Avant d'échanger, regarde ce qu'il restera. Si tu as un pion de plus, loin de l'autre roi, échange la dernière grosse pièce : la finale de pions est souvent gagnée.",
+        "es": "Antes de cambiar, mira lo que quedará. Si tienes un peón de más, lejos del otro rey, cambia la última pieza grande: el final de peones suele estar ganado.",
+        "pt": "Antes de trocar, veja o que vai sobrar. Se você tem um peão a mais, longe do outro rei, troque a última peça grande: o final de peões costuma estar ganho.",
+        "de": "Schau vor dem Tausch, was übrig bleibt. Hast du einen Bauern mehr, weit weg vom anderen König, tausch die letzte große Figur: Das Bauernendspiel ist oft gewonnen.",
+        "ru": "Перед разменом посмотри, что останется. Если у тебя лишняя пешка вдали от чужого короля, разменяй последнюю крупную фигуру: пешечный эндшпиль часто выигран.",
+        "it": "Prima di cambiare, guarda che cosa resterà. Se hai un pedone in più, lontano dall'altro re, cambia l'ultimo pezzo grosso: il finale di pedoni è spesso vinto.",
+        "tr": "Değişmeden önce neyin kalacağına bak. Öteki şahtan uzakta bir piyon fazlan varsa son büyük taşı değiş: piyon oyun sonu çoğu zaman kazanılır.",
+        "pl": "Przed wymianą zobacz, co zostanie. Jeśli masz o pion więcej, daleko od drugiego króla, wymień ostatnią dużą bierkę: końcówka pionowa jest często wygrana.",
+        "id": "Sebelum menukar, lihat apa yang akan tersisa. Kalau kamu kelebihan satu pion, jauh dari raja lawan, tukar bidak besar terakhir: akhir permainan pion sering kali menang."
       },
       "exos": [
         {
@@ -484,11 +868,27 @@
           ],
           "consigne": {
             "en": "You have an extra pawn, and no black pawn can stop your pawn on b4. Offer to trade rooks.",
-            "fr": "Tu as un pion de plus, et aucun pion noir ne peut arrêter ton pion b4. Propose l'échange des tours."
+            "fr": "Tu as un pion de plus, et aucun pion noir ne peut arrêter ton pion b4. Propose l'échange des tours.",
+            "es": "Tienes un peón de más, y ningún peón negro puede parar tu peón b4. Propón el cambio de torres.",
+            "pt": "Você tem um peão a mais, e nenhum peão preto pode parar seu peão b4. Proponha a troca das torres.",
+            "de": "Du hast einen Bauern mehr, und kein schwarzer Bauer kann deinen Bauern b4 aufhalten. Biete den Turmtausch an.",
+            "ru": "У тебя лишняя пешка, и ни одна чёрная пешка не остановит твою пешку b4. Предложи размен ладей.",
+            "it": "Hai un pedone in più, e nessun pedone nero può fermare il tuo pedone b4. Proponi il cambio delle torri.",
+            "tr": "Bir piyon fazlan var ve hiçbir siyah piyon b4 piyonunu durduramaz. Kale değişimi öner.",
+            "pl": "Masz o pion więcej i żaden czarny pion nie zatrzyma twojego piona b4. Zaproponuj wymianę wież.",
+            "id": "Kamu kelebihan satu pion, dan tak ada pion hitam yang bisa menghentikan pionmu di b4. Tawarkan pertukaran benteng."
           },
           "apres": {
             "en": "Your pawn on f2 defends your rook. Without the rooks, the black king will have to run after your pawn on b4, and your king will be free on the other side.",
-            "fr": "Ton pion f2 défend ta tour. Sans les tours, le roi noir devra courir après ton pion b4, et ton roi sera libre de l'autre côté."
+            "fr": "Ton pion f2 défend ta tour. Sans les tours, le roi noir devra courir après ton pion b4, et ton roi sera libre de l'autre côté.",
+            "es": "Tu peón f2 defiende tu torre. Sin las torres, el rey negro tendrá que correr tras tu peón b4, y tu rey estará libre al otro lado.",
+            "pt": "Seu peão f2 defende sua torre. Sem as torres, o rei preto terá de correr atrás do seu peão b4, e seu rei ficará livre do outro lado.",
+            "de": "Dein Bauer f2 deckt deinen Turm. Ohne die Türme muss der schwarze König deinem Bauern b4 hinterherlaufen, und dein König hat auf der anderen Seite freie Hand.",
+            "ru": "Пешка f2 защищает ладью. Без ладей чёрному королю придётся бежать за пешкой b4, а твой король будет свободен на другом фланге.",
+            "it": "Il tuo pedone f2 difende la tua torre. Senza le torri, il re nero dovrà rincorrere il tuo pedone b4, e il tuo re sarà libero dall'altra parte.",
+            "tr": "f2 piyonun kaleni koruyor. Kaleler gidince siyah şah b4 piyonunun peşinden koşmak zorunda kalır, senin şahın öbür tarafta serbest olur.",
+            "pl": "Pion f2 broni wieży. Bez wież czarny król będzie musiał gonić twojego piona b4, a twój król będzie wolny po drugiej stronie.",
+            "id": "Pionmu di f2 melindungi bentengmu. Tanpa benteng, raja hitam harus mengejar pionmu di b4, dan rajamu bebas di sisi lain."
           },
           "aussi": [],
           "fautes": [
@@ -500,11 +900,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your rook to e3, defended, to trade rooks.",
-            "fr": "L'idée de la leçon : ta tour en e3, défendue, pour échanger les tours."
+            "fr": "L'idée de la leçon : ta tour en e3, défendue, pour échanger les tours.",
+            "es": "La idea de la lección: tu torre a e3, defendida, para cambiar las torres.",
+            "pt": "A ideia da lição: sua torre em e3, defendida, para trocar as torres.",
+            "de": "Die Idee der Lektion: dein Turm nach e3, gedeckt, um die Türme zu tauschen.",
+            "ru": "Идея урока: ладья на e3, под защитой, чтобы разменять ладьи.",
+            "it": "L'idea della lezione: la tua torre in e3, difesa, per cambiare le torri.",
+            "tr": "Dersin fikri: kaleleri değişmek için kalen korunan e3'e.",
+            "pl": "Pomysł lekcji: wieża na e3, broniona, żeby wymienić wieże.",
+            "id": "Ide pelajaran ini: bentengmu ke e3, terlindungi, untuk menukar benteng."
           },
           "mieux": {
             "en": "Look for a defended square where you can offer to trade rooks.",
-            "fr": "Cherche une case défendue où proposer l'échange des tours."
+            "fr": "Cherche une case défendue où proposer l'échange des tours.",
+            "es": "Busca una casilla defendida donde proponer el cambio de torres.",
+            "pt": "Procure uma casa defendida onde propor a troca das torres.",
+            "de": "Such ein gedecktes Feld, auf dem du den Turmtausch anbieten kannst.",
+            "ru": "Найди защищённое поле, где можно предложить размен ладей.",
+            "it": "Cerca una casa difesa dove proporre il cambio delle torri.",
+            "tr": "Kale değişimi önerebileceğin, korunan bir kare ara.",
+            "pl": "Szukaj bronionego pola, na którym możesz zaproponować wymianę wież.",
+            "id": "Cari petak terlindungi untuk menawarkan pertukaran benteng."
           }
         },
         {
@@ -514,11 +930,27 @@
           ],
           "consigne": {
             "en": "You have an extra pawn. Find the move that forces the queen trade: the black queen stands in front of its king.",
-            "fr": "Tu as un pion de plus. Trouve le coup qui force l'échange des dames : la dame noire est devant son roi."
+            "fr": "Tu as un pion de plus. Trouve le coup qui force l'échange des dames : la dame noire est devant son roi.",
+            "es": "Tienes un peón de más. Encuentra la jugada que fuerza el cambio de damas: la dama negra está delante de su rey.",
+            "pt": "Você tem um peão a mais. Encontre o lance que força a troca das damas: a dama preta está na frente do seu rei.",
+            "de": "Du hast einen Bauern mehr. Finde den Zug, der den Damentausch erzwingt: Die schwarze Dame steht vor ihrem König.",
+            "ru": "У тебя лишняя пешка. Найди ход, который вынуждает размен ферзей: чёрный ферзь стоит перед своим королём.",
+            "it": "Hai un pedone in più. Trova la mossa che forza il cambio delle donne: la donna nera è davanti al suo re.",
+            "tr": "Bir piyon fazlan var. Vezir değişimini zorlayan hamleyi bul: siyah vezir kendi şahının önünde.",
+            "pl": "Masz o pion więcej. Znajdź ruch, który wymusza wymianę hetmanów: czarny hetman stoi przed swoim królem.",
+            "id": "Kamu kelebihan satu pion. Temukan langkah yang memaksa pertukaran menteri: menteri hitam ada di depan rajanya."
           },
           "apres": {
             "en": "Your queen pins the black queen to its king, and your pawn on b3 defends it. After the trade, no black pawn can stop your pawn on b5.",
-            "fr": "Ta dame cloue la dame noire sur son roi, et ton pion b3 la défend. Après l'échange, aucun pion noir ne peut arrêter ton pion b5."
+            "fr": "Ta dame cloue la dame noire sur son roi, et ton pion b3 la défend. Après l'échange, aucun pion noir ne peut arrêter ton pion b5.",
+            "es": "Tu dama clava la dama negra contra su rey, y tu peón b3 la defiende. Tras el cambio, ningún peón negro puede parar tu peón b5.",
+            "pt": "Sua dama crava a dama preta contra o rei, e seu peão b3 a defende. Depois da troca, nenhum peão preto pode parar seu peão b5.",
+            "de": "Deine Dame fesselt die schwarze Dame an ihren König, und dein Bauer b3 deckt deine. Nach dem Tausch kann kein schwarzer Bauer deinen Bauern b5 aufhalten.",
+            "ru": "Твой ферзь связывает чёрного ферзя с королём, а пешка b3 защищает твоего. После размена ни одна чёрная пешка не остановит пешку b5.",
+            "it": "La tua donna inchioda la donna nera al suo re, e il tuo pedone b3 difende la tua. Dopo il cambio, nessun pedone nero può fermare il tuo pedone b5.",
+            "tr": "Vezirin siyah veziri şahına karşı açmaza alıyor, b3 piyonun da vezirini koruyor. Değişimden sonra hiçbir siyah piyon b5 piyonunu durduramaz.",
+            "pl": "Twój hetman wiąże czarnego hetmana z królem, a pion b3 broni twojego. Po wymianie żaden czarny pion nie zatrzyma piona b5.",
+            "id": "Menterimu mem-pin menteri hitam ke rajanya, dan pionmu di b3 melindungi menterimu. Setelah pertukaran, tak ada pion hitam yang bisa menghentikan pionmu di b5."
           },
           "aussi": [],
           "fautes": [
@@ -546,11 +978,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: your queen to c4, to pin the black queen and force the trade.",
-            "fr": "L'idée de la leçon : ta dame en c4, pour clouer la dame noire et forcer l'échange."
+            "fr": "L'idée de la leçon : ta dame en c4, pour clouer la dame noire et forcer l'échange.",
+            "es": "La idea de la lección: tu dama a c4, para clavar la dama negra y forzar el cambio.",
+            "pt": "A ideia da lição: sua dama em c4, para cravar a dama preta e forçar a troca.",
+            "de": "Die Idee der Lektion: deine Dame nach c4, um die schwarze Dame zu fesseln und den Tausch zu erzwingen.",
+            "ru": "Идея урока: ферзь на c4, чтобы связать чёрного ферзя и вынудить размен.",
+            "it": "L'idea della lezione: la tua donna in c4, per inchiodare la donna nera e forzare il cambio.",
+            "tr": "Dersin fikri: siyah veziri açmaza alıp değişimi zorlamak için vezirin c4'e.",
+            "pl": "Pomysł lekcji: hetman na c4, żeby związać czarnego hetmana i wymusić wymianę.",
+            "id": "Ide pelajaran ini: menterimu ke c4, untuk mem-pin menteri hitam dan memaksa pertukaran."
           },
           "mieux": {
             "en": "Look for the square from which your queen pins the black queen to its king.",
-            "fr": "Cherche la case d'où ta dame cloue la dame noire sur son roi."
+            "fr": "Cherche la case d'où ta dame cloue la dame noire sur son roi.",
+            "es": "Busca la casilla desde la que tu dama clava la dama negra contra su rey.",
+            "pt": "Procure a casa de onde sua dama crava a dama preta contra o rei.",
+            "de": "Such das Feld, von dem aus deine Dame die schwarze Dame an ihren König fesselt.",
+            "ru": "Найди поле, откуда твой ферзь связывает чёрного ферзя с королём.",
+            "it": "Cerca la casa da cui la tua donna inchioda la donna nera al suo re.",
+            "tr": "Vezirinin siyah veziri şahına karşı açmaza aldığı kareyi ara.",
+            "pl": "Szukaj pola, z którego twój hetman wiąże czarnego hetmana z królem.",
+            "id": "Cari petak tempat menterimu mem-pin menteri hitam ke rajanya."
           }
         }
       ]
@@ -561,15 +1009,39 @@
     "niveau": 3,
     "titre": {
       "en": "The boss: level 3, one pawn down",
-      "fr": "Le boss : niveau 3, un pion de moins"
+      "fr": "Le boss : niveau 3, un pion de moins",
+      "es": "El jefe: nivel 3, un peón de menos",
+      "pt": "O chefão: nível 3, um peão a menos",
+      "de": "Der Boss: Stufe 3, ein Bauer weniger",
+      "ru": "Босс: уровень 3, без пешки",
+      "it": "Il boss: livello 3, un pedone in meno",
+      "tr": "Boss: 3. seviye, bir piyon eksik",
+      "pl": "Boss: poziom 3, bez jednego piona",
+      "id": "Bos: tingkat 3, kurang satu pion"
     },
     "intro": {
       "en": "The computer plays at level 3, and starts one pawn down. If you win a piece, offer trades; if you lose one, avoid them. No clock, and you can take a move back.",
-      "fr": "L'ordinateur joue au niveau 3, et commence avec un pion de moins. Si tu gagnes une pièce, propose des échanges ; si tu en perds une, évite-les. Pas de pendule, et tu peux reprendre un coup."
+      "fr": "L'ordinateur joue au niveau 3, et commence avec un pion de moins. Si tu gagnes une pièce, propose des échanges ; si tu en perds une, évite-les. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 3 y empieza con un peón de menos. Si ganas una pieza, propón cambios; si pierdes una, evítalos. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 3 e começa com um peão a menos. Se você ganhar uma peça, proponha trocas; se perder uma, evite-as. Sem relógio, e você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 3 und beginnt mit einem Bauern weniger. Gewinnst du eine Figur, biete Tauschgeschäfte an; verlierst du eine, vermeide sie. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 3 и начинает без пешки. Если выиграешь фигуру, предлагай размены; если потеряешь, избегай их. Без часов, и ход можно взять назад.",
+      "it": "Il computer gioca al livello 3 e parte con un pedone in meno. Se guadagni un pezzo, proponi dei cambi; se ne perdi uno, evitali. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "Bilgisayar 3. seviyede oynuyor ve bir piyon eksik başlıyor. Taş kazanırsan değişim öner; kaybedersen değişimlerden kaçın. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 3 i zaczyna bez jednego piona. Jeśli zdobędziesz bierkę, proponuj wymiany; jeśli ją stracisz, unikaj ich. Bez zegara, a ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 3, dan mulai dengan kurang satu pion. Kalau kamu menang satu bidak, tawarkan pertukaran; kalau kehilangan, hindari. Tanpa jam, dan kamu boleh membatalkan langkah."
     },
     "gagne": {
       "en": "Boss beaten. You know when to trade.",
-      "fr": "Boss battu. Tu sais quand échanger."
+      "fr": "Boss battu. Tu sais quand échanger.",
+      "es": "Jefe derrotado. Sabes cuándo cambiar.",
+      "pt": "Chefão derrotado. Você sabe quando trocar.",
+      "de": "Boss besiegt. Du weißt, wann du tauschen sollst.",
+      "ru": "Босс побеждён. Ты знаешь, когда менять.",
+      "it": "Boss battuto. Sai quando cambiare.",
+      "tr": "Boss yenildi. Ne zaman değişeceğini biliyorsun.",
+      "pl": "Boss pokonany. Wiesz, kiedy wymieniać.",
+      "id": "Bos dikalahkan. Kamu tahu kapan harus menukar."
     }
   }
 }

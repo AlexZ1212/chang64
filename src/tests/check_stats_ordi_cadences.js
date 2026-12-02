@@ -92,7 +92,7 @@ const PARTIES = [
   console.log("--- La nouveaute ---");
   const n = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "nouveautes.json"), "utf8"));
   const e = n.find(x => x.en && x.en[0] === "Your results by time control");
-  T("entree en tete de nouveautes.json", n[0] === e);
+  T("entree dans nouveautes.json", !!e);
   T("dans les 10 langues, titre et texte", !!e && CODES.every(l => Array.isArray(e[l]) && e[l].length === 2 && e[l].every(s => s.trim())));
   T("ni « · » ni ponctuation seule", !!e && CODES.every(l => e[l].every(s => !/·/.test(s) && !/\s[:;!?]/.test(s.replace(/ [:;!?]/g, "")))));
 

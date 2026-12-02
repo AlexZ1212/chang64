@@ -129,7 +129,7 @@ function sprintBandeau(reste){
   if(v&&v.dataset.k!==k){
     v.dataset.k=k;
     poserHtml(v,[0,1,2].map(i=>'<i class="'+(i<3-r.strikes?"vie":"croix-ko")+'"></i>').join(""));
-    v.setAttribute("aria-label",sprintVies(r.strikes));
+    v.setAttribute("role","img");v.setAttribute("aria-label",sprintVies(r.strikes));
   }
   const s=$("rushSuite"),n=String(r.history.length);
   if(s&&s.dataset.n!==n){

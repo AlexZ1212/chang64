@@ -2392,11 +2392,32 @@ self.addEventListener("fetch",e=>{
     }))));
     return;
   }
+  /* Les textes (chapitres, badges, nouveautes, lecons, fiches) : reseau
+     d'abord, comme les pages (2026-12-02). La page est neuve des la premiere
+     visite apres une publication ; ses textes, eux, sortaient encore du cache
+     (vu le 02/12 : les chapitres 14 a 16 s'appelaient « … »). */
+  const texte=/^\\/data\\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges)[-.]/.test(url.pathname);
+  /* Toujours revalide aupres du serveur : le cache HTTP (dix minutes) rendait
+     l'ancien fichier, range ensuite comme neuf jusqu'a la publication suivante. */
+  const neuf=()=>fetch(r,{cache:"no-cache"});
+  if(texte){
+    e.respondWith(new Promise((ok,ko)=>{
+      let fini=false;
+      const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
+      const depuisCache=()=>caches.open(DATA_CACHE).then(c=>c.match(r));
+      const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
+      neuf().then(resp=>{
+        if(resp&&resp.ok){const copy=resp.clone();caches.open(DATA_CACHE).then(c=>ranger(c,r,copy));rendre(resp);return;}
+        depuisCache().then(h=>rendre(h||resp));
+      }).catch(err=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ko(err);}}));
+    }));
+    return;
+  }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
       caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{
         if(hit){ranger(c,r,hit.clone());return hit;}
-        return fetch(r).then(resp=>{
+        return neuf().then(resp=>{
           if(resp&&resp.ok)ranger(c,r,resp.clone());
           return resp;
         });

@@ -1,0 +1,223 @@
+{
+ "_lire": "Textes des 4 badges de la section Finales, 10 langues, en attente de l'accord d'Alexandre sur la planche (../../badges/apprendre/planche-finales-360.png). Chaque entree : [nom, condition (finales_fini seulement), texte]. Rien n'est encore au catalogue.",
+ "fr": {
+  "ch_mattour": [
+   "La bonne distance",
+   "",
+   "Une tour travaille mieux de loin : le roi adverse ne peut pas l'attaquer. Ton roi, lui, doit venir tout près."
+  ],
+  "ch_roipions": [
+   "Pion d'avenir",
+   "",
+   "Au début de la partie, le pion est la plus petite pièce. En finale, c'est souvent lui qui décide : chacun peut devenir une dame."
+  ],
+  "ch_contrepion": [
+   "Fin de course",
+   "",
+   "Un pion qui court vers la dame peut valoir toute une partie. Tu sais maintenant l'arrêter avec un fou, un cavalier ou une tour."
+  ],
+  "finales_fini": [
+   "Finaliste",
+   "Finir les leçons des trois chapitres de finales",
+   "Toute la section Finales est faite. Le champion du monde José Raúl Capablanca conseillait d'étudier les finales avant tout le reste."
+  ]
+ },
+ "en": {
+  "ch_mattour": [
+   "Keep your distance",
+   "",
+   "A rook works best from far away: the enemy king cannot attack it. Your own king has to come close."
+  ],
+  "ch_roipions": [
+   "Rising pawn",
+   "",
+   "At the start of the game, the pawn is the smallest piece. In the endgame it often decides everything: any pawn can become a queen."
+  ],
+  "ch_contrepion": [
+   "End of the run",
+   "",
+   "A pawn racing to become a queen can be worth the whole game. Now you know how to stop it with a bishop, a knight or a rook."
+  ],
+  "finales_fini": [
+   "Finalist",
+   "Finish the lessons of the three endgame chapters",
+   "You have finished the whole Endgames section. World champion José Raúl Capablanca advised studying endgames before everything else."
+  ]
+ },
+ "es": {
+  "ch_mattour": [
+   "La distancia justa",
+   "",
+   "Una torre trabaja mejor de lejos: el rey rival no puede atacarla. Tu rey, en cambio, tiene que acercarse mucho."
+  ],
+  "ch_roipions": [
+   "Peón con futuro",
+   "",
+   "Al principio de la partida, el peón es la pieza más pequeña. En el final, a menudo es él quien decide: cualquiera puede convertirse en dama."
+  ],
+  "ch_contrepion": [
+   "Fin de la carrera",
+   "",
+   "Un peón que corre a coronar puede valer toda una partida. Ahora sabes detenerlo con un alfil, un caballo o una torre."
+  ],
+  "finales_fini": [
+   "Finalista",
+   "Terminar las lecciones de los tres capítulos de finales",
+   "Has terminado toda la sección Finales. El campeón del mundo José Raúl Capablanca aconsejaba estudiar los finales antes que todo lo demás."
+  ]
+ },
+ "pt": {
+  "ch_mattour": [
+   "A distância certa",
+   "",
+   "Uma torre trabalha melhor de longe: o rei adversário não consegue atacá-la. Já o seu rei precisa chegar bem perto."
+  ],
+  "ch_roipions": [
+   "Peão de futuro",
+   "",
+   "No começo da partida, o peão é a menor peça. No final, muitas vezes é ele que decide: qualquer um pode virar dama."
+  ],
+  "ch_contrepion": [
+   "Fim da corrida",
+   "",
+   "Um peão que corre para virar dama pode valer uma partida inteira. Agora você sabe pará-lo com um bispo, um cavalo ou uma torre."
+  ],
+  "finales_fini": [
+   "Finalista",
+   "Terminar as lições dos três capítulos de finais",
+   "Você terminou toda a seção Finais. O campeão mundial José Raúl Capablanca aconselhava estudar os finais antes de todo o resto."
+  ]
+ },
+ "de": {
+  "ch_mattour": [
+   "Der richtige Abstand",
+   "",
+   "Ein Turm arbeitet am besten aus der Ferne: Der gegnerische König kann ihn nicht angreifen. Dein eigener König muss dagegen ganz nah heran."
+  ],
+  "ch_roipions": [
+   "Bauer mit Zukunft",
+   "",
+   "Am Anfang der Partie ist der Bauer die kleinste Figur. Im Endspiel entscheidet oft er: Jeder kann eine Dame werden."
+  ],
+  "ch_contrepion": [
+   "Ende des Laufs",
+   "",
+   "Ein Bauer, der zur Dame läuft, kann eine ganze Partie wert sein. Du kannst ihn jetzt mit einem Läufer, einem Springer oder einem Turm aufhalten."
+  ],
+  "finales_fini": [
+   "Finalist",
+   "Die Lektionen der drei Endspiel-Kapitel abschließen",
+   "Du hast den ganzen Abschnitt Endspiele geschafft. Weltmeister José Raúl Capablanca riet, die Endspiele vor allem anderen zu lernen."
+  ]
+ },
+ "ru": {
+  "ch_mattour": [
+   "Верная дистанция",
+   "",
+   "Ладья лучше работает издалека: чужой король не может на неё напасть. А вот твоему королю нужно подойти совсем близко."
+  ],
+  "ch_roipions": [
+   "Пешка с будущим",
+   "",
+   "В начале партии пешка самая слабая. В эндшпиле часто решает именно она: каждая может стать ферзём."
+  ],
+  "ch_contrepion": [
+   "Конец забега",
+   "",
+   "Пешка, бегущая в ферзи, может стоить целой партии. Теперь ты умеешь остановить её слоном, конём или ладьёй."
+  ],
+  "finales_fini": [
+   "Финалист",
+   "Пройти уроки трёх глав об эндшпилях",
+   "Весь раздел «Эндшпили» пройден. Чемпион мира Хосе Рауль Капабланка советовал изучать эндшпили раньше всего остального."
+  ]
+ },
+ "it": {
+  "ch_mattour": [
+   "La giusta distanza",
+   "",
+   "Una torre lavora meglio da lontano: il re avversario non può attaccarla. Il tuo re, invece, deve venire vicinissimo."
+  ],
+  "ch_roipions": [
+   "Pedone promettente",
+   "",
+   "All'inizio della partita il pedone è il pezzo più piccolo. In finale è spesso lui a decidere: ognuno può diventare una donna."
+  ],
+  "ch_contrepion": [
+   "Fine della corsa",
+   "",
+   "Un pedone che corre a donna può valere un'intera partita. Ora sai fermarlo con un alfiere, un cavallo o una torre."
+  ],
+  "finales_fini": [
+   "Finalista",
+   "Finire le lezioni dei tre capitoli di finali",
+   "Hai finito tutta la sezione Finali. Il campione del mondo José Raúl Capablanca consigliava di studiare i finali prima di tutto il resto."
+  ]
+ },
+ "tr": {
+  "ch_mattour": [
+   "Doğru mesafe",
+   "",
+   "Kale uzaktan daha iyi çalışır: rakip şah ona saldıramaz. Kendi şahın ise iyice yaklaşmalı."
+  ],
+  "ch_roipions": [
+   "Geleceği parlak piyon",
+   "",
+   "Oyunun başında piyon en küçük taştır. Oyun sonunda ise çoğu zaman o belirler: her piyon vezir olabilir."
+  ],
+  "ch_contrepion": [
+   "Koşunun sonu",
+   "",
+   "Vezir olmaya koşan bir piyon bütün bir oyuna bedel olabilir. Artık onu fil, at ya da kaleyle durdurmayı biliyorsun."
+  ],
+  "finales_fini": [
+   "Finalist",
+   "Üç oyun sonu bölümünün derslerini bitirmek",
+   "Oyun sonları bölümünün tamamını bitirdin. Dünya şampiyonu José Raúl Capablanca, her şeyden önce oyun sonlarını çalışmayı öğütlerdi."
+  ]
+ },
+ "pl": {
+  "ch_mattour": [
+   "Dobra odległość",
+   "",
+   "Wieża najlepiej pracuje z daleka: przeciwny król nie może jej zaatakować. Za to twój król musi podejść bardzo blisko."
+  ],
+  "ch_roipions": [
+   "Pion z przyszłością",
+   "",
+   "Na początku partii pion jest najmniejszą bierką. W końcówce często to on decyduje: każdy może zostać hetmanem."
+  ],
+  "ch_contrepion": [
+   "Koniec biegu",
+   "",
+   "Pion biegnący po hetmana może być wart całej partii. Teraz umiesz go zatrzymać gońcem, skoczkiem albo wieżą."
+  ],
+  "finales_fini": [
+   "Finalista",
+   "Ukończyć lekcje trzech rozdziałów o końcówkach",
+   "Cała część Końcówki za tobą. Mistrz świata José Raúl Capablanca radził uczyć się końcówek przed wszystkim innym."
+  ]
+ },
+ "id": {
+  "ch_mattour": [
+   "Jarak yang pas",
+   "",
+   "Benteng bekerja paling baik dari jauh: raja lawan tidak bisa menyerangnya. Rajamu justru harus datang sangat dekat."
+  ],
+  "ch_roipions": [
+   "Pion masa depan",
+   "",
+   "Di awal permainan, pion adalah bidak terkecil. Di akhir permainan, sering kali ia yang menentukan: setiap pion bisa menjadi menteri."
+  ],
+  "ch_contrepion": [
+   "Akhir pelarian",
+   "",
+   "Pion yang berlari untuk jadi menteri bisa seharga satu permainan. Sekarang kamu tahu cara menghentikannya dengan gajah, kuda, atau benteng."
+  ],
+  "finales_fini": [
+   "Finalis",
+   "Selesaikan pelajaran ketiga bab akhir permainan",
+   "Seluruh bagian Akhir permainan sudah kamu selesaikan. Juara dunia José Raúl Capablanca menyarankan mempelajari akhir permainan sebelum yang lainnya."
+  ]
+ }
+}

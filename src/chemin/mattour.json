@@ -3,21 +3,53 @@
   "finale": "kr",
   "titre": {
     "en": "Mate with a rook",
-    "fr": "Mater avec une tour"
+    "fr": "Mater avec une tour",
+    "es": "Mate con una torre",
+    "pt": "Dar mate com uma torre",
+    "de": "Matt mit einem Turm",
+    "ru": "Мат ладьёй",
+    "it": "Dare matto con una torre",
+    "tr": "Kaleyle mat",
+    "pl": "Mat wieżą",
+    "id": "Skakmat dengan satu benteng"
   },
   "desc": {
     "en": "Box in the enemy king with your rook, bring your king closer, then checkmate.",
-    "fr": "Enfermer le roi adverse avec ta tour, approcher ton roi, puis faire mat."
+    "fr": "Enfermer le roi adverse avec ta tour, approcher ton roi, puis faire mat.",
+    "es": "Encierra al rey rival con tu torre, acerca tu rey y da mate.",
+    "pt": "Prender o rei adversário com sua torre, aproximar seu rei e dar mate.",
+    "de": "Den gegnerischen König mit deinem Turm einsperren, deinen König heranbringen, dann mattsetzen.",
+    "ru": "Запри чужого короля ладьёй, подведи своего короля и поставь мат.",
+    "it": "Chiudi il re avversario con la tua torre, avvicina il tuo re, poi dai matto.",
+    "tr": "Rakip şahı kalenle kapat, kendi şahını yaklaştır, sonra mat et.",
+    "pl": "Zamknij przeciwnego króla wieżą, podprowadź swojego króla i daj mata.",
+    "id": "Kurung raja lawan dengan bentengmu, dekatkan rajamu, lalu skakmat."
   },
   "etapes": [
     {
       "titre": {
         "en": "Close the cage",
-        "fr": "Fermer la cage"
+        "fr": "Fermer la cage",
+        "es": "Cerrar la jaula",
+        "pt": "Fechar a gaiola",
+        "de": "Den Käfig schließen",
+        "ru": "Закрыть клетку",
+        "it": "Chiudere la gabbia",
+        "tr": "Kafesi kapatmak",
+        "pl": "Zamknąć klatkę",
+        "id": "Menutup kandang"
       },
       "intro": {
         "en": "The enemy king cannot cross your rook's line: it is a cage. Look for the line that leaves it the least room.",
-        "fr": "Le roi adverse ne peut pas traverser la ligne de ta tour : c'est une cage. Cherche la ligne qui lui laisse le moins de place."
+        "fr": "Le roi adverse ne peut pas traverser la ligne de ta tour : c'est une cage. Cherche la ligne qui lui laisse le moins de place.",
+        "es": "El rey rival no puede cruzar la línea de tu torre: es una jaula. Busca la línea que le deje menos espacio.",
+        "pt": "O rei adversário não pode atravessar a linha da sua torre: é uma gaiola. Procure a linha que deixa menos espaço para ele.",
+        "de": "Der gegnerische König kann die Linie oder Reihe deines Turms nicht überqueren: Das ist ein Käfig. Such die, die ihm am wenigsten Platz lässt.",
+        "ru": "Чужой король не может перейти линию твоей ладьи: это клетка. Найди линию, которая оставит ему меньше всего места.",
+        "it": "Il re avversario non può attraversare la linea della tua torre: è una gabbia. Cerca la linea che gli lascia meno spazio.",
+        "tr": "Rakip şah, kalenin durduğu çizgiyi geçemez: bu bir kafestir. Ona en az yer bırakan sırayı ya da sütunu ara.",
+        "pl": "Przeciwny król nie może przejść przez linię ani kolumnę twojej wieży: to klatka. Szukaj tej, która zostawia mu najmniej miejsca.",
+        "id": "Raja lawan tidak bisa menyeberangi garis bentengmu: itulah kandangnya. Cari garis yang memberinya ruang paling sempit."
       },
       "exos": [
         {
@@ -30,19 +62,51 @@
           "table": true,
           "consigne": {
             "en": "Box in the black king on the edge file.",
-            "fr": "Enferme le roi noir sur la colonne du bord."
+            "fr": "Enferme le roi noir sur la colonne du bord.",
+            "es": "Encierra al rey negro en la columna del borde.",
+            "pt": "Prenda o rei preto na coluna da borda.",
+            "de": "Sperr den schwarzen König auf der Randlinie ein.",
+            "ru": "Запри чёрного короля на крайней вертикали.",
+            "it": "Chiudi il re nero sulla colonna del bordo.",
+            "tr": "Siyah şahı kenardaki sütuna kapat.",
+            "pl": "Zamknij czarnego króla na skrajnej kolumnie.",
+            "id": "Kurung raja hitam di kolom tepi."
           },
           "idee": {
             "en": "The idea of the lesson: your rook on g1, to box in the black king on the h-file.",
-            "fr": "L'idée de la leçon : ta tour en g1, pour enfermer le roi noir sur la colonne h."
+            "fr": "L'idée de la leçon : ta tour en g1, pour enfermer le roi noir sur la colonne h.",
+            "es": "La idea de la lección: tu torre a g1, para encerrar al rey negro en la columna h.",
+            "pt": "A ideia da lição: sua torre em g1, para prender o rei preto na coluna h.",
+            "de": "Die Idee der Lektion: dein Turm nach g1, um den schwarzen König auf der h-Linie einzusperren.",
+            "ru": "Идея урока: ладья на g1, чтобы запереть чёрного короля на вертикали h.",
+            "it": "L'idea della lezione: la tua torre in g1, per chiudere il re nero sulla colonna h.",
+            "tr": "Dersin fikri: siyah şahı h sütununa kapatmak için kalen g1'e.",
+            "pl": "Pomysł lekcji: wieża na g1, żeby zamknąć czarnego króla na kolumnie h.",
+            "id": "Ide pelajaran ini: bentengmu ke g1, untuk mengurung raja hitam di kolom h."
           },
           "mieux": {
             "en": "Look for the file right next to the black king.",
-            "fr": "Cherche la colonne juste à côté du roi noir."
+            "fr": "Cherche la colonne juste à côté du roi noir.",
+            "es": "Busca la columna justo al lado del rey negro.",
+            "pt": "Procure a coluna bem ao lado do rei preto.",
+            "de": "Such die Linie direkt neben dem schwarzen König.",
+            "ru": "Найди вертикаль прямо рядом с чёрным королём.",
+            "it": "Cerca la colonna proprio accanto al re nero.",
+            "tr": "Siyah şahın hemen yanındaki sütunu ara.",
+            "pl": "Szukaj kolumny tuż obok czarnego króla.",
+            "id": "Cari kolom tepat di samping raja hitam."
           },
           "apres": {
             "en": "Your rook holds the g-file: the black king can no longer leave the h-file.",
-            "fr": "Ta tour tient la colonne g : le roi noir ne peut plus quitter la colonne h."
+            "fr": "Ta tour tient la colonne g : le roi noir ne peut plus quitter la colonne h.",
+            "es": "Tu torre controla la columna g: el rey negro ya no puede salir de la columna h.",
+            "pt": "Sua torre controla a coluna g: o rei preto não pode mais sair da coluna h.",
+            "de": "Dein Turm beherrscht die g-Linie: Der schwarze König kommt nicht mehr von der h-Linie weg.",
+            "ru": "Ладья держит вертикаль g: чёрный король больше не уйдёт с вертикали h.",
+            "it": "La tua torre controlla la colonna g: il re nero non può più lasciare la colonna h.",
+            "tr": "Kalen g sütununu tutuyor: siyah şah artık h sütunundan çıkamaz.",
+            "pl": "Twoja wieża trzyma kolumnę g: czarny król nie wyjdzie już z kolumny h.",
+            "id": "Bentengmu menjaga kolom g: raja hitam tidak bisa lagi keluar dari kolom h."
           }
         },
         {
@@ -59,19 +123,51 @@
           "table": true,
           "consigne": {
             "en": "The black king is on the g-file. Box it in between your rook and the edge.",
-            "fr": "Le roi noir est sur la colonne g. Enferme-le entre ta tour et le bord."
+            "fr": "Le roi noir est sur la colonne g. Enferme-le entre ta tour et le bord.",
+            "es": "El rey negro está en la columna g. Enciérralo entre tu torre y el borde.",
+            "pt": "O rei preto está na coluna g. Prenda-o entre sua torre e a borda.",
+            "de": "Der schwarze König steht auf der g-Linie. Sperr ihn zwischen deinem Turm und dem Rand ein.",
+            "ru": "Чёрный король стоит на вертикали g. Запри его между ладьёй и краем.",
+            "it": "Il re nero è sulla colonna g. Chiudilo tra la tua torre e il bordo.",
+            "tr": "Siyah şah g sütununda. Onu kalenle kenar arasına kapat.",
+            "pl": "Czarny król stoi na kolumnie g. Zamknij go między wieżą a brzegiem.",
+            "id": "Raja hitam ada di kolom g. Kurung dia di antara bentengmu dan tepi papan."
           },
           "idee": {
             "en": "The idea of the lesson: your rook on f8, to leave the black king only the g- and h-files.",
-            "fr": "L'idée de la leçon : ta tour en f8, pour ne laisser au roi noir que les colonnes g et h."
+            "fr": "L'idée de la leçon : ta tour en f8, pour ne laisser au roi noir que les colonnes g et h.",
+            "es": "La idea de la lección: tu torre a f8, para dejar al rey negro solo las columnas g y h.",
+            "pt": "A ideia da lição: sua torre em f8, para deixar ao rei preto só as colunas g e h.",
+            "de": "Die Idee der Lektion: dein Turm nach f8, damit dem schwarzen König nur die g- und die h-Linie bleiben.",
+            "ru": "Идея урока: ладья на f8, чтобы оставить чёрному королю только вертикали g и h.",
+            "it": "L'idea della lezione: la tua torre in f8, per lasciare al re nero solo le colonne g e h.",
+            "tr": "Dersin fikri: siyah şaha yalnızca g ve h sütunlarını bırakmak için kalen f8'e.",
+            "pl": "Pomysł lekcji: wieża na f8, żeby zostawić czarnemu królowi tylko kolumny g i h.",
+            "id": "Ide pelajaran ini: bentengmu ke f8, supaya raja hitam hanya punya kolom g dan h."
           },
           "mieux": {
             "en": "Look for the file right next to the black king.",
-            "fr": "Cherche la colonne juste à côté du roi noir."
+            "fr": "Cherche la colonne juste à côté du roi noir.",
+            "es": "Busca la columna justo al lado del rey negro.",
+            "pt": "Procure a coluna bem ao lado do rei preto.",
+            "de": "Such die Linie direkt neben dem schwarzen König.",
+            "ru": "Найди вертикаль прямо рядом с чёрным королём.",
+            "it": "Cerca la colonna proprio accanto al re nero.",
+            "tr": "Siyah şahın hemen yanındaki sütunu ara.",
+            "pl": "Szukaj kolumny tuż obok czarnego króla.",
+            "id": "Cari kolom tepat di samping raja hitam."
           },
           "apres": {
             "en": "Your rook holds the f-file: the black king only has the g- and h-files left.",
-            "fr": "Ta tour tient la colonne f : il ne reste au roi noir que les colonnes g et h."
+            "fr": "Ta tour tient la colonne f : il ne reste au roi noir que les colonnes g et h.",
+            "es": "Tu torre controla la columna f: al rey negro solo le quedan las columnas g y h.",
+            "pt": "Sua torre controla a coluna f: só restam ao rei preto as colunas g e h.",
+            "de": "Dein Turm beherrscht die f-Linie: Dem schwarzen König bleiben nur noch die g- und die h-Linie.",
+            "ru": "Ладья держит вертикаль f: чёрному королю остались только вертикали g и h.",
+            "it": "La tua torre controlla la colonna f: al re nero restano solo le colonne g e h.",
+            "tr": "Kalen f sütununu tutuyor: siyah şaha yalnızca g ve h sütunları kaldı.",
+            "pl": "Twoja wieża trzyma kolumnę f: czarnemu królowi zostały tylko kolumny g i h.",
+            "id": "Bentengmu menjaga kolom f: raja hitam hanya punya kolom g dan h."
           }
         },
         {
@@ -88,19 +184,51 @@
           "table": true,
           "consigne": {
             "en": "Close the cage, on a square your king defends.",
-            "fr": "Ferme la cage, sur une case que ton roi défend."
+            "fr": "Ferme la cage, sur une case que ton roi défend.",
+            "es": "Cierra la jaula, en una casilla que tu rey defienda.",
+            "pt": "Feche a gaiola, em uma casa que seu rei defende.",
+            "de": "Schließ den Käfig auf einem Feld, das dein König deckt.",
+            "ru": "Закрой клетку на поле, которое защищает твой король.",
+            "it": "Chiudi la gabbia, su una casa che il tuo re difende.",
+            "tr": "Kafesi, şahının koruduğu bir karede kapat.",
+            "pl": "Zamknij klatkę na polu, którego broni twój król.",
+            "id": "Tutup kandang di petak yang dilindungi rajamu."
           },
           "idee": {
             "en": "The idea of the lesson: your rook on c2, defended by your king.",
-            "fr": "L'idée de la leçon : ta tour en c2, défendue par ton roi."
+            "fr": "L'idée de la leçon : ta tour en c2, défendue par ton roi.",
+            "es": "La idea de la lección: tu torre a c2, defendida por tu rey.",
+            "pt": "A ideia da lição: sua torre em c2, defendida pelo seu rei.",
+            "de": "Die Idee der Lektion: dein Turm nach c2, gedeckt von deinem König.",
+            "ru": "Идея урока: ладья на c2, под защитой короля.",
+            "it": "L'idea della lezione: la tua torre in c2, difesa dal tuo re.",
+            "tr": "Dersin fikri: şahının koruduğu c2'ye kalen.",
+            "pl": "Pomysł lekcji: wieża na c2, broniona przez króla.",
+            "id": "Ide pelajaran ini: bentengmu ke c2, dilindungi rajamu."
           },
           "mieux": {
             "en": "Look for the file right next to the black king, close to your own king.",
-            "fr": "Cherche la colonne juste à côté du roi noir, près de ton roi."
+            "fr": "Cherche la colonne juste à côté du roi noir, près de ton roi.",
+            "es": "Busca la columna justo al lado del rey negro, cerca de tu rey.",
+            "pt": "Procure a coluna bem ao lado do rei preto, perto do seu rei.",
+            "de": "Such die Linie direkt neben dem schwarzen König, nah bei deinem König.",
+            "ru": "Найди вертикаль прямо рядом с чёрным королём, поближе к твоему королю.",
+            "it": "Cerca la colonna proprio accanto al re nero, vicino al tuo re.",
+            "tr": "Siyah şahın hemen yanında, kendi şahına yakın sütunu ara.",
+            "pl": "Szukaj kolumny tuż obok czarnego króla, blisko twojego króla.",
+            "id": "Cari kolom tepat di samping raja hitam, dekat rajamu."
           },
           "apres": {
             "en": "Your rook holds the c-file and your king defends it: the black king cannot chase it away.",
-            "fr": "Ta tour tient la colonne c, et ton roi la défend : le roi noir ne peut pas la chasser."
+            "fr": "Ta tour tient la colonne c, et ton roi la défend : le roi noir ne peut pas la chasser.",
+            "es": "Tu torre controla la columna c y tu rey la defiende: el rey negro no puede echarla.",
+            "pt": "Sua torre controla a coluna c, e seu rei a defende: o rei preto não pode expulsá-la.",
+            "de": "Dein Turm beherrscht die c-Linie, und dein König deckt ihn: Der schwarze König kann ihn nicht vertreiben.",
+            "ru": "Ладья держит вертикаль c, а король её защищает: чёрный король не может её прогнать.",
+            "it": "La tua torre controlla la colonna c, e il tuo re la difende: il re nero non può scacciarla.",
+            "tr": "Kalen c sütununu tutuyor, şahın da onu koruyor: siyah şah onu kovamaz.",
+            "pl": "Twoja wieża trzyma kolumnę c, a król jej broni: czarny król nie może jej przegonić.",
+            "id": "Bentengmu menjaga kolom c, dan rajamu melindunginya: raja hitam tidak bisa mengusirnya."
           }
         }
       ]
@@ -108,11 +236,27 @@
     {
       "titre": {
         "en": "The attacked rook",
-        "fr": "La tour attaquée"
+        "fr": "La tour attaquée",
+        "es": "La torre atacada",
+        "pt": "A torre atacada",
+        "de": "Der angegriffene Turm",
+        "ru": "Ладья под ударом",
+        "it": "La torre attaccata",
+        "tr": "Saldırıya uğrayan kale",
+        "pl": "Zaatakowana wieża",
+        "id": "Benteng yang diserang"
       },
       "intro": {
         "en": "Is the enemy king attacking your rook? Move it away along the same line, or defend it with your king. Either way, the cage stays closed.",
-        "fr": "Le roi adverse attaque ta tour ? Éloigne-la sur la même ligne, ou défends-la avec ton roi. Dans les deux cas, la cage reste fermée."
+        "fr": "Le roi adverse attaque ta tour ? Éloigne-la sur la même ligne, ou défends-la avec ton roi. Dans les deux cas, la cage reste fermée.",
+        "es": "¿El rey rival ataca tu torre? Aléjala por la misma línea o defiéndela con tu rey. En los dos casos, la jaula sigue cerrada.",
+        "pt": "O rei adversário ataca sua torre? Afaste-a na mesma linha ou defenda-a com seu rei. Nos dois casos, a gaiola continua fechada.",
+        "de": "Der gegnerische König greift deinen Turm an? Zieh ihn auf derselben Linie oder Reihe weit weg oder deck ihn mit deinem König. Beide Male bleibt der Käfig zu.",
+        "ru": "Чужой король напал на ладью? Отведи её подальше по той же линии или защити королём. В обоих случаях клетка останется закрытой.",
+        "it": "Il re avversario attacca la tua torre? Allontanala sulla stessa linea, oppure difendila con il re. In entrambi i casi la gabbia resta chiusa.",
+        "tr": "Rakip şah kalene mi saldırıyor? Onu aynı çizgi üzerinde uzaklaştır ya da şahınla koru. İki durumda da kafes kapalı kalır.",
+        "pl": "Przeciwny król atakuje twoją wieżę? Odejdź nią daleko tą samą drogą albo obroń ją królem. W obu przypadkach klatka pozostaje zamknięta.",
+        "id": "Raja lawan menyerang bentengmu? Jauhkan benteng di garis yang sama, atau lindungi dengan rajamu. Dengan kedua cara itu, kandang tetap tertutup."
       },
       "exos": [
         {
@@ -140,19 +284,51 @@
           "table": true,
           "consigne": {
             "en": "The black king attacks your rook. Save it without leaving the g-file.",
-            "fr": "Le roi noir attaque ta tour. Sauve-la sans quitter la colonne g."
+            "fr": "Le roi noir attaque ta tour. Sauve-la sans quitter la colonne g.",
+            "es": "El rey negro ataca tu torre. Sálvala sin dejar la columna g.",
+            "pt": "O rei preto ataca sua torre. Salve-a sem sair da coluna g.",
+            "de": "Der schwarze König greift deinen Turm an. Rette ihn, ohne die g-Linie zu verlassen.",
+            "ru": "Чёрный король напал на ладью. Спаси её, не уходя с вертикали g.",
+            "it": "Il re nero attacca la tua torre. Salvala senza lasciare la colonna g.",
+            "tr": "Siyah şah kalene saldırıyor. g sütunundan ayrılmadan onu kurtar.",
+            "pl": "Czarny król atakuje twoją wieżę. Ratuj ją, nie schodząc z kolumny g.",
+            "id": "Raja hitam menyerang bentengmu. Selamatkan tanpa meninggalkan kolom g."
           },
           "idee": {
             "en": "The idea of the lesson: your rook further along the g-file, on g3 or g4.",
-            "fr": "L'idée de la leçon : ta tour plus loin sur la colonne g, en g3 ou g4."
+            "fr": "L'idée de la leçon : ta tour plus loin sur la colonne g, en g3 ou g4.",
+            "es": "La idea de la lección: tu torre más lejos en la columna g, en g3 o g4.",
+            "pt": "A ideia da lição: sua torre mais longe na coluna g, em g3 ou g4.",
+            "de": "Die Idee der Lektion: dein Turm weiter weg auf der g-Linie, nach g3 oder g4.",
+            "ru": "Идея урока: ладья подальше по вертикали g, на g3 или g4.",
+            "it": "L'idea della lezione: la tua torre più lontano sulla colonna g, in g3 o g4.",
+            "tr": "Dersin fikri: kalen g sütununda daha uzağa, g3'e ya da g4'e.",
+            "pl": "Pomysł lekcji: wieża dalej na kolumnie g, na g3 albo g4.",
+            "id": "Ide pelajaran ini: bentengmu lebih jauh di kolom g, ke g3 atau g4."
           },
           "mieux": {
             "en": "Your rook must stay on the g-file.",
-            "fr": "Ta tour doit rester sur la colonne g."
+            "fr": "Ta tour doit rester sur la colonne g.",
+            "es": "Tu torre debe quedarse en la columna g.",
+            "pt": "Sua torre precisa ficar na coluna g.",
+            "de": "Dein Turm muss auf der g-Linie bleiben.",
+            "ru": "Ладья должна остаться на вертикали g.",
+            "it": "La tua torre deve restare sulla colonna g.",
+            "tr": "Kalen g sütununda kalmalı.",
+            "pl": "Wieża musi zostać na kolumnie g.",
+            "id": "Bentengmu harus tetap di kolom g."
           },
           "apres": {
             "en": "Your rook still holds the g-file: the black king stays boxed in on the h-file.",
-            "fr": "Ta tour tient toujours la colonne g : le roi noir reste enfermé sur la colonne h."
+            "fr": "Ta tour tient toujours la colonne g : le roi noir reste enfermé sur la colonne h.",
+            "es": "Tu torre sigue controlando la columna g: el rey negro sigue encerrado en la columna h.",
+            "pt": "Sua torre ainda controla a coluna g: o rei preto continua preso na coluna h.",
+            "de": "Dein Turm beherrscht weiter die g-Linie: Der schwarze König bleibt auf der h-Linie eingesperrt.",
+            "ru": "Ладья по-прежнему держит вертикаль g: чёрный король заперт на вертикали h.",
+            "it": "La tua torre controlla ancora la colonna g: il re nero resta chiuso sulla colonna h.",
+            "tr": "Kalen hâlâ g sütununu tutuyor: siyah şah h sütununda kapalı kalıyor.",
+            "pl": "Twoja wieża nadal trzyma kolumnę g: czarny król pozostaje zamknięty na kolumnie h.",
+            "id": "Bentengmu masih menjaga kolom g: raja hitam tetap terkurung di kolom h."
           }
         },
         {
@@ -174,19 +350,51 @@
           "table": true,
           "consigne": {
             "en": "The black king attacks your rook. This time, do not move it.",
-            "fr": "Le roi noir attaque ta tour. Cette fois, ne la bouge pas."
+            "fr": "Le roi noir attaque ta tour. Cette fois, ne la bouge pas.",
+            "es": "El rey negro ataca tu torre. Esta vez, no la muevas.",
+            "pt": "O rei preto ataca sua torre. Desta vez, não a mova.",
+            "de": "Der schwarze König greift deinen Turm an. Diesmal zieh ihn nicht.",
+            "ru": "Чёрный король напал на ладью. На этот раз не трогай её.",
+            "it": "Il re nero attacca la tua torre. Questa volta non muoverla.",
+            "tr": "Siyah şah kalene saldırıyor. Bu kez onu oynatma.",
+            "pl": "Czarny król atakuje twoją wieżę. Tym razem jej nie ruszaj.",
+            "id": "Raja hitam menyerang bentengmu. Kali ini, jangan gerakkan benteng."
           },
           "idee": {
             "en": "The idea of the lesson: your king on c2, to defend your rook.",
-            "fr": "L'idée de la leçon : ton roi en c2, pour défendre ta tour."
+            "fr": "L'idée de la leçon : ton roi en c2, pour défendre ta tour.",
+            "es": "La idea de la lección: tu rey a c2, para defender tu torre.",
+            "pt": "A ideia da lição: seu rei em c2, para defender sua torre.",
+            "de": "Die Idee der Lektion: dein König nach c2, um deinen Turm zu decken.",
+            "ru": "Идея урока: король на c2, чтобы защитить ладью.",
+            "it": "L'idea della lezione: il tuo re in c2, per difendere la torre.",
+            "tr": "Dersin fikri: kaleni korumak için şahın c2'ye.",
+            "pl": "Pomysł lekcji: król na c2, żeby obronić wieżę.",
+            "id": "Ide pelajaran ini: rajamu ke c2, untuk melindungi bentengmu."
           },
           "mieux": {
             "en": "Look for a way to defend your rook with your king.",
-            "fr": "Cherche comment défendre ta tour avec ton roi."
+            "fr": "Cherche comment défendre ta tour avec ton roi.",
+            "es": "Busca cómo defender tu torre con tu rey.",
+            "pt": "Procure como defender sua torre com seu rei.",
+            "de": "Such einen Weg, deinen Turm mit dem König zu decken.",
+            "ru": "Найди, как защитить ладью королём.",
+            "it": "Cerca come difendere la torre con il re.",
+            "tr": "Kaleni şahınla nasıl koruyabileceğini ara.",
+            "pl": "Szukaj sposobu, żeby obronić wieżę królem.",
+            "id": "Cari cara melindungi bentengmu dengan raja."
           },
           "apres": {
             "en": "Your king defends your rook: the cage stays closed, and your king has come closer.",
-            "fr": "Ton roi défend ta tour : la cage reste fermée, et ton roi s'est approché."
+            "fr": "Ton roi défend ta tour : la cage reste fermée, et ton roi s'est approché.",
+            "es": "Tu rey defiende tu torre: la jaula sigue cerrada y tu rey se ha acercado.",
+            "pt": "Seu rei defende sua torre: a gaiola continua fechada, e seu rei chegou mais perto.",
+            "de": "Dein König deckt deinen Turm: Der Käfig bleibt zu, und dein König ist näher gekommen.",
+            "ru": "Король защищает ладью: клетка закрыта, а король подошёл ближе.",
+            "it": "Il tuo re difende la torre: la gabbia resta chiusa, e il tuo re si è avvicinato.",
+            "tr": "Şahın kaleni koruyor: kafes kapalı kalıyor ve şahın yaklaştı.",
+            "pl": "Twój król broni wieży: klatka pozostaje zamknięta, a król podszedł bliżej.",
+            "id": "Rajamu melindungi bentengmu: kandang tetap tertutup, dan rajamu makin dekat."
           }
         }
       ]
@@ -194,11 +402,27 @@
     {
       "titre": {
         "en": "Your king comes to help",
-        "fr": "Ton roi vient aider"
+        "fr": "Ton roi vient aider",
+        "es": "Tu rey viene a ayudar",
+        "pt": "Seu rei vem ajudar",
+        "de": "Dein König kommt zu Hilfe",
+        "ru": "Король идёт на помощь",
+        "it": "Il tuo re viene in aiuto",
+        "tr": "Şahın yardıma geliyor",
+        "pl": "Twój król idzie z pomocą",
+        "id": "Rajamu datang membantu"
       },
       "intro": {
         "en": "Your rook cannot checkmate on its own. When the cage is closed, leave your rook where it is and bring your king closer.",
-        "fr": "Ta tour ne peut pas faire mat toute seule. Quand la cage est fermée, laisse ta tour en place et approche ton roi."
+        "fr": "Ta tour ne peut pas faire mat toute seule. Quand la cage est fermée, laisse ta tour en place et approche ton roi.",
+        "es": "Tu torre no puede dar mate sola. Cuando la jaula está cerrada, deja tu torre en su sitio y acerca tu rey.",
+        "pt": "Sua torre não consegue dar mate sozinha. Quando a gaiola está fechada, deixe a torre no lugar e aproxime seu rei.",
+        "de": "Dein Turm kann nicht allein mattsetzen. Ist der Käfig geschlossen, lass den Turm stehen und bring deinen König näher.",
+        "ru": "Одна ладья мат не поставит. Когда клетка закрыта, оставь ладью на месте и подведи короля.",
+        "it": "La tua torre non può dare matto da sola. Quando la gabbia è chiusa, lascia la torre al suo posto e avvicina il re.",
+        "tr": "Kalen tek başına mat edemez. Kafes kapalıyken kaleni yerinde bırak ve şahını yaklaştır.",
+        "pl": "Sama wieża nie da mata. Gdy klatka jest zamknięta, zostaw wieżę na miejscu i podprowadź króla.",
+        "id": "Bentengmu tidak bisa skakmat sendirian. Saat kandang sudah tertutup, biarkan bentengmu di tempatnya dan dekatkan rajamu."
       },
       "exos": [
         {
@@ -215,19 +439,51 @@
           "table": true,
           "consigne": {
             "en": "Your rook closes the fifth rank. Bring your king closer.",
-            "fr": "Ta tour ferme la cinquième rangée. Approche ton roi."
+            "fr": "Ta tour ferme la cinquième rangée. Approche ton roi.",
+            "es": "Tu torre cierra la quinta fila. Acerca tu rey.",
+            "pt": "Sua torre fecha a quinta fileira. Aproxime seu rei.",
+            "de": "Dein Turm sperrt die fünfte Reihe. Bring deinen König näher.",
+            "ru": "Ладья закрывает пятую горизонталь. Подведи короля.",
+            "it": "La tua torre chiude la quinta traversa. Avvicina il tuo re.",
+            "tr": "Kalen beşinci sırayı kapatıyor. Şahını yaklaştır.",
+            "pl": "Twoja wieża zamyka piątą linię. Podprowadź króla.",
+            "id": "Bentengmu menutup baris kelima. Dekatkan rajamu."
           },
           "idee": {
             "en": "The idea of the lesson: your king on d3, to help your rook.",
-            "fr": "L'idée de la leçon : ton roi en d3, pour aider ta tour."
+            "fr": "L'idée de la leçon : ton roi en d3, pour aider ta tour.",
+            "es": "La idea de la lección: tu rey a d3, para ayudar a tu torre.",
+            "pt": "A ideia da lição: seu rei em d3, para ajudar sua torre.",
+            "de": "Die Idee der Lektion: dein König nach d3, um deinem Turm zu helfen.",
+            "ru": "Идея урока: король на d3, на помощь ладье.",
+            "it": "L'idea della lezione: il tuo re in d3, per aiutare la torre.",
+            "tr": "Dersin fikri: kalene yardım etmek için şahın d3'e.",
+            "pl": "Pomysł lekcji: król na d3, żeby pomóc wieży.",
+            "id": "Ide pelajaran ini: rajamu ke d3, untuk membantu bentengmu."
           },
           "mieux": {
             "en": "Your rook is well placed. Move your king towards the black king, diagonally.",
-            "fr": "Ta tour est bien placée. Avance ton roi vers le roi noir, en diagonale."
+            "fr": "Ta tour est bien placée. Avance ton roi vers le roi noir, en diagonale.",
+            "es": "Tu torre está bien colocada. Avanza tu rey hacia el rey negro, en diagonal.",
+            "pt": "Sua torre está bem colocada. Avance seu rei em direção ao rei preto, na diagonal.",
+            "de": "Dein Turm steht gut. Zieh deinen König diagonal auf den schwarzen König zu.",
+            "ru": "Ладья стоит хорошо. Веди короля к чёрному королю по диагонали.",
+            "it": "La tua torre è ben piazzata. Avanza il re verso il re nero, in diagonale.",
+            "tr": "Kalen iyi yerde. Şahını siyah şaha doğru çapraz ilerlet.",
+            "pl": "Wieża stoi dobrze. Idź królem po przekątnej w stronę czarnego króla.",
+            "id": "Bentengmu sudah di tempat yang baik. Majukan rajamu ke arah raja hitam, secara diagonal."
           },
           "apres": {
             "en": "Your rook guards the fifth rank, and your king guards e3 and e4: the black king's cage has shrunk.",
-            "fr": "Ta tour garde la cinquième rangée, et ton roi garde e3 et e4 : la cage du roi noir a rétréci."
+            "fr": "Ta tour garde la cinquième rangée, et ton roi garde e3 et e4 : la cage du roi noir a rétréci.",
+            "es": "Tu torre controla la quinta fila, y tu rey controla e3 y e4: la jaula del rey negro se ha hecho más pequeña.",
+            "pt": "Sua torre controla a quinta fileira, e seu rei controla e3 e e4: a gaiola do rei preto ficou menor.",
+            "de": "Dein Turm beherrscht die fünfte Reihe, und dein König beherrscht e3 und e4: Der Käfig des schwarzen Königs ist kleiner geworden.",
+            "ru": "Ладья держит пятую горизонталь, а король держит e3 и e4: клетка чёрного короля стала меньше.",
+            "it": "La tua torre controlla la quinta traversa, e il tuo re controlla e3 ed e4: la gabbia del re nero si è ristretta.",
+            "tr": "Kalen beşinci sırayı, şahın da e3 ve e4'ü tutuyor: siyah şahın kafesi daraldı.",
+            "pl": "Twoja wieża trzyma piątą linię, a król pilnuje e3 i e4: klatka czarnego króla się zmniejszyła.",
+            "id": "Bentengmu menjaga baris kelima, dan rajamu menjaga e3 dan e4: kandang raja hitam makin kecil."
           }
         },
         {
@@ -243,19 +499,51 @@
           "table": true,
           "consigne": {
             "en": "Your rook closes the fourth rank. Which way does your king go?",
-            "fr": "Ta tour ferme la quatrième rangée. Par où passe ton roi ?"
+            "fr": "Ta tour ferme la quatrième rangée. Par où passe ton roi ?",
+            "es": "Tu torre cierra la cuarta fila. ¿Por dónde pasa tu rey?",
+            "pt": "Sua torre fecha a quarta fileira. Por onde passa seu rei?",
+            "de": "Dein Turm sperrt die vierte Reihe. Welchen Weg nimmt dein König?",
+            "ru": "Ладья закрывает четвёртую горизонталь. Какой дорогой пойдёт король?",
+            "it": "La tua torre chiude la quarta traversa. Da dove passa il tuo re?",
+            "tr": "Kalen dördüncü sırayı kapatıyor. Şahın nereden geçecek?",
+            "pl": "Twoja wieża zamyka czwartą linię. Którędy pójdzie twój król?",
+            "id": "Bentengmu menutup baris keempat. Lewat mana rajamu?"
           },
           "idee": {
             "en": "The idea of the lesson: your king on f7, to help your rook.",
-            "fr": "L'idée de la leçon : ton roi en f7, pour aider ta tour."
+            "fr": "L'idée de la leçon : ton roi en f7, pour aider ta tour.",
+            "es": "La idea de la lección: tu rey a f7, para ayudar a tu torre.",
+            "pt": "A ideia da lição: seu rei em f7, para ajudar sua torre.",
+            "de": "Die Idee der Lektion: dein König nach f7, um deinem Turm zu helfen.",
+            "ru": "Идея урока: король на f7, на помощь ладье.",
+            "it": "L'idea della lezione: il tuo re in f7, per aiutare la torre.",
+            "tr": "Dersin fikri: kalene yardım etmek için şahın f7'ye.",
+            "pl": "Pomysł lekcji: król na f7, żeby pomóc wieży.",
+            "id": "Ide pelajaran ini: rajamu ke f7, untuk membantu bentengmu."
           },
           "mieux": {
             "en": "Your rook is well placed. Bring your king closer, to a square that touches g6.",
-            "fr": "Ta tour est bien placée. Approche ton roi, sur une case qui touche g6."
+            "fr": "Ta tour est bien placée. Approche ton roi, sur une case qui touche g6.",
+            "es": "Tu torre está bien colocada. Acerca tu rey, en una casilla que toque g6.",
+            "pt": "Sua torre está bem colocada. Aproxime seu rei, em uma casa que toca g6.",
+            "de": "Dein Turm steht gut. Bring deinen König näher, auf ein Feld neben g6.",
+            "ru": "Ладья стоит хорошо. Подведи короля на поле, соседнее с g6.",
+            "it": "La tua torre è ben piazzata. Avvicina il re, su una casa che tocca g6.",
+            "tr": "Kalen iyi yerde. Şahını g6'ya komşu bir kareye yaklaştır.",
+            "pl": "Wieża stoi dobrze. Podprowadź króla na pole sąsiadujące z g6.",
+            "id": "Bentengmu sudah di tempat yang baik. Dekatkan rajamu ke petak yang bersentuhan dengan g6."
           },
           "apres": {
             "en": "From f7, your king guards g6: the black king's cage has shrunk.",
-            "fr": "De f7, ton roi garde g6 : la cage du roi noir a rétréci."
+            "fr": "De f7, ton roi garde g6 : la cage du roi noir a rétréci.",
+            "es": "Desde f7, tu rey controla g6: la jaula del rey negro se ha hecho más pequeña.",
+            "pt": "De f7, seu rei controla g6: a gaiola do rei preto ficou menor.",
+            "de": "Von f7 aus beherrscht dein König g6: Der Käfig des schwarzen Königs ist kleiner geworden.",
+            "ru": "С f7 король держит g6: клетка чёрного короля стала меньше.",
+            "it": "Da f7, il tuo re controlla g6: la gabbia del re nero si è ristretta.",
+            "tr": "Şahın f7'den g6'yı tutuyor: siyah şahın kafesi daraldı.",
+            "pl": "Z f7 twój król pilnuje g6: klatka czarnego króla się zmniejszyła.",
+            "id": "Dari f7, rajamu menjaga g6: kandang raja hitam makin kecil."
           }
         }
       ]
@@ -263,11 +551,27 @@
     {
       "titre": {
         "en": "The waiting move",
-        "fr": "Le coup d'attente"
+        "fr": "Le coup d'attente",
+        "es": "La jugada de espera",
+        "pt": "O lance de espera",
+        "de": "Der Wartezug",
+        "ru": "Выжидательный ход",
+        "it": "La mossa di attesa",
+        "tr": "Bekleme hamlesi",
+        "pl": "Ruch wyczekujący",
+        "id": "Langkah menunggu"
       },
       "intro": {
         "en": "Sometimes your pieces are well placed, but it is your move. Make a rook move that changes nothing: the enemy king will have to move.",
-        "fr": "Parfois, tes pièces sont bien placées, mais c'est à toi de jouer. Fais un coup de tour qui ne change rien : le roi adverse devra bouger."
+        "fr": "Parfois, tes pièces sont bien placées, mais c'est à toi de jouer. Fais un coup de tour qui ne change rien : le roi adverse devra bouger.",
+        "es": "A veces tus piezas están bien colocadas, pero te toca jugar. Haz una jugada de torre que no cambie nada: el rey rival tendrá que moverse.",
+        "pt": "Às vezes suas peças estão bem colocadas, mas é a sua vez. Faça um lance de torre que não muda nada: o rei adversário terá de se mover.",
+        "de": "Manchmal stehen deine Figuren gut, aber du bist am Zug. Mach einen Turmzug, der nichts ändert: Der gegnerische König muss ziehen.",
+        "ru": "Иногда фигуры стоят хорошо, но ход твой. Сделай ход ладьёй, который ничего не меняет: чужому королю придётся пойти.",
+        "it": "A volte i tuoi pezzi sono ben piazzati, ma tocca a te. Fai una mossa di torre che non cambia nulla: il re avversario dovrà muoversi.",
+        "tr": "Bazen taşların iyi yerdedir ama hamle sırası sendedir. Hiçbir şeyi değiştirmeyen bir kale hamlesi yap: rakip şah oynamak zorunda kalır.",
+        "pl": "Czasem bierki stoją dobrze, ale to twój ruch. Zrób ruch wieżą, który niczego nie zmienia: przeciwny król będzie musiał się ruszyć.",
+        "id": "Kadang bidakmu sudah di tempat yang baik, tetapi giliranmu melangkah. Buat langkah benteng yang tidak mengubah apa pun: raja lawan harus bergerak."
       },
       "exos": [
         {
@@ -282,16 +586,40 @@
           "table": true,
           "consigne": {
             "en": "Checkmate in two moves. First, wait one move with your rook, without leaving the b-file.",
-            "fr": "Fais mat en deux coups. Attends d'abord un coup avec ta tour, sans quitter la colonne b."
+            "fr": "Fais mat en deux coups. Attends d'abord un coup avec ta tour, sans quitter la colonne b.",
+            "es": "Da mate en dos jugadas. Primero, espera una jugada con tu torre, sin dejar la columna b.",
+            "pt": "Dê mate em dois lances. Primeiro, espere um lance com sua torre, sem sair da coluna b.",
+            "de": "Setz in zwei Zügen matt. Warte zuerst einen Zug mit deinem Turm, ohne die b-Linie zu verlassen.",
+            "ru": "Поставь мат в два хода. Сначала подожди один ход ладьёй, не уходя с вертикали b.",
+            "it": "Dai matto in due mosse. Prima aspetta una mossa con la torre, senza lasciare la colonna b.",
+            "tr": "İki hamlede mat et. Önce b sütunundan ayrılmadan kalenle bir hamle bekle.",
+            "pl": "Daj mata w dwóch ruchach. Najpierw poczekaj jeden ruch wieżą, nie schodząc z kolumny b.",
+            "id": "Skakmat dalam dua langkah. Tunggu dulu satu langkah dengan benteng, tanpa meninggalkan kolom b."
           },
           "reponse": "c1d1",
           "ensuite": {
             "en": "The black king had to step in front of yours. Checkmate.",
-            "fr": "Le roi noir a dû se mettre en face du tien. Fais mat."
+            "fr": "Le roi noir a dû se mettre en face du tien. Fais mat.",
+            "es": "El rey negro ha tenido que ponerse enfrente del tuyo. Da mate.",
+            "pt": "O rei preto teve de ficar na frente do seu. Dê mate.",
+            "de": "Der schwarze König musste sich deinem gegenüberstellen. Setz matt.",
+            "ru": "Чёрному королю пришлось встать напротив твоего. Поставь мат.",
+            "it": "Il re nero ha dovuto mettersi di fronte al tuo. Dai matto.",
+            "tr": "Siyah şah seninkinin karşısına geçmek zorunda kaldı. Mat et.",
+            "pl": "Czarny król musiał stanąć naprzeciw twojego. Daj mata.",
+            "id": "Raja hitam terpaksa berdiri di depan rajamu. Skakmat."
           },
           "apres": {
             "en": "Checkmate. The black king had only one square, d1, right in front of your king.",
-            "fr": "Mat. Le roi noir n'avait qu'une case, d1, juste en face de ton roi."
+            "fr": "Mat. Le roi noir n'avait qu'une case, d1, juste en face de ton roi.",
+            "es": "Mate. El rey negro solo tenía una casilla, d1, justo enfrente de tu rey.",
+            "pt": "Mate. O rei preto só tinha uma casa, d1, bem na frente do seu rei.",
+            "de": "Matt. Der schwarze König hatte nur ein Feld, d1, genau gegenüber deinem König.",
+            "ru": "Мат. У чёрного короля было только поле d1, прямо напротив твоего короля.",
+            "it": "Matto. Il re nero aveva una sola casa, d1, proprio di fronte al tuo re.",
+            "tr": "Mat. Siyah şahın tek bir karesi vardı: şahının tam karşısındaki d1.",
+            "pl": "Mat. Czarny król miał tylko jedno pole, d1, dokładnie naprzeciw twojego króla.",
+            "id": "Skakmat. Raja hitam hanya punya satu petak, d1, tepat di depan rajamu."
           }
         },
         {
@@ -310,19 +638,51 @@
           "table": true,
           "consigne": {
             "en": "The kings face each other, but it is your move. Make a waiting move, without opening the cage.",
-            "fr": "Les rois se font face, mais c'est à toi de jouer. Fais un coup d'attente, sans ouvrir la cage."
+            "fr": "Les rois se font face, mais c'est à toi de jouer. Fais un coup d'attente, sans ouvrir la cage.",
+            "es": "Los reyes están frente a frente, pero te toca jugar. Haz una jugada de espera, sin abrir la jaula.",
+            "pt": "Os reis estão frente a frente, mas é a sua vez. Faça um lance de espera, sem abrir a gaiola.",
+            "de": "Die Könige stehen sich gegenüber, aber du bist am Zug. Mach einen Wartezug, ohne den Käfig zu öffnen.",
+            "ru": "Короли стоят друг против друга, но ход твой. Сделай выжидательный ход, не открывая клетку.",
+            "it": "I re sono uno di fronte all'altro, ma tocca a te. Fai una mossa di attesa, senza aprire la gabbia.",
+            "tr": "Şahlar karşı karşıya ama hamle sırası sende. Kafesi açmadan bir bekleme hamlesi yap.",
+            "pl": "Królowie stoją naprzeciw siebie, ale to twój ruch. Zrób ruch wyczekujący, nie otwierając klatki.",
+            "id": "Kedua raja berhadapan, tetapi ini giliranmu. Buat langkah menunggu, tanpa membuka kandang."
           },
           "idee": {
             "en": "The idea of the lesson: a waiting move with your rook, on the g-file.",
-            "fr": "L'idée de la leçon : un coup d'attente de ta tour, sur la colonne g."
+            "fr": "L'idée de la leçon : un coup d'attente de ta tour, sur la colonne g.",
+            "es": "La idea de la lección: una jugada de espera de tu torre, en la columna g.",
+            "pt": "A ideia da lição: um lance de espera da sua torre, na coluna g.",
+            "de": "Die Idee der Lektion: ein Wartezug deines Turms auf der g-Linie.",
+            "ru": "Идея урока: выжидательный ход ладьёй по вертикали g.",
+            "it": "L'idea della lezione: una mossa di attesa della torre, sulla colonna g.",
+            "tr": "Dersin fikri: kalenle g sütununda bir bekleme hamlesi.",
+            "pl": "Pomysł lekcji: ruch wyczekujący wieżą na kolumnie g.",
+            "id": "Ide pelajaran ini: langkah menunggu dengan bentengmu, di kolom g."
           },
           "mieux": {
             "en": "Keep your king opposite, and your rook on the g-file.",
-            "fr": "Garde ton roi en face, et ta tour sur la colonne g."
+            "fr": "Garde ton roi en face, et ta tour sur la colonne g.",
+            "es": "Deja tu rey enfrente y tu torre en la columna g.",
+            "pt": "Mantenha seu rei na frente e sua torre na coluna g.",
+            "de": "Lass deinen König gegenüber und deinen Turm auf der g-Linie.",
+            "ru": "Оставь короля напротив, а ладью на вертикали g.",
+            "it": "Tieni il re di fronte e la torre sulla colonna g.",
+            "tr": "Şahını karşıda, kaleni g sütununda tut.",
+            "pl": "Zostaw króla naprzeciw, a wieżę na kolumnie g.",
+            "id": "Biarkan rajamu berhadapan, dan bentengmu di kolom g."
           },
           "apres": {
             "en": "The black king has only one move, h7: it steps back, and your king will be able to advance.",
-            "fr": "Le roi noir n'a plus qu'un coup, h7 : il recule, et ton roi pourra avancer."
+            "fr": "Le roi noir n'a plus qu'un coup, h7 : il recule, et ton roi pourra avancer.",
+            "es": "Al rey negro solo le queda una jugada, h7: retrocede, y tu rey podrá avanzar.",
+            "pt": "O rei preto só tem um lance, h7: ele recua, e seu rei poderá avançar.",
+            "de": "Der schwarze König hat nur noch einen Zug, h7: Er weicht zurück, und dein König kann vorrücken.",
+            "ru": "У чёрного короля остался один ход, h7: он отступает, и твой король сможет пойти вперёд.",
+            "it": "Al re nero resta una sola mossa, h7: arretra, e il tuo re potrà avanzare.",
+            "tr": "Siyah şahın tek hamlesi kaldı, h7: geri çekiliyor ve şahın ilerleyebilecek.",
+            "pl": "Czarnemu królowi został jeden ruch, h7: cofa się, a twój król będzie mógł iść naprzód.",
+            "id": "Raja hitam tinggal punya satu langkah, h7: ia mundur, dan rajamu bisa maju."
           }
         }
       ]
@@ -330,11 +690,27 @@
     {
       "titre": {
         "en": "The check at the right time",
-        "fr": "L'échec au bon moment"
+        "fr": "L'échec au bon moment",
+        "es": "El jaque en el momento justo",
+        "pt": "O xeque na hora certa",
+        "de": "Das Schach im richtigen Moment",
+        "ru": "Шах в нужный момент",
+        "it": "Lo scacco al momento giusto",
+        "tr": "Doğru anda şah çekmek",
+        "pl": "Szach w dobrym momencie",
+        "id": "Skak di saat yang tepat"
       },
       "intro": {
         "en": "Do the kings face each other, with one square between them, and is it your move? Give check along the enemy king's line: it has to step back.",
-        "fr": "Les rois se font face, avec une case entre eux, et c'est à toi ? Donne échec sur la ligne du roi adverse : il doit reculer."
+        "fr": "Les rois se font face, avec une case entre eux, et c'est à toi ? Donne échec sur la ligne du roi adverse : il doit reculer.",
+        "es": "¿Los reyes están frente a frente, con una casilla entre ellos, y te toca a ti? Da jaque en la línea del rey rival: tiene que retroceder.",
+        "pt": "Os reis estão frente a frente, com uma casa entre eles, e é a sua vez? Dê xeque na linha do rei adversário: ele tem de recuar.",
+        "de": "Die Könige stehen sich mit einem Feld dazwischen gegenüber, und du bist am Zug? Gib Schach auf der Linie oder Reihe des gegnerischen Königs: Er muss zurück.",
+        "ru": "Короли стоят друг против друга через одно поле, и ход твой? Дай шах по линии чужого короля: ему придётся отступить.",
+        "it": "I re sono uno di fronte all'altro, con una casa in mezzo, e tocca a te? Dai scacco sulla linea del re avversario: deve arretrare.",
+        "tr": "Şahlar aralarında bir kareyle karşı karşıya ve sıra sende mi? Rakip şahın durduğu çizgide şah çek: geri çekilmek zorunda.",
+        "pl": "Królowie stoją naprzeciw siebie z jednym polem pomiędzy i to twój ruch? Daj szacha na linii lub kolumnie przeciwnego króla: musi się cofnąć.",
+        "id": "Kedua raja berhadapan, dengan satu petak di antaranya, dan ini giliranmu? Beri skak di garis raja lawan: ia harus mundur."
       },
       "exos": [
         {
@@ -347,19 +723,51 @@
           "table": true,
           "consigne": {
             "en": "The kings face each other. Give the check that pushes the black king to the edge.",
-            "fr": "Les rois se font face. Donne l'échec qui pousse le roi noir vers le bord."
+            "fr": "Les rois se font face. Donne l'échec qui pousse le roi noir vers le bord.",
+            "es": "Los reyes están frente a frente. Da el jaque que empuja al rey negro hacia el borde.",
+            "pt": "Os reis estão frente a frente. Dê o xeque que empurra o rei preto para a borda.",
+            "de": "Die Könige stehen sich gegenüber. Gib das Schach, das den schwarzen König zum Rand drängt.",
+            "ru": "Короли стоят друг против друга. Дай шах, который оттеснит чёрного короля к краю.",
+            "it": "I re sono uno di fronte all'altro. Dai lo scacco che spinge il re nero verso il bordo.",
+            "tr": "Şahlar karşı karşıya. Siyah şahı kenara iten şahı çek.",
+            "pl": "Królowie stoją naprzeciw siebie. Daj szacha, który spycha czarnego króla na brzeg.",
+            "id": "Kedua raja berhadapan. Beri skak yang mendorong raja hitam ke tepi."
           },
           "idee": {
             "en": "The idea of the lesson: check on b1, to push the black king to the edge.",
-            "fr": "L'idée de la leçon : échec en b1, pour pousser le roi noir au bord."
+            "fr": "L'idée de la leçon : échec en b1, pour pousser le roi noir au bord.",
+            "es": "La idea de la lección: jaque en b1, para empujar al rey negro al borde.",
+            "pt": "A ideia da lição: xeque em b1, para empurrar o rei preto para a borda.",
+            "de": "Die Idee der Lektion: Schach auf b1, um den schwarzen König an den Rand zu drängen.",
+            "ru": "Идея урока: шах с b1, чтобы оттеснить чёрного короля на край.",
+            "it": "L'idea della lezione: scacco in b1, per spingere il re nero sul bordo.",
+            "tr": "Dersin fikri: siyah şahı kenara itmek için b1'den şah çekmek.",
+            "pl": "Pomysł lekcji: szach na b1, żeby zepchnąć czarnego króla na brzeg.",
+            "id": "Ide pelajaran ini: skak di b1, untuk mendorong raja hitam ke tepi."
           },
           "mieux": {
             "en": "Look for the check that pushes the black king to the edge.",
-            "fr": "Cherche l'échec qui pousse le roi noir vers le bord."
+            "fr": "Cherche l'échec qui pousse le roi noir vers le bord.",
+            "es": "Busca el jaque que empuja al rey negro hacia el borde.",
+            "pt": "Procure o xeque que empurra o rei preto para a borda.",
+            "de": "Such das Schach, das den schwarzen König zum Rand drängt.",
+            "ru": "Найди шах, который оттеснит чёрного короля к краю.",
+            "it": "Cerca lo scacco che spinge il re nero verso il bordo.",
+            "tr": "Siyah şahı kenara iten şah çekişini ara.",
+            "pl": "Szukaj szacha, który spycha czarnego króla na brzeg.",
+            "id": "Cari skak yang mendorong raja hitam ke tepi."
           },
           "apres": {
             "en": "Your king guards c3, c4 and c5: the black king has to go to the a-file.",
-            "fr": "Ton roi garde c3, c4 et c5 : le roi noir doit aller sur la colonne a."
+            "fr": "Ton roi garde c3, c4 et c5 : le roi noir doit aller sur la colonne a.",
+            "es": "Tu rey controla c3, c4 y c5: el rey negro tiene que ir a la columna a.",
+            "pt": "Seu rei controla c3, c4 e c5: o rei preto tem de ir para a coluna a.",
+            "de": "Dein König beherrscht c3, c4 und c5: Der schwarze König muss auf die a-Linie.",
+            "ru": "Король держит c3, c4 и c5: чёрному королю придётся уйти на вертикаль a.",
+            "it": "Il tuo re controlla c3, c4 e c5: il re nero deve andare sulla colonna a.",
+            "tr": "Şahın c3, c4 ve c5'i tutuyor: siyah şah a sütununa gitmek zorunda.",
+            "pl": "Twój król pilnuje c3, c4 i c5: czarny król musi iść na kolumnę a.",
+            "id": "Rajamu menjaga c3, c4, dan c5: raja hitam harus pergi ke kolom a."
           }
         },
         {
@@ -372,19 +780,51 @@
           "table": true,
           "consigne": {
             "en": "Find the checkmate in three moves. First, put your king opposite the black king.",
-            "fr": "Trouve le mat en trois coups. D'abord, mets ton roi en face du roi noir."
+            "fr": "Trouve le mat en trois coups. D'abord, mets ton roi en face du roi noir.",
+            "es": "Encuentra el mate en tres jugadas. Primero, pon tu rey enfrente del rey negro.",
+            "pt": "Encontre o mate em três lances. Primeiro, coloque seu rei na frente do rei preto.",
+            "de": "Finde das Matt in drei Zügen. Stell zuerst deinen König dem schwarzen König gegenüber.",
+            "ru": "Найди мат в три хода. Сначала поставь короля напротив чёрного короля.",
+            "it": "Trova il matto in tre mosse. Prima metti il tuo re di fronte al re nero.",
+            "tr": "Üç hamlede matı bul. Önce şahını siyah şahın karşısına koy.",
+            "pl": "Znajdź mata w trzech ruchach. Najpierw postaw króla naprzeciw czarnego króla.",
+            "id": "Temukan skakmat dalam tiga langkah. Pertama, hadapkan rajamu dengan raja hitam."
           },
           "idee": {
             "en": "The idea of the lesson: your king on c5, opposite the black king.",
-            "fr": "L'idée de la leçon : ton roi en c5, en face du roi noir."
+            "fr": "L'idée de la leçon : ton roi en c5, en face du roi noir.",
+            "es": "La idea de la lección: tu rey a c5, enfrente del rey negro.",
+            "pt": "A ideia da lição: seu rei em c5, na frente do rei preto.",
+            "de": "Die Idee der Lektion: dein König nach c5, dem schwarzen König gegenüber.",
+            "ru": "Идея урока: король на c5, напротив чёрного короля.",
+            "it": "L'idea della lezione: il tuo re in c5, di fronte al re nero.",
+            "tr": "Dersin fikri: şahın c5'e, siyah şahın karşısına.",
+            "pl": "Pomysł lekcji: król na c5, naprzeciw czarnego króla.",
+            "id": "Ide pelajaran ini: rajamu ke c5, berhadapan dengan raja hitam."
           },
           "mieux": {
             "en": "Look for your king opposite the black king, then the wait, then the check.",
-            "fr": "Cherche ton roi en face du roi noir, puis l'attente, puis l'échec."
+            "fr": "Cherche ton roi en face du roi noir, puis l'attente, puis l'échec.",
+            "es": "Busca tu rey enfrente del rey negro, luego la espera y luego el jaque.",
+            "pt": "Procure seu rei na frente do rei preto, depois a espera, depois o xeque.",
+            "de": "Such erst deinen König gegenüber dem schwarzen König, dann den Wartezug, dann das Schach.",
+            "ru": "Ищи так: король напротив чёрного короля, затем выжидание, затем шах.",
+            "it": "Cerca il tuo re di fronte al re nero, poi l'attesa, poi lo scacco.",
+            "tr": "Önce şahını siyah şahın karşısına getir, sonra bekle, sonra şah çek.",
+            "pl": "Szukaj tak: król naprzeciw czarnego króla, potem czekanie, potem szach.",
+            "id": "Cari rajamu di depan raja hitam, lalu menunggu, lalu skak."
           },
           "apres": {
             "en": "Your king opposite, a waiting move, then the check: it is checkmate.",
-            "fr": "Ton roi en face, un coup d'attente, puis l'échec : c'est mat."
+            "fr": "Ton roi en face, un coup d'attente, puis l'échec : c'est mat.",
+            "es": "Tu rey enfrente, una jugada de espera y luego el jaque: es mate.",
+            "pt": "Seu rei na frente, um lance de espera e depois o xeque: é mate.",
+            "de": "Dein König gegenüber, ein Wartezug, dann das Schach: Das ist matt.",
+            "ru": "Король напротив, выжидательный ход, затем шах: это мат.",
+            "it": "Il tuo re di fronte, una mossa di attesa, poi lo scacco: è matto.",
+            "tr": "Şahın karşıda, bir bekleme hamlesi, sonra şah çekiş: mat.",
+            "pl": "Król naprzeciw, ruch wyczekujący, potem szach: to mat.",
+            "id": "Rajamu berhadapan, satu langkah menunggu, lalu skak: skakmat."
           },
           "suite": [
             "a5a4",
@@ -403,15 +843,39 @@
     "finale": true,
     "titre": {
       "en": "The boss: your rook against a pawn",
-      "fr": "Le boss : ta tour contre un pion"
+      "fr": "Le boss : ta tour contre un pion",
+      "es": "El jefe: tu torre contra un peón",
+      "pt": "O chefão: sua torre contra um peão",
+      "de": "Der Boss: dein Turm gegen einen Bauern",
+      "ru": "Босс: ладья против пешки",
+      "it": "Il boss: la tua torre contro un pedone",
+      "tr": "Boss: kalen bir piyona karşı",
+      "pl": "Boss: wieża przeciw pionowi",
+      "id": "Bos: bentengmu melawan satu pion"
     },
     "intro": {
       "en": "The computer plays at its best level, with a king and a pawn. Take the pawn, close the cage, then checkmate. Once the pawn is taken, you have 50 moves to checkmate. You can take a move back.",
-      "fr": "L'ordinateur joue à son meilleur niveau, avec un roi et un pion. Prends le pion, ferme la cage, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup."
+      "fr": "L'ordinateur joue à son meilleur niveau, avec un roi et un pion. Prends le pion, ferme la cage, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.",
+      "es": "El ordenador juega en su mejor nivel, con un rey y un peón. Captura el peón, cierra la jaula y da mate. Una vez capturado el peón, tienes 50 jugadas para dar mate. Puedes deshacer una jugada.",
+      "pt": "O computador joga no seu melhor nível, com um rei e um peão. Capture o peão, feche a gaiola e dê mate. Depois de capturar o peão, você tem 50 lances para dar mate. Você pode voltar um lance.",
+      "de": "Der Computer spielt auf seiner besten Stufe, mit einem König und einem Bauern. Schlag den Bauern, schließ den Käfig, dann setz matt. Ist der Bauer geschlagen, hast du 50 Züge bis zum Matt. Du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на лучшем уровне, у него король и пешка. Возьми пешку, закрой клетку и поставь мат. После взятия пешки у тебя 50 ходов на мат. Ход можно взять назад.",
+      "it": "Il computer gioca al suo livello migliore, con un re e un pedone. Cattura il pedone, chiudi la gabbia, poi dai matto. Una volta catturato il pedone, hai 50 mosse per dare matto. Puoi ritirare una mossa.",
+      "tr": "Bilgisayar en iyi seviyesinde, bir şah ve bir piyonla oynuyor. Piyonu al, kafesi kapat, sonra mat et. Piyon alındıktan sonra mat için 50 hamlen var. Hamleni geri alabilirsin.",
+      "pl": "Komputer gra na swoim najlepszym poziomie, z królem i pionem. Zbij piona, zamknij klatkę i daj mata. Po zbiciu piona masz 50 ruchów na mata. Ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat terbaiknya, dengan satu raja dan satu pion. Makan pionnya, tutup kandang, lalu skakmat. Setelah pion dimakan, kamu punya 50 langkah untuk skakmat. Kamu boleh membatalkan langkah."
     },
     "gagne": {
       "en": "Boss beaten. You can checkmate with a rook.",
-      "fr": "Boss battu. Tu sais faire mat avec une tour."
+      "fr": "Boss battu. Tu sais faire mat avec une tour.",
+      "es": "Jefe derrotado. Sabes dar mate con una torre.",
+      "pt": "Chefão derrotado. Você sabe dar mate com uma torre.",
+      "de": "Boss besiegt. Du kannst mit einem Turm mattsetzen.",
+      "ru": "Босс побеждён. Ты умеешь ставить мат ладьёй.",
+      "it": "Boss battuto. Sai dare matto con una torre.",
+      "tr": "Boss yenildi. Kaleyle mat etmeyi biliyorsun.",
+      "pl": "Boss pokonany. Umiesz dać mata wieżą.",
+      "id": "Bos dikalahkan. Kamu tahu cara skakmat dengan satu benteng."
     }
   }
 }

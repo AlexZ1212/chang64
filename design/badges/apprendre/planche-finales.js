@@ -47,7 +47,7 @@ const B = [
   "finales_fini",
   "Finaliste",
   "Finir les leçons des trois chapitres de finales",
-  "un podium",
+  "un roi et un pion",
   "Toute la section Finales est faite. Le champion du monde José Raúl Capablanca conseillait d'étudier les finales avant tout le reste."
  ]
 ];

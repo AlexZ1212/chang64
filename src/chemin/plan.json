@@ -122,11 +122,27 @@
       "de": "mattour",
       "titre": {
         "en": "Endgames",
-        "fr": "Finales"
+        "fr": "Finales",
+        "es": "Finales",
+        "pt": "Finais",
+        "de": "Endspiele",
+        "ru": "Эндшпили",
+        "it": "Finali",
+        "tr": "Oyun sonları",
+        "pl": "Końcówki",
+        "id": "Akhir permainan"
       },
       "desc": {
         "en": "When few pieces are left: mate with a rook, queen a pawn, stop the other one.",
-        "fr": "Quand il reste peu de pièces : mater avec une tour, mener un pion à dame, arrêter celui de l'autre."
+        "fr": "Quand il reste peu de pièces : mater avec une tour, mener un pion à dame, arrêter celui de l'autre.",
+        "es": "Cuando quedan pocas piezas: dar mate con una torre, llevar un peón a coronar, detener el del rival.",
+        "pt": "Quando restam poucas peças: dar mate com uma torre, levar um peão à promoção, parar o do adversário.",
+        "de": "Wenn nur noch wenige Figuren da sind: mit einem Turm mattsetzen, einen Bauern zur Dame führen, den des Gegners aufhalten.",
+        "ru": "Когда фигур осталось мало: поставить мат ладьёй, провести пешку в ферзи, остановить чужую.",
+        "it": "Quando restano pochi pezzi: dare matto con una torre, portare un pedone a promozione, fermare quello dell'avversario.",
+        "tr": "Az taş kaldığında: kaleyle mat etmek, bir piyonu vezire götürmek, rakibinkini durdurmak.",
+        "pl": "Gdy zostaje mało bierek: dać mata wieżą, doprowadzić piona do hetmana, zatrzymać piona przeciwnika.",
+        "id": "Saat bidak tinggal sedikit: skakmat dengan satu benteng, membawa pion jadi menteri, menghentikan pion lawan."
       }
     }
   ]

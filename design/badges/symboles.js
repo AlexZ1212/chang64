@@ -361,7 +361,7 @@ const S = {
   ch_mattour: [P("r", G) + A("ruler"), "argent"],
   ch_roipions: [P("p", G) + A("plant"), "argent"],
   ch_contrepion: [P("b", G) + A("hand-palm"), "or"],
-  finales_fini: [F("ranking"), "or"],
+  finales_fini: [P("k", "translate(-9 1) scale(.7)") + P("p", "translate(12 7) scale(.54)"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

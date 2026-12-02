@@ -10,11 +10,19 @@ const lire = o => { if (!o || typeof o !== "object") return; if (typeof o.fr ===
 for (const c of D.chapitres) { const f = path.join(CH, c.id + ".json"); if (fs.existsSync(f)) lire(JSON.parse(fs.readFileSync(f, "utf8"))); }
 const P = JSON.parse(fs.readFileSync(path.join(CH, "plan.json"), "utf8"));
 lire(P.sections.find(s => s.id === D.section.id));
+/* Les 8 autres langues : langues/<code>.txt, une ligne par texte, dans l'ordre
+   d'anglais.js. Memes cases citees que le francais, sinon on s'arrete. */
+const CLES = Object.keys(EN), AUTRES = {}, cases = x => (x.match(/(?<![A-Za-z])[a-h][1-8](?!\d)/g) || []).sort().join();
+for (const l of ["es", "pt", "de", "ru", "it", "tr", "pl", "id"]) {
+  const L = fs.readFileSync(path.join(__dirname, "langues", l + ".txt"), "utf8").replace(/\r/g, "").trim().split("\n");
+  if (L.length !== CLES.length) throw new Error(l + " : " + L.length + " textes au lieu de " + CLES.length);
+  CLES.forEach((k, i) => { if (cases(k) !== cases(L[i])) throw new Error(l + " " + (i + 1) + " : cases [" + cases(L[i]) + "] au lieu de [" + cases(k) + "] : " + L[i]); (AUTRES[k] = AUTRES[k] || {})[l] = L[i].trim(); });
+}
 const vus = new Set();
 const T = fr => {
   if (!EN[fr]) throw new Error("pas d'anglais : " + fr);
   vus.add(fr);
-  const o = Object.assign({}, garde[fr], { en: EN[fr], fr }), r = {};
+  const o = Object.assign({}, garde[fr], AUTRES[fr], { en: EN[fr], fr }), r = {};
   for (const l of ["en", "fr", "es", "pt", "de", "ru", "it", "tr", "pl", "id"]) if (o[l]) r[l] = o[l];
   return r;
 };

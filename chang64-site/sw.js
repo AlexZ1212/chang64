@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612020445-2efbb98852";
-const DATA_CACHE="chang64-data-5039826e83f2";
+const CACHE="chang64-202612020604-f3ee04a3e6";
+const DATA_CACHE="chang64-data-a4759c73b453";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -69,7 +69,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.00b2ac7a4c.js","/prog/app-fonctions-ecrans.0bae0aa2c6.js","/prog/app-fonctions-membres.7323dde140.js","/prog/app-demarrage.a6704664e1.js","/prog/lecons.2b8a2b5c64.js","/prog/lot-coach.9721e91233.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.c2ddf753af.js"];
+const PROG=["/prog/app-fonctions-socle.84d8debeeb.js","/prog/app-fonctions-ecrans.2efdd054e4.js","/prog/app-fonctions-membres.493a049757.js","/prog/app-demarrage.3029c913f2.js","/prog/lecons.2b8a2b5c64.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.c2ddf753af.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -143,12 +143,35 @@ self.addEventListener("fetch",e=>{
   /* Repli hors ligne dans la langue de la page demandee (2026-10-25) :
      l'accueil de cette langue s'il a deja ete visite, sinon "/". */
   const langue=/^\/(fr|es|pt|de|ru|it|tr|pl|id)\//.exec(url.pathname);
+  const repli=()=>(langue?caches.match("/"+langue[1]+"/"):Promise.resolve()).then(h=>h||caches.match("/"));
+  /* Les pages en RESEAU D'ABORD (2026-12-01, choix d'Alexandre). En cache
+     d'abord, la visite qui suivait une publication montrait encore l'ancienne
+     page : c'etait l'ancien service worker qui repondait, depuis son cache,
+     pendant que le nouveau s'installait (une version du 24/11 vue le 01/12).
+     La page vient maintenant du reseau, rangee au passage ; le cache ne sert
+     que si le reseau ne repond pas en 3 s, s'il echoue (hors ligne) ou s'il
+     rend une erreur. Une reponse redirigee n'est jamais rangee (le
+     navigateur la refuse pour une navigation, voir CORE). Le reste
+     (/prog/, /data/, images, polices) garde son cache, plus haut. */
+  if(page){
+    e.respondWith(new Promise(ok=>{
+      let fini=false;
+      const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
+      const depuisCache=()=>caches.match(cle).then(h=>h||repli());
+      const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
+      fetch(r).then(resp=>{
+        if(resp&&resp.ok&&!resp.redirected){const copy=resp.clone();caches.open(CACHE).then(c=>c.put(cle,copy)).catch(()=>{});rendre(resp);return;}
+        depuisCache().then(h=>rendre(h||resp));
+      }).catch(()=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ok(Response.error());}}));
+    }));
+    return;
+  }
   e.respondWith(
     caches.match(cle).then(hit=>hit||fetch(r).then(resp=>{
       const copy=resp.clone();
       caches.open(CACHE).then(c=>c.put(cle,copy)).catch(()=>{});
       return resp;
-    }).catch(()=>(langue?caches.match("/"+langue[1]+"/"):Promise.resolve()).then(h=>h||caches.match("/"))))
+    }).catch(repli))
   );
 });
 /* Notifications de la correspondance (2026-11-28). Le serveur des parties

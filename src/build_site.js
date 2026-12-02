@@ -2544,12 +2544,22 @@ function pageApplication(lang) {
   for (const p of pages) ouvertures[p.family] = p.slugs[lang];
   /* Ce que le script ne porte plus : les variantes de ton anglaises que le
      dictionnaire de la langue n'a pas (toutes pour l'anglais, aucune pour une
-     langue complete), et les textes legaux anglais si les siens manquent. */
-  const donnees = { lang, html: L_.html, intl: L_.intl, dirs: L_.dirs, ouvertures, finales: FINALES_ADRESSES[lang], dict };
+     langue complete). */
+  /* Mentions legales et Confidentialite hors de la page (2026-12-02, choix
+     d'Alexandre) : 18 000 caracteres par langue, charges a chaque visite pour
+     presque personne, alors que la page allemande touchait son plafond. Un
+     fichier par langue, lu a l'ouverture de l'ecran (renderLegal, ui2.js). Le
+     ?v= change avec le texte : jamais une ancienne version depuis un cache,
+     et l'adresse d'une page deja ouverte reste bonne. */
+  const texteLegal = cle => typeof dict["@" + cle] === "string" ? dict["@" + cle] : LEGAL_EN[cle];
+  const legaux = JSON.stringify({ legal: texteLegal("legal"), privacy: texteLegal("privacy") });
+  if (/__[A-Z][A-Z0-9_]*__/.test(legaux)) throw new Error("Jeton de construction dans les textes legaux (" + lang + ")");
+  fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "data", "legaux-" + lang + ".json"), legaux);
+  const dictPage = Object.assign({}, dict); delete dictPage["@legal"]; delete dictPage["@privacy"];
+  const donnees = { lang, html: L_.html, intl: L_.intl, dirs: L_.dirs, ouvertures, finales: FINALES_ADRESSES[lang], legaux: "/data/legaux-" + lang + ".json?v=" + PROG.empreinte(legaux), dict: dictPage };
   const ton = Object.fromEntries(Object.entries(TON_EN).filter(([k]) => dict[k] === undefined));
   if (Object.keys(ton).length) donnees.ton = ton;
-  if (typeof dict["@legal"] !== "string") donnees.legal = LEGAL_EN.legal;
-  if (typeof dict["@privacy"] !== "string") donnees.privacy = LEGAL_EN.privacy;
   const bloc = JSON.stringify(donnees)
     .replace(/</g, "\\u003c");
   const selecteur = `<details class="langswitch" id="langSwitch"><summary aria-label="${esc(T(lang, "Language: {name}", "Langue : {name}", { name: L_.nom }))}">${lang.toUpperCase()}</summary><div class="langmenu">` +
@@ -2600,7 +2610,8 @@ for (const l of LANGUES) {
      les scripts externes : on y recolle le programme dans le bloc en ligne
      (programme_build.js, recoller), comme tests/outils/page_langue.js. */
   if (l.code === "en") fs.writeFileSync(path.join(__dirname, "site-index.html"),
-    PROG.recoller(h, chemin => PROGRAMME.find(f => f.chemin === chemin).code, LOTS.map(l => l.code)));
+    PROG.recollerLegaux(PROG.recoller(h, chemin => PROGRAMME.find(f => f.chemin === chemin).code, LOTS.map(l => l.code)),
+      chemin => fs.readFileSync(path.join(OUT, chemin), "utf8")));
 }
 
 /* ---------- images de partage (Open Graph) ---------- */

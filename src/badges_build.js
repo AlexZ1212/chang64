@@ -92,6 +92,8 @@ function morceaux() {
     ["chemin_sections", fs.readFileSync(path.join(__dirname, "chemin_sections.js"), "utf8")],
     /* « Tes parties » dans Analyser, et le raccourci de Jouer (2026-11-29). */
     ["parties", fs.readFileSync(path.join(__dirname, "parties.js"), "utf8")],
+    /* « Tes erreurs a revoir » dans Analyser (2026-12-02). */
+    ["analyser_erreurs", fs.readFileSync(path.join(__dirname, "analyser_erreurs.js"), "utf8")],
     /* Signaler un exercice une fois fini (2026-11-24). */
     ["signaler", fs.readFileSync(path.join(__dirname, "signaler.js"), "utf8")],
     /* Bouton Retour du navigateur et repere de la partie en cours (2026-11-21). */

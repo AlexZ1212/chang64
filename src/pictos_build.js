@@ -85,6 +85,11 @@ const P = {
   ana_parties: '<g transform="scale(1.27)">' + glyphe("lec_rancunier") + "</g>",
   ana_charger: '<g transform="scale(1.13)">' + DESSINS.fiches + piece("n", -3.500, 4.200, .52, true) + "</g>",
   stylo: '<g transform="scale(1.33)">' + glyphe("solved_3000") + "</g>",
+  /* Les erreurs a revoir d'Analyser (2026-12-02, choix d'Alexandre : dessins 1) :
+     le plus grand dessin qui tienne entier dans sa boite, 44 sur 48, centre. */
+  ana_err_partie: '<g transform="scale(1.117) translate(-.32 .48)">' + nu("lec_analyse") + "</g>",
+  ana_err_exercice: '<g transform="scale(1.12) translate(-2.67 -1.28)">' + nu("solved_1") + "</g>",
+  ana_err_sprint: '<g transform="scale(1.129)">' + nu("sprint_10") + "</g>",
   sprint: glyphe("sprint_10"),
   coord: glyphe("coord_10"),
   finales: glyphe("eg_kp"),

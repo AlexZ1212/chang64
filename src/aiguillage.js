@@ -86,7 +86,7 @@
 const AIG_ORDRE = {
   /* Changement d'ecran (setMode, ui.js). avant = on va quitter l'ecran
      courant (mode n'a pas encore change) ; apres = le nouvel ecran est ouvert. */
-  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "arrivee", "guet", "tournoi"],
+  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "analyser_erreurs", "arrivee", "guet", "tournoi"],
   /* Exercice fini, reussi ou non (finishPuzzle, ui.js ; e.args = [reussi,
      message]). avant = rien n'est encore compte (essais, sprint en cours,
      exercice deja reussi aujourd'hui) ; apres = tout est compte et affiche.

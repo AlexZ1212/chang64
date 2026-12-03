@@ -1,0 +1,150 @@
+Końcówki
+Gdy zostaje mało bierek: dać mata wieżą, doprowadzić piona do hetmana, zatrzymać piona przeciwnika.
+Mat wieżą
+Zamknij przeciwnego króla wieżą, podprowadź swojego króla i daj mata.
+Zamknąć klatkę
+Przeciwny król nie może przejść przez linię ani kolumnę twojej wieży: to klatka. Szukaj tej, która zostawia mu najmniej miejsca.
+Zamknij czarnego króla na skrajnej kolumnie.
+Twoja wieża trzyma kolumnę g: czarny król nie wyjdzie już z kolumny h.
+Pomysł lekcji: wieża na g1, żeby zamknąć czarnego króla na kolumnie h.
+Szukaj kolumny tuż obok czarnego króla.
+Czarny król stoi na kolumnie g. Zamknij go między wieżą a brzegiem.
+Twoja wieża trzyma kolumnę f: czarnemu królowi zostały tylko kolumny g i h.
+Pomysł lekcji: wieża na f8, żeby zostawić czarnemu królowi tylko kolumny g i h.
+Zamknij klatkę na polu, którego broni twój król.
+Twoja wieża trzyma kolumnę c, a król jej broni: czarny król nie może jej przegonić.
+Pomysł lekcji: wieża na c2, broniona przez króla.
+Szukaj kolumny tuż obok czarnego króla, blisko twojego króla.
+Zaatakowana wieża
+Przeciwny król atakuje twoją wieżę? Odejdź nią daleko tą samą drogą albo obroń ją królem. W obu przypadkach klatka pozostaje zamknięta.
+Czarny król atakuje twoją wieżę. Ratuj ją, nie schodząc z kolumny g.
+Twoja wieża nadal trzyma kolumnę g: czarny król pozostaje zamknięty na kolumnie h.
+Pomysł lekcji: wieża dalej na kolumnie g, na g3 albo g4.
+Wieża musi zostać na kolumnie g.
+Czarny król atakuje twoją wieżę. Tym razem jej nie ruszaj.
+Twój król broni wieży: klatka pozostaje zamknięta, a król podszedł bliżej.
+Pomysł lekcji: król na c2, żeby obronić wieżę.
+Szukaj sposobu, żeby obronić wieżę królem.
+Twój król idzie z pomocą
+Sama wieża nie da mata. Gdy klatka jest zamknięta, zostaw wieżę na miejscu i podprowadź króla.
+Twoja wieża zamyka piątą linię. Podprowadź króla.
+Twoja wieża trzyma piątą linię, a król pilnuje e3 i e4: klatka czarnego króla się zmniejszyła.
+Pomysł lekcji: król na d3, żeby pomóc wieży.
+Wieża stoi dobrze. Idź królem po przekątnej w stronę czarnego króla.
+Twoja wieża zamyka czwartą linię. Którędy pójdzie twój król?
+Z f7 twój król pilnuje g6: klatka czarnego króla się zmniejszyła.
+Pomysł lekcji: król na f7, żeby pomóc wieży.
+Wieża stoi dobrze. Podprowadź króla na pole sąsiadujące z g6.
+Ruch wyczekujący
+Czasem bierki stoją dobrze, ale to twój ruch. Zrób ruch wieżą, który niczego nie zmienia: przeciwny król będzie musiał się ruszyć.
+Daj mata w dwóch ruchach. Najpierw poczekaj jeden ruch wieżą, nie schodząc z kolumny b.
+Czarny król musiał stanąć naprzeciw twojego. Daj mata.
+Mat. Czarny król miał tylko jedno pole, d1, dokładnie naprzeciw twojego króla.
+Królowie stoją naprzeciw siebie, ale to twój ruch. Zrób ruch wyczekujący, nie otwierając klatki.
+Czarnemu królowi został jeden ruch, h7: cofa się, a twój król będzie mógł iść naprzód.
+Pomysł lekcji: ruch wyczekujący wieżą na kolumnie g.
+Zostaw króla naprzeciw, a wieżę na kolumnie g.
+Szach w dobrym momencie
+Królowie stoją naprzeciw siebie z jednym polem pomiędzy i to twój ruch? Daj szacha na linii lub kolumnie przeciwnego króla: musi się cofnąć.
+Królowie stoją naprzeciw siebie. Daj szacha, który spycha czarnego króla na brzeg.
+Twój król pilnuje c3, c4 i c5: czarny król musi iść na kolumnę a.
+Pomysł lekcji: szach na b1, żeby zepchnąć czarnego króla na brzeg.
+Szukaj szacha, który spycha czarnego króla na brzeg.
+Znajdź mata w trzech ruchach. Najpierw postaw króla naprzeciw czarnego króla.
+Król naprzeciw, ruch wyczekujący, potem szach: to mat.
+Pomysł lekcji: król na c5, naprzeciw czarnego króla.
+Szukaj tak: król naprzeciw czarnego króla, potem czekanie, potem szach.
+Boss: wieża przeciw pionowi
+Komputer gra na swoim najlepszym poziomie, z królem i pionem. Zbij piona, zamknij klatkę i daj mata. Po zbiciu piona masz 50 ruchów na mata. Ruch można cofnąć.
+Boss pokonany. Umiesz dać mata wieżą.
+Król i jego piony
+Doprowadzić piona do hetmana, zatrzymać piona przeciwnika i wybrać dobrą drogę dla króla.
+Trzy ważne pola
+Spójrz dwie linie przed swojego piona: na pole na wprost i dwa sąsiednie. Jeśli twój król stanie na jednym z trzech, pion zostanie hetmanem. Tak jest do czwartej linii, z wyjątkiem skrajnego piona.
+Twój pion stoi na e4: jego trzy pola to d6, e6 i f6. Podprowadź króla.
+Z d4 twój król dojdzie na jedno z trzech pól, cokolwiek zagrają czarne.
+Czarny król zdążyłby stanąć przed twoim pionem: byłby remis.
+Twój pion stoi na c4: jego trzy pola to b6, c6 i d6. Znajdź dobry krok.
+Z b5 twój król sięga b6 i c6. Jeśli czarny król pójdzie na c7, żeby ich pilnować, zagraj królem na c5, naprzeciw niego: będzie musiał ustąpić.
+Czarny król pilnowałby trzech pól: byłby remis.
+Twój pion stoi na e2: jego trzy pola to d4, e4 i f4. Czarny król sięga d4: idź drugą stroną.
+Przez f2 twój król pójdzie na e4 albo f4, daleko od czarnego króla.
+Skrajny pion
+Na kolumnie a lub h o wszystkim decyduje róg. Jeśli przeciwny król stanie tam przed twoim pionem, jest remis. Gdy atakujesz, zagrodź mu drogę. Gdy się bronisz, biegnij do rogu.
+Czarny król chce iść do rogu a8. Zagrodź mu drogę.
+Twój król pilnuje a8, b8 i c8: czarny król nie przejdzie, a pion zostanie hetmanem.
+Czarny król doszedłby do rogu: byłby remis.
+Czarny pion chce dojść na a1. Ratuj remis: podprowadź króla do rogu.
+Z c1 twój król sięga b1 i b2, tuż przy rogu: czarny pion nie zostanie hetmanem.
+Czarny król zamknąłby ci róg, a jego pion zostałby hetmanem.
+Dwa piony, które się chronią
+Dwa sąsiednie piony mogą się chronić bez pomocy króla. Jeśli przeciwnik pcha piona, idź go zatrzymać: twoje poczekają.
+Twój pion b4 broni piona c5. Idź zatrzymać czarnego piona.
+Pion h3 już nie przejdzie. A jeśli czarny król pójdzie zbić b4, twój pion c5 zostanie hetmanem.
+Czarny pion zostałby hetmanem.
+Twoje piony d4 i e4 stoją obok siebie. Idź zatrzymać czarnego piona.
+Z d3 twój król dogania piona g4 i zostaje obok swoich pionów.
+Twój król nie dogoniłby już czarnego piona: wygrana by przepadła.
+Pion daleko od króla
+Wolnego piona nie zatrzyma już żaden przeciwny pion. Jeśli jest daleko od przeciwnego króla, ten król musi za nim biec i zostawia swoje inne piony same.
+Czarny król atakuje twojego piona f4, ale twój pion a3 jest daleko od niego. Co grasz?
+Jeśli czarny król zbije f4, nie dogoni już twojego piona a. Jeśli za nim pobiegnie, twój król pójdzie pomóc pionom po drugiej stronie.
+Czarny król zdążyłby zbić f4 i zatrzymać twojego piona a: wygrana by uciekła.
+Twój pion b4 jest stracony. Dokąd idzie twój król, gdy czarny król go bije?
+Z e3 twój król idzie na f4 i atakuje piona g4. Czarny król jest za daleko, żeby go obronić.
+Twój król nie zdążyłby do czarnych pionów: wygrana by uciekła.
+Jedna droga, dwa cele
+Dla króla droga po przekątnej jest tak samo krótka jak prosta. Wybierz tę, która przydaje się dwa razy.
+Możesz zbić piona h6, ale jest coś lepszego: zaatakuj go i zagrodź drogę czarnemu królowi.
+Z g6 twój król pilnuje f5 i g5 i nadal atakuje h6. Czarny król nie dogoni twojego piona d4.
+Czarny król dogoniłby twojego piona d4: byłby remis.
+Czarny pion biegnie po hetmana. Ratuj remis: znajdź krok, który przydaje się dwa razy.
+Z c6 twój król atakuje c5 i zbliża się do d7, żeby pomóc pionowi e5. Jeśli czarny pion ruszy, twój pion też zostanie hetmanem.
+Czarny pion zostałby hetmanem, a twój pion by stanął.
+Boss: jeden pion więcej
+Komputer gra na swoim najlepszym poziomie. Masz jednego piona więcej, daleko od jego króla. Idź królem naprzód, pchnij tego piona w dobrym momencie, zdobądź hetmana i daj mata. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz doprowadzić piona do hetmana.
+Jedna bierka przeciw pionowi
+Zatrzymać piona gońcem, skoczkiem albo wieżą: znaleźć dobre pole w dobrym momencie.
+Goniec pilnuje drogi
+Goniec zatrzymuje piona z daleka: wystarczy, że pilnuje jednego pola przed nim. Wybierz pole, z którego przeciwny król od razu go nie przegoni.
+Czarnemu pionowi brakuje dwóch kroków do hetmana. Ratuj remis: pilnuj f2 gońcem.
+Z d4 twój goniec pilnuje f2. Jeśli pion tam pójdzie, zbijesz go: nawet jeśli czarny król odbije, jest remis.
+Pilnuj f2 gońcem, ale go nie oddawaj: czarny król sięga d4.
+Z h4 twój goniec bezpiecznie pilnuje f2. Czarny pion nie zostanie hetmanem.
+Czarny król zbiłby twojego gońca.
+Obie strony mają po pionie. Zatrzymaj czarnego piona, pilnując e1, a twój wygra wyścig.
+Z c3 twój goniec pilnuje e1. Jeśli pion tam pójdzie, zbijesz go: nawet jeśli czarny król odbije, twój pion b6 zostanie hetmanem.
+Czarny król zbiłby twojego gońca: wygranej już by nie było.
+Czarny pion zostałby hetmanem: wygranej już by nie było.
+Skoczek zyskuje ruch
+Skoczek widzi mało pól. Ale szach zmusza przeciwnego króla do ruchu: zyskujesz ruch, żeby zbliżyć się do piona.
+Czarnemu pionowi brakuje jednego kroku do hetmana. Znajdź szacha, który go dogania.
+Szach, a skoczek atakuje c2: zbijesz piona w następnym ruchu.
+Znowu pion krok od hetmana. Daj szacha, a potem idź pilnować h1.
+Z g3 twój skoczek pilnuje h1: jeśli pion zostanie hetmanem, zbijesz go.
+Wieża oddziela króla od piona
+Pion potrzebuje swojego króla. Postaw wieżę na linii między nimi: przeciwny król nie może już pomóc swojemu pionowi.
+Twój król jest daleko. Oddziel czarnego króla od jego piona.
+Twoja wieża trzyma piątą linię: czarny król już nie przejdzie. Jeśli pion ruszy sam, wieża go zbije.
+Czarny król doszedłby do swojego piona: wygranej już by nie było.
+Ten sam pomysł, z pionem w centrum. Oddziel czarnego króla od jego piona.
+Twoja wieża trzyma piątą linię: czarny król nie może już pomóc pionowi d4.
+Twój król zdąży na czas
+Gdy przeciwny król jest już blisko swojego piona, wieża potrzebuje twojego króla. Wybierz stronę, z której zdąży.
+Twoja wieża atakuje piona, ale czarny król go broni. Podprowadź króla.
+Z e6 twój król obchodzi piona drugą stroną: zdąży pomóc wieży.
+Twój król spóźniłby się o jeden ruch: wygranej już by nie było.
+Twój król zasłania wieży piona, a czarny król zamyka środek. Którędy pójdziesz?
+Z h5 twój król pozwala wieży atakować g3 i dochodzi na h4, potem na h3.
+Goniec i dobry róg
+Goniec i skrajny pion wygrywają, jeśli goniec widzi róg, w którym pion zostaje hetmanem. Inaczej przeciwny król stanie w tym rogu: to remis.
+Twój goniec widzi pola tego samego koloru co a8: to dobry róg. Nie pozwól czarnemu królowi przyjść na a6 i zbić twojego piona.
+Z d3 twój goniec pilnuje a6 i b5: król ma czas przyjść pionowi z pomocą.
+Czarny król doszedłby do twojego piona albo przed niego: byłby remis.
+Czarny goniec nie widzi rogu a1. Ratuj remis: biegnij do tego rogu.
+Z d2 twój król pójdzie na c1, potem na b1 albo b2: nikt nie wygoni go z rogu.
+Czarny król zamknąłby ci drogę do rogu, a jego pion zostałby hetmanem.
+Boss: wieża przeciw dwóm pionom
+Komputer gra na swoim najlepszym poziomie, z królem i dwoma pionami. Oddziel jego króla od pionów, zbij je i daj mata wieżą. Po zbiciu pionów masz 50 ruchów na mata. Ruch można cofnąć.
+Boss pokonany. Żaden pion ci nie ucieknie.

@@ -2718,6 +2718,7 @@ function suiteRevision(){
   const m=erreursEchues().find(x=>!revisionVus.has(x.id));
   if(!m){
     revisionEnCours=false;revisionId=null;revisionVus.clear();
+    if(typeof anaErrFin==="function"&&anaErrFin())return;
     if(typeof setMode==="function")setMode("puzzles",{screen:"menu"});
     return;
   }

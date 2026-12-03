@@ -1416,6 +1416,8 @@ module.exports = {
 "Lessons done. Beat the boss to open the next chapter →":"Lekcje ukończone. Pokonaj bossa, aby otworzyć następny rozdział →",
 "Beat the boss to open the next chapter.":"Pokonaj bossa, aby otworzyć następny rozdział.",
 "Losses against this boss: {n} of 3. At three, the next chapter opens anyway.":"Porażki z tym bossem: {n} z 3. Po trzeciej następny rozdział i tak się otworzy.",
+"Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.":"Porażki i remisy z tym bossem: {n} z 3. Za trzecim razem następny rozdział i tak się otworzy.",
+"Practise: {nom} →":"Poćwicz: {nom} →",
 "The next chapter is open. Come back and beat this boss whenever you like.":"Następny rozdział jest otwarty. Wróć i pokonaj tego bossa, kiedy zechcesz.",
 "Chapter {n} is open":"Rozdział {n} jest otwarty",
 "Try the boss again":"Spróbuj jeszcze raz",
@@ -1816,5 +1818,14 @@ module.exports = {
 "your best yet":"twój najlepszy wynik",
 "best: {n}":"rekord: {n}",
 "Tap a dot to see that puzzle again.":"Dotknij kółka, żeby zobaczyć zadanie.",
-"Review my mistakes":"Zobacz moje błędy"
+"Review my mistakes":"Zobacz moje błędy",
+"Games and positions":"Partie i pozycje",
+"Your mistakes to review":"Twoje błędy do powtórki",
+"Mistakes in games":"Błędy w partiach",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Twoje nieudane ruchy, jeden po drugim. Znajdź dobry ruch, jak w zadaniu.",
+"Mistakes in puzzles":"Błędy w zadaniach",
+"The puzzles you missed come back, further apart each time, until you know them.":"Nieudane zadania wracają coraz rzadziej, aż będziesz je znać.",
+"Sprint mistakes":"Błędy w Sprincie",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Zadania nieudane w Chang Sprint, tym razem bez zegara.",
+"Analyse a game":"Przeanalizuj partię"
 };

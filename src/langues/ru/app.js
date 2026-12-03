@@ -1418,6 +1418,8 @@ module.exports = {
 "Lessons done. Beat the boss to open the next chapter →":"Уроки пройдены. Победи босса, чтобы открыть следующую главу →",
 "Beat the boss to open the next chapter.":"Победи босса, чтобы открыть следующую главу.",
 "Losses against this boss: {n} of 3. At three, the next chapter opens anyway.":"Поражений от этого босса: {n} из 3. После третьего следующая глава всё равно откроется.",
+"Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.":"Поражений и ничьих с этим боссом: {n} из 3. После третьего раза следующая глава всё равно откроется.",
+"Practise: {nom} →":"Потренироваться: {nom} →",
 "The next chapter is open. Come back and beat this boss whenever you like.":"Следующая глава открыта. Возвращайся и победи этого босса, когда захочешь.",
 "Chapter {n} is open":"Глава {n} открыта",
 "Try the boss again":"Ещё одна попытка",
@@ -1818,5 +1820,14 @@ module.exports = {
 "your best yet":"твой лучший счёт",
 "best: {n}":"рекорд: {n}",
 "Tap a dot to see that puzzle again.":"Нажми на кружок, чтобы увидеть задачу.",
-"Review my mistakes":"Мои ошибки"
+"Review my mistakes":"Мои ошибки",
+"Games and positions":"Партии и позиции",
+"Your mistakes to review":"Твои ошибки для повторения",
+"Mistakes in games":"Ошибки в партиях",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Твои неудачные ходы, один за другим. Найди верный ход, как в задаче.",
+"Mistakes in puzzles":"Ошибки в задачах",
+"The puzzles you missed come back, further apart each time, until you know them.":"Нерешённые задачи возвращаются всё реже, пока ты их не выучишь.",
+"Sprint mistakes":"Ошибки в спринте",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Нерешённые задачи из Chang Sprint, теперь без часов.",
+"Analyse a game":"Разобрать партию"
 };

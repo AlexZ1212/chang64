@@ -1,0 +1,150 @@
+Oyun sonları
+Az taş kaldığında: kaleyle mat etmek, bir piyonu vezire götürmek, rakibinkini durdurmak.
+Kaleyle mat
+Rakip şahı kalenle kapat, kendi şahını yaklaştır, sonra mat et.
+Kafesi kapatmak
+Rakip şah, kalenin durduğu çizgiyi geçemez: bu bir kafestir. Ona en az yer bırakan sırayı ya da sütunu ara.
+Siyah şahı kenardaki sütuna kapat.
+Kalen g sütununu tutuyor: siyah şah artık h sütunundan çıkamaz.
+Dersin fikri: siyah şahı h sütununa kapatmak için kalen g1'e.
+Siyah şahın hemen yanındaki sütunu ara.
+Siyah şah g sütununda. Onu kalenle kenar arasına kapat.
+Kalen f sütununu tutuyor: siyah şaha yalnızca g ve h sütunları kaldı.
+Dersin fikri: siyah şaha yalnızca g ve h sütunlarını bırakmak için kalen f8'e.
+Kafesi, şahının koruduğu bir karede kapat.
+Kalen c sütununu tutuyor, şahın da onu koruyor: siyah şah onu kovamaz.
+Dersin fikri: şahının koruduğu c2'ye kalen.
+Siyah şahın hemen yanında, kendi şahına yakın sütunu ara.
+Saldırıya uğrayan kale
+Rakip şah kalene mi saldırıyor? Onu aynı çizgi üzerinde uzaklaştır ya da şahınla koru. İki durumda da kafes kapalı kalır.
+Siyah şah kalene saldırıyor. g sütunundan ayrılmadan onu kurtar.
+Kalen hâlâ g sütununu tutuyor: siyah şah h sütununda kapalı kalıyor.
+Dersin fikri: kalen g sütununda daha uzağa, g3'e ya da g4'e.
+Kalen g sütununda kalmalı.
+Siyah şah kalene saldırıyor. Bu kez onu oynatma.
+Şahın kaleni koruyor: kafes kapalı kalıyor ve şahın yaklaştı.
+Dersin fikri: kaleni korumak için şahın c2'ye.
+Kaleni şahınla nasıl koruyabileceğini ara.
+Şahın yardıma geliyor
+Kalen tek başına mat edemez. Kafes kapalıyken kaleni yerinde bırak ve şahını yaklaştır.
+Kalen beşinci sırayı kapatıyor. Şahını yaklaştır.
+Kalen beşinci sırayı, şahın da e3 ve e4'ü tutuyor: siyah şahın kafesi daraldı.
+Dersin fikri: kalene yardım etmek için şahın d3'e.
+Kalen iyi yerde. Şahını siyah şaha doğru çapraz ilerlet.
+Kalen dördüncü sırayı kapatıyor. Şahın nereden geçecek?
+Şahın f7'den g6'yı tutuyor: siyah şahın kafesi daraldı.
+Dersin fikri: kalene yardım etmek için şahın f7'ye.
+Kalen iyi yerde. Şahını g6'ya komşu bir kareye yaklaştır.
+Bekleme hamlesi
+Bazen taşların iyi yerdedir ama hamle sırası sendedir. Hiçbir şeyi değiştirmeyen bir kale hamlesi yap: rakip şah oynamak zorunda kalır.
+İki hamlede mat et. Önce b sütunundan ayrılmadan kalenle bir hamle bekle.
+Siyah şah seninkinin karşısına geçmek zorunda kaldı. Mat et.
+Mat. Siyah şahın tek bir karesi vardı: şahının tam karşısındaki d1.
+Şahlar karşı karşıya ama hamle sırası sende. Kafesi açmadan bir bekleme hamlesi yap.
+Siyah şahın tek hamlesi kaldı, h7: geri çekiliyor ve şahın ilerleyebilecek.
+Dersin fikri: kalenle g sütununda bir bekleme hamlesi.
+Şahını karşıda, kaleni g sütununda tut.
+Doğru anda şah çekmek
+Şahlar aralarında bir kareyle karşı karşıya ve sıra sende mi? Rakip şahın durduğu çizgide şah çek: geri çekilmek zorunda.
+Şahlar karşı karşıya. Siyah şahı kenara iten şahı çek.
+Şahın c3, c4 ve c5'i tutuyor: siyah şah a sütununa gitmek zorunda.
+Dersin fikri: siyah şahı kenara itmek için b1'den şah çekmek.
+Siyah şahı kenara iten şah çekişini ara.
+Üç hamlede matı bul. Önce şahını siyah şahın karşısına koy.
+Şahın karşıda, bir bekleme hamlesi, sonra şah çekiş: mat.
+Dersin fikri: şahın c5'e, siyah şahın karşısına.
+Önce şahını siyah şahın karşısına getir, sonra bekle, sonra şah çek.
+Boss: kalen bir piyona karşı
+Bilgisayar en iyi seviyesinde, bir şah ve bir piyonla oynuyor. Piyonu al, kafesi kapat, sonra mat et. Piyon alındıktan sonra mat için 50 hamlen var. Hamleni geri alabilirsin.
+Boss yenildi. Kaleyle mat etmeyi biliyorsun.
+Şah ve piyonları
+Bir piyonu vezire götürmek, rakibinkini durdurmak ve şahın için doğru yolu seçmek.
+Hedeflenecek üç kare
+Piyonunun iki sıra önüne bak: tam önündeki kareye ve iki komşusuna. Şahın bu üçünden birine yerleşirse piyonun vezir olur. Bu, dördüncü sıraya kadar doğrudur; kenar piyonu hariç.
+Piyonun e4'te: üç karesi d6, e6 ve f6. Şahını yaklaştır.
+Şahın d4'ten, Siyah ne oynarsa oynasın üç kareden birine varacak.
+Siyah şah piyonunun önüne zamanında gelirdi: oyun berabere olurdu.
+Piyonun c4'te: üç karesi b6, c6 ve d6. Doğru adımı bul.
+Şahın b5'ten b6 ve c6'ya dokunuyor. Siyah şah onları tutmak için c7'ye giderse şahını karşısına, c5'e oyna: yol vermek zorunda kalır.
+Siyah şah üç kareyi de tutardı: oyun berabere olurdu.
+Piyonun e2'de: üç karesi d4, e4 ve f4. Siyah şah d4'e dokunuyor: öbür taraftan geç.
+Şahın f2 üzerinden, siyah şahtan uzakta e4'e ya da f4'e gidecek.
+Kenar piyonu
+a ya da h sütununda her şeyi köşe belirler. Rakip şah orada piyonunun önüne yerleşirse oyun berabere biter. Saldırırken yolunu kes. Savunurken köşeye koş.
+Siyah şah a8 köşesine gitmek istiyor. Yolunu kes.
+Şahın a8, b8 ve c8'i tutuyor: siyah şah geçemeyecek ve piyonun vezir olacak.
+Siyah şah köşeye ulaşırdı: oyun berabere olurdu.
+Siyah piyon a1'e gitmek istiyor. Beraberliği kurtar: şahını köşeye yaklaştır.
+Şahın c1'den, köşenin dibindeki b1 ve b2'ye dokunuyor: siyah piyon vezir olamayacak.
+Siyah şah sana köşeyi kapatırdı ve piyonu vezir olurdu.
+Birbirini koruyan iki piyon
+Yan yana iki piyon şahın olmadan birbirini koruyabilir. Rakip bir piyon ilerletirse git onu durdur: seninkiler seni bekler.
+b4 piyonun c5 piyonunu koruyor. Git siyah piyonu durdur.
+h3 piyonu artık geçemeyecek. Siyah şah b4'ü almaya giderse c5 piyonun vezir olacak.
+Siyah piyon vezir olurdu.
+d4 ve e4 piyonların yan yana. Git siyah piyonu durdur.
+Şahın d3'ten g4 piyonuna yetişiyor ve piyonlarının yanında kalıyor.
+Şahın siyah piyona artık yetişemezdi: galibiyeti kaçırırdın.
+Şahtan uzak piyon
+Geçer piyonu durduracak rakip piyon kalmamıştır. Rakip şahtan uzaksa o şah peşinden koşmak zorunda kalır ve öbür piyonlarını yalnız bırakır.
+Siyah şah f4 piyonuna saldırıyor ama a3 piyonun ondan uzakta. Ne oynarsın?
+Siyah şah f4'ü alırsa a piyonuna artık yetişemez. Onun peşinden koşarsa şahın öbür taraftaki piyonlarına yardıma gider.
+Siyah şahın hem f4'ü almaya hem a piyonunu durdurmaya vakti olurdu: galibiyet elinden kaçardı.
+b4 piyonun kayıp. Siyah şah onu alırken şahın nereye gidiyor?
+Şahın e3'ten f4'e gidip g4 piyonuna saldırıyor. Siyah şah onu koruyamayacak kadar uzakta.
+Şahın siyah piyonlara yeterince çabuk varamazdı: galibiyet elinden kaçardı.
+Bir yol, iki hedef
+Şah için çapraz yol, düz yol kadar kısadır. İki işe birden yarayanı seç.
+h6 piyonunu alabilirsin ama daha iyisi var: ona saldır ve siyah şahın yolunu kes.
+Şahın g6'dan f5 ve g5'i tutuyor, h6'ya da hâlâ saldırıyor. Siyah şah d4 piyonuna yetişemeyecek.
+Siyah şah d4 piyonuna yetişirdi: oyun berabere olurdu.
+Siyah piyon vezir olmaya koşuyor. Beraberliği kurtar: iki işe birden yarayan adımı bul.
+Şahın c6'dan c5'e saldırıyor ve e5 piyonuna yardım için d7'ye yaklaşıyor. Siyah piyon ilerlerse senin piyonun da vezir olacak.
+Siyah piyon vezir olurdu, senin piyonun ise durdurulurdu.
+Boss: bir piyon fazla
+Bilgisayar en iyi seviyesinde oynuyor. Onun şahından uzakta bir piyon fazlan var. Şahını ilerlet, o piyonu doğru anda sür, vezir yap ve mat et. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Bir piyonu vezire götürmeyi biliyorsun.
+Bir taş bir piyona karşı
+Bir piyonu fil, at ya da kaleyle durdurmak: doğru anda doğru kareyi bulmak.
+Fil yolu bekliyor
+Fil bir piyonu uzaktan durdurur: önündeki bir kareyi tutması yeter. Rakip şahın onu hemen kovamayacağı bir kare seç.
+Siyah piyonun vezire iki adımı kaldı. Beraberliği kurtar: f2'yi filinle tut.
+Filin d4'ten f2'yi tutuyor. Piyon oraya giderse onu alırsın: siyah şah geri alsa bile oyun berabere.
+Filini vermeden f2'yi onunla tut: siyah şah d4'e dokunuyor.
+Filin h4'ten f2'yi güvenle tutuyor. Siyah piyon vezir olamayacak.
+Siyah şah filini alırdı.
+İki tarafın da bir piyonu var. e1'i tutarak siyah piyonu durdur, yarışı seninki kazanır.
+Filin c3'ten e1'i tutuyor. Piyon oraya giderse onu alırsın: siyah şah geri alsa bile b6 piyonun vezir olacak.
+Siyah şah filini alırdı: artık kazanamazdın.
+Siyah piyon vezir olurdu: artık kazanamazdın.
+At bir hamle kazanıyor
+At az kare görür. Ama şah çekmek rakip şahı oynamaya zorlar: piyona yaklaşmak için bir hamle kazanırsın.
+Siyah piyonun vezire bir adımı kaldı. Ona yetişen şah çekişini bul.
+Şah, ve atın c2'ye saldırıyor: piyonu bir sonraki hamlede alırsın.
+Yine vezire bir adımı kalan bir piyon. Şah çek, sonra git h1'i tut.
+Atın g3'ten h1'i tutuyor: piyon vezir olursa onu alırsın.
+Kale şahı piyonundan ayırıyor
+Piyonun şahına ihtiyacı vardır. Kaleni ikisinin arasındaki bir sıraya koy: rakip şah artık piyonuna yardım edemez.
+Şahın uzakta. Siyah şahı piyonundan ayır.
+Kalen beşinci sırayı tutuyor: siyah şah artık geçemez. Piyon tek başına ilerlerse kalen gidip onu alır.
+Siyah şah piyonunun yanına varırdı: artık kazanamazdın.
+Aynı fikir, merkezdeki bir piyonla. Siyah şahı piyonundan ayır.
+Kalen beşinci sırayı tutuyor: siyah şah artık d4 piyonuna yardım edemez.
+Şahın zamanında yetişiyor
+Rakip şah piyonunun yanındaysa kalenin senin şahına ihtiyacı vardır. Zamanında varacağı tarafı seç.
+Kalen piyona saldırıyor ama siyah şah onu koruyor. Şahını yaklaştır.
+Şahın e6'dan piyonun öbür tarafına geçiyor: kalene yardıma zamanında varacak.
+Şahın bir hamle geç kalırdı: artık kazanamazdın.
+Şahın piyonu kalenden gizliyor, siyah şah da ortayı kapatıyor. Nereden geçersin?
+Şahın h5'ten kalenin g3'e saldırmasına izin veriyor, sonra h4'e, oradan h3'e varıyor.
+Fil ve doğru köşe
+Fil, piyonun vezir olacağı köşeyi görüyorsa fil ve kenar piyonu kazanır. Görmüyorsa rakip şah o köşeye yerleşir: beraberlik.
+Filin a8 ile aynı renkteki kareleri görüyor: doğru köşe bu. Siyah şahın a6'ya gelip piyonunu almasını engelle.
+Filin d3'ten a6 ve b5'i tutuyor: şahının piyonuna yardıma gelecek vakti var.
+Siyah şah piyonuna ya da onun önüne varırdı: oyun berabere olurdu.
+Siyah fil a1 köşesini görmüyor. Beraberliği kurtar: o köşeye koş.
+Şahın d2'den c1'e, sonra b1'e ya da b2'ye gidecek: kimse onu köşeden kovamaz.
+Siyah şah sana köşe yolunu kapatırdı ve piyonu vezir olurdu.
+Boss: kalen iki piyona karşı
+Bilgisayar en iyi seviyesinde, bir şah ve iki piyonla oynuyor. Şahını piyonlarından ayır, onları al, sonra kalenle mat et. Piyonlar alındıktan sonra mat için 50 hamlen var. Hamleni geri alabilirsin.
+Boss yenildi. Hiçbir piyon senden kaçamıyor.

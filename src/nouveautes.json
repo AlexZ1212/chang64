@@ -1,5 +1,91 @@
 [
  {
+  "d": "2026-12-03",
+  "en": [
+   "The Endgames section in Learn",
+   "Three new chapters: checkmate with a rook, the king and its pawns, one piece against a pawn. The section opens once chapter 16 is done. Against an endgame boss, a draw now counts like a loss, in chapter 8 too: at the third one, the next chapter opens anyway. Four new badges to win."
+  ],
+  "fr": [
+   "La section Finales dans Apprendre",
+   "Trois nouveaux chapitres : mater avec une tour, le roi et ses pions, une pièce contre un pion. La section s’ouvre une fois le chapitre 16 fini. Contre un boss de finale, une nulle compte maintenant comme une défaite, au chapitre 8 aussi : à la troisième, le chapitre suivant s’ouvre quand même. Quatre badges à gagner."
+  ],
+  "es": [
+   "La sección Finales en Aprender",
+   "Tres capítulos nuevos: mate con una torre, el rey y sus peones, una pieza contra un peón. La sección se abre una vez terminado el capítulo 16. Contra un jefe de final, unas tablas cuentan ahora como una derrota, también en el capítulo 8: a la tercera, el capítulo siguiente se abre de todos modos. Cuatro insignias por ganar."
+  ],
+  "pt": [
+   "A seção Finais em Aprender",
+   "Três capítulos novos: dar mate com uma torre, o rei e seus peões, uma peça contra um peão. A seção se abre quando o capítulo 16 estiver concluído. Contra um chefão de final, um empate agora conta como uma derrota, no capítulo 8 também: no terceiro, o capítulo seguinte se abre mesmo assim. Quatro medalhas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Endspiele in Lernen",
+   "Drei neue Kapitel: Matt mit einem Turm, der König und seine Bauern, eine Figur gegen einen Bauern. Der Abschnitt öffnet sich, sobald Kapitel 16 geschafft ist. Gegen einen Endspiel-Boss zählt ein Remis jetzt wie eine Niederlage, auch in Kapitel 8: Nach dem dritten Mal öffnet sich das nächste Kapitel trotzdem. Vier Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Эндшпили» во вкладке «Учиться»",
+   "Три новые главы: мат ладьёй, король и его пешки, фигура против пешки. Раздел открывается, когда пройдена глава 16. Против босса в эндшпиле ничья теперь считается поражением, в главе 8 тоже: после третьего раза следующая глава всё равно откроется. Четыре новых значка."
+  ],
+  "it": [
+   "La sezione Finali in Impara",
+   "Tre nuovi capitoli: dare matto con una torre, il re e i suoi pedoni, un pezzo contro un pedone. La sezione si apre una volta finito il capitolo 16. Contro un boss di finale, una patta ora conta come una sconfitta, anche nel capitolo 8: alla terza, il capitolo successivo si apre comunque. Quattro medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde Oyun sonları bölümü",
+   "Üç yeni bölüm: kaleyle mat, şah ve piyonları, bir taş bir piyona karşı. Bu kısım 16. bölüm bitince açılır. Oyun sonu bosslarına karşı beraberlik artık yenilgi sayılır, 8. bölümde de: üçüncüde sonraki bölüm yine de açılır. Kazanılacak dört rozet var."
+  ],
+  "pl": [
+   "Część Końcówki w zakładce Ucz się",
+   "Trzy nowe rozdziały: mat wieżą, król i jego piony, jedna bierka przeciw pionowi. Część otwiera się po ukończeniu rozdziału 16. Remis z bossem końcówki liczy się teraz jak porażka, także w rozdziale 8: za trzecim razem następny rozdział i tak się otworzy. Do zdobycia są cztery odznaki."
+  ],
+  "id": [
+   "Bagian Akhir permainan di Belajar",
+   "Tiga bab baru: skakmat dengan satu benteng, raja dan pion-pionnya, satu bidak melawan satu pion. Bagian ini terbuka setelah bab 16 selesai. Melawan bos akhir permainan, remis kini dihitung sebagai kekalahan, di bab 8 juga: pada yang ketiga, bab berikutnya tetap terbuka. Ada empat lencana baru."
+  ]
+ },
+ {
+  "d": "2026-12-03",
+  "en": [
+   "Your mistakes, all in one place",
+   "In Analyse, three new cards let you replay your mistakes from your games, your puzzles and Chang Sprint. Find the right move: each mistake comes back until you know it."
+  ],
+  "fr": [
+   "Tes erreurs, au même endroit",
+   "Dans Analyser, trois nouvelles cartes te font rejouer tes erreurs en partie, en exercice et au Chang Sprint. Retrouve le bon coup : chaque erreur revient jusqu’à ce que tu la saches."
+  ],
+  "es": [
+   "Tus errores, en un solo lugar",
+   "En Analizar, tres tarjetas nuevas te hacen repetir tus errores en partidas, ejercicios y Chang Sprint. Encuentra la buena jugada: cada error vuelve hasta que te lo sepas."
+  ],
+  "pt": [
+   "Seus erros, em um só lugar",
+   "Em Analisar, três novos cartões fazem você refazer seus erros em partidas, exercícios e no Chang Sprint. Ache o lance certo: cada erro volta até você saber."
+  ],
+  "de": [
+   "Deine Fehler an einem Ort",
+   "Im Bereich Analysieren lassen dich drei neue Karten deine Fehler aus Partien, Aufgaben und dem Chang Sprint wiederholen. Finde den richtigen Zug: Jeder Fehler kommt wieder, bis du ihn kannst."
+  ],
+  "ru": [
+   "Твои ошибки в одном месте",
+   "В разделе «Анализ» три новые карточки помогут повторить ошибки из партий, задач и Chang Sprint. Найди верный ход: каждая ошибка возвращается, пока ты её не выучишь."
+  ],
+  "it": [
+   "I tuoi errori in un solo posto",
+   "In Analizza, tre nuove schede ti fanno rifare i tuoi errori in partita, negli esercizi e in Chang Sprint. Trova la mossa giusta: ogni errore torna finché non lo sai."
+  ],
+  "tr": [
+   "Hataların tek bir yerde",
+   "Analiz et bölümündeki üç yeni kart, oyunlardaki, bulmacalardaki ve Chang Sprint’teki hatalarını yeniden oynatır. Doğru hamleyi bul: her hata, sen öğrenene kadar geri gelir."
+  ],
+  "pl": [
+   "Twoje błędy w jednym miejscu",
+   "W dziale Analizuj trzy nowe karty pozwalają powtórzyć błędy z partii, zadań i Chang Sprint. Znajdź dobry ruch: każdy błąd wraca, aż będziesz go znać."
+  ],
+  "id": [
+   "Kesalahanmu di satu tempat",
+   "Di Analisis, tiga kartu baru mengajakmu mengulang kesalahan dari partai, teka-teki, dan Chang Sprint. Temukan langkah yang benar: setiap kesalahan kembali sampai kamu hafal."
+  ]
+ },
+ {
   "d": "2026-12-02",
   "en": [
    "The Strategy section in Learn",

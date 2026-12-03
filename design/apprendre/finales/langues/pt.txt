@@ -1,0 +1,150 @@
+Finais
+Quando restam poucas peças: dar mate com uma torre, levar um peão à promoção, parar o do adversário.
+Dar mate com uma torre
+Prender o rei adversário com sua torre, aproximar seu rei e dar mate.
+Fechar a gaiola
+O rei adversário não pode atravessar a linha da sua torre: é uma gaiola. Procure a linha que deixa menos espaço para ele.
+Prenda o rei preto na coluna da borda.
+Sua torre controla a coluna g: o rei preto não pode mais sair da coluna h.
+A ideia da lição: sua torre em g1, para prender o rei preto na coluna h.
+Procure a coluna bem ao lado do rei preto.
+O rei preto está na coluna g. Prenda-o entre sua torre e a borda.
+Sua torre controla a coluna f: só restam ao rei preto as colunas g e h.
+A ideia da lição: sua torre em f8, para deixar ao rei preto só as colunas g e h.
+Feche a gaiola, em uma casa que seu rei defende.
+Sua torre controla a coluna c, e seu rei a defende: o rei preto não pode expulsá-la.
+A ideia da lição: sua torre em c2, defendida pelo seu rei.
+Procure a coluna bem ao lado do rei preto, perto do seu rei.
+A torre atacada
+O rei adversário ataca sua torre? Afaste-a na mesma linha ou defenda-a com seu rei. Nos dois casos, a gaiola continua fechada.
+O rei preto ataca sua torre. Salve-a sem sair da coluna g.
+Sua torre ainda controla a coluna g: o rei preto continua preso na coluna h.
+A ideia da lição: sua torre mais longe na coluna g, em g3 ou g4.
+Sua torre precisa ficar na coluna g.
+O rei preto ataca sua torre. Desta vez, não a mova.
+Seu rei defende sua torre: a gaiola continua fechada, e seu rei chegou mais perto.
+A ideia da lição: seu rei em c2, para defender sua torre.
+Procure como defender sua torre com seu rei.
+Seu rei vem ajudar
+Sua torre não consegue dar mate sozinha. Quando a gaiola está fechada, deixe a torre no lugar e aproxime seu rei.
+Sua torre fecha a quinta fileira. Aproxime seu rei.
+Sua torre controla a quinta fileira, e seu rei controla e3 e e4: a gaiola do rei preto ficou menor.
+A ideia da lição: seu rei em d3, para ajudar sua torre.
+Sua torre está bem colocada. Avance seu rei em direção ao rei preto, na diagonal.
+Sua torre fecha a quarta fileira. Por onde passa seu rei?
+De f7, seu rei controla g6: a gaiola do rei preto ficou menor.
+A ideia da lição: seu rei em f7, para ajudar sua torre.
+Sua torre está bem colocada. Aproxime seu rei, em uma casa que toca g6.
+O lance de espera
+Às vezes suas peças estão bem colocadas, mas é a sua vez. Faça um lance de torre que não muda nada: o rei adversário terá de se mover.
+Dê mate em dois lances. Primeiro, espere um lance com sua torre, sem sair da coluna b.
+O rei preto teve de ficar na frente do seu. Dê mate.
+Mate. O rei preto só tinha uma casa, d1, bem na frente do seu rei.
+Os reis estão frente a frente, mas é a sua vez. Faça um lance de espera, sem abrir a gaiola.
+O rei preto só tem um lance, h7: ele recua, e seu rei poderá avançar.
+A ideia da lição: um lance de espera da sua torre, na coluna g.
+Mantenha seu rei na frente e sua torre na coluna g.
+O xeque na hora certa
+Os reis estão frente a frente, com uma casa entre eles, e é a sua vez? Dê xeque na linha do rei adversário: ele tem de recuar.
+Os reis estão frente a frente. Dê o xeque que empurra o rei preto para a borda.
+Seu rei controla c3, c4 e c5: o rei preto tem de ir para a coluna a.
+A ideia da lição: xeque em b1, para empurrar o rei preto para a borda.
+Procure o xeque que empurra o rei preto para a borda.
+Encontre o mate em três lances. Primeiro, coloque seu rei na frente do rei preto.
+Seu rei na frente, um lance de espera e depois o xeque: é mate.
+A ideia da lição: seu rei em c5, na frente do rei preto.
+Procure seu rei na frente do rei preto, depois a espera, depois o xeque.
+O chefão: sua torre contra um peão
+O computador joga no seu melhor nível, com um rei e um peão. Capture o peão, feche a gaiola e dê mate. Depois de capturar o peão, você tem 50 lances para dar mate. Você pode voltar um lance.
+Chefão derrotado. Você sabe dar mate com uma torre.
+O rei e seus peões
+Levar um peão à promoção, parar o do adversário e escolher o bom caminho para seu rei.
+As três casas a alcançar
+Olhe duas fileiras à frente do seu peão: a casa em frente e as duas vizinhas. Se seu rei ocupar uma das três, seu peão vai virar dama. Isso vale até a quarta fileira, menos para um peão da borda.
+Seu peão está em e4: suas três casas são d6, e6 e f6. Aproxime seu rei.
+De d4, seu rei chegará a uma das três casas, não importa o que as pretas joguem.
+O rei preto chegaria a tempo na frente do seu peão: a partida seria empate.
+Seu peão está em c4: suas três casas são b6, c6 e d6. Encontre o passo certo.
+De b5, seu rei toca b6 e c6. Se o rei preto for a c7 para controlá-las, jogue seu rei em c5, na frente dele: ele terá de ceder.
+O rei preto controlaria as três casas: a partida seria empate.
+Seu peão está em e2: suas três casas são d4, e4 e f4. O rei preto toca d4: passe pelo outro lado.
+Por f2, seu rei irá para e4 ou f4, longe do rei preto.
+O peão da borda
+Na coluna a ou h, o canto decide tudo. Se o rei adversário se instalar ali na frente do seu peão, a partida é empate. Quando você ataca, feche o caminho dele. Quando você defende, corra para o canto.
+O rei preto quer ir para o canto a8. Feche o caminho dele.
+Seu rei controla a8, b8 e c8: o rei preto não vai passar, e seu peão vai virar dama.
+O rei preto chegaria ao canto: a partida seria empate.
+O peão preto quer ir a a1. Salve o empate: aproxime seu rei do canto.
+De c1, seu rei toca b1 e b2, bem perto do canto: o peão preto não vai virar dama.
+O rei preto fecharia o canto, e o peão dele viraria dama.
+Dois peões que se protegem
+Dois peões vizinhos podem se proteger sem seu rei. Se o adversário avançar um peão, vá pará-lo: os seus vão esperar por você.
+Seu peão b4 defende seu peão c5. Vá parar o peão preto.
+O peão h3 não passa mais. E se o rei preto for capturar b4, seu peão c5 vai virar dama.
+O peão preto viraria dama.
+Seus peões d4 e e4 estão lado a lado. Vá parar o peão preto.
+De d3, seu rei alcança o peão g4 e continua ao lado dos seus peões.
+Seu rei não alcançaria mais o peão preto: você perderia a vitória.
+O peão longe do rei
+Um peão passado não tem mais nenhum peão adversário para pará-lo. Se está longe do rei adversário, esse rei precisa correr atrás dele e deixa seus outros peões sozinhos.
+O rei preto ataca seu peão f4, mas seu peão a3 está longe dele. O que você joga?
+Se o rei preto capturar f4, ele não alcança mais seu peão a. Se correr atrás dele, seu rei vai ajudar seus peões do outro lado.
+O rei preto teria tempo de capturar f4 e parar seu peão a: a vitória escaparia.
+Seu peão b4 está perdido. Enquanto o rei preto o captura, para onde vai seu rei?
+De e3, seu rei vai a f4 e ataca o peão g4. O rei preto está longe demais para defendê-lo.
+Seu rei não chegaria rápido o bastante aos peões pretos: a vitória escaparia.
+Um caminho, dois objetivos
+Para um rei, o caminho na diagonal é tão curto quanto o caminho reto. Escolha aquele que serve duas vezes.
+Você pode capturar o peão h6, mas há algo melhor: ataque-o e feche o caminho do rei preto.
+De g6, seu rei controla f5 e g5 e ainda ataca h6. O rei preto não vai alcançar seu peão d4.
+O rei preto alcançaria seu peão d4: a partida seria empate.
+O peão preto corre para a promoção. Salve o empate: encontre o passo que serve duas vezes.
+De c6, seu rei ataca c5 e se aproxima de d7, para ajudar seu peão e5. Se o peão preto avançar, seu peão também vai virar dama.
+O peão preto viraria dama, e seu peão seria parado.
+O chefão: um peão a mais
+O computador joga no seu melhor nível. Você tem um peão a mais, longe do rei dele. Avance seu rei, empurre esse peão na hora certa, faça uma dama e dê mate. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe levar um peão à promoção.
+Uma peça contra um peão
+Parar um peão com um bispo, um cavalo ou uma torre: encontrar a casa certa, na hora certa.
+O bispo guarda o caminho
+Um bispo para um peão de longe: basta controlar uma casa à frente dele. Escolha uma casa de onde o rei adversário não o expulse logo.
+O peão preto está a dois passos da promoção. Salve o empate: controle f2 com seu bispo.
+De d4, seu bispo controla f2. Se o peão for lá, você o captura: mesmo que o rei preto recapture, a partida é empate.
+Controle f2 com seu bispo, sem entregá-lo: o rei preto toca d4.
+De h4, seu bispo controla f2 em segurança. O peão preto não vai virar dama.
+O rei preto capturaria seu bispo.
+Os dois lados têm um peão. Pare o peão preto controlando e1, e o seu ganhará a corrida.
+De c3, seu bispo controla e1. Se o peão for lá, você o captura: mesmo que o rei preto recapture, seu peão b6 vai virar dama.
+O rei preto capturaria seu bispo: você não ganharia mais.
+O peão preto viraria dama: você não ganharia mais.
+O cavalo ganha um lance
+Um cavalo vê poucas casas. Mas um xeque obriga o rei adversário a se mover: você ganha um lance para chegar perto do peão.
+O peão preto está a um passo da promoção. Encontre o xeque que o alcança.
+Xeque, e seu cavalo ataca c2: você captura o peão no lance seguinte.
+Outro peão a um passo da promoção. Dê o xeque e depois vá controlar h1.
+De g3, seu cavalo controla h1: se o peão virar dama, você a captura.
+A torre separa o rei do seu peão
+Um peão precisa do seu rei. Coloque sua torre em uma fileira entre os dois: o rei adversário não pode mais ajudar seu peão.
+Seu rei está longe. Separe o rei preto do peão dele.
+Sua torre controla a quinta fileira: o rei preto não passa mais. Se o peão avançar sozinho, sua torre vai capturá-lo.
+O rei preto chegaria até o peão dele: você não ganharia mais.
+A mesma ideia, com um peão no centro. Separe o rei preto do peão dele.
+Sua torre controla a quinta fileira: o rei preto não pode mais ajudar o peão d4.
+Seu rei chega a tempo
+Quando o rei adversário já está perto do peão dele, sua torre precisa do seu. Escolha o lado por onde ele chegará a tempo.
+Sua torre ataca o peão, mas o rei preto o defende. Aproxime seu rei.
+De e6, seu rei passa pelo outro lado do peão: chegará a tempo de ajudar sua torre.
+Seu rei chegaria um lance tarde demais: você não ganharia mais.
+Seu rei esconde o peão da sua torre, e o rei preto fecha o meio. Por onde você passa?
+De h5, seu rei deixa sua torre atacar g3, e chega a h4 e depois a h3.
+O bispo e o canto certo
+Um bispo e um peão da borda ganham se o bispo vê o canto onde o peão vira dama. Senão, o rei adversário se instala nesse canto: é empate.
+Seu bispo vê as casas da cor de a8: é o canto certo. Impeça o rei preto de vir a a6 capturar seu peão.
+De d3, seu bispo controla a6 e b5: seu rei tem tempo de vir ajudar seu peão.
+O rei preto chegaria ao seu peão ou à frente dele: a partida seria empate.
+O bispo preto não vê o canto a1. Salve o empate: corra para esse canto.
+De d2, seu rei irá a c1 e depois a b1 ou b2: ninguém pode expulsá-lo do canto.
+O rei preto fecharia seu caminho para o canto, e o peão dele viraria dama.
+O chefão: sua torre contra dois peões
+O computador joga no seu melhor nível, com um rei e dois peões. Separe o rei dele dos peões, capture-os e dê mate com sua torre. Depois de capturar os peões, você tem 50 lances para dar mate. Você pode voltar um lance.
+Chefão derrotado. Nenhum peão escapa de você.

@@ -27,12 +27,12 @@
  * debute » (ui3.js), qui joue le chapitre designe par lecon / leconCh.
  *
  * Colle apres jouer.js et avant navigation.js (badges_build.js). */
-const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h}] dans l'ordre du chemin (s : section, h : hors du test) */
+const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d}] dans l'ordre du chemin (s : section, h : hors du test) */
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
 /* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
-   « Tacticien » valide par Alexandre ; « Stratege » le 02/12). */
-const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini" };
+   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste » le 03/12). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -242,7 +242,7 @@ function leconFinRendre(et, ex) {
   const dernier = i + 1 >= CHEMIN_PLAN.length, perdues = cheminEtat(i).defaites, passe = suivant && perdues >= BOSS_ESSAIS;
   const note = $("leconBossNote");
   if (note) {
-    const texte = battu || dernier ? "" : !suivant ? (perdues ? t("Losses against this boss: {n} of 3. At three, the next chapter opens anyway.", { n: perdues }) : t("Beat the boss to open the next chapter."))
+    const texte = battu || dernier ? "" : !suivant ? (perdues ? bossCompte(i, perdues) : t("Beat the boss to open the next chapter."))
       : passe ? t("The next chapter is open. Come back and beat this boss whenever you like.") : "";
     note.textContent = texte;
     note.classList.toggle("hide", !texte);
@@ -250,8 +250,15 @@ function leconFinRendre(et, ex) {
   $("btnLeconBoss").classList.toggle("primary", !battu && !passe);
   $("btnLeconSuite").textContent = suivant ? t("Next chapter") : t("Back to the path");
   $("btnLeconSuite").classList.toggle("primary", battu || passe);
-  const th = (cheminCh(leconCh) || {}).theme;
-  $("leconTheme").classList.toggle("hide", !th);
+  /* Sous le boss : le motif du chapitre dans Resoudre, ou sa finale dans
+     Explorer (champ finale, chapitres 17 et 18 ; QCM du 02/12). */
+  const th = (cheminCh(leconCh) || {}).theme, fin = leconFinale();
+  $("leconTheme").classList.toggle("hide", !th && !fin);
+  $("btnLeconTheme").textContent = fin ? t("Practise: {nom} →", { nom: t(fin.name) }) : t("Practise this theme in Solve →");
+}
+function leconFinale() {
+  const id = (cheminCh(leconCh) || {}).finale;
+  return id && typeof ENDGAMES !== "undefined" ? ENDGAMES.find(x => x.id === id) || null : null;
 }
 if ($("btnLeconSuite")) $("btnLeconSuite").onclick = () => {
   const i = cheminIndex(leconCh);
@@ -259,7 +266,8 @@ if ($("btnLeconSuite")) $("btnLeconSuite").onclick = () => {
   else { setMode("apprendre"); goTop(); }
 };
 if ($("btnLeconTheme")) $("btnLeconTheme").onclick = () => {
-  const th = (cheminCh(leconCh) || {}).theme;
+  const th = (cheminCh(leconCh) || {}).theme, fin = leconFinale();
+  if (fin && typeof applyDeepLink === "function") { applyDeepLink({ kind: "train", id: fin.id }); goTop(); return; }
   if (th && typeof applyDeepLink === "function") { applyDeepLink({ kind: "theme", name: th }); goTop(); }
 };
 
@@ -384,16 +392,24 @@ if (typeof saveFinishedGame === "function") {
     }
   });
 }
+/* Ce qui est compte contre le boss : les defaites, et les nulles dans une finale. */
+function bossCompte(i, n) {
+  return CHEMIN_PLAN[i].d ? t("Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.", { n: n })
+    : t("Losses against this boss: {n} of 3. At three, the next chapter opens anyway.", { n: n });
+}
 function bossFin() {
   bossCarte = null;
   if (!cheminPartie || !cheminPartie.fen || !cheminPartieActive() || !resultInfo) return;
   const i = cheminIndex(cheminPartie.ch); if (i < 1) return;
   const issue = resultInfo.kind, id = CHEMIN_PLAN[i].id, n = CHEMIN_PLAN[i].n;
   let ouvre = false;
-  if (issue === "win" || issue === "lose") {
+  /* Une finale gagnante au depart (d : chapitres 8 et 17 a 19) : la nulle y
+     compte comme une defaite, sinon qui fait toujours nulle n'ouvrirait jamais
+     la suite (QCM d'Alexandre du 02/12). */
+  if (issue === "win" || issue === "lose" || (issue === "draw" && CHEMIN_PLAN[i].d)) {
     const s = chemin.c[id] || (chemin.c[id] = { e: n, x: 0, f: [] });
     if (s.f.includes(n)) { /* boss deja battu : rien ne change */ }
-    else if (issue === "lose") {
+    else if (issue !== "win") {
       if ((s.b || 0) < BOSS_ESSAIS) {
         const fermee = i + 1 < CHEMIN_PLAN.length && !cheminOuvert(i + 1);
         s.b = (s.b || 0) + 1;
@@ -452,7 +468,7 @@ function bossCarteContenu() {
     if (k.ouvre) return { titre: t("Chapter {n} is open", { n: i + 2 }), sous: t("Three tries against the boss: you can move on, and come back to beat it later."), b: [suivant, encore], lien: null };
     return { titre: perdu, sous: e.boss ? resultInfo.sub : t("The next chapter is open. Come back and beat this boss whenever you like."), b: [suivant, encore], lien: null };
   }
-  const sous = dernier ? resultInfo.sub : k.issue === "lose" ? t("Losses against this boss: {n} of 3. At three, the next chapter opens anyway.", { n: e.defaites })
+  const sous = dernier ? resultInfo.sub : k.issue === "lose" || CHEMIN_PLAN[i].d ? bossCompte(i, e.defaites)
     : t("Beat the boss to open the next chapter.");
   return { titre: perdu, sous: sous, b: [encore, auChemin], lien: null };
 }
@@ -491,7 +507,7 @@ if (typeof renderResult === "function") {
 });
 
 /* ---------- Badges du chemin (2026-11-23, liste validee par Alexandre) ----------
-   Vingt-trois badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12), famille « apprendre » :
+   Vingt-sept badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12, quatre de finales le 03/12), famille « apprendre » :
    - ch_<chapitre> : toutes les lecons du chapitre sont reussies (chapitres 2 a
      9 ; le chapitre 1 a deja les siens, famille « debut »). Le boss n'est pas
      demande, et le test de placement ne donne aucun badge de chapitre : il
@@ -501,6 +517,7 @@ if (typeof renderResult === "function") {
    - chemin_fini : les lecons de tous les chapitres des bases, « Je debute » compris ;
    - tactique_fini (« Tacticien », 01/12) : les lecons des quatre chapitres de tactique ;
    - strategie_fini (« Stratege », 02/12) : les lecons des trois chapitres de strategie ;
+   - finales_fini (« Finaliste », 03/12) : les lecons des trois chapitres de finales ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a

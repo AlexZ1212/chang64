@@ -162,7 +162,7 @@
     "membres": {
       "titre": "Parties entre membres : direct, correspondance, duels, ligues",
       "tests": [
-        "check_allegements_5a", "check_cadences_alignees", "check_carre_parties", "check_clavier_direct",
+        "check_allegements_5a", "check_cadences_alignees", "check_carre_parties", "check_clavier_direct", "check_tournoi_club_proteges",
         "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
         "check_correspondance_fil", "check_direct_sons", "check_duel_regle",
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",

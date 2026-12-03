@@ -52,7 +52,7 @@ import { rappelLire, cleSiPret } from "./notifs.js";
 import {
   tournoiParId, tournoisAutour, tournoiFerme, tournoiSortis, tournoiBlocages, classer, tournoiEcrire, tournoiCompteurs,
   TOURNOI_MAX, TOURNOI_PROLONGATION, TOURNOI_ARENE_GARDE, TOURNOI_INSCRIPTION, POINTS, VAINQUEUR_MIN, PODIUM_MIN,
-  tournoiClasseLire, tournoiClasseRole, tournoiClasseSortis, tournoiClasseCreer, tournoiClasseAnnuler, tournoiClasseRaccourcir,
+  tournoiClasseLire, tournoiClasseRole, tournoiClubFerme, tournoiClasseSortis, tournoiClasseCreer, tournoiClasseAnnuler, tournoiClasseRaccourcir,
   CLASSE_ID, CLASSE_CADENCES, CLASSE_DUREES, CLASSE_DELAI, CLASSE_AVANCE, CLASSE_TOP
 } from "../functions/api/tournoi/regles.js";
 
@@ -166,6 +166,12 @@ async function classeFil(request, env, url, id, now, o) {
   /* Regarder sans jouer : l'enseignant seulement. */
   const voir = url.searchParams.get("voir") === "1";
   if (voir && role !== "prof") return o.erreur("tournoi", 404);
+  /* Le tournoi d'un club est ferme aux eleves d'une Classe : celui qui a cree
+     le club peut le regarder, pas y jouer (les membres sont deja refuses par
+     leur role). */
+  if (!voir && role === "prof") {
+    try { if (await tournoiClubFerme(env, t, s.id)) return o.erreur("classe", 403); } catch (e) { return o.erreur("indisponible", 503); }
+  }
   if (now < t.inscription) return o.erreur("tot", 403);
   if (now >= t.fin + TOURNOI_ARENE_GARDE) return o.erreur("tournoi", 404);
   const h = new Headers(request.headers);

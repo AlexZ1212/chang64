@@ -329,19 +329,33 @@ export async function tournoiClasseLire(env, id) {
    n'existe pas pour lui). Leve une erreur si la base ne repond pas. */
 export async function tournoiClasseRole(env, t, id) {
   if (t.prof === id) return "prof";
-  return (await env.DB.prepare("SELECT 1 AS x FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(t.groupe, id).first()) ? "membre" : "";
+  if (!(await env.DB.prepare("SELECT 1 AS x FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(t.groupe, id).first())) return "";
+  return (await tournoiClubFerme(env, t, id)) ? "" : "membre";
+}
+/* Le tournoi d'un CLUB est ferme aux eleves d'une Classe (2026-12-03) : un
+   Club ne relie personne, et partout ailleurs sur le site un eleve protege ne
+   joue qu'avec sa classe. Il n'y entre pas, n'en voit pas la carte, et en sort
+   s'il rejoint une Classe en cours de route (tournoiClasseSortis). Vrai aussi
+   pour celui qui a cree le club : il peut le regarder, pas y jouer. Leve une
+   erreur si la base ne repond pas : l'appelant ne laisse alors entrer
+   personne. */
+export async function tournoiClubFerme(env, t, id) {
+  return t.sorte === 2 && (await protegeSur(env, id));
 }
 /* En cours de tournoi : parmi ces comptes, ceux qui ne sont plus de la classe
    (ils l'ont quittee, l'enseignant les a retires, compte supprime). Une
    fiche privee ne fait sortir personne : c'est le tournoi des eleves
-   proteges. Rend un Set, ou null si la base ne repond pas. */
+   proteges. Dans le tournoi d'un Club, celui qui est devenu eleve d'une
+   Classe sort aussi (voir tournoiClubFerme). Rend un Set, ou null si la base
+   ne repond pas. */
 export async function tournoiClasseSortis(env, groupe, ids) {
   ids = Array.from(new Set((ids || []).filter(Number.isInteger)));
   if (!ids.length) return new Set();
   try {
     const gardes = new Set(((await env.DB.prepare(
       "SELECT c.id FROM comptes c WHERE c.id IN (SELECT value FROM json_each(?1)) AND (" +
-      "EXISTS (SELECT 1 FROM groupes g WHERE g.id = ?2 AND g.prof = c.id) OR EXISTS (SELECT 1 FROM groupes_membres m WHERE m.groupe_id = ?2 AND m.compte_id = c.id))"
+      "EXISTS (SELECT 1 FROM groupes g WHERE g.id = ?2 AND g.prof = c.id) OR EXISTS (SELECT 1 FROM groupes_membres m WHERE m.groupe_id = ?2 AND m.compte_id = c.id)) " +
+      "AND NOT (EXISTS (SELECT 1 FROM groupes g WHERE g.id = ?2 AND g.sorte = 2) AND EXISTS (SELECT 1 FROM groupes_membres m JOIN groupes x ON x.id = m.groupe_id WHERE m.compte_id = c.id AND x.sorte = 1))"
     ).bind(JSON.stringify(ids), groupe).all()).results || []).map(x => x.id));
     return new Set(ids.filter(i => !gardes.has(i)));
   } catch (e) { return null; }
@@ -413,6 +427,15 @@ export async function tournoisClasseListe(env, groupes, compte, now, finis) {
       "SELECT id, debut, cad, duree, groupe_id AS g FROM tournois WHERE groupe_id IN (SELECT value FROM json_each(?1)) AND etat = 0 AND debut + duree * 60000 + ?3 > ?2 ORDER BY debut DESC"
     ).bind(j, now, TOURNOI_PROLONGATION).all()).results || [])) {
       out[l.g].cours = { id: l.id, debut: l.debut, fin: l.debut + l.duree * MIN, inscription: l.debut - TOURNOI_INSCRIPTION, cad: l.cad };
+    }
+    /* Le tournoi d'un club reste cache a un eleve d'une Classe (tournoiClubFerme),
+       sauf s'il a cree ce club : il le lance et le regarde. Une requete de
+       plus, seulement quand il y a une carte a montrer. */
+    if (groupes.some(g => out[g].cours)) {
+      for (const l of ((await env.DB.prepare(
+        "SELECT g.id FROM groupes g WHERE g.id IN (SELECT value FROM json_each(?1)) AND g.sorte = 2 AND g.prof <> ?2 " +
+        "AND EXISTS (SELECT 1 FROM groupes_membres m JOIN groupes x ON x.id = m.groupe_id WHERE m.compte_id = ?2 AND x.sorte = 1)"
+      ).bind(j, compte).all()).results || [])) out[l.id].cours = null;
     }
     if (finis > 0) {
       for (const l of ((await env.DB.prepare(

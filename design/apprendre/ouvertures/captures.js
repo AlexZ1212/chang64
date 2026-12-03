@@ -22,7 +22,7 @@ for (const c of D.chapitres) {
   c.boss.fen = fenDe(c.boss.ligne);
 }
 D.noms = {};
-for (const l of new Set(D.chapitres.flatMap(c => c.liens))) D.noms[l] = /<h1[^>]*>([^<]*)/.exec(fs.readFileSync(path.join(SRC, "site", "fr", "ouvertures", l + ".html"), "utf8"))[1];
+for (const x of D.chapitres) for (const l of require(path.join(SRC, "chemin", x.id + ".json")).liens) D.noms[l.famille] = l.titre.fr;
 const plan = require(path.join(SRC, "chemin", "plan.json")).chapitres, c = {};
 for (const id of plan) if (id !== "debut") { const n = require(path.join(SRC, "chemin", id + ".json")).etapes.length; c[id] = { e: n, x: 0, f: Array.from({ length: n + 1 }, (_, k) => k) }; }
 const prog = { "chang64:prefs": { anim: false, son: false }, "chang64:debut": { e: 0, x: 0, f: [0, 1, 2, 3, 4, 5] }, "chang64:chemin": { v: 2, c, o: [], p: { x: 1 } } };

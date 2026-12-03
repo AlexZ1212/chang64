@@ -1,0 +1,1041 @@
+{
+  "id": "noirs",
+  "noir": true,
+  "titre": {
+    "en": "Answering as Black",
+    "fr": "Répondre avec les Noirs",
+    "es": "Responder con negras",
+    "pt": "Responder com as pretas",
+    "de": "Antworten mit Schwarz",
+    "ru": "Отвечаем чёрными",
+    "it": "Rispondere con il Nero",
+    "tr": "Siyahla karşılık vermek",
+    "pl": "Odpowiadanie czarnymi",
+    "id": "Menjawab dengan Hitam"
+  },
+  "desc": {
+    "en": "Against e4 as well as d4: what to answer, how to break White's centre, and what to do next.",
+    "fr": "Contre e4 comme contre d4 : quoi répondre, comment casser le centre des Blancs, et quoi faire ensuite.",
+    "es": "Contra e4 y contra d4: qué responder, cómo romper el centro de las blancas y qué hacer después.",
+    "pt": "Contra e4 e contra d4: o que responder, como quebrar o centro das brancas e o que fazer depois.",
+    "de": "Gegen e4 wie gegen d4: was man antwortet, wie man das weiße Zentrum aufbricht und wie es danach weitergeht.",
+    "ru": "И против e4, и против d4: чем ответить, как разбить белый центр и что делать дальше.",
+    "it": "Contro e4 come contro d4: cosa rispondere, come rompere il centro del Bianco e cosa fare dopo.",
+    "tr": "e4'e de d4'e de karşı: ne oynamalı, Beyazın merkezi nasıl kırılır ve sonra ne yapmalı.",
+    "pl": "I przeciw e4, i przeciw d4: co odpowiedzieć, jak rozbić centrum białych i co robić dalej.",
+    "id": "Melawan e4 maupun d4: apa jawabannya, cara memecah pusat Putih, dan apa yang dilakukan setelahnya."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The white knight jumps to g5",
+        "fr": "Le cavalier blanc saute en g5",
+        "es": "El caballo blanco salta a g5",
+        "pt": "O cavalo branco salta para g5",
+        "de": "Der weiße Springer springt nach g5",
+        "ru": "Белый конь прыгает на g5",
+        "it": "Il cavallo bianco salta in g5",
+        "tr": "Beyaz at g5'e sıçrıyor",
+        "pl": "Biały skoczek wskakuje na g5",
+        "id": "Kuda putih melompat ke g5"
+      },
+      "intro": {
+        "en": "In this chapter, you have Black. Against e4, answer e5, then bring your knight to c6. The white bishop often goes to c4, and the white knight sometimes jumps to g5: both aim at f7. Defend f7, or block the bishop's path.",
+        "fr": "Dans ce chapitre, tu as les Noirs. Contre e4, réponds e5, puis sors ton cavalier en c6. Le fou blanc vient souvent en c4, et le cavalier blanc saute parfois en g5 : tous deux visent f7. Défends f7, ou barre la route du fou.",
+        "es": "En este capítulo llevas las negras. Contra e4, responde e5 y luego saca tu caballo a c6. El alfil blanco suele ir a c4, y el caballo blanco salta a veces a g5: los dos apuntan a f7. Defiende f7, o corta el camino al alfil.",
+        "pt": "Neste capítulo, você joga com as pretas. Contra e4, responda e5 e depois leve seu cavalo a c6. O bispo branco costuma ir a c4, e o cavalo branco às vezes salta para g5: os dois miram f7. Defenda f7 ou barre o caminho do bispo.",
+        "de": "In diesem Kapitel hast du Schwarz. Antworte auf e4 mit e5 und bring dann deinen Springer nach c6. Der weiße Läufer kommt oft nach c4, und der weiße Springer springt manchmal nach g5: Beide zielen auf f7. Deck f7, oder versperr dem Läufer den Weg.",
+        "ru": "В этой главе ты играешь чёрными. На e4 отвечай e5, затем выводи коня на c6. Белый слон часто идёт на c4, а белый конь иногда прыгает на g5: оба целятся в f7. Защити f7 или перекрой слону дорогу.",
+        "it": "In questo capitolo hai il Nero. Contro e4 rispondi e5, poi porta il cavallo in c6. L'alfiere bianco va spesso in c4, e il cavallo bianco a volte salta in g5: puntano entrambi a f7. Difendi f7, o sbarra la strada all'alfiere.",
+        "tr": "Bu bölümde Siyah sende. e4'e karşı e5 oyna, sonra atını c6'ya çıkar. Beyaz fil çoğu zaman c4'e gelir, beyaz at da bazen g5'e sıçrar: ikisi de f7'yi hedefler. f7'yi koru ya da filin yolunu kes.",
+        "pl": "W tym rozdziale grasz czarnymi. Na e4 odpowiadaj e5, potem wyprowadź skoczka na c6. Biały goniec często idzie na c4, a biały skoczek czasem wskakuje na g5: oba celują w f7. Broń f7 albo zagrodź gońcowi drogę.",
+        "id": "Di bab ini, kamu memegang Hitam. Melawan e4, jawab e5, lalu keluarkan kudamu ke c6. Gajah putih sering ke c4, dan kuda putih kadang melompat ke g5: keduanya mengincar f7. Lindungi f7, atau halangi jalan gajah."
+      },
+      "exos": [
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R b KQkq - 2 5",
+          "sol": [
+            "e8g8"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a7a5",
+            "a7a6",
+            "a8b8",
+            "b7b5",
+            "b7b6",
+            "c5a3",
+            "c5b4",
+            "c5b6",
+            "c5d4",
+            "c5d6",
+            "c5e3",
+            "c5e7",
+            "c5f2",
+            "c5f8",
+            "c6a5",
+            "c6b4",
+            "c6b8",
+            "c6d4",
+            "c6e7",
+            "d7d6",
+            "e8e7",
+            "e8f8",
+            "f6d5",
+            "f6e4",
+            "f6g4",
+            "f6g8",
+            "f6h5",
+            "g7g6",
+            "h7h5",
+            "h7h6",
+            "h8g8"
+          ],
+          "consigne": {
+            "en": "The white knight and bishop aim at your f7 pawn. Give it one more defender, and bring your king to safety.",
+            "fr": "Le cavalier et le fou blancs visent ton pion f7. Ajoute-lui un défenseur, et mets ton roi à l'abri.",
+            "es": "El caballo y el alfil blancos apuntan a tu peón f7. Dale un defensor más y pon a salvo a tu rey.",
+            "pt": "O cavalo e o bispo brancos miram seu peão f7. Dê a ele mais um defensor e ponha seu rei em segurança.",
+            "de": "Der weiße Springer und der weiße Läufer zielen auf deinen Bauern f7. Gib ihm einen weiteren Verteidiger und bring deinen König in Sicherheit.",
+            "ru": "Белые конь и слон целятся в твою пешку f7. Добавь ей защитника и укрой короля.",
+            "it": "Il cavallo e l'alfiere bianchi puntano al tuo pedone f7. Dagli un difensore in più e metti il re al sicuro.",
+            "tr": "Beyaz at ve fil f7 piyonunu hedefliyor. Ona bir koruyucu daha ekle ve şahını güvene al.",
+            "pl": "Biały skoczek i goniec celują w twojego piona f7. Dodaj mu obrońcę i ukryj króla.",
+            "id": "Kuda dan gajah putih mengincar pion f7-mu. Beri ia satu pelindung lagi, dan amankan rajamu."
+          },
+          "idee": {
+            "en": "The idea of the lesson: castle, to defend f7 with the rook.",
+            "fr": "L'idée de la leçon : roquer, pour défendre f7 avec la tour.",
+            "es": "La idea de la lección: enrocar, para defender f7 con la torre.",
+            "pt": "A ideia da lição: rocar, para defender f7 com a torre.",
+            "de": "Die Idee der Lektion: rochieren, um f7 mit dem Turm zu decken.",
+            "ru": "Идея урока: рокировка, чтобы защитить f7 ладьёй.",
+            "it": "L'idea della lezione: arroccare, per difendere f7 con la torre.",
+            "tr": "Dersin fikri: rok yapmak, f7'yi kaleyle korumak için.",
+            "pl": "Pomysł lekcji: roszada, żeby bronić f7 wieżą.",
+            "id": "Ide pelajaran ini: rokade, untuk melindungi f7 dengan benteng."
+          },
+          "mieux": {
+            "en": "Look for the move that brings your king to safety and defends f7 once more.",
+            "fr": "Cherche le coup qui met ton roi à l'abri et défend f7 une fois de plus.",
+            "es": "Busca la jugada que pone a salvo a tu rey y defiende f7 una vez más.",
+            "pt": "Procure o lance que põe seu rei em segurança e defende f7 mais uma vez.",
+            "de": "Such den Zug, der deinen König in Sicherheit bringt und f7 noch einmal deckt.",
+            "ru": "Найди ход, который укроет короля и ещё раз защитит f7.",
+            "it": "Cerca la mossa che mette il re al sicuro e difende f7 un'altra volta.",
+            "tr": "Şahını güvene alan ve f7'yi bir kez daha koruyan hamleyi ara.",
+            "pl": "Szukaj ruchu, który ukrywa króla i jeszcze raz broni f7.",
+            "id": "Cari langkah yang mengamankan rajamu dan melindungi f7 sekali lagi."
+          },
+          "apres": {
+            "en": "Your f7 pawn is defended by your king and by your rook.",
+            "fr": "Ton pion f7 est défendu par ton roi et par ta tour.",
+            "es": "Tu peón f7 está defendido por tu rey y por tu torre.",
+            "pt": "Seu peão f7 está defendido pelo rei e pela torre.",
+            "de": "Dein Bauer f7 ist von deinem König und deinem Turm gedeckt.",
+            "ru": "Твою пешку f7 защищают король и ладья.",
+            "it": "Il tuo pedone f7 è difeso dal re e dalla torre.",
+            "tr": "f7 piyonunu şahın ve kalen koruyor.",
+            "pl": "Twojego piona f7 bronią król i wieża.",
+            "id": "Pion f7-mu dilindungi raja dan bentengmu."
+          }
+        },
+        {
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "sol": [
+            "d7d5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a7a5",
+            "a7a6",
+            "a8b8",
+            "b7b5",
+            "b7b6",
+            "c6a5",
+            "c6b4",
+            "c6b8",
+            "c6d4",
+            "c6e7",
+            "d7d6",
+            "e8e7",
+            "f6d5",
+            "f6e4",
+            "f6g4",
+            "f6g8",
+            "f6h5",
+            "f8a3",
+            "f8b4",
+            "f8d6",
+            "f8e7",
+            "g7g6",
+            "h7h5",
+            "h7h6",
+            "h8g8"
+          ],
+          "consigne": {
+            "en": "This time, your bishop is still on f8: you cannot castle. Block the white bishop's diagonal.",
+            "fr": "Cette fois, ton fou est encore en f8 : tu ne peux pas roquer. Barre la diagonale du fou blanc.",
+            "es": "Esta vez, tu alfil sigue en f8: no puedes enrocar. Corta la diagonal del alfil blanco.",
+            "pt": "Desta vez, seu bispo ainda está em f8: você não pode rocar. Barre a diagonal do bispo branco.",
+            "de": "Diesmal steht dein Läufer noch auf f8: Du kannst nicht rochieren. Versperr die Diagonale des weißen Läufers.",
+            "ru": "На этот раз твой слон ещё на f8: рокироваться нельзя. Перекрой диагональ белого слона.",
+            "it": "Stavolta il tuo alfiere è ancora in f8: non puoi arroccare. Sbarra la diagonale dell'alfiere bianco.",
+            "tr": "Bu kez filin hâlâ f8'de: rok yapamazsın. Beyaz filin çaprazını kes.",
+            "pl": "Tym razem twój goniec jest jeszcze na f8: nie możesz zrobić roszady. Zagrodź przekątną białego gońca.",
+            "id": "Kali ini gajahmu masih di f8: kamu tidak bisa rokade. Halangi diagonal gajah putih."
+          },
+          "idee": {
+            "en": "The idea of the lesson: d5, to close the bishop's diagonal.",
+            "fr": "L'idée de la leçon : d5, pour fermer la diagonale du fou.",
+            "es": "La idea de la lección: d5, para cerrar la diagonal del alfil.",
+            "pt": "A ideia da lição: d5, para fechar a diagonal do bispo.",
+            "de": "Die Idee der Lektion: d5, um die Diagonale des Läufers zu schließen.",
+            "ru": "Идея урока: d5, чтобы закрыть диагональ слона.",
+            "it": "L'idea della lezione: d5, per chiudere la diagonale dell'alfiere.",
+            "tr": "Dersin fikri: d5, filin çaprazını kapatmak için.",
+            "pl": "Pomysł lekcji: d5, żeby zamknąć przekątną gońca.",
+            "id": "Ide pelajaran ini: d5, untuk menutup diagonal gajah."
+          },
+          "mieux": {
+            "en": "White would take on f7. Look for the pawn that blocks the bishop's path.",
+            "fr": "Les Blancs prendraient en f7. Cherche le pion qui barre la route de leur fou.",
+            "es": "Las blancas capturarían en f7. Busca el peón que corta el camino a su alfil.",
+            "pt": "As brancas capturariam em f7. Procure o peão que barra o caminho do bispo delas.",
+            "de": "Weiß würde auf f7 schlagen. Such den Bauern, der dem weißen Läufer den Weg versperrt.",
+            "ru": "Белые взяли бы на f7. Найди пешку, которая перекроет дорогу их слону.",
+            "it": "Il Bianco prenderebbe in f7. Cerca il pedone che sbarra la strada al suo alfiere.",
+            "tr": "Beyaz f7'de alırdı. Filinin yolunu kesen piyonu ara.",
+            "pl": "Białe zbiłyby na f7. Szukaj piona, który zagradza drogę ich gońcowi.",
+            "id": "Putih akan makan di f7. Cari pion yang menghalangi jalan gajahnya."
+          },
+          "apres": {
+            "en": "Your pawn closes the bishop's diagonal to f7, and it attacks that bishop.",
+            "fr": "Ton pion ferme la diagonale du fou vers f7, et il attaque ce fou.",
+            "es": "Tu peón cierra la diagonal del alfil hacia f7, y ataca a ese alfil.",
+            "pt": "Seu peão fecha a diagonal do bispo até f7 e ataca esse bispo.",
+            "de": "Dein Bauer schließt die Diagonale des Läufers nach f7, und er greift diesen Läufer an.",
+            "ru": "Твоя пешка закрывает диагональ слона к f7 и нападает на этого слона.",
+            "it": "Il tuo pedone chiude la diagonale dell'alfiere verso f7, e attacca quell'alfiere.",
+            "tr": "Piyonun filin f7'ye giden çaprazını kapatıyor ve o file saldırıyor.",
+            "pl": "Twój pion zamyka przekątną gońca do f7 i atakuje tego gońca.",
+            "id": "Pionmu menutup diagonal gajah ke f7, dan menyerang gajah itu."
+          }
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+          "sol": [
+            "c6a5"
+          ],
+          "aussi": [
+            "b7b5"
+          ],
+          "fautes": [
+            "a7a5",
+            "a7a6",
+            "a8b8",
+            "b7b6",
+            "c6b8",
+            "c8d7",
+            "c8e6",
+            "c8f5",
+            "c8g4",
+            "c8h3",
+            "d8d5",
+            "d8d6",
+            "d8d7",
+            "d8e7",
+            "e5e4",
+            "e8d7",
+            "e8e7",
+            "f6d7",
+            "f6e4",
+            "f6g4",
+            "f6g8",
+            "f6h5",
+            "f8a3",
+            "f8b4",
+            "f8c5",
+            "f8d6",
+            "f8e7",
+            "g7g6",
+            "h7h5",
+            "h7h6",
+            "h8g8"
+          ],
+          "consigne": {
+            "en": "The white pawn took on d5 and attacks your c6 knight. Bring that knight to safety while attacking the bishop.",
+            "fr": "Le pion blanc a pris en d5 et attaque ton cavalier c6. Mets ce cavalier à l'abri en attaquant le fou.",
+            "es": "El peón blanco ha capturado en d5 y ataca tu caballo c6. Pon a salvo ese caballo atacando al alfil.",
+            "pt": "O peão branco capturou em d5 e ataca seu cavalo c6. Ponha esse cavalo em segurança atacando o bispo.",
+            "de": "Der weiße Bauer hat auf d5 geschlagen und greift deinen Springer c6 an. Bring diesen Springer in Sicherheit und greif dabei den Läufer an.",
+            "ru": "Белая пешка взяла на d5 и нападает на твоего коня c6. Уведи коня в безопасное место, нападая на слона.",
+            "it": "Il pedone bianco ha preso in d5 e attacca il tuo cavallo c6. Metti quel cavallo al sicuro attaccando l'alfiere.",
+            "tr": "Beyaz piyon d5'te aldı ve c6'daki atına saldırıyor. File saldırarak bu atı güvene al.",
+            "pl": "Biały pion zbił na d5 i atakuje twojego skoczka c6. Zabierz skoczka w bezpieczne miejsce, atakując gońca.",
+            "id": "Pion putih makan di d5 dan menyerang kuda c6-mu. Amankan kuda itu sambil menyerang gajah."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the knight to a5, safe, attacking the bishop.",
+            "fr": "L'idée de la leçon : le cavalier en a5, à l'abri, pour attaquer le fou.",
+            "es": "La idea de la lección: el caballo a a5, a salvo, para atacar al alfil.",
+            "pt": "A ideia da lição: o cavalo em a5, seguro, para atacar o bispo.",
+            "de": "Die Idee der Lektion: der Springer nach a5, in Sicherheit, um den Läufer anzugreifen.",
+            "ru": "Идея урока: конь на a5, в безопасности, с нападением на слона.",
+            "it": "L'idea della lezione: il cavallo in a5, al sicuro, per attaccare l'alfiere.",
+            "tr": "Dersin fikri: at a5'e, güvende, file saldırmak için.",
+            "pl": "Pomysł lekcji: skoczek na a5, bezpieczny, z atakiem na gońca.",
+            "id": "Ide pelajaran ini: kuda ke a5, aman, untuk menyerang gajah."
+          },
+          "mieux": {
+            "en": "If your f6 knight took on d5, the white knight would jump to f7. Look instead for the square from which your c6 knight attacks the c4 bishop.",
+            "fr": "Si ton cavalier f6 prenait en d5, le cavalier blanc sauterait en f7. Cherche plutôt la case d'où ton cavalier c6 attaque le fou c4.",
+            "es": "Si tu caballo f6 capturara en d5, el caballo blanco saltaría a f7. Busca mejor la casilla desde la que tu caballo c6 ataca al alfil c4.",
+            "pt": "Se seu cavalo f6 capturasse em d5, o cavalo branco saltaria para f7. Procure a casa de onde seu cavalo c6 ataca o bispo c4.",
+            "de": "Würde dein Springer f6 auf d5 schlagen, spränge der weiße Springer nach f7. Such lieber das Feld, von dem aus dein Springer c6 den Läufer c4 angreift.",
+            "ru": "Если бы твой конь f6 взял на d5, белый конь прыгнул бы на f7. Лучше найди поле, откуда твой конь c6 нападает на слона c4.",
+            "it": "Se il tuo cavallo f6 prendesse in d5, il cavallo bianco salterebbe in f7. Cerca piuttosto la casa da cui il tuo cavallo c6 attacca l'alfiere c4.",
+            "tr": "f6'daki atın d5'te alsaydı beyaz at f7'ye sıçrardı. Bunun yerine c6'daki atının c4'teki file saldırdığı kareyi ara.",
+            "pl": "Gdyby twój skoczek f6 zbił na d5, biały skoczek wskoczyłby na f7. Szukaj raczej pola, z którego twój skoczek c6 atakuje gońca c4.",
+            "id": "Kalau kuda f6-mu makan di d5, kuda putih akan melompat ke f7. Lebih baik cari petak tempat kuda c6-mu menyerang gajah c4."
+          },
+          "apres": {
+            "en": "Your knight attacks the c4 bishop: you gain a move. Next, a pawn on h6 will chase the g5 knight.",
+            "fr": "Ton cavalier attaque le fou c4 : tu gagnes un coup. Ensuite, ton pion h6 chassera le cavalier g5.",
+            "es": "Tu caballo ataca al alfil c4: ganas una jugada. Después, tu peón en h6 echará al caballo g5.",
+            "pt": "Seu cavalo ataca o bispo c4: você ganha um lance. Depois, seu peão em h6 vai expulsar o cavalo g5.",
+            "de": "Dein Springer greift den Läufer c4 an: Du gewinnst einen Zug. Danach vertreibt dein Bauer auf h6 den Springer g5.",
+            "ru": "Твой конь нападает на слона c4: ты выигрываешь ход. Потом пешка на h6 прогонит коня g5.",
+            "it": "Il tuo cavallo attacca l'alfiere c4: guadagni una mossa. Poi il tuo pedone in h6 caccerà il cavallo g5.",
+            "tr": "Atın c4'teki file saldırıyor: bir hamle kazanıyorsun. Sonra h6'daki piyonun g5'teki atı kovacak.",
+            "pl": "Twój skoczek atakuje gońca c4: zyskujesz ruch. Potem pion na h6 przegoni skoczka g5.",
+            "id": "Kudamu menyerang gajah c4: kamu untung satu langkah. Setelah itu, pionmu di h6 akan mengusir kuda g5."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Break White's centre",
+        "fr": "Casser le centre des Blancs",
+        "es": "Romper el centro de las blancas",
+        "pt": "Quebrar o centro das brancas",
+        "de": "Das weiße Zentrum aufbrechen",
+        "ru": "Разбить белый центр",
+        "it": "Rompere il centro del Bianco",
+        "tr": "Beyazın merkezini kırmak",
+        "pl": "Rozbić centrum białych",
+        "id": "Memecah pusat Putih"
+      },
+      "intro": {
+        "en": "White wants two pawns in the centre, like you in chapter 20. Do not let them settle. Hit the centre with your pawn on d5, or gain a move with a check.",
+        "fr": "Les Blancs veulent deux pions au centre, comme toi au chapitre 20. Ne les laisse pas s'installer. Frappe le centre avec ton pion d5, ou gagne un coup avec un échec.",
+        "es": "Las blancas quieren dos peones en el centro, como tú en el capítulo 20. No dejes que se instalen. Golpea el centro con tu peón en d5, o gana una jugada con un jaque.",
+        "pt": "As brancas querem dois peões no centro, como você no capítulo 20. Não deixe que se instalem. Golpeie o centro com seu peão em d5, ou ganhe um lance com um xeque.",
+        "de": "Weiß will zwei Bauern im Zentrum, wie du in Kapitel 20. Lass sie sich nicht festsetzen. Greif das Zentrum mit deinem Bauern auf d5 an, oder gewinn mit einem Schach einen Zug.",
+        "ru": "Белые хотят две пешки в центре, как ты в главе 20. Не дай им закрепиться. Ударь по центру пешкой на d5 или выиграй ход шахом.",
+        "it": "Il Bianco vuole due pedoni al centro, come te nel capitolo 20. Non lasciarlo sistemare. Colpisci il centro con il pedone in d5, o guadagna una mossa con uno scacco.",
+        "tr": "Beyaz merkezde iki piyon istiyor, 20. bölümdeki sen gibi. Yerleşmesine izin verme. Merkeze d5'teki piyonunla vur ya da bir şahla hamle kazan.",
+        "pl": "Białe chcą dwóch pionów w centrum, jak ty w rozdziale 20. Nie daj im się umocnić. Uderz w centrum pionem na d5 albo zyskaj ruch szachem.",
+        "id": "Putih ingin dua pion di pusat, seperti kamu di bab 20. Jangan biarkan mereka mapan. Pukul pusat dengan pionmu di d5, atau raih satu langkah dengan skak."
+      },
+      "exos": [
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1P3/2Bp4/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+          "sol": [
+            "d7d5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a7a5",
+            "a7a6",
+            "a8b8",
+            "b7b6",
+            "c5a3",
+            "c5b4",
+            "c5b6",
+            "c5d6",
+            "c5e7",
+            "c5f8",
+            "c6a5",
+            "c6b4",
+            "c6b8",
+            "c6e5",
+            "c6e7",
+            "d4c3",
+            "d4d3",
+            "d7d6",
+            "d8e7",
+            "e8e7",
+            "e8f8",
+            "e8g8",
+            "f6d5",
+            "f6h5",
+            "g7g5",
+            "g7g6",
+            "h7h5",
+            "h7h6",
+            "h8f8",
+            "h8g8"
+          ],
+          "consigne": {
+            "en": "The e5 pawn attacks your knight. Do not step back: attack a white piece with a pawn.",
+            "fr": "Le pion e5 attaque ton cavalier. Ne recule pas : attaque une pièce blanche avec un pion.",
+            "es": "El peón e5 ataca tu caballo. No retrocedas: ataca una pieza blanca con un peón.",
+            "pt": "O peão e5 ataca seu cavalo. Não recue: ataque uma peça branca com um peão.",
+            "de": "Der Bauer e5 greift deinen Springer an. Weich nicht zurück: Greif eine weiße Figur mit einem Bauern an.",
+            "ru": "Пешка e5 нападает на твоего коня. Не отступай: напади пешкой на белую фигуру.",
+            "it": "Il pedone e5 attacca il tuo cavallo. Non indietreggiare: attacca un pezzo bianco con un pedone.",
+            "tr": "e5 piyonu atına saldırıyor. Geri çekilme: bir piyonla beyaz bir taşa saldır.",
+            "pl": "Pion e5 atakuje twojego skoczka. Nie cofaj się: zaatakuj pionem białą bierkę.",
+            "id": "Pion e5 menyerang kudamu. Jangan mundur: serang satu bidak putih dengan pion."
+          },
+          "idee": {
+            "en": "The idea of the lesson: d5, to answer an attack with an attack.",
+            "fr": "L'idée de la leçon : d5, pour répondre à une attaque par une attaque.",
+            "es": "La idea de la lección: d5, para responder a un ataque con otro ataque.",
+            "pt": "A ideia da lição: d5, para responder a um ataque com outro ataque.",
+            "de": "Die Idee der Lektion: d5, um einen Angriff mit einem Angriff zu beantworten.",
+            "ru": "Идея урока: d5, чтобы ответить нападением на нападение.",
+            "it": "L'idea della lezione: d5, per rispondere a un attacco con un attacco.",
+            "tr": "Dersin fikri: d5, saldırıya saldırıyla karşılık vermek için.",
+            "pl": "Pomysł lekcji: d5, żeby na atak odpowiedzieć atakiem.",
+            "id": "Ide pelajaran ini: d5, untuk menjawab serangan dengan serangan."
+          },
+          "mieux": {
+            "en": "Look for the pawn that attacks the c4 bishop.",
+            "fr": "Cherche le pion qui attaque le fou c4.",
+            "es": "Busca el peón que ataca al alfil c4.",
+            "pt": "Procure o peão que ataca o bispo c4.",
+            "de": "Such den Bauern, der den Läufer c4 angreift.",
+            "ru": "Найди пешку, которая нападёт на слона c4.",
+            "it": "Cerca il pedone che attacca l'alfiere c4.",
+            "tr": "c4'teki file saldıran piyonu ara.",
+            "pl": "Szukaj piona, który atakuje gońca c4.",
+            "id": "Cari pion yang menyerang gajah c4."
+          },
+          "apres": {
+            "en": "Your pawn attacks the c4 bishop. If White takes your knight, you take the bishop.",
+            "fr": "Ton pion attaque le fou c4. Si les Blancs prennent ton cavalier, tu prends leur fou.",
+            "es": "Tu peón ataca al alfil c4. Si las blancas capturan tu caballo, capturas su alfil.",
+            "pt": "Seu peão ataca o bispo c4. Se as brancas capturarem seu cavalo, você captura o bispo delas.",
+            "de": "Dein Bauer greift den Läufer c4 an. Schlägt Weiß deinen Springer, schlägst du den Läufer.",
+            "ru": "Твоя пешка нападает на слона c4. Если белые возьмут твоего коня, ты возьмёшь их слона.",
+            "it": "Il tuo pedone attacca l'alfiere c4. Se il Bianco prende il tuo cavallo, tu prendi il suo alfiere.",
+            "tr": "Piyonun c4'teki file saldırıyor. Beyaz atını alırsa sen de filini alırsın.",
+            "pl": "Twój pion atakuje gońca c4. Jeśli białe zbiją twojego skoczka, zbijesz ich gońca.",
+            "id": "Pionmu menyerang gajah c4. Kalau Putih memakan kudamu, kamu memakan gajahnya."
+          }
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+          "sol": [
+            "c5b4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a7a5",
+            "a7a6",
+            "a8b8",
+            "b7b5",
+            "b7b6",
+            "c5a3",
+            "c5d4",
+            "c5d6",
+            "c5e7",
+            "c5f8",
+            "c6a5",
+            "c6b4",
+            "c6b8",
+            "c6d4",
+            "c6e5",
+            "c6e7",
+            "d7d6",
+            "d8e7",
+            "e8e7",
+            "e8f8",
+            "e8g8",
+            "f6d5",
+            "f6e4",
+            "f6g4",
+            "f6g8",
+            "f6h5",
+            "g7g5",
+            "g7g6",
+            "h7h5",
+            "h7h6",
+            "h8f8",
+            "h8g8"
+          ],
+          "consigne": {
+            "en": "White took the centre, and the d4 pawn attacks your bishop. Bring it to safety and gain a move.",
+            "fr": "Les Blancs ont pris le centre, et leur pion d4 attaque ton fou. Mets-le à l'abri en gagnant un coup.",
+            "es": "Las blancas han tomado el centro, y su peón d4 ataca tu alfil. Ponlo a salvo ganando una jugada.",
+            "pt": "As brancas ocuparam o centro, e o peão d4 ataca seu bispo. Ponha-o em segurança ganhando um lance.",
+            "de": "Weiß hat das Zentrum besetzt, und der Bauer d4 greift deinen Läufer an. Bring ihn in Sicherheit und gewinn dabei einen Zug.",
+            "ru": "Белые заняли центр, и их пешка d4 нападает на твоего слона. Уведи его, выигрывая ход.",
+            "it": "Il Bianco ha preso il centro, e il suo pedone d4 attacca il tuo alfiere. Mettilo al sicuro guadagnando una mossa.",
+            "tr": "Beyaz merkezi aldı ve d4 piyonu filine saldırıyor. Bir hamle kazanarak onu güvene al.",
+            "pl": "Białe zajęły centrum, a ich pion d4 atakuje twojego gońca. Zabierz go w bezpieczne miejsce, zyskując ruch.",
+            "id": "Putih menguasai pusat, dan pion d4-nya menyerang gajahmu. Amankan sambil meraih satu langkah."
+          },
+          "idee": {
+            "en": "The idea of the lesson: a check, to gain a move.",
+            "fr": "L'idée de la leçon : un échec, pour gagner un coup.",
+            "es": "La idea de la lección: un jaque, para ganar una jugada.",
+            "pt": "A ideia da lição: um xeque, para ganhar um lance.",
+            "de": "Die Idee der Lektion: ein Schach, um einen Zug zu gewinnen.",
+            "ru": "Идея урока: шах, чтобы выиграть ход.",
+            "it": "L'idea della lezione: uno scacco, per guadagnare una mossa.",
+            "tr": "Dersin fikri: bir şah, hamle kazanmak için.",
+            "pl": "Pomysł lekcji: szach, żeby zyskać ruch.",
+            "id": "Ide pelajaran ini: skak, untuk meraih satu langkah."
+          },
+          "mieux": {
+            "en": "Look for the square from which your bishop gives check.",
+            "fr": "Cherche la case d'où ton fou donne échec.",
+            "es": "Busca la casilla desde la que tu alfil da jaque.",
+            "pt": "Procure a casa de onde seu bispo dá xeque.",
+            "de": "Such das Feld, von dem aus dein Läufer Schach gibt.",
+            "ru": "Найди поле, откуда твой слон даёт шах.",
+            "it": "Cerca la casa da cui il tuo alfiere dà scacco.",
+            "tr": "Filinin şah çektiği kareyi ara.",
+            "pl": "Szukaj pola, z którego twój goniec daje szacha.",
+            "id": "Cari petak tempat gajahmu memberi skak."
+          },
+          "apres": {
+            "en": "Check: White has to deal with it, and has no time to push the pawns.",
+            "fr": "Échec : les Blancs doivent le parer, et n'ont pas le temps d'avancer leurs pions.",
+            "es": "Jaque: las blancas tienen que pararlo y no tienen tiempo de avanzar sus peones.",
+            "pt": "Xeque: as brancas precisam responder e não têm tempo de avançar os peões.",
+            "de": "Schach: Weiß muss es abwehren und hat keine Zeit, seine Bauern vorzuziehen.",
+            "ru": "Шах: белые должны защищаться, и им некогда двигать пешки.",
+            "it": "Scacco: il Bianco deve pararlo e non ha tempo di spingere i pedoni.",
+            "tr": "Şah: Beyaz bunu karşılamak zorunda ve piyonlarını ilerletmeye vakti yok.",
+            "pl": "Szach: białe muszą się bronić i nie mają czasu przesuwać pionów.",
+            "id": "Skak: Putih harus menangkisnya, dan tak punya waktu memajukan pion."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Against d4, hold your ground",
+        "fr": "Contre d4, garde ta place",
+        "es": "Contra d4, defiende tu sitio",
+        "pt": "Contra d4, garanta seu lugar",
+        "de": "Gegen d4: Halte deinen Platz",
+        "ru": "Против d4 держи своё место",
+        "it": "Contro d4, tieni il tuo posto",
+        "tr": "d4'e karşı yerini koru",
+        "pl": "Przeciw d4 pilnuj swojego miejsca",
+        "id": "Melawan d4, jaga tempatmu"
+      },
+      "intro": {
+        "en": "Against d4, answer d5, then bring your knight to f6. If White plays quietly, take your place in the centre. If White attacks too early, one of the white pieces is often undefended: look for it.",
+        "fr": "Contre d4, réponds d5, puis sors ton cavalier en f6. Si les Blancs jouent doucement, prends ta place au centre. S'ils attaquent trop tôt, une de leurs pièces est souvent sans défense : cherche-la.",
+        "es": "Contra d4, responde d5 y luego saca tu caballo a f6. Si las blancas juegan despacio, ocupa tu sitio en el centro. Si atacan demasiado pronto, una de sus piezas suele quedar sin defensa: búscala.",
+        "pt": "Contra d4, responda d5 e depois leve seu cavalo a f6. Se as brancas jogarem com calma, ocupe seu lugar no centro. Se atacarem cedo demais, uma das peças delas costuma ficar sem defesa: procure-a.",
+        "de": "Antworte auf d4 mit d5 und bring dann deinen Springer nach f6. Spielt Weiß ruhig, nimm dir deinen Platz im Zentrum. Greift Weiß zu früh an, ist oft eine seiner Figuren ungedeckt: Such sie.",
+        "ru": "На d4 отвечай d5, затем выводи коня на f6. Если белые играют спокойно, займи своё место в центре. Если нападают слишком рано, одна из их фигур часто остаётся без защиты: найди её.",
+        "it": "Contro d4 rispondi d5, poi porta il cavallo in f6. Se il Bianco gioca con calma, prendi il tuo posto al centro. Se attacca troppo presto, uno dei suoi pezzi è spesso indifeso: cercalo.",
+        "tr": "d4'e karşı d5 oyna, sonra atını f6'ya çıkar. Beyaz sakin oynarsa merkezdeki yerini al. Çok erken saldırırsa taşlarından biri çoğu zaman korumasız kalır: onu ara.",
+        "pl": "Na d4 odpowiadaj d5, potem wyprowadź skoczka na f6. Jeśli białe grają spokojnie, zajmij swoje miejsce w centrum. Jeśli atakują za wcześnie, jedna z ich bierek często zostaje bez obrony: szukaj jej.",
+        "id": "Melawan d4, jawab d5, lalu keluarkan kudamu ke f6. Kalau Putih bermain tenang, ambil tempatmu di pusat. Kalau menyerang terlalu cepat, salah satu bidaknya sering tak terlindungi: cari bidak itu."
+      },
+      "exos": [
+        {
+          "fen": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P4/2PBP3/PP3PPP/RNBQK1NR b KQkq - 0 4",
+          "sol": [
+            "e7e5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b7b5",
+            "c6b4",
+            "c6d4",
+            "c6e5",
+            "c8f5",
+            "c8h3",
+            "e8d7",
+            "f6g8",
+            "f6h5"
+          ],
+          "consigne": {
+            "en": "White plays quietly. Your c6 knight is ready: take your place in the centre.",
+            "fr": "Les Blancs jouent doucement. Ton cavalier c6 est prêt : prends ta place au centre.",
+            "es": "Las blancas juegan despacio. Tu caballo c6 está listo: ocupa tu sitio en el centro.",
+            "pt": "As brancas jogam com calma. Seu cavalo c6 está pronto: ocupe seu lugar no centro.",
+            "de": "Weiß spielt ruhig. Dein Springer c6 ist bereit: Nimm dir deinen Platz im Zentrum.",
+            "ru": "Белые играют спокойно. Твой конь c6 готов: займи своё место в центре.",
+            "it": "Il Bianco gioca con calma. Il tuo cavallo c6 è pronto: prendi il tuo posto al centro.",
+            "tr": "Beyaz sakin oynuyor. c6'daki atın hazır: merkezdeki yerini al.",
+            "pl": "Białe grają spokojnie. Twój skoczek c6 jest gotowy: zajmij swoje miejsce w centrum.",
+            "id": "Putih bermain tenang. Kuda c6-mu siap: ambil tempatmu di pusat."
+          },
+          "idee": {
+            "en": "The idea of the lesson: e5, to take your place in the centre.",
+            "fr": "L'idée de la leçon : e5, pour prendre ta place au centre.",
+            "es": "La idea de la lección: e5, para ocupar tu sitio en el centro.",
+            "pt": "A ideia da lição: e5, para ocupar seu lugar no centro.",
+            "de": "Die Idee der Lektion: e5, um dir deinen Platz im Zentrum zu nehmen.",
+            "ru": "Идея урока: e5, чтобы занять своё место в центре.",
+            "it": "L'idea della lezione: e5, per prendere il tuo posto al centro.",
+            "tr": "Dersin fikri: e5, merkezdeki yerini almak için.",
+            "pl": "Pomysł lekcji: e5, żeby zająć swoje miejsce w centrum.",
+            "id": "Ide pelajaran ini: e5, untuk mengambil tempatmu di pusat."
+          },
+          "mieux": {
+            "en": "Look for the pawn that moves two squares and attacks d4.",
+            "fr": "Cherche le pion qui avance de deux cases et attaque d4.",
+            "es": "Busca el peón que avanza dos casillas y ataca d4.",
+            "pt": "Procure o peão que avança duas casas e ataca d4.",
+            "de": "Such den Bauern, der zwei Felder vorzieht und d4 angreift.",
+            "ru": "Найди пешку, которая пойдёт на два поля и нападёт на d4.",
+            "it": "Cerca il pedone che avanza di due case e attacca d4.",
+            "tr": "İki kare ilerleyen ve d4'e saldıran piyonu ara.",
+            "pl": "Szukaj piona, który idzie o dwa pola i atakuje d4.",
+            "id": "Cari pion yang maju dua petak dan menyerang d4."
+          },
+          "apres": {
+            "en": "Your pawn threatens to move to e4 and chase the d3 bishop.",
+            "fr": "Ton pion menace d'avancer en e4 et de chasser le fou d3.",
+            "es": "Tu peón amenaza con avanzar a e4 y echar al alfil d3.",
+            "pt": "Seu peão ameaça avançar para e4 e expulsar o bispo d3.",
+            "de": "Dein Bauer droht, nach e4 vorzuziehen und den Läufer d3 zu vertreiben.",
+            "ru": "Твоя пешка грозит пойти на e4 и прогнать слона d3.",
+            "it": "Il tuo pedone minaccia di andare in e4 e di cacciare l'alfiere d3.",
+            "tr": "Piyonun e4'e ilerleyip d3'teki fili kovmakla tehdit ediyor.",
+            "pl": "Twój pion grozi wejściem na e4 i przegonieniem gońca d3.",
+            "id": "Pionmu mengancam maju ke e4 dan mengusir gajah d3."
+          }
+        },
+        {
+          "fen": "rnbqkb1r/pp2pppp/5n2/1Npp4/3P1B2/8/PPP1PPPP/R2QKBNR b KQkq - 1 4",
+          "sol": [
+            "d8a5"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "White attacks too early: the white knight wants to jump to c7. Find a check that also attacks that knight.",
+            "fr": "Les Blancs attaquent trop tôt : leur cavalier veut sauter en c7. Trouve un échec qui attaque aussi ce cavalier.",
+            "es": "Las blancas atacan demasiado pronto: su caballo quiere saltar a c7. Encuentra un jaque que ataque también a ese caballo.",
+            "pt": "As brancas atacam cedo demais: o cavalo delas quer saltar para c7. Encontre um xeque que ataque também esse cavalo.",
+            "de": "Weiß greift zu früh an: Sein Springer will nach c7 springen. Finde ein Schach, das auch diesen Springer angreift.",
+            "ru": "Белые нападают слишком рано: их конь хочет прыгнуть на c7. Найди шах, который нападает и на этого коня.",
+            "it": "Il Bianco attacca troppo presto: il suo cavallo vuole saltare in c7. Trova uno scacco che attacchi anche quel cavallo.",
+            "tr": "Beyaz çok erken saldırıyor: atı c7'ye sıçramak istiyor. Bu ata da saldıran bir şah bul.",
+            "pl": "Białe atakują za wcześnie: ich skoczek chce wskoczyć na c7. Znajdź szacha, który atakuje też tego skoczka.",
+            "id": "Putih menyerang terlalu cepat: kudanya ingin melompat ke c7. Temukan skak yang juga menyerang kuda itu."
+          },
+          "faux": {
+            "*": {
+              "en": "Nothing defends the b5 knight: look for the check that attacks it.",
+              "fr": "Le cavalier b5 n'est défendu par personne : cherche l'échec qui l'attaque.",
+              "es": "Nada defiende al caballo b5: busca el jaque que lo ataca.",
+              "pt": "Nada defende o cavalo b5: procure o xeque que o ataca.",
+              "de": "Den Springer b5 deckt niemand: Such das Schach, das ihn angreift.",
+              "ru": "Коня b5 никто не защищает: найди шах, который на него нападает.",
+              "it": "Nessuno difende il cavallo b5: cerca lo scacco che lo attacca.",
+              "tr": "b5'teki atı hiçbir taş korumuyor: ona saldıran şahı ara.",
+              "pl": "Skoczka b5 nic nie broni: szukaj szacha, który go atakuje.",
+              "id": "Kuda b5 tidak dilindungi siapa pun: cari skak yang menyerangnya."
+            }
+          },
+          "apres": {
+            "en": "Your queen gives check and attacks the b5 knight: it did not come out for nothing.",
+            "fr": "Ta dame donne échec et attaque le cavalier b5 : elle n'est pas sortie pour rien.",
+            "es": "Tu dama da jaque y ataca al caballo b5: no ha salido en vano.",
+            "pt": "Sua dama dá xeque e ataca o cavalo b5: ela não saiu à toa.",
+            "de": "Deine Dame gibt Schach und greift den Springer b5 an: Sie ist nicht umsonst herausgekommen.",
+            "ru": "Твой ферзь даёт шах и нападает на коня b5: он вышел не зря.",
+            "it": "La tua donna dà scacco e attacca il cavallo b5: non è uscita per niente.",
+            "tr": "Vezirin şah çekiyor ve b5'teki ata saldırıyor: boşuna çıkmadı.",
+            "pl": "Twój hetman daje szacha i atakuje skoczka b5: nie wyszedł na darmo.",
+            "id": "Menterimu memberi skak dan menyerang kuda b5: ia tidak keluar sia-sia."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The bishop caught in the net",
+        "fr": "Le fou pris au filet",
+        "es": "El alfil atrapado en la red",
+        "pt": "O bispo preso na rede",
+        "de": "Der Läufer im Netz",
+        "ru": "Слон попался в сеть",
+        "it": "L'alfiere preso nella rete",
+        "tr": "Ağa düşen fil",
+        "pl": "Goniec złapany w sieć",
+        "id": "Gajah yang terjaring"
+      },
+      "intro": {
+        "en": "This is the Ruy Lopez: the white bishop came to b5, and your pawns chased it all the way to b3. A piece with no squares left can be taken by a simple pawn. Attack the queen first, then close the net.",
+        "fr": "C'est l'espagnole : le fou blanc est venu en b5, et tes pions l'ont chassé jusqu'en b3. Une pièce qui n'a plus de case peut être prise par un simple pion. Attaque d'abord la dame, puis ferme le filet.",
+        "es": "Es la española: el alfil blanco fue a b5, y tus peones lo persiguieron hasta b3. Una pieza sin casillas puede caer ante un simple peón. Ataca primero a la dama y luego cierra la red.",
+        "pt": "É a espanhola: o bispo branco foi a b5, e seus peões o perseguiram até b3. Uma peça sem casas pode cair diante de um simples peão. Ataque primeiro a dama, depois feche a rede.",
+        "de": "Das ist Spanisch: Der weiße Läufer kam nach b5, und deine Bauern haben ihn bis b3 gejagt. Eine Figur ohne Felder kann ein einfacher Bauer schlagen. Greif zuerst die Dame an, dann zieh das Netz zu.",
+        "ru": "Это испанская партия: белый слон пришёл на b5, и твои пешки прогнали его до b3. Фигуру, у которой нет полей, может взять простая пешка. Сначала напади на ферзя, потом закрой сеть.",
+        "it": "È la spagnola: l'alfiere bianco è andato in b5, e i tuoi pedoni l'hanno inseguito fino a b3. Un pezzo senza più case può essere preso da un semplice pedone. Attacca prima la donna, poi chiudi la rete.",
+        "tr": "Bu İspanyol Açılışı: beyaz fil b5'e geldi ve piyonların onu b3'e kadar kovaladı. Gidecek karesi kalmayan bir taşı sıradan bir piyon alabilir. Önce vezire saldır, sonra ağı kapat.",
+        "pl": "To partia hiszpańska: biały goniec przyszedł na b5, a twoje piony przegoniły go aż na b3. Bierkę, która nie ma już pól, może zbić zwykły pion. Najpierw zaatakuj hetmana, potem zamknij sieć.",
+        "id": "Ini Ruy Lopez: gajah putih datang ke b5, dan pion-pionmu mengejarnya sampai b3. Bidak yang kehabisan petak bisa dimakan pion biasa. Serang menteri dulu, lalu tutup jaringnya."
+      },
+      "exos": [
+        {
+          "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+          "sol": [
+            "c7c5"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The white queen took on d4. Chase it with a pawn that will also help to trap the bishop.",
+            "fr": "La dame blanche a pris en d4. Chasse-la avec un pion qui servira aussi à enfermer le fou.",
+            "es": "La dama blanca ha capturado en d4. Échala con un peón que servirá también para encerrar al alfil.",
+            "pt": "A dama branca capturou em d4. Expulse-a com um peão que também vai servir para prender o bispo.",
+            "de": "Die weiße Dame hat auf d4 geschlagen. Vertreib sie mit einem Bauern, der auch hilft, den Läufer einzusperren.",
+            "ru": "Белый ферзь взял на d4. Прогони его пешкой, которая потом поможет запереть слона.",
+            "it": "La donna bianca ha preso in d4. Cacciala con un pedone che servirà anche a rinchiudere l'alfiere.",
+            "tr": "Beyaz vezir d4'te aldı. Onu, fili hapsetmeye de yarayacak bir piyonla kov.",
+            "pl": "Biały hetman zbił na d4. Przegoń go pionem, który pomoże też zamknąć gońca.",
+            "id": "Menteri putih makan di d4. Usir dengan pion yang nanti juga berguna untuk mengurung gajah."
+          },
+          "faux": {
+            "*": {
+              "en": "Look for the pawn that attacks the queen, and that can then come to c4.",
+              "fr": "Cherche le pion qui attaque la dame, et qui pourra ensuite venir en c4.",
+              "es": "Busca el peón que ataca a la dama y que después podrá ir a c4.",
+              "pt": "Procure o peão que ataca a dama e que depois poderá ir a c4.",
+              "de": "Such den Bauern, der die Dame angreift und danach nach c4 ziehen kann.",
+              "ru": "Найди пешку, которая нападёт на ферзя и потом сможет пойти на c4.",
+              "it": "Cerca il pedone che attacca la donna e che poi potrà andare in c4.",
+              "tr": "Vezire saldıran ve sonra c4'e gelebilecek piyonu ara.",
+              "pl": "Szukaj piona, który atakuje hetmana i będzie mógł potem wejść na c4.",
+              "id": "Cari pion yang menyerang menteri, dan yang nanti bisa ke c4."
+            }
+          },
+          "apres": {
+            "en": "The queen has to move. Next, your pawn will come to c4 and trap the b3 bishop.",
+            "fr": "La dame doit bouger. Ensuite, ton pion viendra en c4 et enfermera le fou b3.",
+            "es": "La dama tiene que moverse. Después, tu peón irá a c4 y encerrará al alfil b3.",
+            "pt": "A dama precisa se mover. Depois, seu peão irá a c4 e prenderá o bispo b3.",
+            "de": "Die Dame muss ziehen. Danach kommt dein Bauer nach c4 und sperrt den Läufer b3 ein.",
+            "ru": "Ферзь должен уйти. Потом твоя пешка придёт на c4 и запрёт слона b3.",
+            "it": "La donna deve muoversi. Poi il tuo pedone andrà in c4 e rinchiuderà l'alfiere b3.",
+            "tr": "Vezir oynamak zorunda. Sonra piyonun c4'e gelip b3'teki fili hapsedecek.",
+            "pl": "Hetman musi odejść. Potem twój pion wejdzie na c4 i zamknie gońca b3.",
+            "id": "Menteri harus bergerak. Setelah itu, pionmu akan ke c4 dan mengurung gajah b3."
+          }
+        },
+        {
+          "fen": "r1bqkbnr/5ppp/p2p4/1pp5/4P3/1B6/PPP2PPP/RNBQK2R b KQkq - 1 9",
+          "sol": [
+            "c5c4"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The white queen stepped back. Close the net on the b3 bishop.",
+            "fr": "La dame blanche a reculé. Ferme le filet sur le fou b3.",
+            "es": "La dama blanca se ha retirado. Cierra la red sobre el alfil b3.",
+            "pt": "A dama branca recuou. Feche a rede sobre o bispo b3.",
+            "de": "Die weiße Dame ist zurückgewichen. Zieh das Netz um den Läufer b3 zu.",
+            "ru": "Белый ферзь отступил. Закрой сеть вокруг слона b3.",
+            "it": "La donna bianca è arretrata. Chiudi la rete sull'alfiere b3.",
+            "tr": "Beyaz vezir geri çekildi. b3'teki filin üzerine ağı kapat.",
+            "pl": "Biały hetman się cofnął. Zamknij sieć wokół gońca b3.",
+            "id": "Menteri putih mundur. Tutup jaring di sekitar gajah b3."
+          },
+          "faux": {
+            "*": {
+              "en": "Look for the pawn that attacks the b3 bishop and takes its last square away.",
+              "fr": "Cherche le pion qui attaque le fou b3 et lui ferme sa dernière case.",
+              "es": "Busca el peón que ataca al alfil b3 y le quita su última casilla.",
+              "pt": "Procure o peão que ataca o bispo b3 e tira dele a última casa.",
+              "de": "Such den Bauern, der den Läufer b3 angreift und ihm sein letztes Feld nimmt.",
+              "ru": "Найди пешку, которая нападёт на слона b3 и отнимет у него последнее поле.",
+              "it": "Cerca il pedone che attacca l'alfiere b3 e gli toglie l'ultima casa.",
+              "tr": "b3'teki file saldıran ve son karesini elinden alan piyonu ara.",
+              "pl": "Szukaj piona, który atakuje gońca b3 i odbiera mu ostatnie pole.",
+              "id": "Cari pion yang menyerang gajah b3 dan menutup petak terakhirnya."
+            }
+          },
+          "apres": {
+            "en": "The b3 bishop is caught in the net: wherever it goes, one of your pawns takes it.",
+            "fr": "Le fou b3 est pris au filet : où qu'il aille, un de tes pions le prend.",
+            "es": "El alfil b3 está atrapado en la red: vaya adonde vaya, uno de tus peones lo captura.",
+            "pt": "O bispo b3 está preso na rede: aonde quer que vá, um dos seus peões o captura.",
+            "de": "Der Läufer b3 ist im Netz gefangen: Wohin er auch zieht, einer deiner Bauern schlägt ihn.",
+            "ru": "Слон b3 попался в сеть: куда бы он ни пошёл, твоя пешка его возьмёт.",
+            "it": "L'alfiere b3 è preso nella rete: ovunque vada, uno dei tuoi pedoni lo prende.",
+            "tr": "b3'teki fil ağa düştü: nereye giderse gitsin piyonlarından biri onu alır.",
+            "pl": "Goniec b3 wpadł w sieć: dokądkolwiek pójdzie, zbije go jeden z twoich pionów.",
+            "id": "Gajah b3 terjaring: ke mana pun ia pergi, salah satu pionmu memakannya."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Your plan as Black",
+        "fr": "Ton plan avec les Noirs",
+        "es": "Tu plan con negras",
+        "pt": "Seu plano com as pretas",
+        "de": "Dein Plan mit Schwarz",
+        "ru": "Твой план чёрными",
+        "it": "Il tuo piano con il Nero",
+        "tr": "Siyahla planın",
+        "pl": "Twój plan czarnymi",
+        "id": "Rencanamu dengan Hitam"
+      },
+      "intro": {
+        "en": "The opening is ending: you need a plan. The simplest one is to give your pieces some room: a path for the bishop, a file for the rook.",
+        "fr": "L'ouverture se termine : il te faut un plan. Le plus simple est de donner de l'air à tes pièces : une route pour le fou, une colonne pour la tour.",
+        "es": "La apertura se acaba: necesitas un plan. El más sencillo es dar aire a tus piezas: un camino para el alfil, una columna para la torre.",
+        "pt": "A abertura está acabando: você precisa de um plano. O mais simples é dar espaço às suas peças: um caminho para o bispo, uma coluna para a torre.",
+        "de": "Die Eröffnung geht zu Ende: Du brauchst einen Plan. Am einfachsten ist es, deinen Figuren Luft zu geben: einen Weg für den Läufer, eine Linie für den Turm.",
+        "ru": "Дебют заканчивается: нужен план. Самый простой: дать фигурам простор. Слону дорогу, ладье вертикаль.",
+        "it": "L'apertura sta finendo: ti serve un piano. Il più semplice è dare aria ai tuoi pezzi: una strada per l'alfiere, una colonna per la torre.",
+        "tr": "Açılış bitiyor: sana bir plan gerek. En basiti taşlarına yer açmak: file bir yol, kaleye bir sütun.",
+        "pl": "Debiut się kończy: potrzebny ci plan. Najprostszy to dać bierkom oddech: drogę gońcowi, linię wieży.",
+        "id": "Pembukaan hampir selesai: kamu butuh rencana. Yang paling sederhana adalah memberi ruang pada bidakmu: jalan untuk gajah, kolom untuk benteng."
+      },
+      "exos": [
+        {
+          "fen": "r1bq1rk1/pp3ppp/2nbpn2/3p4/1P6/P1P1PN1P/4BPP1/RNBQ1RK1 b - - 0 10",
+          "sol": [
+            "e6e5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b7b5",
+            "c6a5",
+            "c6b4",
+            "c6d4",
+            "d5d4",
+            "d6b4",
+            "d6c5",
+            "d6e5",
+            "d6f4",
+            "d6g3",
+            "d6h2",
+            "d8a5",
+            "d8b6",
+            "d8e8",
+            "f6g4",
+            "f6h5",
+            "g7g5",
+            "g7g6"
+          ],
+          "consigne": {
+            "en": "Your c8 bishop is shut in behind your e6 pawn. Give it some room, and take the centre.",
+            "fr": "Ton fou c8 est enfermé derrière ton pion e6. Donne-lui de l'air, et prends le centre.",
+            "es": "Tu alfil c8 está encerrado detrás de tu peón e6. Dale aire y toma el centro.",
+            "pt": "Seu bispo c8 está fechado atrás do seu peão e6. Dê espaço a ele e ocupe o centro.",
+            "de": "Dein Läufer c8 ist hinter deinem Bauern e6 eingesperrt. Gib ihm Luft und besetze das Zentrum.",
+            "ru": "Твой слон c8 заперт за пешкой e6. Дай ему простор и займи центр.",
+            "it": "Il tuo alfiere c8 è chiuso dietro il pedone e6. Dagli aria e prendi il centro.",
+            "tr": "c8'deki filin e6 piyonunun arkasında hapis. Ona yer aç ve merkezi al.",
+            "pl": "Twój goniec c8 jest zamknięty za pionem e6. Daj mu oddech i zajmij centrum.",
+            "id": "Gajah c8-mu terkurung di belakang pion e6-mu. Beri ia ruang, dan kuasai pusat."
+          },
+          "idee": {
+            "en": "The idea of the lesson: e5, to open the bishop's path.",
+            "fr": "L'idée de la leçon : e5, pour ouvrir la route du fou.",
+            "es": "La idea de la lección: e5, para abrir el camino al alfil.",
+            "pt": "A ideia da lição: e5, para abrir o caminho do bispo.",
+            "de": "Die Idee der Lektion: e5, um dem Läufer den Weg zu öffnen.",
+            "ru": "Идея урока: e5, чтобы открыть дорогу слону.",
+            "it": "L'idea della lezione: e5, per aprire la strada all'alfiere.",
+            "tr": "Dersin fikri: e5, filin yolunu açmak için.",
+            "pl": "Pomysł lekcji: e5, żeby otworzyć drogę gońcowi.",
+            "id": "Ide pelajaran ini: e5, untuk membuka jalan gajah."
+          },
+          "mieux": {
+            "en": "Look for the pawn that opens the diagonal of your c8 bishop.",
+            "fr": "Cherche le pion qui ouvre la diagonale de ton fou c8.",
+            "es": "Busca el peón que abre la diagonal de tu alfil c8.",
+            "pt": "Procure o peão que abre a diagonal do seu bispo c8.",
+            "de": "Such den Bauern, der die Diagonale deines Läufers c8 öffnet.",
+            "ru": "Найди пешку, которая откроет диагональ твоего слона c8.",
+            "it": "Cerca il pedone che apre la diagonale del tuo alfiere c8.",
+            "tr": "c8'deki filinin çaprazını açan piyonu ara.",
+            "pl": "Szukaj piona, który otwiera przekątną twojego gońca c8.",
+            "id": "Cari pion yang membuka diagonal gajah c8-mu."
+          },
+          "apres": {
+            "en": "Your c8 bishop now sees all the way to h3, and you threaten e4, which would chase the f3 knight.",
+            "fr": "Ton fou c8 voit maintenant jusqu'en h3, et tu menaces e4, qui chasserait le cavalier f3.",
+            "es": "Tu alfil c8 ve ahora hasta h3, y amenazas e4, que echaría al caballo f3.",
+            "pt": "Seu bispo c8 agora vê até h3, e você ameaça e4, que expulsaria o cavalo f3.",
+            "de": "Dein Läufer c8 sieht jetzt bis h3, und du drohst e4, was den Springer f3 vertreiben würde.",
+            "ru": "Теперь твой слон c8 видит до самого h3, и ты грозишь e4, что прогонит коня f3.",
+            "it": "Ora il tuo alfiere c8 vede fino a h3, e minacci e4, che caccerebbe il cavallo f3.",
+            "tr": "c8'deki filin artık h3'e kadar görüyor ve f3'teki atı kovacak olan e4'ü tehdit ediyorsun.",
+            "pl": "Twój goniec c8 widzi teraz aż do h3, a ty grozisz e4, co przegoniłoby skoczka f3.",
+            "id": "Gajah c8-mu kini melihat sampai h3, dan kamu mengancam e4, yang akan mengusir kuda f3."
+          }
+        },
+        {
+          "fen": "rnbq1rk1/p1p1bppp/1p2pn2/2Pp4/1P1P4/2N1PN2/P4PPP/R1BQKB1R b KQ b3 0 7",
+          "sol": [
+            "a7a5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b6b5",
+            "b8a6",
+            "b8c6",
+            "c8a6",
+            "d8d6",
+            "d8d7",
+            "d8e8",
+            "e6e5",
+            "e7c5",
+            "e7d6",
+            "f6e4",
+            "f6e8",
+            "f6g4",
+            "f6h5",
+            "g7g5"
+          ],
+          "consigne": {
+            "en": "The white pawns have moved far up. The b4 pawn defends the c5 pawn: attack it, and give your a8 rook some room.",
+            "fr": "Les pions blancs ont avancé loin. Le pion b4 défend le pion c5 : attaque-le, et donne de l'air à ta tour a8.",
+            "es": "Los peones blancos han avanzado mucho. El peón b4 defiende al peón c5: atácalo y da aire a tu torre a8.",
+            "pt": "Os peões brancos avançaram muito. O peão b4 defende o peão c5: ataque-o e dê espaço à sua torre a8.",
+            "de": "Die weißen Bauern sind weit vorgerückt. Der Bauer b4 deckt den Bauern c5: Greif ihn an und gib deinem Turm a8 Luft.",
+            "ru": "Белые пешки ушли далеко вперёд. Пешка b4 защищает пешку c5: напади на неё и дай простор ладье a8.",
+            "it": "I pedoni bianchi sono avanzati molto. Il pedone b4 difende il pedone c5: attaccalo e dai aria alla torre a8.",
+            "tr": "Beyaz piyonlar çok ilerledi. b4 piyonu c5 piyonunu koruyor: ona saldır ve a8'deki kalene yer aç.",
+            "pl": "Białe piony zaszły daleko. Pion b4 broni piona c5: zaatakuj go i daj oddech wieży a8.",
+            "id": "Pion-pion putih sudah maju jauh. Pion b4 melindungi pion c5: serang pion itu, dan beri ruang pada benteng a8-mu."
+          },
+          "idee": {
+            "en": "The idea of the lesson: a5, to attack the pawn that defends the other one, and open the rook's file.",
+            "fr": "L'idée de la leçon : a5, pour attaquer le pion qui défend l'autre, et ouvrir la colonne de la tour.",
+            "es": "La idea de la lección: a5, para atacar al peón que defiende al otro y abrir la columna de la torre.",
+            "pt": "A ideia da lição: a5, para atacar o peão que defende o outro e abrir a coluna da torre.",
+            "de": "Die Idee der Lektion: a5, um den Bauern anzugreifen, der den anderen deckt, und die Turmlinie zu öffnen.",
+            "ru": "Идея урока: a5, чтобы напасть на пешку, которая защищает другую, и открыть вертикаль ладье.",
+            "it": "L'idea della lezione: a5, per attaccare il pedone che difende l'altro e aprire la colonna della torre.",
+            "tr": "Dersin fikri: a5, öbürünü koruyan piyona saldırmak ve kalenin sütununu açmak için.",
+            "pl": "Pomysł lekcji: a5, żeby zaatakować piona, który broni drugiego, i otworzyć linię wieży.",
+            "id": "Ide pelajaran ini: a5, untuk menyerang pion yang melindungi pion lainnya, dan membuka kolom benteng."
+          },
+          "mieux": {
+            "en": "Look for the pawn that attacks b4.",
+            "fr": "Cherche le pion qui attaque b4.",
+            "es": "Busca el peón que ataca b4.",
+            "pt": "Procure o peão que ataca b4.",
+            "de": "Such den Bauern, der b4 angreift.",
+            "ru": "Найди пешку, которая нападёт на b4.",
+            "it": "Cerca il pedone che attacca b4.",
+            "tr": "b4'e saldıran piyonu ara.",
+            "pl": "Szukaj piona, który atakuje b4.",
+            "id": "Cari pion yang menyerang b4."
+          },
+          "apres": {
+            "en": "Your pawn attacks b4. If a3 defends it, you take on b4: the white a-pawn cannot take back without losing the a1 rook.",
+            "fr": "Ton pion attaque b4. Si a3 le défend, tu prends en b4 : leur pion a ne peut pas reprendre sans perdre la tour a1.",
+            "es": "Tu peón ataca b4. Si a3 lo defiende, capturas en b4: su peón de la columna a no puede recapturar sin perder la torre a1.",
+            "pt": "Seu peão ataca b4. Se a3 o defender, você captura em b4: o peão branco da coluna a não pode recapturar sem perder a torre a1.",
+            "de": "Dein Bauer greift b4 an. Deckt a3 ihn, schlägst du auf b4: Der weiße a-Bauer kann nicht zurückschlagen, ohne den Turm a1 zu verlieren.",
+            "ru": "Твоя пешка нападает на b4. Если a3 её защитит, ты возьмёшь на b4: их пешка «a» не сможет взять в ответ, не потеряв ладью a1.",
+            "it": "Il tuo pedone attacca b4. Se a3 lo difende, prendi in b4: il pedone bianco della colonna a non può riprendere senza perdere la torre a1.",
+            "tr": "Piyonun b4'e saldırıyor. a3 onu korursa b4'te alırsın: beyazın a piyonu, a1'deki kaleyi kaybetmeden geri alamaz.",
+            "pl": "Twój pion atakuje b4. Jeśli a3 go broni, bijesz na b4: biały pion z linii a nie może odbić bez straty wieży a1.",
+            "id": "Pionmu menyerang b4. Kalau a3 melindunginya, kamu makan di b4: pion a putih tidak bisa makan balik tanpa kehilangan benteng a1."
+          }
+        }
+      ]
+    }
+  ],
+  "liens": [
+    {
+      "famille": "Italian Game",
+      "titre": {
+        "en": "Italian Game",
+        "fr": "Partie italienne",
+        "es": "Apertura italiana",
+        "pt": "Abertura Italiana",
+        "de": "Italienische Partie",
+        "ru": "Итальянская партия",
+        "it": "Partita italiana",
+        "tr": "İtalyan Oyunu",
+        "pl": "Partia włoska",
+        "id": "Permainan Italia"
+      }
+    },
+    {
+      "famille": "Ruy Lopez",
+      "titre": {
+        "en": "Ruy Lopez",
+        "fr": "Partie espagnole",
+        "es": "Apertura española",
+        "pt": "Abertura Espanhola",
+        "de": "Spanische Partie",
+        "ru": "Испанская партия",
+        "it": "Partita spagnola",
+        "tr": "İspanyol Açılışı",
+        "pl": "Partia hiszpańska",
+        "id": "Ruy Lopez"
+      }
+    },
+    {
+      "famille": "Queen's Gambit Declined",
+      "titre": {
+        "en": "Queen's Gambit Declined",
+        "fr": "Gambit dame refusé",
+        "es": "Gambito de dama rehusado",
+        "pt": "Gambito da Dama Recusado",
+        "de": "Abgelehntes Damengambit",
+        "ru": "Отказанный ферзевый гамбит",
+        "it": "Gambetto di donna rifiutato",
+        "tr": "Reddedilmiş Vezir Gambiti",
+        "pl": "Gambit hetmański odrzucony",
+        "id": "Gambit Menteri Ditolak"
+      }
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: playing Black",
+      "fr": "Le boss : avec les Noirs",
+      "es": "El jefe: con negras",
+      "pt": "O chefão: com as pretas",
+      "de": "Der Boss: mit Schwarz",
+      "ru": "Босс: играем чёрными",
+      "it": "Il boss: con il Nero",
+      "tr": "Boss: Siyahla",
+      "pl": "Boss: czarnymi",
+      "id": "Bos: dengan Hitam"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, with all its pieces, and it starts: you have Black. Against e4, answer e5; against d4, answer d5. No clock, and you can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, avec toutes ses pièces, et il commence : tu as les Noirs. Contre e4, réponds e5 ; contre d4, réponds d5. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 3, con todas sus piezas, y empieza él: llevas las negras. Contra e4, responde e5; contra d4, responde d5. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 3, com todas as suas peças, e ele começa: você joga com as pretas. Contra e4, responda e5; contra d4, responda d5. Sem relógio, e você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 3, mit allen Figuren, und er beginnt: Du hast Schwarz. Antworte auf e4 mit e5, auf d4 mit d5. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 3, со всеми фигурами, и начинает он: у тебя чёрные. На e4 отвечай e5, на d4 отвечай d5. Без часов, и ход можно взять назад.",
+      "it": "Il computer gioca al livello 3, con tutti i suoi pezzi, e comincia lui: tu hai il Nero. Contro e4 rispondi e5; contro d4 rispondi d5. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "Bilgisayar bütün taşlarıyla 3. seviyede oynuyor ve o başlıyor: Siyah sende. e4'e karşı e5, d4'e karşı d5 oyna. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 3, ze wszystkimi bierkami, i to on zaczyna: grasz czarnymi. Na e4 odpowiadaj e5, na d4 odpowiadaj d5. Bez zegara, a ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 3, dengan semua bidaknya, dan ia yang mulai: kamu memegang Hitam. Melawan e4, jawab e5; melawan d4, jawab d5. Tanpa jam, dan kamu boleh membatalkan langkah."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to answer as Black.",
+      "fr": "Boss battu. Tu sais répondre avec les Noirs.",
+      "es": "Jefe derrotado. Sabes responder con negras.",
+      "pt": "Chefão derrotado. Você sabe responder com as pretas.",
+      "de": "Boss besiegt. Du weißt, wie man mit Schwarz antwortet.",
+      "ru": "Босс побеждён. Ты умеешь отвечать чёрными.",
+      "it": "Boss battuto. Sai rispondere con il Nero.",
+      "tr": "Boss yenildi. Siyahla karşılık vermeyi biliyorsun.",
+      "pl": "Boss pokonany. Umiesz odpowiadać czarnymi.",
+      "id": "Bos dikalahkan. Kamu tahu cara menjawab dengan Hitam."
+    }
+  }
+}

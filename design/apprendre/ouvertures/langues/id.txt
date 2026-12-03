@@ -1,0 +1,116 @@
+Pembukaan
+Tahu apa yang dimainkan di awal, dengan Putih lalu dengan Hitam, dan memahami setiap langkah.
+Membuka dengan Putih
+Permainan Italia, awal untuk semua permainanmu: ide setiap langkah, kesalahan yang bisa dihukum, dan kelanjutannya.
+Langkah pion kecil menyiapkan yang besar
+Di bab 7, kamu mengeluarkan kuda ke f3 dan gajah ke c4: itulah Permainan Italia. Rencananya: langkah pion kecil ke c3, lalu pion menteri ke d4. Kalau Hitam makan di d4, kamu makan balik dengan c3 dan punya dua pion di pusat.
+Hitam membuang satu langkah dengan h6. Siapkan d4 dengan langkah pion kecil.
+Ide pelajaran ini: c3 dulu, agar bisa makan balik di d4 dengan pion.
+Cari langkah pion kecil yang menjaga petak d4.
+Pion c3-mu menjaga petak d4. Kalau gajah hitam tetap di c5, pionmu akan menyerangnya saat tiba di d4.
+Pion c3-mu siap. Majukan pion menteri dan serang gajah hitam.
+Ide pelajaran ini: d4, untuk menguasai pusat dan menyerang gajah.
+Cari pion yang menguasai pusat dan menyerang gajah c5.
+Dua pionmu berdampingan di pusat, dan pion d4-mu menyerang gajah.
+Pusat milikmu, dan gajah hitam sudah mundur. Majukan pion dan usir kuda f6.
+Ide pelajaran ini: e5, untuk mengusir kuda f6.
+Cari pion tengah yang menyerang kuda f6.
+Pionmu menyerang kuda f6, dan pusatmu terus maju.
+Prancis dan Sisilia
+Kalau Hitam tidak menjawab e5, pegang ide yang sama: pion di e4, lalu pion di d4, dan bidak yang melindunginya. Dua jawaban yang sering muncul: Prancis, dengan pion di e6, dan Sisilia, dengan pion di c5.
+Ini Pertahanan Prancis. Pion c5 menyerang pion d4-mu. Lindungi dengan pion lain.
+Ide pelajaran ini: c3, agar bisa makan balik di d4 dengan pion.
+Cari pion yang melindungi d4.
+Kalau Hitam makan di d4, kamu akan makan balik dengan pion c3: pusatmu bertahan.
+Ini Pertahanan Sisilia. Pion e5 menyerang kudamu, tetapi tidak lagi menjaga d6. Incar d6, dari petak yang tidak akan diserang gajah c8 kalau pion d7 maju.
+Ide pelajaran ini: kuda ke b5, untuk mengincar lubang di d6.
+Dari dua petak, kuda bisa mengincar d6. Pilih yang tidak ada di jalan gajah c8.
+Kudamu mengincar d6, yang tidak lagi dijaga pion hitam mana pun.
+Ke mana menteri hitam lari?
+Dalam Pertahanan Skandinavia, Hitam mengeluarkan menteri, dan kuda c3-mu menyerangnya: kamu sudah melihatnya di bab 7. Sekarang lihat ke mana ia lari. Jawabanmu tergantung petaknya.
+Menteri hitam memberimu skak. Tangkis dengan mengeluarkan bidak, dan simpan f3 untuk kudamu yang lain.
+Ide pelajaran ini: menangkis skak dengan gajah, dan menyimpan f3 untuk kuda.
+Cari bidak yang menangkis skak tanpa menghalangi jalan kuda g1 maupun gajah.
+Gajahmu menangkis skak. Setelah itu, kudamu akan ke f3, dan kamu bisa rokade.
+Menteri hitam sediagonal dengan rajanya. Manfaatkan.
+Menteri hitam ada di c6, rajanya di e8: temukan bidak yang mem-pin-nya.
+Menteri itu terkena pin di depan rajanya: kamu dapat menteri dengan menukar gajah.
+Hitam meniru langkahmu
+Dalam Pertahanan Rusia, kudamu makan di e5, dan Hitam menirumu: kudanya makan di e4. Giliranmu: menterimu ke e2 dan menyerang kuda itu. Di belakangnya, di kolom yang sama, ada raja hitam.
+Hitam melindungi kudanya dengan pion d5. Serang sekali lagi, dengan pion.
+Ide pelajaran ini: d3, untuk menyerang kuda yang berdiri di depan raja hitam.
+Cari pion yang menyerang kuda e4.
+Pion dan menterimu menyerang kuda e4. Kalau ia pergi, kuda e5-mu bergerak dan membuka skak dari menterimu.
+Kuda hitam kabur. Buka skak dari menterimu: pilih petak tempat kudamu menyerang menteri hitam, dan tak ada yang bisa memakannya.
+Raja hitam akan memakan kudamu. Cari petak lain tempat ia menyerang menteri hitam.
+Kuda e5-mu menutupi menterimu: temukan petak tempat ia menyerang menteri hitam.
+Hitam harus menangkis skak, dan kudamu memakan menterinya.
+Lalu setelah rokade?
+Rajamu aman dan bidakmu sudah keluar. Sebelum setiap langkah, ajukan dua pertanyaan. Kolom mana yang terbuka untuk bentengku? Apa yang ingin dimainkan lawan?
+Kuda hitam makan di e4, dan raja hitam belum rokade. Taruh bentengmu di kolom yang tepat.
+Ide pelajaran ini: benteng ke e1, di kolom terbuka, menghadap raja hitam.
+Cari kolom tempat kuda dan raja hitam berdiri depan belakang.
+Bentengmu menyerang kuda e4, yang terkena pin di depan rajanya.
+Hitam ingin menaruh gajah di g4, untuk mem-pin kuda f3-mu ke menterimu. Cegah itu.
+Ide pelajaran ini: h3, untuk menjaga petak g4.
+Cari langkah pion kecil yang menjaga petak g4.
+Kalau gajah datang ke g4, pion h3-mu memakannya.
+Bos: Permainan Italia
+Komputer bermain di tingkat 3, dengan semua bidaknya. Kamu mulai dari Permainan Italia: kuasai pusat, lakukan rokade, dan awasi kesalahan. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara membuka dengan Putih.
+Menjawab dengan Hitam
+Melawan e4 maupun d4: apa jawabannya, cara memecah pusat Putih, dan apa yang dilakukan setelahnya.
+Kuda putih melompat ke g5
+Di bab ini, kamu memegang Hitam. Melawan e4, jawab e5, lalu keluarkan kudamu ke c6. Gajah putih sering ke c4, dan kuda putih kadang melompat ke g5: keduanya mengincar f7. Lindungi f7, atau halangi jalan gajah.
+Kuda dan gajah putih mengincar pion f7-mu. Beri ia satu pelindung lagi, dan amankan rajamu.
+Ide pelajaran ini: rokade, untuk melindungi f7 dengan benteng.
+Cari langkah yang mengamankan rajamu dan melindungi f7 sekali lagi.
+Pion f7-mu dilindungi raja dan bentengmu.
+Kali ini gajahmu masih di f8: kamu tidak bisa rokade. Halangi diagonal gajah putih.
+Ide pelajaran ini: d5, untuk menutup diagonal gajah.
+Putih akan makan di f7. Cari pion yang menghalangi jalan gajahnya.
+Pionmu menutup diagonal gajah ke f7, dan menyerang gajah itu.
+Pion putih makan di d5 dan menyerang kuda c6-mu. Amankan kuda itu sambil menyerang gajah.
+Ide pelajaran ini: kuda ke a5, aman, untuk menyerang gajah.
+Kalau kuda f6-mu makan di d5, kuda putih akan melompat ke f7. Lebih baik cari petak tempat kuda c6-mu menyerang gajah c4.
+Kudamu menyerang gajah c4: kamu untung satu langkah. Setelah itu, pionmu di h6 akan mengusir kuda g5.
+Memecah pusat Putih
+Putih ingin dua pion di pusat, seperti kamu di bab 20. Jangan biarkan mereka mapan. Pukul pusat dengan pionmu di d5, atau raih satu langkah dengan skak.
+Pion e5 menyerang kudamu. Jangan mundur: serang satu bidak putih dengan pion.
+Ide pelajaran ini: d5, untuk menjawab serangan dengan serangan.
+Cari pion yang menyerang gajah c4.
+Pionmu menyerang gajah c4. Kalau Putih memakan kudamu, kamu memakan gajahnya.
+Putih menguasai pusat, dan pion d4-nya menyerang gajahmu. Amankan sambil meraih satu langkah.
+Ide pelajaran ini: skak, untuk meraih satu langkah.
+Cari petak tempat gajahmu memberi skak.
+Skak: Putih harus menangkisnya, dan tak punya waktu memajukan pion.
+Melawan d4, jaga tempatmu
+Melawan d4, jawab d5, lalu keluarkan kudamu ke f6. Kalau Putih bermain tenang, ambil tempatmu di pusat. Kalau menyerang terlalu cepat, salah satu bidaknya sering tak terlindungi: cari bidak itu.
+Putih bermain tenang. Kuda c6-mu siap: ambil tempatmu di pusat.
+Ide pelajaran ini: e5, untuk mengambil tempatmu di pusat.
+Cari pion yang maju dua petak dan menyerang d4.
+Pionmu mengancam maju ke e4 dan mengusir gajah d3.
+Putih menyerang terlalu cepat: kudanya ingin melompat ke c7. Temukan skak yang juga menyerang kuda itu.
+Kuda b5 tidak dilindungi siapa pun: cari skak yang menyerangnya.
+Menterimu memberi skak dan menyerang kuda b5: ia tidak keluar sia-sia.
+Gajah yang terjaring
+Ini Ruy Lopez: gajah putih datang ke b5, dan pion-pionmu mengejarnya sampai b3. Bidak yang kehabisan petak bisa dimakan pion biasa. Serang menteri dulu, lalu tutup jaringnya.
+Menteri putih makan di d4. Usir dengan pion yang nanti juga berguna untuk mengurung gajah.
+Cari pion yang menyerang menteri, dan yang nanti bisa ke c4.
+Menteri harus bergerak. Setelah itu, pionmu akan ke c4 dan mengurung gajah b3.
+Menteri putih mundur. Tutup jaring di sekitar gajah b3.
+Cari pion yang menyerang gajah b3 dan menutup petak terakhirnya.
+Gajah b3 terjaring: ke mana pun ia pergi, salah satu pionmu memakannya.
+Rencanamu dengan Hitam
+Pembukaan hampir selesai: kamu butuh rencana. Yang paling sederhana adalah memberi ruang pada bidakmu: jalan untuk gajah, kolom untuk benteng.
+Gajah c8-mu terkurung di belakang pion e6-mu. Beri ia ruang, dan kuasai pusat.
+Ide pelajaran ini: e5, untuk membuka jalan gajah.
+Cari pion yang membuka diagonal gajah c8-mu.
+Gajah c8-mu kini melihat sampai h3, dan kamu mengancam e4, yang akan mengusir kuda f3.
+Pion-pion putih sudah maju jauh. Pion b4 melindungi pion c5: serang pion itu, dan beri ruang pada benteng a8-mu.
+Ide pelajaran ini: a5, untuk menyerang pion yang melindungi pion lainnya, dan membuka kolom benteng.
+Cari pion yang menyerang b4.
+Pionmu menyerang b4. Kalau a3 melindunginya, kamu makan di b4: pion a putih tidak bisa makan balik tanpa kehilangan benteng a1.
+Bos: dengan Hitam
+Komputer bermain di tingkat 3, dengan semua bidaknya, dan ia yang mulai: kamu memegang Hitam. Melawan e4, jawab e5; melawan d4, jawab d5. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara menjawab dengan Hitam.

@@ -86,7 +86,7 @@ const chapitres = [
             mieux: "Cherche le petit coup de pion qui garde la case g4." }
         ] }
     ],
-    liens: ["partie-italienne", "defense-francaise", "defense-sicilienne", "defense-scandinave", "defense-russe"],
+    liens: ["Italian Game", "Sicilian Defense", "French Defense"],
     boss: { ligne: "e4 e5 Nf3 Nc6 Bc4 Bc5", niveau: 3, titre: "Le boss : une partie italienne",
       intro: "L'ordinateur joue au niveau 3, avec toutes ses pièces. Tu pars de l'italienne : prends le centre, roque, et guette les fautes. Pas de pendule, et tu peux reprendre un coup.",
       gagne: "Boss battu. Tu sais ouvrir avec les Blancs." }
@@ -168,7 +168,7 @@ const chapitres = [
             mieux: "Cherche le pion qui attaque b4." }
         ] }
     ],
-    liens: ["partie-italienne", "partie-espagnole", "partie-du-pion-dame", "gambit-dame-refuse"],
+    liens: ["Italian Game", "Ruy Lopez", "Queen's Gambit Declined"],
     boss: { ligne: "", noir: true, niveau: 3, titre: "Le boss : avec les Noirs",
       intro: "L'ordinateur joue au niveau 3, avec toutes ses pièces, et il commence : tu as les Noirs. Contre e4, réponds e5 ; contre d4, réponds d5. Pas de pendule, et tu peux reprendre un coup.",
       gagne: "Boss battu. Tu sais répondre avec les Noirs." }

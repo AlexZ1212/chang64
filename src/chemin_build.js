@@ -113,6 +113,8 @@ function controlerExo(ex, ou) {
 function controler(D) {
   for (const c of D.chapitres) {
     if (c.integre) continue;
+    for (const et of c.etapes || []) for (const ex of et.exos || []) if ((new Game(ex.fen).turn === 1) !== (!!c.noir !== !!ex.avant)) throw new Error("Chemin, chapitre " + c.id + " : un exercice n'est pas au trait du joueur (champ noir)");
+    for (const l of c.liens || []) if (!l.famille || !l.titre) throw new Error("Chemin, chapitre " + c.id + " : un lien a sa famille d'ouvertures et son titre");
     if (!Array.isArray(c.etapes) || !c.etapes.length) throw new Error("Chemin, chapitre " + c.id + " : aucune lecon");
     c.etapes.forEach((et, i) => {
       if (!Array.isArray(et.exos) || !et.exos.length) throw new Error("Chemin, chapitre " + c.id + ", lecon " + (i + 1) + " : aucun exercice");
@@ -148,10 +150,11 @@ function plan() {
   /* s : la section du chapitre (son rang, a partir de 0) ; h : le chapitre
      est au-dela de ce que couvre le test de placement (2026-12-01) : le test
      ne peut pas le faire sauter, et qui a tout trouve y entre.
-     d : le boss est une finale, ou la nulle compte comme une defaite (2026-12-02). */
+     d : le boss est une finale, ou la nulle compte comme une defaite (2026-12-02).
+     k : le joueur a les Noirs, lecons et boss (2026-12-03). */
   const sec = sectionDe(D), couvert = Math.max(-1, ...D.placement.positions.map(p => D.chapitres.findIndex(c => c.id === p.chapitre)));
   return JSON.stringify(D.chapitres.map((c, i) => Object.assign(c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 },
-    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {})));
+    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {}, c.noir ? { k: 1 } : {})));
 }
 /* Le rang de la section de chaque chapitre. */
 function sectionDe(D) {
@@ -197,9 +200,10 @@ function ecrire(OUT, ponct) {
         if (c.integre) return o;
         if (c.theme) o.theme = c.theme;
         if (c.finale) o.finale = c.finale;
+        if (c.liens) o.liens = c.liens.map(l => ({ famille: l.famille, titre: tx(l.titre) }));
         o.etapes = c.etapes.map(et => ({ titre: tx(et.titre), intro: tx(et.intro), exos: et.exos.map(exo) }));
         if (c.boss) o.etapes.push({ titre: tx(c.boss.titre), intro: tx(c.boss.intro), fen: c.boss.fen,
-          boss: { fen: c.boss.fen, niveau: c.boss.niveau || 1, gagne: tx(c.boss.gagne) }, exos: [] });
+          boss: Object.assign({ fen: c.boss.fen, niveau: c.boss.niveau || 1, gagne: tx(c.boss.gagne) }, c.noir ? { noir: 1 } : {}), exos: [] });
         return o;
       }),
       aVenir: tx(D.plan.aVenir) || "",

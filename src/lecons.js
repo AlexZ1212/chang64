@@ -370,6 +370,12 @@
       if (id === "regles" && dirs.learn) v = '<p class="lecons-lien"><a href="/' + ech(dirs.learn) + '/">' + ech(t("All the rule sheets →")) + "</a></p>";
       else if (id === "ouverture") v = voletHtml("opening-principles") + (dirs.traps ? '<p class="lecons-lien"><a href="/' + ech(dirs.traps) + '/">' + ech(t("Opening traps")) + " →</a></p>" : "");
       else if (id === "finales") v = lienHtml(t("Endgames"), 'data-finales="1"');
+      /* Les pages des ouvertures du chapitre (champ liens, 2026-12-03, trois au plus). */
+      const c = typeof cheminCh === "function" ? cheminCh(id) : null;
+      if (c && c.liens && typeof openingHref === "function") for (const l of c.liens) {
+        const u = openingHref(l.famille);
+        if (u) v += '<p class="lecons-lien"><a href="' + ech(u) + '">' + ech(l.titre) + " →</a></p>";
+      }
       poser(h, v ? '<p class="tiroir-section lecons-titre">' + ech(t("To go further")) + "</p>" + v : "");
     });
   }

@@ -18,19 +18,21 @@
     "planifier",
     "mattour",
     "roipions",
-    "contrepion"
+    "contrepion",
+    "blancs",
+    "noirs"
   ],
   "aVenir": {
-    "en": "Coming next: openings.",
-    "fr": "À venir : les ouvertures.",
-    "es": "Próximamente: las aperturas.",
-    "pt": "Em breve: as aberturas.",
-    "de": "Demnächst: Eröffnungen.",
-    "ru": "Скоро: дебюты.",
-    "it": "In arrivo: le aperture.",
-    "tr": "Yakında: açılışlar.",
-    "pl": "Wkrótce: debiuty.",
-    "id": "Segera hadir: pembukaan."
+    "en": "Coming next: defending and saving.",
+    "fr": "À venir : défendre et sauver.",
+    "es": "Próximamente: defender y salvar.",
+    "pt": "Em breve: defender e salvar.",
+    "de": "Demnächst: verteidigen und retten.",
+    "ru": "Скоро: защита и спасение.",
+    "it": "In arrivo: difendere e salvare.",
+    "tr": "Yakında: savunma ve kurtarma.",
+    "pl": "Wkrótce: obrona i ratunek.",
+    "id": "Segera hadir: bertahan dan menyelamatkan."
   },
   "sections": [
     {
@@ -143,6 +145,34 @@
         "tr": "Az taş kaldığında: kaleyle mat etmek, bir piyonu vezire götürmek, rakibinkini durdurmak.",
         "pl": "Gdy zostaje mało bierek: dać mata wieżą, doprowadzić piona do hetmana, zatrzymać piona przeciwnika.",
         "id": "Saat bidak tinggal sedikit: skakmat dengan satu benteng, membawa pion jadi menteri, menghentikan pion lawan."
+      }
+    },
+    {
+      "id": "ouvertures",
+      "de": "blancs",
+      "titre": {
+        "en": "Openings",
+        "fr": "Ouvertures",
+        "es": "Aperturas",
+        "pt": "Aberturas",
+        "de": "Eröffnungen",
+        "ru": "Дебюты",
+        "it": "Aperture",
+        "tr": "Açılışlar",
+        "pl": "Debiuty",
+        "id": "Pembukaan"
+      },
+      "desc": {
+        "en": "Know what to play at the start, with White then with Black, and understand every move.",
+        "fr": "Savoir quoi jouer au début, avec les Blancs puis avec les Noirs, et comprendre chaque coup.",
+        "es": "Saber qué jugar al principio, con blancas y luego con negras, y entender cada jugada.",
+        "pt": "Saber o que jogar no começo, com as brancas e depois com as pretas, e entender cada lance.",
+        "de": "Wissen, was man am Anfang spielt, mit Weiß und dann mit Schwarz, und jeden Zug verstehen.",
+        "ru": "Знать, что играть в начале, сначала белыми, потом чёрными, и понимать каждый ход.",
+        "it": "Sapere cosa giocare all'inizio, con il Bianco e poi con il Nero, e capire ogni mossa.",
+        "tr": "Başta ne oynayacağını bilmek, önce Beyazla sonra Siyahla, ve her hamleyi anlamak.",
+        "pl": "Wiedzieć, co grać na początku, najpierw białymi, potem czarnymi, i rozumieć każdy ruch.",
+        "id": "Tahu apa yang dimainkan di awal, dengan Putih lalu dengan Hitam, dan memahami setiap langkah."
       }
     }
   ]

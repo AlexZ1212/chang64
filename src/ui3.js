@@ -2222,7 +2222,10 @@ function debutCharger(){
   const et=E[lecon.e],ex=et.exos[lecon.x];
   lecon.gen++;lecon.ok=false;lecon.occupe=false;lecon.deux=false;lecon.suite=-1;
   game=ex?new Game(ex.fen):et.fen?new Game(et.fen):new Game();
-  flipped=false;selected=-1;lastMove=null;marks=debutMarques(ex);
+  /* Le camp de celui qui joue est en bas : les Noirs au chapitre « Repondre avec
+     les Noirs » (2026-12-03). Avec un coup prealable, c'est l'autre camp. */
+  flipped=ex?(game.turn===B)!==!!ex.avant:!!(et.boss&&et.boss.noir);
+  selected=-1;lastMove=null;marks=debutMarques(ex);
   legalCache=ex?game.moves():[];
   const n=lecon.e+1,total=E.length;
   $("debutEtape").textContent=ex

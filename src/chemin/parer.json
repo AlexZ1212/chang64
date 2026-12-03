@@ -1,0 +1,712 @@
+{
+  "id": "parer",
+  "titre": {
+    "en": "Answering a threat",
+    "fr": "Répondre à une menace"
+  },
+  "desc": {
+    "en": "See what your opponent threatens, stop it, and use the chance to attack back.",
+    "fr": "Voir ce que l'adversaire menace, le parer, et en profiter pour attaquer à ton tour."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Stop a mate",
+        "fr": "Parer un mat"
+      },
+      "intro": {
+        "en": "Your opponent threatens mate next move. See which pieces aim at the same square, near your king. Then close the line of one of them, or get that square guarded.",
+        "fr": "L'adversaire menace mat au prochain coup. Regarde quelles pièces visent la même case, près de ton roi. Puis ferme la ligne de l'une d'elles, ou fais garder cette case."
+      },
+      "exos": [
+        {
+          "fen": "2b3k1/5ppp/p7/1p6/3N2q1/4P3/PP3PPP/R4RK1 b - - 0 1",
+          "avant": "c8b7",
+          "sol": [
+            "f2f3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a1e1",
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "d4b3",
+            "d4b5",
+            "d4c2",
+            "d4c6",
+            "d4e2",
+            "d4e6",
+            "d4f3",
+            "d4f5",
+            "f1b1",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f2f4",
+            "g1h1",
+            "g2g3",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The black bishop comes to b7. With the queen, it threatens mate on g2. Close its diagonal with a pawn, attacking the queen.",
+            "fr": "Le fou noir vient en b7. Avec la dame, il menace mat en g2. Ferme sa diagonale avec un pion, en attaquant la dame."
+          },
+          "faux": {
+            "d4f3": {
+              "en": "The bishop takes your knight, and the mate threat is still there.",
+              "fr": "Le fou prend ton cavalier, et la menace de mat est toujours là."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: f3, to close the bishop's diagonal.",
+            "fr": "L'idée de la leçon : f3, pour fermer la diagonale du fou."
+          },
+          "mieux": {
+            "en": "Look for the pawn that closes the diagonal and attacks the queen on g4.",
+            "fr": "Cherche le pion qui ferme la diagonale et attaque la dame g4."
+          },
+          "apres": {
+            "en": "Your pawn closes the bishop's diagonal, and it attacks the black queen.",
+            "fr": "Ton pion ferme la diagonale du fou, et il attaque la dame noire."
+          }
+        },
+        {
+          "fen": "6r1/2pbkp1p/4pq2/3pN3/3P4/1P1QP3/2P2PPP/rN3RK1 b - - 1 16",
+          "avant": "f6g7",
+          "sol": [
+            "g2g3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b1a3",
+            "b1c3",
+            "b1d2",
+            "b3b4",
+            "c2c3",
+            "c2c4",
+            "d3a6",
+            "d3b5",
+            "d3c3",
+            "d3c4",
+            "d3d1",
+            "d3d2",
+            "d3e2",
+            "d3e4",
+            "d3f5",
+            "d3g6",
+            "d3h7",
+            "e3e4",
+            "e5c4",
+            "e5c6",
+            "e5d7",
+            "e5f3",
+            "e5f7",
+            "e5g4",
+            "e5g6",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f2f3",
+            "f2f4",
+            "g1h1",
+            "g2g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The black queen gets in front of its rook: it threatens mate on g2. Close the g-file with a well-defended pawn.",
+            "fr": "La dame noire se met devant sa tour : elle menace mat en g2. Ferme la colonne g avec un pion bien défendu."
+          },
+          "idee": {
+            "en": "The idea of the lesson: g3, to close the g-file.",
+            "fr": "L'idée de la leçon : g3, pour fermer la colonne g."
+          },
+          "mieux": {
+            "en": "Look for the square where two other pawns defend your pawn.",
+            "fr": "Cherche la case où ton pion est défendu par deux autres pions."
+          },
+          "apres": {
+            "en": "The g-file is closed, and the pawns on f2 and h2 defend your pawn on g3.",
+            "fr": "La colonne g est fermée, et les pions f2 et h2 défendent ton pion g3."
+          }
+        },
+        {
+          "fen": "r4r1k/p1P3bp/2R4p/3N4/6q1/1Q3pP1/1P3P1P/3R2K1 b - - 2 25",
+          "avant": "g4h3",
+          "sol": [
+            "d5e3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b3a2",
+            "b3a3",
+            "b3a4",
+            "b3b4",
+            "b3b5",
+            "b3b6",
+            "b3b7",
+            "b3b8",
+            "b3c2",
+            "b3c3",
+            "b3c4",
+            "b3d3",
+            "b3e3",
+            "b3f3",
+            "c6a6",
+            "c6b6",
+            "c6c1",
+            "c6c2",
+            "c6c3",
+            "c6c4",
+            "c6c5",
+            "c6d6",
+            "c6e6",
+            "c6f6",
+            "c6g6",
+            "c6h6",
+            "c7c8b",
+            "c7c8n",
+            "c7c8q",
+            "c7c8r",
+            "d1a1",
+            "d1b1",
+            "d1c1",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1e1",
+            "d1f1",
+            "d5b4",
+            "d5b6",
+            "d5c3",
+            "d5e7",
+            "d5f6",
+            "g1h1",
+            "g3g4"
+          ],
+          "consigne": {
+            "en": "The pawn on f3 and the black queen threaten mate on g2. Guard g2 with your knight, on a square where nothing can take it.",
+            "fr": "Le pion f3 et la dame noire menacent mat en g2. Fais garder g2 par ton cavalier, sur une case où rien ne peut le prendre."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the knight to e3, to guard g2.",
+            "fr": "L'idée de la leçon : le cavalier en e3, pour garder g2."
+          },
+          "mieux": {
+            "en": "Two squares guard g2. Choose the one the rook on f8 doesn't aim at.",
+            "fr": "Deux cases gardent g2. Choisis celle que la tour f8 ne vise pas."
+          },
+          "apres": {
+            "en": "Your knight guards g2, and no black piece can take it.",
+            "fr": "Ton cavalier garde g2, et aucune pièce noire ne peut le prendre."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Two pieces attacked",
+        "fr": "Deux pièces attaquées"
+      },
+      "intro": {
+        "en": "Your opponent attacks two of your pieces at once, and you can't move both away. Play a move that threatens something bigger: your opponent has to answer it, and you keep both pieces.",
+        "fr": "L'adversaire attaque deux de tes pièces à la fois, et tu ne peux pas les retirer toutes les deux. Joue un coup qui menace plus gros : il devra y répondre, et tu garderas tes deux pièces."
+      },
+      "exos": [
+        {
+          "fen": "r2q1rk1/ppp2pp1/3b4/1B1N3p/P2PQ3/7P/1P3PP1/2B2RK1 b - - 0 1",
+          "avant": "c7c6",
+          "sol": [
+            "b5d3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a4a5",
+            "b2b3",
+            "b2b4",
+            "b5a6",
+            "b5c6",
+            "b5e2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6",
+            "d5b4",
+            "d5b6",
+            "d5c3",
+            "d5c7",
+            "d5e3",
+            "d5e7",
+            "d5f4",
+            "d5f6",
+            "e4b1",
+            "e4c2",
+            "e4d3",
+            "e4e1",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4e7",
+            "e4e8",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g4",
+            "e4g6",
+            "e4h4",
+            "e4h7",
+            "f1d1",
+            "f1e1",
+            "f2f3",
+            "f2f4",
+            "g1h1",
+            "g2g3",
+            "g2g4",
+            "h3h4"
+          ],
+          "consigne": {
+            "en": "The pawn on c6 attacks your bishop and your knight. Move the bishop to the square where it threatens mate with your queen.",
+            "fr": "Le pion c6 attaque ton fou et ton cavalier. Retire le fou sur la case d'où il menace mat avec ta dame."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the bishop to d3, to threaten mate on h7.",
+            "fr": "L'idée de la leçon : le fou en d3, pour menacer mat en h7."
+          },
+          "mieux": {
+            "en": "Look for the square where your bishop aims at h7, behind your queen.",
+            "fr": "Cherche la case d'où ton fou vise h7, derrière ta dame."
+          },
+          "apres": {
+            "en": "Your queen and your bishop threaten mate on h7. If the pawn takes your knight, it's mate.",
+            "fr": "Ta dame et ton fou menacent mat en h7. Si le pion prend ton cavalier, c'est mat."
+          }
+        },
+        {
+          "fen": "5k2/p2q1pbp/3n2p1/2R5/3P4/2P1PNP1/3R1PBP/6K1 b - - 0 23",
+          "avant": "d6e4",
+          "sol": [
+            "f3e5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "c3c4",
+            "c5b5",
+            "c5c4",
+            "c5c6",
+            "c5c7",
+            "c5c8",
+            "c5d5",
+            "c5e5",
+            "c5f5",
+            "c5g5",
+            "c5h5",
+            "d2a2",
+            "d2b2",
+            "d2c2",
+            "d2d1",
+            "d2d3",
+            "d2e2",
+            "d4d5",
+            "f3e1",
+            "f3g5",
+            "f3h4",
+            "g1f1",
+            "g1h1",
+            "g2f1",
+            "g2h1",
+            "g2h3",
+            "g3g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The black knight attacks both your rooks. With your knight, attack the black queen and uncover your bishop.",
+            "fr": "Le cavalier noir attaque tes deux tours. Avec ton cavalier, attaque la dame noire et découvre ton fou."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the knight to e5, to attack the queen and uncover the bishop.",
+            "fr": "L'idée de la leçon : le cavalier en e5, pour attaquer la dame et découvrir le fou."
+          },
+          "mieux": {
+            "en": "Your knight hides your bishop on g2. Look for the square where it attacks the queen on d7.",
+            "fr": "Ton cavalier cache ton fou g2. Cherche la case d'où il attaque la dame d7."
+          },
+          "apres": {
+            "en": "Your knight attacks the queen, and your bishop attacks the knight on e4. Black has no time to take a rook without losing more.",
+            "fr": "Ton cavalier attaque la dame, et ton fou attaque le cavalier e4. Les Noirs n'ont pas le temps de prendre une tour sans perdre plus."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Counterattack",
+        "fr": "Contre-attaquer"
+      },
+      "intro": {
+        "en": "One of your pieces is attacked? Before moving it away, see if you can attack an equally strong piece, or threaten mate. Sometimes that's the best defense.",
+        "fr": "Une de tes pièces est attaquée ? Avant de la retirer, regarde si tu peux attaquer une pièce aussi forte, ou menacer mat. C'est parfois la meilleure défense."
+      },
+      "exos": [
+        {
+          "fen": "6k1/4N1p1/4bp2/p7/Pp1P3P/1P6/6P1/6K1 b - - 0 1",
+          "avant": "g8f7",
+          "sol": [
+            "d4d5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "e7c8",
+            "e7d5",
+            "e7f5",
+            "e7g6",
+            "e7g8",
+            "g1f1",
+            "g1f2",
+            "g1h1",
+            "g1h2",
+            "g2g3",
+            "g2g4",
+            "h4h5"
+          ],
+          "consigne": {
+            "en": "The black king attacks your knight. Leave it where it is: attack the black bishop with a pawn.",
+            "fr": "Le roi noir attaque ton cavalier. Laisse-le où il est : attaque le fou noir avec un pion."
+          },
+          "idee": {
+            "en": "The idea of the lesson: d5, to attack the bishop.",
+            "fr": "L'idée de la leçon : d5, pour attaquer le fou."
+          },
+          "mieux": {
+            "en": "Look for the pawn that attacks the bishop on e6.",
+            "fr": "Cherche le pion qui attaque le fou e6."
+          },
+          "apres": {
+            "en": "The king took your knight, your pawn took the bishop: three points each.",
+            "fr": "Le roi a pris ton cavalier, ton pion a pris le fou : trois points partout."
+          },
+          "suite": [
+            "f7e7",
+            "d5e6"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "6k1/5ppp/2p1p3/2n1P3/7R/4PPK1/3r2PP/B7 b - - 1 27",
+          "avant": "c5b3",
+          "sol": [
+            "h4b4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1b2",
+            "a1d4",
+            "e3e4",
+            "f3f4",
+            "g3f4",
+            "g3g4",
+            "g3h3",
+            "h2h3",
+            "h4d4",
+            "h4e4",
+            "h4f4",
+            "h4g4",
+            "h4h3",
+            "h4h5",
+            "h4h6",
+            "h4h7"
+          ],
+          "consigne": {
+            "en": "The black knight attacks your bishop on a1. Leave your bishop: with your rook, attack that knight and aim at the last rank.",
+            "fr": "Le cavalier noir attaque ton fou a1. Laisse ton fou : avec ta tour, attaque ce cavalier et vise la dernière rangée."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the rook to b4, attacking the knight and aiming at b8.",
+            "fr": "L'idée de la leçon : la tour en b4, qui attaque le cavalier et vise b8."
+          },
+          "mieux": {
+            "en": "Look for the file where your rook attacks the knight and sees the last rank.",
+            "fr": "Cherche la colonne d'où ta tour attaque le cavalier et voit la dernière rangée."
+          },
+          "apres": {
+            "en": "If the knight takes your bishop, your rook gives check on b8, and mate follows.",
+            "fr": "Si le cavalier prend ton fou, ta tour donne échec en b8, et le mat suit."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "When your piece is pinned",
+        "fr": "Quand ta pièce est clouée"
+      },
+      "intro": {
+        "en": "One of your pieces is pinned, and your opponent attacks it. It can't run away anymore. Defend it, or put another piece between it and the attacker.",
+        "fr": "Une de tes pièces est clouée, et l'adversaire l'attaque. Elle ne peut plus s'enfuir. Défends-la, ou mets une autre pièce entre elle et l'attaquant."
+      },
+      "exos": [
+        {
+          "fen": "7R/3k4/5p2/6p1/7p/B1PNP1n1/6b1/1K6 b - - 0 1",
+          "avant": "g2e4",
+          "sol": [
+            "b1c2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a3b2",
+            "a3b4",
+            "a3c1",
+            "a3c5",
+            "a3d6",
+            "a3e7",
+            "a3f8",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "c3c4",
+            "h8a8",
+            "h8b8",
+            "h8c8",
+            "h8d8",
+            "h8e8",
+            "h8f8",
+            "h8g8",
+            "h8h4",
+            "h8h5",
+            "h8h6",
+            "h8h7"
+          ],
+          "consigne": {
+            "en": "The black bishop attacks your knight, pinned in front of your king. Defend it with your king.",
+            "fr": "Le fou noir attaque ton cavalier, cloué devant ton roi. Défends-le avec ton roi."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the king to c2, to defend the pinned piece.",
+            "fr": "L'idée de la leçon : le roi en c2, pour défendre la pièce clouée."
+          },
+          "mieux": {
+            "en": "Look for the square where your king touches the knight.",
+            "fr": "Cherche la case d'où ton roi touche le cavalier."
+          },
+          "apres": {
+            "en": "Your king defends the knight: if the bishop takes it, you take back.",
+            "fr": "Ton roi défend le cavalier : si le fou le prend, tu reprends."
+          }
+        },
+        {
+          "fen": "r4rk1/pp3ppp/5n2/2b1p3/2P1P3/1q1p1PPN/1P3QBP/R1B2RK1 b - - 0 1",
+          "avant": "f6d7",
+          "sol": [
+            "c1e3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1a2",
+            "a1a3",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1b1",
+            "c1d2",
+            "c1f4",
+            "c1g5",
+            "c1h6",
+            "f1d1",
+            "f1e1",
+            "f2c5",
+            "f2d4",
+            "f2e3",
+            "f3f4",
+            "g1h1",
+            "g2h1",
+            "g3g4",
+            "h3f4",
+            "h3g5"
+          ],
+          "consigne": {
+            "en": "The bishop on c5 attacks your queen, pinned in front of your king. Put a piece between them.",
+            "fr": "Le fou c5 attaque ta dame, clouée devant ton roi. Mets une pièce entre les deux."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the bishop to e3, between the black bishop and your queen.",
+            "fr": "L'idée de la leçon : le fou en e3, entre le fou noir et ta dame."
+          },
+          "mieux": {
+            "en": "Look for the piece that can come between the bishop on c5 and your queen.",
+            "fr": "Cherche la pièce qui peut venir entre le fou c5 et ta dame."
+          },
+          "apres": {
+            "en": "Your bishop closes the diagonal, and your queen defends it.",
+            "fr": "Ton fou ferme la diagonale, et ta dame le défend."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "One move that saves everything",
+        "fr": "Un coup qui sauve tout"
+      },
+      "intro": {
+        "en": "Two pieces attacked, and nothing bigger to threaten? Look for one move that answers both: a piece that gets away and closes a line, or that pins the attacker.",
+        "fr": "Deux pièces attaquées, et rien de plus gros à menacer ? Cherche un seul coup qui répond aux deux : une pièce qui se sauve et ferme une ligne, ou qui cloue l'attaquant."
+      },
+      "exos": [
+        {
+          "fen": "1r1r2k1/q4pp1/4pb1p/pp6/N7/P5P1/1PQ2PBP/R2R2K1 b - - 0 1",
+          "avant": "d8c8",
+          "sol": [
+            "a4c3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1a2",
+            "a1b1",
+            "a1c1",
+            "a4b6",
+            "a4c5",
+            "b2b3",
+            "b2b4",
+            "c2b1",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2c4",
+            "c2c5",
+            "c2c6",
+            "c2c7",
+            "c2c8",
+            "c2d2",
+            "c2d3",
+            "c2e2",
+            "c2e4",
+            "c2f5",
+            "c2g6",
+            "c2h7",
+            "d1b1",
+            "d1c1",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1d6",
+            "d1d7",
+            "d1d8",
+            "d1e1",
+            "d1f1",
+            "g1f1",
+            "g1h1",
+            "g2a8",
+            "g2b7",
+            "g2c6",
+            "g2d5",
+            "g2e4",
+            "g2f1",
+            "g2f3",
+            "g2h1",
+            "g2h3",
+            "g3g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The rook on c8 attacks your queen, and the pawn on b5 attacks your knight. One move saves both.",
+            "fr": "La tour c8 attaque ta dame, et le pion b5 attaque ton cavalier. Un seul coup sauve les deux."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the knight to c3, in front of your queen.",
+            "fr": "L'idée de la leçon : le cavalier en c3, devant ta dame."
+          },
+          "mieux": {
+            "en": "Look for the square where your knight closes the c-file, defended by a pawn.",
+            "fr": "Cherche la case où ton cavalier ferme la colonne c, défendu par un pion."
+          },
+          "apres": {
+            "en": "Your knight got away, and it closes the file in front of your queen. The pawn on b2 defends it.",
+            "fr": "Ton cavalier s'est sauvé, et il ferme la colonne devant ta dame. Le pion b2 le défend."
+          }
+        },
+        {
+          "fen": "5rk1/2B2Pp1/8/3P2b1/1p6/3r3B/7P/5R1K b - - 0 44",
+          "avant": "f8f7",
+          "sol": [
+            "h3e6"
+          ],
+          "aussi": [],
+          "fautes": [
+            "c7a5",
+            "c7b6",
+            "c7b8",
+            "c7d6",
+            "c7d8",
+            "c7e5",
+            "c7f4",
+            "c7g3",
+            "d5d6",
+            "f1a1",
+            "f1b1",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f1f2",
+            "f1f3",
+            "f1f4",
+            "f1f5",
+            "f1f6",
+            "f1f7",
+            "f1g1",
+            "h1g1",
+            "h1g2",
+            "h3c8",
+            "h3d7",
+            "h3f5",
+            "h3g2",
+            "h3g4"
+          ],
+          "consigne": {
+            "en": "The rook on f7 attacks your bishop on c7, and the rook on d3 attacks your bishop on h3. One move saves both.",
+            "fr": "La tour f7 attaque ton fou c7, et la tour d3 attaque ton fou h3. Un seul coup sauve les deux."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the bishop to e6, to pin the rook on f7.",
+            "fr": "L'idée de la leçon : le fou en e6, pour clouer la tour f7."
+          },
+          "mieux": {
+            "en": "Look for the defended square where your bishop on h3 pins the rook on f7.",
+            "fr": "Cherche la case défendue d'où ton fou h3 cloue la tour f7."
+          },
+          "apres": {
+            "en": "Your bishop got away, and it pins the rook on f7 in front of its king: it can't take on c7 anymore.",
+            "fr": "Ton fou s'est sauvé, et il cloue la tour f7 devant son roi : elle ne peut plus prendre en c7."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 4,
+    "titre": {
+      "en": "The boss: it attacks nonstop",
+      "fr": "Le boss : il attaque sans arrêt"
+    },
+    "intro": {
+      "en": "The computer plays at level 4, but it is missing a knight. On every move, ask yourself what it threatens. No clock, and you can take back a move.",
+      "fr": "L'ordinateur joue au niveau 4, mais il lui manque un cavalier. À chaque coup, demande-toi ce qu'il menace. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to answer a threat.",
+      "fr": "Boss battu. Tu sais répondre à une menace."
+    }
+  }
+}

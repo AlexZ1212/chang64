@@ -1,0 +1,850 @@
+{
+  "id": "intermediaire",
+  "titre": {
+    "en": "The in-between move",
+    "fr": "Le coup intermédiaire"
+  },
+  "desc": {
+    "en": "Before taking back or running away, a move that comes first: a check, or a stronger threat.",
+    "fr": "Avant de reprendre ou de fuir, un coup qui passe d'abord : un échec, ou une menace plus forte."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "A check before taking back",
+        "fr": "Un échec avant de reprendre"
+      },
+      "intro": {
+        "en": "Your opponent just took, and you can take back. Look at your checks first: the king has to answer, and sometimes you win more that way. This is the in-between move.",
+        "fr": "L'adversaire vient de prendre, et tu peux reprendre. Regarde d'abord tes échecs : le roi doit répondre, et tu y gagnes parfois plus qu'en reprenant. C'est le coup intermédiaire."
+      },
+      "exos": [
+        {
+          "fen": "2r3k1/1p4b1/2n2p1p/3N3p/1B3P2/7P/r5P1/1R3RK1 b - - 3 32",
+          "avant": "c6b4",
+          "sol": [
+            "d5e7"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b1a1",
+            "b1b2",
+            "b1b3",
+            "b1b4",
+            "b1c1",
+            "b1d1",
+            "b1e1",
+            "d5b4",
+            "d5b6",
+            "d5c3",
+            "d5c7",
+            "d5e3",
+            "d5f6",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f1f2",
+            "f1f3",
+            "f4f5",
+            "g1h1",
+            "g1h2",
+            "g2g3",
+            "g2g4",
+            "h3h4"
+          ],
+          "consigne": {
+            "en": "The black knight just took your bishop. Before taking back, give a check that also attacks a rook.",
+            "fr": "Le cavalier noir vient de prendre ton fou. Avant de reprendre, donne un échec qui attaque aussi une tour."
+          },
+          "faux": {
+            "b1b4": {
+              "en": "Look at your knight's checks first.",
+              "fr": "Regarde d'abord les échecs de ton cavalier."
+            },
+            "d5b4": {
+              "en": "Look at your knight's checks first.",
+              "fr": "Regarde d'abord les échecs de ton cavalier."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the check on e7, which also attacks the rook on c8.",
+            "fr": "L'idée de la leçon : l'échec en e7, qui attaque aussi la tour c8."
+          },
+          "mieux": {
+            "en": "Look for your knight's check that attacks the rook on c8.",
+            "fr": "Cherche l'échec de ton cavalier qui attaque la tour c8."
+          },
+          "apres": {
+            "en": "You took a rook, worth more than the knight you could take back.",
+            "fr": "Tu as pris une tour, qui vaut plus que le cavalier à reprendre."
+          },
+          "suite": [
+            "g8f7",
+            "e7c8"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "1k1r4/p1p1b2p/b3p3/N2n4/1p3p2/3rBQ2/PP3PPP/2R1K2R b - - 0 1",
+          "avant": "f4e3",
+          "sol": [
+            "a5c6"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "a5b3",
+            "a5b7",
+            "a5c4",
+            "b2b3",
+            "c1a1",
+            "c1b1",
+            "c1c2",
+            "c1c3",
+            "c1c4",
+            "c1c5",
+            "c1c6",
+            "c1c7",
+            "c1d1",
+            "e1e2",
+            "e1f1",
+            "f2e3",
+            "f3d1",
+            "f3d5",
+            "f3e2",
+            "f3e3",
+            "f3e4",
+            "f3f4",
+            "f3f5",
+            "f3f6",
+            "f3f7",
+            "f3f8",
+            "f3g3",
+            "f3g4",
+            "f3h3",
+            "f3h5",
+            "g2g3",
+            "g2g4",
+            "h1f1",
+            "h1g1",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "A black pawn just took your bishop. Before taking back, give a check that also attacks the rook on d8.",
+            "fr": "Un pion noir vient de prendre ton fou. Avant de reprendre, donne un échec qui attaque aussi la tour d8."
+          },
+          "faux": {
+            "f3e3": {
+              "en": "Look at your knight's check first.",
+              "fr": "Regarde d'abord l'échec de ton cavalier."
+            },
+            "f2e3": {
+              "en": "Look at your knight's check first.",
+              "fr": "Regarde d'abord l'échec de ton cavalier."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the check on c6, which also attacks the rook on d8.",
+            "fr": "L'idée de la leçon : l'échec en c6, qui attaque aussi la tour d8."
+          },
+          "mieux": {
+            "en": "Look for the check of your knight on a5.",
+            "fr": "Cherche l'échec de ton cavalier a5."
+          },
+          "apres": {
+            "en": "You took a rook: that's much more than a pawn.",
+            "fr": "Tu as pris une tour : c'est bien plus qu'un pion."
+          },
+          "suite": [
+            "b8a8",
+            "c6d8"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "3rr1k1/pp3pb1/2n3pn/2PB1b1p/4NB1P/2P5/PP3PP1/2KRR3 b - - 0 19",
+          "avant": "d8d5",
+          "sol": [
+            "e4f6"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "c1b1",
+            "c1c2",
+            "c3c4",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "e1e2",
+            "e1e3",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e4d2",
+            "e4d6",
+            "e4g3",
+            "e4g5",
+            "f2f3",
+            "f4b8",
+            "f4c7",
+            "f4d2",
+            "f4d6",
+            "f4e3",
+            "f4e5",
+            "f4g3",
+            "f4g5",
+            "f4h2",
+            "f4h6",
+            "g2g3",
+            "g2g4"
+          ],
+          "consigne": {
+            "en": "The black rook just took your bishop. Before taking back, give a check with your knight: it opens the e-file for your rook.",
+            "fr": "La tour noire vient de prendre ton fou. Avant de reprendre, donne un échec avec ton cavalier : il ouvre la colonne e pour ta tour."
+          },
+          "faux": {
+            "d1d5": {
+              "en": "Look at your knight's check first.",
+              "fr": "Regarde d'abord l'échec de ton cavalier."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the check on f6, which opens the e-file.",
+            "fr": "L'idée de la leçon : l'échec en f6, qui ouvre la colonne e."
+          },
+          "mieux": {
+            "en": "Look for the check of your knight on e4.",
+            "fr": "Cherche l'échec de ton cavalier e4."
+          },
+          "apres": {
+            "en": "Your knight opened the e-file: you took both black rooks.",
+            "fr": "Ton cavalier a ouvert la colonne e : tu as pris les deux tours noires."
+          },
+          "suite": [
+            "g7f6",
+            "e1e8",
+            "g8g7",
+            "d1d5"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A threat before taking back",
+        "fr": "Une menace avant de reprendre"
+      },
+      "intro": {
+        "en": "The in-between move isn't always a check. A threat is enough, if your opponent has nothing stronger to play. Your capture can wait.",
+        "fr": "Le coup intermédiaire n'est pas toujours un échec. Une menace suffit, si l'adversaire n'a rien de plus fort à jouer. Ta prise, elle, attend."
+      },
+      "exos": [
+        {
+          "fen": "2r1r1k1/1p1p1ppp/8/2pnb3/8/2P5/PP2BPPP/R1BK3R b - - 0 1",
+          "avant": "e5c3",
+          "sol": [
+            "e2f3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "b2c3",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6",
+            "d1c2",
+            "e2a6",
+            "e2b5",
+            "e2c4",
+            "e2d3",
+            "e2f1",
+            "e2h5",
+            "f2f3",
+            "f2f4",
+            "g2g3",
+            "g2g4",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The black bishop just took on c3. If you take back, the knight on d5 takes with check. Attack that knight instead.",
+            "fr": "Le fou noir vient de prendre en c3. Si tu reprends, le cavalier d5 prend avec échec. Attaque plutôt ce cavalier."
+          },
+          "faux": {
+            "b2c3": {
+              "en": "The knight takes on c3 with check, then it takes your bishop on e2.",
+              "fr": "Le cavalier prend en c3 avec échec, puis il prend ton fou e2."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the bishop to f3, to attack the knight first.",
+            "fr": "L'idée de la leçon : le fou en f3, pour attaquer le cavalier d'abord."
+          },
+          "mieux": {
+            "en": "Look for the bishop that can attack the knight on d5.",
+            "fr": "Cherche le fou qui peut attaquer le cavalier d5."
+          },
+          "apres": {
+            "en": "Your bishop attacks the knight on d5, and your pawn on b2 still attacks the bishop on c3.",
+            "fr": "Ton fou attaque le cavalier d5, et ton pion b2 attaque toujours le fou c3."
+          }
+        },
+        {
+          "fen": "r2q1k2/3p1p2/1p1P4/p7/2P5/4KNQ1/PP4bP/1B6 b - - 0 27",
+          "avant": "g2f3",
+          "sol": [
+            "b1h7"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b1c2",
+            "b1d3",
+            "b1e4",
+            "b1f5",
+            "b1g6",
+            "b2b3",
+            "b2b4",
+            "c4c5",
+            "e3d2",
+            "e3d3",
+            "e3d4",
+            "e3f2",
+            "e3f3",
+            "e3f4",
+            "g3e1",
+            "g3e5",
+            "g3f2",
+            "g3f3",
+            "g3f4",
+            "g3g1",
+            "g3g2",
+            "g3g4",
+            "g3g5",
+            "g3g6",
+            "g3g7",
+            "g3g8",
+            "g3h3",
+            "g3h4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The black bishop just took your knight. Don't take back right away: threaten mate on g8.",
+            "fr": "Le fou noir vient de prendre ton cavalier. Ne reprends pas tout de suite : menace mat en g8."
+          },
+          "faux": {
+            "e3f3": {
+              "en": "See first if you can threaten mate on g8.",
+              "fr": "Regarde d'abord si tu peux menacer mat en g8."
+            },
+            "g3f3": {
+              "en": "See first if you can threaten mate on g8.",
+              "fr": "Regarde d'abord si tu peux menacer mat en g8."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the bishop to h7, to threaten mate on g8.",
+            "fr": "L'idée de la leçon : le fou en h7, pour menacer mat en g8."
+          },
+          "mieux": {
+            "en": "Look for the bishop that can guard g8 for your queen.",
+            "fr": "Cherche le fou qui peut garder g8 pour ta dame."
+          },
+          "apres": {
+            "en": "Your bishop and your queen threaten mate on g8, and the capture on f3 can wait.",
+            "fr": "Ton fou et ta dame menacent mat en g8, et la prise en f3 attend."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A check before running away",
+        "fr": "Un échec avant de fuir"
+      },
+      "intro": {
+        "en": "Your piece is attacked? Before moving it away, look for a check. The enemy king has to answer, and you gain the time to save everything.",
+        "fr": "Ta pièce est attaquée ? Avant de la retirer, cherche un échec. Le roi adverse doit répondre, et tu gagnes le temps de tout sauver."
+      },
+      "exos": [
+        {
+          "fen": "2r5/3R4/2n2ppp/1k6/1p4PP/6K1/8/2R5 b - - 0 1",
+          "avant": "c6e5",
+          "sol": [
+            "d7d5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "c1a1",
+            "c1b1",
+            "c1c2",
+            "c1c3",
+            "c1c4",
+            "c1c5",
+            "c1c6",
+            "c1c7",
+            "c1c8",
+            "c1d1",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1",
+            "d7a7",
+            "d7c7",
+            "d7d1",
+            "d7d2",
+            "d7d3",
+            "d7d4",
+            "d7d6",
+            "d7d8",
+            "d7e7",
+            "d7f7",
+            "d7g7",
+            "d7h7",
+            "g3f2",
+            "g3f4",
+            "g3g2",
+            "g3h2",
+            "g3h3",
+            "g4g5",
+            "h4h5"
+          ],
+          "consigne": {
+            "en": "The black knight attacks your rook on d7, and the other two rooks attack each other. Move your rook from d7 with a check.",
+            "fr": "Le cavalier noir attaque ta tour d7, et les deux autres tours s'attaquent. Sors ta tour d7 avec un échec."
+          },
+          "faux": {
+            "c1c8": {
+              "en": "The knight takes your rook on d7. Move it first, with check.",
+              "fr": "Le cavalier prend ta tour d7. Sors-la d'abord, avec échec."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: move the attacked rook with check, to d5.",
+            "fr": "L'idée de la leçon : sortir la tour attaquée avec échec, en d5."
+          },
+          "mieux": {
+            "en": "Look for the check of your rook on d7, on the black king's rank.",
+            "fr": "Cherche l'échec de ta tour d7, sur la rangée du roi noir."
+          },
+          "apres": {
+            "en": "Your attacked rook left with check, and the other one took the black rook.",
+            "fr": "Ta tour attaquée est partie avec échec, et l'autre a pris la tour noire."
+          },
+          "suite": [
+            "b5b6",
+            "c1c8"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "2k1R3/ppp5/6pb/8/6np/1P6/P1K2PPP/r4B1R b - - 6 22",
+          "avant": "c8d7",
+          "sol": [
+            "f1b5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b3b4",
+            "c2b2",
+            "c2c3",
+            "c2d3",
+            "e8c8",
+            "e8d8",
+            "e8e2",
+            "e8e3",
+            "e8e5",
+            "e8e6",
+            "e8e7",
+            "e8f8",
+            "f1a6",
+            "f1c4",
+            "f1d3",
+            "f1e2",
+            "f2f4",
+            "g2g3",
+            "h1g1",
+            "h2h3"
+          ],
+          "consigne": {
+            "en": "The black king attacks your rook on e8. Before moving it away, give a check that opens the first rank for your rook on h1.",
+            "fr": "Le roi noir attaque ta tour e8. Avant de la retirer, donne un échec qui ouvre la première rangée à ta tour h1."
+          },
+          "idee": {
+            "en": "The idea of the lesson: the check on b5, which opens the first rank.",
+            "fr": "L'idée de la leçon : l'échec en b5, qui ouvre la première rangée."
+          },
+          "mieux": {
+            "en": "Look for your bishop's check: it stands between your rook on h1 and the rook on a1.",
+            "fr": "Cherche l'échec de ton fou : il est entre ta tour h1 et la tour a1."
+          },
+          "apres": {
+            "en": "Your bishop left with check, and your rook on h1 took the rook on a1.",
+            "fr": "Ton fou est parti avec échec, et ta tour h1 a pris la tour a1."
+          },
+          "suite": [
+            "c7c6",
+            "h1a1"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Your opponent's in-between move",
+        "fr": "Celui de l'adversaire"
+      },
+      "intro": {
+        "en": "Your opponent has in-between moves too. Before you take, ask yourself: instead of answering right away, can they give a check?",
+        "fr": "L'adversaire a aussi ses coups intermédiaires. Avant de prendre, demande-toi : au lieu de répondre tout de suite, peut-il donner un échec ?"
+      },
+      "exos": [
+        {
+          "fen": "4rk1r/ppp2ppp/3q4/5b2/8/2N1Q3/PP3PPP/2K2BNR w - - 0 1",
+          "sol": [
+            "e3d2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "c3a4",
+            "c3b1",
+            "c3b5",
+            "c3d1",
+            "c3d5",
+            "c3e2",
+            "c3e4",
+            "e3a7",
+            "e3b6",
+            "e3c5",
+            "e3d3",
+            "e3d4",
+            "e3e1",
+            "e3e2",
+            "e3e4",
+            "e3e5",
+            "e3e6",
+            "e3e7",
+            "e3e8",
+            "e3f3",
+            "e3f4",
+            "e3g3",
+            "e3g5",
+            "e3h3",
+            "e3h6",
+            "f1a6",
+            "f1b5",
+            "f1c4",
+            "f1d3",
+            "f1e2",
+            "f2f3",
+            "f2f4",
+            "g1e2",
+            "g1f3",
+            "g1h3",
+            "g2g3",
+            "g2g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "The rook on e8 attacks your queen. If it takes on a7, Black gives check on e1 and mates. Put it where it guards e1.",
+            "fr": "La tour e8 attaque ta dame. Si elle prend en a7, les Noirs donnent échec en e1 et font mat. Mets-la où elle garde e1."
+          },
+          "faux": {
+            "e3a7": {
+              "en": "The black rook gives check on e1, and mate follows.",
+              "fr": "La tour noire donne échec en e1, et le mat suit."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the queen to d2, to guard e1.",
+            "fr": "L'idée de la leçon : la dame en d2, pour garder e1."
+          },
+          "mieux": {
+            "en": "Look for the square where your queen guards e1 and d1, facing the black queen.",
+            "fr": "Cherche la case d'où ta dame garde e1 et d1, face à la dame noire."
+          },
+          "apres": {
+            "en": "Your queen guards e1, and it offers to trade queens.",
+            "fr": "Ta dame garde e1, et elle propose l'échange des dames."
+          }
+        },
+        {
+          "fen": "r2r1k2/np1q2p1/2p5/4R2p/4N2P/1Q6/P1P2PP1/6K1 w - - 0 1",
+          "sol": [
+            "e4g5"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3a4",
+            "b3b1",
+            "b3b2",
+            "b3b5",
+            "b3b6",
+            "b3b7",
+            "b3c3",
+            "b3c4",
+            "b3d3",
+            "b3d5",
+            "b3e3",
+            "b3e6",
+            "b3f7",
+            "b3g3",
+            "b3g8",
+            "b3h3",
+            "c2c3",
+            "c2c4",
+            "e4c3",
+            "e4c5",
+            "e4d2",
+            "e4f6",
+            "e4g3",
+            "e5a5",
+            "e5b5",
+            "e5c5",
+            "e5d5",
+            "e5e6",
+            "e5e7",
+            "e5e8",
+            "e5f5",
+            "e5g5",
+            "e5h5",
+            "f2f3",
+            "f2f4",
+            "g1f1",
+            "g1h1",
+            "g1h2",
+            "g2g3",
+            "g2g4"
+          ],
+          "consigne": {
+            "en": "If your rook takes on h5, the black queen gives check on d1, then takes your rook. Play your knight instead, to a square near the black king.",
+            "fr": "Si ta tour prend h5, la dame noire donne échec en d1, puis prend ta tour. Joue plutôt ton cavalier, sur une case près du roi noir."
+          },
+          "faux": {
+            "e5h5": {
+              "en": "The black queen gives check on d1, then it takes your rook.",
+              "fr": "La dame noire donne échec en d1, puis elle prend ta tour."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the knight to g5, near the black king.",
+            "fr": "L'idée de la leçon : le cavalier en g5, près du roi noir."
+          },
+          "mieux": {
+            "en": "Look for the square where your knight aims at f7 and e6.",
+            "fr": "Cherche la case d'où ton cavalier vise f7 et e6."
+          },
+          "apres": {
+            "en": "Your knight threatens mate on f7 or h7.",
+            "fr": "Ton cavalier menace mat en f7 ou en h7."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Choosing the right check",
+        "fr": "Choisir le bon échec"
+      },
+      "intro": {
+        "en": "Sometimes several checks are possible before taking back. Compare them: which one forces your opponent to give up their best piece?",
+        "fr": "Parfois, plusieurs échecs sont possibles avant de reprendre. Compare-les : lequel oblige l'adversaire à lâcher sa meilleure pièce ?"
+      },
+      "exos": [
+        {
+          "fen": "r1b2rk1/1p2q1bp/1Q1p1ppn/2BPp3/2B1P3/5N2/PP3PPP/R4RK1 b - - 0 16",
+          "avant": "d6c5",
+          "sol": [
+            "d5d6"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a1e1",
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "b6a5",
+            "b6a6",
+            "b6a7",
+            "b6b3",
+            "b6b4",
+            "b6b5",
+            "b6b7",
+            "b6c5",
+            "b6c6",
+            "b6c7",
+            "b6d6",
+            "b6d8",
+            "b6e6",
+            "b6f6",
+            "c4a6",
+            "c4b3",
+            "c4b5",
+            "c4d3",
+            "c4e2",
+            "f1b1",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f3d2",
+            "f3d4",
+            "f3e1",
+            "f3e5",
+            "f3g5",
+            "f3h4",
+            "g1h1",
+            "g2g3",
+            "g2g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "A black pawn just took your bishop on c5. Don't take back: push a pawn that uncovers a check and attacks the queen.",
+            "fr": "Un pion noir vient de prendre ton fou c5. Ne reprends pas : avance un pion qui découvre un échec et attaque la dame."
+          },
+          "faux": {
+            "b6c5": {
+              "en": "The black queen takes yours. Look for a check instead.",
+              "fr": "La dame noire prend la tienne. Cherche plutôt un échec."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: d6, a discovered check that attacks the queen.",
+            "fr": "L'idée de la leçon : d6, échec à la découverte et attaque de la dame."
+          },
+          "mieux": {
+            "en": "Your bishop on c4 aims at the black king, behind your pawn on d5.",
+            "fr": "Ton fou c4 vise le roi noir, derrière ton pion d5."
+          },
+          "apres": {
+            "en": "Your bishop gives check, your pawn attacks the queen: whatever Black plays, you take it.",
+            "fr": "Ton fou donne échec, ton pion attaque la dame : quoi que jouent les Noirs, tu la prends."
+          }
+        },
+        {
+          "fen": "3r3k/R5p1/1P5p/6b1/3BQ3/4P3/4q1P1/6K1 b - - 0 1",
+          "avant": "d8d4",
+          "sol": [
+            "a7a8"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a7a1",
+            "a7a2",
+            "a7a3",
+            "a7a4",
+            "a7a5",
+            "a7a6",
+            "a7b7",
+            "a7c7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7g7",
+            "b6b7",
+            "e3d4",
+            "e4a8",
+            "e4b1",
+            "e4b7",
+            "e4c2",
+            "e4c6",
+            "e4d3",
+            "e4d4",
+            "e4d5",
+            "e4e5",
+            "e4e6",
+            "e4e7",
+            "e4e8",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g4",
+            "e4g6",
+            "e4h4",
+            "e4h7",
+            "g1h1",
+            "g1h2",
+            "g2g3",
+            "g2g4"
+          ],
+          "consigne": {
+            "en": "The black rook just took your bishop, and it attacks your queen. Several checks are possible: find the right one.",
+            "fr": "La tour noire vient de prendre ton fou, et elle attaque ta dame. Plusieurs échecs sont possibles : trouve le bon."
+          },
+          "faux": {
+            "e4a8": {
+              "en": "The black rook comes back to d8, and it attacks your queen. Give check with a cheaper piece.",
+              "fr": "La tour noire revient en d8, et elle attaque ta dame. Donne échec avec une pièce moins chère."
+            },
+            "e3d4": {
+              "en": "The black queen takes yours. Look for a check instead.",
+              "fr": "La dame noire prend la tienne. Cherche plutôt un échec."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: the check on a8, with your rook.",
+            "fr": "L'idée de la leçon : l'échec en a8, avec ta tour."
+          },
+          "mieux": {
+            "en": "Compare your rook's check with your queen's.",
+            "fr": "Compare l'échec de ta tour et ceux de ta dame."
+          },
+          "apres": {
+            "en": "Black has to come to d8. If it's the rook, you take it. If it's the bishop, you take the rook on d4.",
+            "fr": "Les Noirs doivent venir en d8. Si c'est la tour, tu la prends. Si c'est le fou, tu prends la tour d4."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/1pppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 4,
+    "titre": {
+      "en": "The boss: not so fast",
+      "fr": "Le boss : pas si vite"
+    },
+    "intro": {
+      "en": "The computer plays at level 4, two pawns down. Before taking back, look at your checks, and at its own. No clock, and you can take back a move.",
+      "fr": "L'ordinateur joue au niveau 4, avec deux pions de moins. Avant de reprendre, regarde tes échecs, et les siens. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to play the in-between move.",
+      "fr": "Boss battu. Tu sais jouer le coup intermédiaire."
+    }
+  }
+}

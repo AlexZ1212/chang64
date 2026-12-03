@@ -120,8 +120,8 @@ const SAN = (f, u) => { const g = new Game(f); return g.san(coup(g, u)); };
         }
         T(n + " aucun autre coup n'est aussi bon", refus[0].cp <= Math.min(...bons.map(cp)) - 1 && refus[0].cp < top - 30, refus[0].san + ":" + refus[0].cp);
         if (ex.suite) { T(n + " suite jouable", (() => { try { joue(F, [ex.sol[0], ...ex.suite]); return true; } catch (x) { return false; } })());
-        if (ex.pat) T(n + " suite finie par un pat", pat(F, [ex.sol[0], ...ex.suite]));
-        if (ex.suite && !ex.pat) T(n + " suite finie par une prise ou un echec", (() => { const l = [ex.sol[0], ...ex.suite], d = l.pop(), f = joue(F, l); return !!lire(f.fen())[d.slice(2, 4)] || echec(F, [...l, d]); })());
+        if (ex.suitePat) T(n + " suite finie par un pat", pat(F, [ex.sol[0], ...ex.suite]));
+        if (ex.suite && !ex.suitePat) T(n + " suite finie par une prise ou un echec", (() => { const l = [ex.sol[0], ...ex.suite], d = l.pop(), f = joue(F, l); return !!lire(f.fen())[d.slice(2, 4)] || echec(F, [...l, d]); })());
         if (ex.suite) T(n + " suite : une seule solution", bons.length === 1); }
         T(n + " consigne courte", ex.consigne.length <= 190, ex.consigne.length);
         if (sf) {

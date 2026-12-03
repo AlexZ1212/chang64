@@ -32,7 +32,6 @@ L'adversaire menace mat au prochain coup. Regarde quelles pièces visent la mêm
 - Consigne : Le pion f3 et la dame noire menacent mat en g2. Fais garder g2 par ton cavalier, sur une case où rien ne peut le prendre.
 - Réussi : Ton cavalier garde g2, et aucune pièce noire ne peut le prendre.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Deux cases gardent g2. Choisis celle que la tour f8 ne vise pas.
-- Raté avec d5f4 : La tour f8 peut prendre ton cavalier. Cherche l'autre case qui garde g2.
 
 ## Leçon 2 : Deux pièces attaquées
 L'adversaire attaque deux de tes pièces à la fois, et tu ne peux pas les retirer toutes les deux. Joue un coup qui menace plus gros : il devra y répondre, et tu garderas tes deux pièces.

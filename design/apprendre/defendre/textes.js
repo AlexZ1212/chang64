@@ -29,8 +29,7 @@ const chapitres = [
             consigne: "Le pion f3 et la dame noire menacent mat en g2. Fais garder g2 par ton cavalier, sur une case où rien ne peut le prendre.",
             apres: "Ton cavalier garde g2, et aucune pièce noire ne peut le prendre.",
             idee: "L'idée de la leçon : le cavalier en e3, pour garder g2.",
-            mieux: "Deux cases gardent g2. Choisis celle que la tour f8 ne vise pas.",
-            faux: { "d5f4": "La tour f8 peut prendre ton cavalier. Cherche l'autre case qui garde g2." } }
+            mieux: "Deux cases gardent g2. Choisis celle que la tour f8 ne vise pas." }
         ] },
       { titre: "Deux pièces attaquées",
         intro: "L'adversaire attaque deux de tes pièces à la fois, et tu ne peux pas les retirer toutes les deux. Joue un coup qui menace plus gros : il devra y répondre, et tu garderas tes deux pièces.",
@@ -100,15 +99,15 @@ const chapitres = [
       { titre: "Le pat qui sauve",
         intro: "Au pat, la partie est nulle, même si l'adversaire a une dame de plus. Ton roi n'a plus aucun coup ? Donne ta dernière pièce avec échec : si l'adversaire doit la prendre, c'est pat.",
         exos: [
-          { ref: "23.1.1", fen: "r5k1/p4ppp/8/8/8/6q1/8/3R3K w - - 0 1", sol: ["d1d8"], controle: "meilleur", suite: ["a8d8"], pat: true,
+          { ref: "23.1.1", fen: "r5k1/p4ppp/8/8/8/6q1/8/3R3K w - - 0 1", sol: ["d1d8"], controle: "meilleur", suite: ["a8d8"], suitePat: true,
             consigne: "Ton roi ne peut plus bouger. Donne ta tour avec échec.",
             apres: "La tour noire devait prendre : tu n'as plus aucun coup, c'est pat.",
             faux: { "*": "Ton roi est bloqué : cherche l'échec qui oblige les Noirs à prendre ta tour." } },
-          { ref: "23.1.2", fen: "7k/3p2p1/7p/3Q4/8/6q1/1r6/7K w - - 0 1", sol: ["d5g8"], controle: "meilleur", suite: ["h8g8"], pat: true,
+          { ref: "23.1.2", fen: "7k/3p2p1/7p/3Q4/8/6q1/1r6/7K w - - 0 1", sol: ["d5g8"], controle: "meilleur", suite: ["h8g8"], suitePat: true,
             consigne: "Ton roi ne peut plus bouger. Donne ta dame là où le roi noir doit la prendre.",
             apres: "Le roi noir devait prendre ta dame, et c'est pat.",
             faux: { "d5a8": "Le roi noir s'échappe, et ta dame n'a pas été prise.", "*": "Cherche l'échec qui oblige le roi noir à prendre ta dame." } },
-          { ref: "23.1.3", fen: "2r3k1/5p2/6p1/8/1Q6/6q1/8/7K w - - 0 1", sol: ["b4f8"], controle: "meilleur", suite: ["c8f8"], pat: true,
+          { ref: "23.1.3", fen: "2r3k1/5p2/6p1/8/1Q6/6q1/8/7K w - - 0 1", sol: ["b4f8"], controle: "meilleur", suite: ["c8f8"], suitePat: true,
             consigne: "Trouve la case où le roi comme la tour peuvent prendre ta dame.",
             apres: "Que le roi ou la tour prenne ta dame, c'est pat.",
             faux: { "*": "Cherche l'échec juste à côté du roi noir." } }
@@ -128,11 +127,11 @@ const chapitres = [
       { titre: "La tour qui ne lâche pas le roi",
         intro: "Ton roi est bloqué, et seule ta tour peut encore jouer. Donne échec juste à côté du roi adverse, encore et encore : s'il prend ta tour, c'est pat.",
         exos: [
-          { ref: "23.3.1", fen: "3r2k1/1R6/8/8/8/7p/5p1P/7K w - - 0 1", sol: ["b7g7"], controle: "meilleur", suite: ["g8g7"], pat: true,
+          { ref: "23.3.1", fen: "3r2k1/1R6/8/8/8/7p/5p1P/7K w - - 0 1", sol: ["b7g7"], controle: "meilleur", suite: ["g8g7"], suitePat: true,
             consigne: "Les Noirs menacent mat en d1. Donne échec avec ta tour, juste à côté du roi.",
             apres: "Le roi a pris, c'est pat. S'il n'avait pas pris, ta tour aurait continué.",
             faux: { "*": "Ton roi est bloqué. Donne échec à côté du roi noir." } },
-          { ref: "23.3.2", fen: "8/8/8/7k/8/p2q4/P1p4p/K5R1 w - - 0 1", sol: ["g1g5"], controle: "meilleur", suite: ["h5g5"], pat: true,
+          { ref: "23.3.2", fen: "8/8/8/7k/8/p2q4/P1p4p/K5R1 w - - 0 1", sol: ["g1g5"], controle: "meilleur", suite: ["h5g5"], suitePat: true,
             consigne: "Un pion noir attaque ta tour, et va faire une dame de plus. Donne échec juste à côté du roi noir.",
             apres: "Le roi a pris, c'est pat. S'il change de rangée, ta tour le suit sur la colonne g.",
             faux: { "*": "Ton roi est bloqué. Donne échec à côté du roi noir." } }
@@ -156,7 +155,7 @@ const chapitres = [
             consigne: "Ta dame a plusieurs échecs. Trouve celui que les Noirs ne pourront jamais arrêter.",
             apres: "La tour noire va et vient, ta dame aussi : c'est l'échec perpétuel.",
             faux: { "b5d5": "Le cavalier noir prend ta dame.", "*": "Cherche l'échec où rien ne peut prendre ta dame." } },
-          { ref: "23.5.2", fen: "5rrk/6pp/8/4N3/8/6q1/8/7K w - - 0 1", sol: ["e5f7"], controle: "meilleur", suite: ["f8f7"], pat: true,
+          { ref: "23.5.2", fen: "5rrk/6pp/8/4N3/8/6q1/8/7K w - - 0 1", sol: ["e5f7"], controle: "meilleur", suite: ["f8f7"], suitePat: true,
             consigne: "Ton cavalier a deux échecs. Choisis celui que la dame noire ne peut pas prendre.",
             apres: "Seule la tour pouvait prendre ton cavalier, et c'est pat.",
             faux: { "e5g6": "La dame noire prend ton cavalier : ton roi retrouve des cases, et ce n'est plus pat.", "*": "Cherche un échec avec ton cavalier." } }

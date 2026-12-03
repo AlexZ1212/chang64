@@ -1,0 +1,400 @@
+{
+  "id": "sauver",
+  "titre": {
+    "en": "Saving a lost game",
+    "fr": "Sauver une partie perdue"
+  },
+  "desc": {
+    "en": "When everything goes wrong, a draw is still there: stalemate, endless checks, and the last pawn.",
+    "fr": "Quand tout va mal, il reste la nulle : le pat, les échecs sans fin, et le dernier pion."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The stalemate that saves you",
+        "fr": "Le pat qui sauve"
+      },
+      "intro": {
+        "en": "A stalemate is a draw, even if your opponent is a queen ahead. Your king has no move left? Give your last piece with check: if your opponent has to take it, it's stalemate.",
+        "fr": "Au pat, la partie est nulle, même si l'adversaire a une dame de plus. Ton roi n'a plus aucun coup ? Donne ta dernière pièce avec échec : si l'adversaire doit la prendre, c'est pat."
+      },
+      "exos": [
+        {
+          "fen": "r5k1/p4ppp/8/8/8/6q1/8/3R3K w - - 0 1",
+          "sol": [
+            "d1d8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your king can't move anymore. Give your rook with check.",
+            "fr": "Ton roi ne peut plus bouger. Donne ta tour avec échec."
+          },
+          "faux": {
+            "*": {
+              "en": "Your king is stuck: look for the check that forces Black to take your rook.",
+              "fr": "Ton roi est bloqué : cherche l'échec qui oblige les Noirs à prendre ta tour."
+            }
+          },
+          "apres": {
+            "en": "The black rook had to take: you have no move left, it's stalemate.",
+            "fr": "La tour noire devait prendre : tu n'as plus aucun coup, c'est pat."
+          },
+          "suite": [
+            "a8d8"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        },
+        {
+          "fen": "7k/3p2p1/7p/3Q4/8/6q1/1r6/7K w - - 0 1",
+          "sol": [
+            "d5g8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your king can't move anymore. Give your queen where the black king has to take it.",
+            "fr": "Ton roi ne peut plus bouger. Donne ta dame là où le roi noir doit la prendre."
+          },
+          "faux": {
+            "d5a8": {
+              "en": "The black king gets away, and your queen wasn't taken.",
+              "fr": "Le roi noir s'échappe, et ta dame n'a pas été prise."
+            },
+            "*": {
+              "en": "Look for the check that forces the black king to take your queen.",
+              "fr": "Cherche l'échec qui oblige le roi noir à prendre ta dame."
+            }
+          },
+          "apres": {
+            "en": "The black king had to take your queen, and it's stalemate.",
+            "fr": "Le roi noir devait prendre ta dame, et c'est pat."
+          },
+          "suite": [
+            "h8g8"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        },
+        {
+          "fen": "2r3k1/5p2/6p1/8/1Q6/6q1/8/7K w - - 0 1",
+          "sol": [
+            "b4f8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Find the square where both the king and the rook can take your queen.",
+            "fr": "Trouve la case où le roi comme la tour peuvent prendre ta dame."
+          },
+          "faux": {
+            "*": {
+              "en": "Look for the check right next to the black king.",
+              "fr": "Cherche l'échec juste à côté du roi noir."
+            }
+          },
+          "apres": {
+            "en": "Whether the king or the rook takes your queen, it's stalemate.",
+            "fr": "Que le roi ou la tour prenne ta dame, c'est pat."
+          },
+          "suite": [
+            "c8f8"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Endless checks",
+        "fr": "Les échecs sans fin"
+      },
+      "intro": {
+        "en": "If you give check on every move and the king can't get away, your opponent never has time to win. The same position comes up three times: it's a draw. This is called perpetual check.",
+        "fr": "Si tu donnes échec à chaque coup et que le roi ne peut pas s'échapper, l'adversaire n'a jamais le temps de gagner. La même position revient trois fois : c'est nulle. On l'appelle l'échec perpétuel."
+      },
+      "exos": [
+        {
+          "fen": "6k1/pp4p1/8/4Q3/8/7P/2q2PPK/1r6 w - - 0 1",
+          "sol": [
+            "e5e8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "You are a rook down. Give one check, then another, without letting the black king get away.",
+            "fr": "Tu as une tour de moins. Donne un échec, puis un autre, sans laisser le roi noir s'échapper."
+          },
+          "faux": {
+            "*": {
+              "en": "Look for the check on the last rank from where your queen can come back to h5.",
+              "fr": "Cherche l'échec sur la dernière rangée d'où ta dame pourra revenir en h5."
+            }
+          },
+          "apres": {
+            "en": "Your queen goes from e8 to h5, the black king from g8 to h7, and the game is a draw.",
+            "fr": "Ta dame va de e8 à h5, le roi noir de g8 à h7, et la partie est nulle."
+          },
+          "suite": [
+            "g8h7",
+            "e8h5",
+            "h7g8",
+            "h5e8"
+          ],
+          "controleSuite": true,
+          "suiteCalme": true
+        },
+        {
+          "fen": "2r2rk1/1p3p1p/p3p3/8/5Q2/1n6/q4PPP/6K1 w - - 0 1",
+          "sol": [
+            "f4g5"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Three checks are possible on the g-file. Only one lets you go on to f6.",
+            "fr": "Trois échecs sont possibles sur la colonne g. Un seul te permet de continuer en f6."
+          },
+          "faux": {
+            "f4g4": {
+              "en": "From g4, your queen can't go to f6.",
+              "fr": "De g4, ta dame ne peut pas aller en f6."
+            },
+            "f4g3": {
+              "en": "From g3, your queen can't go to f6.",
+              "fr": "De g3, ta dame ne peut pas aller en f6."
+            },
+            "*": {
+              "en": "Look for a check on the g-file.",
+              "fr": "Cherche un échec sur la colonne g."
+            }
+          },
+          "apres": {
+            "en": "g5, f6, g5, f6: the black king can't get away.",
+            "fr": "g5, f6, g5, f6 : le roi noir ne peut pas s'échapper."
+          },
+          "suite": [
+            "g8h8",
+            "g5f6",
+            "h8g8",
+            "f6g5"
+          ],
+          "controleSuite": true,
+          "suiteCalme": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The rook that won't leave the king alone",
+        "fr": "La tour qui ne lâche pas le roi"
+      },
+      "intro": {
+        "en": "Your king is stuck, and only your rook can still move. Give check right next to the enemy king, again and again: if it takes your rook, it's stalemate.",
+        "fr": "Ton roi est bloqué, et seule ta tour peut encore jouer. Donne échec juste à côté du roi adverse, encore et encore : s'il prend ta tour, c'est pat."
+      },
+      "exos": [
+        {
+          "fen": "3r2k1/1R6/8/8/8/7p/5p1P/7K w - - 0 1",
+          "sol": [
+            "b7g7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Black threatens mate on d1. Give check with your rook, right next to the king.",
+            "fr": "Les Noirs menacent mat en d1. Donne échec avec ta tour, juste à côté du roi."
+          },
+          "faux": {
+            "*": {
+              "en": "Your king is stuck. Give check next to the black king.",
+              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir."
+            }
+          },
+          "apres": {
+            "en": "The king took, it's stalemate. If it hadn't taken, your rook would have gone on.",
+            "fr": "Le roi a pris, c'est pat. S'il n'avait pas pris, ta tour aurait continué."
+          },
+          "suite": [
+            "g8g7"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        },
+        {
+          "fen": "8/8/8/7k/8/p2q4/P1p4p/K5R1 w - - 0 1",
+          "sol": [
+            "g1g5"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "A black pawn attacks your rook, and is about to make another queen. Give check right next to the black king.",
+            "fr": "Un pion noir attaque ta tour, et va faire une dame de plus. Donne échec juste à côté du roi noir."
+          },
+          "faux": {
+            "*": {
+              "en": "Your king is stuck. Give check next to the black king.",
+              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir."
+            }
+          },
+          "apres": {
+            "en": "The king took, it's stalemate. If it changes rank, your rook follows it along the g-file.",
+            "fr": "Le roi a pris, c'est pat. S'il change de rangée, ta tour le suit sur la colonne g."
+          },
+          "suite": [
+            "h5g5"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Nothing left to mate with",
+        "fr": "Plus rien pour mater"
+      },
+      "intro": {
+        "en": "A king with just one bishop, or just one knight, can't checkmate. Your opponent has only one pawn left? Win that pawn, even by giving your last piece: it's a draw.",
+        "fr": "Un roi aidé d'un seul fou, ou d'un seul cavalier, ne peut pas faire mat. Si l'adversaire n'a plus qu'un pion, gagne ce pion, même en donnant ta dernière pièce : c'est nulle."
+      },
+      "exos": [
+        {
+          "fen": "8/8/1b6/4p1k1/7N/8/8/K7 w - - 0 1",
+          "sol": [
+            "h4f3"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black king attacks your knight. Save it with a check that also attacks the last pawn.",
+            "fr": "Le roi noir attaque ton cavalier. Sauve-le avec un échec qui attaque aussi le dernier pion."
+          },
+          "faux": {
+            "*": {
+              "en": "Look for the check where your knight also attacks the pawn on e5.",
+              "fr": "Cherche l'échec d'où ton cavalier attaque aussi le pion e5."
+            }
+          },
+          "apres": {
+            "en": "Your knight will take the pawn on e5. Even if Black takes it back, only a bishop is left: it's a draw.",
+            "fr": "Ton cavalier va prendre le pion e5. Même si les Noirs le reprennent, il ne leur restera qu'un fou : c'est nulle."
+          }
+        },
+        {
+          "fen": "8/8/8/3n4/1B5p/6k1/8/K7 w - - 0 1",
+          "sol": [
+            "b4e1"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black king is in front of its last pawn, on the same diagonal. Use that.",
+            "fr": "Le roi noir est devant son dernier pion, sur la même diagonale. Profites-en."
+          },
+          "faux": {
+            "*": {
+              "en": "The king is on g3, the pawn on h4: find the check on that diagonal.",
+              "fr": "Le roi est en g3, le pion en h4 : trouve l'échec sur cette diagonale."
+            }
+          },
+          "apres": {
+            "en": "The last pawn has fallen. A lone knight can't checkmate: it's a draw.",
+            "fr": "Le dernier pion est tombé. Un cavalier seul ne fait pas mat : c'est nulle."
+          },
+          "suite": [
+            "g3f4",
+            "e1h4"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Only one check saves you",
+        "fr": "Un seul échec te sauve"
+      },
+      "intro": {
+        "en": "Several checks are possible, only one saves the game. Before you play, imagine the answer: who can take your piece, and where can the king go?",
+        "fr": "Plusieurs échecs sont possibles, un seul sauve la partie. Avant de jouer, imagine la réponse : qui peut prendre ta pièce, et où le roi peut-il aller ?"
+      },
+      "exos": [
+        {
+          "fen": "kr6/p1p5/8/1Q6/8/q1n5/5PPP/6K1 w - - 0 1",
+          "sol": [
+            "b5c6"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your queen has several checks. Find the one Black can never stop.",
+            "fr": "Ta dame a plusieurs échecs. Trouve celui que les Noirs ne pourront jamais arrêter."
+          },
+          "faux": {
+            "b5d5": {
+              "en": "The black knight takes your queen.",
+              "fr": "Le cavalier noir prend ta dame."
+            },
+            "*": {
+              "en": "Look for the check where nothing can take your queen.",
+              "fr": "Cherche l'échec où rien ne peut prendre ta dame."
+            }
+          },
+          "apres": {
+            "en": "The black rook goes back and forth, and so does your queen: it's perpetual check.",
+            "fr": "La tour noire va et vient, ta dame aussi : c'est l'échec perpétuel."
+          },
+          "suite": [
+            "b8b7",
+            "c6e8",
+            "b7b8",
+            "e8c6"
+          ],
+          "controleSuite": true,
+          "suiteCalme": true
+        },
+        {
+          "fen": "5rrk/6pp/8/4N3/8/6q1/8/7K w - - 0 1",
+          "sol": [
+            "e5f7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your knight has two checks. Choose the one the black queen can't take.",
+            "fr": "Ton cavalier a deux échecs. Choisis celui que la dame noire ne peut pas prendre."
+          },
+          "faux": {
+            "e5g6": {
+              "en": "The black queen takes your knight: your king has squares again, and it's no longer stalemate.",
+              "fr": "La dame noire prend ton cavalier : ton roi retrouve des cases, et ce n'est plus pat."
+            },
+            "*": {
+              "en": "Look for a check with your knight.",
+              "fr": "Cherche un échec avec ton cavalier."
+            }
+          },
+          "apres": {
+            "en": "Only the rook could take your knight, and it's stalemate.",
+            "fr": "Seule la tour pouvait prendre ton cavalier, et c'est pat."
+          },
+          "suite": [
+            "f8f7"
+          ],
+          "controleSuite": true,
+          "suitePat": true
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/1PPPPPP1/RNBQKBNR w KQkq - 0 1",
+    "niveau": 2,
+    "nulle": true,
+    "titre": {
+      "en": "The boss: save the game",
+      "fr": "Le boss : sauve la partie"
+    },
+    "intro": {
+      "en": "You are two pawns down, and the computer plays at level 2. Win or draw: both count. No clock, and you can take back a move.",
+      "fr": "Tu as deux pions de moins, et l'ordinateur joue au niveau 2. Gagne ou fais nulle : les deux comptent. Pas de pendule, et tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to save a game.",
+      "fr": "Boss battu. Tu sais sauver une partie."
+    }
+  }
+}

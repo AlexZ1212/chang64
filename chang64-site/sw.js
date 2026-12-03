@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612030456-ef91d9715b";
-const DATA_CACHE="chang64-data-86d61e046460";
+const CACHE="chang64-202612030533-ef91d9715b";
+const DATA_CACHE="chang64-data-a0e535b85e44";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et

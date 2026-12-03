@@ -788,6 +788,10 @@ async function rExporter(s, env) {
   /* Rappel des tournois (2026-12-01) : les jours choisis, s'il y en a. */
   let rappel = null;
   try { rappel = await env.DB.prepare("SELECT jours, cree FROM rappels_tournoi WHERE compte_id = ?1").bind(s.id).first(); } catch (e) {}
+  /* Parties gardees 30 jours (2026-12-03) : les siennes, sans le nom de
+     l'adversaire. Les temps sont ceux des deux joueurs, coup apres coup. */
+  let gardees = [];
+  try { gardees = (await env.DB.prepare("SELECT fin, b, cad, res, motif, coups, temps, elo_b, elo_n FROM parties_gardees WHERE b = ?1 OR n = ?1 ORDER BY fin DESC").bind(s.id).all()).results || []; } catch (e) {}
   const export_ = {
     site: "chang64.com",
     a_propos: "Tout ce que chang64 garde sur ce compte. Le code et le code de secours ne sont gardes que sous forme d'empreintes, illisibles : ils ne figurent pas ici. Aucune adresse IP, aucun e-mail, aucun nom n'est enregistre.",
@@ -815,6 +819,7 @@ async function rExporter(s, env) {
     /* Tournois (2026-11-30) : son rang et ses points a chaque tournoi joue. */
     tournois: await tournoisExporter(env, s.id),
     notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau, parties_par_correspondance: x.corr !== 0 })),
+    parties_gardees_30_jours: gardees.map(x => ({ finie_le: new Date(x.fin).toISOString(), numero_de_cadence: x.cad, couleur: x.b === s.id ? "blancs" : "noirs", resultat: x.res, fin: x.motif, coups: x.coups, dixiemes_de_seconde_par_coup: x.temps, classement_apres: (x.b === s.id ? x.elo_b : x.elo_n) || null })),
     rappel_des_tournois: rappel ? { samedi: !!(rappel.jours & 1), dimanche: !!(rappel.jours & 2), depuis_le: new Date(rappel.cree).toISOString() } : null,
     joueurs_bloques: bloques.map(x => x.p),
     amis: amis.map(x => x.p),
@@ -857,6 +862,11 @@ async function effacer(env, id, now) {
      que l'adversaire revienne : le serveur des parties la lui donne gagnee,
      puis l'efface (worker-parties, corrListe). */
   try { await env.DB.prepare("DELETE FROM correspondances WHERE etat <> 1 AND (b = ?1 OR n = ?1 OR pour = ?1)").bind(id).run(); } catch (e) {}
+  /* Parties gardees 30 jours (2026-12-03, worker-parties, garder) : toutes
+     celles qu'il a jouees partent avec lui, tout de suite. Effacees et non
+     rendues anonymes : l'adversaire sait contre qui il a joue, une partie
+     « sans nom » resterait donc la sienne. */
+  try { await env.DB.prepare("DELETE FROM parties_gardees WHERE b = ?1 OR n = ?1").bind(id).run(); } catch (e) {}
   await env.DB.batch([
     env.DB.prepare("DELETE FROM jetons WHERE compte_id = ?1").bind(id),
     env.DB.prepare("DELETE FROM liens_appareil WHERE compte_id = ?1").bind(id),

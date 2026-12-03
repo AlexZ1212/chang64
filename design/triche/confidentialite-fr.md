@@ -1,6 +1,6 @@
 # Confidentialité : le paragraphe à relire (français)
 
-Rien n'est changé dans les textes du site : ce fichier est la proposition. À traduire dans les 9 autres langues seulement après l'accord d'Alexandre.
+Accord d’Alexandre le 3/12 (« vas-y ») : le texte ci-dessous est maintenant écrit dans les 10 langues (commit suivant), pas encore publié. Seul ajout : la dernière phrase du paragraphe commence par « Au-delà, seuls restent […] », pour ne pas contredire les 30 jours.
 
 ## Où c'est écrit
 

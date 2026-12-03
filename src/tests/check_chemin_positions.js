@@ -125,7 +125,12 @@ async function controlerExo(sf, ex, nom, noir) {
   if (ex.controle === "meilleur") {
     T(nom + " : Stockfish, la solution est le meilleur coup", ex.sol.includes(L[0].uci), resume);
     T(nom + " : Stockfish, les solutions se valent", maxSol - minSol <= 150, sols.join(" "));
-    T(nom + " : Stockfish, tout autre coup est nettement moins bon", !autres.length || autres[0].cp <= minSol - 100, resume);
+    /* Un echec perpetuel peut laisser un faux 0 dans la memoire du moteur a
+       faible profondeur (sauver 2.1, 2026-12-03) : tout doute est recherche a
+       la profondeur 17 avant de refuser. */
+    const proches = autres.filter(x => x.cp > minSol - 100), vrais = [];
+    for (const x of proches) { const d = -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), x.uci])).cp; if (d > minSol - 100) vrais.push(x.uci + ":" + d); }
+    T(nom + " : Stockfish, tout autre coup est nettement moins bon", vrais.length === 0, vrais.join(" ") + " | " + resume);
   } else if (ex.controle === "premier") {
     T(nom + " : Stockfish, la solution est son premier choix", ex.sol.includes(L[0].uci), resume);
   } else if (ex.controle === "bon") {

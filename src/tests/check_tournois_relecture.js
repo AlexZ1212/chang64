@@ -16,7 +16,12 @@
    - LA BASE REFUSE D'ECRIRE A LA FIN (panne, limite du jour atteinte) : le
      classement n'est pas perdu. L'arene reessaie six fois en deux minutes,
      puis toutes les dix minutes tant qu'elle existe ; des que la base revient
-     le classement est garde, une seule fois, et les badges suivent. */
+     le classement est garde, une seule fois, et les badges suivent ;
+   - LE CONTROLE DE LA MINUTE : un compte supprime, une fiche passee en prive,
+     sans revenir sur la page du tournoi, sortent du classement en direct en
+     une minute (avant : seulement a la fin). Une partie en cours va a son
+     terme. Une lecture de la base par minute. Apres la fin aussi, des que
+     quelqu'un rouvre l'ecran de fin. */
 const path = require("path"), { pathToFileURL } = require("url"), crypto = require("crypto");
 process.removeAllListeners("warning"); process.on("warning", () => {});
 
@@ -170,6 +175,82 @@ const MIN = 60e3;
   T("« Mes tournois » montre le tournoi", liste.miens.length === 1 && liste.miens[0].id === SAM.id && liste.compteurs.n === 1, dit(liste.miens));
   await passer(25 * MIN, 5000);
   T("une fois garde, plus aucun essai ; chaque joueur compte un tournoi, pas deux", lignes("SELECT valeur FROM stats WHERE cle = 'tournoi.n'").every(x => x.valeur === 1) && lignes("SELECT COUNT(*) AS n FROM stats WHERE cle = 'tournoi.n'")[0].n === 3);
+
+  /* ------------------------------------------------------------------ */
+  console.log("\n--- Dimanche : un compte supprime, une fiche passee en prive, sans revenir sur la page ---");
+  env.TOURNOIS = "1";
+  const DEUX = ["Dora", "Elio", "Fanny", "Gus", "Hugo"];
+  for (const p of DEUX) membre(p, 900);
+  const DIM = R.tournoiParId("2026-12-06-17");
+  await jusqua(DIM.inscription + MIN, 60e3);
+  AR = "arene-" + DIM.id;
+  for (const p of DEUX) await entrer(p, DIM.id);
+  await jusqua(DIM.debut + 1000);
+  const finirTout = async () => { for (const x of parties(DEUX)) if (x.b && x.n) await gagne(x, x.b); };
+  for (let i = 0; i < 6 && !DEUX.every(p => fiche(p).parties > 0); i++) { await finirTout(); await passer(8000); }
+  await finirTout();
+  await passer(2500);
+  const dansLeTop = p => vue("Hugo").top.some(x => x[1] === p);
+  T("cinq joueurs classes", DEUX.every(p => fiche(p).parties > 0) && DEUX.every(dansLeTop), dit(vue("Hugo").top));
+  /* Dora ferme la page et supprime son compte ; Elio ferme la page et passe sa fiche en prive. */
+  await fermer("Dora"); await fermer("Elio");
+  sql("DELETE FROM jetons WHERE compte_id = ?", J.Dora.id); sql("DELETE FROM comptes WHERE id = ?", J.Dora.id);
+  sql("UPDATE comptes SET prive = 1 WHERE id = ?", J.Elio.id);
+  const ptsAvant = DEUX.map(p => fiche(p).pts);
+  for (let i = 0; i < 3; i++) { await passer(25e3); await finirTout(); }
+  await passer(2500);
+  T("une minute plus tard, ni l'un ni l'autre n'est plus dans le classement en direct", !dansLeTop("Dora") && !dansLeTop("Elio") && fiche("Dora").sorti === 1 && fiche("Elio").sorti === 1, dit(vue("Hugo").top));
+  T("...les autres y sont toujours, avec leurs points (ceux gagnes contre eux compris)", ["Fanny", "Gus", "Hugo"].every(dansLeTop) && ["Fanny", "Gus", "Hugo"].every(p => fiche(p).pts >= ptsAvant[DEUX.indexOf(p)]) && vue("Hugo").n === 3, dit(vue("Hugo").top));
+
+  console.log("\n--- En pleine partie, et quand la base ne repond pas ---");
+  await finirTout();
+  let g2 = null;
+  for (let i = 0; i < 80 && !(g2 = parties(DEUX).find(x => x.b && x.n)); i++) await passer(500);
+  await coups(g2, "g1f3 g8f6");
+  const sortant = g2.n, gagnant = g2.b, ptsG = fiche(gagnant).pts;
+  const vraiePrep = env.DB.prepare.bind(env.DB);
+  let lectures = 0, muette = true;
+  env.DB.prepare = q => { if (/c\.prive = 0/.test(q)) { lectures++; if (muette) throw new Error("D1_ERROR"); } return vraiePrep(q); };
+  sql("UPDATE comptes SET prive = 1 WHERE id = ?", J[sortant].id);
+  await passer(70e3);
+  T("la base ne repond pas : personne ne sort, et on lui a redemande", fiche(sortant).sorti === 0 && dansLeTop(sortant) && lectures >= 1, lectures);
+  muette = false;
+  await passer(70e3);
+  T("la base repond : " + "celui dont la fiche est devenue privee sort du classement, sa partie continue", fiche(sortant).sorti === 1 && !dansLeTop(sortant) && fiche(sortant).g === g2.id && fiche(gagnant).g === g2.id, dit(fiche(sortant)));
+  await coups(g2, "f3g1 f6g8 e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7");
+  await passer(2500);
+  T("...son adversaire gagne la partie et ses 2 points", fiche(gagnant).pts === ptsG + 2 && !fiche(sortant).g, dit([fiche(gagnant).pts, ptsG]));
+  await passer(40e3);
+  T("...et il n'est plus apparie, page ouverte ou non", !fiche(sortant).g && fiche(sortant).sorti === 1);
+  /* Ce que coute le controle : une lecture par minute, pas plus. */
+  await finirTout();
+  let g3 = null;
+  for (let i = 0; i < 80 && !(g3 = parties(DEUX).find(x => x.b && x.n)); i++) await passer(500);
+  await coups(g3, "g1f3 g8f6");
+  await passer(5000);
+  lectures = 0;
+  const reveils = faux.ecrituresDe(AR);
+  await passer(4 * MIN, 1000);
+  T("deux joueurs en partie, rien d'autre ne bouge : une lecture de la base par minute", lectures >= 3 && lectures <= 5, lectures);
+  T("...et une ou deux lignes ecrites par minute (le reveil)", faux.ecrituresDe(AR) - reveils <= 10, faux.ecrituresDe(AR) - reveils);
+  env.DB.prepare = vraiePrep;
+
+  console.log("\n--- Apres la fin ---");
+  await gagne(g3, g3.b);
+  await jusqua(DIM.fin + 1000, 1000);
+  await finirTout();
+  await passer(5000);
+  const restants = DEUX.filter(p => !fiche(p).sorti);
+  const ecrits = lignes("SELECT compte_id AS c FROM tournois_joueurs WHERE tournoi_id = ?", DIM.id).map(x => x.c).sort((a, b) => a - b);
+  T("le classement garde ne contient que ceux qui restent", garde("ar").ecrit === 1 && dit(ecrits) === dit(restants.map(p => J[p].id).sort((a, b) => a - b)) && restants.length === 2, dit([ecrits, restants]));
+  /* Un des deux supprime son compte le soir ; l'autre rouvre l'ecran de fin dix minutes plus tard. */
+  const parti = restants[0], reste = restants[1];
+  await fermer(parti); await fermer(reste);
+  sql("DELETE FROM jetons WHERE compte_id = ?", J[parti].id); sql("DELETE FROM comptes WHERE id = ?", J[parti].id);
+  await passer(10 * MIN, 10e3);
+  await entrer(reste, DIM.id);
+  await passer(2500);
+  T("apres la fin aussi : un compte supprime disparait de l'ecran de fin des qu'on le rouvre", vue(reste).arrete === 1 && !vue(reste).top.some(x => x[1] === parti) && vue(reste).top.some(x => x[1] === reste), dit(vue(reste).top));
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);

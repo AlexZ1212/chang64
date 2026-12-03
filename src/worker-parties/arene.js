@@ -67,6 +67,7 @@ const GESTE = 2e3;                 /* pause, reprise : un geste toutes les 2 sec
 const TOP = 20;                    /* lignes du classement envoyees a tous */
 const SONDE = 30e3;                /* apres la fin, l'arene demande des nouvelles des parties qui trainent */
 const SONDES_PAR_PASSAGE = 15;
+const CONTROLE = 60e3;             /* la base redit chaque minute qui doit sortir du classement (compte supprime, fiche devenue privee, classe) */
 const ECRITURE_ESSAIS = 6;         /* premiers essais d'ecriture des resultats dans la base, espaces de 20 s */
 const ECRITURE_DELAI = 20e3;
 const ECRITURE_LENT = 10 * 60e3;   /* ensuite un essai toutes les 10 minutes, tant que l'arene existe (un jour) */
@@ -294,6 +295,7 @@ export class Arene {
     this.diffA = 0;            /* derniere diffusion */
     this.aDire = new Set();    /* joueurs a prevenir tout de suite */
     this.reste = false;        /* il reste des paires a former au prochain reveil */
+    this.ctrlA = 0;            /* dernier controle de la minute (controler) ; oublie apres un sommeil : on recontrole au reveil */
     this.file = null;
   }
 
@@ -435,6 +437,24 @@ export class Arene {
       paires.push(blancs === a ? [a, b] : [b, a]);
     }
     return paires;
+  }
+  /* Le controle de la minute (2026-12-03). Avant, la base n'etait interrogee
+     que pour les joueurs libres, juste avant de les apparier : celui qui
+     supprimait son compte, passait sa fiche en prive ou etait retire de sa
+     classe SANS revenir sur la page gardait son pseudo dans le classement en
+     direct jusqu'a la fin. Maintenant tous les inscrits pas encore sortis
+     sont relus une fois par minute : pendant le jeu et la prolongation un
+     reveil le garantit (prochain) ; avant le debut et apres la fin, c'est au
+     premier evenement (quelqu'un ouvre la page). Une partie en cours va a son
+     terme, et l'adversaire garde ses points. La base ne repond pas : personne
+     ne sort, on redemande a la minute suivante. */
+  async controler(now) {
+    this.ctrlA = now;
+    const l = [...this.j.values()].filter(x => !x.sorti);
+    if (!l.length) return;
+    const sortis = await this.sortis(l.map(x => x.id));
+    if (!sortis || !sortis.size) return;
+    for (const x of l) if (sortis.has(x.id)) { x.sorti = 1; this.salir(x); this.aDire.add(x.id); this.diff = true; }
   }
   libres(now, presents) {
     return [...this.j.values()].filter(x => !x.g && !x.pause && !x.sorti && x.libre <= now && presents.has(x.id));
@@ -599,6 +619,8 @@ export class Arene {
       t = m.finalA + TOURNOI_ARENE_GARDE;
       if (m.ecrit === 0) t = Math.min(t, Math.max(now + 1000, m.essaiA || 0));
     }
+    /* Le controle de la minute, tant qu'un classement se joue. */
+    if ((m.phase === "jeu" || m.phase === "prolongation") && [...this.j.values()].some(x => !x.sorti)) t = Math.min(t, Math.max(now + 1000, (this.ctrlA || 0) + CONTROLE));
     if (this.diff) t = Math.min(t, Math.max(now + 200, this.diffA + DIFFUSION));
     return t;
   }
@@ -607,6 +629,7 @@ export class Arene {
     if (!m) return;
     if (m.phase === "avant" && now >= m.debut) { m.phase = "jeu"; this.metaSale = true; this.diff = true; }
     if (m.phase === "jeu" && now >= m.fin) { m.phase = "prolongation"; this.metaSale = true; this.diff = true; this.sondeA = now; }
+    if (now - (this.ctrlA || 0) >= CONTROLE) await this.controler(now);
     if (m.phase === "jeu") await this.apparier(now);
     if (m.phase === "prolongation") {
       const tard = now >= m.fin + TOURNOI_PROLONGATION;
@@ -769,4 +792,4 @@ export class Arene {
 }
 
 /* Pour les tests seulement. */
-export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, ECRITURE_LENT, FILS_PAR_JOUEUR };
+export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, ECRITURE_LENT, FILS_PAR_JOUEUR, CONTROLE };

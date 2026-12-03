@@ -16,8 +16,8 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612022140-a1549f8950";
-const DATA_CACHE="chang64-data-5e58ad93f420";
+const CACHE="chang64-202612030456-ef91d9715b";
+const DATA_CACHE="chang64-data-86d61e046460";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -69,7 +69,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.5205ca0a8d.js","/prog/app-fonctions-ecrans.21775d6005.js","/prog/app-fonctions-membres.c85c682623.js","/prog/app-demarrage.279d844d79.js","/prog/lecons.2b8a2b5c64.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.c2ddf753af.js"];
+const PROG=["/prog/app-fonctions-socle.5a310261d6.js","/prog/app-fonctions-ecrans.427eabc435.js","/prog/app-fonctions-membres.8189482760.js","/prog/app-demarrage.e61b423a33.js","/prog/lecons.2b8a2b5c64.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.c2ddf753af.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -116,11 +116,32 @@ self.addEventListener("fetch",e=>{
     }))));
     return;
   }
+  /* Les textes (chapitres, badges, nouveautes, lecons, fiches) : reseau
+     d'abord, comme les pages (2026-12-02). La page est neuve des la premiere
+     visite apres une publication ; ses textes, eux, sortaient encore du cache
+     (vu le 02/12 : les chapitres 14 a 16 s'appelaient « … »). */
+  const texte=/^\/data\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges)[-.]/.test(url.pathname);
+  /* Toujours revalide aupres du serveur : le cache HTTP (dix minutes) rendait
+     l'ancien fichier, range ensuite comme neuf jusqu'a la publication suivante. */
+  const neuf=()=>fetch(r,{cache:"no-cache"});
+  if(texte){
+    e.respondWith(new Promise((ok,ko)=>{
+      let fini=false;
+      const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
+      const depuisCache=()=>caches.open(DATA_CACHE).then(c=>c.match(r));
+      const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
+      neuf().then(resp=>{
+        if(resp&&resp.ok){const copy=resp.clone();caches.open(DATA_CACHE).then(c=>ranger(c,r,copy));rendre(resp);return;}
+        depuisCache().then(h=>rendre(h||resp));
+      }).catch(err=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ko(err);}}));
+    }));
+    return;
+  }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
       caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{
         if(hit){ranger(c,r,hit.clone());return hit;}
-        return fetch(r).then(resp=>{
+        return neuf().then(resp=>{
           if(resp&&resp.ok)ranger(c,r,resp.clone());
           return resp;
         });

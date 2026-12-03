@@ -108,6 +108,8 @@ function controlerExo(ex, ou) {
   if (ex.suite) {
     const s = coup(g, ex.sol[0]); g.makeMove(s);
     for (const u of ex.suite) { const m = coup(g, u); if (!m) erreur("suite illegale " + u); g.makeMove(m); }
+    /* La suite finit par un pat (chapitre 23, 2026-12-03). */
+    if (ex.suitePat && (g.moves().length || g.inCheck(g.turn))) erreur("la suite annonce un pat, il n'y en a pas");
   }
 }
 function controler(D) {
@@ -151,10 +153,11 @@ function plan() {
      est au-dela de ce que couvre le test de placement (2026-12-01) : le test
      ne peut pas le faire sauter, et qui a tout trouve y entre.
      d : le boss est une finale, ou la nulle compte comme une defaite (2026-12-02).
-     k : le joueur a les Noirs, lecons et boss (2026-12-03). */
+     k : le joueur a les Noirs, lecons et boss (2026-12-03).
+     v : contre ce boss, la nulle compte comme une victoire (chapitre 23, 2026-12-03). */
   const sec = sectionDe(D), couvert = Math.max(-1, ...D.placement.positions.map(p => D.chapitres.findIndex(c => c.id === p.chapitre)));
   return JSON.stringify(D.chapitres.map((c, i) => Object.assign(c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 },
-    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {}, c.noir ? { k: 1 } : {})));
+    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {}, c.noir ? { k: 1 } : {}, c.boss && c.boss.nulle ? { v: 1 } : {})));
 }
 /* Le rang de la section de chaque chapitre. */
 function sectionDe(D) {

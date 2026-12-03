@@ -52,7 +52,7 @@ Boss : l'ordinateur au niveau 4, avec deux pions de moins.
 - Ce contrôle a fait changer une position (23.3.2) : un deuxième coup y sauvait aussi la partie.
 - Contrôle complet avec le moteur : 799 points, aucun échec (`verifie.js`). Ensuite, seuls les textes et les départs des boss ont changé : contrôle sans moteur refait, 666 points, aucun échec.
 - Chaque phrase (« ton fou attaque… », « la tour doit prendre… ») est vérifiée par programme.
-- Les boss n'ont pas été joués. Avant le premier coup, Stockfish (profondeur 12) donne au joueur 5 pions d'avance au chapitre 22 et 1,7 au chapitre 24, et 0,9 pion de retard au chapitre 23. Le boss du chapitre 22 est donc peut-être un peu facile.
+- Avant le premier coup, Stockfish (profondeur 12) donne au joueur 5 pions d'avance au chapitre 22 et 1,7 au chapitre 24, et 0,9 pion de retard au chapitre 23. Parties jouées ensuite par l'ordinateur du site contre lui-même : le boss 22 gagne 8 fois sur 8 contre un joueur de niveau 2. Il n'est pas facile (voir `a-coder.md`).
 
 ## Maquette (360 et 1280 de large, vrai site construit, rien ne déborde)
 Captures dans `design/apprendre/defendre/captures/` et dans `apprendre-defendre-captures` (dossier de notes). Aucun élément visuel nouveau. Les 33 exercices, posés puis réussis, sont dans `apprendre-defendre-captures/ex/` (dossier de notes).

@@ -73,6 +73,7 @@ async function controlerExo(sf, ex, nom, noir) {
     for (const u of ex.suite) { const m = coup(h, u); if (!m) { jouable = false; break; } h.makeMove(m); }
     T(nom + " : la suite est jouable", jouable, ex.suite.join(" "));
     if (jouable && ex.suiteMat) T(nom + " : la suite finit par un mat", h.isCheckmate());
+    if (jouable && ex.suitePat) T(nom + " : la suite finit par un pat", h.isStalemate());
     if (jouable && ex.suiteCalme) T(nom + " : la suite finit par un coup calme (suiteCalme)", !h.history[h.history.length - 1].m.captured);
     else if (jouable && !ex.suiteMat) T(nom + " : la suite finit par une prise", h.history[h.history.length - 1].m.captured > 0);
   }
@@ -178,7 +179,11 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Section Strategie (QCM du 02/12). */
   actives: { manque: "pp", niveau: 3 }, echanges: { manque: "p", niveau: 3 }, planifier: { manque: "", niveau: 3 },
   /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
-  blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 } };
+  blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
+  /* Section Defendre et sauver (QCM du 03/12). */
+  parer: { manque: "n", niveau: 4 }, intermediaire: { manque: "pp", niveau: 4 } };
+/* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
+const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
 const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niveau: 4 }, roipions: { pieces: "KPPPPkppp", niveau: 4 }, contrepion: { pieces: "KRkpp", niveau: 4 } };
 (async () => {
@@ -215,6 +220,12 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
       continue;
     }
     const compte = (x, coul) => x.fen().split(" ")[0].replace(/[^a-zA-Z]/g, "").split("").filter(p => (p === p.toUpperCase()) === (coul === "w")).sort().join("");
+    T(c.id + " boss : une nulle le bat seulement au chapitre 23", !!c.boss.nulle === !!BOSS_SAUVER[c.id]);
+    if (BOSS_SAUVER[c.id]) {
+      const V = BOSS_SAUVER[c.id], man = compte(depart, "w").split(""); for (const x of compte(g, "w")) { const k = man.indexOf(x); if (k >= 0) man.splice(k, 1); }
+      T(c.id + " boss : il manque au joueur « " + V.manque + " », les Noirs sont au complet, niveau " + V.niveau, g.turn === 0 && man.join("") === V.manque && compte(g, "b") === compte(depart, "b") && c.boss.niveau === V.niveau, man.join(""));
+      continue;
+    }
     T(c.id + " boss : les Blancs ont toutes leurs pieces et commencent", g.turn === 0 && compte(g, "w") === compte(depart, "w"));
     /* Handicap : une piece (chapitres 2 a 5) ou deux pions (chapitre 6). */
     const manque = compte(depart, "b").split(""), reste = compte(g, "b").split("");

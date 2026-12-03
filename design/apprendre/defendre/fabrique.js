@@ -1,7 +1,7 @@
 /* Ecrit src/chemin/{parer,sauver,intermediaire}.json depuis textes.js (francais
    a relire) et langues/<code>.txt : une ligne par texte, dans l'ordre de
    textes.js, memes cases citees que le francais, sinon on s'arrete.
-   plan.json n'est pas touche (il attend la fusion des Ouvertures).
+   Ajoute la section 6 a plan.json.
    fautes : releve.json, Stockfish profondeur 20, regle de strategie/releve.js,
    plus les coups qui ont leur propre raison et perdent au moins 1,6 pion.
    Usage : node design/apprendre/defendre/fabrique.js */
@@ -58,4 +58,10 @@ for (const c of D.chapitres) {
   Object.assign(o.boss, { titre: T(c.boss.titre), intro: T(c.boss.intro), gagne: T(c.boss.gagne) });
   fs.writeFileSync(path.join(CH, c.id + ".json"), JSON.stringify(o, null, 2) + "\n");
 }
+const P = JSON.parse(fs.readFileSync(path.join(CH, "plan.json"), "utf8"));
+for (const c of D.chapitres) if (!P.chapitres.includes(c.id)) P.chapitres.push(c.id);
+const s = { id: D.section.id, de: D.section.de, titre: T(D.section.titre), desc: T(D.section.desc) }, k = P.sections.findIndex(x => x.id === s.id);
+if (k < 0) P.sections.push(s); else P.sections[k] = s;
+P.aVenir = { en: "Coming next: thinking before you move.", fr: "À venir : penser avant de jouer.", es: "Próximamente: pensar antes de jugar.", pt: "Em breve: pensar antes de jogar.", de: "Demnächst: erst denken, dann ziehen.", ru: "Скоро: сначала думать, потом ходить.", it: "In arrivo: pensare prima di giocare.", tr: "Yakında: oynamadan önce düşünmek.", pl: "Wkrótce: najpierw myśl, potem ruch.", id: "Segera hadir: berpikir sebelum melangkah." };
+fs.writeFileSync(path.join(CH, "plan.json"), JSON.stringify(P, null, 2) + "\n");
 console.log(FR.length + " textes, " + alertes + " alerte(s)");

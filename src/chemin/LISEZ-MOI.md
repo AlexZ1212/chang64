@@ -15,6 +15,7 @@ on construit le site.
 | `actives.json`, `echanges.json`, `planifier.json` | Chapitres 14 à 16, section « Stratégie » (2026-12-02). |
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
+| `parer.json`, `sauver.json`, `intermediaire.json` | Chapitres 22 à 24, section « Défendre et sauver » (2026-12-03). Écrits par `design/apprendre/defendre/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -79,6 +80,10 @@ les badges des bases (décision d'Alexandre du 01/12).
   s'ouvre (QCM du 02/12, chapitre 8 compris).
   Section Ouvertures : toutes les pièces, niveau 3, depuis l'italienne avec les
   Blancs (chapitre 20), depuis la position de départ avec les Noirs (chapitre 21).
+  Section Défendre et sauver (`BOSS_TACTIQUE` et `BOSS_SAUVER`) : niveau 4 sans un
+  cavalier (22), niveau 2 avec deux pions de moins chez les Blancs (23), niveau 4
+  avec deux pions de moins (24). Avec `"nulle": true` (chapitre 23 seulement), une
+  nulle bat le boss.
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la
@@ -126,6 +131,7 @@ soit vrai** :
 | `sansPat` | `true` : « joue un coup qui ne fait pas pat, n'importe lequel ». `sol` liste exactement les coups qui ne font pas pat, `pat` ceux qui le font, chacun avec sa raison dans `faux` ; aucun coup accepté ne doit donner une pièce. La construction s'arrête sinon. |
 | `interdit` | Ces coups sont illégaux (un roque interdit). |
 | `suiteMat` | La `suite` finit par un mat. |
+| `suitePat` | La `suite` finit par un pat (chapitre 23) ; la construction le vérifie. |
 | `controleSuite` | Par Stockfish (2026-12-01) : chaque coup de la `suite` est l'un des meilleurs, la défense de l'ordinateur comme le coup que le joueur rejoue. Avec une `suite`, une seule solution : la suite part du premier coup de `sol`. |
 | `nonDefendues`, `defendues` | Les cases citées portent une pièce que les Noirs ne peuvent pas, ou peuvent, reprendre. |
 | `compte` | `{ "case": "d5", "attaquants": 2, "defenseurs": 1 }`. |

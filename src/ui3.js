@@ -2216,6 +2216,12 @@ function debutStatut(cls,txt){
   const s=$("debutStatus");s.className="status"+(cls?" "+cls:"");s.textContent=txt;
   if(txt&&typeof announce==="function")announce(txt,"status");
 }
+/* Le coup joue par l'application est dit au lecteur d'ecran, comme en partie
+   (2026-12-03) : le coup noir d'avant l'exercice, la reponse et la suite. */
+function debutAnnoncer(m){
+  if(typeof announce!=="function")return;
+  try{const s=game.san(m);announce(t("Opponent: {move}",{move:typeof sanEnMots==="function"?sanEnMots(s):s}),"move");}catch(e){}
+}
 function debutCharger(){
   const E=leconEtapes();
   if(!E[lecon.e]){lecon.e=0;lecon.x=0;}
@@ -2263,7 +2269,7 @@ function debutCharger(){
     setTimeout(()=>{
       if(g!==lecon.gen||mode!=="debut")return;
       const m=game.moves().find(x=>game.uci(x)===ex.avant);
-      if(m){game.makeMove(m);lastMove=m;if(typeof SON!=="undefined"&&SON.coup)try{SON.coup(m,0);}catch(e){}}
+      if(m){debutAnnoncer(m);game.makeMove(m);lastMove=m;if(typeof SON!=="undefined"&&SON.coup)try{SON.coup(m,0);}catch(e){}}
       legalCache=game.moves();lecon.occupe=false;
       render();
     },650);
@@ -2339,7 +2345,7 @@ function debutEssai(m,ex){
       if(g!==lecon.gen||mode!=="debut")return;
       const r=game.moves().find(x=>game.uci(x)===ex.reponse);
       if(!r){debutReussi(ex);return;}
-      game.makeMove(r);lastMove=r;lecon.deux=true;lecon.occupe=false;
+      debutAnnoncer(r);game.makeMove(r);lastMove=r;lecon.deux=true;lecon.occupe=false;
       legalCache=game.moves();marks={};
       debutStatut("",ex.ensuite||ex.consigne);
       render();
@@ -2364,7 +2370,7 @@ function debutSuite(ex,i,g){
     if(g!==lecon.gen||mode!=="debut")return;
     const m=game.moves().find(x=>game.uci(x)===ex.suite[i]);
     if(!m){debutReussi(ex);return;}
-    game.makeMove(m);lastMove=m;render();   /* render() fait entendre le coup */
+    debutAnnoncer(m);game.makeMove(m);lastMove=m;render();   /* render() fait entendre le coup */
     debutSuite(ex,i+1,g);
   },750);
 }

@@ -1,29 +1,27 @@
-# À coder après la fusion de la branche des Ouvertures
+# Ce qui reste à faire (chapitres 22 à 24)
 
-Rien de tout cela n'est fait : ces fichiers sont encore modifiés par la session Ouvertures.
-Les numéros de ligne sont ceux d'avant la fusion.
+## Fait
+Plan du chemin, section 6, quatre badges (français et anglais), boss 23 battu par une nulle, coup des Noirs dit au lecteur d'écran, contrôles et test `check_chemin_defendre.js`.
+L'annonce vaut pour toutes les leçons du site où l'application joue un coup, pas seulement pour ces chapitres.
 
-## Ajouter les trois chapitres
-- `plan.json` : `parer`, `sauver`, `intermediaire` après les chapitres des Ouvertures. Section `defendre`, qui commence à `parer`. Phrase : « À venir : penser avant de jouer. »
-- `functions/api/groupe/regles.js` (`CHAPITRES_CONNUS`) : les trois identifiants.
-- Quatre badges : `badges-catalogue.js`, `badges-medailles.json`, `badges-textes/`, `CHEMIN_SECTION_BADGE` dans `apprendre.js`.
-- `nouveautes.json`, `LISEZ-MOI.md` (champs `suitePat` et `nulle`).
+## Reste, après l'accord d'Alexandre sur le français des chapitres 23 et 24
+1. `langues/<code>.txt` pour es, pt, de, ru, it, tr, pl, id : une ligne par texte, dans l'ordre de `textes.js` (182 textes). Puis `node design/apprendre/defendre/fabrique.js`.
+2. Les quatre badges dans `src/badges-textes/` pour ces huit langues.
+3. Une entrée en tête de `src/nouveautes.json`, dans les dix langues.
 
-## La nulle compte contre le boss 23, et lui seul
-- `chemin_build.js`, `plan()` : si `boss.nulle`, ajouter `{ nu: 1 }` au chapitre (à côté de `d`).
-- `apprendre.js`, `bossFin()` : avec `nu`, une nulle suit le même chemin qu'une victoire.
-- La carte de fin (`bossCarteMontrer`) et la phrase de victoire doivent aussi accepter cette nulle.
+## Reste, quand la machine est libre
+1. `check_chemin_positions.js` en entier (Stockfish). Un essai fait avant la fusion n'a trouvé qu'une erreur, corrigée depuis.
+2. Les mesures à 360 px dans les dix langues (Chrome).
+3. D'autres parties de boss, si Alexandre veut régler leur force.
 
-## Les contrôles (`check_chemin_positions.js`)
-- Boss : `parer` (manque « n », niveau 4) et `intermediaire` (manque « pp », niveau 4) dans la table `BOSS_TACTIQUE`.
-- Boss `sauver` : c'est aux Blancs qu'il manque deux pions. Il lui faut sa propre règle (niveau 2, 19 coups ou plus au départ, `nulle: true`).
-- `suitePat` : vérifier que la suite finit par un pat.
+## Parties de boss
+Le joueur est l'ordinateur du site. Pas de livre d'ouvertures, pas de pendule.
 
-## Les Noirs jouent d'abord (`debutCharger`, `ui3.js` vers 2257)
-- **Lecteur d'écran** : aujourd'hui, le coup noir n'est pas annoncé. Garder son nom avant de le jouer (`game.san(m)`), puis dire « Adversaire : … » avec `announce(t("Opponent: {move}", …), "move")`, comme en partie. Ce texte existe déjà dans les dix langues. Même chose pour les coups noirs de `debutSuite`.
-- **Reprise d'un coup** : il n'y en a pas dans une leçon. Un mauvais coup n'est pas joué, et le bouton « Reprendre » ne sert qu'en partie. Le coup noir ne peut donc pas être annulé. À vérifier par un test : après un mauvais coup, puis après un indice, la position reste celle d'après le coup noir, et il n'est pas rejoué.
-- **Revenir sur l'exercice** : le coup noir se rejoue, une seule fois, car `lecon.gen` change.
-- **« Les Blancs jouent »** : aucune leçon n'affiche cette phrase aujourd'hui. La consigne suffit, donc ne pas en ajouter une deuxième. À vérifier par un test : le message n'est écrit qu'une fois au chargement, et pas une deuxième fois après le coup noir.
+| Boss | Joueur | Parties | Victoires | Nulles | Défaites | Non finies |
+|---|---|---|---|---|---|---|
+| 22 (niveau 4, un cavalier de moins) | niveau 2 | 8 | 0 | 0 | 8 | 0 |
+| 22 | niveau 3 | 3 | 1 | 0 | 1 | 1 |
+| 23 (niveau 2, deux pions de moins chez toi) | niveau 2 | 12 | 5 | 1 | 6 | 0 |
+| 24 (niveau 4, deux pions de moins) | niveau 3 | 9 | 3 | 0 | 6 | 0 |
 
-## Les langues
-`langues/en.txt` est fait (une ligne par texte, dans l'ordre de `textes.js`). Les huit autres attendent l'accord d'Alexandre sur le français. Puis : `node design/apprendre/defendre/fabrique.js`.
+Les séries ont été arrêtées avant la fin pour laisser la machine à la suite complète. C'est peu de parties.

@@ -20,19 +20,22 @@
     "roipions",
     "contrepion",
     "blancs",
-    "noirs"
+    "noirs",
+    "parer",
+    "sauver",
+    "intermediaire"
   ],
   "aVenir": {
-    "en": "Coming next: defending and saving.",
-    "fr": "À venir : défendre et sauver.",
-    "es": "Próximamente: defender y salvar.",
-    "pt": "Em breve: defender e salvar.",
-    "de": "Demnächst: verteidigen und retten.",
-    "ru": "Скоро: защита и спасение.",
-    "it": "In arrivo: difendere e salvare.",
-    "tr": "Yakında: savunma ve kurtarma.",
-    "pl": "Wkrótce: obrona i ratunek.",
-    "id": "Segera hadir: bertahan dan menyelamatkan."
+    "en": "Coming next: thinking before you move.",
+    "fr": "À venir : penser avant de jouer.",
+    "es": "Próximamente: pensar antes de jugar.",
+    "pt": "Em breve: pensar antes de jogar.",
+    "de": "Demnächst: erst denken, dann ziehen.",
+    "ru": "Скоро: сначала думать, потом ходить.",
+    "it": "In arrivo: pensare prima di giocare.",
+    "tr": "Yakında: oynamadan önce düşünmek.",
+    "pl": "Wkrótce: najpierw myśl, potem ruch.",
+    "id": "Segera hadir: berpikir sebelum melangkah."
   },
   "sections": [
     {
@@ -173,6 +176,18 @@
         "tr": "Başta ne oynayacağını bilmek, önce Beyazla sonra Siyahla, ve her hamleyi anlamak.",
         "pl": "Wiedzieć, co grać na początku, najpierw białymi, potem czarnymi, i rozumieć każdy ruch.",
         "id": "Tahu apa yang dimainkan di awal, dengan Putih lalu dengan Hitam, dan memahami setiap langkah."
+      }
+    },
+    {
+      "id": "defendre",
+      "de": "parer",
+      "titre": {
+        "en": "Defend and save",
+        "fr": "Défendre et sauver"
+      },
+      "desc": {
+        "en": "Stop a threat, save a lost game, and play a move your opponent doesn't expect.",
+        "fr": "Parer une menace, sauver une partie perdue, et jouer un coup que l'adversaire n'attend pas."
       }
     }
   ]

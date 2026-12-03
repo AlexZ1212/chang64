@@ -1835,11 +1835,18 @@ const BOT_OUVERTURES={
 /* Nombre de demi-coups (les deux camps) pendant lesquels l'ordinateur suit
    le repertoire, selon sa force. */
 /* Remplace par livreOrdi(elo) dans engine_browser.js (2026-11-21). */
+/* Boss joue avec les Noirs (chapitre 21, 2026-12-03) : il part de la position
+   de depart et suit le repertoire, en ouvrant par e4 ou d4, les deux coups que
+   le chapitre apprend a contrer. Sans cela il jouait toujours Cc3. */
+function bossAvecNoirs(){
+  return typeof cheminPartieActive==="function"&&cheminPartieActive()&&myColor===B&&gameStartFen===new Game().fen();
+}
 function botLivre(){
-  if(typeof gameStartFen!=="undefined"&&gameStartFen)return null;
+  const boss=typeof gameStartFen!=="undefined"&&!!gameStartFen&&bossAvecNoirs();
+  if(typeof gameStartFen!=="undefined"&&gameStartFen&&!boss)return null;
   if(sanList.length>=livreOrdi(eloPartie()))return null;
   const propre=x=>x.replace(/[+#!?]/g,"");
-  const e=BOT_OUVERTURES[sanList.map(propre).join(" ")];
+  const e=boss&&!sanList.length?"e4 5|d4 4":BOT_OUVERTURES[sanList.map(propre).join(" ")];
   if(!e)return null;
   const choix=e.split("|").map(x=>{const p=x.split(" ");return {san:p[0],poids:+p[1]||1};});
   let tirage=Math.random()*choix.reduce((a,c)=>a+c.poids,0),voulu=choix[choix.length-1].san;
@@ -3877,7 +3884,8 @@ ecranDeclarer("puzzles",{onglets:["tab-puzzles"],blocs:["pane-puzzles"],plateau:
   const screen=opts.screen||(opts.daily?"daily":"menu");
   if(typeof showSolveScreen==="function")showSolveScreen(screen);
 }});
-ecranDeclarer("debut",{onglets:["tab-apprendre"],blocs:["pane-debut"],plateau:true,commun:true,ouvrir(){debutOuvrir();}});
+/* Une lecon jouee avec les Noirs ne laisse pas l'echiquier retourne derriere elle. */
+ecranDeclarer("debut",{onglets:["tab-apprendre"],blocs:["pane-debut"],plateau:true,commun:true,fermer(){flipped=false;},ouvrir(){debutOuvrir();}});
 ecranDeclarer("friend",{onglets:["tab-friend","tab-jouer"],blocs:["pane-friend"],plateau:true,commun:true,ouvrir(){
   renderDailyChips();rebuildAmi();showAmi();
   if(typeof renderAmiHistory==="function")renderAmiHistory();

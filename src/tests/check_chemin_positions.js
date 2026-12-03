@@ -46,9 +46,10 @@ function reprises(ex, caseNom) {
   function caseDe(m) { return g.uci(m).slice(0, 2); }
 }
 
-async function controlerExo(sf, ex, nom) {
+/* noir : le joueur a les Noirs (chapitre 21, 2026-12-03). */
+async function controlerExo(sf, ex, nom, noir) {
   const g = partie(ex);
-  T(nom + " : les Blancs jouent", g.turn === 0);
+  T(nom + " : " + (noir ? "les Noirs" : "les Blancs") + " jouent", g.turn === (noir ? 1 : 0));
   const legaux = g.moves().map(m => g.uci(m));
   T(nom + " : solutions legales", ex.sol.every(u => legaux.includes(u)), ex.sol.join(" "));
   if (ex.cible) T(nom + " : la case marquee est l'arrivee de la solution", ex.sol[0].slice(2, 4) === ex.cible);
@@ -139,7 +140,10 @@ async function controlerExo(sf, ex, nom) {
     T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
     T(nom + " : strategie, l'idee de la lecon est le meilleur coup, a 0,3 pion pres", ex.sol.some(u => cp(u) >= top - 30), resume);
     T(nom + " : strategie, les coups acceptes sont tous presque aussi bons", bons.every(u => cp(u) >= top - 70), bons.map(u => u + ":" + cp(u)).join(" "));
-    T(nom + " : strategie, aucun coup refuse n'est aussi bon", !reste.length || reste[0].cp <= top - 25, resume);
+    /* Un refus douteux a cette profondeur est rejuge a la 18, celle du releve (2026-12-03). */
+    const proches = [];
+    for (const x of reste.filter(x => x.cp > top - 25)) { const d = -(await sf.evaluer(ex.fen, 17, [x.uci])).cp, h = -(await sf.evaluer(ex.fen, 17, [ex.sol[0]])).cp; if (d > h - 25) proches.push(x.uci + ":" + d + " contre " + h); }
+    T(nom + " : strategie, aucun coup refuse n'est aussi bon", !proches.length, resume + " | " + proches.join(" "));
     const F = ex.fautes || [];
     /* Une faute douteuse a la profondeur 14 est rejugee a la 18, celle du releve. */
     const douteuses = [];
@@ -172,7 +176,9 @@ async function controlerExo(sf, ex, nom) {
    et niveau de l'ordinateur. */
 const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 },
   /* Section Strategie (QCM du 02/12). */
-  actives: { manque: "pp", niveau: 3 }, echanges: { manque: "p", niveau: 3 }, planifier: { manque: "", niveau: 3 } };
+  actives: { manque: "pp", niveau: 3 }, echanges: { manque: "p", niveau: 3 }, planifier: { manque: "", niveau: 3 },
+  /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
+  blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
 const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niveau: 4 }, roipions: { pieces: "KPPPPkppp", niveau: 4 }, contrepion: { pieces: "KRkpp", niveau: 4 } };
 (async () => {
@@ -189,7 +195,7 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
     T(c.id + " : entre 3 et 6 lecons", c.etapes.length >= 3 && c.etapes.length <= 6, String(c.etapes.length));
     for (let i = 0; i < c.etapes.length; i++) {
       T(c.id + " lecon " + (i + 1) + " : 2 a 4 exercices", c.etapes[i].exos.length >= 2 && c.etapes[i].exos.length <= 4, String(c.etapes[i].exos.length));
-      for (let j = 0; j < c.etapes[i].exos.length; j++) await controlerExo(sf, c.etapes[i].exos[j], c.id + " " + (i + 1) + "." + (j + 1));
+      for (let j = 0; j < c.etapes[i].exos.length; j++) await controlerExo(sf, c.etapes[i].exos[j], c.id + " " + (i + 1) + "." + (j + 1), c.noir);
     }
     /* Le boss : une position de depart ou il manque une piece aux Noirs. */
     const g = new Game(c.boss.fen), depart = new Game();
@@ -223,7 +229,8 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
       /* Le dernier boss des bases (chapitre 9) joue un cran plus fort. */
       T(c.id + " boss : niveau le plus facile (niveau 2 pour le chapitre 9)", c.boss.niveau === 1 || (c.boss.niveau === 2 && c.id === "mat2"));
     }
-    T(c.id + " boss : la partie est jouable (20 coups au depart)", g.moves().length === 20);
+    T(c.id + " boss : la partie est jouable (" + ((E && E.coups) || 20) + " coups au depart)", g.moves().length === ((E && E.coups) || 20), g.moves().length);
+    if (c.noir) T(c.id + " boss : la position de depart, le joueur a les Noirs", c.boss.fen === depart.fen());
   }
 
   console.log("\n--- Test de placement ---");

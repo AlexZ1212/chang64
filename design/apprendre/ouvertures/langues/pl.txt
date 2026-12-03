@@ -1,0 +1,116 @@
+Debiuty
+Wiedzieć, co grać na początku, najpierw białymi, potem czarnymi, i rozumieć każdy ruch.
+Otwieranie białymi
+Partia włoska, początek na wszystkie twoje partie: pomysł każdego ruchu, błędy, które warto ukarać, i co dalej.
+Mały ruch pionem przygotowuje duży
+W rozdziale 7 twój skoczek wyszedł na f3, a goniec na c4: to partia włoska. Oto jej plan: mały ruch pionem na c3, potem pion hetmański na d4. Jeśli czarne zbiją na d4, odbijasz pionem c3 i masz dwa piony w centrum.
+Czarne straciły ruch na h6. Przygotuj d4 małym ruchem piona.
+Pomysł lekcji: najpierw c3, żeby móc odbić na d4 pionem.
+Szukaj małego ruchu pionem, który pilnuje pola d4.
+Twój pion c3 pilnuje pola d4. Jeśli czarny goniec zostanie na c5, twój pion zaatakuje go, wchodząc na d4.
+Pion c3 jest gotowy. Przesuń piona hetmańskiego i zaatakuj czarnego gońca.
+Pomysł lekcji: d4, żeby zająć centrum i zaatakować gońca.
+Szukaj piona, który zajmuje centrum i atakuje gońca c5.
+Twoje dwa piony stoją obok siebie w centrum, a pion d4 atakuje gońca.
+Centrum jest twoje, a czarny goniec się cofnął. Przesuń piona i przegoń skoczka f6.
+Pomysł lekcji: e5, żeby przegonić skoczka f6.
+Szukaj środkowego piona, który atakuje skoczka f6.
+Twój pion atakuje skoczka f6, a centrum idzie dalej do przodu.
+Francuska i sycylijska
+Gdy czarne nie odpowiadają e5, trzymaj się tego samego pomysłu: pion na e4, potem pion na d4 i bierki, które ich bronią. Dwie częste odpowiedzi: obrona francuska, z pionem na e6, i sycylijska, z pionem na c5.
+To obrona francuska. Pion c5 atakuje twojego piona d4. Obroń go innym pionem.
+Pomysł lekcji: c3, żeby odbić na d4 pionem.
+Szukaj piona, który broni d4.
+Jeśli czarne zbiją na d4, odbijesz pionem c3: centrum się trzyma.
+To obrona sycylijska. Pion e5 atakuje twojego skoczka, ale nie pilnuje już d6. Wyceluj w d6 z takiego pola, którego goniec c8 nie zaatakuje, jeśli pion d7 się ruszy.
+Pomysł lekcji: skoczek na b5, żeby wycelować w dziurę na d6.
+Z dwóch pól można celować w d6. Wybierz to, które nie leży na drodze gońca c8.
+Twój skoczek celuje w d6, którego nie pilnuje już żaden czarny pion.
+Dokąd ucieka czarny hetman?
+W obronie skandynawskiej czarne wyprowadzają hetmana, a twój skoczek c3 go atakuje: to było w rozdziale 7. Teraz patrz, dokąd ucieka. Od tego pola zależy twoja odpowiedź.
+Czarny hetman daje ci szacha. Zasłoń się, wyprowadzając bierkę, i zostaw f3 dla drugiego skoczka.
+Pomysł lekcji: zasłonić się gońcem i zostawić f3 dla skoczka.
+Szukaj bierki, która zasłania przed szachem i nie przeszkadza ani skoczkowi g1, ani gońcowi.
+Twój goniec zasłania przed szachem. Potem skoczek pójdzie na f3 i będzie można zrobić roszadę.
+Czarny hetman stoi na tej samej przekątnej co jego król. Skorzystaj z tego.
+Czarny hetman jest na c6, jego król na e8: znajdź bierkę, która go zwiąże.
+Hetman był związany przed swoim królem: zyskujesz hetmana za gońca.
+Czarne kopiują twoje ruchy
+W obronie rosyjskiej twój skoczek bije na e5, a czarne cię kopiują: ich skoczek bije na e4. Twój ruch: hetman idzie na e2 i atakuje tego skoczka. Za nim, na tej samej linii, stoi czarny król.
+Czarne obroniły skoczka pionem d5. Zaatakuj go jeszcze raz, pionem.
+Pomysł lekcji: d3, żeby zaatakować skoczka stojącego przed czarnym królem.
+Szukaj piona, który atakuje skoczka e4.
+Twój pion i hetman atakują skoczka e4. Jeśli odejdzie, twój skoczek e5 się ruszy i odsłoni szacha hetmanem.
+Czarny skoczek uciekł. Odsłoń szacha hetmanem: wybierz pole, z którego twój skoczek atakuje czarnego hetmana i na którym nic nie może go zbić.
+Czarny król zbiłby twojego skoczka. Szukaj drugiego pola, z którego atakuje on czarnego hetmana.
+Twój skoczek e5 zasłania hetmana: znajdź pole, z którego atakuje czarnego hetmana.
+Czarne musiały bronić się przed szachem, a twój skoczek zbił ich hetmana.
+A co po roszadzie?
+Król jest bezpieczny, a bierki wyszły do gry. Przed każdym ruchem zadaj sobie dwa pytania. Która linia jest otwarta dla mojej wieży? Co chciałby zagrać przeciwnik?
+Czarny skoczek zbił na e4, a czarny król nie zrobił roszady. Postaw wieżę na właściwej linii.
+Pomysł lekcji: wieża na e1, na otwartą linię, naprzeciw czarnego króla.
+Szukaj linii, na której czarny skoczek i czarny król stoją jeden za drugim.
+Twoja wieża atakuje skoczka e4, związanego przed swoim królem.
+Czarne chciałyby postawić gońca na g4, żeby związać twojego skoczka f3 z hetmanem. Przeszkodź im.
+Pomysł lekcji: h3, żeby pilnować pola g4.
+Szukaj małego ruchu pionem, który pilnuje pola g4.
+Jeśli goniec wejdzie na g4, zbije go twój pion h3.
+Boss: partia włoska
+Komputer gra na poziomie 3, ze wszystkimi bierkami. Zaczynasz od partii włoskiej: zajmij centrum, zrób roszadę i wypatruj błędów. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz otwierać białymi.
+Odpowiadanie czarnymi
+I przeciw e4, i przeciw d4: co odpowiedzieć, jak rozbić centrum białych i co robić dalej.
+Biały skoczek wskakuje na g5
+W tym rozdziale grasz czarnymi. Na e4 odpowiadaj e5, potem wyprowadź skoczka na c6. Biały goniec często idzie na c4, a biały skoczek czasem wskakuje na g5: oba celują w f7. Broń f7 albo zagrodź gońcowi drogę.
+Biały skoczek i goniec celują w twojego piona f7. Dodaj mu obrońcę i ukryj króla.
+Pomysł lekcji: roszada, żeby bronić f7 wieżą.
+Szukaj ruchu, który ukrywa króla i jeszcze raz broni f7.
+Twojego piona f7 bronią król i wieża.
+Tym razem twój goniec jest jeszcze na f8: nie możesz zrobić roszady. Zagrodź przekątną białego gońca.
+Pomysł lekcji: d5, żeby zamknąć przekątną gońca.
+Białe zbiłyby na f7. Szukaj piona, który zagradza drogę ich gońcowi.
+Twój pion zamyka przekątną gońca do f7 i atakuje tego gońca.
+Biały pion zbił na d5 i atakuje twojego skoczka c6. Zabierz skoczka w bezpieczne miejsce, atakując gońca.
+Pomysł lekcji: skoczek na a5, bezpieczny, z atakiem na gońca.
+Gdyby twój skoczek f6 zbił na d5, biały skoczek wskoczyłby na f7. Szukaj raczej pola, z którego twój skoczek c6 atakuje gońca c4.
+Twój skoczek atakuje gońca c4: zyskujesz ruch. Potem pion na h6 przegoni skoczka g5.
+Rozbić centrum białych
+Białe chcą dwóch pionów w centrum, jak ty w rozdziale 20. Nie daj im się umocnić. Uderz w centrum pionem na d5 albo zyskaj ruch szachem.
+Pion e5 atakuje twojego skoczka. Nie cofaj się: zaatakuj pionem białą bierkę.
+Pomysł lekcji: d5, żeby na atak odpowiedzieć atakiem.
+Szukaj piona, który atakuje gońca c4.
+Twój pion atakuje gońca c4. Jeśli białe zbiją twojego skoczka, zbijesz ich gońca.
+Białe zajęły centrum, a ich pion d4 atakuje twojego gońca. Zabierz go w bezpieczne miejsce, zyskując ruch.
+Pomysł lekcji: szach, żeby zyskać ruch.
+Szukaj pola, z którego twój goniec daje szacha.
+Szach: białe muszą się bronić i nie mają czasu przesuwać pionów.
+Przeciw d4 pilnuj swojego miejsca
+Na d4 odpowiadaj d5, potem wyprowadź skoczka na f6. Jeśli białe grają spokojnie, zajmij swoje miejsce w centrum. Jeśli atakują za wcześnie, jedna z ich bierek często zostaje bez obrony: szukaj jej.
+Białe grają spokojnie. Twój skoczek c6 jest gotowy: zajmij swoje miejsce w centrum.
+Pomysł lekcji: e5, żeby zająć swoje miejsce w centrum.
+Szukaj piona, który idzie o dwa pola i atakuje d4.
+Twój pion grozi wejściem na e4 i przegonieniem gońca d3.
+Białe atakują za wcześnie: ich skoczek chce wskoczyć na c7. Znajdź szacha, który atakuje też tego skoczka.
+Skoczka b5 nic nie broni: szukaj szacha, który go atakuje.
+Twój hetman daje szacha i atakuje skoczka b5: nie wyszedł na darmo.
+Goniec złapany w sieć
+To partia hiszpańska: biały goniec przyszedł na b5, a twoje piony przegoniły go aż na b3. Bierkę, która nie ma już pól, może zbić zwykły pion. Najpierw zaatakuj hetmana, potem zamknij sieć.
+Biały hetman zbił na d4. Przegoń go pionem, który pomoże też zamknąć gońca.
+Szukaj piona, który atakuje hetmana i będzie mógł potem wejść na c4.
+Hetman musi odejść. Potem twój pion wejdzie na c4 i zamknie gońca b3.
+Biały hetman się cofnął. Zamknij sieć wokół gońca b3.
+Szukaj piona, który atakuje gońca b3 i odbiera mu ostatnie pole.
+Goniec b3 wpadł w sieć: dokądkolwiek pójdzie, zbije go jeden z twoich pionów.
+Twój plan czarnymi
+Debiut się kończy: potrzebny ci plan. Najprostszy to dać bierkom oddech: drogę gońcowi, linię wieży.
+Twój goniec c8 jest zamknięty za pionem e6. Daj mu oddech i zajmij centrum.
+Pomysł lekcji: e5, żeby otworzyć drogę gońcowi.
+Szukaj piona, który otwiera przekątną twojego gońca c8.
+Twój goniec c8 widzi teraz aż do h3, a ty grozisz e4, co przegoniłoby skoczka f3.
+Białe piony zaszły daleko. Pion b4 broni piona c5: zaatakuj go i daj oddech wieży a8.
+Pomysł lekcji: a5, żeby zaatakować piona, który broni drugiego, i otworzyć linię wieży.
+Szukaj piona, który atakuje b4.
+Twój pion atakuje b4. Jeśli a3 go broni, bijesz na b4: biały pion z linii a nie może odbić bez straty wieży a1.
+Boss: czarnymi
+Komputer gra na poziomie 3, ze wszystkimi bierkami, i to on zaczyna: grasz czarnymi. Na e4 odpowiadaj e5, na d4 odpowiadaj d5. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz odpowiadać czarnymi.

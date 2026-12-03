@@ -14,6 +14,7 @@ on construit le site.
 | `decouverte.json`, `detourner.json`, `surcharge.json`, `motifs.json` | Chapitres 10 à 13, section « Tactique » (2026-12-01). |
 | `actives.json`, `echanges.json`, `planifier.json` | Chapitres 14 à 16, section « Stratégie » (2026-12-02). |
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
+| `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -57,6 +58,12 @@ les badges des bases (décision d'Alexandre du 01/12).
   `Knight fork`). L'écran du boss propose alors de s'y entraîner.
 - `finale` (facultatif, à la place de `theme`) : une finale jouable d'Explorer
   (`kq`, `kr`, `krr`, `kbn`, `kp`). L'écran du boss propose « S'entraîner : … ».
+- `noir` (facultatif, `true`) : le joueur a les Noirs dans tout le chapitre et
+  contre le boss ; l'échiquier est retourné. Chaque exercice a alors les Noirs
+  au trait, et le boss part de la position de départ (chapitre 21).
+- `liens` (facultatif, trois au plus) : les pages d'ouvertures citées sous le
+  boss, chacune `{ "famille": nom anglais, "titre": { … } }`. L'adresse vient
+  de la famille (`openingHref`), le titre est celui de la page.
 - `etapes` : 3 à 6 leçons, chacune de 2 à 4 exercices.
 - `boss` : la partie de fin de chapitre contre l'ordinateur, depuis la position
   `fen`, sans pendule. `niveau` : 1 (700), 2 (1100), 3 (1600) ou 4 (1900).
@@ -70,6 +77,8 @@ les badges des bases (décision d'Alexandre du 01/12).
   Section Finales : trois finales gagnantes, niveau 4 (`BOSS_FINALE`). Contre un
   boss `finale`, **une nulle compte comme une défaite** : à trois, la suite
   s'ouvre (QCM du 02/12, chapitre 8 compris).
+  Section Ouvertures : toutes les pièces, niveau 3, depuis l'italienne avec les
+  Blancs (chapitre 20), depuis la position de départ avec les Noirs (chapitre 21).
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la

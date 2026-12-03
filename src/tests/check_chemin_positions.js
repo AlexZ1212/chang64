@@ -22,6 +22,7 @@ const { Game } = require(path.join(SRC, "engine.js"));
 const CHEMIN = require(path.join(SRC, "chemin_build.js"));
 const { CODES } = require(path.join(SRC, "langues", "registre.js"));
 const { ouvrir } = require("./outils/stockfish_node.js");
+const TABLE = require("./outils/finales_controle.js");
 
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
@@ -80,6 +81,35 @@ async function controlerExo(sf, ex, nom) {
     const att = new Set(g.moves().filter(m => g.uci(m).slice(2, 4) === ex.compte.case).map(m => g.uci(m).slice(0, 2))).size;
     const r = reprises(ex, ex.compte.case), def = r.length ? Math.max(...r.map(x => x.n)) : 0;
     T(nom + " : " + ex.compte.attaquants + " attaquants et " + ex.compte.defenseurs + " defenseurs sur " + ex.compte.case, att === ex.compte.attaquants && def === ex.compte.defenseurs, att + " / " + def);
+  }
+  /* table (section Finales, 2026-12-02) : le resultat exact de chaque coup, sans
+     moteur. Roi et tour contre roi : l'idee est le mat le plus court, et elle
+     seule ; aussi : un coup de plus au maximum ; fautes : les coups qui ne
+     gagnent plus, tous et eux seuls. Ailleurs : un seul coup garde le resultat. */
+  if (ex.table) {
+    const L = TABLE.coups(ex.fen), n = u => L.find(x => x.uci === u).n, dit = L.map(x => x.uci + ":" + x.n).join(" ");
+    T(nom + " : table, tous les coups legaux y sont", tri(L.map(x => x.uci)) === tri(legaux), dit);
+    if (TABLE.genre(ex.fen) === "KRk") {
+      const best = Math.min(...L.filter(x => x.n >= 0).map(x => x.n));
+      T(nom + " : table, les solutions sont le mat le plus court, et lui seul", tri(L.filter(x => x.n === best).map(x => x.uci)) === tri(ex.sol), dit);
+      if (ex.aussi) {
+        T(nom + " : table, les autres coups acceptes matent un coup plus tard au plus", ex.aussi.every(u => n(u) >= 0 && n(u) <= best + 2), dit);
+        T(nom + " : table, les fautes sont les coups qui ne gagnent plus, et eux seuls", tri(L.filter(x => x.n < 0).map(x => x.uci)) === tri(ex.fautes || []), dit);
+        const pire = Math.max(best, ...ex.aussi.map(n));
+        T(nom + " : table, tout coup refuse est plus lent", L.every(x => x.n < 0 || ex.sol.includes(x.uci) || ex.aussi.includes(x.uci) || x.n > pire), dit);
+      }
+      if (ex.suite) {
+        const h = partie(ex); h.makeMove(coup(h, ex.sol[0])); let seul = true;
+        for (let k = 0; k < ex.suite.length; k++) {
+          if (k % 2) { const K = TABLE.coups(h.fen()), m = Math.min(...K.filter(x => x.n >= 0).map(x => x.n)); if (K.filter(x => x.n === m).map(x => x.uci).join() !== ex.suite[k]) seul = false; }
+          h.makeMove(coup(h, ex.suite[k]));
+        }
+        T(nom + " : table, chaque coup de la suite est le seul plus court", seul);
+      }
+      return;
+    }
+    const top = Math.max(...L.map(x => x.n));
+    T(nom + " : table, un seul coup garde le resultat, c'est la solution", tri(L.filter(x => x.n === top).map(x => x.uci)) === tri(ex.sol) && ex.sol.length === 1, dit);
   }
   if (!ex.controle && !ex.aussi && !Object.keys(ex.faux || {}).some(u => u !== "*")) return;
   if (ex.mat && !ex.controle) return;
@@ -143,6 +173,8 @@ async function controlerExo(sf, ex, nom) {
 const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { manque: "pp", niveau: 2 }, surcharge: { manque: "", niveau: 2 }, motifs: { manque: "n", niveau: 3 },
   /* Section Strategie (QCM du 02/12). */
   actives: { manque: "pp", niveau: 3 }, echanges: { manque: "p", niveau: 3 }, planifier: { manque: "", niveau: 3 } };
+/* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
+const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niveau: 4 }, roipions: { pieces: "KPPPPkppp", niveau: 4 }, contrepion: { pieces: "KRkpp", niveau: 4 } };
 (async () => {
   const D = CHEMIN.charger();
   T("le chemin se charge et passe le controle du moteur de regles", (() => { try { CHEMIN.controler(D); return true; } catch (e) { return e.message; } })() === true);
@@ -161,11 +193,17 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
     }
     /* Le boss : une position de depart ou il manque une piece aux Noirs. */
     const g = new Game(c.boss.fen), depart = new Game();
-    /* Boss en finale (chapitre 8) : roi et dame contre roi seul, l'ordinateur
+    /* Boss en finale (chapitre 8, puis 17 a 19) : les pieces dites, l'ordinateur
        a son meilleur niveau, la partie part de zero pour la regle des 50 coups. */
     if (c.boss.finale) {
       const pl = c.boss.fen.split(" ")[0].replace(/[^a-zA-Z]/g, "").split("").sort().join("");
-      T(c.id + " boss : roi et dame contre roi seul, les Blancs commencent", pl === "KQk" && g.turn === 0, pl);
+      const F = BOSS_FINALE[c.id];
+      T(c.id + " boss : les pieces de la finale, les Blancs commencent", !!F && pl === F.pieces && g.turn === 0, pl);
+      if (F && F.niveau) T(c.id + " boss : niveau " + F.niveau, c.boss.niveau === F.niveau);
+      /* Pas au chapitre 8 : un calcul de plus y change la memoire du moteur, et le verdict des chapitres suivants. */
+      const e = F && F.niveau ? await sf.evaluer(c.boss.fen, 18) : { cp: 999 };
+      T(c.id + " boss : Stockfish, les Blancs gagnent", e.cp >= 350, e.cp);
+      if (pl === "KRkp") T(c.id + " boss : table, les Blancs gagnent", TABLE.coups(c.boss.fen).some(x => x.n === 1));
       T(c.id + " boss : la partie n'est ni finie ni nulle au depart", g.moves().length > 0 && !g.isDraw() && c.boss.fen.split(" ")[4] === "0");
       T(c.id + " boss : niveau 1 a 4", [1, 2, 3, 4].includes(c.boss.niveau));
       continue;

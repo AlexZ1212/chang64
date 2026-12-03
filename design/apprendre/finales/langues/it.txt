@@ -1,0 +1,150 @@
+Finali
+Quando restano pochi pezzi: dare matto con una torre, portare un pedone a promozione, fermare quello dell'avversario.
+Dare matto con una torre
+Chiudi il re avversario con la tua torre, avvicina il tuo re, poi dai matto.
+Chiudere la gabbia
+Il re avversario non può attraversare la linea della tua torre: è una gabbia. Cerca la linea che gli lascia meno spazio.
+Chiudi il re nero sulla colonna del bordo.
+La tua torre controlla la colonna g: il re nero non può più lasciare la colonna h.
+L'idea della lezione: la tua torre in g1, per chiudere il re nero sulla colonna h.
+Cerca la colonna proprio accanto al re nero.
+Il re nero è sulla colonna g. Chiudilo tra la tua torre e il bordo.
+La tua torre controlla la colonna f: al re nero restano solo le colonne g e h.
+L'idea della lezione: la tua torre in f8, per lasciare al re nero solo le colonne g e h.
+Chiudi la gabbia, su una casa che il tuo re difende.
+La tua torre controlla la colonna c, e il tuo re la difende: il re nero non può scacciarla.
+L'idea della lezione: la tua torre in c2, difesa dal tuo re.
+Cerca la colonna proprio accanto al re nero, vicino al tuo re.
+La torre attaccata
+Il re avversario attacca la tua torre? Allontanala sulla stessa linea, oppure difendila con il re. In entrambi i casi la gabbia resta chiusa.
+Il re nero attacca la tua torre. Salvala senza lasciare la colonna g.
+La tua torre controlla ancora la colonna g: il re nero resta chiuso sulla colonna h.
+L'idea della lezione: la tua torre più lontano sulla colonna g, in g3 o g4.
+La tua torre deve restare sulla colonna g.
+Il re nero attacca la tua torre. Questa volta non muoverla.
+Il tuo re difende la torre: la gabbia resta chiusa, e il tuo re si è avvicinato.
+L'idea della lezione: il tuo re in c2, per difendere la torre.
+Cerca come difendere la torre con il re.
+Il tuo re viene in aiuto
+La tua torre non può dare matto da sola. Quando la gabbia è chiusa, lascia la torre al suo posto e avvicina il re.
+La tua torre chiude la quinta traversa. Avvicina il tuo re.
+La tua torre controlla la quinta traversa, e il tuo re controlla e3 ed e4: la gabbia del re nero si è ristretta.
+L'idea della lezione: il tuo re in d3, per aiutare la torre.
+La tua torre è ben piazzata. Avanza il re verso il re nero, in diagonale.
+La tua torre chiude la quarta traversa. Da dove passa il tuo re?
+Da f7, il tuo re controlla g6: la gabbia del re nero si è ristretta.
+L'idea della lezione: il tuo re in f7, per aiutare la torre.
+La tua torre è ben piazzata. Avvicina il re, su una casa che tocca g6.
+La mossa di attesa
+A volte i tuoi pezzi sono ben piazzati, ma tocca a te. Fai una mossa di torre che non cambia nulla: il re avversario dovrà muoversi.
+Dai matto in due mosse. Prima aspetta una mossa con la torre, senza lasciare la colonna b.
+Il re nero ha dovuto mettersi di fronte al tuo. Dai matto.
+Matto. Il re nero aveva una sola casa, d1, proprio di fronte al tuo re.
+I re sono uno di fronte all'altro, ma tocca a te. Fai una mossa di attesa, senza aprire la gabbia.
+Al re nero resta una sola mossa, h7: arretra, e il tuo re potrà avanzare.
+L'idea della lezione: una mossa di attesa della torre, sulla colonna g.
+Tieni il re di fronte e la torre sulla colonna g.
+Lo scacco al momento giusto
+I re sono uno di fronte all'altro, con una casa in mezzo, e tocca a te? Dai scacco sulla linea del re avversario: deve arretrare.
+I re sono uno di fronte all'altro. Dai lo scacco che spinge il re nero verso il bordo.
+Il tuo re controlla c3, c4 e c5: il re nero deve andare sulla colonna a.
+L'idea della lezione: scacco in b1, per spingere il re nero sul bordo.
+Cerca lo scacco che spinge il re nero verso il bordo.
+Trova il matto in tre mosse. Prima metti il tuo re di fronte al re nero.
+Il tuo re di fronte, una mossa di attesa, poi lo scacco: è matto.
+L'idea della lezione: il tuo re in c5, di fronte al re nero.
+Cerca il tuo re di fronte al re nero, poi l'attesa, poi lo scacco.
+Il boss: la tua torre contro un pedone
+Il computer gioca al suo livello migliore, con un re e un pedone. Cattura il pedone, chiudi la gabbia, poi dai matto. Una volta catturato il pedone, hai 50 mosse per dare matto. Puoi ritirare una mossa.
+Boss battuto. Sai dare matto con una torre.
+Il re e i suoi pedoni
+Portare un pedone a promozione, fermare quello dell'avversario e scegliere la strada giusta per il tuo re.
+Le tre case da raggiungere
+Guarda due traverse davanti al tuo pedone: la casa di fronte e le due vicine. Se il tuo re si mette su una delle tre, il pedone andrà a donna. Vale fino alla quarta traversa, tranne per un pedone di bordo.
+Il tuo pedone è in e4: le sue tre case sono d6, e6 e f6. Avvicina il tuo re.
+Da d4, il tuo re arriverà su una delle tre case, qualunque cosa giochi il Nero.
+Il re nero arriverebbe in tempo davanti al tuo pedone: la partita sarebbe patta.
+Il tuo pedone è in c4: le sue tre case sono b6, c6 e d6. Trova il passo giusto.
+Da b5, il tuo re tocca b6 e c6. Se il re nero va in c7 per controllarle, gioca il re in c5, di fronte a lui: dovrà cedere.
+Il re nero controllerebbe le tre case: la partita sarebbe patta.
+Il tuo pedone è in e2: le sue tre case sono d4, e4 e f4. Il re nero tocca d4: passa dall'altra parte.
+Da f2, il tuo re andrà verso e4 o f4, lontano dal re nero.
+Il pedone di bordo
+Sulla colonna a o h, l'angolo decide tutto. Se il re avversario ci si mette davanti al tuo pedone, la partita è patta. Quando attacchi, sbarragli la strada. Quando difendi, corri verso l'angolo.
+Il re nero vuole andare nell'angolo a8. Sbarragli la strada.
+Il tuo re controlla a8, b8 e c8: il re nero non passerà, e il tuo pedone andrà a donna.
+Il re nero raggiungerebbe l'angolo: la partita sarebbe patta.
+Il pedone nero vuole andare in a1. Salva la patta: avvicina il tuo re all'angolo.
+Da c1, il tuo re tocca b1 e b2, vicinissimo all'angolo: il pedone nero non andrà a donna.
+Il re nero ti chiuderebbe l'angolo, e il suo pedone andrebbe a donna.
+Due pedoni che si proteggono
+Due pedoni vicini possono proteggersi senza il tuo re. Se l'avversario avanza un pedone, vai a fermarlo: i tuoi ti aspetteranno.
+Il tuo pedone b4 difende il tuo pedone c5. Vai a fermare il pedone nero.
+Il pedone h3 non passerà più. E se il re nero va a catturare b4, il tuo pedone c5 andrà a donna.
+Il pedone nero andrebbe a donna.
+I tuoi pedoni d4 ed e4 sono fianco a fianco. Vai a fermare il pedone nero.
+Da d3, il tuo re raggiunge il pedone g4 e resta accanto ai tuoi pedoni.
+Il tuo re non raggiungerebbe più il pedone nero: perderesti la vittoria.
+Il pedone lontano dal re
+Un pedone passato non ha più nessun pedone avversario che lo fermi. Se è lontano dal re avversario, quel re deve rincorrerlo e lascia soli gli altri suoi pedoni.
+Il re nero attacca il tuo pedone f4, ma il tuo pedone a3 è lontano da lui. Che cosa giochi?
+Se il re nero cattura f4, non raggiunge più il tuo pedone a. Se lo rincorre, il tuo re va ad aiutare i tuoi pedoni dall'altra parte.
+Il re nero avrebbe il tempo di catturare f4 e di fermare il tuo pedone a: la vittoria ti sfuggirebbe.
+Il tuo pedone b4 è perso. Mentre il re nero lo cattura, dove va il tuo re?
+Da e3, il tuo re va in f4 e attacca il pedone g4. Il re nero è troppo lontano per difenderlo.
+Il tuo re non arriverebbe abbastanza in fretta sui pedoni neri: la vittoria ti sfuggirebbe.
+Una strada, due obiettivi
+Per un re, la strada in diagonale è corta quanto quella dritta. Scegli quella che serve due volte.
+Puoi catturare il pedone h6, ma c'è di meglio: attaccalo e sbarra la strada al re nero.
+Da g6, il tuo re controlla f5 e g5, e attacca ancora h6. Il re nero non raggiungerà il tuo pedone d4.
+Il re nero raggiungerebbe il tuo pedone d4: la partita sarebbe patta.
+Il pedone nero corre a donna. Salva la patta: trova il passo che serve due volte.
+Da c6, il tuo re attacca c5 e si avvicina a d7, per aiutare il tuo pedone e5. Se il pedone nero avanza, anche il tuo andrà a donna.
+Il pedone nero andrebbe a donna, e il tuo pedone verrebbe fermato.
+Il boss: un pedone in più
+Il computer gioca al suo livello migliore. Hai un pedone in più, lontano dal suo re. Fai avanzare il tuo re, spingi quel pedone al momento giusto, fai una donna e dai matto. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai portare un pedone a promozione.
+Un pezzo contro un pedone
+Fermare un pedone con un alfiere, un cavallo o una torre: trovare la casa giusta, al momento giusto.
+L'alfiere sorveglia la strada
+Un alfiere ferma un pedone da lontano: gli basta controllare una casa davanti a lui. Scegli una casa da cui il re avversario non lo scacci subito.
+Il pedone nero è a due passi dalla promozione. Salva la patta: controlla f2 con il tuo alfiere.
+Da d4, il tuo alfiere controlla f2. Se il pedone ci va, lo catturi: anche se il re nero riprende, la partita è patta.
+Controlla f2 con il tuo alfiere, senza regalarlo: il re nero tocca d4.
+Da h4, il tuo alfiere controlla f2 al sicuro. Il pedone nero non andrà a donna.
+Il re nero catturerebbe il tuo alfiere.
+Ognuno ha un pedone. Ferma il pedone nero controllando e1, e il tuo vincerà la corsa.
+Da c3, il tuo alfiere controlla e1. Se il pedone ci va, lo catturi: anche se il re nero riprende, il tuo pedone b6 andrà a donna.
+Il re nero catturerebbe il tuo alfiere: non vinceresti più.
+Il pedone nero andrebbe a donna: non vinceresti più.
+Il cavallo guadagna una mossa
+Un cavallo vede poche case. Ma uno scacco obbliga il re avversario a muoversi: guadagni una mossa per avvicinarti al pedone.
+Il pedone nero è a un passo dalla promozione. Trova lo scacco che lo raggiunge.
+Scacco, e il tuo cavallo attacca c2: catturi il pedone alla mossa successiva.
+Ancora un pedone a un passo dalla promozione. Dai scacco, poi vai a controllare h1.
+Da g3, il tuo cavallo controlla h1: se il pedone va a donna, la catturi.
+La torre separa il re dal suo pedone
+Un pedone ha bisogno del suo re. Metti la torre su una traversa tra i due: il re avversario non può più aiutare il suo pedone.
+Il tuo re è lontano. Separa il re nero dal suo pedone.
+La tua torre controlla la quinta traversa: il re nero non passa più. Se il pedone avanza da solo, la torre andrà a catturarlo.
+Il re nero raggiungerebbe il suo pedone: non vinceresti più.
+Stessa idea, con un pedone al centro. Separa il re nero dal suo pedone.
+La tua torre controlla la quinta traversa: il re nero non può più aiutare il suo pedone d4.
+Il tuo re arriva in tempo
+Quando il re avversario è già vicino al suo pedone, la tua torre ha bisogno del tuo. Scegli il lato da cui arriverà in tempo.
+La tua torre attacca il pedone, ma il re nero lo difende. Avvicina il tuo re.
+Da e6, il tuo re passa dall'altra parte del pedone: arriverà in tempo per aiutare la torre.
+Il tuo re arriverebbe una mossa troppo tardi: non vinceresti più.
+Il tuo re nasconde il pedone alla torre, e il re nero sbarra il centro. Da dove passi?
+Da h5, il tuo re lascia che la torre attacchi g3, e arriva in h4, poi in h3.
+L'alfiere e l'angolo giusto
+Un alfiere e un pedone di bordo vincono se l'alfiere vede l'angolo in cui il pedone va a donna. Altrimenti il re avversario si mette in quell'angolo: è patta.
+Il tuo alfiere vede le case del colore di a8: è l'angolo giusto. Impedisci al re nero di venire in a6 a catturare il tuo pedone.
+Da d3, il tuo alfiere controlla a6 e b5: il tuo re ha il tempo di venire ad aiutare il pedone.
+Il re nero arriverebbe sul tuo pedone o davanti a lui: la partita sarebbe patta.
+L'alfiere nero non vede l'angolo a1. Salva la patta: corri verso quell'angolo.
+Da d2, il tuo re andrà in c1, poi in b1 o b2: nessuno può scacciarlo dall'angolo.
+Il re nero ti chiuderebbe la strada dell'angolo, e il suo pedone andrebbe a donna.
+Il boss: la tua torre contro due pedoni
+Il computer gioca al suo livello migliore, con un re e due pedoni. Separa il suo re dai pedoni, catturali, poi dai matto con la torre. Una volta catturati i pedoni, hai 50 mosse per dare matto. Puoi ritirare una mossa.
+Boss battuto. Nessun pedone ti sfugge.

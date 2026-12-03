@@ -15,6 +15,8 @@ const fs = require("fs"), path = require("path");
 const { Game } = require("./engine.js");
 const { CODES } = require("./langues/registre.js");
 const DOSSIER = path.join(__dirname, "chemin");
+/* Les finales jouables d'Explorer (ENDGAMES, ui3.js). */
+const FINALES_EXPLORER = ["kq", "kr", "krr", "kbn", "kp"];
 
 const lire = f => JSON.parse(fs.readFileSync(path.join(DOSSIER, f), "utf8"));
 function charger() {
@@ -116,6 +118,8 @@ function controler(D) {
       if (!Array.isArray(et.exos) || !et.exos.length) throw new Error("Chemin, chapitre " + c.id + ", lecon " + (i + 1) + " : aucun exercice");
       et.exos.forEach((ex, j) => controlerExo(ex, "chapitre " + c.id + ", lecon " + (i + 1) + ", exercice " + (j + 1)));
     });
+    if (c.finale && !FINALES_EXPLORER.includes(c.finale)) throw new Error("Chemin, chapitre " + c.id + " : finale inconnue dans Explorer (" + c.finale + ")");
+    if (c.theme && c.finale) throw new Error("Chemin, chapitre " + c.id + " : theme ou finale, pas les deux");
     if (c.boss) { try { new Game(c.boss.fen); } catch (e) { throw new Error("Chemin, chapitre " + c.id + " : position du boss illisible"); } }
   }
   const ids = D.chapitres.map(c => c.id);
@@ -143,10 +147,11 @@ function plan() {
   controler(D);
   /* s : la section du chapitre (son rang, a partir de 0) ; h : le chapitre
      est au-dela de ce que couvre le test de placement (2026-12-01) : le test
-     ne peut pas le faire sauter, et qui a tout trouve y entre. */
+     ne peut pas le faire sauter, et qui a tout trouve y entre.
+     d : le boss est une finale, ou la nulle compte comme une defaite (2026-12-02). */
   const sec = sectionDe(D), couvert = Math.max(-1, ...D.placement.positions.map(p => D.chapitres.findIndex(c => c.id === p.chapitre)));
   return JSON.stringify(D.chapitres.map((c, i) => Object.assign(c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 },
-    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {})));
+    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {})));
 }
 /* Le rang de la section de chaque chapitre. */
 function sectionDe(D) {
@@ -191,6 +196,7 @@ function ecrire(OUT, ponct) {
         const o = { id: c.id, titre: tx(c.titre), desc: tx(c.desc) };
         if (c.integre) return o;
         if (c.theme) o.theme = c.theme;
+        if (c.finale) o.finale = c.finale;
         o.etapes = c.etapes.map(et => ({ titre: tx(et.titre), intro: tx(et.intro), exos: et.exos.map(exo) }));
         if (c.boss) o.etapes.push({ titre: tx(c.boss.titre), intro: tx(c.boss.intro), fen: c.boss.fen,
           boss: { fen: c.boss.fen, niveau: c.boss.niveau || 1, gagne: tx(c.boss.gagne) }, exos: [] });

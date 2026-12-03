@@ -1416,6 +1416,8 @@ module.exports = {
 "Lessons done. Beat the boss to open the next chapter →":"Pelajaran selesai. Kalahkan bos untuk membuka bab berikutnya →",
 "Beat the boss to open the next chapter.":"Kalahkan bos untuk membuka bab berikutnya.",
 "Losses against this boss: {n} of 3. At three, the next chapter opens anyway.":"Kekalahan melawan bos ini: {n} dari 3. Pada yang ketiga, bab berikutnya tetap terbuka.",
+"Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.":"Kekalahan dan remis melawan bos ini: {n} dari 3. Pada yang ketiga, bab berikutnya tetap terbuka.",
+"Practise: {nom} →":"Latih: {nom} →",
 "The next chapter is open. Come back and beat this boss whenever you like.":"Bab berikutnya sudah terbuka. Kembalilah mengalahkan bos ini kapan saja.",
 "Chapter {n} is open":"Bab {n} sudah terbuka",
 "Try the boss again":"Lawan bos sekali lagi",
@@ -1816,5 +1818,14 @@ module.exports = {
 "your best yet":"skor terbaikmu",
 "best: {n}":"terbaik: {n}",
 "Tap a dot to see that puzzle again.":"Ketuk lingkaran untuk melihat teka-tekinya.",
-"Review my mistakes":"Lihat kesalahanku"
+"Review my mistakes":"Lihat kesalahanku",
+"Games and positions":"Partai dan posisi",
+"Your mistakes to review":"Kesalahanmu untuk diulang",
+"Mistakes in games":"Kesalahan di partai",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Langkahmu yang salah, satu per satu. Temukan langkah yang benar, seperti dalam teka-teki.",
+"Mistakes in puzzles":"Kesalahan di teka-teki",
+"The puzzles you missed come back, further apart each time, until you know them.":"Teka-teki yang salah kembali lagi, makin lama makin jarang, sampai kamu hafal.",
+"Sprint mistakes":"Kesalahan di Sprint",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Teka-teki yang salah di Chang Sprint, diulang tanpa jam.",
+"Analyse a game":"Analisis sebuah partai"
 };

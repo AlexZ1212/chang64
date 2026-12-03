@@ -1416,6 +1416,8 @@ module.exports = {
 "Lessons done. Beat the boss to open the next chapter →":"Dersler bitti. Sonraki bölümü açmak için boss'u yen →",
 "Beat the boss to open the next chapter.":"Sonraki bölümü açmak için boss'u yen.",
 "Losses against this boss: {n} of 3. At three, the next chapter opens anyway.":"Bu boss'a karşı yenilgi: {n}/3. Üçüncüde sonraki bölüm yine de açılır.",
+"Losses and draws against this boss: {n} of 3. At three, the next chapter opens anyway.":"Bu boss'a karşı yenilgi ve beraberlik: {n}/3. Üçüncüde sonraki bölüm yine de açılır.",
+"Practise: {nom} →":"Çalış: {nom} →",
 "The next chapter is open. Come back and beat this boss whenever you like.":"Sonraki bölüm açık. İstediğin zaman dönüp bu boss'u yenebilirsin.",
 "Chapter {n} is open":"{n}. bölüm açıldı",
 "Try the boss again":"Boss'a yeniden dene",
@@ -1816,5 +1818,14 @@ module.exports = {
 "your best yet":"en iyi skorun",
 "best: {n}":"rekor: {n}",
 "Tap a dot to see that puzzle again.":"Bulmacayı görmek için bir daireye dokun.",
-"Review my mistakes":"Hatalarımı gör"
+"Review my mistakes":"Hatalarımı gör",
+"Games and positions":"Oyunlar ve konumlar",
+"Your mistakes to review":"Tekrar edilecek hataların",
+"Mistakes in games":"Oyun hataları",
+"The moves you missed, one by one. Find the right move, just like a puzzle.":"Kaçırdığın hamleler, teker teker. Doğru hamleyi bir bulmacadaki gibi bul.",
+"Mistakes in puzzles":"Bulmaca hataları",
+"The puzzles you missed come back, further apart each time, until you know them.":"Kaçırdığın bulmacalar, sen öğrenene kadar giderek daha seyrek geri gelir.",
+"Sprint mistakes":"Sprint hataları",
+"The puzzles you missed in Chang Sprint, to solve again without the clock.":"Chang Sprint'te kaçırdığın bulmacalar, bu kez saatsiz.",
+"Analyse a game":"Bir oyunu incele"
 };

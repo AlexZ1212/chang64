@@ -102,7 +102,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
     await pause(200);
   };
   for (const id of IDS) {
-    const i = CH.indexOf(id), dernier = i === CH.length - 1, nulle = id === "sauver", p = fini(i), NIV = { parer: 4, sauver: 2, intermediaire: 4 }[id];
+    const i = CH.indexOf(id), dernier = i === CH.length - 1, nulle = id === "sauver", p = fini(i), NIV = { parer: 3, sauver: 2, intermediaire: 4 }[id];
     p["chang64:chemin"].c[id] = { e: 5, x: 0, f: DATA(id).etapes.map((_, k) => k) };
     const frais = async () => { await ouvrirA(id, JSON.parse(JSON.stringify(p))); await pause(100); };
     await frais(); await lancer(id);

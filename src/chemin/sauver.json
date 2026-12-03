@@ -2,21 +2,53 @@
   "id": "sauver",
   "titre": {
     "en": "Saving a lost game",
-    "fr": "Sauver une partie perdue"
+    "fr": "Sauver une partie perdue",
+    "es": "Salvar una partida perdida",
+    "pt": "Salvar uma partida perdida",
+    "de": "Eine verlorene Partie retten",
+    "ru": "Спасти проигранную партию",
+    "it": "Salvare una partita persa",
+    "tr": "Kaybedilmiş oyunu kurtarmak",
+    "pl": "Uratować przegraną partię",
+    "id": "Menyelamatkan partai yang kalah"
   },
   "desc": {
     "en": "When everything goes wrong, a draw is still there: stalemate, endless checks, and the last pawn.",
-    "fr": "Quand tout va mal, il reste la nulle : le pat, les échecs sans fin, et le dernier pion."
+    "fr": "Quand tout va mal, il reste la nulle : le pat, les échecs sans fin, et le dernier pion.",
+    "es": "Cuando todo va mal, quedan las tablas: el ahogado, los jaques sin fin y el último peón.",
+    "pt": "Quando tudo vai mal, ainda há o empate: o afogamento, os xeques sem fim e o último peão.",
+    "de": "Wenn alles schlecht steht, bleibt das Remis: das Patt, die endlosen Schachs und der letzte Bauer.",
+    "ru": "Когда всё плохо, остаётся ничья: пат, бесконечные шахи и последняя пешка.",
+    "it": "Quando tutto va male, resta la patta: lo stallo, gli scacchi senza fine e l'ultimo pedone.",
+    "tr": "Her şey kötü gittiğinde beraberlik kalır: pat, bitmeyen şahlar ve son piyon.",
+    "pl": "Gdy wszystko idzie źle, zostaje remis: pat, szachy bez końca i ostatni pion.",
+    "id": "Saat semuanya buruk, masih ada remis: pat, skak tanpa akhir, dan pion terakhir."
   },
   "etapes": [
     {
       "titre": {
         "en": "The stalemate that saves you",
-        "fr": "Le pat qui sauve"
+        "fr": "Le pat qui sauve",
+        "es": "El ahogado que salva",
+        "pt": "O afogamento que salva",
+        "de": "Das rettende Patt",
+        "ru": "Спасительный пат",
+        "it": "Lo stallo che salva",
+        "tr": "Kurtaran pat",
+        "pl": "Pat, który ratuje",
+        "id": "Pat yang menyelamatkan"
       },
       "intro": {
         "en": "A stalemate is a draw, even if your opponent is a queen ahead. Your king has no move left? Give your last piece with check: if your opponent has to take it, it's stalemate.",
-        "fr": "Au pat, la partie est nulle, même si l'adversaire a une dame de plus. Ton roi n'a plus aucun coup ? Donne ta dernière pièce avec échec : si l'adversaire doit la prendre, c'est pat."
+        "fr": "Au pat, la partie est nulle, même si l'adversaire a une dame de plus. Ton roi n'a plus aucun coup ? Donne ta dernière pièce avec échec : si l'adversaire doit la prendre, c'est pat.",
+        "es": "Con el ahogado, la partida es tablas, aunque el rival tenga una dama de más. ¿Tu rey ya no tiene jugadas? Entrega tu última pieza con jaque: si el rival debe capturarla, es ahogado.",
+        "pt": "No afogamento, a partida empata, mesmo que o adversário tenha uma dama a mais. Seu rei não tem mais lances? Entregue sua última peça com xeque: se o adversário tiver de capturá-la, é afogamento.",
+        "de": "Patt heißt Remis, auch wenn dein Gegner eine Dame mehr hat. Dein König hat keinen Zug mehr? Gib deine letzte Figur mit Schach her: Muss dein Gegner sie schlagen, ist es patt.",
+        "ru": "При пате ничья, даже если у соперника лишний ферзь. У твоего короля больше нет ходов? Отдай последнюю фигуру с шахом: если сопернику придётся её взять, будет пат.",
+        "it": "Con lo stallo la partita è patta, anche se l'avversario ha una donna in più. Il tuo re non ha più mosse? Dai il tuo ultimo pezzo con scacco: se l'avversario deve prenderlo, è stallo.",
+        "tr": "Pat olunca, rakibin bir vezir fazlası olsa bile oyun berabere biter. Şahının hamlesi kalmadı mı? Son taşını şahla ver: rakip onu almak zorundaysa pat olur.",
+        "pl": "Pat to remis, nawet jeśli przeciwnik ma o hetmana więcej. Twój król nie ma już ruchu? Oddaj ostatnią bierkę z szachem: jeśli przeciwnik musi ją zbić, jest pat.",
+        "id": "Pat berarti remis, walau lawan unggul satu menteri. Rajamu tak punya langkah lagi? Korbankan bidak terakhirmu dengan skak: kalau lawan harus memakannya, itu pat."
       },
       "exos": [
         {
@@ -27,17 +59,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your king can't move anymore. Give your rook with check.",
-            "fr": "Ton roi ne peut plus bouger. Donne ta tour avec échec."
+            "fr": "Ton roi ne peut plus bouger. Donne ta tour avec échec.",
+            "es": "Tu rey ya no puede moverse. Entrega tu torre con jaque.",
+            "pt": "Seu rei não pode mais se mover. Entregue sua torre com xeque.",
+            "de": "Dein König kann nicht mehr ziehen. Gib deinen Turm mit Schach her.",
+            "ru": "Твой король больше не может ходить. Отдай ладью с шахом.",
+            "it": "Il tuo re non può più muoversi. Dai la tua torre con scacco.",
+            "tr": "Şahın artık oynayamıyor. Kaleni şahla ver.",
+            "pl": "Twój król nie może się już ruszyć. Oddaj wieżę z szachem.",
+            "id": "Rajamu tak bisa bergerak lagi. Korbankan bentengmu dengan skak."
           },
           "faux": {
             "*": {
               "en": "Your king is stuck: look for the check that forces Black to take your rook.",
-              "fr": "Ton roi est bloqué : cherche l'échec qui oblige les Noirs à prendre ta tour."
+              "fr": "Ton roi est bloqué : cherche l'échec qui oblige les Noirs à prendre ta tour.",
+              "es": "Tu rey está bloqueado: busca el jaque que obliga a las negras a capturar tu torre.",
+              "pt": "Seu rei está bloqueado: procure o xeque que obriga as pretas a capturar sua torre.",
+              "de": "Dein König ist blockiert: Such das Schach, das Schwarz zwingt, deinen Turm zu schlagen.",
+              "ru": "Твой король заперт: найди шах, который заставит чёрных взять твою ладью.",
+              "it": "Il tuo re è bloccato: cerca lo scacco che obbliga il Nero a prendere la tua torre.",
+              "tr": "Şahın sıkıştı: Siyahı kaleni almaya zorlayan şahı ara.",
+              "pl": "Twój król jest zablokowany: szukaj szacha, który zmusza czarne do zbicia wieży.",
+              "id": "Rajamu terkunci: cari skak yang memaksa Hitam memakan bentengmu."
             }
           },
           "apres": {
             "en": "The black rook had to take: you have no move left, it's stalemate.",
-            "fr": "La tour noire devait prendre : tu n'as plus aucun coup, c'est pat."
+            "fr": "La tour noire devait prendre : tu n'as plus aucun coup, c'est pat.",
+            "es": "La torre negra debía capturar: ya no tienes jugadas, es ahogado.",
+            "pt": "A torre preta tinha de capturar: você não tem mais lances, é afogamento.",
+            "de": "Der schwarze Turm musste schlagen: Du hast keinen Zug mehr, es ist patt.",
+            "ru": "Чёрной ладье пришлось взять: ходов у тебя больше нет, это пат.",
+            "it": "La torre nera doveva prendere: non hai più mosse, è stallo.",
+            "tr": "Siyah kale almak zorundaydı: hamlen kalmadı, bu pat.",
+            "pl": "Czarna wieża musiała zbić: nie masz już ruchu, jest pat.",
+            "id": "Benteng hitam harus memakan: kamu tak punya langkah lagi, itu pat."
           },
           "suite": [
             "a8d8"
@@ -53,21 +109,53 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your king can't move anymore. Give your queen where the black king has to take it.",
-            "fr": "Ton roi ne peut plus bouger. Donne ta dame là où le roi noir doit la prendre."
+            "fr": "Ton roi ne peut plus bouger. Donne ta dame là où le roi noir doit la prendre.",
+            "es": "Tu rey ya no puede moverse. Entrega tu dama donde el rey negro debe capturarla.",
+            "pt": "Seu rei não pode mais se mover. Entregue sua dama onde o rei preto tem de capturá-la.",
+            "de": "Dein König kann nicht mehr ziehen. Gib deine Dame dort her, wo der schwarze König sie schlagen muss.",
+            "ru": "Твой король больше не может ходить. Отдай ферзя там, где чёрному королю придётся его взять.",
+            "it": "Il tuo re non può più muoversi. Dai la tua donna dove il re nero deve prenderla.",
+            "tr": "Şahın artık oynayamıyor. Vezirini, siyah şahın almak zorunda kalacağı yerde ver.",
+            "pl": "Twój król nie może się już ruszyć. Oddaj hetmana tam, gdzie czarny król musi go zbić.",
+            "id": "Rajamu tak bisa bergerak lagi. Korbankan menterimu di tempat raja hitam harus memakannya."
           },
           "faux": {
             "d5a8": {
               "en": "The black king gets away, and your queen wasn't taken.",
-              "fr": "Le roi noir s'échappe, et ta dame n'a pas été prise."
+              "fr": "Le roi noir s'échappe, et ta dame n'a pas été prise.",
+              "es": "El rey negro se escapa, y tu dama no ha sido capturada.",
+              "pt": "O rei preto escapa, e sua dama não foi capturada.",
+              "de": "Der schwarze König entkommt, und deine Dame wurde nicht geschlagen.",
+              "ru": "Чёрный король убегает, а ферзя никто не взял.",
+              "it": "Il re nero scappa, e la tua donna non è stata presa.",
+              "tr": "Siyah şah kaçıyor ve vezirin alınmadı.",
+              "pl": "Czarny król ucieka, a hetman nie został zbity.",
+              "id": "Raja hitam lolos, dan menterimu tidak dimakan."
             },
             "*": {
               "en": "Look for the check that forces the black king to take your queen.",
-              "fr": "Cherche l'échec qui oblige le roi noir à prendre ta dame."
+              "fr": "Cherche l'échec qui oblige le roi noir à prendre ta dame.",
+              "es": "Busca el jaque que obliga al rey negro a capturar tu dama.",
+              "pt": "Procure o xeque que obriga o rei preto a capturar sua dama.",
+              "de": "Such das Schach, das den schwarzen König zwingt, deine Dame zu schlagen.",
+              "ru": "Найди шах, который заставит чёрного короля взять твоего ферзя.",
+              "it": "Cerca lo scacco che obbliga il re nero a prendere la tua donna.",
+              "tr": "Siyah şahı vezirini almaya zorlayan şahı ara.",
+              "pl": "Szukaj szacha, który zmusza czarnego króla do zbicia hetmana.",
+              "id": "Cari skak yang memaksa raja hitam memakan menterimu."
             }
           },
           "apres": {
             "en": "The black king had to take your queen, and it's stalemate.",
-            "fr": "Le roi noir devait prendre ta dame, et c'est pat."
+            "fr": "Le roi noir devait prendre ta dame, et c'est pat.",
+            "es": "El rey negro debía capturar tu dama, y es ahogado.",
+            "pt": "O rei preto tinha de capturar sua dama, e é afogamento.",
+            "de": "Der schwarze König musste deine Dame schlagen, und es ist patt.",
+            "ru": "Чёрному королю пришлось взять ферзя, и это пат.",
+            "it": "Il re nero doveva prendere la tua donna, ed è stallo.",
+            "tr": "Siyah şah vezirini almak zorundaydı ve pat oldu.",
+            "pl": "Czarny król musiał zbić hetmana i jest pat.",
+            "id": "Raja hitam harus memakan menterimu, dan itu pat."
           },
           "suite": [
             "h8g8"
@@ -83,17 +171,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Find the square where both the king and the rook can take your queen.",
-            "fr": "Trouve la case où le roi comme la tour peuvent prendre ta dame."
+            "fr": "Trouve la case où le roi comme la tour peuvent prendre ta dame.",
+            "es": "Encuentra la casilla donde tanto el rey como la torre pueden capturar tu dama.",
+            "pt": "Encontre a casa onde tanto o rei quanto a torre podem capturar sua dama.",
+            "de": "Finde das Feld, auf dem sowohl der König als auch der Turm deine Dame schlagen kann.",
+            "ru": "Найди поле, где твоего ферзя могут взять и король, и ладья.",
+            "it": "Trova la casa dove sia il re sia la torre possono prendere la tua donna.",
+            "tr": "Hem şahın hem kalenin vezirini alabildiği kareyi bul.",
+            "pl": "Znajdź pole, na którym hetmana może zbić zarówno król, jak i wieża.",
+            "id": "Temukan petak tempat raja maupun benteng bisa memakan menterimu."
           },
           "faux": {
             "*": {
               "en": "Look for the check right next to the black king.",
-              "fr": "Cherche l'échec juste à côté du roi noir."
+              "fr": "Cherche l'échec juste à côté du roi noir.",
+              "es": "Busca el jaque justo al lado del rey negro.",
+              "pt": "Procure o xeque bem ao lado do rei preto.",
+              "de": "Such das Schach direkt neben dem schwarzen König.",
+              "ru": "Найди шах рядом с чёрным королём.",
+              "it": "Cerca lo scacco proprio accanto al re nero.",
+              "tr": "Siyah şahın hemen yanındaki şahı ara.",
+              "pl": "Szukaj szacha tuż obok czarnego króla.",
+              "id": "Cari skak tepat di samping raja hitam."
             }
           },
           "apres": {
             "en": "Whether the king or the rook takes your queen, it's stalemate.",
-            "fr": "Que le roi ou la tour prenne ta dame, c'est pat."
+            "fr": "Que le roi ou la tour prenne ta dame, c'est pat.",
+            "es": "Capture el rey o la torre, es ahogado.",
+            "pt": "Quer o rei, quer a torre capture sua dama, é afogamento.",
+            "de": "Ob König oder Turm deine Dame schlägt, es ist patt.",
+            "ru": "Кто бы ни взял ферзя, король или ладья, будет пат.",
+            "it": "Che prenda il re o la torre, è stallo.",
+            "tr": "Vezirini ister şah ister kale alsın, pat olur.",
+            "pl": "Czy zbije król, czy wieża, jest pat.",
+            "id": "Entah raja atau benteng yang memakan menterimu, itu pat."
           },
           "suite": [
             "c8f8"
@@ -106,11 +218,27 @@
     {
       "titre": {
         "en": "Endless checks",
-        "fr": "Les échecs sans fin"
+        "fr": "Les échecs sans fin",
+        "es": "Los jaques sin fin",
+        "pt": "Os xeques sem fim",
+        "de": "Die endlosen Schachs",
+        "ru": "Бесконечные шахи",
+        "it": "Gli scacchi senza fine",
+        "tr": "Bitmeyen şahlar",
+        "pl": "Szachy bez końca",
+        "id": "Skak tanpa akhir"
       },
       "intro": {
         "en": "If you give check on every move and the king can't get away, your opponent never has time to win. The same position comes up three times: it's a draw. This is called perpetual check.",
-        "fr": "Si tu donnes échec à chaque coup et que le roi ne peut pas s'échapper, l'adversaire n'a jamais le temps de gagner. La même position revient trois fois : c'est nulle. On l'appelle l'échec perpétuel."
+        "fr": "Si tu donnes échec à chaque coup et que le roi ne peut pas s'échapper, l'adversaire n'a jamais le temps de gagner. La même position revient trois fois : c'est nulle. On l'appelle l'échec perpétuel.",
+        "es": "Si das jaque en cada jugada y el rey no puede escapar, el rival nunca tiene tiempo de ganar. La misma posición se repite tres veces: son tablas. Se llama jaque perpetuo.",
+        "pt": "Se você der xeque a cada lance e o rei não puder escapar, o adversário nunca tem tempo de ganhar. A mesma posição volta três vezes: é empate. Chama-se xeque perpétuo.",
+        "de": "Gibst du in jedem Zug Schach und der König kann nicht entkommen, hat dein Gegner nie Zeit zu gewinnen. Dieselbe Stellung kommt dreimal vor: Es ist Remis. Das nennt man Dauerschach.",
+        "ru": "Если ты даёшь шах каждым ходом, а король не может уйти, соперник никогда не успеет победить. Одна и та же позиция повторяется три раза: ничья. Это называется вечный шах.",
+        "it": "Se dai scacco a ogni mossa e il re non può scappare, l'avversario non ha mai il tempo di vincere. La stessa posizione torna tre volte: è patta. Si chiama scacco perpetuo.",
+        "tr": "Her hamlede şah çekersen ve şah kaçamazsa, rakibin kazanmaya hiç vakti olmaz. Aynı konum üç kez gelir: beraberlik. Buna sürekli şah denir.",
+        "pl": "Jeśli dajesz szacha w każdym ruchu, a król nie może uciec, przeciwnik nigdy nie ma czasu wygrać. Ta sama pozycja powtarza się trzy razy: remis. To wieczny szach.",
+        "id": "Kalau kamu memberi skak di setiap langkah dan raja tak bisa lari, lawan tak pernah sempat menang. Posisi yang sama muncul tiga kali: remis. Ini disebut skak abadi."
       },
       "exos": [
         {
@@ -121,17 +249,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "You are a rook down. Give one check, then another, without letting the black king get away.",
-            "fr": "Tu as une tour de moins. Donne un échec, puis un autre, sans laisser le roi noir s'échapper."
+            "fr": "Tu as une tour de moins. Donne un échec, puis un autre, sans laisser le roi noir s'échapper.",
+            "es": "Tienes una torre de menos. Da un jaque, luego otro, sin dejar que el rey negro se escape.",
+            "pt": "Você tem uma torre a menos. Dê um xeque, depois outro, sem deixar o rei preto escapar.",
+            "de": "Du hast einen Turm weniger. Gib ein Schach, dann noch eins, ohne den schwarzen König entkommen zu lassen.",
+            "ru": "У тебя на ладью меньше. Дай шах, потом ещё один, не выпуская чёрного короля.",
+            "it": "Hai una torre in meno. Dai uno scacco, poi un altro, senza lasciar scappare il re nero.",
+            "tr": "Bir kale eksiğin var. Siyah şahı kaçırmadan bir şah, sonra bir şah daha çek.",
+            "pl": "Masz o wieżę mniej. Daj szacha, potem następnego, nie pozwalając uciec czarnemu królowi.",
+            "id": "Kamu kurang satu benteng. Beri satu skak, lalu satu lagi, tanpa membiarkan raja hitam lolos."
           },
           "faux": {
             "*": {
               "en": "Look for the check on the last rank from where your queen can come back to h5.",
-              "fr": "Cherche l'échec sur la dernière rangée d'où ta dame pourra revenir en h5."
+              "fr": "Cherche l'échec sur la dernière rangée d'où ta dame pourra revenir en h5.",
+              "es": "Busca el jaque en la última fila desde donde tu dama podrá volver a h5.",
+              "pt": "Procure o xeque na última fileira de onde sua dama poderá voltar a h5.",
+              "de": "Such das Schach auf der letzten Reihe, von dem deine Dame nach h5 zurückkommt.",
+              "ru": "Найди шах на последней горизонтали, откуда ферзь сможет вернуться на h5.",
+              "it": "Cerca lo scacco sull'ultima traversa da cui la tua donna potrà tornare in h5.",
+              "tr": "Vezirinin h5'e dönebileceği, son sıradaki şahı ara.",
+              "pl": "Szukaj szacha na ostatniej linii, z którego hetman może wrócić na h5.",
+              "id": "Cari skak di baris terakhir, dari mana menterimu bisa kembali ke h5."
             }
           },
           "apres": {
             "en": "Your queen goes from e8 to h5, the black king from g8 to h7, and the game is a draw.",
-            "fr": "Ta dame va de e8 à h5, le roi noir de g8 à h7, et la partie est nulle."
+            "fr": "Ta dame va de e8 à h5, le roi noir de g8 à h7, et la partie est nulle.",
+            "es": "Tu dama va de e8 a h5, el rey negro de g8 a h7, y la partida es tablas.",
+            "pt": "Sua dama vai de e8 a h5, o rei preto de g8 a h7, e a partida empata.",
+            "de": "Deine Dame geht von e8 nach h5, der schwarze König von g8 nach h7, und die Partie ist remis.",
+            "ru": "Ферзь ходит с e8 на h5, чёрный король с g8 на h7, и партия заканчивается вничью.",
+            "it": "La tua donna va da e8 a h5, il re nero da g8 a h7, e la partita è patta.",
+            "tr": "Vezirin e8'den h5'e, siyah şah g8'den h7'ye gidiyor ve oyun berabere bitiyor.",
+            "pl": "Hetman idzie z e8 na h5, czarny król z g8 na h7, i partia kończy się remisem.",
+            "id": "Menterimu bergerak dari e8 ke h5, raja hitam dari g8 ke h7, dan partai remis."
           },
           "suite": [
             "g8h7",
@@ -150,25 +302,65 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Three checks are possible on the g-file. Only one lets you go on to f6.",
-            "fr": "Trois échecs sont possibles sur la colonne g. Un seul te permet de continuer en f6."
+            "fr": "Trois échecs sont possibles sur la colonne g. Un seul te permet de continuer en f6.",
+            "es": "Hay tres jaques posibles en la columna g. Solo uno te deja seguir en f6.",
+            "pt": "Há três xeques possíveis na coluna g. Só um deixa você continuar em f6.",
+            "de": "Drei Schachs sind auf der g-Linie möglich. Nur eins lässt dich auf f6 weitermachen.",
+            "ru": "На вертикали g возможны три шаха. Только один позволяет продолжить на f6.",
+            "it": "Sulla colonna g sono possibili tre scacchi. Uno solo ti lascia continuare in f6.",
+            "tr": "g sütununda üç şah mümkün. Yalnızca biri f6'da devam etmene izin verir.",
+            "pl": "Na kolumnie g możliwe są trzy szachy. Tylko jeden pozwala grać dalej na f6.",
+            "id": "Ada tiga skak di kolom g. Hanya satu yang membuatmu bisa lanjut di f6."
           },
           "faux": {
             "f4g4": {
               "en": "From g4, your queen can't go to f6.",
-              "fr": "De g4, ta dame ne peut pas aller en f6."
+              "fr": "De g4, ta dame ne peut pas aller en f6.",
+              "es": "Desde g4, tu dama no puede ir a f6.",
+              "pt": "De g4, sua dama não pode ir a f6.",
+              "de": "Von g4 kommt deine Dame nicht nach f6.",
+              "ru": "С g4 ферзь не попадает на f6.",
+              "it": "Da g4, la tua donna non può andare in f6.",
+              "tr": "Vezirin g4'ten f6'ya gidemez.",
+              "pl": "Z g4 hetman nie dojdzie na f6.",
+              "id": "Dari g4, menterimu tak bisa ke f6."
             },
             "f4g3": {
               "en": "From g3, your queen can't go to f6.",
-              "fr": "De g3, ta dame ne peut pas aller en f6."
+              "fr": "De g3, ta dame ne peut pas aller en f6.",
+              "es": "Desde g3, tu dama no puede ir a f6.",
+              "pt": "De g3, sua dama não pode ir a f6.",
+              "de": "Von g3 kommt deine Dame nicht nach f6.",
+              "ru": "С g3 ферзь не попадает на f6.",
+              "it": "Da g3, la tua donna non può andare in f6.",
+              "tr": "Vezirin g3'ten f6'ya gidemez.",
+              "pl": "Z g3 hetman nie dojdzie na f6.",
+              "id": "Dari g3, menterimu tak bisa ke f6."
             },
             "*": {
               "en": "Look for a check on the g-file.",
-              "fr": "Cherche un échec sur la colonne g."
+              "fr": "Cherche un échec sur la colonne g.",
+              "es": "Busca un jaque en la columna g.",
+              "pt": "Procure um xeque na coluna g.",
+              "de": "Such ein Schach auf der g-Linie.",
+              "ru": "Найди шах на вертикали g.",
+              "it": "Cerca uno scacco sulla colonna g.",
+              "tr": "g sütununda bir şah ara.",
+              "pl": "Szukaj szacha na kolumnie g.",
+              "id": "Cari skak di kolom g."
             }
           },
           "apres": {
             "en": "g5, f6, g5, f6: the black king can't get away.",
-            "fr": "g5, f6, g5, f6 : le roi noir ne peut pas s'échapper."
+            "fr": "g5, f6, g5, f6 : le roi noir ne peut pas s'échapper.",
+            "es": "g5, f6, g5, f6: el rey negro no puede escapar.",
+            "pt": "g5, f6, g5, f6: o rei preto não pode escapar.",
+            "de": "g5, f6, g5, f6: Der schwarze König kann nicht entkommen.",
+            "ru": "g5, f6, g5, f6: чёрный король не может уйти.",
+            "it": "g5, f6, g5, f6: il re nero non può scappare.",
+            "tr": "g5, f6, g5, f6: siyah şah kaçamaz.",
+            "pl": "g5, f6, g5, f6: czarny król nie może uciec.",
+            "id": "g5, f6, g5, f6: raja hitam tak bisa lolos."
           },
           "suite": [
             "g8h8",
@@ -184,11 +376,27 @@
     {
       "titre": {
         "en": "The rook that won't leave the king alone",
-        "fr": "La tour qui ne lâche pas le roi"
+        "fr": "La tour qui ne lâche pas le roi",
+        "es": "La torre que no suelta al rey",
+        "pt": "A torre que não larga o rei",
+        "de": "Der Turm, der den König nicht loslässt",
+        "ru": "Ладья, которая не отпускает короля",
+        "it": "La torre che non molla il re",
+        "tr": "Şahın peşini bırakmayan kale",
+        "pl": "Wieża, która nie puszcza króla",
+        "id": "Benteng yang tak melepas raja"
       },
       "intro": {
         "en": "Your king is stuck, and only your rook can still move. Give check right next to the enemy king, again and again: if it takes your rook, it's stalemate.",
-        "fr": "Ton roi est bloqué, et seule ta tour peut encore jouer. Donne échec juste à côté du roi adverse, encore et encore : s'il prend ta tour, c'est pat."
+        "fr": "Ton roi est bloqué, et seule ta tour peut encore jouer. Donne échec juste à côté du roi adverse, encore et encore : s'il prend ta tour, c'est pat.",
+        "es": "Tu rey está bloqueado, y solo tu torre puede moverse. Da jaque justo al lado del rey rival, una y otra vez: si captura tu torre, es ahogado.",
+        "pt": "Seu rei está bloqueado, e só sua torre ainda pode jogar. Dê xeque bem ao lado do rei adversário, de novo e de novo: se ele capturar sua torre, é afogamento.",
+        "de": "Dein König ist blockiert, und nur dein Turm kann noch ziehen. Gib immer wieder Schach direkt neben dem gegnerischen König: Schlägt er deinen Turm, ist es patt.",
+        "ru": "Твой король заперт, и ходить может только ладья. Давай шах рядом с королём соперника снова и снова: если он возьмёт ладью, будет пат.",
+        "it": "Il tuo re è bloccato, e solo la tua torre può ancora muoversi. Dai scacco proprio accanto al re avversario, ancora e ancora: se prende la tua torre, è stallo.",
+        "tr": "Şahın sıkıştı ve yalnızca kalen oynayabiliyor. Rakip şahın hemen yanında tekrar tekrar şah çek: kaleni alırsa pat olur.",
+        "pl": "Twój król jest zablokowany i ruszać się może tylko wieża. Dawaj szacha tuż obok króla przeciwnika, raz po raz: jeśli zbije wieżę, jest pat.",
+        "id": "Rajamu terkunci, dan hanya bentengmu yang bisa bergerak. Beri skak tepat di samping raja lawan, lagi dan lagi: kalau ia memakan bentengmu, itu pat."
       },
       "exos": [
         {
@@ -199,17 +407,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Black threatens mate on d1. Give check with your rook, right next to the king.",
-            "fr": "Les Noirs menacent mat en d1. Donne échec avec ta tour, juste à côté du roi."
+            "fr": "Les Noirs menacent mat en d1. Donne échec avec ta tour, juste à côté du roi.",
+            "es": "Las negras amenazan mate en d1. Da jaque con tu torre, justo al lado del rey.",
+            "pt": "As pretas ameaçam mate em d1. Dê xeque com sua torre, bem ao lado do rei.",
+            "de": "Schwarz droht Matt auf d1. Gib mit deinem Turm Schach, direkt neben dem König.",
+            "ru": "Чёрные грозят матом на d1. Дай шах ладьёй, рядом с королём.",
+            "it": "Il Nero minaccia matto in d1. Dai scacco con la tua torre, proprio accanto al re.",
+            "tr": "Siyah d1'de matla tehdit ediyor. Kalenle, şahın hemen yanında şah çek.",
+            "pl": "Czarne grożą matem na d1. Daj szacha wieżą, tuż obok króla.",
+            "id": "Hitam mengancam skakmat di d1. Beri skak dengan bentengmu, tepat di samping raja."
           },
           "faux": {
             "*": {
               "en": "Your king is stuck. Give check next to the black king.",
-              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir."
+              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir.",
+              "es": "Tu rey está bloqueado. Da jaque al lado del rey negro.",
+              "pt": "Seu rei está bloqueado. Dê xeque ao lado do rei preto.",
+              "de": "Dein König ist blockiert. Gib Schach neben dem schwarzen König.",
+              "ru": "Твой король заперт. Дай шах рядом с чёрным королём.",
+              "it": "Il tuo re è bloccato. Dai scacco accanto al re nero.",
+              "tr": "Şahın sıkıştı. Siyah şahın yanında şah çek.",
+              "pl": "Twój król jest zablokowany. Daj szacha obok czarnego króla.",
+              "id": "Rajamu terkunci. Beri skak di samping raja hitam."
             }
           },
           "apres": {
             "en": "The king took, it's stalemate. If it hadn't taken, your rook would have gone on.",
-            "fr": "Le roi a pris, c'est pat. S'il n'avait pas pris, ta tour aurait continué."
+            "fr": "Le roi a pris, c'est pat. S'il n'avait pas pris, ta tour aurait continué.",
+            "es": "El rey ha capturado, es ahogado. Si no hubiera capturado, tu torre habría seguido.",
+            "pt": "O rei capturou, é afogamento. Se não tivesse capturado, sua torre teria continuado.",
+            "de": "Der König hat geschlagen, es ist patt. Hätte er nicht geschlagen, hätte dein Turm weitergemacht.",
+            "ru": "Король взял, это пат. Если бы он не взял, твоя ладья продолжила бы.",
+            "it": "Il re ha preso, è stallo. Se non avesse preso, la tua torre avrebbe continuato.",
+            "tr": "Şah aldı, bu pat. Almasaydı kalen devam ederdi.",
+            "pl": "Król zbił, jest pat. Gdyby nie zbił, wieża szachowałaby dalej.",
+            "id": "Raja memakan, itu pat. Kalau tidak memakan, bentengmu akan terus memberi skak."
           },
           "suite": [
             "g8g7"
@@ -225,17 +457,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "A black pawn attacks your rook, and is about to make another queen. Give check right next to the black king.",
-            "fr": "Un pion noir attaque ta tour, et va faire une dame de plus. Donne échec juste à côté du roi noir."
+            "fr": "Un pion noir attaque ta tour, et va faire une dame de plus. Donne échec juste à côté du roi noir.",
+            "es": "Un peón negro ataca tu torre, y va a coronar otra dama. Da jaque justo al lado del rey negro.",
+            "pt": "Um peão preto ataca sua torre e vai virar mais uma dama. Dê xeque bem ao lado do rei preto.",
+            "de": "Ein schwarzer Bauer greift deinen Turm an und wird gleich eine weitere Dame. Gib Schach direkt neben dem schwarzen König.",
+            "ru": "Чёрная пешка нападает на твою ладью и вот-вот станет ещё одним ферзём. Дай шах рядом с чёрным королём.",
+            "it": "Un pedone nero attacca la tua torre, e sta per diventare un'altra donna. Dai scacco proprio accanto al re nero.",
+            "tr": "Siyah bir piyon kalene saldırıyor ve bir vezir daha olmak üzere. Siyah şahın hemen yanında şah çek.",
+            "pl": "Czarny pion atakuje twoją wieżę i zaraz stanie się kolejnym hetmanem. Daj szacha tuż obok czarnego króla.",
+            "id": "Pion hitam menyerang bentengmu, dan akan menjadi satu menteri lagi. Beri skak tepat di samping raja hitam."
           },
           "faux": {
             "*": {
               "en": "Your king is stuck. Give check next to the black king.",
-              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir."
+              "fr": "Ton roi est bloqué. Donne échec à côté du roi noir.",
+              "es": "Tu rey está bloqueado. Da jaque al lado del rey negro.",
+              "pt": "Seu rei está bloqueado. Dê xeque ao lado do rei preto.",
+              "de": "Dein König ist blockiert. Gib Schach neben dem schwarzen König.",
+              "ru": "Твой король заперт. Дай шах рядом с чёрным королём.",
+              "it": "Il tuo re è bloccato. Dai scacco accanto al re nero.",
+              "tr": "Şahın sıkıştı. Siyah şahın yanında şah çek.",
+              "pl": "Twój król jest zablokowany. Daj szacha obok czarnego króla.",
+              "id": "Rajamu terkunci. Beri skak di samping raja hitam."
             }
           },
           "apres": {
             "en": "The king took, it's stalemate. If it changes rank, your rook follows it along the g-file.",
-            "fr": "Le roi a pris, c'est pat. S'il change de rangée, ta tour le suit sur la colonne g."
+            "fr": "Le roi a pris, c'est pat. S'il change de rangée, ta tour le suit sur la colonne g.",
+            "es": "El rey ha capturado, es ahogado. Si cambia de fila, tu torre lo sigue por la columna g.",
+            "pt": "O rei capturou, é afogamento. Se ele mudar de fileira, sua torre o segue pela coluna g.",
+            "de": "Der König hat geschlagen, es ist patt. Wechselt er die Reihe, folgt ihm dein Turm auf der g-Linie.",
+            "ru": "Король взял, это пат. Если он уйдёт на другую горизонталь, ладья пойдёт за ним по вертикали g.",
+            "it": "Il re ha preso, è stallo. Se cambia traversa, la tua torre lo segue sulla colonna g.",
+            "tr": "Şah aldı, bu pat. Sıra değiştirirse kalen onu g sütununda izler.",
+            "pl": "Król zbił, jest pat. Jeśli zmieni linię, wieża pójdzie za nim po kolumnie g.",
+            "id": "Raja memakan, itu pat. Kalau ia pindah baris, bentengmu mengikutinya di kolom g."
           },
           "suite": [
             "h5g5"
@@ -248,11 +504,27 @@
     {
       "titre": {
         "en": "Nothing left to mate with",
-        "fr": "Plus rien pour mater"
+        "fr": "Plus rien pour mater",
+        "es": "Nada con qué dar mate",
+        "pt": "Nada para dar mate",
+        "de": "Nichts mehr zum Mattsetzen",
+        "ru": "Матовать больше нечем",
+        "it": "Niente con cui dare matto",
+        "tr": "Mat edecek bir şey kalmadı",
+        "pl": "Nie ma już czym matować",
+        "id": "Tak ada lagi untuk skakmat"
       },
       "intro": {
         "en": "A king with just one bishop, or just one knight, can't checkmate. Your opponent has only one pawn left? Win that pawn, even by giving your last piece: it's a draw.",
-        "fr": "Un roi aidé d'un seul fou, ou d'un seul cavalier, ne peut pas faire mat. Si l'adversaire n'a plus qu'un pion, gagne ce pion, même en donnant ta dernière pièce : c'est nulle."
+        "fr": "Un roi aidé d'un seul fou, ou d'un seul cavalier, ne peut pas faire mat. Si l'adversaire n'a plus qu'un pion, gagne ce pion, même en donnant ta dernière pièce : c'est nulle.",
+        "es": "Un rey con un solo alfil, o un solo caballo, no puede dar mate. ¿Al rival solo le queda un peón? Gana ese peón, aunque entregues tu última pieza: son tablas.",
+        "pt": "Um rei com um único bispo, ou um único cavalo, não consegue dar mate. O adversário só tem um peão? Ganhe esse peão, mesmo entregando sua última peça: é empate.",
+        "de": "Ein König mit nur einem Läufer oder nur einem Springer kann nicht mattsetzen. Hat dein Gegner nur noch einen Bauern? Gewinn diesen Bauern, auch um den Preis deiner letzten Figur: Es ist Remis.",
+        "ru": "Король с одним слоном или с одним конём не может поставить мат. У соперника осталась только одна пешка? Выиграй её, даже отдав последнюю фигуру: будет ничья.",
+        "it": "Un re con un solo alfiere, o un solo cavallo, non può dare matto. All'avversario resta un solo pedone? Vinci quel pedone, anche dando il tuo ultimo pezzo: è patta.",
+        "tr": "Yalnız bir filli ya da yalnız bir atlı şah mat edemez. Rakibin tek bir piyonu mu kaldı? Son taşını verme pahasına da olsa o piyonu kazan: beraberlik.",
+        "pl": "Król z jednym gońcem albo z jednym skoczkiem nie może dać mata. Przeciwnikowi został tylko jeden pion? Zdobądź go, nawet oddając ostatnią bierkę: remis.",
+        "id": "Raja dengan satu gajah saja, atau satu kuda saja, tak bisa memberi skakmat. Lawan tinggal punya satu pion? Menangkan pion itu, walau harus mengorbankan bidak terakhirmu: remis."
       },
       "exos": [
         {
@@ -263,17 +535,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "The black king attacks your knight. Save it with a check that also attacks the last pawn.",
-            "fr": "Le roi noir attaque ton cavalier. Sauve-le avec un échec qui attaque aussi le dernier pion."
+            "fr": "Le roi noir attaque ton cavalier. Sauve-le avec un échec qui attaque aussi le dernier pion.",
+            "es": "El rey negro ataca tu caballo. Sálvalo con un jaque que también ataca al último peón.",
+            "pt": "O rei preto ataca seu cavalo. Salve-o com um xeque que também ataca o último peão.",
+            "de": "Der schwarze König greift deinen Springer an. Rette ihn mit einem Schach, das auch den letzten Bauern angreift.",
+            "ru": "Чёрный король нападает на твоего коня. Спаси его шахом, который нападает и на последнюю пешку.",
+            "it": "Il re nero attacca il tuo cavallo. Salvalo con uno scacco che attacca anche l'ultimo pedone.",
+            "tr": "Siyah şah atına saldırıyor. Onu, son piyona da saldıran bir şahla kurtar.",
+            "pl": "Czarny król atakuje twojego skoczka. Uratuj go szachem, który atakuje też ostatniego piona.",
+            "id": "Raja hitam menyerang kudamu. Selamatkan dengan skak yang juga menyerang pion terakhir."
           },
           "faux": {
             "*": {
               "en": "Look for the check where your knight also attacks the pawn on e5.",
-              "fr": "Cherche l'échec d'où ton cavalier attaque aussi le pion e5."
+              "fr": "Cherche l'échec d'où ton cavalier attaque aussi le pion e5.",
+              "es": "Busca el jaque desde el que tu caballo también ataca al peón de e5.",
+              "pt": "Procure o xeque de onde seu cavalo também ataca o peão de e5.",
+              "de": "Such das Schach, von dem dein Springer auch den Bauern auf e5 angreift.",
+              "ru": "Найди шах, с которым конь нападает и на пешку e5.",
+              "it": "Cerca lo scacco da cui il tuo cavallo attacca anche il pedone in e5.",
+              "tr": "Atının e5'teki piyona da saldırdığı şahı ara.",
+              "pl": "Szukaj szacha, z którego skoczek atakuje też piona na e5.",
+              "id": "Cari skak tempat kudamu juga menyerang pion di e5."
             }
           },
           "apres": {
             "en": "Your knight will take the pawn on e5. Even if Black takes it back, only a bishop is left: it's a draw.",
-            "fr": "Ton cavalier va prendre le pion e5. Même si les Noirs le reprennent, il ne leur restera qu'un fou : c'est nulle."
+            "fr": "Ton cavalier va prendre le pion e5. Même si les Noirs le reprennent, il ne leur restera qu'un fou : c'est nulle.",
+            "es": "Tu caballo capturará el peón de e5. Aunque las negras recapturen, solo les queda un alfil: son tablas.",
+            "pt": "Seu cavalo vai capturar o peão de e5. Mesmo que as pretas recapturem, só resta um bispo: é empate.",
+            "de": "Dein Springer schlägt gleich den Bauern auf e5. Selbst wenn Schwarz zurückschlägt, bleibt nur ein Läufer: Es ist Remis.",
+            "ru": "Твой конь возьмёт пешку e5. Даже если чёрные возьмут в ответ, у них останется только слон: ничья.",
+            "it": "Il tuo cavallo prenderà il pedone in e5. Anche se il Nero riprende, gli resterà solo un alfiere: è patta.",
+            "tr": "Atın e5'teki piyonu alacak. Siyah geri alsa bile elinde yalnız bir fil kalır: beraberlik.",
+            "pl": "Twój skoczek zbije piona na e5. Nawet jeśli czarne odbiją, zostanie im tylko goniec: remis.",
+            "id": "Kudamu akan memakan pion di e5. Walau Hitam memakan balik, yang tersisa hanya gajah: remis."
           }
         },
         {
@@ -284,17 +580,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "The black king is in front of its last pawn, on the same diagonal. Use that.",
-            "fr": "Le roi noir est devant son dernier pion, sur la même diagonale. Profites-en."
+            "fr": "Le roi noir est devant son dernier pion, sur la même diagonale. Profites-en.",
+            "es": "El rey negro está delante de su último peón, en la misma diagonal. Aprovéchalo.",
+            "pt": "O rei preto está na frente do último peão, na mesma diagonal. Aproveite.",
+            "de": "Der schwarze König steht vor seinem letzten Bauern, auf derselben Diagonale. Nutz das aus.",
+            "ru": "Чёрный король стоит перед своей последней пешкой, на той же диагонали. Воспользуйся этим.",
+            "it": "Il re nero è davanti al suo ultimo pedone, sulla stessa diagonale. Approfittane.",
+            "tr": "Siyah şah, aynı çapraz üzerinde son piyonunun önünde. Bundan yararlan.",
+            "pl": "Czarny król stoi przed swoim ostatnim pionem, na tej samej przekątnej. Wykorzystaj to.",
+            "id": "Raja hitam ada di depan pion terakhirnya, di diagonal yang sama. Manfaatkan itu."
           },
           "faux": {
             "*": {
               "en": "The king is on g3, the pawn on h4: find the check on that diagonal.",
-              "fr": "Le roi est en g3, le pion en h4 : trouve l'échec sur cette diagonale."
+              "fr": "Le roi est en g3, le pion en h4 : trouve l'échec sur cette diagonale.",
+              "es": "El rey está en g3, el peón en h4: encuentra el jaque en esa diagonal.",
+              "pt": "O rei está em g3, o peão em h4: encontre o xeque nessa diagonal.",
+              "de": "Der König steht auf g3, der Bauer auf h4: Finde das Schach auf dieser Diagonale.",
+              "ru": "Король на g3, пешка на h4: найди шах на этой диагонали.",
+              "it": "Il re è in g3, il pedone in h4: trova lo scacco su quella diagonale.",
+              "tr": "Şah g3'te, piyon h4'te: bu çaprazdaki şahı bul.",
+              "pl": "Król jest na g3, pion na h4: znajdź szacha na tej przekątnej.",
+              "id": "Raja di g3, pion di h4: temukan skak di diagonal itu."
             }
           },
           "apres": {
             "en": "The last pawn has fallen. A lone knight can't checkmate: it's a draw.",
-            "fr": "Le dernier pion est tombé. Un cavalier seul ne fait pas mat : c'est nulle."
+            "fr": "Le dernier pion est tombé. Un cavalier seul ne fait pas mat : c'est nulle.",
+            "es": "Ha caído el último peón. Un caballo solo no da mate: son tablas.",
+            "pt": "O último peão caiu. Um cavalo sozinho não dá mate: é empate.",
+            "de": "Der letzte Bauer ist gefallen. Ein Springer allein setzt nicht matt: Es ist Remis.",
+            "ru": "Последняя пешка пала. Один конь мата не ставит: ничья.",
+            "it": "L'ultimo pedone è caduto. Un cavallo da solo non dà matto: è patta.",
+            "tr": "Son piyon düştü. Tek at mat edemez: beraberlik.",
+            "pl": "Ostatni pion padł. Sam skoczek nie daje mata: remis.",
+            "id": "Pion terakhir sudah jatuh. Satu kuda saja tak bisa memberi skakmat: remis."
           },
           "suite": [
             "g3f4",
@@ -307,11 +627,27 @@
     {
       "titre": {
         "en": "Only one check saves you",
-        "fr": "Un seul échec te sauve"
+        "fr": "Un seul échec te sauve",
+        "es": "Un solo jaque te salva",
+        "pt": "Um só xeque salva você",
+        "de": "Nur ein Schach rettet dich",
+        "ru": "Спасает только один шах",
+        "it": "Un solo scacco ti salva",
+        "tr": "Seni tek bir şah kurtarır",
+        "pl": "Ratuje cię tylko jeden szach",
+        "id": "Hanya satu skak menyelamatkanmu"
       },
       "intro": {
         "en": "Several checks are possible, only one saves the game. Before you play, imagine the answer: who can take your piece, and where can the king go?",
-        "fr": "Plusieurs échecs sont possibles, un seul sauve la partie. Avant de jouer, imagine la réponse : qui peut prendre ta pièce, et où le roi peut-il aller ?"
+        "fr": "Plusieurs échecs sont possibles, un seul sauve la partie. Avant de jouer, imagine la réponse : qui peut prendre ta pièce, et où le roi peut-il aller ?",
+        "es": "Hay varios jaques posibles, y solo uno salva la partida. Antes de jugar, imagina la respuesta: ¿quién puede capturar tu pieza, y adónde puede ir el rey?",
+        "pt": "Vários xeques são possíveis, e só um salva a partida. Antes de jogar, imagine a resposta: quem pode capturar sua peça, e para onde o rei pode ir?",
+        "de": "Mehrere Schachs sind möglich, nur eins rettet die Partie. Stell dir vor dem Zug die Antwort vor: Wer kann deine Figur schlagen, und wohin kann der König?",
+        "ru": "Возможно несколько шахов, но партию спасает только один. Перед ходом представь ответ: кто может взять твою фигуру и куда может пойти король?",
+        "it": "Sono possibili più scacchi, e uno solo salva la partita. Prima di muovere, immagina la risposta: chi può prendere il tuo pezzo, e dove può andare il re?",
+        "tr": "Birkaç şah mümkün, ama oyunu yalnızca biri kurtarır. Oynamadan önce cevabı düşün: taşını kim alabilir, şah nereye gidebilir?",
+        "pl": "Możliwych jest kilka szachów, ale partię ratuje tylko jeden. Przed ruchem wyobraź sobie odpowiedź: kto może zbić twoją bierkę i dokąd może pójść król?",
+        "id": "Ada beberapa skak, hanya satu yang menyelamatkan partai. Sebelum melangkah, bayangkan jawabannya: siapa yang bisa memakan bidakmu, dan ke mana raja bisa pergi?"
       },
       "exos": [
         {
@@ -322,21 +658,53 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your queen has several checks. Find the one Black can never stop.",
-            "fr": "Ta dame a plusieurs échecs. Trouve celui que les Noirs ne pourront jamais arrêter."
+            "fr": "Ta dame a plusieurs échecs. Trouve celui que les Noirs ne pourront jamais arrêter.",
+            "es": "Tu dama tiene varios jaques. Encuentra el que las negras nunca podrán parar.",
+            "pt": "Sua dama tem vários xeques. Encontre o que as pretas nunca poderão parar.",
+            "de": "Deine Dame hat mehrere Schachs. Finde das, das Schwarz nie stoppen kann.",
+            "ru": "У твоего ферзя несколько шахов. Найди тот, который чёрные никогда не смогут остановить.",
+            "it": "La tua donna ha più scacchi. Trova quello che il Nero non potrà mai fermare.",
+            "tr": "Vezirinin birkaç şahı var. Siyahın hiçbir zaman durduramayacağını bul.",
+            "pl": "Twój hetman ma kilka szachów. Znajdź ten, którego czarne nigdy nie zatrzymają.",
+            "id": "Menterimu punya beberapa skak. Temukan yang tak akan pernah bisa dihentikan Hitam."
           },
           "faux": {
             "b5d5": {
               "en": "The black knight takes your queen.",
-              "fr": "Le cavalier noir prend ta dame."
+              "fr": "Le cavalier noir prend ta dame.",
+              "es": "El caballo negro captura tu dama.",
+              "pt": "O cavalo preto captura sua dama.",
+              "de": "Der schwarze Springer schlägt deine Dame.",
+              "ru": "Чёрный конь берёт твоего ферзя.",
+              "it": "Il cavallo nero prende la tua donna.",
+              "tr": "Siyah at vezirini alıyor.",
+              "pl": "Czarny skoczek zbija twojego hetmana.",
+              "id": "Kuda hitam memakan menterimu."
             },
             "*": {
               "en": "Look for the check where nothing can take your queen.",
-              "fr": "Cherche l'échec où rien ne peut prendre ta dame."
+              "fr": "Cherche l'échec où rien ne peut prendre ta dame.",
+              "es": "Busca el jaque donde nada puede capturar tu dama.",
+              "pt": "Procure o xeque em que nada pode capturar sua dama.",
+              "de": "Such das Schach, bei dem nichts deine Dame schlagen kann.",
+              "ru": "Найди шах, при котором ферзя никто не может взять.",
+              "it": "Cerca lo scacco in cui niente può prendere la tua donna.",
+              "tr": "Hiçbir taşın vezirini alamadığı şahı ara.",
+              "pl": "Szukaj szacha, przy którym nic nie może zbić hetmana.",
+              "id": "Cari skak saat tak ada yang bisa memakan menterimu."
             }
           },
           "apres": {
             "en": "The black rook goes back and forth, and so does your queen: it's perpetual check.",
-            "fr": "La tour noire va et vient, ta dame aussi : c'est l'échec perpétuel."
+            "fr": "La tour noire va et vient, ta dame aussi : c'est l'échec perpétuel.",
+            "es": "La torre negra va y viene, y tu dama también: es jaque perpetuo.",
+            "pt": "A torre preta vai e volta, e sua dama também: é xeque perpétuo.",
+            "de": "Der schwarze Turm geht hin und her, deine Dame auch: Das ist Dauerschach.",
+            "ru": "Чёрная ладья ходит туда и обратно, ферзь тоже: это вечный шах.",
+            "it": "La torre nera va e viene, e anche la tua donna: è scacco perpetuo.",
+            "tr": "Siyah kale gidip geliyor, vezirin de: bu sürekli şah.",
+            "pl": "Czarna wieża chodzi tam i z powrotem, hetman też: to wieczny szach.",
+            "id": "Benteng hitam bolak-balik, menterimu juga: itu skak abadi."
           },
           "suite": [
             "b8b7",
@@ -355,21 +723,53 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your knight has two checks. Choose the one the black queen can't take.",
-            "fr": "Ton cavalier a deux échecs. Choisis celui que la dame noire ne peut pas prendre."
+            "fr": "Ton cavalier a deux échecs. Choisis celui que la dame noire ne peut pas prendre.",
+            "es": "Tu caballo tiene dos jaques. Elige el que la dama negra no puede capturar.",
+            "pt": "Seu cavalo tem dois xeques. Escolha o que a dama preta não pode capturar.",
+            "de": "Dein Springer hat zwei Schachs. Wähl das, das die schwarze Dame nicht schlagen kann.",
+            "ru": "У твоего коня два шаха. Выбери тот, при котором чёрный ферзь не может его взять.",
+            "it": "Il tuo cavallo ha due scacchi. Scegli quello che la donna nera non può prendere.",
+            "tr": "Atının iki şahı var. Siyah vezirin alamayacağını seç.",
+            "pl": "Twój skoczek ma dwa szachy. Wybierz ten, po którym czarny hetman nie może go zbić.",
+            "id": "Kudamu punya dua skak. Pilih yang tak bisa dimakan menteri hitam."
           },
           "faux": {
             "e5g6": {
               "en": "The black queen takes your knight: your king has squares again, and it's no longer stalemate.",
-              "fr": "La dame noire prend ton cavalier : ton roi retrouve des cases, et ce n'est plus pat."
+              "fr": "La dame noire prend ton cavalier : ton roi retrouve des cases, et ce n'est plus pat.",
+              "es": "La dama negra captura tu caballo: tu rey recupera casillas, y ya no es ahogado.",
+              "pt": "A dama preta captura seu cavalo: seu rei volta a ter casas, e não é mais afogamento.",
+              "de": "Die schwarze Dame schlägt deinen Springer: Dein König bekommt wieder Felder, und es ist nicht mehr patt.",
+              "ru": "Чёрный ферзь берёт твоего коня: у короля снова есть поля, и это уже не пат.",
+              "it": "La donna nera prende il tuo cavallo: il tuo re ritrova delle case, e non è più stallo.",
+              "tr": "Siyah vezir atını alıyor: şahın yeniden kare buluyor ve artık pat değil.",
+              "pl": "Czarny hetman zbija skoczka: twój król znów ma pola i to już nie pat.",
+              "id": "Menteri hitam memakan kudamu: rajamu punya petak lagi, dan itu bukan pat lagi."
             },
             "*": {
               "en": "Look for a check with your knight.",
-              "fr": "Cherche un échec avec ton cavalier."
+              "fr": "Cherche un échec avec ton cavalier.",
+              "es": "Busca un jaque con tu caballo.",
+              "pt": "Procure um xeque com seu cavalo.",
+              "de": "Such ein Schach mit deinem Springer.",
+              "ru": "Найди шах конём.",
+              "it": "Cerca uno scacco con il tuo cavallo.",
+              "tr": "Atınla bir şah ara.",
+              "pl": "Szukaj szacha skoczkiem.",
+              "id": "Cari skak dengan kudamu."
             }
           },
           "apres": {
             "en": "Only the rook could take your knight, and it's stalemate.",
-            "fr": "Seule la tour pouvait prendre ton cavalier, et c'est pat."
+            "fr": "Seule la tour pouvait prendre ton cavalier, et c'est pat.",
+            "es": "Solo la torre podía capturar tu caballo, y es ahogado.",
+            "pt": "Só a torre podia capturar seu cavalo, e é afogamento.",
+            "de": "Nur der Turm konnte deinen Springer schlagen, und es ist patt.",
+            "ru": "Взять коня могла только ладья, и это пат.",
+            "it": "Solo la torre poteva prendere il tuo cavallo, ed è stallo.",
+            "tr": "Atını yalnızca kale alabilirdi ve pat oldu.",
+            "pl": "Skoczka mogła zbić tylko wieża i jest pat.",
+            "id": "Hanya benteng yang bisa memakan kudamu, dan itu pat."
           },
           "suite": [
             "f8f7"
@@ -386,15 +786,39 @@
     "nulle": true,
     "titre": {
       "en": "The boss: save the game",
-      "fr": "Le boss : sauve la partie"
+      "fr": "Le boss : sauve la partie",
+      "es": "El jefe: salva la partida",
+      "pt": "O chefão: salve a partida",
+      "de": "Der Boss: Rette die Partie",
+      "ru": "Босс: спаси партию",
+      "it": "Il boss: salva la partita",
+      "tr": "Boss: oyunu kurtar",
+      "pl": "Boss: uratuj partię",
+      "id": "Bos: selamatkan partai"
     },
     "intro": {
       "en": "You are two pawns down, and the computer plays at level 2. Win or draw: both count. No clock, and you can take back a move.",
-      "fr": "Tu as deux pions de moins, et l'ordinateur joue au niveau 2. Gagne ou fais nulle : les deux comptent. Pas de pendule, et tu peux reprendre un coup."
+      "fr": "Tu as deux pions de moins, et l'ordinateur joue au niveau 2. Gagne ou fais nulle : les deux comptent. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "Tienes dos peones de menos, y el ordenador juega en el nivel 2. Gana o haz tablas: las dos cosas cuentan. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "Você tem dois peões a menos, e o computador joga no nível 2. Ganhe ou empate: as duas coisas contam. Sem relógio, e você pode voltar um lance.",
+      "de": "Du hast zwei Bauern weniger, und der Computer spielt auf Stufe 2. Gewinn oder spiel remis: Beides zählt. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "У тебя на две пешки меньше, а компьютер играет на уровне 2. Победа или ничья: засчитывается и то, и другое. Без часов, и ход можно взять назад.",
+      "it": "Hai due pedoni in meno, e il computer gioca al livello 2. Vinci o pareggia: contano entrambi. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "İki piyon eksiğin var ve bilgisayar 2. seviyede oynuyor. Kazan ya da berabere kal: ikisi de sayılır. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Masz o dwa piony mniej, a komputer gra na poziomie 2. Wygraj albo zremisuj: liczy się jedno i drugie. Bez zegara, a ruch można cofnąć.",
+      "id": "Kamu kurang dua pion, dan komputer bermain di tingkat 2. Menang atau remis: keduanya dihitung. Tanpa jam, dan kamu boleh membatalkan langkah."
     },
     "gagne": {
       "en": "Boss beaten. You know how to save a game.",
-      "fr": "Boss battu. Tu sais sauver une partie."
+      "fr": "Boss battu. Tu sais sauver une partie.",
+      "es": "Jefe derrotado. Sabes salvar una partida.",
+      "pt": "Chefão derrotado. Você sabe salvar uma partida.",
+      "de": "Boss besiegt. Du kannst eine Partie retten.",
+      "ru": "Босс побеждён. Ты умеешь спасать партию.",
+      "it": "Boss battuto. Sai salvare una partita.",
+      "tr": "Boss yenildi. Bir oyunu kurtarmayı biliyorsun.",
+      "pl": "Boss pokonany. Umiesz uratować partię.",
+      "id": "Bos dikalahkan. Kamu tahu cara menyelamatkan partai."
     }
   }
 }

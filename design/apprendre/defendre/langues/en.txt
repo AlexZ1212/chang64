@@ -58,7 +58,7 @@ Your bishop got away, and it pins the rook on f7 in front of its king: it can't 
 The idea of the lesson: the bishop to e6, to pin the rook on f7.
 Look for the defended square where your bishop on h3 pins the rook on f7.
 The boss: it attacks nonstop
-The computer plays at level 4, but it is missing a knight. On every move, ask yourself what it threatens. No clock, and you can take back a move.
+The computer plays at level 3, but it is missing a knight. On every move, ask yourself what it threatens. No clock, and you can take back a move.
 Boss beaten. You know how to answer a threat.
 Saving a lost game
 When everything goes wrong, a draw is still there: stalemate, endless checks, and the last pawn.

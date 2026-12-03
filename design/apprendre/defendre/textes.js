@@ -88,8 +88,8 @@ const chapitres = [
             mieux: "Cherche la case défendue d'où ton fou h3 cloue la tour f7." }
         ] }
     ],
-    boss: { fen: "r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", niveau: 4, titre: "Le boss : il attaque sans arrêt",
-      intro: "L'ordinateur joue au niveau 4, mais il lui manque un cavalier. À chaque coup, demande-toi ce qu'il menace. Pas de pendule, et tu peux reprendre un coup.",
+    boss: { fen: "r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", niveau: 3, titre: "Le boss : il attaque sans arrêt",
+      intro: "L'ordinateur joue au niveau 3, mais il lui manque un cavalier. À chaque coup, demande-toi ce qu'il menace. Pas de pendule, et tu peux reprendre un coup.",
       gagne: "Boss battu. Tu sais répondre à une menace." }
   },
   {

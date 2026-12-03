@@ -80,7 +80,7 @@ les badges des bases (décision d'Alexandre du 01/12).
   s'ouvre (QCM du 02/12, chapitre 8 compris).
   Section Ouvertures : toutes les pièces, niveau 3, depuis l'italienne avec les
   Blancs (chapitre 20), depuis la position de départ avec les Noirs (chapitre 21).
-  Section Défendre et sauver (`BOSS_TACTIQUE` et `BOSS_SAUVER`) : niveau 4 sans un
+  Section Défendre et sauver (`BOSS_TACTIQUE` et `BOSS_SAUVER`) : niveau 3 sans un
   cavalier (22), niveau 2 avec deux pions de moins chez les Blancs (23), niveau 4
   avec deux pions de moins (24). Avec `"nulle": true` (chapitre 23 seulement), une
   nulle bat le boss.

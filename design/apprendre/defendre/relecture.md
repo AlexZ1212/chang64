@@ -94,9 +94,9 @@ Deux pièces attaquées, et rien de plus gros à menacer ? Cherche un seul coup 
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case défendue d'où ton fou h3 cloue la tour f7.
 
 ## Le boss : il attaque sans arrêt
-`r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR` niveau 4, tu as les Blancs
+`r1bqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR` niveau 3, tu as les Blancs
 
-L'ordinateur joue au niveau 4, mais il lui manque un cavalier. À chaque coup, demande-toi ce qu'il menace. Pas de pendule, et tu peux reprendre un coup.
+L'ordinateur joue au niveau 3, mais il lui manque un cavalier. À chaque coup, demande-toi ce qu'il menace. Pas de pendule, et tu peux reprendre un coup.
 
 Gagné : Boss battu. Tu sais répondre à une menace.
 

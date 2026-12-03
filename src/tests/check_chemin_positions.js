@@ -181,7 +181,7 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
   blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
   /* Section Defendre et sauver (QCM du 03/12). */
-  parer: { manque: "n", niveau: 4 }, intermediaire: { manque: "pp", niveau: 4 } };
+  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 } };
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */

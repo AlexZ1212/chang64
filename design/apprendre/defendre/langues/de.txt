@@ -1,0 +1,182 @@
+Verteidigen und retten
+Eine Drohung abwehren, eine verlorene Partie retten und einen Zug spielen, den dein Gegner nicht erwartet.
+Auf eine Drohung antworten
+Sehen, was dein Gegner droht, es abwehren und dabei selbst angreifen.
+Ein Matt abwehren
+Dein Gegner droht im nächsten Zug matt. Schau, welche Figuren auf dasselbe Feld in der Nähe deines Königs zielen. Dann schließ die Linie einer dieser Figuren, oder lass das Feld decken.
+Der schwarze Läufer kommt nach b7. Mit der Dame droht er Matt auf g2. Schließ seine Diagonale mit einem Bauern, der die Dame angreift.
+Dein Bauer schließt die Diagonale des Läufers und greift die schwarze Dame an.
+Die Idee der Lektion: f3, um die Diagonale des Läufers zu schließen.
+Such den Bauern, der die Diagonale schließt und die Dame auf g4 angreift.
+Der Läufer schlägt deinen Springer, und die Mattdrohung besteht weiter.
+Die schwarze Dame stellt sich vor ihren Turm: Sie droht Matt auf g2. Schließ die g-Linie mit einem gut gedeckten Bauern.
+Die g-Linie ist geschlossen, und die Bauern auf f2 und h2 decken deinen Bauern auf g3.
+Die Idee der Lektion: g3, um die g-Linie zu schließen.
+Such das Feld, auf dem zwei andere Bauern deinen Bauern decken.
+Der Bauer auf f3 und die schwarze Dame drohen Matt auf g2. Deck g2 mit deinem Springer, auf einem Feld, wo ihn nichts schlagen kann.
+Dein Springer deckt g2, und keine schwarze Figur kann ihn schlagen.
+Die Idee der Lektion: der Springer nach e3, um g2 zu decken.
+Zwei Felder decken g2. Wähl das, auf das der Turm auf f8 nicht zielt.
+Zwei angegriffene Figuren
+Dein Gegner greift zwei deiner Figuren zugleich an, und du kannst nicht beide wegziehen. Spiel einen Zug, der etwas Größeres droht: Er muss antworten, und du behältst beide Figuren.
+Der Bauer auf c6 greift deinen Läufer und deinen Springer an. Zieh den Läufer auf das Feld, von dem er mit deiner Dame Matt droht.
+Deine Dame und dein Läufer drohen Matt auf h7. Schlägt der Bauer deinen Springer, ist es matt.
+Die Idee der Lektion: der Läufer nach d3, um Matt auf h7 zu drohen.
+Such das Feld, von dem dein Läufer hinter deiner Dame auf h7 zielt.
+Der schwarze Springer greift deine beiden Türme an. Greif mit deinem Springer die schwarze Dame an und öffne die Linie deines Läufers.
+Dein Springer greift die Dame an, und dein Läufer greift den Springer auf e4 an. Schwarz hat keine Zeit, einen Turm zu schlagen, ohne mehr zu verlieren.
+Die Idee der Lektion: der Springer nach e5, um die Dame anzugreifen und die Linie des Läufers zu öffnen.
+Dein Springer verdeckt deinen Läufer auf g2. Such das Feld, von dem er die Dame auf d7 angreift.
+Gegenangriff
+Eine deiner Figuren ist angegriffen? Bevor du sie wegziehst, schau, ob du eine gleich starke Figur angreifen oder Matt drohen kannst. Das ist manchmal die beste Verteidigung.
+Der schwarze König greift deinen Springer an. Lass ihn stehen: Greif den schwarzen Läufer mit einem Bauern an.
+Der König hat deinen Springer geschlagen, dein Bauer den Läufer: drei Punkte für jeden.
+Die Idee der Lektion: d5, um den Läufer anzugreifen.
+Such den Bauern, der den Läufer auf e6 angreift.
+Der schwarze Springer greift deinen Läufer auf a1 an. Lass den Läufer stehen: Greif mit deinem Turm diesen Springer an und ziel auf die letzte Reihe.
+Schlägt der Springer deinen Läufer, gibt dein Turm auf b8 Schach, und es folgt Matt.
+Die Idee der Lektion: der Turm nach b4, der den Springer angreift und auf b8 zielt.
+Such die Linie, auf der dein Turm den Springer angreift und die letzte Reihe sieht.
+Wenn deine Figur gefesselt ist
+Eine deiner Figuren ist gefesselt, und dein Gegner greift sie an. Sie kann nicht mehr weg. Deck sie, oder stell eine andere Figur zwischen sie und den Angreifer.
+Der schwarze Läufer greift deinen Springer an, der vor deinem König gefesselt ist. Deck ihn mit deinem König.
+Dein König deckt den Springer: Schlägt ihn der Läufer, schlägst du zurück.
+Die Idee der Lektion: der König nach c2, um die gefesselte Figur zu decken.
+Such das Feld, von dem dein König den Springer berührt.
+Der Läufer auf c5 greift deine Dame an, die vor deinem König gefesselt ist. Stell eine Figur dazwischen.
+Dein Läufer schließt die Diagonale, und deine Dame deckt ihn.
+Die Idee der Lektion: der Läufer nach e3, zwischen den schwarzen Läufer und deine Dame.
+Such die Figur, die sich zwischen den Läufer auf c5 und deine Dame stellen kann.
+Ein Zug, der alles rettet
+Zwei Figuren angegriffen, und nichts Größeres zu drohen? Such einen einzigen Zug, der beides beantwortet: eine Figur, die sich rettet und eine Linie schließt, oder die den Angreifer fesselt.
+Der Turm auf c8 greift deine Dame an, und der Bauer auf b5 greift deinen Springer an. Ein einziger Zug rettet beide.
+Dein Springer ist gerettet, und er schließt die Linie vor deiner Dame. Der Bauer auf b2 deckt ihn.
+Die Idee der Lektion: der Springer nach c3, vor deine Dame.
+Such das Feld, auf dem dein Springer, von einem Bauern gedeckt, die c-Linie schließt.
+Der Turm auf f7 greift deinen Läufer auf c7 an, und der Turm auf d3 greift deinen Läufer auf h3 an. Ein einziger Zug rettet beide.
+Dein Läufer ist gerettet, und er fesselt den Turm auf f7 vor seinem König: Der kann auf c7 nicht mehr schlagen.
+Die Idee der Lektion: der Läufer nach e6, um den Turm auf f7 zu fesseln.
+Such das gedeckte Feld, von dem dein Läufer auf h3 den Turm auf f7 fesselt.
+Der Boss: Er greift pausenlos an
+Der Computer spielt auf Stufe 3, aber ihm fehlt ein Springer. Frag dich bei jedem Zug, was er droht. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du kannst auf eine Drohung antworten.
+Eine verlorene Partie retten
+Wenn alles schlecht steht, bleibt das Remis: das Patt, die endlosen Schachs und der letzte Bauer.
+Das rettende Patt
+Patt heißt Remis, auch wenn dein Gegner eine Dame mehr hat. Dein König hat keinen Zug mehr? Gib deine letzte Figur mit Schach her: Muss dein Gegner sie schlagen, ist es patt.
+Dein König kann nicht mehr ziehen. Gib deinen Turm mit Schach her.
+Der schwarze Turm musste schlagen: Du hast keinen Zug mehr, es ist patt.
+Dein König ist blockiert: Such das Schach, das Schwarz zwingt, deinen Turm zu schlagen.
+Dein König kann nicht mehr ziehen. Gib deine Dame dort her, wo der schwarze König sie schlagen muss.
+Der schwarze König musste deine Dame schlagen, und es ist patt.
+Der schwarze König entkommt, und deine Dame wurde nicht geschlagen.
+Such das Schach, das den schwarzen König zwingt, deine Dame zu schlagen.
+Finde das Feld, auf dem sowohl der König als auch der Turm deine Dame schlagen kann.
+Ob König oder Turm deine Dame schlägt, es ist patt.
+Such das Schach direkt neben dem schwarzen König.
+Die endlosen Schachs
+Gibst du in jedem Zug Schach und der König kann nicht entkommen, hat dein Gegner nie Zeit zu gewinnen. Dieselbe Stellung kommt dreimal vor: Es ist Remis. Das nennt man Dauerschach.
+Du hast einen Turm weniger. Gib ein Schach, dann noch eins, ohne den schwarzen König entkommen zu lassen.
+Deine Dame geht von e8 nach h5, der schwarze König von g8 nach h7, und die Partie ist remis.
+Such das Schach auf der letzten Reihe, von dem deine Dame nach h5 zurückkommt.
+Drei Schachs sind auf der g-Linie möglich. Nur eins lässt dich auf f6 weitermachen.
+g5, f6, g5, f6: Der schwarze König kann nicht entkommen.
+Von g4 kommt deine Dame nicht nach f6.
+Von g3 kommt deine Dame nicht nach f6.
+Such ein Schach auf der g-Linie.
+Der Turm, der den König nicht loslässt
+Dein König ist blockiert, und nur dein Turm kann noch ziehen. Gib immer wieder Schach direkt neben dem gegnerischen König: Schlägt er deinen Turm, ist es patt.
+Schwarz droht Matt auf d1. Gib mit deinem Turm Schach, direkt neben dem König.
+Der König hat geschlagen, es ist patt. Hätte er nicht geschlagen, hätte dein Turm weitergemacht.
+Dein König ist blockiert. Gib Schach neben dem schwarzen König.
+Ein schwarzer Bauer greift deinen Turm an und wird gleich eine weitere Dame. Gib Schach direkt neben dem schwarzen König.
+Der König hat geschlagen, es ist patt. Wechselt er die Reihe, folgt ihm dein Turm auf der g-Linie.
+Nichts mehr zum Mattsetzen
+Ein König mit nur einem Läufer oder nur einem Springer kann nicht mattsetzen. Hat dein Gegner nur noch einen Bauern? Gewinn diesen Bauern, auch um den Preis deiner letzten Figur: Es ist Remis.
+Der schwarze König greift deinen Springer an. Rette ihn mit einem Schach, das auch den letzten Bauern angreift.
+Dein Springer schlägt gleich den Bauern auf e5. Selbst wenn Schwarz zurückschlägt, bleibt nur ein Läufer: Es ist Remis.
+Such das Schach, von dem dein Springer auch den Bauern auf e5 angreift.
+Der schwarze König steht vor seinem letzten Bauern, auf derselben Diagonale. Nutz das aus.
+Der letzte Bauer ist gefallen. Ein Springer allein setzt nicht matt: Es ist Remis.
+Der König steht auf g3, der Bauer auf h4: Finde das Schach auf dieser Diagonale.
+Nur ein Schach rettet dich
+Mehrere Schachs sind möglich, nur eins rettet die Partie. Stell dir vor dem Zug die Antwort vor: Wer kann deine Figur schlagen, und wohin kann der König?
+Deine Dame hat mehrere Schachs. Finde das, das Schwarz nie stoppen kann.
+Der schwarze Turm geht hin und her, deine Dame auch: Das ist Dauerschach.
+Der schwarze Springer schlägt deine Dame.
+Such das Schach, bei dem nichts deine Dame schlagen kann.
+Dein Springer hat zwei Schachs. Wähl das, das die schwarze Dame nicht schlagen kann.
+Nur der Turm konnte deinen Springer schlagen, und es ist patt.
+Die schwarze Dame schlägt deinen Springer: Dein König bekommt wieder Felder, und es ist nicht mehr patt.
+Such ein Schach mit deinem Springer.
+Der Boss: Rette die Partie
+Du hast zwei Bauern weniger, und der Computer spielt auf Stufe 2. Gewinn oder spiel remis: Beides zählt. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du kannst eine Partie retten.
+Der Zwischenzug
+Bevor du zurückschlägst oder fliehst, kommt erst ein anderer Zug: ein Schach oder eine stärkere Drohung.
+Ein Schach vor dem Zurückschlagen
+Dein Gegner hat gerade geschlagen, und du kannst zurückschlagen. Schau zuerst deine Schachs an: Der König muss antworten, und manchmal gewinnst du mehr als beim Zurückschlagen. Das ist der Zwischenzug.
+Der schwarze Springer hat gerade deinen Läufer geschlagen. Gib vor dem Zurückschlagen ein Schach, das auch einen Turm angreift.
+Du hast einen Turm geschlagen, der mehr wert ist als der Springer, den du zurückschlagen konntest.
+Die Idee der Lektion: das Schach auf e7, das auch den Turm auf c8 angreift.
+Such das Schach deines Springers, das den Turm auf c8 angreift.
+Schau zuerst die Schachs deines Springers an.
+Ein schwarzer Bauer hat gerade deinen Läufer geschlagen. Gib vor dem Zurückschlagen ein Schach, das auch den Turm auf d8 angreift.
+Du hast einen Turm geschlagen: Das ist viel mehr als ein Bauer.
+Die Idee der Lektion: das Schach auf c6, das auch den Turm auf d8 angreift.
+Such das Schach deines Springers auf a5.
+Schau zuerst das Schach deines Springers an.
+Der schwarze Turm hat gerade deinen Läufer geschlagen. Gib vor dem Zurückschlagen ein Schach mit deinem Springer: Es öffnet deinem Turm die e-Linie.
+Dein Springer hat die e-Linie geöffnet: Du hast beide schwarzen Türme geschlagen.
+Die Idee der Lektion: das Schach auf f6, das die e-Linie öffnet.
+Such das Schach deines Springers auf e4.
+Eine Drohung vor dem Zurückschlagen
+Der Zwischenzug ist nicht immer ein Schach. Eine Drohung genügt, wenn dein Gegner nichts Stärkeres hat. Dein Schlagzug kann warten.
+Der schwarze Läufer hat gerade auf c3 geschlagen. Schlägst du zurück, schlägt der Springer auf d5 mit Schach. Greif lieber diesen Springer an.
+Dein Läufer greift den Springer auf d5 an, und dein Bauer auf b2 greift weiter den Läufer auf c3 an.
+Die Idee der Lektion: der Läufer nach f3, um zuerst den Springer anzugreifen.
+Such den Läufer, der den Springer auf d5 angreifen kann.
+Der Springer schlägt auf c3 mit Schach, dann schlägt er deinen Läufer auf e2.
+Der schwarze Läufer hat gerade deinen Springer geschlagen. Schlag nicht sofort zurück: Droh Matt auf g8.
+Dein Läufer und deine Dame drohen Matt auf g8, und das Schlagen auf f3 kann warten.
+Die Idee der Lektion: der Läufer nach h7, um Matt auf g8 zu drohen.
+Such den Läufer, der g8 für deine Dame decken kann.
+Schau zuerst, ob du Matt auf g8 drohen kannst.
+Ein Schach vor der Flucht
+Deine Figur ist angegriffen? Such vor dem Wegziehen ein Schach. Der gegnerische König muss antworten, und du gewinnst Zeit, alles zu retten.
+Der schwarze Springer greift deinen Turm auf d7 an, und die beiden anderen Türme greifen sich gegenseitig an. Zieh deinen Turm von d7 mit einem Schach weg.
+Dein angegriffener Turm ist mit Schach weggezogen, und der andere hat den schwarzen Turm geschlagen.
+Die Idee der Lektion: den angegriffenen Turm mit Schach nach d5 ziehen.
+Such das Schach deines Turms auf d7, auf der Reihe des schwarzen Königs.
+Der Springer schlägt deinen Turm auf d7. Zieh ihn zuerst mit Schach weg.
+Der schwarze König greift deinen Turm auf e8 an. Gib vor dem Wegziehen ein Schach, das deinem Turm auf h1 die erste Reihe öffnet.
+Dein Läufer ist mit Schach weggezogen, und dein Turm auf h1 hat den Turm auf a1 geschlagen.
+Die Idee der Lektion: das Schach auf b5, das die erste Reihe öffnet.
+Such das Schach deines Läufers: Er steht zwischen deinem Turm auf h1 und dem Turm auf a1.
+Der Zwischenzug deines Gegners
+Auch dein Gegner hat Zwischenzüge. Frag dich vor dem Schlagen: Kann er, statt sofort zu antworten, Schach geben?
+Der Turm auf e8 greift deine Dame an. Schlägt sie auf a7, gibt Schwarz auf e1 Schach und setzt matt. Stell sie dorthin, wo sie e1 deckt.
+Deine Dame deckt e1 und bietet den Damentausch an.
+Die Idee der Lektion: die Dame nach d2, um e1 zu decken.
+Such das Feld, von dem deine Dame e1 und d1 deckt, gegenüber der schwarzen Dame.
+Der schwarze Turm gibt auf e1 Schach, und es folgt Matt.
+Schlägt dein Turm auf h5, gibt die schwarze Dame auf d1 Schach und schlägt dann deinen Turm. Zieh lieber deinen Springer, auf ein Feld nahe dem schwarzen König.
+Dein Springer droht Matt auf f7 oder h7.
+Die Idee der Lektion: der Springer nach g5, nahe dem schwarzen König.
+Such das Feld, von dem dein Springer auf f7 und e6 zielt.
+Die schwarze Dame gibt auf d1 Schach und schlägt dann deinen Turm.
+Das richtige Schach wählen
+Manchmal sind vor dem Zurückschlagen mehrere Schachs möglich. Vergleich sie: Welches zwingt deinen Gegner, seine beste Figur herzugeben?
+Ein schwarzer Bauer hat gerade deinen Läufer auf c5 geschlagen. Schlag nicht zurück: Zieh einen Bauern vor, der ein Schach freigibt und die Dame angreift.
+Dein Läufer gibt Schach, dein Bauer greift die Dame an: Was Schwarz auch spielt, du schlägst sie.
+Die Idee der Lektion: d6, Abzugsschach und Angriff auf die Dame.
+Dein Läufer auf c4 zielt auf den schwarzen König, hinter deinem Bauern auf d5.
+Die schwarze Dame schlägt deine. Such lieber ein Schach.
+Der schwarze Turm hat gerade deinen Läufer geschlagen und greift deine Dame an. Mehrere Schachs sind möglich: Finde das richtige.
+Schwarz muss nach d8 kommen. Ist es der Turm, schlägst du ihn. Ist es der Läufer, schlägst du den Turm auf d4.
+Die Idee der Lektion: das Schach auf a8, mit deinem Turm.
+Vergleich das Schach deines Turms mit denen deiner Dame.
+Der schwarze Turm kommt nach d8 zurück und greift deine Dame an. Gib Schach mit einer weniger wertvollen Figur.
+Der Boss: nicht so schnell
+Der Computer spielt auf Stufe 4, mit zwei Bauern weniger. Schau vor dem Zurückschlagen auf deine Schachs und auf seine. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du kannst den Zwischenzug spielen.

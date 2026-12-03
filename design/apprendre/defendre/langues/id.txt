@@ -1,0 +1,182 @@
+Bertahan dan menyelamatkan
+Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan.
+Menjawab ancaman
+Melihat apa yang diancam lawan, menangkisnya, dan memakai kesempatan itu untuk balik menyerang.
+Menangkis skakmat
+Lawan mengancam skakmat di langkah berikutnya. Lihat bidak mana saja yang mengincar petak yang sama, dekat rajamu. Lalu tutup jalur salah satunya, atau lindungi petak itu.
+Gajah hitam datang ke b7. Bersama menteri, ia mengancam skakmat di g2. Tutup diagonalnya dengan pion sambil menyerang menteri.
+Pionmu menutup diagonal gajah, dan menyerang menteri hitam.
+Ide pelajaran ini: f3, untuk menutup diagonal gajah.
+Cari pion yang menutup diagonal dan menyerang menteri di g4.
+Gajah memakan kudamu, dan ancaman skakmat masih ada.
+Menteri hitam berdiri di depan bentengnya: ia mengancam skakmat di g2. Tutup kolom g dengan pion yang terlindungi baik.
+Kolom g tertutup, dan pion di f2 dan h2 melindungi pionmu di g3.
+Ide pelajaran ini: g3, untuk menutup kolom g.
+Cari petak tempat pionmu dilindungi dua pion lain.
+Pion di f3 dan menteri hitam mengancam skakmat di g2. Lindungi g2 dengan kudamu, di petak yang tak bisa dimakan apa pun.
+Kudamu melindungi g2, dan tak ada bidak hitam yang bisa memakannya.
+Ide pelajaran ini: kuda ke e3, untuk melindungi g2.
+Ada dua petak yang melindungi g2. Pilih yang tidak diincar benteng di f8.
+Dua bidak diserang
+Lawan menyerang dua bidakmu sekaligus, dan kamu tak bisa memindahkan keduanya. Mainkan langkah dengan ancaman lebih besar: ia harus menjawab, dan kedua bidakmu selamat.
+Pion di c6 menyerang gajah dan kudamu. Pindahkan gajah ke petak tempat ia mengancam skakmat bersama menterimu.
+Menteri dan gajahmu mengancam skakmat di h7. Kalau pion memakan kudamu, itu skakmat.
+Ide pelajaran ini: gajah ke d3, untuk mengancam skakmat di h7.
+Cari petak tempat gajahmu mengincar h7, di belakang menterimu.
+Kuda hitam menyerang kedua bentengmu. Dengan kudamu, serang menteri hitam dan buka jalan gajahmu.
+Kudamu menyerang menteri, dan gajahmu menyerang kuda di e4. Hitam tak sempat memakan benteng tanpa rugi lebih banyak.
+Ide pelajaran ini: kuda ke e5, untuk menyerang menteri dan membuka jalan gajah.
+Kudamu menutupi gajahmu di g2. Cari petak tempat ia menyerang menteri di d7.
+Serangan balik
+Salah satu bidakmu diserang? Sebelum memindahkannya, lihat apakah kamu bisa menyerang bidak yang sama kuat, atau mengancam skakmat. Kadang itulah pertahanan terbaik.
+Raja hitam menyerang kudamu. Biarkan di tempatnya: serang gajah hitam dengan pion.
+Raja memakan kudamu, pionmu memakan gajah: masing-masing tiga poin.
+Ide pelajaran ini: d5, untuk menyerang gajah.
+Cari pion yang menyerang gajah di e6.
+Kuda hitam menyerang gajahmu di a1. Biarkan gajahmu: dengan bentengmu, serang kuda itu dan incar baris terakhir.
+Kalau kuda memakan gajahmu, bentengmu memberi skak di b8, lalu skakmat.
+Ide pelajaran ini: benteng ke b4, yang menyerang kuda dan mengincar b8.
+Cari kolom tempat bentengmu menyerang kuda dan melihat baris terakhir.
+Saat bidakmu terkena pin
+Salah satu bidakmu terkena pin, dan lawan menyerangnya. Ia tak bisa lari lagi. Lindungi dia, atau taruh bidak lain di antara dia dan penyerangnya.
+Gajah hitam menyerang kudamu, yang terkena pin di depan rajamu. Lindungi dengan rajamu.
+Rajamu melindungi kuda: kalau gajah memakannya, kamu memakan balik.
+Ide pelajaran ini: raja ke c2, untuk melindungi bidak yang terkena pin.
+Cari petak tempat rajamu menyentuh kuda.
+Gajah di c5 menyerang menterimu, yang terkena pin di depan rajamu. Taruh bidak di antara keduanya.
+Gajahmu menutup diagonal, dan menterimu melindunginya.
+Ide pelajaran ini: gajah ke e3, di antara gajah hitam dan menterimu.
+Cari bidak yang bisa berada di antara gajah di c5 dan menterimu.
+Satu langkah menyelamatkan semua
+Dua bidak diserang, dan tak ada ancaman lebih besar? Cari satu langkah yang menjawab keduanya: bidak yang lari dan menutup jalur, atau yang mem-pin penyerang.
+Benteng di c8 menyerang menterimu, dan pion di b5 menyerang kudamu. Satu langkah menyelamatkan keduanya.
+Kudamu selamat, dan menutup kolom di depan menterimu. Pion di b2 melindunginya.
+Ide pelajaran ini: kuda ke c3, di depan menterimu.
+Cari petak tempat kudamu menutup kolom c, dilindungi pion.
+Benteng di f7 menyerang gajahmu di c7, dan benteng di d3 menyerang gajahmu di h3. Satu langkah menyelamatkan keduanya.
+Gajahmu selamat, dan mem-pin benteng di f7 di depan rajanya: ia tak bisa lagi memakan di c7.
+Ide pelajaran ini: gajah ke e6, untuk mem-pin benteng di f7.
+Cari petak terlindungi tempat gajahmu di h3 mem-pin benteng di f7.
+Bos: ia menyerang tanpa henti
+Komputer bermain di tingkat 3, tetapi kurang satu kuda. Di setiap langkah, tanyakan apa yang ia ancam. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara menjawab ancaman.
+Menyelamatkan partai yang kalah
+Saat semuanya buruk, masih ada remis: pat, skak tanpa akhir, dan pion terakhir.
+Pat yang menyelamatkan
+Pat berarti remis, walau lawan unggul satu menteri. Rajamu tak punya langkah lagi? Korbankan bidak terakhirmu dengan skak: kalau lawan harus memakannya, itu pat.
+Rajamu tak bisa bergerak lagi. Korbankan bentengmu dengan skak.
+Benteng hitam harus memakan: kamu tak punya langkah lagi, itu pat.
+Rajamu terkunci: cari skak yang memaksa Hitam memakan bentengmu.
+Rajamu tak bisa bergerak lagi. Korbankan menterimu di tempat raja hitam harus memakannya.
+Raja hitam harus memakan menterimu, dan itu pat.
+Raja hitam lolos, dan menterimu tidak dimakan.
+Cari skak yang memaksa raja hitam memakan menterimu.
+Temukan petak tempat raja maupun benteng bisa memakan menterimu.
+Entah raja atau benteng yang memakan menterimu, itu pat.
+Cari skak tepat di samping raja hitam.
+Skak tanpa akhir
+Kalau kamu memberi skak di setiap langkah dan raja tak bisa lari, lawan tak pernah sempat menang. Posisi yang sama muncul tiga kali: remis. Ini disebut skak abadi.
+Kamu kurang satu benteng. Beri satu skak, lalu satu lagi, tanpa membiarkan raja hitam lolos.
+Menterimu bergerak dari e8 ke h5, raja hitam dari g8 ke h7, dan partai remis.
+Cari skak di baris terakhir, dari mana menterimu bisa kembali ke h5.
+Ada tiga skak di kolom g. Hanya satu yang membuatmu bisa lanjut di f6.
+g5, f6, g5, f6: raja hitam tak bisa lolos.
+Dari g4, menterimu tak bisa ke f6.
+Dari g3, menterimu tak bisa ke f6.
+Cari skak di kolom g.
+Benteng yang tak melepas raja
+Rajamu terkunci, dan hanya bentengmu yang bisa bergerak. Beri skak tepat di samping raja lawan, lagi dan lagi: kalau ia memakan bentengmu, itu pat.
+Hitam mengancam skakmat di d1. Beri skak dengan bentengmu, tepat di samping raja.
+Raja memakan, itu pat. Kalau tidak memakan, bentengmu akan terus memberi skak.
+Rajamu terkunci. Beri skak di samping raja hitam.
+Pion hitam menyerang bentengmu, dan akan menjadi satu menteri lagi. Beri skak tepat di samping raja hitam.
+Raja memakan, itu pat. Kalau ia pindah baris, bentengmu mengikutinya di kolom g.
+Tak ada lagi untuk skakmat
+Raja dengan satu gajah saja, atau satu kuda saja, tak bisa memberi skakmat. Lawan tinggal punya satu pion? Menangkan pion itu, walau harus mengorbankan bidak terakhirmu: remis.
+Raja hitam menyerang kudamu. Selamatkan dengan skak yang juga menyerang pion terakhir.
+Kudamu akan memakan pion di e5. Walau Hitam memakan balik, yang tersisa hanya gajah: remis.
+Cari skak tempat kudamu juga menyerang pion di e5.
+Raja hitam ada di depan pion terakhirnya, di diagonal yang sama. Manfaatkan itu.
+Pion terakhir sudah jatuh. Satu kuda saja tak bisa memberi skakmat: remis.
+Raja di g3, pion di h4: temukan skak di diagonal itu.
+Hanya satu skak menyelamatkanmu
+Ada beberapa skak, hanya satu yang menyelamatkan partai. Sebelum melangkah, bayangkan jawabannya: siapa yang bisa memakan bidakmu, dan ke mana raja bisa pergi?
+Menterimu punya beberapa skak. Temukan yang tak akan pernah bisa dihentikan Hitam.
+Benteng hitam bolak-balik, menterimu juga: itu skak abadi.
+Kuda hitam memakan menterimu.
+Cari skak saat tak ada yang bisa memakan menterimu.
+Kudamu punya dua skak. Pilih yang tak bisa dimakan menteri hitam.
+Hanya benteng yang bisa memakan kudamu, dan itu pat.
+Menteri hitam memakan kudamu: rajamu punya petak lagi, dan itu bukan pat lagi.
+Cari skak dengan kudamu.
+Bos: selamatkan partai
+Kamu kurang dua pion, dan komputer bermain di tingkat 2. Menang atau remis: keduanya dihitung. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara menyelamatkan partai.
+Langkah sela
+Sebelum memakan balik atau lari, ada langkah yang didahulukan: skak, atau ancaman yang lebih kuat.
+Skak sebelum memakan balik
+Lawan baru saja memakan, dan kamu bisa memakan balik. Lihat dulu skakmu: raja harus menjawab, dan kadang kamu untung lebih banyak. Inilah langkah sela.
+Kuda hitam baru saja memakan gajahmu. Sebelum memakan balik, beri skak yang juga menyerang benteng.
+Kamu memakan benteng, yang lebih bernilai daripada kuda yang bisa kamu makan balik.
+Ide pelajaran ini: skak di e7, yang juga menyerang benteng di c8.
+Cari skak kudamu yang menyerang benteng di c8.
+Lihat dulu skak-skak kudamu.
+Pion hitam baru saja memakan gajahmu. Sebelum memakan balik, beri skak yang juga menyerang benteng di d8.
+Kamu memakan benteng: itu jauh lebih dari satu pion.
+Ide pelajaran ini: skak di c6, yang juga menyerang benteng di d8.
+Cari skak kudamu di a5.
+Lihat dulu skak kudamu.
+Benteng hitam baru saja memakan gajahmu. Sebelum memakan balik, beri skak dengan kudamu: ia membuka kolom e untuk bentengmu.
+Kudamu membuka kolom e: kamu memakan kedua benteng hitam.
+Ide pelajaran ini: skak di f6, yang membuka kolom e.
+Cari skak kudamu di e4.
+Ancaman sebelum memakan balik
+Langkah sela tidak selalu skak. Ancaman saja cukup, kalau lawan tak punya yang lebih kuat. Makanmu bisa menunggu.
+Gajah hitam baru saja memakan di c3. Kalau kamu memakan balik, kuda di d5 memakan dengan skak. Lebih baik serang kuda itu.
+Gajahmu menyerang kuda di d5, dan pionmu di b2 tetap menyerang gajah di c3.
+Ide pelajaran ini: gajah ke f3, untuk menyerang kuda lebih dulu.
+Cari gajah yang bisa menyerang kuda di d5.
+Kuda memakan di c3 dengan skak, lalu memakan gajahmu di e2.
+Gajah hitam baru saja memakan kudamu. Jangan langsung memakan balik: ancam skakmat di g8.
+Gajah dan menterimu mengancam skakmat di g8, dan makan di f3 bisa menunggu.
+Ide pelajaran ini: gajah ke h7, untuk mengancam skakmat di g8.
+Cari gajah yang bisa menjaga g8 untuk menterimu.
+Lihat dulu apakah kamu bisa mengancam skakmat di g8.
+Skak sebelum lari
+Bidakmu diserang? Sebelum memindahkannya, cari skak. Raja lawan harus menjawab, dan kamu punya waktu untuk menyelamatkan semuanya.
+Kuda hitam menyerang bentengmu di d7, dan dua benteng lainnya saling menyerang. Pindahkan bentengmu dari d7 dengan skak.
+Bentengmu yang diserang pergi dengan skak, dan yang lain memakan benteng hitam.
+Ide pelajaran ini: memindahkan benteng yang diserang dengan skak, ke d5.
+Cari skak bentengmu di d7, di baris raja hitam.
+Kuda memakan bentengmu di d7. Pindahkan dulu, dengan skak.
+Raja hitam menyerang bentengmu di e8. Sebelum memindahkannya, beri skak yang membuka baris pertama untuk bentengmu di h1.
+Gajahmu pergi dengan skak, dan bentengmu di h1 memakan benteng di a1.
+Ide pelajaran ini: skak di b5, yang membuka baris pertama.
+Cari skak gajahmu: ia ada di antara bentengmu di h1 dan benteng di a1.
+Langkah sela lawan
+Lawan juga punya langkah sela. Sebelum memakan, tanyakan: alih-alih langsung menjawab, bisakah ia memberi skak?
+Benteng di e8 menyerang menterimu. Kalau ia memakan di a7, Hitam memberi skak di e1 dan skakmat. Taruh di tempat ia menjaga e1.
+Menterimu menjaga e1, dan menawarkan pertukaran menteri.
+Ide pelajaran ini: menteri ke d2, untuk menjaga e1.
+Cari petak tempat menterimu menjaga e1 dan d1, berhadapan dengan menteri hitam.
+Benteng hitam memberi skak di e1, lalu skakmat.
+Kalau bentengmu memakan di h5, menteri hitam memberi skak di d1, lalu memakan bentengmu. Lebih baik mainkan kudamu, ke petak dekat raja hitam.
+Kudamu mengancam skakmat di f7 atau h7.
+Ide pelajaran ini: kuda ke g5, dekat raja hitam.
+Cari petak tempat kudamu mengincar f7 dan e6.
+Menteri hitam memberi skak di d1, lalu memakan bentengmu.
+Memilih skak yang tepat
+Kadang ada beberapa skak sebelum memakan balik. Bandingkan: mana yang memaksa lawan melepas bidak terbaiknya?
+Pion hitam baru saja memakan gajahmu di c5. Jangan memakan balik: majukan pion yang membuka skak dan menyerang menteri.
+Gajahmu memberi skak, pionmu menyerang menteri: apa pun langkah Hitam, kamu memakannya.
+Ide pelajaran ini: d6, skak buka dan serangan ke menteri.
+Gajahmu di c4 mengincar raja hitam, di belakang pionmu di d5.
+Menteri hitam memakan menterimu. Lebih baik cari skak.
+Benteng hitam baru saja memakan gajahmu, dan menyerang menterimu. Ada beberapa skak: temukan yang tepat.
+Hitam harus datang ke d8. Kalau benteng, kamu memakannya. Kalau gajah, kamu memakan benteng di d4.
+Ide pelajaran ini: skak di a8, dengan bentengmu.
+Bandingkan skak bentengmu dengan skak-skak menterimu.
+Benteng hitam kembali ke d8, dan menyerang menterimu. Beri skak dengan bidak yang lebih murah.
+Bos: jangan buru-buru
+Komputer bermain di tingkat 4, kurang dua pion. Sebelum memakan balik, lihat skakmu dan skaknya. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara memainkan langkah sela.

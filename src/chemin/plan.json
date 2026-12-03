@@ -183,11 +183,27 @@
       "de": "parer",
       "titre": {
         "en": "Defend and save",
-        "fr": "Défendre et sauver"
+        "fr": "Défendre et sauver",
+        "es": "Defender y salvar",
+        "pt": "Defender e salvar",
+        "de": "Verteidigen und retten",
+        "ru": "Защита и спасение",
+        "it": "Difendere e salvare",
+        "tr": "Savunma ve kurtarma",
+        "pl": "Obrona i ratunek",
+        "id": "Bertahan dan menyelamatkan"
       },
       "desc": {
         "en": "Stop a threat, save a lost game, and play a move your opponent doesn't expect.",
-        "fr": "Parer une menace, sauver une partie perdue, et jouer un coup que l'adversaire n'attend pas."
+        "fr": "Parer une menace, sauver une partie perdue, et jouer un coup que l'adversaire n'attend pas.",
+        "es": "Parar una amenaza, salvar una partida perdida y jugar una jugada que el rival no espera.",
+        "pt": "Parar uma ameaça, salvar uma partida perdida e jogar um lance que o adversário não espera.",
+        "de": "Eine Drohung abwehren, eine verlorene Partie retten und einen Zug spielen, den dein Gegner nicht erwartet.",
+        "ru": "Отразить угрозу, спасти проигранную партию и сделать ход, которого соперник не ждёт.",
+        "it": "Parare una minaccia, salvare una partita persa e giocare una mossa che l'avversario non si aspetta.",
+        "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
+        "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
+        "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
       }
     }
   ]

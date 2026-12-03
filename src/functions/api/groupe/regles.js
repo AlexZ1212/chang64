@@ -204,11 +204,35 @@ export function membreSortirSql(env, groupe, compte) {
     env.DB.prepare("DELETE FROM groupes_membres WHERE groupe_id = ?1 AND compte_id = ?2").bind(groupe, compte)
   ];
 }
+/* Tournois de classe (2026-12, tables tournois et tournois_joueurs) : ils
+   suivent la classe. A part des lots ci-dessus, et sans jamais lever
+   d'erreur : une base sans ces tables ne doit empecher ni de quitter une
+   classe ni de la supprimer (le menage des tournois rattrape ce qui
+   resterait, functions/api/tournoi/regles.js).
+   - les groupes choisis par « condition » disparaissent : leurs tournois et
+     tous leurs resultats partent ; a appeler AVANT d'effacer les groupes ;
+   - un membre sort d'un groupe : ses resultats aux tournois de ce groupe
+     partent, comme ses resultats d'epreuves. Les badges gagnes restent. */
+export async function tournoisGroupesEffacer(env, condition, ...parametres) {
+  const g = "(SELECT id FROM groupes WHERE " + condition + ")";
+  try {
+    await env.DB.batch([
+      "DELETE FROM tournois_joueurs WHERE tournoi_id IN (SELECT id FROM tournois WHERE groupe_id <> 0 AND groupe_id IN " + g + ")",
+      "DELETE FROM tournois WHERE groupe_id <> 0 AND groupe_id IN " + g
+    ].map(sql => env.DB.prepare(sql).bind(...parametres)));
+  } catch (e) {}
+}
+export async function tournoisMembreEffacer(env, groupe, compte) {
+  try {
+    await env.DB.prepare("DELETE FROM tournois_joueurs WHERE compte_id = ?2 AND tournoi_id IN (SELECT id FROM tournois WHERE groupe_id = ?1 AND groupe_id <> 0)").bind(groupe, compte).run();
+  } catch (e) {}
+}
 /* Suppression d'un compte : ses appartenances, ses resultats d'epreuves, et
    les groupes dont il est l'enseignant (avec leurs membres, leurs epreuves et
    tous leurs resultats). Les comptes de ses eleves restent a eux ; leur fiche
    reste privee, mais plus rien ne la verrouille. */
 export async function groupesEffacer(env, id) {
+  await tournoisGroupesEffacer(env, "prof = ?1", id);
   try {
     await env.DB.batch([
       env.DB.prepare("DELETE FROM epreuves_resultats WHERE compte_id = ?1").bind(id),
@@ -220,6 +244,7 @@ export async function groupesEffacer(env, id) {
    d'un compte disparu, les epreuves finies depuis 60 jours, les classes sans
    activite depuis un an. */
 export async function groupesNettoyer(env, now) {
+  await tournoisGroupesEffacer(env, "prof NOT IN (SELECT id FROM comptes) OR vu < ?1", now - GROUPE_INACTIF);
   try {
     await env.DB.batch(
       groupesEffacerSql(env, "prof NOT IN (SELECT id FROM comptes) OR vu < ?1", now - GROUPE_INACTIF).concat([
@@ -240,11 +265,16 @@ export async function groupesExporter(env, id) {
     const crees = await tout("SELECT g.id, g.sorte, g.code, g.ouvert, g.cree, g.vu, (SELECT COUNT(*) FROM groupes_membres WHERE groupe_id = g.id) AS n FROM groupes g WHERE g.prof = ?1 ORDER BY g.cree", id);
     const lancees = await tout("SELECT e.groupe_id AS g, e.exos, e.cree, e.fin FROM epreuves e WHERE e.groupe_id IN (SELECT id FROM groupes WHERE prof = ?1) ORDER BY e.cree", id);
     const rejoints = await tout("SELECT g.sorte, c.pseudo AS prof, m.cree, m.releve FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id JOIN comptes c ON c.id = g.prof WHERE m.compte_id = ?1 ORDER BY m.cree", id);
+    /* Tournois de classe lances (2026-12) : date, duree, cadence, joueurs classes. Ses propres
+       resultats de tournoi sont dans la rubrique « tournois » de l'export (tournoi/regles.js). */
+    let tournois = [];
+    try { tournois = await tout("SELECT groupe_id AS g, debut, cad, duree, etat, joueurs FROM tournois WHERE groupe_id IN (SELECT id FROM groupes WHERE prof = ?1) ORDER BY debut", id); } catch (e) {}
     const resultats = await tout("SELECT e.exos, e.fin, r.r, r.t, r.cree FROM epreuves_resultats r JOIN epreuves e ON e.id = r.epreuve_id WHERE r.compte_id = ?1 ORDER BY r.cree", id);
     return {
       crees: crees.map(g => ({
         sorte: sorte(g.sorte), code: g.code, inscriptions_ouvertes: g.ouvert === 1, cree_le: date(g.cree), derniere_activite: date(g.vu), membres: g.n,
-        epreuves_lancees: lancees.filter(e => e.g === g.id).map(e => ({ lancee_le: date(e.cree), fin: date(e.fin), exercices: e.exos }))
+        epreuves_lancees: lancees.filter(e => e.g === g.id).map(e => ({ lancee_le: date(e.cree), fin: date(e.fin), exercices: e.exos })),
+        tournois_lances: tournois.filter(x => x.g === g.id).map(x => ({ debut: date(x.debut), minutes: x.duree, cadence: x.cad, fini: x.etat === 2, joueurs_classes: x.joueurs }))
       })),
       rejoints: rejoints.map(g => ({ sorte: sorte(g.sorte), enseignant: g.prof, depuis_le: date(g.cree), releve_vu_par_l_enseignant: releveLire(g.releve) })),
       resultats_d_epreuves: resultats.map(r => ({ joue_le: date(r.cree), fin_de_l_epreuve: date(r.fin), exercices: r.exos, resultat: r.r, secondes: r.t }))

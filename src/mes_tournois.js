@@ -164,7 +164,7 @@ async function mtVue(ecran, d) {
         const podium = tnNb(x.rang) >= 1 && tnNb(x.rang) <= 3;
         return '<button type="button" class="history-item" data-mt="classement" data-mt-d="' + echapper(String(x.id)) + '">' +
           '<span class="res ' + (podium ? "win" : "draw") + '">' + echapper(x.rang ? String(x.rang) : "–") + "</span>" +
-          '<span class="meta"><b>' + echapper(tnTitre(x.debut)) + "</b>" +
+          '<span class="meta"><b>' + echapper(x.g ? t(x.g === 2 ? "Club tournament" : "Class tournament") : tnTitre(x.debut)) + "</b>" +
           "<span>" + echapper(fmtDate(x.debut) + " | " + (x.rang ? t("Rank {n} of {m}", { n: x.rang, m: tnNb(x.joueurs) }) : tnJoueurs(tnNb(x.joueurs))) + " | " + mtPts(x.points)) + "</span>" +
           '<span class="ouv">' + echapper(mtBilan(x)) + "</span></span></button>";
       }).join("") + "</div>";
@@ -184,7 +184,7 @@ async function mtVue(ecran, d) {
     if (moi) h += '<p class="mt-rang">' + echapper(t("Rank {n} of {m}", { n: moi.rang, m: tnNb(x.joueurs) })) + '</p><p class="mt-meta mt-centre">' + echapper(mtBilan(moi) + ", " + mtPts(moi.points)) + "</p>";
     h += mtSect("Ranking") + (lignes.length ? '<ol class="cpj-liste tn-liste">' + lignes.join("") + "</ol>" : mtNote(mtE("The ranking starts after the first games.")));
     if (tnNb(x.joueurs) > MT_LIGNES) h += mtNote(echapper(tnJoueurs(tnNb(x.joueurs))) + ". " + mtE("The first 50 are shown."));
-    poser(tnTitre(x.debut), h + retour);
+    poser(x.g ? t(x.g === 2 ? "Club tournament" : "Class tournament") : tnTitre(x.debut), h + retour);
   }
 }
 document.addEventListener("click", ev => {

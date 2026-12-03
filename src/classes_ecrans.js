@@ -25,9 +25,18 @@
  * classement d'une epreuve ne se montre a l'eleve qu'apres l'avoir jouee ;
  * l'enseignant ne joue pas l'epreuve.
  *
+ * Tournoi de classe (2026-12, QCM d'Alexandre du 01/12) : la rubrique
+ * « Tournoi » du tableau de la classe (lancer, suivre, annuler ou terminer)
+ * et de « Ma classe » (entrer), et le classement d'un tournoi passe. Le
+ * tournoi lui-meme se joue dans l'arene (tournoi_ecrans.js, lot « tournoi »),
+ * ouverte par tnClasseOuvrir ; il se lance aupres du serveur des parties
+ * (/api/partie/tournoi-classe). Cherchez « clTn ».
+ *
  * Ce que le reste du site lit de ce fichier : cp.classe (1 = eleve d'une
  * Classe, fiche privee verrouillee), cp.groupes (classes rejointes), cp.crees
- * (classes creees), cp.aJouer (epreuves a jouer), gardes avec le compte. */
+ * (classes creees), cp.aJouer (epreuves a jouer), cp.tnClasse (un tournoi de
+ * classe est annonce ou en cours), gardes avec le compte ; clTournois() et
+ * clEcart() pour la carte du tournoi dans Jouer. */
 const CL_SVG = {
   /* Phosphor (licence MIT), graisse normale, pour les lignes du menu. */
   classe: "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z",
@@ -90,15 +99,36 @@ function clErreur(r, max) {
 
 /* ---------- La liste (menu, Mon compte, Jouer) ---------- */
 let clListe = null, clListeT = 0, clListeEnRoute = null;
+/* Heure du serveur moins heure de l'appareil, a la derniere reponse : les
+   comptes a rebours des tournois se calculent contre l'heure du serveur. */
+let clH = 0;
+function clEcart() { return clH; }
+function clMaintenant() { return Date.now() + clH; }
+function clHeureServeur(j) { if (j && typeof j.h === "number") clH = j.h - Date.now(); }
+/* Les tournois de classe annonces ou en cours, d'apres la liste : ceux des
+   classes rejointes (role « membre ») et ceux des classes creees (« prof »).
+   nom : le nom que l'enseignant a donne a sa classe (lui seul le connait) ;
+   chez : « la classe de M_Lefort ». */
+function clTournois() {
+  const out = [], l = clListe || {};
+  if (!cp) return out;
+  clPresent(l.rejoints).forEach(g => { const x = g && g.tournoi; if (x && x.id) out.push(Object.assign({}, x, { g: g.id, sorte: g.sorte, role: "membre", nom: "", chez: clChez(g) })); });
+  clPresent(l.crees).forEach((g, i) => { const x = g && g.tournoi; if (x && x.id) out.push(Object.assign({}, x, { g: g.id, sorte: g.sorte, role: "prof", nom: clNom(g, i), chez: clNom(g, i) })); });
+  return out;
+}
 function clPresent(l) { return cpListe(l); }
 function clMaj() {
   if (!cp) return;
   const l = clListe || {}, rej = clPresent(l.rejoints), cre = clPresent(l.crees);
   const classe = rej.some(x => x && x.sorte === 1) ? 1 : 0;
   const aJouer = rej.reduce((s, x) => s + clPresent(x && x.epreuves).filter(e => e && !e.fait && clNum(e.fin) > Date.now()).length, 0);
-  const avant = [cp.classe, cp.groupes, cp.crees, cp.aJouer].join();
+  /* Tournoi de classe : annonce ou en cours (la carte de Jouer) ; le point du
+     menu pour le tournoi d'une classe rejointe. */
+  const tn = clTournois().filter(x => clMaintenant() < clNum(x.fin));
+  const avant = [cp.classe, cp.groupes, cp.crees, cp.aJouer, cp.tnClasse, cp.tnPoint].join();
   cp.classe = classe; cp.groupes = rej.length; cp.crees = cre.length; cp.aJouer = aJouer;
-  if (avant !== [cp.classe, cp.groupes, cp.crees, cp.aJouer].join()) {
+  cp.tnClasse = tn.length ? 1 : 0; cp.tnPoint = tn.some(x => x.role === "membre") ? 1 : 0;
+  if (avant !== [cp.classe, cp.groupes, cp.crees, cp.aJouer, cp.tnClasse, cp.tnPoint].join()) {
     cpSauver();
     if (typeof jouerRendre === "function" && typeof mode !== "undefined" && mode === "jouer") jouerRendre();
   }
@@ -112,7 +142,7 @@ function clLignes() {
   const c = cp || {};
   if (a) a.hidden = !(cp && clNum(c.groupes) > 0);
   if (b) b.hidden = !(cp && !(c.classe === 1 && !clNum(c.crees)));
-  if (p) p.hidden = !(cp && clNum(c.aJouer) > 0);
+  if (p) p.hidden = !(cp && (clNum(c.aJouer) > 0 || clNum(c.tnPoint) > 0));
   if (d) d.textContent = cp && clNum(c.crees) ? String(clNum(c.crees)) : "";
 }
 async function clListeCharger(force) {
@@ -124,6 +154,7 @@ async function clListeCharger(force) {
     clListeEnRoute = null;
     if (r.s !== 200) return null;
     clListe = r.j; clListeT = Date.now();
+    clHeureServeur(r.j);
     clMaj();
     return clListe;
   })();
@@ -187,6 +218,90 @@ function clParties(pa, max) {
   if (!n) return "0";
   return (n >= clNum(max || 30) ? t("{n}+", { n: clNum(max || 30) }) : String(n)) + " (" + clNum(pa[1]) + "-" + clNum(pa[2]) + "-" + clNum(pa[3]) + ")";
 }
+/* ---------- Tournoi de classe : outils et morceaux d'ecran ---------- */
+const CL_TN_CADENCES = [9, 1, 10], CL_TN_DUREES = [20, 30, 45, 60];
+/* Ce que l'enseignant a choisi dans « Nouveau tournoi » : debut « now » ou
+   « plus » (jour : dans combien de jours ; heure : en quarts d'heure depuis
+   minuit, a l'heure de l'appareil), cadence, duree. */
+const clTn = { debut: "now", jour: 0, heure: -1, cad: 1, duree: 30 };
+const CL_TN_ERREURS = {
+  deja: "A tournament is already announced for this class.",
+  trop: "Three tournaments in one day for this class. Try again tomorrow.",
+  plein: "Too many class tournaments on the site today. Try again tomorrow.",
+  requete: "Choose a time in the future.",
+  ferme: "Tournaments are not available right now. Try again later.",
+  indisponible: "Tournaments are not available right now. Try again later.",
+  tournoi: "This tournament no longer exists."
+};
+function clTnErreur(rep) { const e = rep && rep.erreur; return t(CL_TN_ERREURS[e] || CL_ERREURS[e] || "Something went wrong. Try again later."); }
+function clIntl(o, ms) { try { return new Intl.DateTimeFormat(typeof LANG_INTL === "string" ? LANG_INTL : "en", o).format(new Date(clNum(ms))); } catch (e) { return ""; } }
+function clMajuscule(x) { x = String(x); return x.charAt(0).toLocaleUpperCase(typeof LANG_INTL === "string" ? LANG_INTL : "en") + x.slice(1); }
+/* « Mercredi 2 décembre à 14:00 », dans la langue du site, a l'heure de l'appareil. */
+function clQuand(ms) { return clMajuscule(clIntl({ weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }, ms)); }
+function clHeure(ms) { return clIntl({ hour: "2-digit", minute: "2-digit" }, ms); }
+function clDuree(ms) {
+  const x = Math.max(0, Math.ceil(ms / 1000));
+  if (x >= 3600) return t("{h} h {m} min", { h: Math.floor(x / 3600), m: Math.floor((x % 3600) / 60) });
+  return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0");
+}
+function clCadence(cad) { return cad === 9 ? "Blitz 3+2" : cad === 10 ? t("Rapid") + " 10+5" : "Blitz 5+3"; }
+function clTnMeta(x) { const n = Math.round((clNum(x.fin) - clNum(x.debut)) / 60000); return (n > 0 ? t("{n} min", { n: n }) + " | " : "") + clCadence(x.cad); }
+function clTnEtat(x) {
+  const now = clMaintenant();
+  if (now < clNum(x.debut)) return t("Starts in {time}", { time: clDuree(x.debut - now) });
+  if (now < clNum(x.fin)) return t("In progress") + ", " + t("{time} left", { time: clDuree(x.fin - now) });
+  return t("Last games in progress");
+}
+/* Le serveur des parties dit si les tournois sont ouverts (son interrupteur) :
+   tant qu'il est eteint, l'enseignant ne voit pas « Nouveau tournoi ». */
+let clTnOuvert = null, clTnOuvertT = 0;
+async function clTnActif() {
+  if (clTnOuvert !== null && Date.now() - clTnOuvertT < 300000) return clTnOuvert;
+  if (typeof directAdresse !== "function") return false;
+  try {
+    const q = await fetch(directAdresse("tournoi-classe"), { credentials: "same-origin", headers: (typeof directEntetes !== "undefined" && directEntetes) || {} });
+    const d = await q.json().catch(() => null);
+    if (!q.ok || !d) return false;
+    clTnOuvert = !!d.actif; clTnOuvertT = Date.now();
+    return clTnOuvert;
+  } catch (e) { return false; }
+}
+/* La carte du tournoi annonce ou en cours. L'enseignant : suivre, annuler
+   (avant le debut) ou terminer ; un membre : entrer, des que l'entree ouvre. */
+function clTnCarte(x, prof) {
+  const now = clMaintenant(), fini = now >= clNum(x.fin), avant = now < clNum(x.debut), ouvert = now >= clNum(x.inscription);
+  let b = "";
+  if (prof) b = '<button type="button" class="btn primary" data-cl-tn-voir="' + echapper(String(x.id)) + '">' + clE("Follow") + "</button>" +
+    (fini ? "" : '<button type="button" class="btn" data-cl-tn-fin="' + echapper(String(x.id)) + '" data-avant="' + (avant ? 1 : 0) + '">' + clE(avant ? "Cancel" : "End now") + "</button>");
+  else if (ouvert) b = '<button type="button" class="btn primary" data-cl-tn-entrer="' + echapper(String(x.id)) + '">' + clE(fini ? "See the ranking" : "Join the tournament") + "</button>";
+  return '<div class="cpd-carte mt-prochain"><p class="cpd-titre">' + echapper(clQuand(x.debut)) + '</p><p class="mt-meta">' + echapper(clTnMeta(x)) + "</p>" +
+    clNote(echapper(clTnEtat(x))) + (!prof && !ouvert ? clNote(clT("Entry opens at {time}.", { time: clHeure(x.inscription) })) : "") +
+    (b ? '<div class="cpd-boutons">' + b + "</div>" : "") + "</div>";
+}
+/* Les derniers tournois finis : une ligne chacun, vers son classement. */
+function clTnPasses(l, g, prof) {
+  return clPresent(l).map(x => '<button type="button" class="tiroir-lien" data-cl="tnClassement" data-cl-d="' + echapper(JSON.stringify({ id: x.id, g: g, prof: prof ? 1 : 0 })) + '"><span>' +
+    clT("Tournament of {date}", { date: clDate(x.debut) }) + " | " + (clNum(x.rang) ? clT("Rank {n} of {m}", { n: clNum(x.rang), m: clNum(x.joueurs) }) : clN("{n} player", "{n} players", clNum(x.joueurs))) + "</span></button>").join("");
+}
+/* La rubrique « Tournoi » du tableau de l'enseignant. */
+function clTnProf(j, g, actif, n) {
+  const x = j.tournoi, finis = clPresent(j.tournois);
+  if (!x && !finis.length && !(actif && n)) return "";
+  let h = clSect("Tournament");
+  if (x) h += clTnCarte(x, true);
+  else if (actif && n) h += clNote(clE("An arena for the class: everyone plays game after game against classmates, and the ranking builds up live.")) +
+    '<button type="button" class="btn primary cp-large" data-cl="tnNouveau" data-cl-d="' + g + '">' + clE("New tournament") + "</button>";
+  return h + clTnPasses(finis, g, true);
+}
+/* Entrer dans l'arene (ou la suivre) : le lot des tournois vient, puis l'arene s'ouvre. */
+async function clTnOuvrir(id, voir) {
+  let x = clTournois().find(y => y.id === id);
+  if (!x) { await clListeCharger(true); x = clTournois().find(y => y.id === id); }
+  if (!x) { clMessage(t(CL_TN_ERREURS.tournoi)); return; }
+  const ok = typeof lotCharger === "function" ? await lotCharger("tournoi") : false;
+  if (!ok || typeof tnClasseOuvrir !== "function") { clMessage(t("No connection. Check your network and try again.")); return; }
+  tnClasseOuvrir(x, voir);
+}
 function clInfobulle(id, texte) {
   return '<button type="button" class="info-tip" aria-expanded="false" aria-controls="' + id + '" aria-label="' + clE("More info") + '">i</button>' +
     '</p><p class="info-tip-pop cl-bulle hide" id="' + id + '">' + clE(texte) + "</p><p hidden>";
@@ -246,8 +361,9 @@ async function clVue(ecran, d) {
   if (ecran === "tableau" || ecran === "tableauMsg") {
     const g = clNum(ecran === "tableau" ? d : d && d.g), msg = ecran === "tableauMsg" ? d : null;
     charge("");
-    const r = await clApi("GET", "tableau?g=" + g);
+    const [r, actif] = await Promise.all([clApi("GET", "tableau?g=" + g), clTnActif()]);
     if (r.s !== 200 || r.j.role !== "prof") { panne(t("My classes"), r); return; }
+    clHeureServeur(r.j);
     const j = r.j, l = clListe ? clPresent(clListe.crees) : [], i = Math.max(0, l.findIndex(x => x.id === j.id));
     clDonnees = { g: g, j: j };
     const mem = clPresent(j.membres), club = j.sorte === 2;
@@ -264,6 +380,7 @@ async function clVue(ecran, d) {
     else h += clTableHtml(j) + '<button type="button" class="btn cp-large" data-cl-grand="' + g + '">' + clE("Full table") + "</button>";
     const th = clPresent(j.themes).map(clTheme).filter(Boolean);
     if (th.length) h += clSect("To work on in the class") + '<div class="cl-themes">' + th.map(x => "<span>" + clE(x) + "</span>").join("") + "</div>";
+    h += clTnProf(j, g, actif, mem.length);
     const eps = clPresent(j.epreuves), enCours = eps.filter(e => !e.finie && clNum(e.fin) > Date.now());
     if (eps.length || mem.length) h += clSect("Challenges of the class");
     h += eps.slice(0, 6).map(e => '<div class="cpd-carte"><p class="cpd-titre">' +
@@ -324,6 +441,47 @@ async function clVue(ecran, d) {
       CL_MSG + '<button type="button" class="btn primary cp-large" id="clLancer" data-g="' + g + '">' + clE("Start the challenge") + "</button>" + clRetour("tableau", g));
     return;
   }
+  if (ecran === "tnNouveau") {
+    const g = clNum(d), l = clListe ? clPresent(clListe.crees) : [], gr = l.find(x => x.id === g) || { sorte: 1 }, club = gr.sorte === 2;
+    const puces = (id, liste, choisi) => '<div class="defile cl-fin"><div class="tc-cats" id="' + id + '">' +
+      liste.map(([k, txt]) => '<button type="button" data-v="' + k + '" aria-pressed="' + (String(k) === String(choisi)) + '">' + echapper(String(txt)) + "</button>").join("") + "</div></div>";
+    /* L'heure proposee d'abord : dans une heure, au quart d'heure suivant. */
+    if (clTn.heure < 0) { const d0 = new Date(Date.now() + 3600000); clTn.heure = (d0.getHours() * 4 + Math.ceil(d0.getMinutes() / 15)) % 96; }
+    const jours = [0, 1, 2, 3, 4, 5, 6, 7].map(k => [k, k === 0 ? t("Today") : k === 1 ? t("Tomorrow") : clMajuscule(clIntl({ weekday: "long", day: "numeric", month: "long" }, Date.now() + k * CL_JOUR))]);
+    const heures = Array.from({ length: 96 }, (_, k) => [k, clHeure(new Date(2026, 0, 1, k >> 2, (k & 3) * 15).getTime())]);
+    const choix = (id, liste, choisi) => '<select id="' + id + '">' + liste.map(([k, txt]) => '<option value="' + k + '"' + (k === choisi ? " selected" : "") + ">" + echapper(String(txt)) + "</option>").join("") + "</select>";
+    poser(t("New tournament"),
+      clSect("Starts") + puces("clTnDebut", [["now", t("Now")], ["plus", t("At a chosen time")]], clTn.debut) +
+      (clTn.debut === "plus"
+        ? '<label class="cp-champ" for="clTnJour"><span>' + clE("Day") + "</span>" + choix("clTnJour", jours, clTn.jour) + "</label>" +
+          '<label class="cp-champ" for="clTnHeure"><span>' + clE("Start time") + "</span>" + choix("clTnHeure", heures, clTn.heure) + "<small>" + clE("At your local time. Entry opens 10 minutes before.") + "</small></label>"
+        : clNote(clE("The first game starts 3 minutes later, so that everyone can come in."))) +
+      clSect("Time control") + puces("clTnCad", CL_TN_CADENCES.map(k => [k, clCadence(k)]), clTn.cad) +
+      clSect("Duration") + puces("clTnDuree", CL_TN_DUREES.map(k => [k, t("{n} min", { n: k })]), clTn.duree) +
+      '<p class="cp-note">' + clE(club ? "Only the members of the club come in." : "Only the pupils of the class come in.") + " " +
+      clInfobulle("clBulleTournoi", "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. When the time is up, no new game starts; games in progress go on to their end.") + "</p>" +
+      CL_MSG + '<button type="button" class="btn primary cp-large" id="clTnLancer" data-g="' + g + '">' + clE("Start the tournament") + "</button>" + clRetour("tableau", g));
+    return;
+  }
+  if (ecran === "tnClassement") {
+    let x = d;
+    if (typeof d === "string") { try { x = JSON.parse(d); } catch (e) { x = {}; } }
+    x = x && typeof x === "object" ? x : {};
+    clDonnees = x;
+    charge(t("Tournament"));
+    const ok = typeof lotCharger === "function" ? await lotCharger("tournoi") : false;
+    let q = { s: 0, j: {} };
+    try { const rep = await fetch("/api/tournoi/classement?id=" + encodeURIComponent(String(x.id || "")), { credentials: "same-origin", cache: "no-store" }); q = { s: rep.status, j: (await rep.json().catch(() => null)) || {} }; } catch (e) {}
+    const retour = clRetour(x.prof ? "tableau" : "maClasse", clNum(x.g));
+    if (q.s !== 200 || !ok || typeof tnLigne !== "function") {
+      poser(t("Tournament"), '<p class="cp-msg">' + clE(q.s === 404 ? CL_TN_ERREURS.tournoi : "Something went wrong. Try again later.") + "</p>" + retour);
+      return;
+    }
+    const y = q.j, liste = clPresent(y.liste);
+    poser(t("Tournament"), '<p class="cp-note cp-centre">' + echapper(clQuand(y.debut)) + '</p><p class="cp-note cp-centre">' + echapper(clCadence(y.cad) + " | " + tnJoueurs(clNum(y.joueurs))) + "</p>" +
+      (liste.length ? '<ol class="cpj-liste tn-liste">' + liste.map(z => tnLigne(z.rang, z.p, z.points, clNum(z.v) + clNum(z.n) + clNum(z.d), 0, !!z.moi)).join("") + "</ol>" : clNote(clE("Nobody has played yet."))) + retour);
+    return;
+  }
   if (ecran === "epreuve") {
     const id = clNum(d);
     charge(t("Challenge"));
@@ -375,10 +533,13 @@ async function clVue(ecran, d) {
       (x.sorte === 2 ? clN("1 member", "{n} members", clNum(x.n)) : clN("1 student", "{n} students", clNum(x.n))) + "</small></span></button>").join("");
     const r = await clApi("GET", "tableau?g=" + g.id);
     if (r.s !== 200) { panne(t("My class"), r); return; }
+    clHeureServeur(r.j);
     const j = r.j, club = g.sorte === 2, mem = clPresent(j.membres).slice().sort((x, y) => clNum(y.s) - clNum(x.s));
     const eps = clPresent(j.epreuves), enCours = eps.filter(e => !e.finie && clNum(e.fin) > Date.now()), finies = eps.filter(e => !enCours.includes(e)).slice(0, 3);
     let h = '<div class="cl-carte cl-fixe">' + clPicto(g.sorte) + '<span class="cl-texte"><b>' + echapper(clChez(g)) + "</b><small>" +
       (club ? clN("1 member", "{n} members", clNum(g.n)) : clN("1 student", "{n} students", clNum(g.n))) + "</small></span></div>";
+    /* Le tournoi de la classe, annonce ou en cours : au-dessus de tout. */
+    if (j.tournoi && j.tournoi.id) h += clSect("Tournament") + CL_MSG + clTnCarte(j.tournoi, false);
     if (enCours.length) h += clSect(club ? "Club challenge" : "Class challenge") + enCours.map(e => '<div class="cpd-carte"><p class="cpd-titre">' +
       clE(e.fait ? "You have played it" : "5 puzzles, the same for everyone") + "</p>" + clNote(echapper(clReste(e.fin) + " | " + clJoue(clNum(e.faits), clNum(g.n)))) +
       '<div class="cpd-boutons"><button type="button" class="btn primary" data-cl-jouer="' + e.id + '">' + clE(e.fait ? "See the ranking" : "Play the challenge") + "</button></div></div>").join("");
@@ -388,6 +549,7 @@ async function clVue(ecran, d) {
         (moi ? " <em>(" + clE("You") + ")</em>" : "") + "</span><b>" + clNum(x.s) + "</b></li>";
     }).join("") + "</ol>";
     if (finies.length) h += clSect("Past challenges") + finies.map(e => '<button type="button" class="tiroir-lien" data-cl-jouer="' + e.id + '"><span>' + clT("Challenge of {date}", { date: clDate(e.cree) }) + "</span></button>").join("");
+    if (clPresent(j.tournois).length) h += clSect("Past tournaments") + clTnPasses(j.tournois, g.id, false);
     if (autres) h += clSect("My other classes") + autres;
     if (!club) h += clSect("Your profile") + clNote(clE("Private while you are in the class."));
     h += '<button type="button" class="tiroir-lien" data-cl="quitter" data-cl-d="' + g.id + '">' + clIco("sortir") + "<span>" + clE(club ? "Leave the club" : "Leave the class") + "</span></button>";
@@ -514,6 +676,7 @@ async function clClic(e) {
     if (k === "maClasse") { menuVue("maClasse"); if (d !== undefined) clVue("maClasse", clNum(d)); return; }
     if (k === "creer") { clVue("creer", clNum(d) === 2 ? 2 : 1); return; }
     if (k === "retirer") { try { clVue("retirer", JSON.parse(d)); } catch (x) {} return; }
+    if (k === "tnClassement") { clVue("tnClassement", d); return; }
     if (k === "rejoindre") { clVue("rejoindre", d); return; }
     clVue(k, d === undefined ? undefined : /^\d+$/.test(d) ? clNum(d) : d);
     return;
@@ -552,6 +715,27 @@ async function clClic(e) {
     if (r.s === 200) { clOublier(); ou.setAttribute("aria-checked", r.j.ouvert ? "true" : "false"); clMessage(t("Saved."), true); return; }
     clMessage(clErreur(r)); return;
   }
+  /* Tournoi de classe : suivre, entrer, annuler ou terminer, et les choix de « Nouveau tournoi ». */
+  const tv = el.closest("[data-cl-tn-voir], [data-cl-tn-entrer]");
+  if (tv) { tv.disabled = true; await clTnOuvrir(tv.dataset.clTnVoir || tv.dataset.clTnEntrer, !!tv.dataset.clTnVoir); tv.disabled = false; return; }
+  const tf = el.closest("[data-cl-tn-fin]");
+  if (tf) {
+    const avant = tf.dataset.avant === "1";
+    if (tf.dataset.arme !== "1") { tf.dataset.arme = "1"; tf.textContent = t(avant ? "Tap again to cancel" : "Tap again to end"); return; }
+    clOccupe(true);
+    const rep = typeof directPoster === "function" ? await directPoster("tournoi-classe-fin", { id: tf.dataset.clTnFin }) : null;
+    clOccupe(false);
+    if (rep && rep.ok) { clOublier(); clVue("tableauMsg", { g: clDonnees ? clNum(clDonnees.g) : 0, texte: t(rep.fait === "annule" ? "Tournament cancelled." : "Tournament ended.") }); return; }
+    clMessage(clTnErreur(rep)); return;
+  }
+  const pu = el.closest("#clTnDebut [data-v], #clTnCad [data-v], #clTnDuree [data-v]");
+  if (pu) {
+    const ou = pu.parentNode.id, val = pu.dataset.v;
+    if (ou === "clTnDebut") { clTn.debut = val === "plus" ? "plus" : "now"; const b = $("clTnLancer"); clVue("tnNouveau", b ? clNum(b.dataset.g) : 0); return; }
+    if (ou === "clTnCad") clTn.cad = clNum(val); else clTn.duree = clNum(val);
+    pu.parentNode.querySelectorAll("[data-v]").forEach(x => x.setAttribute("aria-pressed", x === pu ? "true" : "false"));
+    return;
+  }
   const choixSorte = el.closest(".cl-choix [data-cl]");
   if (choixSorte) return;
   const fin = el.closest("#clFin [data-fin]");
@@ -577,6 +761,20 @@ async function clClic(e) {
     clOccupe(false);
     if (r.s === 201 || r.s === 200) { clOublier(); clVue("tableauMsg", { g: g, texte: t("Challenge started. Your pupils find it in Menu, My class.") }); return; }
     clMessage(clErreur(r, "Three challenges are already in progress. Wait for one to end.")); return;
+  }
+  if (id === "clTnLancer") {
+    const g = clNum(b.dataset.g);
+    let quand = 0;
+    if (clTn.debut === "plus") {
+      const d0 = new Date(); d0.setDate(d0.getDate() + clTn.jour); d0.setHours(clTn.heure >> 2, (clTn.heure & 3) * 15, 0, 0);
+      quand = d0.getTime();
+      if (quand < Date.now() + 60000) { clMessage(t(CL_TN_ERREURS.requete)); return; }
+    }
+    clOccupe(true);
+    const rep = typeof directPoster === "function" ? await directPoster("tournoi-classe", { g: g, quand: quand, cad: clTn.cad, duree: clTn.duree }) : null;
+    clOccupe(false);
+    if (rep && rep.id) { clOublier(); await clListeCharger(true); clVue("tableauMsg", { g: g, texte: t("Tournament started. Your pupils find it in Play, and in Menu, My class.") }); return; }
+    clMessage(clTnErreur(rep)); return;
   }
   if (id === "clEpreuveSupprimer") {
     if (b.dataset.arme !== "1") { b.dataset.arme = "1"; b.querySelector("span").textContent = t("Tap again to delete"); return; }
@@ -625,6 +823,12 @@ async function clClic(e) {
   }
 }
 document.addEventListener("click", e => { clClic(e); });
+/* « Nouveau tournoi » : le jour et l'heure choisis. */
+document.addEventListener("change", e => {
+  const c = e.target;
+  if (c && c.id === "clTnJour") clTn.jour = Math.max(0, Math.min(7, clNum(c.value)));
+  if (c && c.id === "clTnHeure") clTn.heure = Math.max(0, Math.min(95, clNum(c.value)));
+});
 document.addEventListener("keydown", e => {
   const g = $("cpjGrand");
   if (e.key === "Escape" && g && g.classList.contains("ouvert") && g.querySelector("[data-cl-grand-fermer]")) { e.preventDefault(); e.stopPropagation(); g.classList.remove("ouvert"); }
@@ -669,7 +873,7 @@ if (typeof abonner === "function") abonner("menu:vue", "classes", {
 if (typeof abonner === "function") abonner("menu:ouvrir", "classes", () => { clLignes(); if (cp) clListeCharger(); });
 if (typeof abonner === "function") abonner("menu:fermer", "classes", { avant() { const g = $("cpjGrand"); if (g && g.querySelector("[data-cl-grand-fermer]")) g.classList.remove("ouvert"); } });
 /* Point « menu:point » : une epreuve a jouer allume le point du menu. */
-if (typeof abonner === "function") abonner("menu:point", "classes", () => { const p = $("btnMenuPoint"); if (p && cp && clNum(cp.aJouer) > 0) p.hidden = false; });
+if (typeof abonner === "function") abonner("menu:point", "classes", () => { const p = $("btnMenuPoint"); if (p && cp && (clNum(cp.aJouer) > 0 || clNum(cp.tnPoint) > 0)) p.hidden = false; });
 /* Point « compte:vue » : dans Mon compte (ecran « connecte »), la rubrique
    « Classes et clubs » sous la fiche, et le verrou de la fiche privee d'un
    eleve de Classe (le serveur refuse de l'eteindre : 409 classe). */

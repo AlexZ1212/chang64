@@ -162,13 +162,13 @@
     "membres": {
       "titre": "Parties entre membres : direct, correspondance, duels, ligues",
       "tests": [
-        "check_allegements_5a", "check_cadences_alignees", "check_carre_parties", "check_clavier_direct",
+        "check_allegements_5a", "check_cadences_alignees", "check_carre_parties", "check_clavier_direct", "check_tournoi_club_proteges",
         "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
         "check_correspondance_fil", "check_direct_sons", "check_duel_regle", "check_tournois_relecture",
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
         "check_groupes_parties", "check_notifs_serveur", "check_partie_directe", "check_partie_lien_amis", "check_nulle_revanche",
         "check_partie_ecran", "check_partie_fil", "check_profil_membre",
-        "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois"
+        "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournoi_classe_arene", "check_tournoi_classe_ecrans", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois"
       ],
       "sources": [
         "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/duel.js", "src/elo.js",

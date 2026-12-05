@@ -178,7 +178,7 @@ const ECRANS = [
     vm.runInNewContext(script, {
       localStorage: { getItem: k => k === "chang64:lang" ? stocke : null },
       navigator: { language: nav },
-      location: { search: "", hash: hash || "", replace: u => { vers = u; } }
+      location: { pathname: "/", search: "", hash: hash || "", replace: u => { vers = u; } }
     });
     return vers;
   };

@@ -1,0 +1,220 @@
+Mittelspiel
+Den König angreifen, deine besten Figuren wählen, auf Schwächen zielen und die Pläne des Gegners stören.
+Den König angreifen
+Der gegnerische König hat rochiert: Bring deine Figuren zu ihm, schick deine Bauern los und vertreib seine Verteidiger.
+Eine Figur mehr zum König
+Um einen rochierten König anzugreifen, brauchst du mehr Figuren bei ihm, als er Verteidiger hat. Nichts zu schlagen? Bring eine Figur mehr, die auf die Felder um seinen König zielt.
+Der schwarze Bauer g7 ist nach g6 gezogen, und Schwarz hat keinen Läufer mehr auf den dunklen Feldern. Stell deinen Läufer auf die lange Diagonale, die nach g7 führt.
+Dein Läufer zielt auf g7. Wenn Schwarz nichts tut, kommt deine Dame nach h6 und setzt dann auf g7 matt.
+Die Idee der Lektion: der Läufer auf d4, auf der Diagonale von g7.
+Such das Feld auf der langen Diagonale, der von a1 nach h8, von dem aus dein Läufer auf g7 zielt.
+Der Bauer e4 greift deine Dame an. Zieh sie zurück, aber zum schwarzen König hin.
+Deine Dame steht ganz nah am schwarzen König, und sie greift den Bauern h7 an.
+Die Idee der Lektion: die Dame auf h5, nah am König.
+Such das Feld, das dem schwarzen König am nächsten ist und auf dem deine Dame nicht geschlagen werden kann.
+Der schwarze König hat keinen Bauern mehr auf g7. Bring deinen Läufer auf die lange Diagonale, auf ein Feld, das dein Bauer deckt.
+Dein Läufer zielt auf g7 und f6, direkt neben dem König, und dein Bauer d4 deckt ihn.
+Die Idee der Lektion: der Läufer auf e5, auf der Diagonale von g7.
+Such das Feld auf der langen Diagonale, das dein Bauer d4 deckt.
+Der Turm kommt nach vorn
+Ein Turm hinter seinen Bauern sieht den gegnerischen König nicht. Bring ihn auf eine freie Reihe: Von dort kann er zum König gleiten.
+Dein Turm e1 ist weit weg vom schwarzen König. Bring ihn auf die vierte Reihe und greif dabei die schwarze Dame an.
+Dein Turm greift die Dame an. Danach kann er nach g4 gleiten und dem schwarzen König Schach geben.
+Die Idee der Lektion: der Turm auf e4, auf der vierten Reihe.
+Such das Feld auf der e-Linie, von dem aus dein Turm die Dame auf h4 angreift.
+Dein Turm d4 steht auf einer freien Reihe. Lass ihn zum schwarzen König gleiten und greif dabei die Dame an.
+Dein Turm vertreibt die schwarze Dame, und er zielt auf h7, neben dem König.
+Die Idee der Lektion: der Turm gleitet nach h4.
+Dein Turm kann auf seiner Reihe bis zum Rand des Bretts ziehen.
+Die Bauern stürmen
+Wenn die Könige auf verschiedenen Seiten rochiert haben, können deine Bauern vorrücken, ohne deinen König zu entblößen. Schieb den, der einen Bauern vor dem gegnerischen König angreift: Eine Linie wird sich öffnen.
+Dein König steht auf c1, der schwarze König auf g8. Schieb den Bauern, der g6 angreift, mit deinem Turm dahinter.
+Dein Bauer greift g6 an, und dein Turm h1 steht schon dahinter, bereit für die h-Linie.
+Die Idee der Lektion: h5, um die h-Linie zu öffnen.
+Such den Bauern, der den Bauern g6 angreifen kann.
+Die Könige haben auf verschiedenen Seiten rochiert, und deine beiden Türme stehen auf der g-Linie und der h-Linie. Schick den Bauern los, der g6 angreift.
+Dein Bauer greift g6 an, und deine Türme warten dahinter, bis sich die Linien öffnen.
+Die Idee der Lektion: h5, gegen den Bauern g6.
+Den Verteidiger vertreiben
+Der Springer f6 ist oft der beste Verteidiger des Königs: Er deckt h7 und blockiert deine Figuren. Zieh einen Bauern vor, der ihn angreift: Er muss weg, und der König ist schlechter geschützt.
+Der Springer f6 schützt den schwarzen König. Zieh einen Bauern vor, der ihn angreift.
+Der Springer wird von einem Bauern angegriffen. Wenn er geht, deckt er h7 nicht mehr. Dein Bauer e5 wird von d4 gedeckt.
+Die Idee der Lektion: e5, um den Springer f6 zu vertreiben.
+Such den Bauern, der den Springer f6 angreift, auf einem Feld, das ein anderer Bauer deckt.
+Die Könige haben auf verschiedenen Seiten rochiert. Der Springer f6 schützt den schwarzen König: Vertreib ihn mit einem Bauern.
+Dein Bauer greift den Springer f6 und den Bauern h6 an. Wenn h6 schlägt, bekommt dein Turm h1 eine offene Linie.
+Die Idee der Lektion: g5, um den Springer f6 zu vertreiben.
+Such den Bauern, der den Springer f6 angreift.
+Das Feld am König
+Wenn ein Bauer vor dem König verschwunden oder vorgerückt ist, lässt er Felder zurück, die kein Bauer mehr deckt. Stell eine Figur auf eines davon, ganz nah am König.
+Der schwarze König hat keinen g-Bauern mehr. Stell deine Dame ganz nah an ihn, auf ein Feld, das kein schwarzer Bauer angreifen kann.
+Deine Dame steht auf h6, und kein schwarzer Bauer kann sie vertreiben. Dein Läufer g5 kann nach f6 kommen.
+Die Idee der Lektion: die Dame auf h6.
+Such das Feld auf der h-Linie, ganz nah am König, auf dem deine Dame sicher steht.
+Die Bauern f6 und h6 sind vorgerückt: Kein schwarzer Bauer deckt mehr g6. Stell deine Dame auf dieses Feld.
+Deine Dame steht ganz nah am schwarzen König, und kein Bauer kann sie vertreiben. Mit deinem Springer zielt sie auf g7.
+Die Idee der Lektion: die Dame auf g6.
+Such das Feld vor dem König, das kein schwarzer Bauer deckt.
+Der Boss: zum Angriff
+Der Computer spielt auf Stufe 4, aber er beginnt ohne seinen Springer g8: Sein König hat einen Verteidiger weniger. Rochier, bring deine Figuren und greif an.
+Boss besiegt. Du hast einen schlecht verteidigten König angegriffen.
+Gute und schlechte Figuren
+Eine Figur ist gut, wenn sie Platz hat und kein Bauer sie vertreiben kann. Stell deine gut auf, und sperr die des Gegners ein.
+Das Feld, von dem kein Bauer dich vertreibt
+Ein Springer ist sehr stark auf einem Feld, das kein gegnerischer Bauer angreifen kann, weder jetzt noch später. Finde dieses Feld und stell ihn dorthin.
+Schwarz hat keinen c-Bauern mehr, und sein e-Bauer steht schon auf e5. Dein Springer c3 hat ein Feld im Zentrum, das kein schwarzer Bauer je angreifen kann. Finde es.
+Dein Springer steht auf d5, und kein schwarzer Bauer kann ihn vertreiben. Außerdem greift er die Dame auf f6 an.
+Die Idee der Lektion: der Springer auf d5.
+Such das Feld direkt vor dem schwarzen Bauern d6.
+Schwarz hat keinen b-Bauern mehr, und sein d-Bauer steht auf d5. Stell deinen Springer b3 auf das Feld, das dein Bauer d4 deckt.
+Auf c5 wird dein Springer von deinem Bauern d4 gedeckt, und kein schwarzer Bauer kann ihn vertreiben. Er greift die Dame auf a6 an.
+Die Idee der Lektion: der Springer auf c5.
+Such das Feld, auf dem dein Bauer d4 deinen Springer deckt.
+Schwarz hat keinen f-Bauern mehr. Stell deinen Springer auf das Feld, das dein Bauer d4 deckt und das kein schwarzer Bauer angreifen kann.
+Auf e5 wird dein Springer von d4 gedeckt, und kein schwarzer Bauer kann ihn vertreiben. Er greift den Bauern c6 an.
+Die Idee der Lektion: der Springer auf e5.
+Such das Feld vor dem schwarzen Bauern e6, das dein Bauer d4 deckt.
+Der Läufer, den seine Bauern behindern
+Ein Läufer, dessen Bauern auf Feldern seiner Farbe stehen, hat wenig Platz: Das ist ein schlechter Läufer. Stell deine Bauern auf die andere Farbe, damit er Linien bekommt.
+Dein Läufer e2 zieht auf den hellen Feldern, wie deine Bauern c4, d5 und e4: Sie versperren ihm den Weg. Schieb einen dieser Bauern auf ein dunkles Feld.
+Dein Bauer c5 greift d6 an, und das Feld c4 ist frei: Dein Läufer kann dort hinaus.
+Die Idee der Lektion: c5, um deinen Läufer zu befreien.
+Such den Bauern, der beim Vorrücken ein Feld für deinen Läufer frei macht.
+Deine Bauern c4, d5 und e4 stehen auf hellen Feldern, wie dein Läufer e2. Zieh einen Bauern vor, um deinem Läufer Platz zu geben.
+Dein Bauer c5 greift d6 an. Dein Turm c2 unterstützt ihn, und dein Läufer kann über c4 hinaus.
+Der Läufer verlässt seine Kette
+Wenn dein Läufer hinter seinen Bauern feststeckt, bring ihn vor sie, auf eine freie Diagonale.
+Dein Läufer c1 zieht auf den dunklen Feldern, wie deine Bauern c3, d4 und e5. Bring ihn vor seine Bauern, auf ein Feld, wo er Platz hat.
+Auf g5 steht dein Läufer vor seinen Bauern, und er sieht bis d8.
+Die Idee der Lektion: der Läufer auf g5, vor seinen Bauern.
+Such das vorderste Feld der Diagonale c1-h6, auf dem dein Läufer nicht geschlagen werden kann.
+Dein Läufer e1 steht hinter deinen Bauern c3, d4 und e5, auf dunklen Feldern wie er. Stell ihn auf die freie Diagonale, die nach h6 führt.
+Auf d2 sieht dein Läufer die Diagonale bis h6.
+Die Idee der Lektion: der Läufer auf der Diagonale c1-h6.
+Such das Feld, von dem aus dein Läufer bis h6 sieht.
+Eine gegnerische Figur einsperren
+Eine Figur ohne freies Feld ist in Gefahr. Schließ ihren letzten Ausgang, oft mit einem Bauern.
+Der schwarze Läufer h2 ist ganz nah an deinen König gekommen. Zieh einen Bauern vor, um ihm den Ausgang zu versperren.
+Der Läufer h2 kommt nicht mehr heraus: Dein König deckt g1, und dein Bauer f2 deckt g3. Dein König wird ihn schlagen.
+Die Idee der Lektion: g3, um den Läufer einzusperren.
+Such den Bauern, der die Diagonale des Läufers h2 schließt.
+Der schwarze Läufer h4 ist fast eingesperrt: Sein einziges freies Feld, g3, wird von deinen Bauern gedeckt. Greif ihn mit einem Bauern an.
+Dein Bauer g3 greift den Läufer an, der nirgendwohin kann. Wenn er deinen Bauern schlägt, schlägst du zurück.
+Die Idee der Lektion: g3, gegen den eingesperrten Läufer.
+Such den Bauern, der den Läufer h4 angreifen kann.
+Der König wird eine gute Figur
+Wenn die Damen vom Brett sind, hat dein König kaum noch etwas zu fürchten. Bring ihn ins Zentrum: Er wird eine Figur mehr.
+Es ist nur noch ein Läufer auf jeder Seite übrig. Dein König fürchtet keine Schachs mehr: Bring ihn näher ans Zentrum.
+Dein König macht sich auf ins Zentrum. Von dort kann er deinen Bauern und deinem Läufer helfen.
+Die Idee der Lektion: der König ins Zentrum.
+Such den Königszug, der ihn näher ans Zentrum bringt.
+Es ist nur noch ein Springer auf jeder Seite übrig. Bevor du deinen Springer ziehst, bring deinen König näher ans Zentrum.
+Dein König macht sich auf ins Zentrum, wo er nützlicher ist als in seiner Ecke.
+Der Boss: die guten Figuren
+Eine schon begonnene Partie gegen den Computer auf Stufe 2. Stell deine Figuren auf Felder, wo kein Bauer sie vertreibt, vertreib seine und gewinne.
+Boss besiegt. Deine Figuren waren mehr wert als seine.
+Die Schwächen
+Ein Bauer, den kein anderer Bauer decken kann, ist ein Ziel. Ziel auf ihn, blockier ihn und schaffe Schwächen beim Gegner.
+Der einsame Bauer
+Ein Bauer ohne Nachbarn auf den Linien daneben heißt isolierter Bauer. Kein Bauer kann ihn decken: Greif ihn mit einer Figur mehr an.
+Der Bauer d5 hat keinen Nachbarn auf der c-Linie und der e-Linie: Kein Bauer kann ihn je decken. Greif ihn mit deinem Turm an.
+Dein Turm greift d5 an. Um ihn zu halten, muss Schwarz ihn mit einer Figur decken.
+Die Idee der Lektion: der Turm gegen den isolierten Bauern.
+Stell deinen Turm auf die Linie des isolierten Bauern.
+Dein Springer greift den isolierten Bauern d5 an, und der Turm f5 deckt ihn. Bring eine Figur mehr gegen ihn.
+Zwei deiner Figuren greifen d5 an, und nur eine deckt ihn.
+Die Idee der Lektion: eine Figur mehr gegen d5.
+Such die Figur, die in einem Zug auf d5 zielen kann.
+Dein Turm greift den isolierten Bauern d5 an, und der Turm d6 deckt ihn. Bring deinen Läufer gegen ihn.
+Dein Turm und dein Läufer greifen d5 an, und nur eine Figur deckt ihn.
+Such das Feld, von dem aus dein Läufer auf d5 zielt.
+Den isolierten Bauern blockieren
+Direkt vor einem isolierten Bauern gibt es ein Feld, das kein gegnerischer Bauer deckt. Stell eine Figur dorthin: Der Bauer kann nicht mehr vorrücken.
+Direkt vor dem isolierten Bauern d5 gehört dir das Feld d4: Kein schwarzer Bauer kann es angreifen. Stell deinen Springer dorthin.
+Dein Springer blockiert den Bauern d5, und dein Bauer e3 deckt ihn.
+Die Idee der Lektion: eine Figur auf d4, vor dem isolierten Bauern.
+Such das Feld direkt vor dem Bauern d5.
+Stell deinen Läufer auf das Feld direkt vor dem isolierten Bauern d5.
+Dein Läufer blockiert d5. Kein schwarzer Bauer kann ihn vertreiben, und dein Bauer e3 deckt ihn.
+Die Doppelbauern
+Zwei Bauern hintereinander auf derselben Linie decken sich schlecht. Ziel auf den vorderen.
+Schwarz hat zwei Bauern auf der c-Linie, hintereinander. Der hintere kann den vorderen nicht decken. Greif c6 mit deinem Turm an.
+Dein Turm greift c6 an, und der Bauer c7 kann ihn nicht decken.
+Die Idee der Lektion: der Turm gegen den Bauern c6.
+Stell deinen Turm auf die Linie der Doppelbauern.
+Die Bauern c6 und c7 stehen hintereinander. Stell deinen Springer auf ein Feld, von dem aus er c6 angreift und wo dein Bauer d4 ihn deckt.
+Dein Springer greift c6 und f7 an, und dein Bauer d4 deckt ihn.
+Die Idee der Lektion: der Springer gegen den Bauern c6.
+Such das Feld, das dein Bauer d4 deckt, von dem aus der Springer c6 angreift.
+Der zurückgebliebene Bauer
+Ein Bauer, den seine Nachbarn zurückgelassen haben, kann von ihnen nicht mehr gedeckt werden. Greif ihn mit deinen Figuren an.
+Der Bauer e5 ist vorgerückt, und der Bauer d6 ist zurückgeblieben: Kein Bauer kann ihn mehr decken. Greif ihn mit deinem Springer an.
+Dein Springer greift d6 an, und kein schwarzer Bauer kann ihn decken.
+Die Idee der Lektion: der Springer gegen den Bauern d6.
+Such das Feld, von dem aus dein Springer d6 angreift.
+Der Bauer d6 ist hinter dem Bauern e5 zurückgeblieben. Greif ihn mit deinem Springer an.
+Eine Schwäche schaffen
+Keine Schwäche beim Gegner? Schieb einen Bauern gegen seine Bauern, um eine zu schaffen.
+Die schwarzen Bauern halten gut zusammen. Schieb deinen Bauern b4 gegen den Bauern c6.
+Dein Bauer greift c6 an. Wenn c6 schlägt, hat der Bauer d5 keinen Nachbarn mehr: Er ist isoliert.
+Die Idee der Lektion: b5, gegen den Bauern c6.
+Such den Bauern, der den Bauern c6 angreifen kann.
+Schieb einen Bauern gegen den Bauern c6, um die Kette der schwarzen Bauern zu brechen.
+Dein Bauer greift c6 an. Wenn c6 schlägt, ist der Bauer d5 isoliert.
+Der Boss: die Schwachpunkte
+Eine schon begonnene Partie gegen den Computer auf Stufe 3. Seine Bauern f7 und f5 sind Doppelbauern, und seine Bauern d6 und h5 haben keinen Nachbarn: Ziel auf sie und gewinne.
+Boss besiegt. Du hast auf seine Schwachpunkte gezielt.
+Seine Pläne stören
+Frag dich vor deinem Zug, was der Gegner vorhat, und verhindere es. Manchmal hat dann er keinen guten Zug mehr.
+Was will er spielen?
+Stell dir vor deinem Zug vor, der Gegner wäre dran. Welchen Zug würde er spielen? Wenn dieser Zug gefährlich ist, verhindere ihn zuerst.
+Wenn Schwarz am Zug wäre, würde sein Springer nach g4 springen, und seine Dame würde auf h2 mattsetzen. Verhindere diesen Sprung mit deiner Dame.
+Deine Dame deckt g4: Der Springer kann nicht mehr dorthin. Sie greift auch den Springer f6 und den Bauern d5 an.
+Die Idee der Lektion: die Dame auf f3, die g4 deckt.
+Such das Feld, von dem aus deine Dame g4 deckt und auch den Springer f6 angreift.
+Wenn Schwarz am Zug wäre, käme sein Springer f7 nach d6, direkt vor deinen Bauern d5. Stell deinen Turm auf ein Feld, von dem aus er d6 deckt.
+Dein Turm deckt d6: Wenn der Springer dorthin kommt, schlägst du ihn. Er greift auch die Bauern b6 und g6 an.
+Die Idee der Lektion: der Turm auf e6, der d6 deckt.
+Such das Feld auf der e-Linie, von dem aus dein Turm d6 deckt.
+Wenn Schwarz am Zug wäre, käme sein Turm nach d6, auf die offene Linie. Besetz diese Linie vor ihm.
+Dein Turm hält die d-Linie: Wenn der schwarze Turm nach d6 kommt, schlägst du ihn.
+Die Idee der Lektion: der Turm auf d4, auf der offenen Linie.
+Such das Feld auf der d-Linie, das dein Turm in einem Zug erreicht.
+Den Bauernvorstoß stoppen
+Ein gegnerischer Bauer will vorrücken, um deine Figur zu vertreiben? Verhindere es: Blockier ihn mit einem Bauern, oder deck das Feld, auf das er will.
+Wenn Schwarz am Zug wäre, würde sein Bauer h5 nach h4 ziehen, um deinen Springer g3 zu vertreiben. Blockier ihn.
+Dein Bauer h4 blockiert den Bauern h5, und er greift den Bauern g5 an.
+Die Idee der Lektion: h4, vor dem Bauern h5.
+Such den Bauern, der sich direkt vor den Bauern h5 stellen kann.
+Wenn Schwarz am Zug wäre, würde sein Bauer f7 nach f6 ziehen, um deinen Turm g5 zu vertreiben. Deck das Feld f6 mit deinem Springer.
+Dein Springer deckt f6: Wenn der Bauer f7 dorthin kommt, kann dein Springer ihn schlagen.
+Die Idee der Lektion: der Springer deckt f6.
+Such das Feld, von dem aus dein Springer f6 deckt, ohne dass ein Bauer ihn schlagen kann.
+Das Einbruchsfeld decken
+Ein gegnerischer Turm will über eine offene Linie in dein Lager eindringen? Deck das Feld, auf dem er eindringen würde, bevor er dort ankommt.
+Wenn Schwarz am Zug wäre, käme sein Turm nach d2, auf deine zweite Reihe, um deine Bauern anzugreifen. Deck das Feld d2 mit deinem Springer.
+Dein Springer deckt d2: Wenn der Turm dorthin kommt, schlägst du ihn.
+Die Idee der Lektion: der Springer deckt d2.
+Such das Feld, von dem aus dein Springer d2 deckt.
+Der schwarze Turm will über die offene Linie nach d2 eindringen. Deck dieses Feld mit deinem Springer.
+Der Zugzwang
+Manchmal würde der Gegner am liebsten aussetzen: Jeder seiner Züge verschlechtert seine Stellung. Das heißt Zugzwang. Spiel einen Zug, der ihn in dieser Klemme lässt.
+Der schwarze König steckt auf a8 fest, neben seinem Springer. Zieh deinen König heran, sodass weder der schwarze König noch der Springer ein sicheres Feld hat.
+Zugzwang: Schwarz muss ziehen, und jeder Springerzug verliert ihn.
+Die Idee der Lektion: der König auf b6.
+Such das Feld für deinen König, das a7, b7, a6 und c6 deckt.
+Der schwarze König steht in der Ecke a1. Stell deinen König auf das Feld, das ihm a2 und b2 nimmt: Sein Springer muss ziehen.
+Zugzwang: Schwarz hat nur Springerzüge, und jeder verliert ihn.
+Die Idee der Lektion: der König auf b3.
+Such das Feld für deinen König, das a2, b2, a3 und c3 deckt.
+Der Wartezug
+Wenn der Gegner festsitzt, ändere nichts: Spiel einen kleinen Zug, der nichts verdirbt, und er muss nachgeben.
+Der Springer b8 hat kein sicheres Feld, und der schwarze König kann nicht ziehen. Spiel einen Zug, der daran nichts ändert.
+Schwarz muss ziehen, und jeder Springerzug verliert ihn.
+Die Idee der Lektion: ein Wartezug.
+Dein König und dein Bauer e6 halten den Springer fest. Such einen Zug mit deinem anderen Bauern.
+Dein König und dein Bauer d6 sperren den schwarzen König und seinen Springer ein. Spiel einen Zug, der alles lässt, wie es ist.
+Dein König und dein Bauer d6 halten den Springer fest. Such einen Zug mit deinem anderen Bauern.
+Der Boss: einen Zug voraus
+Eine schon begonnene Partie gegen den Computer auf Stufe 3. Frag dich vor jedem Zug, was er spielen will. Verhindere seine Pläne und gewinne.
+Boss besiegt. Du warst immer einen Zug voraus.

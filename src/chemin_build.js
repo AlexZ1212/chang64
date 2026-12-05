@@ -109,7 +109,12 @@ function controlerExo(ex, ou) {
   }
   if (ex.suite) {
     const s = coup(g, ex.sol[0]); g.makeMove(s);
-    for (const u of ex.suite) { const m = coup(g, u); if (!m) erreur("suite illegale " + u); g.makeMove(m); }
+    /* suiteAussi (Combinaisons, 2026-12-05) : d'autres coups du joueur, acceptes au milieu de la suite. */
+    for (const k in ex.suiteAussi || {}) if (!(k % 2) || k >= ex.suite.length || !Array.isArray(ex.suiteAussi[k]) || !ex.suiteAussi[k].length) erreur("suiteAussi : l'indice " + k + " n'est pas un coup du joueur dans la suite");
+    ex.suite.forEach((u, k) => {
+      for (const v of (ex.suiteAussi || {})[k] || []) if (v === u || !coup(g, v)) erreur("suiteAussi : " + v + " n'est pas un autre coup legal a l'indice " + k);
+      const m = coup(g, u); if (!m) erreur("suite illegale " + u); g.makeMove(m);
+    });
     /* La suite finit par un pat (chapitre 23, 2026-12-03). */
     if (ex.suitePat && (g.moves().length || g.inCheck(g.turn))) erreur("la suite annonce un pat, il n'y en a pas");
   }
@@ -218,7 +223,8 @@ function ecrire(OUT, ponct) {
     };
     const exo = ex => {
       const o = { fen: ex.fen, sol: ex.sol, consigne: tx(ex.consigne) };
-      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes"]) if (ex[k] !== undefined) o[k] = ex[k];
+      /* suiteAussi : Combinaisons, 2026-12-05 (chemin_aussi.js). */
+      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes", "suiteAussi"]) if (ex[k] !== undefined) o[k] = ex[k];
       if (ex.ensuite) o.ensuite = tx(ex.ensuite);
       if (ex.apres) o.apres = tx(ex.apres);
       for (const c of ["idee", "mieux"]) if (ex[c]) o[c] = tx(ex[c]);

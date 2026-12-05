@@ -1,0 +1,8 @@
+32 joueur 2 partie 1 : n en 128 demi-coups, 32 s | {"g":0,"n":1,"p":0,"arret":0}
+32 joueur 2 partie 2 : n en 136 demi-coups, 26 s | {"g":0,"n":2,"p":0,"arret":0}
+32 joueur 2 partie 3 : g en 51 demi-coups, 5 s | {"g":1,"n":2,"p":0,"arret":0}
+32 joueur 2 partie 4 : n en 41 demi-coups, 8 s | {"g":1,"n":3,"p":0,"arret":0}
+32 joueur 2 partie 5 : n en 132 demi-coups, 25 s | {"g":1,"n":4,"p":0,"arret":0}
+32 joueur 2 partie 6 : n en 148 demi-coups, 30 s | {"g":1,"n":5,"p":0,"arret":0}
+32 joueur 2 partie 7 : g en 71 demi-coups, 9 s | {"g":2,"n":5,"p":0,"arret":0}
+32 joueur 2 partie 8 : g en 53 demi-coups, 14 s | {"g":3,"n":5,"p":0,"arret":0}

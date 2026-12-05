@@ -1,0 +1,118 @@
+Combinazioni
+Dare un pezzo per attirare o tagliare, scegliere la promozione giusta e calcolare fino al matto.
+Attirare e tagliare
+Un pezzo dato attira il re o la donna sulla casa sbagliata, o taglia la linea che difende una casa.
+Attirare il re
+Il tuo cavallo potrebbe attaccare il re e la donna insieme, ma il re non è sulla casa giusta. Dai la tua torre con scacco: il re deve prenderla, e arriva proprio dove il tuo cavallo lo aspetta.
+Il tuo cavallo può andare in e6, ma il re nero non è in f8. Dai la tua torre per portarlo lì.
+Il re ha dovuto prendere la tua torre in f8. Il tuo cavallo dà scacco in e6 e attacca la donna in d4: la prendi.
+Il tuo cavallo attacca la donna, ma senza scacco: lei scappa. Prima porta il re in f8.
+In c7, il tuo cavallo attaccherebbe la casa e8 e la donna in a6. Dai la tua torre per portare il re in e8.
+Il re ha preso la tua torre in e8. Il tuo cavallo dà scacco in c7 e attacca la donna in a6: la prendi.
+Il tuo cavallo attacca la donna, ma senza scacco: lei scappa. Prima porta il re in e8.
+Questa volta la casa giusta per il re è h8. Dai la tua torre: poi il tuo cavallo prende un pedone con scacco.
+Il re ha preso la tua torre in h8. Il tuo cavallo prende in f7 con scacco e attacca la donna in d8: la prendi.
+Il re riprende il tuo cavallo. Prima porta il re in h8.
+Attirare la donna
+Stessa idea con la donna. La tua torre dà scacco sull'ultima traversa, la donna nera è l'unica che può prenderla, e il tuo cavallo la vince con una forchetta.
+In f7, il tuo cavallo attaccherebbe il re in h8 e la casa d8. Dai la tua torre in d8: solo la donna può prenderla.
+La donna ha preso la tua torre in d8. Il tuo cavallo dà scacco in f7 e attacca la donna: la prendi.
+La donna prende il tuo cavallo. Prima attirala in d8.
+Stessa idea, con la donna nera in c7. Trova la casa dove la tua torre la attira.
+Attirare il re verso il matto
+La tua torre si sacrifica sulla colonna h. Il re la prende, ed eccolo nell'angolo. La tua donna arriva sulla colonna h con scacco, e il matto segue in h7.
+Il tuo cavallo difende h7. Dai la tua torre in h8, poi porta la tua donna sulla colonna h.
+Il re ha preso la tua torre. La tua donna dà scacco in h1, il re torna in g8, e la tua donna dà matto in h7, difesa dal cavallo.
+Qui è il tuo alfiere che difende h7. Dai la tua torre in h8, poi la tua donna arriva sulla colonna h.
+La donna nera si mette davanti alla tua in h5. La prendi con scacco, e la tua donna dà matto in h7, difesa dall'alfiere.
+Tagliare la strada
+Il tuo pedone sta per promuovere, ma una torre nera difende la casa da lontano, sull'ultima traversa. Metti un pezzo fra le due. Se la torre lo prende, il tuo pedone prende la torre a sua volta e diventa donna.
+La torre in a8 difende e8. Tagliale la strada con la tua torre in d1.
+La tua torre taglia la strada alla torre in a8. Se la prende, il tuo pedone in e7 la prende e diventa donna.
+La torre in a8 prende la tua nuova donna. Prima tagliale la strada.
+La torre in h8 difende c8. Tagliale la strada.
+La tua torre taglia la strada alla torre in h8. Se la prende, il tuo pedone in c7 la prende e diventa donna.
+La torre in h8 prende la tua nuova donna. Prima tagliale la strada.
+L'alfiere che taglia
+Stessa idea con il tuo alfiere. Si mette sull'ultima traversa, proprio accanto alla casa di promozione: la torre non passa più.
+La torre in b8 difende f8. Metti il tuo alfiere sulla sua strada.
+Il tuo alfiere taglia la strada alla torre. Se lo prende, il tuo pedone in f7 prende la torre e diventa donna.
+La torre in b8 prende la tua nuova donna. Prima tagliale la strada.
+La torre in g8 difende c8 e attacca il tuo alfiere. Metti il tuo alfiere sulla sua strada.
+Il tuo alfiere taglia la strada alla torre. Se lo prende, il tuo pedone in c7 prende la torre e diventa donna.
+La torre in g8 prende la tua nuova donna. Prima tagliale la strada.
+Il boss: un regalo avvelenato
+Il computer gioca al livello 4, ma gli manca un cavallo. Cerca le case dove un pezzo dato attira il suo re o la sua donna. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai attirare e tagliare.
+Promuovere e girare
+Fare un cavallo invece di una donna, dare matto con la donna nuova, e il mulino.
+Il cavallo al posto della donna
+Il tuo pedone arriva in fondo. Una donna qui non serve a niente: un cavallo, invece, dà scacco e attacca la donna nello stesso momento.
+Il tuo pedone in e7 può andare in e8. Scegli il pezzo che dà scacco e attacca la donna.
+Il tuo cavallo dà scacco in e8 e attacca la donna in d6: la prendi.
+La tua donna non dà scacco, e la donna nera comincia i suoi scacchi. Scegli un cavallo.
+Stessa idea: la donna nera in e7 e il re in b6 sono a un salto di cavallo da c8.
+Il tuo cavallo dà scacco in c8 e attacca la donna in e7: la prendi.
+La donna nuova dà matto
+Il tuo pedone diventa donna con scacco. Non fermarti lì: con la tua nuova donna e gli altri pezzi, continua a dare scacco fino al matto.
+Promuovi con scacco, poi cerca il matto sull'ultima traversa. Una torre si sacrifica lungo la strada.
+La tua donna prende l'alfiere in d8. La torre nera si mette davanti, la tua torre si sacrifica in f8, e quando la torre nera la prende, la tua donna dà matto in f8.
+Promuovi con scacco, poi spingi il re nero con la tua donna. Il tuo cavallo dà il colpo finale.
+La tua donna caccia il re da h7 a g5, e il tuo cavallo dà matto in f3.
+Il mulino
+La tua torre dà scacco mettendosi davanti al tuo alfiere, sulla diagonale del re. Appena se ne va, è il tuo alfiere a dare scacco: la tua torre può andare dove vuole. È l'idea del mulino.
+Metti la tua torre davanti al tuo alfiere, con scacco. Poi falla ripartire: il tuo alfiere darà scacco.
+Il re va in h8. La tua torre riparte, il tuo alfiere dà scacco. La donna nera si mette davanti, il tuo alfiere la prende, poi si mette davanti la torre nera, e il tuo alfiere dà matto in f6.
+Stessa idea, con il tuo alfiere in d4.
+Il re va in h8. La tua torre riparte, il tuo alfiere dà scacco, la torre nera si mette davanti, e il tuo alfiere dà matto in f6.
+Il mulino che mangia
+Stesso mulino, ma questa volta la tua torre prende un pezzo ogni volta che riparte. A ogni partenza, il tuo alfiere dà scacco: il Nero deve occuparsi del suo re, e la tua torre mangia quello che vuole.
+Metti la tua torre in g7 con scacco, poi prendi il pedone in f7: il tuo alfiere darà scacco.
+Il re va in h8. La tua torre prende in f7, e il tuo alfiere dà scacco. La tua torre attacca anche la torre in f8, e il Nero deve prima parare lo scacco.
+Il mulino gira due volte: la tua torre prende in f7, torna in g7, poi va a prendere l'alfiere.
+La tua torre prende in f7, torna in g7 con scacco, poi prende l'alfiere in d7, sempre con lo scacco del tuo alfiere in b2.
+Uno scacco, poi la donna
+Il tuo pedone è quasi in fondo, ma un pezzo nero lo sorveglia. Prima uno scacco: guadagna il tempo che serve, o allontana il pezzo che dà fastidio.
+La torre in d8 può tornare a fermare il tuo pedone in a6. Dai scacco con la tua torre, per cambiarla.
+Il re si sposta, e prendi la torre in d8. Se il re riprende in d8, è troppo lontano per fermare il tuo pedone in a6.
+La torre in d8 torna in a8, e il tuo pedone è fermato. Prima cambia le torri.
+Prima uno scacco del tuo pedone in e6. Poi i tuoi due pedoni vanno a donna.
+Il tuo pedone dà scacco in e7, l'altro avanza in g7. Una donna nuova si sacrifica in e8, il re la prende, e l'altro pedone dà matto in g8.
+Il boss: il mulino
+Il computer gioca al livello 4, ma gli manca un alfiere. Quando un pedone arriva in fondo, scegli bene il tuo nuovo pezzo. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai promuovere e far girare i tuoi pezzi.
+Calcolare fino in fondo
+Tre, quattro, cinque mosse di fila, tutte forzate, fino al matto: le vedi prima di giocare la prima.
+Tre scacchi, un matto
+Ogni mossa è uno scacco, e il re nero ha solo una o due risposte. Prima di giocare, segui la linea nella tua testa fino al matto.
+Matto in tre mosse, tutte con scacco. Comincia la tua donna.
+La tua donna caccia il re in h6, il tuo cavallo lo spinge in h5, e la tua donna dà matto in g5.
+Matto in tre mosse. La tua donna e la tua torre lavorano insieme.
+La tua donna spinge il re in h8, la tua torre dà scacco in e8, l'alfiere si mette davanti, e dai matto in g8.
+La donna e l'alfiere
+La tua donna e il tuo alfiere cacciano il re insieme. Quattro mosse, tutte con scacco.
+Matto in quattro mosse. Comincia la tua donna, segue il tuo alfiere.
+Donna in h6, alfiere in c4, donna in e6, e la tua donna dà matto in f7.
+Matto in quattro mosse. La tua donna dà due scacchi, poi il tuo alfiere. La tua torre chiude.
+Donna in g5, poi in g6, il tuo alfiere dà scacco in f6, e la tua torre prende la torre in d8: matto.
+Il re braccato
+Il re nero crede di scappare verso il bordo. Ogni scacco gli toglie una casa, finché non ne resta nessuna.
+Matto in quattro mosse con la tua donna. La tua torre in h7 controlla la settima traversa.
+La tua donna dà scacco in e5, poi in b8, prende il cavallo in c8, poi la donna in d8: matto.
+Matto in quattro mosse. Le tue due torri e il tuo cavallo danno uno scacco ciascuno.
+Torre in g7, cavallo in c6, l'altra torre in e1, e la torre in g7 dà matto in g8.
+Prendere lungo la strada
+A metà della linea, una mossa prende un pezzo, con scacco. Una presa non vuol dire che è finita: conta bene fino al matto.
+Matto in quattro mosse. La tua donna comincia con uno scacco in h6.
+La torre nera si mette davanti in g7, la tua donna la prende con scacco. La tua torre dà scacco in e5, il cavallo si mette davanti, e la tua torre lo prende: matto.
+Matto in quattro mosse. La tua donna dà due scacchi, poi la tua torre si sacrifica in e6.
+La torre nera si mette due volte davanti alla tua donna. La tua torre prende in e6, il cavallo la riprende, e la tua donna dà matto in e6.
+Fino al matto
+Le più lunghe: quattro e cinque mosse. Se una mossa non dà scacco, l'avversario ha il tempo di difendersi. Cerca sempre prima lo scacco.
+Matto in quattro mosse con le tue due torri. Il tuo cavallo in e6 controlla delle case intorno al re.
+Le tue torri danno scacco una dopo l'altra, in f6, f7 e h6, poi la torre in f7 dà matto in f8.
+Matto in cinque mosse. Comincia la tua donna, e la tua torre la raggiunge sulla settima traversa.
+Donna in d8, torre in g7, poi la tua torre prende tutto quello che si mette davanti, e la tua donna dà matto in a8.
+Il boss: fino in fondo
+Il computer gioca al livello 3, con un pedone in meno. Prima di ogni scacco, guarda dove può andare il re. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Calcoli fino in fondo.

@@ -1,0 +1,118 @@
+Combinations
+Give up a piece to lure or to cut off, choose the right promotion, and calculate all the way to mate.
+Lure and cut off
+A piece you give up lures the king or the queen onto the wrong square, or cuts the line that guards a square.
+Lure the king
+Your knight could attack the king and the queen at the same time, but the king is not on the right square. Give up your rook with check: the king must take it, and it lands right where your knight is waiting.
+Your knight can go to e6, but the black king is not on f8. Give up your rook to bring it there.
+The king had to take your rook on f8. Your knight checks from e6 and attacks the queen on d4: you take it.
+Your knight attacks the queen, but without check: it gets away. First bring the king to f8.
+From c7, your knight would attack the e8 square and the queen on a6. Give up your rook to bring the king to e8.
+The king took your rook on e8. Your knight checks from c7 and attacks the queen on a6: you take it.
+Your knight attacks the queen, but without check: it gets away. First bring the king to e8.
+This time, the right square for the king is h8. Give up your rook: then your knight takes a pawn with check.
+The king took your rook on h8. Your knight takes on f7 with check and attacks the queen on d8: you take it.
+The king takes your knight back. First bring the king to h8.
+Lure the queen
+Same idea with the queen. Your rook gives check on the back rank, the black queen is the only piece that can take it, and your knight wins it with a fork.
+From f7, your knight would attack the king on h8 and the d8 square. Give up your rook on d8: only the queen can take it.
+The queen took your rook on d8. Your knight checks from f7 and attacks the queen: you take it.
+The queen takes your knight. First lure it to d8.
+Same idea, with the black queen on c7. Find the square where your rook lures it.
+Lure the king toward mate
+Your rook gives itself up on the h-file. The king takes it, and now it is in the corner. Your queen comes to the h-file with check, and mate follows on h7.
+Your knight guards h7. Give up your rook on h8, then bring your queen to the h-file.
+The king took your rook. Your queen checks from h1, the king goes back to g8, and your queen mates on h7, guarded by the knight.
+Here, your bishop guards h7. Give up your rook on h8, then your queen comes to the h-file.
+The black queen steps in front of yours on h5. You take it with check, and your queen mates on h7, guarded by the bishop.
+Cut off the guard
+Your pawn is about to promote, but a black rook guards the square from far away, along the back rank. Put a piece between them. If the rook takes it, your pawn takes the rook in turn and becomes a queen.
+The rook on a8 guards e8. Cut off its path with your rook on d1.
+Your rook cuts off the rook on a8. If it takes, your pawn on e7 takes it and becomes a queen.
+The rook on a8 takes your new queen. First cut off its path.
+The rook on h8 guards c8. Cut off its path.
+Your rook cuts off the rook on h8. If it takes, your pawn on c7 takes it and becomes a queen.
+The rook on h8 takes your new queen. First cut off its path.
+The bishop that cuts off
+Same idea with your bishop. It goes to the back rank, right next to the promotion square: the rook can no longer get through.
+The rook on b8 guards f8. Put your bishop in its path.
+Your bishop cuts off the rook. If the rook takes it, your pawn on f7 takes the rook and becomes a queen.
+The rook on b8 takes your new queen. First cut off its path.
+The rook on g8 guards c8, and it attacks your bishop. Put your bishop in its path.
+Your bishop cuts off the rook. If the rook takes it, your pawn on c7 takes the rook and becomes a queen.
+The rook on g8 takes your new queen. First cut off its path.
+The boss: a poisoned gift
+The computer plays at level 4, but it is missing a knight. Look for squares where a piece you give up lures its king or its queen. No clock, and you can take back a move.
+Boss beaten. You know how to lure and cut off.
+Promote and turn
+Make a knight instead of a queen, mate with the new queen, and the windmill.
+The knight instead of a queen
+Your pawn reaches the end. A queen is no use here: a knight gives check and attacks the queen at the same time.
+Your pawn on e7 can go to e8. Choose the piece that gives check and attacks the queen.
+Your knight checks from e8 and attacks the queen on d6: you take it.
+Your queen does not give check, and the black queen starts its checks. Choose a knight.
+Same idea: the black queen on e7 and the king on b6 are a knight's jump away from c8.
+Your knight checks from c8 and attacks the queen on e7: you take it.
+The new queen mates
+Your pawn becomes a queen with check. Don't stop there: with your new queen and your other pieces, keep giving check until mate.
+Promote with check, then look for mate on the back rank. A rook gives itself up on the way.
+Your queen takes the bishop on d8. The black rook steps in, your rook gives itself up on f8, and when the black rook takes it, your queen mates on f8.
+Promote with check, then drive the black king with your queen. Your knight gives the final blow.
+Your queen chases the king from h7 to g5, and your knight mates on f3.
+The windmill
+Your rook gives check by standing in front of your bishop, on the king's diagonal. As soon as it moves away, your bishop gives check: your rook can go wherever it wants. That is the idea of the windmill.
+Put your rook in front of your bishop, with check. Then move it away: your bishop will give check.
+The king goes to h8. Your rook moves away, your bishop gives check. The black queen steps in, your bishop takes it, then the black rook steps in, and your bishop mates on f6.
+Same idea, with your bishop on d4.
+The king goes to h8. Your rook moves away, your bishop gives check, the black rook steps in, and your bishop mates on f6.
+The windmill that eats
+Same windmill, but this time your rook takes a piece every time it moves away. Each time, your bishop gives check: Black has to deal with the king, and your rook eats whatever it wants.
+Put your rook on g7 with check, then take the pawn on f7: your bishop will give check.
+The king goes to h8. Your rook takes on f7, and your bishop gives check. Your rook also attacks the rook on f8, and Black must first answer the check.
+The windmill turns twice: your rook takes on f7, comes back to g7, then goes after the bishop.
+Your rook takes on f7, comes back to g7 with check, then takes the bishop on d7, still with the check from your bishop on b2.
+A check, then the queen
+Your pawn is almost at the end, but a black piece is watching it. A check first: it wins the time you need, or it drives away the piece in the way.
+The rook on d8 can come back to stop your pawn on a6. Give check with your rook, to trade it.
+The king steps aside, and you take the rook on d8. If the king takes back on d8, it is too far away to stop your pawn on a6.
+The rook on d8 comes back to a8, and your pawn is stopped. First trade the rooks.
+A check from your pawn on e6 first. Then both your pawns go on to become queens.
+Your pawn checks on e7, the other one moves up to g7. A new queen gives itself up on e8, the king takes it, and the other pawn mates on g8.
+The boss: the windmill
+The computer plays at level 4, but it is missing a bishop. When a pawn reaches the end, choose your new piece carefully. No clock, and you can take back a move.
+Boss beaten. You know how to promote and make your pieces turn.
+Calculate to the end
+Three, four, five moves in a row, all forced, all the way to mate: you see them before you play the first one.
+Three checks, one mate
+Every move is a check, and the black king has only one or two answers. Before you play, follow the line in your head all the way to mate.
+Mate in three moves, all with check. Your queen starts.
+Your queen chases the king to h6, your knight pushes it to h5, and your queen mates on g5.
+Mate in three moves. Your queen and your rook work together.
+Your queen pushes the king to h8, your rook checks on e8, the bishop steps in, and you mate on g8.
+The queen and the bishop
+Your queen and your bishop chase the king together. Four moves, all with check.
+Mate in four moves. Your queen starts, your bishop follows.
+Queen to h6, bishop to c4, queen to e6, and your queen mates on f7.
+Mate in four moves. Your queen gives two checks, then your bishop. Your rook finishes.
+Queen to g5, then to g6, your bishop checks on f6, and your rook takes the rook on d8: mate.
+The hunted king
+The black king thinks it can escape toward the edge. Each check takes a square away from it, until none are left.
+Mate in four moves with your queen. Your rook on h7 guards the seventh rank.
+Your queen checks on e5, then on b8, takes the knight on c8, then the queen on d8: mate.
+Mate in four moves. Your two rooks and your knight each give a check.
+Rook to g7, knight to c6, the other rook to e1, and the rook on g7 mates on g8.
+Capture on the way
+In the middle of the line, one move takes a piece, with check. A capture does not mean it is over: count carefully all the way to mate.
+Mate in four moves. Your queen starts with a check on h6.
+The black rook steps in on g7, your queen takes it with check. Your rook checks on e5, the knight steps in, and your rook takes it: mate.
+Mate in four moves. Your queen gives two checks, then your rook gives itself up on e6.
+The black rook steps in front of your queen twice. Your rook takes on e6, the knight takes it back, and your queen mates on e6.
+All the way to mate
+The longest ones: four and five moves. If a move is not a check, your opponent has time to defend. Always look for a check first.
+Mate in four moves with your two rooks. Your knight on e6 guards squares around the king.
+Your rooks give check one after the other, on f6, f7 and h6, then the rook on f7 mates on f8.
+Mate in five moves. Your queen starts, and your rook joins it on the seventh rank.
+Queen to d8, rook to g7, then your rook takes everything that steps in, and your queen mates on a8.
+The boss: to the end
+The computer plays at level 3, one pawn down. Before each check, look at where the king can go. No clock, and you can take back a move.
+Boss beaten. You calculate to the end.

@@ -31,8 +31,8 @@ const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d,k}] dan
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
 /* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
-   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12). */
-const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini" };
+   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12, « Tête froide », « Bâtisseur », « Fin connaisseur » et « Magicien » le 05/12). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini", 6: "penser_fini", 7: "milieu_fini", 8: "finales5_fini", 9: "combinaisons_fini" };
 /* Le meme, repere par le premier chapitre de la section (2026-12-05) : son
    rang change quand d'autres sections arrivent avant elle. « Grand voyageur ». */
 const CHEMIN_SECTION_BADGE_DE = { pendule: "autour_fini" };
@@ -336,12 +336,11 @@ entrainementSync();
 let cheminCadence = null;
 function cheminCadenceRendre() {
   if (!cheminCadence) return;
-  tcCat = cheminCadence.cat; tcIdx = cheminCadence.idx; cheminCadence = null;
+  const c = cheminCadence; cheminCadence = null;
+  /* Le joueur a choisi une autre cadence dans Jouer entre-temps : la sienne reste. */
+  if (tcCat !== c.boss.cat || tcIdx !== c.boss.idx) return;
+  tcCat = c.cat; tcIdx = c.idx;
   if (typeof syncTC === "function") syncTC();
-}
-if (typeof onTCChange === "function") {
-  const av = onTCChange;
-  onTCChange = function () { cheminCadence = null; return av.apply(this, arguments); };
 }
 function cheminLancerPartie(ch, fen, niveau, pendule) {
   cheminCadenceRendre();
@@ -358,7 +357,7 @@ function cheminLancerPartie(ch, fen, niveau, pendule) {
     const [m, inc] = pendule.split("+").map(Number);
     for (const c of TC_CATS) c.items.forEach((it, k) => { if (!cadence && it[0] === m && it[1] === inc) cadence = { cat: c.id, idx: k }; });
   }
-  if (cadence) { cheminCadence = { cat: tcCat, idx: tcIdx }; tcCat = cadence.cat; tcIdx = cadence.idx; if (typeof syncTC === "function") syncTC(); }
+  if (cadence) { cheminCadence = { cat: tcCat, idx: tcIdx, boss: cadence }; tcCat = cadence.cat; tcIdx = cadence.idx; if (typeof syncTC === "function") syncTC(); }
   else pendingNoClock = true;
   if (fen) pendingStartFen = fen;
   cheminDepart = true;
@@ -569,7 +568,7 @@ if (typeof renderResult === "function") {
 });
 
 /* ---------- Badges du chemin (2026-11-23, liste validee par Alexandre) ----------
-   Trente-quatre badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12, quatre de finales, trois d'ouvertures et quatre de defense le 03/12), famille « apprendre » :
+   Quarante-huit badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12, quatre de finales, trois d'ouvertures et quatre de defense le 03/12, quatre de penser avant de jouer, cinq de milieu de partie et cinq de finales avancees le 05/12), famille « apprendre » :
    - ch_<chapitre> : toutes les lecons du chapitre sont reussies (chapitres 2 a
      9 ; le chapitre 1 a deja les siens, famille « debut »). Le boss n'est pas
      demande, et le test de placement ne donne aucun badge de chapitre : il
@@ -582,6 +581,10 @@ if (typeof renderResult === "function") {
    - finales_fini (« Finaliste », 03/12) : les lecons des trois chapitres de finales ;
    - ouvertures_fini (« Grand ouvert », 03/12) : les lecons des deux chapitres d'ouvertures ;
    - defendre_fini (« Dur à cuire », 03/12) : les lecons des trois chapitres de Défendre et sauver ;
+   - penser_fini (« Tête froide », 05/12) : les lecons des trois chapitres de Penser avant de jouer ;
+   - milieu_fini (« Bâtisseur », 05/12) : les lecons des quatre chapitres de Milieu de partie ;
+   - finales5_fini (« Fin connaisseur », 05/12) : les lecons des quatre chapitres de Finales avancées ;
+   - combinaisons_fini (« Magicien », 05/12) : les lecons des trois chapitres de Combinaisons ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a

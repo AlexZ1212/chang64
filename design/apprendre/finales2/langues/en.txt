@@ -1,0 +1,193 @@
+Advanced endgames
+The endgames you meet most often, and the ones you rarely see: rooks, passed pawns, queen against pawn, rare mates.
+Rook endgames
+The most common endgame: your rook behind your pawn, the enemy king cut off, and defending from behind.
+Your rook behind your pawn
+A passed pawn moves forward best with a rook behind it: the further it goes, the more room your rook has to defend it.
+Your pawn on c6 is passed, and the black rook waits for it on c8. Put your rook behind it.
+From c2, your rook defends your pawn all along the file: on c6, then on c7 if it moves up.
+You would no longer win.
+Same idea on the other side: your pawn on f6 is passed. Put your rook behind it.
+From f2, your rook defends your pawn all along the file: on f6, then on f7 if it moves up.
+Cut off the king
+The enemy king wants to get in front of your pawn. Put your rook on a file between it and your pawn: it can no longer get through.
+The black king wants to come back in front of your pawn on c5. Cut it off with your rook.
+Your rook holds the d-file: the black king can no longer cross to your pawn's side.
+The idea of the lesson: your rook to d1, between the black king and your pawn.
+Look for a file between the black king and your pawn.
+The black king wants to come back in front of your pawn on d5. Cut it off.
+Your rook holds the e-file: the black king can no longer cross to your pawn's side.
+The idea of the lesson: your rook to e1, between the black king and your pawn.
+The king stays near its pawn
+Your pawn is one step from queening, and the enemy rook gives check. Your king must move away, but stay next to its pawn: otherwise the enemy king comes to take it.
+The black rook gives check. Where does your king go?
+Your king defends your pawn on c7: the black king won't be able to take it.
+The idea of the lesson: your king stays next to your pawn.
+Keep your king next to your pawn.
+The black rook would take your rook.
+Your king would move away from its pawn: you would no longer win.
+Another check. Where does your king go this time?
+Your king defends your pawn on g7: the black king won't be able to take it.
+The seventh-rank trap
+Your pawn is on the seventh rank, your rook in front of it, the enemy rook behind it. If the enemy king is on the seventh rank too, move your rook aside: if the enemy rook takes your pawn, a check wins it.
+The black king is on d7, on the seventh rank. Set the trap with your rook.
+If the black rook takes your pawn, your rook gives check on h7, and it takes the black rook next move.
+The idea of the lesson: your rook leaves the a-file, far from the black king, on the eighth rank.
+Keep your rook on the eighth rank, far from the black king.
+Same trap, on the other side: the black king is on e7.
+If the black rook takes your pawn, your rook gives check on a7, and it takes the black rook next move.
+The idea of the lesson: your rook leaves the h-file, far from the black king, on the eighth rank.
+Checks from behind
+You are defending against a king and a pawn. When the pawn moves up, it no longer shields its king: send your rook far behind, to give check.
+The black pawn has just moved to e3. Send your rook far behind the black king.
+From b8, your rook can give check on f8, from behind: the pawn on e3 doesn't shield the black king.
+The idea of the lesson: your rook far behind the black king, on the b-file.
+Move your rook further up the b-file.
+You would lose.
+The black pawn has just moved to d3. Your turn: the same defence.
+From f8, your rook can give check on c8, from behind: the pawn on d3 doesn't shield the black king.
+The idea of the lesson: your rook far behind the black king, on the f-file.
+Move your rook further up the f-file.
+The boss: two extra pawns
+The computer plays at level 3, with a king and a rook. You have two extra pawns. Keep your rook active, bring your king forward, and make a queen. You can take a move back.
+Boss beaten. Rook endgames don't scare you anymore.
+The passed pawn
+Open the way for a pawn, win the race to queen, beat a rook with two pawns, and take the distant opposition.
+The breakthrough
+Three pawns facing three pawns, and the enemy king far away: push the middle one. Whatever Black takes, one of your pawns gets through.
+Your pawns on f5, g5 and h5 face the black pawns, and the black king is far away. Open the way.
+If h7 takes on g6, push f6: after the capture, your h-pawn will queen. The black king is too far away to stop it.
+Same idea on the other wing. The black king is far away: open the way.
+If a7 takes on b6, push c6: after the capture, your a-pawn will queen. The black king is too far away to stop it.
+This time in the centre. Which pawn do you push?
+If c7 takes on d6, push e6: after the capture, your c-pawn will queen. The black king is too far away to stop it.
+Push or run
+Your pawn and your opponent's are racing to queen. Count the moves before you play: should you push your pawn, or run with your king?
+The black king is far from your pawn on h4, and your king is close to the pawn on c4. What do you do?
+The black king won't catch your h-pawn. And if the pawn on c4 moves up, your king stops it.
+This time, the black pawn on g4 is faster than your pawn on a4. First run to stop it with your king.
+Your king will stop the pawn on g4. The black king, for its part, is too far away to stop your pawn on a4.
+The idea of the lesson: your king heads straight for the pawn on g4.
+First stop the black pawn with your king.
+Queen with check
+In a race, both sides will make a queen. If your queen arrives with check, your opponent loses a move: often there's no time left to make theirs.
+Both pawns are about to queen. Make yours first, with check.
+Check: the black king must move, and your queen has time to stop the pawn on b2.
+The idea of the lesson: a queen on g8, with check.
+Look for the queen that gives check.
+Your pawn on b7 and the black pawn on g2 are about to queen. Make yours with check.
+Check on the diagonal: the black king must move, and your queen has time to stop the pawn on g2.
+Two pawns against a rook
+Two pawns side by side, close to queening, can beat a rook. Push the one the other defends, which threatens to queen.
+Your pawns on f6 and g6 are two steps from queening. Which one do you push?
+Your pawn on f7 is defended by g6, and it threatens to queen on f8: the black rook can't stop everything.
+The black rook would checkmate on h2.
+Same idea on the other side. Which one do you push?
+Your pawn on c7 is defended by b6, and it threatens to queen on c8: the black rook can't stop everything.
+The black rook would checkmate on a2.
+The distant opposition
+In chapter 8, the kings faced each other with one square between them. From further away, with three squares between them, it's the same: whoever has to move gives way.
+Your pawn on c3 is far behind. Put your king opposite the black king, from a distance.
+Your king on e4 faces the black king on e8, with three squares between them: the black king will have to step aside, and your king will get through.
+The game would be a draw.
+Same idea with your pawn on f3. Where does your king go?
+Your king on d4 faces the black king on d8, with three squares between them: the black king will have to step aside, and your king will get through.
+The boss: three pawns against two
+The computer plays at level 3. On your side, three pawns against two: make a passed pawn, push it at the right time, make a queen, then checkmate. You can take a move back.
+Boss beaten. Your passed pawn made it to the end.
+Queen against a pawn
+Stop a pawn with your queen: guard its square, give check, bring your king over, and see when it's a draw.
+Guard the queening square
+A queen stops a pawn in two ways: it guards the square where the pawn queens, or it pins it against its king.
+The pawn on b2 is about to queen on b1. Guard that square with your queen.
+From h7, your queen guards b1: if the pawn goes there, you take it.
+The idea of the lesson: your queen on h7, guarding b1.
+Look for a square from which your queen guards b1.
+The pawn on e2 is about to queen. This time, pin it against its king.
+From a2, your queen attacks e2, with the black king right behind: the pawn can no longer move.
+The idea of the lesson: your queen on a2, pinning the pawn.
+Look for the square from which your queen pins the pawn against the black king.
+The pawn on d2 is about to queen, and your queen is far away. Pin it against its king.
+From h2, your queen attacks d2, with the black king right behind: the pawn can no longer move.
+The idea of the lesson: your queen on h2, pinning the pawn.
+The check that gains time
+Is your queen far from the pawn? Give check: the enemy king has to move instead of queening, and your queen gets closer.
+The pawn on e2 is about to queen. Give the check that brings your queen closer.
+Check: the black king must move before queening, and your queen will have time to guard e1.
+The idea of the lesson: check on f4, on the black king's file.
+Look for a check that brings your queen closer to the pawn.
+Same idea with the pawn on d2. Give the check that brings your queen closer.
+Check: the black king must move before queening, and your queen will have time to guard d1.
+The idea of the lesson: check on c4, on the black king's file.
+The king in front of its pawn
+With checks, force the enemy king to stand in front of its pawn. While it's there, the pawn can't move, and your king gets one step closer.
+Give the check that forces the black king in front of its pawn.
+The black king has to go to d1, in front of its pawn, or you take the pawn: your king has time to take a step.
+The idea of the lesson: check on c3, to push the black king to d1.
+Look for the check that pushes the black king in front of its pawn.
+Same idea on the other side. Give the right check.
+The black king has to go to e1, in front of its pawn, or you take the pawn: your king has time to take a step.
+The idea of the lesson: check on f3, to push the black king to e1.
+The bishop's pawn
+Against a bishop's pawn, the enemy king hides in the corner: if you take the pawn, it's stalemate. But if your king is very close, there's something better: a checkmate.
+Taking the pawn on c2 would be stalemate. Bring your king closer: the mate is coming.
+Your king is very close: whatever Black plays, you checkmate in two moves at most.
+The idea of the lesson: your king to c3, very close to the corner.
+Bring your king closer to the corner, without taking the pawn.
+It's stalemate: the black king can no longer move, and the game is a draw.
+Same thing with the pawn on f2. Don't stalemate: find the mate.
+The idea of the lesson: your king to f3, very close to the corner.
+The rook's pawn
+With a rook's pawn, the defending king hides in the corner, and stalemate often saves it. When you attack, look for the mate without stalemating. When you defend, stay in the corner.
+Your king is very close. Checkmate, without stalemating.
+Checkmate: the black king is shut in the corner by its own pawn.
+This time, you are the one with the rook's pawn, and the black queen gives check. Where does your king go?
+Your king stays next to your pawn, near the corner: the black queen can't win, the game is a draw.
+Your king would leave the corner: the black queen would win.
+The boss: queen against a pawn
+The computer plays at level 3, with a pawn one step from queening. Stop it with checks, bring your king over, then checkmate. Once the pawn is taken, you have 50 moves to checkmate. You can take a move back.
+Boss beaten. No pawn gets past your queen.
+Rare mates
+Checkmate with two bishops, with a pawn, with a well-chosen promotion, with a knight in the corner.
+Two bishops side by side
+Two bishops placed side by side make a wall: the enemy king can't cross it. Bring this wall closer to leave it less room.
+Put your bishop next to the other one, to make a wall.
+Your bishops on g4 and h4 make a wall: the black king can now reach only 9 squares.
+The idea of the lesson: your bishop to g4, next to the other one.
+Put your two bishops side by side, close to the black king.
+The black king would take your bishop.
+Another wall to build. Which bishop do you move?
+Your bishops on f4 and g4 make a wall: the black king can now reach only 10 squares.
+The idea of the lesson: your bishop to f4, next to the other one.
+The bishops are far from each other. Make the wall that shuts in the black king.
+Your bishops on a3 and b3 make a wall: the black king can now reach only 12 squares.
+The idea of the lesson: your bishop to b3, next to the other one.
+The two-bishop mate
+To checkmate with two bishops, push the enemy king into a corner. Your king guards the squares around it, one bishop gives check, the other guards the last square.
+Checkmate in one move.
+Checkmate. Your bishop on e5 gives check, your bishop on b3 guards g8, and your king guards g7 and h7.
+Checkmate in two moves. Start with a check that pushes the black king into the corner.
+Checkmate. Your bishop on e6 guards g8, and your king guards g7 and h7.
+The black king is in the corner. Checkmate.
+The pawn that checkmates
+A pawn can checkmate too, when the enemy king is blocked by its own pawns and by your king.
+Checkmate. Your pawn on g7 gives check, your king defends it and guards g8, and the pawn on h7 blocks its own king.
+Same idea in the other corner. Checkmate in one move.
+Checkmate. Your pawn on b7 gives check, your king defends it and guards b8, and the pawn on a7 blocks its own king.
+The right promotion
+A pawn that reaches the end doesn't always become a queen. Sometimes a queen gives stalemate, while a rook or a knight gives checkmate.
+Checkmate in two moves. Your pawn on f7 reaches the end: which piece do you choose?
+Checkmate. With a queen on f8, it was stalemate: the black king had no move left.
+The black king had only one square. Checkmate.
+Checkmate in one move. Your pawn on g7 reaches the end: which piece do you choose?
+Checkmate. Your knight on g8 gives check, your king guards g5, g6 and g7, and the pawns on h5 and h7 block their king.
+Your queen doesn't give check: it isn't checkmate.
+The knight in the corner
+A king and a knight can never checkmate a lone king. But if the enemy king is stuck behind its own pawn, the knight is enough.
+Checkmate. Your knight on b3 gives check, your king guards b1 and b2, and the pawn on a2 blocks its own king.
+Checkmate in two moves. First shut the black king in the corner: its pawn will have to move.
+Checkmate. Your knight on b3 gives check, and the pawn on a2 blocks its own king.
+The black pawn now blocks its king. Checkmate.
+The boss: two bishops against a king
+The computer has only its king left. Make a wall with your bishops, push the black king into a corner, then checkmate. You have 50 moves. You can take a move back.
+Boss beaten. Even rare mates, you know how to do them.

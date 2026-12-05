@@ -1,0 +1,193 @@
+Końcówki dla zaawansowanych
+Końcówki, które spotyka się najczęściej, i te, które widuje się rzadko: wieże, wolne piony, hetman przeciw pionowi, rzadkie maty.
+Końcówki wieżowe
+Najczęstsza końcówka: twoja wieża za twoim pionem, odcięty przeciwny król i obrona od tyłu.
+Twoja wieża za twoim pionem
+Wolny pion idzie najlepiej z wieżą za plecami: im dalej dojdzie, tym więcej miejsca ma twoja wieża, by go bronić.
+Twój pion c6 jest wolny, a czarna wieża czeka na niego na c8. Postaw wieżę za nim.
+Z c2 twoja wieża broni piona na całej kolumnie: na c6, a potem na c7, jeśli pójdzie dalej.
+Tak już nie wygrasz.
+Ten sam pomysł po drugiej stronie: twój pion f6 jest wolny. Postaw wieżę za nim.
+Z f2 twoja wieża broni piona na całej kolumnie: na f6, a potem na f7, jeśli pójdzie dalej.
+Odciąć króla
+Przeciwny król chce stanąć przed twoim pionem. Postaw wieżę na kolumnie między nim a pionem: już nie przejdzie.
+Czarny król chce wrócić przed twojego piona c5. Odetnij mu drogę wieżą.
+Twoja wieża trzyma kolumnę d: czarny król nie przejdzie już na stronę twojego piona.
+Pomysł lekcji: wieża na d1, między czarnym królem a twoim pionem.
+Szukaj kolumny między czarnym królem a twoim pionem.
+Czarny król chce wrócić przed twojego piona d5. Odetnij mu drogę.
+Twoja wieża trzyma kolumnę e: czarny król nie przejdzie już na stronę twojego piona.
+Pomysł lekcji: wieża na e1, między czarnym królem a twoim pionem.
+Król zostaje przy swoim pionie
+Twojemu pionowi brakuje jednego kroku do hetmana, a przeciwna wieża daje szacha. Twój król musi uciec, ale zostać obok swojego piona: inaczej przeciwny król przyjdzie go zbić.
+Czarna wieża daje szacha. Dokąd idzie twój król?
+Twój król broni piona c7: czarny król nie będzie mógł go zbić.
+Pomysł lekcji: twój król zostaje obok twojego piona.
+Trzymaj króla obok swojego piona.
+Czarna wieża zbiłaby twoją wieżę.
+Twój król oddaliłby się od swojego piona: tak już nie wygrasz.
+Znowu szach. Dokąd tym razem idzie twój król?
+Twój król broni piona g7: czarny król nie będzie mógł go zbić.
+Pułapka na siódmej linii
+Twój pion jest na siódmej linii, twoja wieża przed nim, przeciwna wieża za nim. Jeśli przeciwny król też jest na siódmej linii, odsuń wieżę na bok: jeśli przeciwna wieża zbije twojego piona, wygra ją szach.
+Czarny król jest na d7, na siódmej linii. Przygotuj pułapkę wieżą.
+Jeśli czarna wieża zbije twojego piona, twoja wieża da szacha na h7 i w następnym ruchu zbije czarną wieżę.
+Pomysł lekcji: wieża schodzi z kolumny a, daleko od czarnego króla, na ósmej linii.
+Trzymaj wieżę na ósmej linii, daleko od czarnego króla.
+Ta sama pułapka po drugiej stronie: czarny król jest na e7.
+Jeśli czarna wieża zbije twojego piona, twoja wieża da szacha na a7 i w następnym ruchu zbije czarną wieżę.
+Pomysł lekcji: wieża schodzi z kolumny h, daleko od czarnego króla, na ósmej linii.
+Szachy od tyłu
+Bronisz się przeciw królowi i pionowi. Gdy pion idzie naprzód, przestaje osłaniać swojego króla: wyślij wieżę daleko do tyłu, by dawać szachy.
+Czarny pion właśnie poszedł na e3. Wyślij wieżę daleko za czarnego króla.
+Z b8 twoja wieża może dać szacha na f8, od tyłu: pion e3 nie osłania czarnego króla.
+Pomysł lekcji: wieża daleko za czarnym królem, na kolumnie b.
+Przesuń wieżę dalej w górę kolumny b.
+Tak przegrasz.
+Czarny pion właśnie poszedł na d3. Twój ruch: ta sama obrona.
+Z f8 twoja wieża może dać szacha na c8, od tyłu: pion d3 nie osłania czarnego króla.
+Pomysł lekcji: wieża daleko za czarnym królem, na kolumnie f.
+Przesuń wieżę dalej w górę kolumny f.
+Boss: dwa piony więcej
+Komputer gra na poziomie 3, królem i wieżą. Masz dwa piony więcej. Trzymaj wieżę aktywną, idź królem do przodu i zrób hetmana. Ruch można cofnąć.
+Boss pokonany. Końcówki wieżowe już cię nie straszą.
+Wolny pion
+Otworzyć drogę pionowi, wygrać wyścig do hetmana, pokonać wieżę dwoma pionami i wziąć daleką opozycję.
+Przełamanie
+Trzy piony naprzeciw trzech pionów, a przeciwny król daleko: pchnij środkowego. Cokolwiek zbiją czarne, jeden z twoich pionów przejdzie.
+Twoje piony f5, g5 i h5 stoją naprzeciw czarnych pionów, a czarny król jest daleko. Otwórz drogę.
+Jeśli h7 zbije na g6, pchnij f6: po biciu twój pion h zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.
+Ten sam pomysł na drugim skrzydle. Czarny król jest daleko: otwórz drogę.
+Jeśli a7 zbije na b6, pchnij c6: po biciu twój pion a zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.
+Tym razem w centrum. Którego piona pchasz?
+Jeśli c7 zbije na d6, pchnij e6: po biciu twój pion c zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.
+Pchać czy biec
+Twój pion i pion przeciwnika ścigają się do hetmana. Policz ruchy, zanim zagrasz: pchać piona czy biec królem?
+Czarny król jest daleko od twojego piona h4, a twój król jest blisko piona c4. Co robisz?
+Czarny król nie dogoni twojego piona h. A jeśli pion c4 pójdzie naprzód, twój król go zatrzyma.
+Tym razem czarny pion g4 jest szybszy niż twój pion a4. Najpierw biegnij królem, by go zatrzymać.
+Twój król zatrzyma piona g4. Czarny król natomiast jest za daleko, by zatrzymać twojego piona a4.
+Pomysł lekcji: twój król od razu rusza w stronę piona g4.
+Najpierw zatrzymaj czarnego piona królem.
+Hetman z szachem
+W wyścigu obie strony zrobią hetmana. Jeśli twój hetman pojawi się z szachem, przeciwnik traci ruch: często nie zdąży już zrobić swojego.
+Oba piony zaraz zostaną hetmanami. Najpierw zrób swojego, z szachem.
+Szach: czarny król musi się ruszyć, a twój hetman zdąży zatrzymać piona b2.
+Pomysł lekcji: hetman na g8, z szachem.
+Szukaj hetmana, który daje szacha.
+Twój pion b7 i czarny pion g2 zaraz zostaną hetmanami. Zrób swojego z szachem.
+Szach po przekątnej: czarny król musi się ruszyć, a twój hetman zdąży zatrzymać piona g2.
+Dwa piony przeciw wieży
+Dwa piony obok siebie, tuż przed polem przemiany, mogą pokonać wieżę. Pchnij tego, którego broni drugi i który grozi zostaniem hetmanem.
+Twoim pionom f6 i g6 brakuje dwóch kroków do hetmana. Którego pchasz?
+Twój pion f7 jest broniony przez g6 i grozi zostaniem hetmanem na f8: czarna wieża nie zatrzyma wszystkiego.
+Czarna wieża dałaby mata na h2.
+Ten sam pomysł po drugiej stronie. Którego pchasz?
+Twój pion c7 jest broniony przez b6 i grozi zostaniem hetmanem na c8: czarna wieża nie zatrzyma wszystkiego.
+Czarna wieża dałaby mata na a2.
+Daleka opozycja
+W rozdziale 8 królowie stali naprzeciw siebie z jednym polem pomiędzy. Z daleka, z trzema polami pomiędzy, jest tak samo: ten, kto ma ruch, musi ustąpić.
+Twój pion c3 jest daleko z tyłu. Postaw króla naprzeciw czarnego króla, z daleka.
+Twój król na e4 stoi naprzeciw czarnego króla na e8, z trzema polami pomiędzy: czarny król będzie musiał zejść z drogi, a twój król przejdzie.
+Partia skończyłaby się remisem.
+Ten sam pomysł z twoim pionem f3. Dokąd idzie twój król?
+Twój król na d4 stoi naprzeciw czarnego króla na d8, z trzema polami pomiędzy: czarny król będzie musiał zejść z drogi, a twój król przejdzie.
+Boss: trzy piony przeciw dwóm
+Komputer gra na poziomie 3. Po twojej stronie trzy piony przeciw dwóm: zrób z nich wolnego piona, pchnij go we właściwej chwili, zrób hetmana, a potem daj mata. Ruch można cofnąć.
+Boss pokonany. Twój wolny pion doszedł do końca.
+Hetman przeciw pionowi
+Zatrzymać piona hetmanem: pilnować jego pola przemiany, dawać szachy, przyprowadzić króla i wiedzieć, kiedy jest remis.
+Pilnować pola przemiany
+Hetman zatrzymuje piona na dwa sposoby: pilnuje pola, na którym pion zostaje hetmanem, albo wiąże go z jego królem.
+Pion b2 zaraz zostanie hetmanem na b1. Pilnuj tego pola hetmanem.
+Z h7 twój hetman pilnuje b1: jeśli pion tam pójdzie, zbijesz go.
+Pomysł lekcji: hetman na h7, który pilnuje b1.
+Szukaj pola, z którego twój hetman pilnuje b1.
+Pion e2 zaraz zostanie hetmanem. Tym razem zwiąż go z jego królem.
+Z a2 twój hetman atakuje e2, a czarny król stoi tuż za nim: pion nie może już iść naprzód.
+Pomysł lekcji: hetman na a2, który wiąże piona.
+Szukaj pola, z którego twój hetman wiąże piona z czarnym królem.
+Pion d2 zaraz zostanie hetmanem, a twój hetman jest daleko. Zwiąż go z jego królem.
+Z h2 twój hetman atakuje d2, a czarny król stoi tuż za nim: pion nie może już iść naprzód.
+Pomysł lekcji: hetman na h2, który wiąże piona.
+Szach, który zyskuje czas
+Twój hetman jest daleko od piona? Daj szacha: przeciwny król musi się ruszyć zamiast robić hetmana, a twój hetman się zbliża.
+Pion e2 zaraz zostanie hetmanem. Daj szacha, który przybliża twojego hetmana.
+Szach: czarny król musi się ruszyć, zanim zrobi hetmana, a twój hetman zdąży przypilnować e1.
+Pomysł lekcji: szach na f4, na kolumnie czarnego króla.
+Szukaj szacha, który przybliża twojego hetmana do piona.
+Ten sam pomysł z pionem d2. Daj szacha, który przybliża twojego hetmana.
+Szach: czarny król musi się ruszyć, zanim zrobi hetmana, a twój hetman zdąży przypilnować d1.
+Pomysł lekcji: szach na c4, na kolumnie czarnego króla.
+Król przed swoim pionem
+Szachami zmuś przeciwnego króla, by stanął przed swoim pionem. Dopóki tam stoi, pion nie może iść naprzód, a twój król zbliża się o krok.
+Daj szacha, który zmusi czarnego króla, by stanął przed swoim pionem.
+Czarny król musi pójść na d1, przed swojego piona, inaczej zbijesz piona: twój król zdąży zrobić krok.
+Pomysł lekcji: szach na c3, by zepchnąć czarnego króla na d1.
+Szukaj szacha, który zepchnie czarnego króla przed jego piona.
+Ten sam pomysł po drugiej stronie. Daj właściwego szacha.
+Czarny król musi pójść na e1, przed swojego piona, inaczej zbijesz piona: twój król zdąży zrobić krok.
+Pomysł lekcji: szach na f3, by zepchnąć czarnego króla na e1.
+Pion gońcowy
+Przeciw pionowi gońcowemu przeciwny król chowa się w rogu: jeśli zbijesz piona, będzie pat. Ale jeśli twój król jest tuż obok, jest coś lepszego: mat.
+Zbicie piona c2 dałoby pata. Zbliż króla: mat nadchodzi.
+Twój król jest tuż obok: cokolwiek zagrają czarne, dasz mata najwyżej w dwóch ruchach.
+Pomysł lekcji: twój król na c3, tuż przy rogu.
+Zbliż króla do rogu, nie bijąc piona.
+To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.
+To samo z pionem f2. Nie dawaj pata: znajdź mata.
+Pomysł lekcji: twój król na f3, tuż przy rogu.
+Pion skrajny
+Przy pionie skrajnym broniący się król chowa się w rogu i często ratuje go pat. Gdy atakujesz, szukaj mata bez pata. Gdy się bronisz, zostań w rogu.
+Twój król jest tuż obok. Daj mata, nie dając pata.
+Mat: czarny król jest zamknięty w rogu przez własnego piona.
+Tym razem to ty masz piona skrajnego, a czarny hetman daje szacha. Dokąd idzie twój król?
+Twój król zostaje obok swojego piona, blisko rogu: czarny hetman nie może wygrać, partia kończy się remisem.
+Twój król opuściłby róg: czarny hetman by wygrał.
+Boss: hetman przeciw pionowi
+Komputer gra na poziomie 3, a jego pionowi brakuje jednego kroku do hetmana. Zatrzymaj go szachami, przyprowadź króla, a potem daj mata. Gdy pion zostanie zbity, masz 50 ruchów, by dać mata. Ruch można cofnąć.
+Boss pokonany. Żaden pion nie przejdzie obok twojego hetmana.
+Rzadkie maty
+Mat dwoma gońcami, pionem, dobrze wybraną promocją, skoczkiem w rogu.
+Dwa gońce obok siebie
+Dwa gońce postawione obok siebie tworzą mur: przeciwny król nie może go przejść. Przysuwaj ten mur, by zostawić mu mniej miejsca.
+Postaw gońca obok drugiego, by zbudować mur.
+Twoje gońce na g4 i h4 tworzą mur: czarny król może już iść tylko na 9 pól.
+Pomysł lekcji: goniec na g4, obok drugiego.
+Postaw oba gońce obok siebie, blisko czarnego króla.
+Czarny król zbiłby twojego gońca.
+Kolejny mur do zbudowania. Którym gońcem ruszasz?
+Twoje gońce na f4 i g4 tworzą mur: czarny król może już iść tylko na 10 pól.
+Pomysł lekcji: goniec na f4, obok drugiego.
+Gońce są daleko od siebie. Zbuduj mur, który zamknie czarnego króla.
+Twoje gońce na a3 i b3 tworzą mur: czarny król może już iść tylko na 12 pól.
+Pomysł lekcji: goniec na b3, obok drugiego.
+Mat dwoma gońcami
+Aby dać mata dwoma gońcami, zepchnij przeciwnego króla do rogu. Twój król pilnuje pól dookoła, jeden goniec daje szacha, drugi pilnuje ostatniego pola.
+Daj mata w jednym ruchu.
+Mat. Goniec e5 daje szacha, goniec b3 pilnuje g8, a twój król pilnuje g7 i h7.
+Daj mata w dwóch ruchach. Zacznij od szacha, który zepchnie czarnego króla do rogu.
+Mat. Goniec e6 pilnuje g8, a twój król pilnuje g7 i h7.
+Czarny król jest w rogu. Daj mata.
+Pion, który daje mata
+Pion też może dać mata, gdy przeciwnego króla blokują jego własne piony i twój król.
+Mat. Twój pion g7 daje szacha, twój król go broni i pilnuje g8, a pion h7 blokuje własnego króla.
+Ten sam pomysł w drugim rogu. Daj mata w jednym ruchu.
+Mat. Twój pion b7 daje szacha, twój król go broni i pilnuje b8, a pion a7 blokuje własnego króla.
+Właściwa promocja
+Pion, który dojdzie do końca, nie zawsze staje się hetmanem. Czasem hetman daje pata, a wieża lub skoczek daje mata.
+Daj mata w dwóch ruchach. Twój pion f7 dochodzi do końca: jaką figurę wybierasz?
+Mat. Z hetmanem na f8 byłby pat: czarny król nie miał już żadnego ruchu.
+Czarny król miał tylko jedno pole. Daj mata.
+Daj mata w jednym ruchu. Twój pion g7 dochodzi do końca: jaką figurę wybierasz?
+Mat. Twój skoczek g8 daje szacha, twój król pilnuje g5, g6 i g7, a piony h5 i h7 blokują swojego króla.
+Twój hetman nie daje szacha: to nie mat.
+Skoczek w rogu
+Król i skoczek nigdy nie dadzą mata samotnemu królowi. Ale jeśli przeciwny król jest zablokowany przez własnego piona, skoczek wystarczy.
+Mat. Twój skoczek b3 daje szacha, twój król pilnuje b1 i b2, a pion a2 blokuje własnego króla.
+Daj mata w dwóch ruchach. Najpierw zamknij czarnego króla w rogu: jego pion będzie musiał pójść naprzód.
+Mat. Twój skoczek b3 daje szacha, a pion a2 blokuje własnego króla.
+Czarny pion blokuje teraz swojego króla. Daj mata.
+Boss: dwa gońce przeciw królowi
+Komputerowi został tylko król. Zbuduj mur gońcami, zepchnij czarnego króla do rogu, a potem daj mata. Masz 50 ruchów. Ruch można cofnąć.
+Boss pokonany. Nawet rzadkie maty umiesz dawać.

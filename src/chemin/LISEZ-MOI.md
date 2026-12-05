@@ -16,6 +16,10 @@ on construit le site.
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
 | `parer.json`, `sauver.json`, `intermediaire.json` | Chapitres 22 à 24, section « Défendre et sauver » (2026-12-03). Écrits par `design/apprendre/defendre/fabrique.js`. |
+| `revue.json`, `calculer.json`, `conclure.json` | Chapitres 25 à 27, section « Penser avant de jouer » (2026-12-05). Écrits par `design/apprendre/penser/fabrique.js`. |
+| `attaque.json`, `bonnespieces.json`, `faiblesses.json`, `prophylaxie.json` | Chapitres 28 à 31, section « Milieu de partie » (2026-12-05). Écrits par `design/apprendre/milieu/fabrique.js`. Les boss 29 à 31 partent d'une partie déjà commencée (`BOSS_MILIEU` dans `check_chemin_positions.js`). |
+| `tours.json`, `pionpasse.json`, `damepion.json`, `matsrares.json` | Chapitres 32 à 35, section « Finales avancées » (2026-12-05). Écrits par `design/apprendre/finales2/fabrique.js`. |
+| `attirer.json`, `tourner.json`, `bout.json` | Chapitres 36 à 38, section « Combinaisons » (2026-12-05). Écrits par `design/apprendre/combinaisons/fabrique.js`. |
 | `pendule.json`, `makruk.json`, `histoire.json` | Chapitres 39 à 41, section « Autour de l'échiquier » (2026-12-05), toujours à la fin du chemin. Écrits par `design/apprendre/nos-chapitres/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
@@ -92,11 +96,17 @@ les badges des bases (décision d'Alexandre du 01/12).
   cavalier (22), niveau 2 avec deux pions de moins chez les Blancs (23), niveau 4
   avec deux pions de moins (24). Avec `"nulle": true` (chapitre 23 seulement), une
   nulle bat le boss.
+  Section Penser avant de jouer (`BOSS_TACTIQUE`, QCM du 05/12) : niveau 3 sans un
+  fou (25), niveau 4 sans un cavalier (26), niveau 3 sans une tour (27).
+  Section Finales avancées (`BOSS_FINALE`, QCM du 05/12) : quatre finales
+  gagnantes, niveau 3 (32 à 35) ; une nulle compte comme une défaite.
+  Section Combinaisons (`BOSS_TACTIQUE`, QCM du 05/12) : niveau 4 sans un cavalier
+  (36), niveau 4 sans un fou (37), niveau 3 sans un pion (38).
   Section Autour de l'échiquier : depuis la position de départ, niveau 2, avec
   `"pendule": "5+3"` (chapitre 39 : la seule partie de boss à la pendule, la
   cadence de Jouer revient à la partie neuve suivante) ; `"makruk": true`, sans
   `fen`, niveau 1 = Facile (chapitre 40, une partie sur le plateau du makruk) ; la
-  partie de l'Opéra après 9…b5, niveau 3 (chapitre 41, `BOSS_HISTOIRE`).
+  partie de l'Opéra après 9…b5, niveau 2 (chapitre 41, `BOSS_HISTOIRE`).
   Un exercice à plusieurs solutions avec `"aussi": []` : tout autre coup se joue
   (« il y a mieux », texte `mieux`), sauf les `fautes` ; `faux["*"]` est alors la
   phrase des fautes (chapitres 39 et 41).
@@ -147,6 +157,7 @@ soit vrai** :
 | `sansPat` | `true` : « joue un coup qui ne fait pas pat, n'importe lequel ». `sol` liste exactement les coups qui ne font pas pat, `pat` ceux qui le font, chacun avec sa raison dans `faux` ; aucun coup accepté ne doit donner une pièce. La construction s'arrête sinon. |
 | `interdit` | Ces coups sont illégaux (un roque interdit). |
 | `suiteMat` | La `suite` finit par un mat. |
+| `suiteAussi` | Section Combinaisons (2026-12-05, QCM 3 d'Alexandre) : `{ "<indice dans suite>": [coups uci] }`, d'autres coups du joueur au milieu de la `suite`, relevés par Stockfish (aussi rapides vers le mat, ou qui continuent le moulin). Joué l'un d'eux, l'exercice est réussi tout de suite, avec `apres` (`chemin_aussi.js`, point « lecon:essai »). La construction vérifie que chaque coup est légal à sa place. |
 | `suitePat` | La `suite` finit par un pat (chapitre 23) ; la construction le vérifie. |
 | `controleSuite` | Par Stockfish (2026-12-01) : chaque coup de la `suite` est l'un des meilleurs, la défense de l'ordinateur comme le coup que le joueur rejoue. Avec une `suite`, une seule solution : la suite part du premier coup de `sol`. |
 | `nonDefendues`, `defendues` | Les cases citées portent une pièce que les Noirs ne peuvent pas, ou peuvent, reprendre. |
@@ -175,6 +186,14 @@ autres ; sinon, changer la position.
 Section Finales, chapitre 17 (roi et tour contre roi) : mêmes champs, mais tout
 coup ou presque gagne. `sol` est le mat le plus court, `fautes` les coups qui ne
 gagnent plus (tour perdue ou pat), et c'est `table` qui vérifie, pas Stockfish.
+
+Section Finales avancées (chapitres 32 à 35, 2026-12-05) : deux champs lus
+seulement par le contrôle, jamais par la page. `gagneTout` (`true`) : finale où
+presque tout gagne ; un coup accepté garde le gain, une faute ne gagne plus, tout
+autre coup gagne encore (un doute est rejugé à la profondeur 17). `mur` (`true`) :
+deux fous contre roi seul ; le contrôle calcule exactement le mur le plus serré et
+les coups qui perdent un fou ou font pat (`tests/outils/finales_fous.js`).
+`CHEMIN_SEUL=tours,damepion` ne contrôle que les chapitres cités.
 
 ## Le test de placement
 

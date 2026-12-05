@@ -2319,7 +2319,11 @@ function handleDebutClick(sq){
   marks=debutMarques(ex);
   render();
 }
-function debutEssai(m,ex){
+/* Un coup du joueur dans une lecon : passe par le point « lecon:essai »
+   (aiguillage.js, 2026-12-05), ou chemin_aussi.js accepte les autres coups
+   releves au milieu d'une suite. */
+function debutEssai(m,ex){return aiguiller("lecon:essai",this,arguments,debutEssaiSocle);}
+function debutEssaiSocle(m,ex){
   const uci=game.uci(m);
   /* Mat en deux (chapitre 9, 2026-11-22) : ex.reponse est le coup noir joue
      apres un bon premier coup ; le joueur doit ensuite faire mat lui-meme. */

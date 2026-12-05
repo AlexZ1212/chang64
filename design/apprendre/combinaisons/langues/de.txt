@@ -1,0 +1,118 @@
+Kombinationen
+Eine Figur opfern, um anzulocken oder abzuschneiden, die richtige Umwandlung wählen und bis zum Matt rechnen.
+Anlocken und abschneiden
+Eine geopferte Figur lockt den König oder die Dame auf das falsche Feld, oder sie schneidet die Linie ab, die ein Feld deckt.
+Den König anlocken
+Dein Springer könnte König und Dame gleichzeitig angreifen, aber der König steht nicht auf dem richtigen Feld. Opfere deinen Turm mit Schach: Der König muss ihn schlagen und landet genau dort, wo dein Springer wartet.
+Dein Springer kann nach e6, aber der schwarze König steht nicht auf f8. Opfere deinen Turm, um ihn dorthin zu locken.
+Der König musste deinen Turm auf f8 schlagen. Dein Springer gibt auf e6 Schach und greift die Dame auf d4 an: Du schlägst sie.
+Dein Springer greift die Dame an, aber ohne Schach: Sie entkommt. Lock zuerst den König nach f8.
+Auf c7 würde dein Springer das Feld e8 und die Dame auf a6 angreifen. Opfere deinen Turm, um den König nach e8 zu locken.
+Der König hat deinen Turm auf e8 geschlagen. Dein Springer gibt auf c7 Schach und greift die Dame auf a6 an: Du schlägst sie.
+Dein Springer greift die Dame an, aber ohne Schach: Sie entkommt. Lock zuerst den König nach e8.
+Diesmal ist h8 das richtige Feld für den König. Opfere deinen Turm: Danach schlägt dein Springer einen Bauern mit Schach.
+Der König hat deinen Turm auf h8 geschlagen. Dein Springer schlägt auf f7 mit Schach und greift die Dame auf d8 an: Du schlägst sie.
+Der König schlägt deinen Springer zurück. Lock zuerst den König nach h8.
+Die Dame anlocken
+Dieselbe Idee mit der Dame. Dein Turm gibt Schach auf der Grundreihe, nur die schwarze Dame kann ihn schlagen, und dein Springer gewinnt sie mit einer Gabel.
+Auf f7 würde dein Springer den König auf h8 und das Feld d8 angreifen. Opfere deinen Turm auf d8: Nur die Dame kann ihn schlagen.
+Die Dame hat deinen Turm auf d8 geschlagen. Dein Springer gibt auf f7 Schach und greift die Dame an: Du schlägst sie.
+Die Dame schlägt deinen Springer. Lock sie zuerst nach d8.
+Dieselbe Idee, mit der schwarzen Dame auf c7. Finde das Feld, auf das dein Turm sie lockt.
+Den König ins Matt locken
+Dein Turm opfert sich auf der h-Linie. Der König schlägt ihn und steht in der Ecke. Deine Dame kommt mit Schach auf die h-Linie, und das Matt folgt auf h7.
+Dein Springer deckt h7. Opfere deinen Turm auf h8, dann bring deine Dame auf die h-Linie.
+Der König hat deinen Turm geschlagen. Deine Dame gibt auf h1 Schach, der König geht zurück nach g8, und deine Dame setzt auf h7 matt, gedeckt vom Springer.
+Hier deckt dein Läufer h7. Opfere deinen Turm auf h8, dann kommt deine Dame auf die h-Linie.
+Die schwarze Dame stellt sich auf h5 vor deine. Du schlägst sie mit Schach, und deine Dame setzt auf h7 matt, gedeckt vom Läufer.
+Den Weg abschneiden
+Dein Bauer will sich umwandeln, aber ein schwarzer Turm deckt das Feld von weitem, über die Grundreihe. Stell eine Figur zwischen die beiden. Schlägt der Turm sie, schlägt dein Bauer den Turm und wird zur Dame.
+Der Turm auf a8 deckt e8. Schneide ihm mit deinem Turm von d1 den Weg ab.
+Dein Turm schneidet dem Turm auf a8 den Weg ab. Schlägt er, schlägt dein Bauer von e7 zurück und wird zur Dame.
+Der Turm auf a8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.
+Der Turm auf h8 deckt c8. Schneide ihm den Weg ab.
+Dein Turm schneidet dem Turm auf h8 den Weg ab. Schlägt er, schlägt dein Bauer von c7 zurück und wird zur Dame.
+Der Turm auf h8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.
+Der Läufer, der abschneidet
+Dieselbe Idee mit deinem Läufer. Er stellt sich auf die Grundreihe, direkt neben das Umwandlungsfeld: Der Turm kommt nicht mehr durch.
+Der Turm auf b8 deckt f8. Stell deinen Läufer in seinen Weg.
+Dein Läufer schneidet dem Turm den Weg ab. Schlägt der Turm ihn, schlägt dein Bauer von f7 zurück und wird zur Dame.
+Der Turm auf b8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.
+Der Turm auf g8 deckt c8 und greift deinen Läufer an. Stell deinen Läufer in seinen Weg.
+Dein Läufer schneidet dem Turm den Weg ab. Schlägt der Turm ihn, schlägt dein Bauer von c7 zurück und wird zur Dame.
+Der Turm auf g8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.
+Der Boss: ein vergiftetes Geschenk
+Der Computer spielt auf Stufe 4, aber ihm fehlt ein Springer. Such die Felder, auf die eine geopferte Figur seinen König oder seine Dame lockt. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du kannst anlocken und abschneiden.
+Umwandeln und drehen
+Einen Springer statt einer Dame nehmen, mit der neuen Dame mattsetzen, und die Windmühle.
+Der Springer statt der Dame
+Dein Bauer kommt ans Ende. Eine Dame nützt hier nichts: Ein Springer gibt Schach und greift gleichzeitig die Dame an.
+Dein Bauer auf e7 kann nach e8. Wähl die Figur, die Schach gibt und die Dame angreift.
+Dein Springer gibt auf e8 Schach und greift die Dame auf d6 an: Du schlägst sie.
+Deine Dame gibt kein Schach, und die schwarze Dame beginnt mit ihren Schachs. Wähl einen Springer.
+Dieselbe Idee: Die schwarze Dame auf e7 und der König auf b6 sind einen Springersprung von c8 entfernt.
+Dein Springer gibt auf c8 Schach und greift die Dame auf e7 an: Du schlägst sie.
+Die neue Dame setzt matt
+Dein Bauer wird mit Schach zur Dame. Hör da nicht auf: Mit deiner neuen Dame und deinen anderen Figuren gibst du weiter Schach bis zum Matt.
+Wandle mit Schach um, dann such das Matt auf der Grundreihe. Unterwegs opfert sich ein Turm.
+Deine Dame schlägt den Läufer auf d8. Der schwarze Turm stellt sich dazwischen, dein Turm opfert sich auf f8, und wenn der schwarze Turm ihn schlägt, setzt deine Dame auf f8 matt.
+Wandle mit Schach um, dann treib den schwarzen König mit deiner Dame. Dein Springer gibt den letzten Schlag.
+Deine Dame jagt den König von h7 nach g5, und dein Springer setzt auf f3 matt.
+Die Windmühle
+Dein Turm gibt Schach, indem er sich vor deinen Läufer stellt, auf die Diagonale des Königs. Sobald er wegzieht, gibt dein Läufer Schach: Dein Turm kann hinziehen, wo er will. Das ist die Idee der Windmühle.
+Stell deinen Turm vor deinen Läufer, mit Schach. Dann zieh ihn weg: Dein Läufer gibt Schach.
+Der König geht nach h8. Dein Turm zieht weg, dein Läufer gibt Schach. Die schwarze Dame stellt sich dazwischen, dein Läufer schlägt sie, dann stellt sich der schwarze Turm dazwischen, und dein Läufer setzt auf f6 matt.
+Dieselbe Idee, mit deinem Läufer auf d4.
+Der König geht nach h8. Dein Turm zieht weg, dein Läufer gibt Schach, der schwarze Turm stellt sich dazwischen, und dein Läufer setzt auf f6 matt.
+Die Windmühle, die frisst
+Dieselbe Windmühle, aber diesmal schlägt dein Turm bei jedem Wegziehen eine Figur. Jedes Mal gibt dein Läufer Schach: Schwarz muss sich um seinen König kümmern, und dein Turm frisst, was er will.
+Stell deinen Turm mit Schach auf g7, dann schlag den Bauern auf f7: Dein Läufer gibt Schach.
+Der König geht nach h8. Dein Turm schlägt auf f7, und dein Läufer gibt Schach. Dein Turm greift auch den Turm auf f8 an, und Schwarz muss zuerst das Schach abwehren.
+Die Windmühle dreht sich zweimal: Dein Turm schlägt auf f7, kommt zurück nach g7 und holt sich dann den Läufer.
+Dein Turm schlägt auf f7, kommt mit Schach zurück nach g7 und schlägt dann den Läufer auf d7, immer mit dem Schach deines Läufers auf b2.
+Erst ein Schach, dann die Dame
+Dein Bauer ist fast am Ende, aber eine schwarze Figur passt auf ihn auf. Erst ein Schach: Es gewinnt die nötige Zeit, oder es vertreibt die störende Figur.
+Der Turm auf d8 kann zurückkommen und deinen Bauern auf a6 aufhalten. Gib mit deinem Turm Schach, um ihn zu tauschen.
+Der König weicht aus, und du schlägst den Turm auf d8. Schlägt der König auf d8 zurück, ist er zu weit weg, um deinen Bauern auf a6 aufzuhalten.
+Der Turm auf d8 kommt zurück nach a8, und dein Bauer ist aufgehalten. Tausche zuerst die Türme.
+Zuerst ein Schach mit deinem Bauern auf e6. Danach werden deine beiden Bauern zu Damen.
+Dein Bauer gibt auf e7 Schach, der andere rückt nach g7 vor. Eine neue Dame opfert sich auf e8, der König schlägt sie, und der andere Bauer setzt auf g8 matt.
+Der Boss: die Windmühle
+Der Computer spielt auf Stufe 4, aber ihm fehlt ein Läufer. Wenn ein Bauer ans Ende kommt, wähl deine neue Figur gut. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du kannst umwandeln und deine Figuren kreisen lassen.
+Bis zum Ende rechnen
+Drei, vier, fünf Züge hintereinander, alle erzwungen, bis zum Matt: Du siehst sie, bevor du den ersten spielst.
+Drei Schachs, ein Matt
+Jeder Zug ist ein Schach, und der schwarze König hat nur ein oder zwei Antworten. Bevor du ziehst, folge der Variante im Kopf bis zum Matt.
+Matt in drei Zügen, alle mit Schach. Deine Dame fängt an.
+Deine Dame jagt den König nach h6, dein Springer treibt ihn nach h5, und deine Dame setzt auf g5 matt.
+Matt in drei Zügen. Deine Dame und dein Turm arbeiten zusammen.
+Deine Dame treibt den König nach h8, dein Turm gibt auf e8 Schach, der Läufer stellt sich dazwischen, und du setzt auf g8 matt.
+Die Dame und der Läufer
+Deine Dame und dein Läufer jagen den König gemeinsam. Vier Züge, alle mit Schach.
+Matt in vier Zügen. Deine Dame fängt an, dein Läufer folgt.
+Dame nach h6, Läufer nach c4, Dame nach e6, und deine Dame setzt auf f7 matt.
+Matt in vier Zügen. Deine Dame gibt zwei Schachs, dann dein Läufer. Dein Turm macht den Schluss.
+Dame nach g5, dann nach g6, dein Läufer gibt auf f6 Schach, und dein Turm schlägt den Turm auf d8: Matt.
+Der gejagte König
+Der schwarze König glaubt, zum Rand entkommen zu können. Jedes Schach nimmt ihm ein Feld, bis keines mehr bleibt.
+Matt in vier Zügen mit deiner Dame. Dein Turm auf h7 beherrscht die siebte Reihe.
+Deine Dame gibt auf e5 Schach, dann auf b8, schlägt den Springer auf c8, dann die Dame auf d8: Matt.
+Matt in vier Zügen. Deine beiden Türme und dein Springer geben je ein Schach.
+Turm nach g7, Springer nach c6, der andere Turm nach e1, und der Turm auf g7 setzt auf g8 matt.
+Unterwegs schlagen
+Mitten in der Variante schlägt ein Zug eine Figur, mit Schach. Ein Schlagzug heißt nicht, dass es vorbei ist: Zähl genau bis zum Matt.
+Matt in vier Zügen. Deine Dame beginnt mit einem Schach auf h6.
+Der schwarze Turm stellt sich auf g7 dazwischen, deine Dame schlägt ihn mit Schach. Dein Turm gibt auf e5 Schach, der Springer stellt sich dazwischen, und dein Turm schlägt ihn: Matt.
+Matt in vier Zügen. Deine Dame gibt zwei Schachs, dann opfert sich dein Turm auf e6.
+Der schwarze Turm stellt sich zweimal vor deine Dame. Dein Turm schlägt auf e6, der Springer schlägt zurück, und deine Dame setzt auf e6 matt.
+Bis zum Matt
+Die längsten: vier und fünf Züge. Ist ein Zug kein Schach, hat der Gegner Zeit, sich zu verteidigen. Such immer zuerst das Schach.
+Matt in vier Zügen mit deinen beiden Türmen. Dein Springer auf e6 deckt Felder rund um den König.
+Deine Türme geben nacheinander Schach, auf f6, f7 und h6, dann setzt der Turm von f7 auf f8 matt.
+Matt in fünf Zügen. Deine Dame fängt an, dein Turm kommt auf der siebten Reihe dazu.
+Dame nach d8, Turm nach g7, dann schlägt dein Turm alles, was sich dazwischenstellt, und deine Dame setzt auf a8 matt.
+Der Boss: bis zum Ende
+Der Computer spielt auf Stufe 3, mit einem Bauern weniger. Schau vor jedem Schach, wohin der König gehen kann. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du rechnest bis zum Ende.

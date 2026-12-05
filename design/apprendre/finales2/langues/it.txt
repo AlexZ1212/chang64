@@ -1,0 +1,193 @@
+Finali avanzati
+I finali che incontri più spesso, e quelli che si vedono di rado: torri, pedoni passati, donna contro pedone, matti rari.
+I finali di torre
+Il finale più frequente: la tua torre dietro il tuo pedone, il re avversario tagliato fuori, e la difesa da dietro.
+La tua torre dietro il tuo pedone
+Un pedone passato avanza meglio con una torre dietro: più sale, più spazio ha la tua torre per difenderlo.
+Il tuo pedone c6 è passato, e la torre nera lo aspetta in c8. Metti la tua torre dietro di lui.
+Da c2, la tua torre difende il pedone su tutta la colonna: in c6, poi in c7 se avanza.
+Non vinceresti più.
+Stessa idea dall'altra parte: il tuo pedone f6 è passato. Metti la tua torre dietro di lui.
+Da f2, la tua torre difende il pedone su tutta la colonna: in f6, poi in f7 se avanza.
+Tagliare fuori il re
+Il re avversario vuole mettersi davanti al tuo pedone. Metti la tua torre su una colonna tra lui e il tuo pedone: non può più passare.
+Il re nero vuole tornare davanti al tuo pedone c5. Taglialo fuori con la tua torre.
+La tua torre tiene la colonna d: il re nero non può più passare dalla parte del tuo pedone.
+L'idea della lezione: la tua torre in d1, tra il re nero e il tuo pedone.
+Cerca una colonna tra il re nero e il tuo pedone.
+Il re nero vuole tornare davanti al tuo pedone d5. Taglialo fuori.
+La tua torre tiene la colonna e: il re nero non può più passare dalla parte del tuo pedone.
+L'idea della lezione: la tua torre in e1, tra il re nero e il tuo pedone.
+Il re resta vicino al suo pedone
+Il tuo pedone è a un passo dalla promozione, e la torre avversaria dà scacco. Il tuo re deve scappare, ma restando accanto al suo pedone: altrimenti il re avversario viene a prenderlo.
+La torre nera dà scacco. Dove va il tuo re?
+Il tuo re difende il pedone c7: il re nero non potrà prenderlo.
+L'idea della lezione: il tuo re resta accanto al tuo pedone.
+Tieni il re accanto al tuo pedone.
+La torre nera prenderebbe la tua torre.
+Il tuo re si allontanerebbe dal suo pedone: non vinceresti più.
+Ancora uno scacco. Dove va il tuo re, questa volta?
+Il tuo re difende il pedone g7: il re nero non potrà prenderlo.
+La trappola della settima traversa
+Il tuo pedone è sulla settima traversa, la tua torre davanti a lui, la torre avversaria dietro. Se anche il re avversario è sulla settima traversa, sposta la tua torre di lato: se la torre avversaria prende il pedone, uno scacco la vince.
+Il re nero è in d7, sulla settima traversa. Prepara la trappola con la tua torre.
+Se la torre nera prende il tuo pedone, la tua torre dà scacco in h7, e prende la torre nera alla mossa successiva.
+L'idea della lezione: la tua torre lascia la colonna a, lontano dal re nero, sull'ottava traversa.
+Tieni la torre sull'ottava traversa, lontano dal re nero.
+Stessa trappola, dall'altra parte: il re nero è in e7.
+Se la torre nera prende il tuo pedone, la tua torre dà scacco in a7, e prende la torre nera alla mossa successiva.
+L'idea della lezione: la tua torre lascia la colonna h, lontano dal re nero, sull'ottava traversa.
+Gli scacchi da dietro
+Difendi contro un re e un pedone. Quando il pedone avanza, non ripara più il suo re: manda la tua torre lontano, dietro, per dare scacco.
+Il pedone nero è appena avanzato in e3. Manda la tua torre lontano, dietro il re nero.
+Da b8, la tua torre può dare scacco in f8, da dietro: il pedone e3 non ripara il re nero.
+L'idea della lezione: la tua torre lontano dietro il re nero, sulla colonna b.
+Sali con la torre più lontano sulla colonna b.
+Perderesti.
+Il pedone nero è appena avanzato in d3. Tocca a te: la stessa difesa.
+Da f8, la tua torre può dare scacco in c8, da dietro: il pedone d3 non ripara il re nero.
+L'idea della lezione: la tua torre lontano dietro il re nero, sulla colonna f.
+Sali con la torre più lontano sulla colonna f.
+Il boss: due pedoni in più
+Il computer gioca al livello 3, con un re e una torre. Hai due pedoni in più. Tieni la torre attiva, avanza con il re e fai una donna. Puoi ritirare una mossa.
+Boss battuto. I finali di torre non ti fanno più paura.
+Il pedone passato
+Aprire la strada a un pedone, vincere la corsa alla promozione, battere una torre con due pedoni e prendere l'opposizione a distanza.
+La rottura
+Tre pedoni contro tre pedoni, e il re avversario lontano: spingi quello centrale. Qualunque cosa prenda il Nero, uno dei tuoi pedoni passa.
+I tuoi pedoni f5, g5 e h5 stanno di fronte ai pedoni neri, e il re nero è lontano. Apri la strada.
+Se h7 prende in g6, spingi f6: dopo la presa, il tuo pedone h andrà a donna. Il re nero è troppo lontano per fermarlo.
+Stessa idea sull'altra ala. Il re nero è lontano: apri la strada.
+Se a7 prende in b6, spingi c6: dopo la presa, il tuo pedone a andrà a donna. Il re nero è troppo lontano per fermarlo.
+Questa volta al centro. Quale pedone spingi?
+Se c7 prende in d6, spingi e6: dopo la presa, il tuo pedone c andrà a donna. Il re nero è troppo lontano per fermarlo.
+Spingere o correre
+Il tuo pedone e quello dell'avversario corrono verso la promozione. Conta le mosse prima di giocare: devi spingere il pedone, o correre con il re?
+Il re nero è lontano dal tuo pedone h4, e il tuo re è vicino al pedone c4. Che cosa fai?
+Il re nero non raggiungerà il tuo pedone h. E se il pedone c4 avanza, il tuo re lo ferma.
+Questa volta, il pedone nero g4 è più veloce del tuo pedone a4. Prima corri a fermarlo con il re.
+Il tuo re fermerà il pedone g4. Il re nero, invece, è troppo lontano per fermare il tuo pedone a4.
+L'idea della lezione: il tuo re parte subito verso il pedone g4.
+Prima ferma il pedone nero con il re.
+Promuovere con scacco
+In una corsa, entrambi faranno donna. Se la tua donna arriva con scacco, l'avversario perde una mossa: spesso non ha più tempo di fare la sua.
+I due pedoni stanno per andare a donna. Fai prima la tua, con scacco.
+Scacco: il re nero deve muoversi, e la tua donna ha il tempo di fermare il pedone b2.
+L'idea della lezione: una donna in g8, con scacco.
+Cerca la donna che dà scacco.
+Il tuo pedone b7 e il pedone nero g2 stanno per andare a donna. Fai la tua con scacco.
+Scacco sulla diagonale: il re nero deve muoversi, e la tua donna ha il tempo di fermare il pedone g2.
+Due pedoni contro una torre
+Due pedoni affiancati, vicinissimi alla promozione, possono battere una torre. Spingi quello che l'altro difende, e che minaccia di andare a donna.
+I tuoi pedoni f6 e g6 sono a due passi dalla promozione. Quale spingi?
+Il tuo pedone f7 è difeso da g6, e minaccia di andare a donna in f8: la torre nera non può fermare tutto.
+La torre nera darebbe matto in h2.
+Stessa idea dall'altra parte. Quale spingi?
+Il tuo pedone c7 è difeso da b6, e minaccia di andare a donna in c8: la torre nera non può fermare tutto.
+La torre nera darebbe matto in a2.
+L'opposizione a distanza
+Nel capitolo 8, i re erano uno di fronte all'altro con una casa in mezzo. Da più lontano, con tre case in mezzo, è lo stesso: chi deve muovere cede il passo.
+Il tuo pedone c3 è molto indietro. Metti il tuo re di fronte al re nero, a distanza.
+Il tuo re in e4 sta di fronte al re nero in e8, con tre case in mezzo: il re nero dovrà spostarsi, e il tuo re passerà.
+La partita sarebbe patta.
+Stessa idea con il tuo pedone f3. Dove va il tuo re?
+Il tuo re in d4 sta di fronte al re nero in d8, con tre case in mezzo: il re nero dovrà spostarsi, e il tuo re passerà.
+Il boss: tre pedoni contro due
+Il computer gioca al livello 3. Dalla tua parte, tre pedoni contro due: crea un pedone passato, spingilo al momento giusto, fai una donna e poi dai matto. Puoi ritirare una mossa.
+Boss battuto. Il tuo pedone passato è arrivato in fondo.
+La donna contro un pedone
+Fermare un pedone con la donna: controllare la sua casa di promozione, dare scacco, avvicinare il re, e capire quando è patta.
+Controllare la casa di promozione
+Una donna ferma un pedone in due modi: controlla la casa dove va a donna, o lo inchioda contro il suo re.
+Il pedone b2 sta per andare a donna in b1. Controlla quella casa con la tua donna.
+Da h7, la tua donna controlla b1: se il pedone ci va, lo prendi.
+L'idea della lezione: la tua donna in h7, che controlla b1.
+Cerca una casa da cui la tua donna controlla b1.
+Il pedone e2 sta per andare a donna. Questa volta, inchiodalo contro il suo re.
+Da a2, la tua donna attacca e2, con il re nero subito dietro: il pedone non può più avanzare.
+L'idea della lezione: la tua donna in a2, che inchioda il pedone.
+Cerca la casa da cui la tua donna inchioda il pedone contro il re nero.
+Il pedone d2 sta per andare a donna, e la tua donna è lontana. Inchiodalo contro il suo re.
+Da h2, la tua donna attacca d2, con il re nero subito dietro: il pedone non può più avanzare.
+L'idea della lezione: la tua donna in h2, che inchioda il pedone.
+Lo scacco che guadagna tempo
+La tua donna è lontana dal pedone? Dai scacco: il re avversario deve muoversi invece di andare a donna, e la tua donna si avvicina.
+Il pedone e2 sta per andare a donna. Dai lo scacco che avvicina la tua donna.
+Scacco: il re nero deve muoversi prima di andare a donna, e la tua donna avrà il tempo di controllare e1.
+L'idea della lezione: scacco in f4, sulla colonna del re nero.
+Cerca uno scacco che avvicini la tua donna al pedone.
+Stessa idea con il pedone d2. Dai lo scacco che avvicina la tua donna.
+Scacco: il re nero deve muoversi prima di andare a donna, e la tua donna avrà il tempo di controllare d1.
+L'idea della lezione: scacco in c4, sulla colonna del re nero.
+Il re davanti al suo pedone
+Con gli scacchi, costringi il re avversario a mettersi davanti al suo pedone. Finché resta lì, il pedone non può avanzare, e il tuo re si avvicina di un passo.
+Dai lo scacco che costringe il re nero a mettersi davanti al suo pedone.
+Il re nero deve andare in d1, davanti al suo pedone, altrimenti prendi il pedone: il tuo re ha il tempo di fare un passo.
+L'idea della lezione: scacco in c3, per spingere il re nero in d1.
+Cerca lo scacco che spinge il re nero davanti al suo pedone.
+Stessa idea dall'altra parte. Dai lo scacco giusto.
+Il re nero deve andare in e1, davanti al suo pedone, altrimenti prendi il pedone: il tuo re ha il tempo di fare un passo.
+L'idea della lezione: scacco in f3, per spingere il re nero in e1.
+Il pedone dell'alfiere
+Contro un pedone dell'alfiere, il re avversario si nasconde nell'angolo: se prendi il pedone, è stallo. Ma se il tuo re è vicinissimo, c'è di meglio: un matto.
+Prendere il pedone c2 darebbe stallo. Avvicina il tuo re: il matto arriva.
+Il tuo re è vicinissimo: qualunque cosa giochi il Nero, dai matto in due mosse al massimo.
+L'idea della lezione: il tuo re in c3, vicinissimo all'angolo.
+Avvicina il re all'angolo, senza prendere il pedone.
+È stallo: il re nero non può più muoversi, e la partita è patta.
+Stessa cosa con il pedone f2. Non dare stallo: trova il matto.
+L'idea della lezione: il tuo re in f3, vicinissimo all'angolo.
+Il pedone di torre
+Con un pedone di torre, il re che difende si nasconde nell'angolo, e spesso lo stallo lo salva. Quando attacchi, cerca il matto senza dare stallo. Quando difendi, resta nell'angolo.
+Il tuo re è vicinissimo. Dai matto, senza dare stallo.
+Matto: il re nero è chiuso nell'angolo dal suo stesso pedone.
+Questa volta, sei tu ad avere il pedone di torre, e la donna nera dà scacco. Dove va il tuo re?
+Il tuo re resta accanto al tuo pedone, vicino all'angolo: la donna nera non può vincere, la partita è patta.
+Il tuo re lascerebbe l'angolo: la donna nera vincerebbe.
+Il boss: la donna contro un pedone
+Il computer gioca al livello 3, con un pedone a un passo dalla promozione. Fermalo con gli scacchi, avvicina il re e poi dai matto. Una volta preso il pedone, hai 50 mosse per dare matto. Puoi ritirare una mossa.
+Boss battuto. Nessun pedone passa davanti alla tua donna.
+I matti rari
+Dare matto con due alfieri, con un pedone, con una promozione ben scelta, con un cavallo nell'angolo.
+Due alfieri affiancati
+Due alfieri affiancati formano un muro: il re avversario non può attraversarlo. Avvicina questo muro per lasciargli meno spazio.
+Metti il tuo alfiere accanto all'altro, per formare un muro.
+I tuoi alfieri in g4 e h4 formano un muro: il re nero può andare solo su 9 case.
+L'idea della lezione: il tuo alfiere in g4, accanto all'altro.
+Metti i tuoi due alfieri affiancati, vicino al re nero.
+Il re nero prenderebbe il tuo alfiere.
+Un altro muro da costruire. Quale alfiere muovi?
+I tuoi alfieri in f4 e g4 formano un muro: il re nero può andare solo su 10 case.
+L'idea della lezione: il tuo alfiere in f4, accanto all'altro.
+Gli alfieri sono lontani l'uno dall'altro. Forma il muro che chiude il re nero.
+I tuoi alfieri in a3 e b3 formano un muro: il re nero può andare solo su 12 case.
+L'idea della lezione: il tuo alfiere in b3, accanto all'altro.
+Il matto dei due alfieri
+Per dare matto con due alfieri, spingi il re avversario in un angolo. Il tuo re controlla le case intorno, un alfiere dà scacco, l'altro controlla l'ultima casa.
+Dai matto in una mossa.
+Matto. Il tuo alfiere e5 dà scacco, il tuo alfiere b3 controlla g8, e il tuo re controlla g7 e h7.
+Dai matto in due mosse. Comincia con uno scacco che spinge il re nero nell'angolo.
+Matto. Il tuo alfiere e6 controlla g8, e il tuo re controlla g7 e h7.
+Il re nero è nell'angolo. Dai matto.
+Il pedone che dà matto
+Anche un pedone può dare matto, quando il re avversario è bloccato dai suoi stessi pedoni e dal tuo re.
+Matto. Il tuo pedone g7 dà scacco, il tuo re lo difende e controlla g8, e il pedone h7 blocca il suo stesso re.
+Stessa idea nell'altro angolo. Dai matto in una mossa.
+Matto. Il tuo pedone b7 dà scacco, il tuo re lo difende e controlla b8, e il pedone a7 blocca il suo stesso re.
+La promozione giusta
+Un pedone che arriva in fondo non diventa sempre una donna. A volte una donna dà stallo, mentre una torre o un cavallo dà matto.
+Dai matto in due mosse. Il tuo pedone f7 arriva in fondo: quale pezzo scegli?
+Matto. Con una donna in f8, era stallo: il re nero non aveva più nessuna mossa.
+Il re nero aveva una sola casa. Dai matto.
+Dai matto in una mossa. Il tuo pedone g7 arriva in fondo: quale pezzo scegli?
+Matto. Il tuo cavallo g8 dà scacco, il tuo re controlla g5, g6 e g7, e i pedoni h5 e h7 bloccano il loro re.
+La tua donna non dà scacco: non è matto.
+Il cavallo nell'angolo
+Un re e un cavallo non danno mai matto a un re solo. Ma se il re avversario è bloccato dal suo stesso pedone, il cavallo basta.
+Matto. Il tuo cavallo b3 dà scacco, il tuo re controlla b1 e b2, e il pedone a2 blocca il suo stesso re.
+Dai matto in due mosse. Prima chiudi il re nero nell'angolo: il suo pedone dovrà avanzare.
+Matto. Il tuo cavallo b3 dà scacco, e il pedone a2 blocca il suo stesso re.
+Il pedone nero ora blocca il suo re. Dai matto.
+Il boss: due alfieri contro un re
+Al computer resta solo il re. Forma un muro con i tuoi alfieri, spingi il re nero in un angolo e poi dai matto. Hai 50 mosse. Puoi ritirare una mossa.
+Boss battuto. Anche i matti rari, li sai fare.

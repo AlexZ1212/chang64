@@ -1,0 +1,193 @@
+Finales avancées
+Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares.
+Les finales de tours
+La finale la plus fréquente : ta tour derrière ton pion, le roi adverse coupé, et la défense par derrière.
+Ta tour derrière ton pion
+Un pion passé avance mieux avec une tour derrière lui : plus il monte, plus ta tour a de place pour le défendre.
+Ton pion c6 est passé, et la tour noire l'attend en c8. Place ta tour derrière lui.
+De c2, ta tour défend ton pion sur toute la colonne : en c6, puis en c7 s'il avance.
+Tu ne gagnerais plus.
+Même idée de l'autre côté : ton pion f6 est passé. Place ta tour derrière lui.
+De f2, ta tour défend ton pion sur toute la colonne : en f6, puis en f7 s'il avance.
+Couper le roi
+Le roi adverse veut se mettre devant ton pion. Place ta tour sur une colonne entre lui et ton pion : il ne peut plus passer.
+Le roi noir veut revenir devant ton pion c5. Coupe-lui la route avec ta tour.
+Ta tour tient la colonne d : le roi noir ne peut plus passer du côté de ton pion.
+L'idée de la leçon : ta tour en d1, entre le roi noir et ton pion.
+Cherche une colonne entre le roi noir et ton pion.
+Le roi noir veut revenir devant ton pion d5. Coupe-lui la route.
+Ta tour tient la colonne e : le roi noir ne peut plus passer du côté de ton pion.
+L'idée de la leçon : ta tour en e1, entre le roi noir et ton pion.
+Le roi reste près de son pion
+Ton pion est à un pas de la dame, et la tour adverse donne échec. Ton roi doit fuir, mais en restant à côté de son pion : sinon, le roi adverse vient le prendre.
+La tour noire donne échec. Où va ton roi ?
+Ton roi défend ton pion c7 : le roi noir ne pourra pas le prendre.
+L'idée de la leçon : ton roi reste à côté de ton pion.
+Garde ton roi à côté de ton pion.
+La tour noire prendrait ta tour.
+Ton roi s'éloignerait de son pion : tu ne gagnerais plus.
+Encore un échec. Où va ton roi, cette fois ?
+Ton roi défend ton pion g7 : le roi noir ne pourra pas le prendre.
+Le piège de la septième rangée
+Ton pion est sur la septième rangée, ta tour devant lui, la tour adverse derrière. Si le roi adverse est sur la septième rangée lui aussi, écarte ta tour : si la tour adverse prend ton pion, un échec la gagne.
+Le roi noir est en d7, sur la septième rangée. Prépare le piège avec ta tour.
+Si la tour noire prend ton pion, ta tour donne échec en h7, et elle prend la tour noire au coup suivant.
+L'idée de la leçon : ta tour quitte la colonne a, loin du roi noir, sur la huitième rangée.
+Garde ta tour sur la huitième rangée, loin du roi noir.
+Même piège, de l'autre côté : le roi noir est en e7.
+Si la tour noire prend ton pion, ta tour donne échec en a7, et elle prend la tour noire au coup suivant.
+L'idée de la leçon : ta tour quitte la colonne h, loin du roi noir, sur la huitième rangée.
+Les échecs par derrière
+Tu défends contre un roi et un pion. Quand le pion avance, il n'abrite plus son roi : envoie ta tour loin derrière, pour donner échec.
+Le pion noir vient d'avancer en e3. Envoie ta tour loin derrière le roi noir.
+De b8, ta tour peut donner échec en f8, par derrière : le pion e3 n'abrite pas le roi noir.
+L'idée de la leçon : ta tour loin derrière le roi noir, sur la colonne b.
+Monte ta tour plus loin sur la colonne b.
+Tu perdrais.
+Le pion noir vient d'avancer en d3. À toi : la même défense.
+De f8, ta tour peut donner échec en c8, par derrière : le pion d3 n'abrite pas le roi noir.
+L'idée de la leçon : ta tour loin derrière le roi noir, sur la colonne f.
+Monte ta tour plus loin sur la colonne f.
+Le boss : deux pions de plus
+L'ordinateur joue au niveau 3, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup.
+Boss battu. Les finales de tours ne te font plus peur.
+Le pion passé
+Ouvrir la route à un pion, gagner la course à la dame, battre une tour avec deux pions, et prendre l'opposition de loin.
+La percée
+Trois pions face à trois pions, et le roi adverse loin : pousse celui du milieu. Quoi que prennent les Noirs, un de tes pions passe.
+Tes pions f5, g5 et h5 font face aux pions noirs, et le roi noir est loin. Ouvre la route.
+Si h7 prend en g6, pousse f6 : après la prise, ton pion h ira à dame. Le roi noir est trop loin pour l'arrêter.
+Même idée sur l'autre aile. Le roi noir est loin : ouvre la route.
+Si a7 prend en b6, pousse c6 : après la prise, ton pion a ira à dame. Le roi noir est trop loin pour l'arrêter.
+Cette fois au centre. Quel pion pousses-tu ?
+Si c7 prend en d6, pousse e6 : après la prise, ton pion c ira à dame. Le roi noir est trop loin pour l'arrêter.
+Pousser ou courir
+Ton pion et celui de l'adversaire courent vers la dame. Compte les coups avant de jouer : faut-il pousser ton pion, ou courir avec ton roi ?
+Le roi noir est loin de ton pion h4, et ton roi est près du pion c4. Que fais-tu ?
+Le roi noir ne rattrapera pas ton pion h. Et si le pion c4 avance, ton roi l'arrête.
+Cette fois, le pion noir g4 va plus vite que ton pion a4. Cours d'abord l'arrêter avec ton roi.
+Ton roi arrêtera le pion g4. Le roi noir, lui, est trop loin pour arrêter ton pion a4.
+L'idée de la leçon : ton roi part tout de suite vers le pion g4.
+Arrête d'abord le pion noir avec ton roi.
+Faire dame avec échec
+Dans une course, chacun va faire dame. Si ta dame arrive avec échec, l'adversaire perd un coup : souvent, il n'a plus le temps de faire la sienne.
+Les deux pions vont faire dame. Fais la tienne en premier, avec échec.
+Échec : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion b2.
+L'idée de la leçon : une dame en g8, avec échec.
+Cherche la dame qui donne échec.
+Ton pion b7 et le pion noir g2 vont faire dame. Fais la tienne avec échec.
+Échec sur la diagonale : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion g2.
+Deux pions contre une tour
+Deux pions côte à côte, tout près de la dame, peuvent battre une tour. Pousse celui que l'autre défend, et qui menace de faire dame.
+Tes pions f6 et g6 sont à deux pas de la dame. Lequel pousses-tu ?
+Ton pion f7 est défendu par g6, et il menace de faire dame en f8 : la tour noire ne peut pas tout arrêter.
+La tour noire ferait mat en h2.
+Même idée de l'autre côté. Lequel pousses-tu ?
+Ton pion c7 est défendu par b6, et il menace de faire dame en c8 : la tour noire ne peut pas tout arrêter.
+La tour noire ferait mat en a2.
+L'opposition de loin
+Au chapitre 8, les rois se faisaient face avec une case entre eux. De plus loin, avec trois cases entre eux, c'est pareil : celui qui doit bouger cède le passage.
+Ton pion c3 est loin derrière. Place ton roi en face du roi noir, de loin.
+Ton roi en e4 fait face au roi noir en e8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera.
+La partie serait nulle.
+Même idée avec ton pion f3. Où va ton roi ?
+Ton roi en d4 fait face au roi noir en d8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera.
+Le boss : trois pions contre deux
+L'ordinateur joue au niveau 3. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.
+Boss battu. Ton pion passé est arrivé au bout.
+La dame contre un pion
+Arrêter un pion avec ta dame : garder sa case, donner échec, faire venir ton roi, et voir quand c'est nulle.
+Garder la case de la dame
+Une dame arrête un pion de deux façons : elle garde la case où il fait dame, ou elle le cloue contre son roi.
+Le pion b2 va faire dame en b1. Garde cette case avec ta dame.
+De h7, ta dame garde b1 : si le pion y va, tu le prends.
+L'idée de la leçon : ta dame en h7, qui garde b1.
+Cherche une case d'où ta dame garde b1.
+Le pion e2 va faire dame. Cette fois, cloue-le contre son roi.
+De a2, ta dame attaque e2, avec le roi noir juste derrière : le pion ne peut plus avancer.
+L'idée de la leçon : ta dame en a2, qui cloue le pion.
+Cherche la case d'où ta dame cloue le pion contre le roi noir.
+Le pion d2 va faire dame, et ta dame est loin. Cloue-le contre son roi.
+De h2, ta dame attaque d2, avec le roi noir juste derrière : le pion ne peut plus avancer.
+L'idée de la leçon : ta dame en h2, qui cloue le pion.
+L'échec qui gagne du temps
+Ta dame est loin du pion ? Donne échec : le roi adverse doit bouger au lieu de faire dame, et ta dame se rapproche.
+Le pion e2 va faire dame. Donne l'échec qui rapproche ta dame.
+Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder e1.
+L'idée de la leçon : échec en f4, sur la colonne du roi noir.
+Cherche un échec qui rapproche ta dame du pion.
+Même idée avec le pion d2. Donne l'échec qui rapproche ta dame.
+Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder d1.
+L'idée de la leçon : échec en c4, sur la colonne du roi noir.
+Le roi devant son pion
+Avec des échecs, oblige le roi adverse à se mettre devant son pion. Tant qu'il y est, le pion ne peut pas avancer, et ton roi se rapproche d'un pas.
+Donne l'échec qui oblige le roi noir à se mettre devant son pion.
+Le roi noir doit aller en d1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas.
+L'idée de la leçon : échec en c3, pour pousser le roi noir en d1.
+Cherche l'échec qui pousse le roi noir devant son pion.
+Même idée de l'autre côté. Donne le bon échec.
+Le roi noir doit aller en e1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas.
+L'idée de la leçon : échec en f3, pour pousser le roi noir en e1.
+Le pion du fou
+Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pion, c'est pat. Mais si ton roi est tout près, il y a mieux : un mat.
+Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive.
+Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.
+L'idée de la leçon : ton roi en c3, tout près du coin.
+Approche ton roi du coin, sans prendre le pion.
+C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.
+Même chose avec le pion f2. Ne fais pas pat : trouve le mat.
+L'idée de la leçon : ton roi en f3, tout près du coin.
+Le pion de la tour
+Avec un pion de la tour, le roi qui défend se cache dans le coin, et le pat le sauve souvent. Quand tu attaques, cherche le mat sans faire pat. Quand tu défends, reste dans le coin.
+Ton roi est tout près. Fais mat, sans faire pat.
+Mat : le roi noir est enfermé dans le coin par son propre pion.
+Cette fois, c'est toi qui as le pion de la tour, et la dame noire donne échec. Où va ton roi ?
+Ton roi reste à côté de ton pion, près du coin : la dame noire ne peut pas gagner, la partie est nulle.
+Ton roi quitterait le coin : la dame noire gagnerait.
+Le boss : la dame contre un pion
+L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.
+Boss battu. Aucun pion ne passe devant ta dame.
+Les mats rares
+Mater avec deux fous, avec un pion, avec une promotion bien choisie, avec un cavalier dans le coin.
+Deux fous côte à côte
+Deux fous posés côte à côte font un mur : le roi adverse ne peut pas le traverser. Rapproche ce mur pour lui laisser moins de place.
+Place ton fou à côté de l'autre, pour faire un mur.
+Tes fous en g4 et h4 font un mur : le roi noir ne peut plus aller que sur 9 cases.
+L'idée de la leçon : ton fou en g4, à côté de l'autre.
+Mets tes deux fous côte à côte, près du roi noir.
+Le roi noir prendrait ton fou.
+Encore un mur à construire. Quel fou bouges-tu ?
+Tes fous en f4 et g4 font un mur : le roi noir ne peut plus aller que sur 10 cases.
+L'idée de la leçon : ton fou en f4, à côté de l'autre.
+Les fous sont loin l'un de l'autre. Fais le mur qui enferme le roi noir.
+Tes fous en a3 et b3 font un mur : le roi noir ne peut plus aller que sur 12 cases.
+L'idée de la leçon : ton fou en b3, à côté de l'autre.
+Le mat des deux fous
+Pour mater avec deux fous, pousse le roi adverse dans un coin. Ton roi garde les cases autour, un fou donne échec, l'autre garde la dernière case.
+Fais mat en un coup.
+Mat. Ton fou e5 donne échec, ton fou b3 garde g8, et ton roi garde g7 et h7.
+Fais mat en deux coups. Commence par un échec qui pousse le roi noir dans le coin.
+Mat. Ton fou e6 garde g8, et ton roi garde g7 et h7.
+Le roi noir est dans le coin. Fais mat.
+Le pion qui fait mat
+Un pion aussi peut faire mat, quand le roi adverse est bloqué par ses propres pions et par ton roi.
+Mat. Ton pion g7 donne échec, ton roi le défend et garde g8, et le pion h7 bloque son propre roi.
+Même idée dans l'autre coin. Fais mat en un coup.
+Mat. Ton pion b7 donne échec, ton roi le défend et garde b8, et le pion a7 bloque son propre roi.
+La bonne promotion
+Un pion qui arrive au bout ne devient pas toujours une dame. Parfois, une dame fait pat, alors qu'une tour ou un cavalier fait mat.
+Fais mat en deux coups. Ton pion f7 va au bout : quelle pièce choisis-tu ?
+Mat. Avec une dame en f8, c'était pat : le roi noir n'avait plus aucun coup.
+Le roi noir n'avait qu'une case. Fais mat.
+Fais mat en un coup. Ton pion g7 va au bout : quelle pièce choisis-tu ?
+Mat. Ton cavalier g8 donne échec, ton roi garde g5, g6 et g7, et les pions h5 et h7 bloquent leur roi.
+Ta dame ne donne pas échec : ce n'est pas mat.
+Le cavalier dans le coin
+Un roi et un cavalier ne font jamais mat contre un roi seul. Mais si le roi adverse est coincé par son propre pion, le cavalier suffit.
+Mat. Ton cavalier b3 donne échec, ton roi garde b1 et b2, et le pion a2 bloque son propre roi.
+Fais mat en deux coups. Enferme d'abord le roi noir dans le coin : son pion devra avancer.
+Mat. Ton cavalier b3 donne échec, et le pion a2 bloque son propre roi.
+Le pion noir bloque maintenant son roi. Fais mat.
+Le boss : deux fous contre un roi
+L'ordinateur n'a plus que son roi. Fais un mur avec tes fous, pousse le roi noir dans un coin, puis fais mat. Tu as 50 coups. Tu peux reprendre un coup.
+Boss battu. Même les mats rares, tu sais les faire.

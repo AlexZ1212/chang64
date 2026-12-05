@@ -1,0 +1,118 @@
+Kombinasyonlar
+Çekmek ya da kesmek için bir taş vermek, doğru terfiyi seçmek ve mata kadar hesaplamak.
+Çekmek ve kesmek
+Verilen bir taş, şahı ya da veziri yanlış kareye çeker veya bir kareyi koruyan hattı keser.
+Şahı çekmek
+Atın şaha ve vezire aynı anda saldırabilirdi ama şah doğru karede değil. Kaleni şah çekerek ver: şah onu almak zorunda ve tam atının beklediği yere gelir.
+Atın e6'ya gidebilir ama siyah şah f8'de değil. Onu oraya getirmek için kaleni ver.
+Şah kaleni f8'de almak zorunda kaldı. Atın e6'dan şah çekiyor ve d4'teki vezire saldırıyor: onu alırsın.
+Atın vezire saldırıyor ama şah çekmeden: vezir kaçar. Önce şahı f8'e getir.
+Atın c7'den e8 karesine ve a6'daki vezire saldırırdı. Şahı e8'e getirmek için kaleni ver.
+Şah kaleni e8'de aldı. Atın c7'den şah çekiyor ve a6'daki vezire saldırıyor: onu alırsın.
+Atın vezire saldırıyor ama şah çekmeden: vezir kaçar. Önce şahı e8'e getir.
+Bu kez şah için doğru kare h8. Kaleni ver: sonra atın şah çekerek bir piyon alır.
+Şah kaleni h8'de aldı. Atın şah çekerek f7'yi alıyor ve d8'deki vezire saldırıyor: onu alırsın.
+Şah atını geri alır. Önce şahı h8'e getir.
+Veziri çekmek
+Aynı fikir, bu kez vezirle. Kalen son sırada şah çekiyor, onu yalnızca siyah vezir alabilir ve atın bir çatalla veziri kazanır.
+Atın f7'den h8'deki şaha ve d8 karesine saldırırdı. Kaleni d8'de ver: onu yalnızca vezir alabilir.
+Vezir kaleni d8'de aldı. Atın f7'den şah çekiyor ve vezire saldırıyor: onu alırsın.
+Vezir atını alır. Önce onu d8'e çek.
+Aynı fikir, siyah vezir c7'de. Kalenin onu çektiği kareyi bul.
+Şahı mata çekmek
+Kalen h sütununda kendini veriyor. Şah onu alır ve köşeye düşer. Vezirin şah çekerek h sütununa gelir ve mat h7'de gelir.
+Atın h7'yi koruyor. Kaleni h8'de ver, sonra vezirini h sütununa getir.
+Şah kaleni aldı. Vezirin h1'den şah çekiyor, şah g8'e dönüyor ve vezirin, atın koruduğu h7'de mat ediyor.
+Burada h7'yi filin koruyor. Kaleni h8'de ver, sonra vezirin h sütununa gelir.
+Siyah vezir h5'te seninkinin önüne giriyor. Onu şah çekerek alırsın ve vezirin, filin koruduğu h7'de mat eder.
+Yolu kesmek
+Piyonun vezire çıkmak üzere ama siyah bir kale son sıra boyunca o kareyi uzaktan koruyor. İkisinin arasına bir taş koy. Kale onu alırsa, piyonun da kaleyi alır ve vezire çıkar.
+Kale a8'den e8'i koruyor. Kalenle d1'den onun yolunu kes.
+Kalen a8'deki kalenin yolunu kesiyor. O alırsa, e7'deki piyonun onu alır ve vezire çıkar.
+Kale a8'den yeni vezirini alıyor. Önce onun yolunu kes.
+Kale h8'den c8'i koruyor. Onun yolunu kes.
+Kalen h8'deki kalenin yolunu kesiyor. O alırsa, c7'deki piyonun onu alır ve vezire çıkar.
+Kale h8'den yeni vezirini alıyor. Önce onun yolunu kes.
+Yolu kesen fil
+Aynı fikir, bu kez filinle. Fil son sıraya, terfi karesinin hemen yanına gelir: kale artık geçemez.
+Kale b8'den f8'i koruyor. Filini onun yoluna koy.
+Filin kalenin yolunu kesiyor. Kale onu alırsa, f7'deki piyonun kaleyi alır ve vezire çıkar.
+Kale b8'den yeni vezirini alıyor. Önce onun yolunu kes.
+Kale g8'den c8'i koruyor ve filine saldırıyor. Filini onun yoluna koy.
+Filin kalenin yolunu kesiyor. Kale onu alırsa, c7'deki piyonun kaleyi alır ve vezire çıkar.
+Kale g8'den yeni vezirini alıyor. Önce onun yolunu kes.
+Boss: zehirli hediye
+Bilgisayar 4. seviyede oynuyor ama bir atı eksik. Verilen bir taşın şahını ya da vezirini çektiği kareleri ara. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Çekmeyi ve kesmeyi biliyorsun.
+Terfi ve değirmen
+Vezir yerine at çıkarmak, yeni vezirle mat etmek ve değirmen.
+Vezir yerine at
+Piyonun sona ulaşıyor. Burada vezir işe yaramaz: at ise şah çeker ve aynı anda vezire saldırır.
+Piyonun e7'den e8'e gidebilir. Şah çeken ve vezire saldıran taşı seç.
+Atın e8'den şah çekiyor ve d6'daki vezire saldırıyor: onu alırsın.
+Vezirin şah çekmiyor ve siyah vezir şah çekmeye başlıyor. At seç.
+Aynı fikir: e7'deki siyah vezir ve b6'daki şah, c8'e bir at sıçrayışı uzaklıkta.
+Atın c8'den şah çekiyor ve e7'deki vezire saldırıyor: onu alırsın.
+Yeni vezir mat eder
+Piyonun şah çekerek vezire çıkıyor. Orada durma: yeni vezirin ve diğer taşlarınla mata kadar şah çekmeye devam et.
+Şah çekerek terfi et, sonra son sırada matı ara. Yolda bir kale kendini verir.
+Vezirin d8'deki fili alıyor. Siyah kale araya giriyor, kalen f8'de kendini veriyor ve siyah kale onu alınca vezirin f8'de mat ediyor.
+Şah çekerek terfi et, sonra siyah şahı vezirinle sür. Son darbeyi atın vurur.
+Vezirin şahı h7'den g5'e kadar kovalıyor ve atın f3'te mat ediyor.
+Değirmen
+Kalen, şahın çaprazında filinin önüne geçerek şah çeker. Oradan ayrıldığı anda şah çeken filin olur: kalen istediği yere gidebilir. Değirmenin fikri budur.
+Kaleni şah çekerek filinin önüne koy. Sonra onu oradan çek: filin şah çekecek.
+Şah h8'e gidiyor. Kalen ayrılıyor, filin şah çekiyor. Siyah vezir araya giriyor, filin onu alıyor, sonra siyah kale araya giriyor ve filin f6'da mat ediyor.
+Aynı fikir, filin d4'te.
+Şah h8'e gidiyor. Kalen ayrılıyor, filin şah çekiyor, siyah kale araya giriyor ve filin f6'da mat ediyor.
+Yiyen değirmen
+Aynı değirmen, ama bu kez kalen her ayrılışında bir taş alıyor. Her seferinde filin şah çeker: Siyah şahıyla uğraşmak zorunda kalır ve kalen istediğini yer.
+Kaleni şah çekerek g7'ye koy, sonra f7'deki piyonu al: filin şah çekecek.
+Şah h8'e gidiyor. Kalen f7'yi alıyor ve filin şah çekiyor. Kalen f8'deki kaleye de saldırıyor, Siyah ise önce şahtan kurtulmak zorunda.
+Değirmen iki kez dönüyor: kalen f7'yi alıyor, g7'ye geri geliyor, sonra filin peşine düşüyor.
+Kalen f7'yi alıyor, şah çekerek g7'ye dönüyor, sonra d7'deki fili alıyor, hep b2'deki filinin çektiği şahla.
+Önce şah, sonra vezir
+Piyonun neredeyse sonda ama siyah bir taş onu gözlüyor. Önce bir şah: gereken zamanı kazandırır ya da yolu kapatan taşı uzaklaştırır.
+Kale d8'den geri dönüp a6'daki piyonunu durdurabilir. Onu değişmek için kalenle şah çek.
+Şah kenara çekiliyor ve d8'deki kaleyi alıyorsun. Şah d8'de geri alırsa, a6'daki piyonunu durduramayacak kadar uzakta kalır.
+Kale d8'den a8'e dönüyor ve piyonun duruyor. Önce kaleleri değiş.
+Önce e6'daki piyonunla bir şah. Sonra iki piyonun da vezire çıkar.
+Piyonun e7'de şah çekiyor, öteki g7'ye ilerliyor. Yeni bir vezir e8'de kendini veriyor, şah onu alıyor ve öteki piyon g8'de mat ediyor.
+Boss: değirmen
+Bilgisayar 4. seviyede oynuyor ama bir fili eksik. Bir piyon sona ulaşınca yeni taşını iyi seç. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Terfi etmeyi ve taşlarını döndürmeyi biliyorsun.
+Sonuna kadar hesaplamak
+Üst üste üç, dört, beş hamle, hepsi zorunlu, mata kadar: ilkini oynamadan önce hepsini görürsün.
+Üç şah, bir mat
+Her hamle bir şah ve siyah şahın yalnızca bir ya da iki cevabı var. Oynamadan önce varyantı kafanda mata kadar izle.
+Üç hamlede mat, hepsi şah çekerek. Vezirin başlıyor.
+Vezirin şahı h6'ya kovalıyor, atın onu h5'e itiyor ve vezirin g5'te mat ediyor.
+Üç hamlede mat. Vezirin ve kalen birlikte çalışıyor.
+Vezirin şahı h8'e itiyor, kalen e8'de şah çekiyor, fil araya giriyor ve sen g8'de mat ediyorsun.
+Vezir ve fil
+Vezirin ve filin şahı birlikte kovalıyor. Dört hamle, hepsi şah çekerek.
+Dört hamlede mat. Vezirin başlıyor, filin takip ediyor.
+Vezir h6'ya, fil c4'e, vezir e6'ya ve vezirin f7'de mat ediyor.
+Dört hamlede mat. Vezirin iki şah çekiyor, sonra filin. Kalen bitiriyor.
+Vezir önce g5'e, sonra g6'ya, filin f6'da şah çekiyor ve kalen d8'deki kaleyi alıyor: mat.
+Kovalanan şah
+Siyah şah kenara kaçabileceğini sanıyor. Her şah ondan bir kare alır, hiç kare kalmayana kadar.
+Vezirinle dört hamlede mat. Kalen h7'den yedinci sırayı tutuyor.
+Vezirin e5'te, sonra b8'de şah çekiyor, c8'deki atı, sonra d8'deki veziri alıyor: mat.
+Dört hamlede mat. İki kalen ve atın birer şah çekiyor.
+Kale g7'ye, at c6'ya, öteki kale e1'e ve g7'deki kale g8'de mat ediyor.
+Yolda almak
+Varyantın ortasında bir hamle şah çekerek bir taş alır. Bir taş almak işin bittiği anlamına gelmez: mata kadar dikkatle say.
+Dört hamlede mat. Vezirin h6'da bir şahla başlıyor.
+Siyah kale g7'de araya giriyor, vezirin onu şah çekerek alıyor. Kalen e5'te şah çekiyor, at araya giriyor ve kalen onu alıyor: mat.
+Dört hamlede mat. Vezirin iki şah çekiyor, sonra kalen e6'da kendini veriyor.
+Siyah kale iki kez vezirinin önüne giriyor. Kalen e6'yı alıyor, at onu geri alıyor ve vezirin e6'da mat ediyor.
+Mata kadar
+En uzunları: dört ve beş hamle. Bir hamle şah değilse, rakibin savunmaya vakti olur. Her zaman önce şahı ara.
+İki kalenle dört hamlede mat. Atın e6'dan şahın çevresindeki kareleri tutuyor.
+Kalelerin sırayla f6, f7 ve h6'da şah çekiyor, sonra f7'deki kale f8'de mat ediyor.
+Beş hamlede mat. Vezirin başlıyor, kalen yedinci sırada ona katılıyor.
+Vezir d8'e, kale g7'ye, sonra kalen araya giren her şeyi alıyor ve vezirin a8'de mat ediyor.
+Boss: sonuna kadar
+Bilgisayar 3. seviyede, bir piyon eksik oynuyor. Şah çekmeden önce, şahın nereye gidebileceğine bak. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Sonuna kadar hesaplıyorsun.

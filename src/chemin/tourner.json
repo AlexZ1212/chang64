@@ -1,0 +1,664 @@
+{
+  "id": "tourner",
+  "titre": {
+    "en": "Promote and turn",
+    "fr": "Promouvoir et tourner",
+    "es": "Coronar y girar",
+    "pt": "Promover e girar",
+    "de": "Umwandeln und drehen",
+    "ru": "Превращение и мельница",
+    "it": "Promuovere e girare",
+    "tr": "Terfi ve değirmen",
+    "pl": "Promocja i wiatrak",
+    "id": "Promosi dan kincir angin"
+  },
+  "desc": {
+    "en": "Make a knight instead of a queen, mate with the new queen, and the windmill.",
+    "fr": "Faire un cavalier au lieu d'une dame, mater avec la dame neuve, et le moulin.",
+    "es": "Hacer un caballo en lugar de una dama, dar mate con la dama nueva, y el molino.",
+    "pt": "Fazer um cavalo em vez de uma dama, dar mate com a dama nova, e o moinho.",
+    "de": "Einen Springer statt einer Dame nehmen, mit der neuen Dame mattsetzen, und die Windmühle.",
+    "ru": "Сделать коня вместо ферзя, поставить мат новым ферзём, и мельница.",
+    "it": "Fare un cavallo invece di una donna, dare matto con la donna nuova, e il mulino.",
+    "tr": "Vezir yerine at çıkarmak, yeni vezirle mat etmek ve değirmen.",
+    "pl": "Skoczek zamiast hetmana, mat nowym hetmanem i wiatrak.",
+    "id": "Membuat kuda alih-alih menteri, memberi skakmat dengan menteri baru, dan kincir angin."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The knight instead of a queen",
+        "fr": "Le cavalier qui fait dame",
+        "es": "El caballo en lugar de la dama",
+        "pt": "O cavalo em vez da dama",
+        "de": "Der Springer statt der Dame",
+        "ru": "Конь вместо ферзя",
+        "it": "Il cavallo al posto della donna",
+        "tr": "Vezir yerine at",
+        "pl": "Skoczek zamiast hetmana",
+        "id": "Kuda alih-alih menteri"
+      },
+      "intro": {
+        "en": "Your pawn reaches the end. A queen is no use here: a knight gives check and attacks the queen at the same time.",
+        "fr": "Ton pion arrive au bout. Une dame ne sert à rien ici : un cavalier, lui, donne échec et attaque la dame en même temps.",
+        "es": "Tu peón llega al final. Una dama no sirve de nada aquí: un caballo da jaque y ataca la dama a la vez.",
+        "pt": "Seu peão chega ao fim. Uma dama não serve para nada aqui: um cavalo dá xeque e ataca a dama ao mesmo tempo.",
+        "de": "Dein Bauer kommt ans Ende. Eine Dame nützt hier nichts: Ein Springer gibt Schach und greift gleichzeitig die Dame an.",
+        "ru": "Твоя пешка доходит до конца. Ферзь здесь бесполезен, а конь даёт шах и одновременно нападает на ферзя.",
+        "it": "Il tuo pedone arriva in fondo. Una donna qui non serve a niente: un cavallo, invece, dà scacco e attacca la donna nello stesso momento.",
+        "tr": "Piyonun sona ulaşıyor. Burada vezir işe yaramaz: at ise şah çeker ve aynı anda vezire saldırır.",
+        "pl": "Twój pion dochodzi do końca. Hetman nic tu nie da, a skoczek daje szacha i jednocześnie atakuje hetmana.",
+        "id": "Pionmu sampai di ujung. Menteri tak berguna di sini, sedangkan kuda memberi skak dan menyerang menteri sekaligus."
+      },
+      "exos": [
+        {
+          "fen": "8/pp2P1kp/3q4/8/8/P7/1P5P/7K w - - 0 1",
+          "sol": [
+            "e7e8n"
+          ],
+          "consigne": {
+            "en": "Your pawn on e7 can go to e8. Choose the piece that gives check and attacks the queen.",
+            "fr": "Ton pion e7 peut aller en e8. Choisis la pièce qui donne échec et attaque la dame.",
+            "es": "Tu peón de e7 puede ir a e8. Elige la pieza que da jaque y ataca la dama.",
+            "pt": "Seu peão de e7 pode ir para e8. Escolha a peça que dá xeque e ataca a dama.",
+            "de": "Dein Bauer auf e7 kann nach e8. Wähl die Figur, die Schach gibt und die Dame angreift.",
+            "ru": "Твоя пешка e7 может пойти на e8. Выбери фигуру, которая даёт шах и нападает на ферзя.",
+            "it": "Il tuo pedone in e7 può andare in e8. Scegli il pezzo che dà scacco e attacca la donna.",
+            "tr": "Piyonun e7'den e8'e gidebilir. Şah çeken ve vezire saldıran taşı seç.",
+            "pl": "Twój pion e7 może pójść na e8. Wybierz bierkę, która daje szacha i atakuje hetmana.",
+            "id": "Pion e7 bisa maju ke e8. Pilih bidak yang memberi skak dan menyerang menteri."
+          },
+          "faux": {
+            "e7e8q": {
+              "en": "Your queen does not give check, and the black queen starts its checks. Choose a knight.",
+              "fr": "Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier.",
+              "es": "Tu dama no da jaque, y la dama negra empieza sus jaques. Elige un caballo.",
+              "pt": "Sua dama não dá xeque, e a dama preta começa os xeques dela. Escolha um cavalo.",
+              "de": "Deine Dame gibt kein Schach, und die schwarze Dame beginnt mit ihren Schachs. Wähl einen Springer.",
+              "ru": "Твой ферзь не даёт шаха, и чёрный ферзь начинает свои шахи. Выбери коня.",
+              "it": "La tua donna non dà scacco, e la donna nera comincia i suoi scacchi. Scegli un cavallo.",
+              "tr": "Vezirin şah çekmiyor ve siyah vezir şah çekmeye başlıyor. At seç.",
+              "pl": "Twój hetman nie daje szacha, a czarny hetman zaczyna swoje szachy. Wybierz skoczka.",
+              "id": "Menterimu tidak memberi skak, dan menteri hitam mulai memberi skak. Pilih kuda."
+            }
+          },
+          "apres": {
+            "en": "Your knight checks from e8 and attacks the queen on d6: you take it.",
+            "fr": "Ton cavalier donne échec en e8 et attaque la dame d6 : tu la prends.",
+            "es": "Tu caballo da jaque en e8 y ataca la dama de d6: la tomas.",
+            "pt": "Seu cavalo dá xeque em e8 e ataca a dama de d6: você a captura.",
+            "de": "Dein Springer gibt auf e8 Schach und greift die Dame auf d6 an: Du schlägst sie.",
+            "ru": "Твой конь даёт шах с e8 и нападает на ферзя d6: ты его берёшь.",
+            "it": "Il tuo cavallo dà scacco in e8 e attacca la donna in d6: la prendi.",
+            "tr": "Atın e8'den şah çekiyor ve d6'daki vezire saldırıyor: onu alırsın.",
+            "pl": "Twój skoczek daje szacha z e8 i atakuje hetmana na d6: zbijasz go.",
+            "id": "Kudamu memberi skak dari e8 dan menyerang menteri di d6: kamu memakannya."
+          },
+          "suite": [
+            "g7f7",
+            "e8d6"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "8/2P1q1pp/1k6/p7/P6P/6P1/7K/8 w - - 0 1",
+          "sol": [
+            "c7c8n"
+          ],
+          "consigne": {
+            "en": "Same idea: the black queen on e7 and the king on b6 are a knight's jump away from c8.",
+            "fr": "Même idée : la dame noire e7 et le roi b6 sont à un saut de cavalier de c8.",
+            "es": "La misma idea: la dama negra de e7 y el rey de b6 están a un salto de caballo de c8.",
+            "pt": "A mesma ideia: a dama preta de e7 e o rei de b6 estão a um salto de cavalo de c8.",
+            "de": "Dieselbe Idee: Die schwarze Dame auf e7 und der König auf b6 sind einen Springersprung von c8 entfernt.",
+            "ru": "Та же идея: чёрный ферзь e7 и король b6 в одном прыжке коня от c8.",
+            "it": "Stessa idea: la donna nera in e7 e il re in b6 sono a un salto di cavallo da c8.",
+            "tr": "Aynı fikir: e7'deki siyah vezir ve b6'daki şah, c8'e bir at sıçrayışı uzaklıkta.",
+            "pl": "Ten sam pomysł: czarny hetman na e7 i król na b6 są o jeden skok skoczka od c8.",
+            "id": "Ide yang sama: menteri hitam di e7 dan raja di b6 berjarak satu lompatan kuda dari c8."
+          },
+          "faux": {
+            "c7c8q": {
+              "en": "Your queen does not give check, and the black queen starts its checks. Choose a knight.",
+              "fr": "Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier.",
+              "es": "Tu dama no da jaque, y la dama negra empieza sus jaques. Elige un caballo.",
+              "pt": "Sua dama não dá xeque, e a dama preta começa os xeques dela. Escolha um cavalo.",
+              "de": "Deine Dame gibt kein Schach, und die schwarze Dame beginnt mit ihren Schachs. Wähl einen Springer.",
+              "ru": "Твой ферзь не даёт шаха, и чёрный ферзь начинает свои шахи. Выбери коня.",
+              "it": "La tua donna non dà scacco, e la donna nera comincia i suoi scacchi. Scegli un cavallo.",
+              "tr": "Vezirin şah çekmiyor ve siyah vezir şah çekmeye başlıyor. At seç.",
+              "pl": "Twój hetman nie daje szacha, a czarny hetman zaczyna swoje szachy. Wybierz skoczka.",
+              "id": "Menterimu tidak memberi skak, dan menteri hitam mulai memberi skak. Pilih kuda."
+            }
+          },
+          "apres": {
+            "en": "Your knight checks from c8 and attacks the queen on e7: you take it.",
+            "fr": "Ton cavalier donne échec en c8 et attaque la dame e7 : tu la prends.",
+            "es": "Tu caballo da jaque en c8 y ataca la dama de e7: la tomas.",
+            "pt": "Seu cavalo dá xeque em c8 e ataca a dama de e7: você a captura.",
+            "de": "Dein Springer gibt auf c8 Schach und greift die Dame auf e7 an: Du schlägst sie.",
+            "ru": "Твой конь даёт шах с c8 и нападает на ферзя e7: ты его берёшь.",
+            "it": "Il tuo cavallo dà scacco in c8 e attacca la donna in e7: la prendi.",
+            "tr": "Atın c8'den şah çekiyor ve e7'deki vezire saldırıyor: onu alırsın.",
+            "pl": "Twój skoczek daje szacha z c8 i atakuje hetmana na e7: zbijasz go.",
+            "id": "Kudamu memberi skak dari c8 dan menyerang menteri di e7: kamu memakannya."
+          },
+          "suite": [
+            "b6c5",
+            "c8e7"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The new queen mates",
+        "fr": "La dame neuve fait mat",
+        "es": "La dama nueva da mate",
+        "pt": "A dama nova dá mate",
+        "de": "Die neue Dame setzt matt",
+        "ru": "Новый ферзь ставит мат",
+        "it": "La donna nuova dà matto",
+        "tr": "Yeni vezir mat eder",
+        "pl": "Nowy hetman matuje",
+        "id": "Menteri baru memberi skakmat"
+      },
+      "intro": {
+        "en": "Your pawn becomes a queen with check. Don't stop there: with your new queen and your other pieces, keep giving check until mate.",
+        "fr": "Ton pion fait dame avec échec. Ne t'arrête pas là : avec ta nouvelle dame et tes autres pièces, continue les échecs jusqu'au mat.",
+        "es": "Tu peón corona con jaque. No te detengas ahí: con tu nueva dama y tus otras piezas, sigue dando jaques hasta el mate.",
+        "pt": "Seu peão vira dama com xeque. Não pare por aí: com sua nova dama e suas outras peças, continue dando xeques até o mate.",
+        "de": "Dein Bauer wird mit Schach zur Dame. Hör da nicht auf: Mit deiner neuen Dame und deinen anderen Figuren gibst du weiter Schach bis zum Matt.",
+        "ru": "Твоя пешка превращается в ферзя с шахом. Не останавливайся: новым ферзём и другими фигурами продолжай давать шахи до мата.",
+        "it": "Il tuo pedone diventa donna con scacco. Non fermarti lì: con la tua nuova donna e gli altri pezzi, continua a dare scacco fino al matto.",
+        "tr": "Piyonun şah çekerek vezire çıkıyor. Orada durma: yeni vezirin ve diğer taşlarınla mata kadar şah çekmeye devam et.",
+        "pl": "Twój pion zostaje hetmanem z szachem. Nie zatrzymuj się: nowym hetmanem i innymi bierkami dawaj szachy aż do mata.",
+        "id": "Pionmu menjadi menteri dengan skak. Jangan berhenti di situ: dengan menteri barumu dan bidak lainnya, terus beri skak sampai skakmat."
+      },
+      "exos": [
+        {
+          "fen": "7k/2P4p/1b6/p3r3/P6P/7R/6P1/5R1K w - - 0 1",
+          "sol": [
+            "c7c8q"
+          ],
+          "consigne": {
+            "en": "Promote with check, then look for mate on the back rank. A rook gives itself up on the way.",
+            "fr": "Fais dame avec échec, puis cherche le mat sur la dernière rangée. Une tour se donne en chemin.",
+            "es": "Corona con jaque y luego busca el mate en la última fila. Una torre se entrega por el camino.",
+            "pt": "Promova com xeque e depois procure o mate na última fileira. Uma torre se entrega no caminho.",
+            "de": "Wandle mit Schach um, dann such das Matt auf der Grundreihe. Unterwegs opfert sich ein Turm.",
+            "ru": "Превращай с шахом, потом ищи мат по последней горизонтали. По пути жертвуется ладья.",
+            "it": "Promuovi con scacco, poi cerca il matto sull'ultima traversa. Una torre si sacrifica lungo la strada.",
+            "tr": "Şah çekerek terfi et, sonra son sırada matı ara. Yolda bir kale kendini verir.",
+            "pl": "Promuj z szachem, potem szukaj mata na ostatniej linii. Po drodze oddaje się wieża.",
+            "id": "Promosi dengan skak, lalu cari skakmat di baris terakhir. Sebuah benteng dikorbankan di tengah jalan."
+          },
+          "apres": {
+            "en": "Your queen takes the bishop on d8. The black rook steps in, your rook gives itself up on f8, and when the black rook takes it, your queen mates on f8.",
+            "fr": "Ta dame prend le fou d8. La tour noire se met devant, ta tour se donne en f8, et quand la tour noire la prend, ta dame fait mat en f8.",
+            "es": "Tu dama toma el alfil de d8. La torre negra se interpone, tu torre se entrega en f8, y cuando la torre negra la toma, tu dama da mate en f8.",
+            "pt": "Sua dama captura o bispo de d8. A torre preta se coloca na frente, sua torre se entrega em f8, e quando a torre preta a captura, sua dama dá mate em f8.",
+            "de": "Deine Dame schlägt den Läufer auf d8. Der schwarze Turm stellt sich dazwischen, dein Turm opfert sich auf f8, und wenn der schwarze Turm ihn schlägt, setzt deine Dame auf f8 matt.",
+            "ru": "Твой ферзь берёт слона d8. Чёрная ладья закрывается, твоя ладья жертвуется на f8, и когда чёрная ладья её берёт, твой ферзь ставит мат на f8.",
+            "it": "La tua donna prende l'alfiere in d8. La torre nera si mette davanti, la tua torre si sacrifica in f8, e quando la torre nera la prende, la tua donna dà matto in f8.",
+            "tr": "Vezirin d8'deki fili alıyor. Siyah kale araya giriyor, kalen f8'de kendini veriyor ve siyah kale onu alınca vezirin f8'de mat ediyor.",
+            "pl": "Twój hetman bije gońca na d8. Czarna wieża się zasłania, twoja wieża oddaje się na f8, a gdy czarna wieża ją zbije, twój hetman matuje na f8.",
+            "id": "Menterimu memakan gajah di d8. Benteng hitam menghadang, bentengmu berkorban di f8, dan saat benteng hitam memakannya, menterimu memberi skakmat di f8."
+          },
+          "suite": [
+            "b6d8",
+            "c8d8",
+            "e5e8",
+            "f1f8",
+            "e8f8",
+            "d8f8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "3": [
+              "d8f6"
+            ]
+          }
+        },
+        {
+          "fen": "8/5Pk1/r6p/p2p4/3N2n1/R3P3/4P1B1/5R1K w - - 0 1",
+          "sol": [
+            "f7f8q"
+          ],
+          "consigne": {
+            "en": "Promote with check, then drive the black king with your queen. Your knight gives the final blow.",
+            "fr": "Fais dame avec échec, puis pousse le roi noir avec ta dame. Ton cavalier donne le dernier coup.",
+            "es": "Corona con jaque y luego empuja al rey negro con tu dama. Tu caballo da el último golpe.",
+            "pt": "Promova com xeque e depois empurre o rei preto com sua dama. Seu cavalo dá o golpe final.",
+            "de": "Wandle mit Schach um, dann treib den schwarzen König mit deiner Dame. Dein Springer gibt den letzten Schlag.",
+            "ru": "Превращай с шахом, потом гони чёрного короля ферзём. Последний удар наносит твой конь.",
+            "it": "Promuovi con scacco, poi spingi il re nero con la tua donna. Il tuo cavallo dà il colpo finale.",
+            "tr": "Şah çekerek terfi et, sonra siyah şahı vezirinle sür. Son darbeyi atın vurur.",
+            "pl": "Promuj z szachem, potem goń czarnego króla hetmanem. Ostatni cios zadaje skoczek.",
+            "id": "Promosi dengan skak, lalu giring raja hitam dengan menterimu. Kudamu memberi pukulan terakhir."
+          },
+          "apres": {
+            "en": "Your queen chases the king from h7 to g5, and your knight mates on f3.",
+            "fr": "Ta dame chasse le roi de h7 à g5, et ton cavalier fait mat en f3.",
+            "es": "Tu dama persigue al rey de h7 a g5, y tu caballo da mate en f3.",
+            "pt": "Sua dama persegue o rei de h7 até g5, e seu cavalo dá mate em f3.",
+            "de": "Deine Dame jagt den König von h7 nach g5, und dein Springer setzt auf f3 matt.",
+            "ru": "Твой ферзь гонит короля с h7 на g5, и твой конь ставит мат на f3.",
+            "it": "La tua donna caccia il re da h7 a g5, e il tuo cavallo dà matto in f3.",
+            "tr": "Vezirin şahı h7'den g5'e kadar kovalıyor ve atın f3'te mat ediyor.",
+            "pl": "Twój hetman goni króla z h7 na g5, a skoczek matuje na f3.",
+            "id": "Menterimu mengejar raja dari h7 ke g5, dan kudamu memberi skakmat di f3."
+          },
+          "suite": [
+            "g7h7",
+            "f8e7",
+            "h7g6",
+            "e7f7",
+            "g6g5",
+            "d4f3"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The windmill",
+        "fr": "Le moulin",
+        "es": "El molino",
+        "pt": "O moinho",
+        "de": "Die Windmühle",
+        "ru": "Мельница",
+        "it": "Il mulino",
+        "tr": "Değirmen",
+        "pl": "Wiatrak",
+        "id": "Kincir angin"
+      },
+      "intro": {
+        "en": "Your rook gives check by standing in front of your bishop, on the king's diagonal. As soon as it moves away, your bishop gives check: your rook can go wherever it wants. That is the idea of the windmill.",
+        "fr": "Ta tour donne échec en se mettant devant ton fou, sur la diagonale du roi. Dès qu'elle repart, c'est ton fou qui donne échec : ta tour peut aller où elle veut. C'est l'idée du moulin.",
+        "es": "Tu torre da jaque poniéndose delante de tu alfil, en la diagonal del rey. En cuanto se va, es tu alfil el que da jaque: tu torre puede ir adonde quiera. Es la idea del molino.",
+        "pt": "Sua torre dá xeque colocando-se na frente do seu bispo, na diagonal do rei. Assim que ela sai, é o seu bispo que dá xeque: sua torre pode ir aonde quiser. É a ideia do moinho.",
+        "de": "Dein Turm gibt Schach, indem er sich vor deinen Läufer stellt, auf die Diagonale des Königs. Sobald er wegzieht, gibt dein Läufer Schach: Dein Turm kann hinziehen, wo er will. Das ist die Idee der Windmühle.",
+        "ru": "Твоя ладья даёт шах, вставая перед твоим слоном на диагонали короля. Как только она уходит, шах даёт слон: ладья может идти куда захочет. Это идея мельницы.",
+        "it": "La tua torre dà scacco mettendosi davanti al tuo alfiere, sulla diagonale del re. Appena se ne va, è il tuo alfiere a dare scacco: la tua torre può andare dove vuole. È l'idea del mulino.",
+        "tr": "Kalen, şahın çaprazında filinin önüne geçerek şah çeker. Oradan ayrıldığı anda şah çeken filin olur: kalen istediği yere gidebilir. Değirmenin fikri budur.",
+        "pl": "Twoja wieża daje szacha, stając przed twoim gońcem na przekątnej króla. Gdy tylko odejdzie, szacha daje goniec: wieża może iść, gdzie chce. Na tym polega wiatrak.",
+        "id": "Bentengmu memberi skak dengan berdiri di depan gajahmu, di diagonal raja. Begitu benteng pergi, gajahmu yang memberi skak: bentengmu bebas ke mana saja. Itulah ide kincir angin."
+      },
+      "exos": [
+        {
+          "fen": "5rk1/qpR4p/8/8/8/1P6/PB4PP/7K w - - 0 1",
+          "sol": [
+            "c7g7"
+          ],
+          "consigne": {
+            "en": "Put your rook in front of your bishop, with check. Then move it away: your bishop will give check.",
+            "fr": "Mets ta tour devant ton fou, avec échec. Puis fais-la repartir : ton fou donnera échec.",
+            "es": "Pon tu torre delante de tu alfil, con jaque. Luego hazla salir: tu alfil dará jaque.",
+            "pt": "Coloque sua torre na frente do seu bispo, com xeque. Depois faça-a sair: seu bispo dará xeque.",
+            "de": "Stell deinen Turm vor deinen Läufer, mit Schach. Dann zieh ihn weg: Dein Läufer gibt Schach.",
+            "ru": "Поставь ладью перед слоном, с шахом. Потом уведи её: шах даст слон.",
+            "it": "Metti la tua torre davanti al tuo alfiere, con scacco. Poi falla ripartire: il tuo alfiere darà scacco.",
+            "tr": "Kaleni şah çekerek filinin önüne koy. Sonra onu oradan çek: filin şah çekecek.",
+            "pl": "Postaw wieżę przed gońcem, z szachem. Potem ją odsuń: goniec da szacha.",
+            "id": "Taruh bentengmu di depan gajahmu, dengan skak. Lalu pindahkan benteng itu: gajahmu akan memberi skak."
+          },
+          "apres": {
+            "en": "The king goes to h8. Your rook moves away, your bishop gives check. The black queen steps in, your bishop takes it, then the black rook steps in, and your bishop mates on f6.",
+            "fr": "Le roi va en h8. Ta tour repart, ton fou donne échec. La dame noire se met devant, ton fou la prend, la tour noire se met devant à son tour, et ton fou fait mat en f6.",
+            "es": "El rey va a h8. Tu torre sale, tu alfil da jaque. La dama negra se interpone, tu alfil la toma, luego se interpone la torre negra, y tu alfil da mate en f6.",
+            "pt": "O rei vai para h8. Sua torre sai, seu bispo dá xeque. A dama preta se coloca na frente, seu bispo a captura, depois a torre preta se coloca na frente, e seu bispo dá mate em f6.",
+            "de": "Der König geht nach h8. Dein Turm zieht weg, dein Läufer gibt Schach. Die schwarze Dame stellt sich dazwischen, dein Läufer schlägt sie, dann stellt sich der schwarze Turm dazwischen, und dein Läufer setzt auf f6 matt.",
+            "ru": "Король идёт на h8. Ладья уходит, слон даёт шах. Чёрный ферзь закрывается, слон его берёт, потом закрывается чёрная ладья, и слон ставит мат на f6.",
+            "it": "Il re va in h8. La tua torre riparte, il tuo alfiere dà scacco. La donna nera si mette davanti, il tuo alfiere la prende, poi si mette davanti la torre nera, e il tuo alfiere dà matto in f6.",
+            "tr": "Şah h8'e gidiyor. Kalen ayrılıyor, filin şah çekiyor. Siyah vezir araya giriyor, filin onu alıyor, sonra siyah kale araya giriyor ve filin f6'da mat ediyor.",
+            "pl": "Król idzie na h8. Wieża odchodzi, goniec daje szacha. Czarny hetman się zasłania, goniec go bije, potem zasłania się czarna wieża, a goniec matuje na f6.",
+            "id": "Raja ke h8. Bentengmu pergi, gajahmu memberi skak. Menteri hitam menghadang, gajahmu memakannya, lalu benteng hitam menghadang, dan gajahmu memberi skakmat di f6."
+          },
+          "suite": [
+            "g8h8",
+            "g7g5",
+            "a7d4",
+            "b2d4",
+            "f8f6",
+            "d4f6"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "1": [
+              "g7g6",
+              "g7g4",
+              "g7g3"
+            ]
+          }
+        },
+        {
+          "fen": "q4rk1/1pR4p/8/8/3B4/8/PP4PP/6K1 w - - 0 1",
+          "sol": [
+            "c7g7"
+          ],
+          "consigne": {
+            "en": "Same idea, with your bishop on d4.",
+            "fr": "Même idée, avec ton fou en d4.",
+            "es": "La misma idea, con tu alfil en d4.",
+            "pt": "A mesma ideia, com seu bispo em d4.",
+            "de": "Dieselbe Idee, mit deinem Läufer auf d4.",
+            "ru": "Та же идея, твой слон стоит на d4.",
+            "it": "Stessa idea, con il tuo alfiere in d4.",
+            "tr": "Aynı fikir, filin d4'te.",
+            "pl": "Ten sam pomysł, z gońcem na d4.",
+            "id": "Ide yang sama, dengan gajahmu di d4."
+          },
+          "apres": {
+            "en": "The king goes to h8. Your rook moves away, your bishop gives check, the black rook steps in, and your bishop mates on f6.",
+            "fr": "Le roi va en h8. Ta tour repart, ton fou donne échec, la tour noire se met devant, et ton fou fait mat en f6.",
+            "es": "El rey va a h8. Tu torre sale, tu alfil da jaque, la torre negra se interpone, y tu alfil da mate en f6.",
+            "pt": "O rei vai para h8. Sua torre sai, seu bispo dá xeque, a torre preta se coloca na frente, e seu bispo dá mate em f6.",
+            "de": "Der König geht nach h8. Dein Turm zieht weg, dein Läufer gibt Schach, der schwarze Turm stellt sich dazwischen, und dein Läufer setzt auf f6 matt.",
+            "ru": "Король идёт на h8. Ладья уходит, слон даёт шах, чёрная ладья закрывается, и слон ставит мат на f6.",
+            "it": "Il re va in h8. La tua torre riparte, il tuo alfiere dà scacco, la torre nera si mette davanti, e il tuo alfiere dà matto in f6.",
+            "tr": "Şah h8'e gidiyor. Kalen ayrılıyor, filin şah çekiyor, siyah kale araya giriyor ve filin f6'da mat ediyor.",
+            "pl": "Król idzie na h8. Wieża odchodzi, goniec daje szacha, czarna wieża się zasłania, a goniec matuje na f6.",
+            "id": "Raja ke h8. Bentengmu pergi, gajahmu memberi skak, benteng hitam menghadang, dan gajahmu memberi skakmat di f6."
+          },
+          "suite": [
+            "g8h8",
+            "g7g4",
+            "f8f6",
+            "d4f6"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "1": [
+              "g7g6",
+              "g7g5",
+              "g7g3"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The windmill that eats",
+        "fr": "Le moulin qui mange",
+        "es": "El molino que come",
+        "pt": "O moinho que come",
+        "de": "Die Windmühle, die frisst",
+        "ru": "Мельница, которая ест",
+        "it": "Il mulino che mangia",
+        "tr": "Yiyen değirmen",
+        "pl": "Wiatrak, który zjada",
+        "id": "Kincir angin yang memakan"
+      },
+      "intro": {
+        "en": "Same windmill, but this time your rook takes a piece every time it moves away. Each time, your bishop gives check: Black has to deal with the king, and your rook eats whatever it wants.",
+        "fr": "Même moulin, mais cette fois ta tour prend une pièce chaque fois qu'elle repart. À chaque départ, ton fou donne échec : les Noirs doivent s'occuper de leur roi, et ta tour mange ce qu'elle veut.",
+        "es": "El mismo molino, pero esta vez tu torre toma una pieza cada vez que sale. En cada salida, tu alfil da jaque: las negras tienen que ocuparse de su rey, y tu torre come lo que quiere.",
+        "pt": "O mesmo moinho, mas desta vez sua torre captura uma peça cada vez que sai. A cada saída, seu bispo dá xeque: as pretas precisam cuidar do rei, e sua torre come o que quiser.",
+        "de": "Dieselbe Windmühle, aber diesmal schlägt dein Turm bei jedem Wegziehen eine Figur. Jedes Mal gibt dein Läufer Schach: Schwarz muss sich um seinen König kümmern, und dein Turm frisst, was er will.",
+        "ru": "Та же мельница, но теперь ладья берёт фигуру каждый раз, когда уходит. При каждом уходе слон даёт шах: чёрным приходится спасать короля, а ладья съедает что захочет.",
+        "it": "Stesso mulino, ma questa volta la tua torre prende un pezzo ogni volta che riparte. A ogni partenza, il tuo alfiere dà scacco: il Nero deve occuparsi del suo re, e la tua torre mangia quello che vuole.",
+        "tr": "Aynı değirmen, ama bu kez kalen her ayrılışında bir taş alıyor. Her seferinde filin şah çeker: Siyah şahıyla uğraşmak zorunda kalır ve kalen istediğini yer.",
+        "pl": "Ten sam wiatrak, ale tym razem wieża bije bierkę za każdym razem, gdy odchodzi. Przy każdym odejściu goniec daje szacha: czarne muszą ratować króla, a wieża zjada, co chce.",
+        "id": "Kincir angin yang sama, tetapi kali ini bentengmu memakan bidak setiap kali pergi. Setiap kali, gajahmu memberi skak: Hitam harus mengurus rajanya, dan bentengmu memakan apa saja yang ia mau."
+      },
+      "exos": [
+        {
+          "fen": "5rk1/pp1n1p2/8/8/8/1P4R1/PB5P/7K w - - 0 1",
+          "sol": [
+            "g3g7"
+          ],
+          "consigne": {
+            "en": "Put your rook on g7 with check, then take the pawn on f7: your bishop will give check.",
+            "fr": "Mets ta tour en g7 avec échec, puis prends le pion f7 : ton fou donnera échec.",
+            "es": "Pon tu torre en g7 con jaque y luego toma el peón de f7: tu alfil dará jaque.",
+            "pt": "Coloque sua torre em g7 com xeque e depois capture o peão de f7: seu bispo dará xeque.",
+            "de": "Stell deinen Turm mit Schach auf g7, dann schlag den Bauern auf f7: Dein Läufer gibt Schach.",
+            "ru": "Поставь ладью на g7 с шахом, потом возьми пешку f7: шах даст слон.",
+            "it": "Metti la tua torre in g7 con scacco, poi prendi il pedone in f7: il tuo alfiere darà scacco.",
+            "tr": "Kaleni şah çekerek g7'ye koy, sonra f7'deki piyonu al: filin şah çekecek.",
+            "pl": "Postaw wieżę na g7 z szachem, potem zbij piona f7: goniec da szacha.",
+            "id": "Taruh bentengmu di g7 dengan skak, lalu makan pion f7: gajahmu akan memberi skak."
+          },
+          "apres": {
+            "en": "The king goes to h8. Your rook takes on f7, and your bishop gives check. Your rook also attacks the rook on f8, and Black must first answer the check.",
+            "fr": "Le roi va en h8. Ta tour prend f7, et ton fou donne échec. Ta tour attaque aussi la tour f8, et les Noirs doivent d'abord parer l'échec.",
+            "es": "El rey va a h8. Tu torre toma en f7, y tu alfil da jaque. Tu torre también ataca la torre de f8, y las negras primero tienen que parar el jaque.",
+            "pt": "O rei vai para h8. Sua torre captura em f7, e seu bispo dá xeque. Sua torre também ataca a torre de f8, e as pretas precisam primeiro se livrar do xeque.",
+            "de": "Der König geht nach h8. Dein Turm schlägt auf f7, und dein Läufer gibt Schach. Dein Turm greift auch den Turm auf f8 an, und Schwarz muss zuerst das Schach abwehren.",
+            "ru": "Король идёт на h8. Ладья берёт на f7, и слон даёт шах. Ладья ещё и нападает на ладью f8, а чёрным сначала надо уйти от шаха.",
+            "it": "Il re va in h8. La tua torre prende in f7, e il tuo alfiere dà scacco. La tua torre attacca anche la torre in f8, e il Nero deve prima parare lo scacco.",
+            "tr": "Şah h8'e gidiyor. Kalen f7'yi alıyor ve filin şah çekiyor. Kalen f8'deki kaleye de saldırıyor, Siyah ise önce şahtan kurtulmak zorunda.",
+            "pl": "Król idzie na h8. Wieża bije na f7, a goniec daje szacha. Wieża atakuje też wieżę f8, a czarne muszą najpierw uciec przed szachem.",
+            "id": "Raja ke h8. Bentengmu memakan di f7, dan gajahmu memberi skak. Bentengmu juga menyerang benteng f8, dan Hitam harus lebih dulu menangkis skak."
+          },
+          "suite": [
+            "g8h8",
+            "g7f7"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "5rk1/3b1p2/8/p7/8/1P4R1/PB5P/7K w - - 0 1",
+          "sol": [
+            "g3g7"
+          ],
+          "consigne": {
+            "en": "The windmill turns twice: your rook takes on f7, comes back to g7, then goes after the bishop.",
+            "fr": "Le moulin tourne deux fois : ta tour prend f7, revient en g7, puis va chercher le fou.",
+            "es": "El molino gira dos veces: tu torre toma en f7, vuelve a g7 y luego va a por el alfil.",
+            "pt": "O moinho gira duas vezes: sua torre captura em f7, volta para g7 e depois vai buscar o bispo.",
+            "de": "Die Windmühle dreht sich zweimal: Dein Turm schlägt auf f7, kommt zurück nach g7 und holt sich dann den Läufer.",
+            "ru": "Мельница крутится дважды: ладья берёт на f7, возвращается на g7, потом идёт за слоном.",
+            "it": "Il mulino gira due volte: la tua torre prende in f7, torna in g7, poi va a prendere l'alfiere.",
+            "tr": "Değirmen iki kez dönüyor: kalen f7'yi alıyor, g7'ye geri geliyor, sonra filin peşine düşüyor.",
+            "pl": "Wiatrak obraca się dwa razy: wieża bije na f7, wraca na g7, a potem idzie po gońca.",
+            "id": "Kincir angin berputar dua kali: bentengmu memakan di f7, kembali ke g7, lalu memburu gajah."
+          },
+          "apres": {
+            "en": "Your rook takes on f7, comes back to g7 with check, then takes the bishop on d7, still with the check from your bishop on b2.",
+            "fr": "Ta tour prend f7, revient en g7 avec échec, puis prend le fou d7, toujours avec l'échec de ton fou b2.",
+            "es": "Tu torre toma en f7, vuelve a g7 con jaque y luego toma el alfil de d7, siempre con el jaque de tu alfil de b2.",
+            "pt": "Sua torre captura em f7, volta para g7 com xeque e depois captura o bispo de d7, sempre com o xeque do seu bispo de b2.",
+            "de": "Dein Turm schlägt auf f7, kommt mit Schach zurück nach g7 und schlägt dann den Läufer auf d7, immer mit dem Schach deines Läufers auf b2.",
+            "ru": "Ладья берёт на f7, возвращается на g7 с шахом, потом берёт слона d7, и каждый раз шах даёт твой слон b2.",
+            "it": "La tua torre prende in f7, torna in g7 con scacco, poi prende l'alfiere in d7, sempre con lo scacco del tuo alfiere in b2.",
+            "tr": "Kalen f7'yi alıyor, şah çekerek g7'ye dönüyor, sonra d7'deki fili alıyor, hep b2'deki filinin çektiği şahla.",
+            "pl": "Wieża bije na f7, wraca z szachem na g7, a potem bije gońca d7, za każdym razem z szachem twojego gońca b2.",
+            "id": "Bentengmu memakan di f7, kembali ke g7 dengan skak, lalu memakan gajah d7, selalu dengan skak dari gajahmu di b2."
+          },
+          "suite": [
+            "g8h8",
+            "g7f7",
+            "h8g8",
+            "f7g7",
+            "g8h8",
+            "g7d7"
+          ],
+          "controleSuite": true,
+          "suiteAussi": {
+            "5": [
+              "g7e7",
+              "g7f7"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A check, then the queen",
+        "fr": "Un échec, puis la dame",
+        "es": "Un jaque, y luego la dama",
+        "pt": "Um xeque, depois a dama",
+        "de": "Erst ein Schach, dann die Dame",
+        "ru": "Сначала шах, потом ферзь",
+        "it": "Uno scacco, poi la donna",
+        "tr": "Önce şah, sonra vezir",
+        "pl": "Najpierw szach, potem hetman",
+        "id": "Skak dulu, lalu menteri"
+      },
+      "intro": {
+        "en": "Your pawn is almost at the end, but a black piece is watching it. A check first: it wins the time you need, or it drives away the piece in the way.",
+        "fr": "Ton pion est presque au bout, mais une pièce noire le surveille. Un échec d'abord : il gagne le temps qu'il faut, ou il fait partir la pièce qui gêne.",
+        "es": "Tu peón está casi al final, pero una pieza negra lo vigila. Primero un jaque: gana el tiempo necesario, o aleja la pieza que molesta.",
+        "pt": "Seu peão está quase no fim, mas uma peça preta o vigia. Primeiro um xeque: ele ganha o tempo necessário, ou afasta a peça que atrapalha.",
+        "de": "Dein Bauer ist fast am Ende, aber eine schwarze Figur passt auf ihn auf. Erst ein Schach: Es gewinnt die nötige Zeit, oder es vertreibt die störende Figur.",
+        "ru": "Твоя пешка почти дошла, но за ней следит чёрная фигура. Сначала шах: он выигрывает нужное время или отгоняет мешающую фигуру.",
+        "it": "Il tuo pedone è quasi in fondo, ma un pezzo nero lo sorveglia. Prima uno scacco: guadagna il tempo che serve, o allontana il pezzo che dà fastidio.",
+        "tr": "Piyonun neredeyse sonda ama siyah bir taş onu gözlüyor. Önce bir şah: gereken zamanı kazandırır ya da yolu kapatan taşı uzaklaştırır.",
+        "pl": "Twój pion jest prawie na końcu, ale pilnuje go czarna bierka. Najpierw szach: zyskuje potrzebny czas albo odpędza bierkę, która przeszkadza.",
+        "id": "Pionmu hampir sampai di ujung, tetapi sebuah bidak hitam mengawasinya. Skak dulu: skak itu memberi waktu yang dibutuhkan, atau mengusir bidak yang menghalangi."
+      },
+      "exos": [
+        {
+          "fen": "3r4/7p/P2k2p1/5p2/8/8/5PPP/R5K1 w - - 0 1",
+          "sol": [
+            "a1d1"
+          ],
+          "consigne": {
+            "en": "The rook on d8 can come back to stop your pawn on a6. Give check with your rook, to trade it.",
+            "fr": "La tour d8 peut revenir arrêter ton pion a6. Donne échec avec ta tour, pour l'échanger.",
+            "es": "La torre de d8 puede volver para parar tu peón de a6. Da jaque con tu torre para cambiarla.",
+            "pt": "A torre de d8 pode voltar para parar seu peão de a6. Dê xeque com sua torre para trocá-la.",
+            "de": "Der Turm auf d8 kann zurückkommen und deinen Bauern auf a6 aufhalten. Gib mit deinem Turm Schach, um ihn zu tauschen.",
+            "ru": "Ладья d8 может вернуться и остановить твою пешку a6. Дай шах своей ладьёй, чтобы её разменять.",
+            "it": "La torre in d8 può tornare a fermare il tuo pedone in a6. Dai scacco con la tua torre, per cambiarla.",
+            "tr": "Kale d8'den geri dönüp a6'daki piyonunu durdurabilir. Onu değişmek için kalenle şah çek.",
+            "pl": "Wieża d8 może wrócić i zatrzymać twojego piona a6. Daj szacha wieżą, żeby ją wymienić.",
+            "id": "Benteng d8 bisa kembali untuk menghentikan pion a6. Beri skak dengan bentengmu untuk menukarnya."
+          },
+          "faux": {
+            "a6a7": {
+              "en": "The rook on d8 comes back to a8, and your pawn is stopped. First trade the rooks.",
+              "fr": "La tour d8 revient en a8, et ton pion est arrêté. Échange d'abord les tours.",
+              "es": "La torre de d8 vuelve a a8, y tu peón queda parado. Primero cambia las torres.",
+              "pt": "A torre de d8 volta para a8, e seu peão fica parado. Primeiro troque as torres.",
+              "de": "Der Turm auf d8 kommt zurück nach a8, und dein Bauer ist aufgehalten. Tausche zuerst die Türme.",
+              "ru": "Ладья d8 возвращается на a8, и твоя пешка остановлена. Сначала разменяй ладьи.",
+              "it": "La torre in d8 torna in a8, e il tuo pedone è fermato. Prima cambia le torri.",
+              "tr": "Kale d8'den a8'e dönüyor ve piyonun duruyor. Önce kaleleri değiş.",
+              "pl": "Wieża d8 wraca na a8 i twój pion jest zatrzymany. Najpierw wymień wieże.",
+              "id": "Benteng d8 kembali ke a8, dan pionmu terhenti. Tukar dulu bentengnya."
+            }
+          },
+          "apres": {
+            "en": "The king steps aside, and you take the rook on d8. If the king takes back on d8, it is too far away to stop your pawn on a6.",
+            "fr": "Le roi s'écarte, et tu prends la tour d8. Si le roi reprend en d8, il est trop loin pour arrêter ton pion a6.",
+            "es": "El rey se aparta, y tomas la torre de d8. Si el rey recaptura en d8, está demasiado lejos para parar tu peón de a6.",
+            "pt": "O rei se afasta, e você captura a torre de d8. Se o rei recapturar em d8, ele fica longe demais para parar seu peão de a6.",
+            "de": "Der König weicht aus, und du schlägst den Turm auf d8. Schlägt der König auf d8 zurück, ist er zu weit weg, um deinen Bauern auf a6 aufzuhalten.",
+            "ru": "Король отходит, и ты берёшь ладью d8. Если король заберёт на d8, он слишком далеко, чтобы остановить пешку a6.",
+            "it": "Il re si sposta, e prendi la torre in d8. Se il re riprende in d8, è troppo lontano per fermare il tuo pedone in a6.",
+            "tr": "Şah kenara çekiliyor ve d8'deki kaleyi alıyorsun. Şah d8'de geri alırsa, a6'daki piyonunu durduramayacak kadar uzakta kalır.",
+            "pl": "Król odchodzi, a ty bijesz wieżę d8. Jeśli król odbije na d8, będzie za daleko, żeby zatrzymać twojego piona a6.",
+            "id": "Raja menyingkir, dan kamu memakan benteng d8. Jika raja memakan balik di d8, ia terlalu jauh untuk menghentikan pion a6."
+          },
+          "suite": [
+            "d6c7",
+            "d1d8"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "5k2/2R5/4P1Pp/2p2K2/r3PP2/8/8/8 w - - 0 1",
+          "sol": [
+            "e6e7"
+          ],
+          "consigne": {
+            "en": "A check from your pawn on e6 first. Then both your pawns go on to become queens.",
+            "fr": "Un échec de ton pion e6 d'abord. Ensuite, tes deux pions vont à dame.",
+            "es": "Primero un jaque de tu peón de e6. Después, tus dos peones coronan.",
+            "pt": "Primeiro um xeque do seu peão de e6. Depois, seus dois peões viram dama.",
+            "de": "Zuerst ein Schach mit deinem Bauern auf e6. Danach werden deine beiden Bauern zu Damen.",
+            "ru": "Сначала шах пешкой e6. Потом обе твои пешки идут в ферзи.",
+            "it": "Prima uno scacco del tuo pedone in e6. Poi i tuoi due pedoni vanno a donna.",
+            "tr": "Önce e6'daki piyonunla bir şah. Sonra iki piyonun da vezire çıkar.",
+            "pl": "Najpierw szach pionem e6. Potem oba twoje piony idą na hetmana.",
+            "id": "Skak dulu dengan pion e6. Setelah itu, kedua pionmu menjadi menteri."
+          },
+          "apres": {
+            "en": "Your pawn checks on e7, the other one moves up to g7. A new queen gives itself up on e8, the king takes it, and the other pawn mates on g8.",
+            "fr": "Ton pion donne échec en e7, l'autre avance en g7. Une dame neuve se donne en e8, le roi la prend, et l'autre fait mat en g8.",
+            "es": "Tu peón da jaque en e7, el otro avanza a g7. Una dama nueva se entrega en e8, el rey la toma, y el otro peón da mate en g8.",
+            "pt": "Seu peão dá xeque em e7, o outro avança para g7. Uma dama nova se entrega em e8, o rei a captura, e o outro peão dá mate em g8.",
+            "de": "Dein Bauer gibt auf e7 Schach, der andere rückt nach g7 vor. Eine neue Dame opfert sich auf e8, der König schlägt sie, und der andere Bauer setzt auf g8 matt.",
+            "ru": "Твоя пешка даёт шах на e7, другая идёт на g7. Новый ферзь жертвуется на e8, король его берёт, и другая пешка ставит мат на g8.",
+            "it": "Il tuo pedone dà scacco in e7, l'altro avanza in g7. Una donna nuova si sacrifica in e8, il re la prende, e l'altro pedone dà matto in g8.",
+            "tr": "Piyonun e7'de şah çekiyor, öteki g7'ye ilerliyor. Yeni bir vezir e8'de kendini veriyor, şah onu alıyor ve öteki piyon g8'de mat ediyor.",
+            "pl": "Twój pion daje szacha na e7, drugi idzie na g7. Nowy hetman oddaje się na e8, król go bije, a drugi pion matuje na g8.",
+            "id": "Pionmu memberi skak di e7, pion lainnya maju ke g7. Menteri baru dikorbankan di e8, raja memakannya, dan pion lainnya memberi skakmat di g8."
+          },
+          "suite": [
+            "f8e8",
+            "g6g7",
+            "e8f7",
+            "e7e8q",
+            "f7e8",
+            "g7g8q"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "3": [
+              "e7e8r",
+              "e7e8n",
+              "g7g8q",
+              "g7g8r"
+            ],
+            "5": [
+              "g7g8r"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rn1qkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 4,
+    "titre": {
+      "en": "The boss: the windmill",
+      "fr": "Le boss : le moulin",
+      "es": "El jefe: el molino",
+      "pt": "O chefão: o moinho",
+      "de": "Der Boss: die Windmühle",
+      "ru": "Босс: мельница",
+      "it": "Il boss: il mulino",
+      "tr": "Boss: değirmen",
+      "pl": "Boss: wiatrak",
+      "id": "Bos: kincir angin"
+    },
+    "intro": {
+      "en": "The computer plays at level 4, but it is missing a bishop. When a pawn reaches the end, choose your new piece carefully. No clock, and you can take back a move.",
+      "fr": "L'ordinateur joue au niveau 4, mais il lui manque un fou. Quand un pion arrive au bout, choisis bien ta nouvelle pièce. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 4, pero le falta un alfil. Cuando un peón llegue al final, elige bien tu nueva pieza. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 4, mas falta um bispo para ele. Quando um peão chegar ao fim, escolha bem sua nova peça. Sem relógio, e você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 4, aber ihm fehlt ein Läufer. Wenn ein Bauer ans Ende kommt, wähl deine neue Figur gut. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 4, но у него не хватает слона. Когда пешка дойдёт до конца, хорошо выбери новую фигуру. Без часов, и ход можно взять назад.",
+      "it": "Il computer gioca al livello 4, ma gli manca un alfiere. Quando un pedone arriva in fondo, scegli bene il tuo nuovo pezzo. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "Bilgisayar 4. seviyede oynuyor ama bir fili eksik. Bir piyon sona ulaşınca yeni taşını iyi seç. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 4, ale brakuje mu gońca. Gdy pion dojdzie do końca, dobrze wybierz nową bierkę. Bez zegara, a ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 4, tetapi kurang satu gajah. Saat pion sampai di ujung, pilih bidak barumu dengan baik. Tanpa jam, dan kamu boleh membatalkan langkah."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to promote and make your pieces turn.",
+      "fr": "Boss battu. Tu sais promouvoir et faire tourner tes pièces.",
+      "es": "Jefe derrotado. Sabes coronar y hacer girar tus piezas.",
+      "pt": "Chefão derrotado. Você sabe promover e fazer suas peças girarem.",
+      "de": "Boss besiegt. Du kannst umwandeln und deine Figuren kreisen lassen.",
+      "ru": "Босс побеждён. Ты умеешь превращать пешки и крутить мельницу.",
+      "it": "Boss battuto. Sai promuovere e far girare i tuoi pezzi.",
+      "tr": "Boss yenildi. Terfi etmeyi ve taşlarını döndürmeyi biliyorsun.",
+      "pl": "Boss pokonany. Umiesz promować i kręcić wiatrakiem.",
+      "id": "Bos dikalahkan. Kamu tahu cara promosi dan memutar bidakmu."
+    }
+  }
+}

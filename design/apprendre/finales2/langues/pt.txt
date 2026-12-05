@@ -1,0 +1,193 @@
+Finais avançados
+Os finais que você mais encontra, e os que quase nunca aparecem: torres, peões passados, dama contra peão, mates raros.
+Os finais de torres
+O final mais frequente: sua torre atrás do seu peão, o rei adversário cortado, e a defesa por trás.
+Sua torre atrás do seu peão
+Um peão passado avança melhor com uma torre atrás dele: quanto mais ele sobe, mais espaço sua torre tem para defendê-lo.
+Seu peão c6 é passado, e a torre preta o espera em c8. Coloque sua torre atrás dele.
+De c2, sua torre defende seu peão na coluna inteira: em c6, e depois em c7 se ele avançar.
+Você não ganharia mais.
+A mesma ideia do outro lado: seu peão f6 é passado. Coloque sua torre atrás dele.
+De f2, sua torre defende seu peão na coluna inteira: em f6, e depois em f7 se ele avançar.
+Cortar o rei
+O rei adversário quer se colocar na frente do seu peão. Coloque sua torre numa coluna entre ele e seu peão: ele não consegue mais passar.
+O rei preto quer voltar para a frente do seu peão c5. Corte o caminho dele com sua torre.
+Sua torre segura a coluna d: o rei preto não consegue mais passar para o lado do seu peão.
+A ideia da lição: sua torre em d1, entre o rei preto e seu peão.
+Procure uma coluna entre o rei preto e seu peão.
+O rei preto quer voltar para a frente do seu peão d5. Corte o caminho dele.
+Sua torre segura a coluna e: o rei preto não consegue mais passar para o lado do seu peão.
+A ideia da lição: sua torre em e1, entre o rei preto e seu peão.
+O rei fica perto do seu peão
+Seu peão está a um passo da promoção, e a torre adversária dá xeque. Seu rei precisa fugir, mas ficando ao lado do peão: senão, o rei adversário vem capturá-lo.
+A torre preta dá xeque. Para onde vai seu rei?
+Seu rei defende seu peão c7: o rei preto não vai conseguir capturá-lo.
+A ideia da lição: seu rei fica ao lado do seu peão.
+Mantenha seu rei ao lado do seu peão.
+A torre preta capturaria sua torre.
+Seu rei se afastaria do peão: você não ganharia mais.
+Mais um xeque. Para onde vai seu rei, desta vez?
+Seu rei defende seu peão g7: o rei preto não vai conseguir capturá-lo.
+A armadilha da sétima fileira
+Seu peão está na sétima fileira, sua torre na frente dele, a torre adversária atrás. Se o rei adversário também está na sétima fileira, afaste sua torre: se a torre adversária capturar seu peão, um xeque a ganha.
+O rei preto está em d7, na sétima fileira. Prepare a armadilha com sua torre.
+Se a torre preta capturar seu peão, sua torre dá xeque em h7, e captura a torre preta no lance seguinte.
+A ideia da lição: sua torre sai da coluna a, longe do rei preto, na oitava fileira.
+Mantenha sua torre na oitava fileira, longe do rei preto.
+A mesma armadilha, do outro lado: o rei preto está em e7.
+Se a torre preta capturar seu peão, sua torre dá xeque em a7, e captura a torre preta no lance seguinte.
+A ideia da lição: sua torre sai da coluna h, longe do rei preto, na oitava fileira.
+Os xeques por trás
+Você defende contra um rei e um peão. Quando o peão avança, ele não protege mais o seu rei: mande sua torre para bem longe, atrás, para dar xeque.
+O peão preto acabou de avançar para e3. Mande sua torre para bem longe, atrás do rei preto.
+De b8, sua torre pode dar xeque em f8, por trás: o peão e3 não protege o rei preto.
+A ideia da lição: sua torre bem longe atrás do rei preto, na coluna b.
+Suba sua torre mais longe na coluna b.
+Você perderia.
+O peão preto acabou de avançar para d3. Sua vez: a mesma defesa.
+De f8, sua torre pode dar xeque em c8, por trás: o peão d3 não protege o rei preto.
+A ideia da lição: sua torre bem longe atrás do rei preto, na coluna f.
+Suba sua torre mais longe na coluna f.
+O chefão: dois peões a mais
+O computador joga no nível 3, com um rei e uma torre. Você tem dois peões a mais. Mantenha sua torre ativa, avance com seu rei e faça uma dama. Você pode voltar um lance.
+Chefão derrotado. Finais de torres não assustam mais você.
+O peão passado
+Abrir caminho para um peão, ganhar a corrida até a dama, vencer uma torre com dois peões, e tomar a oposição a distância.
+A ruptura
+Três peões contra três peões, e o rei adversário longe: avance o do meio. Seja qual for a captura das pretas, um dos seus peões passa.
+Seus peões f5, g5 e h5 estão diante dos peões pretos, e o rei preto está longe. Abra o caminho.
+Se h7 capturar em g6, avance f6: depois da captura, seu peão h vira dama. O rei preto está longe demais para pará-lo.
+A mesma ideia na outra ala. O rei preto está longe: abra o caminho.
+Se a7 capturar em b6, avance c6: depois da captura, seu peão a vira dama. O rei preto está longe demais para pará-lo.
+Desta vez no centro. Qual peão você avança?
+Se c7 capturar em d6, avance e6: depois da captura, seu peão c vira dama. O rei preto está longe demais para pará-lo.
+Avançar ou correr
+Seu peão e o do adversário correm para virar dama. Conte os lances antes de jogar: é melhor avançar seu peão, ou correr com seu rei?
+O rei preto está longe do seu peão h4, e seu rei está perto do peão c4. O que você faz?
+O rei preto não vai alcançar seu peão h. E se o peão c4 avançar, seu rei o para.
+Desta vez, o peão preto g4 é mais rápido que seu peão a4. Primeiro corra para pará-lo com seu rei.
+Seu rei vai parar o peão g4. Já o rei preto está longe demais para parar seu peão a4.
+A ideia da lição: seu rei parte logo em direção ao peão g4.
+Primeiro pare o peão preto com seu rei.
+Fazer dama com xeque
+Numa corrida, os dois lados vão fazer dama. Se sua dama chega com xeque, o adversário perde um lance: muitas vezes, não dá mais tempo de fazer a dele.
+Os dois peões vão virar dama. Faça a sua primeiro, com xeque.
+Xeque: o rei preto precisa se mexer, e sua dama tem tempo de parar o peão b2.
+A ideia da lição: uma dama em g8, com xeque.
+Procure a dama que dá xeque.
+Seu peão b7 e o peão preto g2 vão virar dama. Faça a sua com xeque.
+Xeque na diagonal: o rei preto precisa se mexer, e sua dama tem tempo de parar o peão g2.
+Dois peões contra uma torre
+Dois peões lado a lado, bem perto da promoção, podem vencer uma torre. Avance aquele que o outro defende, e que ameaça virar dama.
+Seus peões f6 e g6 estão a dois passos da promoção. Qual você avança?
+Seu peão f7 é defendido por g6, e ameaça virar dama em f8: a torre preta não consegue parar tudo.
+A torre preta daria mate em h2.
+A mesma ideia do outro lado. Qual você avança?
+Seu peão c7 é defendido por b6, e ameaça virar dama em c8: a torre preta não consegue parar tudo.
+A torre preta daria mate em a2.
+A oposição a distância
+No capítulo 8, os reis ficavam frente a frente com uma casa entre eles. De mais longe, com três casas entre eles, é igual: quem precisa jogar cede a passagem.
+Seu peão c3 está bem atrás. Coloque seu rei de frente para o rei preto, de longe.
+Seu rei em e4 fica de frente para o rei preto em e8, com três casas entre eles: o rei preto vai ter que sair do caminho, e seu rei vai passar.
+A partida seria empate.
+A mesma ideia com seu peão f3. Para onde vai seu rei?
+Seu rei em d4 fica de frente para o rei preto em d8, com três casas entre eles: o rei preto vai ter que sair do caminho, e seu rei vai passar.
+O chefão: três peões contra dois
+O computador joga no nível 3. Do seu lado, três peões contra dois: crie um peão passado, avance-o na hora certa, faça uma dama e depois dê mate. Você pode voltar um lance.
+Chefão derrotado. Seu peão passado chegou até o fim.
+A dama contra um peão
+Parar um peão com sua dama: controlar a casa dele, dar xeque, trazer seu rei, e saber quando é empate.
+Controlar a casa da promoção
+Uma dama para um peão de duas formas: ela controla a casa onde ele vira dama, ou o crava contra seu rei.
+O peão b2 vai virar dama em b1. Controle essa casa com sua dama.
+De h7, sua dama controla b1: se o peão for para lá, você o captura.
+A ideia da lição: sua dama em h7, controlando b1.
+Procure uma casa de onde sua dama controle b1.
+O peão e2 vai virar dama. Desta vez, crave-o contra seu rei.
+De a2, sua dama ataca e2, com o rei preto logo atrás: o peão não pode mais avançar.
+A ideia da lição: sua dama em a2, cravando o peão.
+Procure a casa de onde sua dama crava o peão contra o rei preto.
+O peão d2 vai virar dama, e sua dama está longe. Crave-o contra seu rei.
+De h2, sua dama ataca d2, com o rei preto logo atrás: o peão não pode mais avançar.
+A ideia da lição: sua dama em h2, cravando o peão.
+O xeque que ganha tempo
+Sua dama está longe do peão? Dê xeque: o rei adversário precisa se mexer em vez de fazer dama, e sua dama se aproxima.
+O peão e2 vai virar dama. Dê o xeque que aproxima sua dama.
+Xeque: o rei preto precisa se mexer antes de fazer dama, e sua dama terá tempo de controlar e1.
+A ideia da lição: xeque em f4, na coluna do rei preto.
+Procure um xeque que aproxime sua dama do peão.
+A mesma ideia com o peão d2. Dê o xeque que aproxima sua dama.
+Xeque: o rei preto precisa se mexer antes de fazer dama, e sua dama terá tempo de controlar d1.
+A ideia da lição: xeque em c4, na coluna do rei preto.
+O rei na frente do próprio peão
+Com xeques, obrigue o rei adversário a se colocar na frente do próprio peão. Enquanto ele está ali, o peão não pode avançar, e seu rei se aproxima um passo.
+Dê o xeque que obriga o rei preto a se colocar na frente do próprio peão.
+O rei preto precisa ir para d1, na frente do próprio peão, senão você captura o peão: seu rei tem tempo de dar um passo.
+A ideia da lição: xeque em c3, para empurrar o rei preto para d1.
+Procure o xeque que empurra o rei preto para a frente do próprio peão.
+A mesma ideia do outro lado. Dê o xeque certo.
+O rei preto precisa ir para e1, na frente do próprio peão, senão você captura o peão: seu rei tem tempo de dar um passo.
+A ideia da lição: xeque em f3, para empurrar o rei preto para e1.
+O peão do bispo
+Contra um peão do bispo, o rei adversário se esconde no canto: se você capturar o peão, é afogamento. Mas se seu rei estiver bem perto, há coisa melhor: um mate.
+Capturar o peão c2 seria afogamento. Aproxime seu rei: o mate está chegando.
+Seu rei está bem perto: seja qual for o lance das pretas, você dá mate em dois lances no máximo.
+A ideia da lição: seu rei em c3, bem perto do canto.
+Aproxime seu rei do canto, sem capturar o peão.
+É afogamento: o rei preto não pode mais se mexer, e a partida é empate.
+A mesma coisa com o peão f2. Não dê afogamento: encontre o mate.
+A ideia da lição: seu rei em f3, bem perto do canto.
+O peão da torre
+Com um peão da torre, o rei que defende se esconde no canto, e o afogamento muitas vezes o salva. Quando você ataca, procure o mate sem dar afogamento. Quando você defende, fique no canto.
+Seu rei está bem perto. Dê mate, sem dar afogamento.
+Mate: o rei preto está preso no canto pelo próprio peão.
+Desta vez, é você quem tem o peão da torre, e a dama preta dá xeque. Para onde vai seu rei?
+Seu rei fica ao lado do seu peão, perto do canto: a dama preta não consegue ganhar, a partida é empate.
+Seu rei sairia do canto: a dama preta ganharia.
+O chefão: a dama contra um peão
+O computador joga no nível 3, com um peão a um passo da promoção. Pare-o com xeques, traga seu rei e depois dê mate. Depois de capturar o peão, você tem 50 lances para dar mate. Você pode voltar um lance.
+Chefão derrotado. Nenhum peão passa pela sua dama.
+Os mates raros
+Dar mate com dois bispos, com um peão, com uma promoção bem escolhida, com um cavalo no canto.
+Dois bispos lado a lado
+Dois bispos lado a lado formam um muro: o rei adversário não consegue atravessá-lo. Aproxime esse muro para deixar menos espaço para ele.
+Coloque seu bispo ao lado do outro, para formar um muro.
+Seus bispos em g4 e h4 formam um muro: o rei preto só pode ir para 9 casas.
+A ideia da lição: seu bispo em g4, ao lado do outro.
+Coloque seus dois bispos lado a lado, perto do rei preto.
+O rei preto capturaria seu bispo.
+Mais um muro para construir. Qual bispo você move?
+Seus bispos em f4 e g4 formam um muro: o rei preto só pode ir para 10 casas.
+A ideia da lição: seu bispo em f4, ao lado do outro.
+Os bispos estão longe um do outro. Forme o muro que prende o rei preto.
+Seus bispos em a3 e b3 formam um muro: o rei preto só pode ir para 12 casas.
+A ideia da lição: seu bispo em b3, ao lado do outro.
+O mate dos dois bispos
+Para dar mate com dois bispos, empurre o rei adversário para um canto. Seu rei controla as casas em volta, um bispo dá xeque, o outro controla a última casa.
+Dê mate em um lance.
+Mate. Seu bispo e5 dá xeque, seu bispo b3 controla g8, e seu rei controla g7 e h7.
+Dê mate em dois lances. Comece com um xeque que empurre o rei preto para o canto.
+Mate. Seu bispo e6 controla g8, e seu rei controla g7 e h7.
+O rei preto está no canto. Dê mate.
+O peão que dá mate
+Um peão também pode dar mate, quando o rei adversário está bloqueado pelos próprios peões e pelo seu rei.
+Mate. Seu peão g7 dá xeque, seu rei o defende e controla g8, e o peão h7 bloqueia o próprio rei.
+A mesma ideia no outro canto. Dê mate em um lance.
+Mate. Seu peão b7 dá xeque, seu rei o defende e controla b8, e o peão a7 bloqueia o próprio rei.
+A promoção certa
+Um peão que chega ao fim nem sempre vira dama. Às vezes, uma dama dá afogamento, enquanto uma torre ou um cavalo dá mate.
+Dê mate em dois lances. Seu peão f7 chega ao fim: qual peça você escolhe?
+Mate. Com uma dama em f8, era afogamento: o rei preto não tinha mais nenhum lance.
+O rei preto só tinha uma casa. Dê mate.
+Dê mate em um lance. Seu peão g7 chega ao fim: qual peça você escolhe?
+Mate. Seu cavalo g8 dá xeque, seu rei controla g5, g6 e g7, e os peões h5 e h7 bloqueiam o próprio rei.
+Sua dama não dá xeque: não é mate.
+O cavalo no canto
+Um rei e um cavalo nunca dão mate num rei sozinho. Mas se o rei adversário está preso pelo próprio peão, o cavalo basta.
+Mate. Seu cavalo b3 dá xeque, seu rei controla b1 e b2, e o peão a2 bloqueia o próprio rei.
+Dê mate em dois lances. Primeiro prenda o rei preto no canto: o peão dele vai ter que avançar.
+Mate. Seu cavalo b3 dá xeque, e o peão a2 bloqueia o próprio rei.
+O peão preto agora bloqueia o próprio rei. Dê mate.
+O chefão: dois bispos contra um rei
+O computador só tem o rei. Forme um muro com seus bispos, empurre o rei preto para um canto e depois dê mate. Você tem 50 lances. Você pode voltar um lance.
+Chefão derrotado. Até os mates raros você sabe dar.

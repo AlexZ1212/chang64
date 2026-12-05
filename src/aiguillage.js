@@ -118,7 +118,9 @@ const AIG_ORDRE = {
   "exercice:rate": ["coach", "duel", "bilan", "badges", "compagnon"],
   /* Exercice pose sur l'echiquier (loadPuzzle, ui.js). Le bouton « Reessayer »
      (btnRetry, ui.js) appelle le coeur seul, sans ces abonnes, comme avant. */
-  "exercice:charge": ["lecons", "coach", "duel", "badges", "lots"],
+  /* provision (provision.js, 2026-12-05) : apres le coeur, range d'avance les
+     exercices du nouveau niveau quand il vient de changer. */
+  "exercice:charge": ["lecons", "coach", "duel", "badges", "lots", "provision"],
   /* --- Etape 1C (2026-11-29) : le lot « coach » (coach.js et pourquoi.js)
      se charge a la demande (lots.js) ; ses anciennes enveloppes deviennent
      ces points. « lots » (lots.js) est l'abonne qui fait venir le lot. --- */

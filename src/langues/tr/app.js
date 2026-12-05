@@ -96,7 +96,7 @@ module.exports = {
 "Solve":"Çöz",
 "Invite":"Davet et",
 "Loading puzzles…":["Bulmacalar dolaptan çıkarılıyor…","Taşlar diziliyor…","Taşlar parlatılıyor…"],
-"Couldn't load puzzles. Check your connection and try again.":["Bulmacalar yolda takıldı. Bağlantını kontrol edip tekrar dene.","Bulmacalar otobüsü kaçırdı. Bağlantını kontrol edip tekrar dene.","Hiç bulmaca gelmedi. Bağlantını kontrol edip tekrar dene."],
+"Couldn't load puzzles. Check your connection and try again.":["Bulmacalar yolda takıldı. Bağlantını kontrol edip tekrar dene.","Bulmacalar otobüsü kaçırdı. Bağlantını kontrol edip tekrar dene.","Hiç bulmaca gelmedi. Bağlantını kontrol edip tekrar dene."],"You're offline and the puzzles saved on this device are used up. Reconnect to get more.":"Çevrimdışısın ve bu cihazda kayıtlı bulmacalar bitti. Yenilerini almak için tekrar bağlan.",
 "Quiet move":"Sessiz hamle",
 "Mate in three":"Üç hamlede mat",
 "Free chess for beginners, easy puzzles | chang64":"Yeni başlayanlar için ücretsiz satranç, kolay bulmacalar | chang64",

@@ -40,9 +40,17 @@ function fetchJSON(url, done, fail) {
     } catch (e) { fail(); }
   } else fail();
 }
+/* Le message part dans le statut de l'onglet affiche (2026-12-05) : il
+   allait toujours dans #status, celui de Jouer, invisible depuis Resoudre,
+   ou le panneau restait sur « Chargement… » sans rien dire. Hors ligne, il
+   dit pourquoi : les exercices gardes sur l'appareil sont epuises (voir
+   provision.js), et non un probleme de connexion a verifier. */
 function puzzleDataError() {
-  const s = $("status");
-  if (s) { s.className = "status lose"; s.textContent = t("Couldn't load puzzles. Check your connection and try again."); }
+  const ex = typeof ecranExercice === "function" && ecranExercice();
+  const s = $(ex ? "exStatus" : "status");
+  const horsLigne = typeof navigator === "object" && navigator.onLine === false;
+  if (ex && $("exQuest") && $("exQuest").textContent === t("Loading…")) $("exQuest").textContent = "";
+  if (s) { s.className = "status lose"; s.textContent = horsLigne ? t("You're offline and the puzzles saved on this device are used up. Reconnect to get more.") : t("Couldn't load puzzles. Check your connection and try again."); }
 }
 /* onReady est rappelee des l'arrivee des donnees (comme done() dans
    loadOpeningBook) : chaque appelant se re-declenche lui-meme une fois

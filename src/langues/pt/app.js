@@ -96,7 +96,7 @@ module.exports = {
 "Solve":"Resolver",
 "Invite":"Convidar",
 "Loading puzzles…":["Tirando os exercícios do armário…","Arrumando as peças…","Dando brilho nas peças…"],
-"Couldn't load puzzles. Check your connection and try again.":["Os exercícios ficaram presos no caminho. Verifique sua conexão e tente de novo.","Os exercícios perderam o ônibus. Verifique sua conexão e tente de novo.","Nenhum exercício chegou. Verifique sua conexão e tente de novo."],
+"Couldn't load puzzles. Check your connection and try again.":["Os exercícios ficaram presos no caminho. Verifique sua conexão e tente de novo.","Os exercícios perderam o ônibus. Verifique sua conexão e tente de novo.","Nenhum exercício chegou. Verifique sua conexão e tente de novo."],"You're offline and the puzzles saved on this device are used up. Reconnect to get more.":"Você está sem conexão e os exercícios guardados neste aparelho acabaram. Conecte-se de novo para ter mais.",
 "Quiet move":"Lance silencioso",
 "Mate in three":"Mate em três lances",
 "Free chess for beginners, easy puzzles | chang64":"Xadrez grátis para iniciantes, exercícios fáceis | chang64",

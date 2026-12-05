@@ -3,21 +3,53 @@
   "theme": "Quiet move",
   "titre": {
     "en": "Good and bad pieces",
-    "fr": "Bonnes et mauvaises pièces"
+    "fr": "Bonnes et mauvaises pièces",
+    "es": "Piezas buenas y malas",
+    "pt": "Peças boas e peças ruins",
+    "de": "Gute und schlechte Figuren",
+    "ru": "Хорошие и плохие фигуры",
+    "it": "Pezzi buoni e pezzi cattivi",
+    "tr": "İyi ve kötü taşlar",
+    "pl": "Dobre i złe figury",
+    "id": "Buah yang baik dan yang buruk"
   },
   "desc": {
     "en": "A piece is good when it has room and no pawn can chase it away. Settle yours, and shut in your opponent's.",
-    "fr": "Une pièce est bonne quand elle a de la place et qu'aucun pion ne peut la chasser. Installe les tiennes, et enferme celles de l'adversaire."
+    "fr": "Une pièce est bonne quand elle a de la place et qu'aucun pion ne peut la chasser. Installe les tiennes, et enferme celles de l'adversaire.",
+    "es": "Una pieza es buena cuando tiene espacio y ningún peón puede echarla. Instala las tuyas y encierra las del rival.",
+    "pt": "Uma peça é boa quando tem espaço e nenhum peão pode expulsá-la. Instale as suas e prenda as do adversário.",
+    "de": "Eine Figur ist gut, wenn sie Platz hat und kein Bauer sie vertreiben kann. Stell deine gut auf, und sperr die des Gegners ein.",
+    "ru": "Фигура хорошая, когда у неё есть простор и ни одна пешка не может её прогнать. Устрой свои фигуры и запри фигуры соперника.",
+    "it": "Un pezzo è buono quando ha spazio e nessun pedone può scacciarlo. Piazza bene i tuoi e chiudi quelli dell'avversario.",
+    "tr": "Bir taş, yeri varsa ve hiçbir piyon onu kovalayamıyorsa iyidir. Kendi taşlarını yerleştir, rakibinkileri hapset.",
+    "pl": "Figura jest dobra, gdy ma miejsce i żaden pion nie może jej przegonić. Ustaw swoje figury, a figury przeciwnika zamknij.",
+    "id": "Buah itu baik kalau punya ruang dan tidak ada pion yang bisa mengusirnya. Tempatkan buahmu dengan baik, dan kurung buah lawan."
   },
   "etapes": [
     {
       "titre": {
         "en": "The square no pawn can chase you from",
-        "fr": "La case qu'aucun pion ne chasse"
+        "fr": "La case qu'aucun pion ne chasse",
+        "es": "La casilla de la que ningún peón te echa",
+        "pt": "A casa de onde nenhum peão expulsa",
+        "de": "Das Feld, von dem kein Bauer dich vertreibt",
+        "ru": "Поле, откуда пешки не прогонят",
+        "it": "La casa da cui nessun pedone ti scaccia",
+        "tr": "Hiçbir piyonun kovalayamadığı kare",
+        "pl": "Pole, z którego żaden pion nie przegoni",
+        "id": "Petak yang tidak bisa diusir pion"
       },
       "intro": {
         "en": "A knight is very strong on a square that no enemy pawn can attack, now or later. Find that square, and settle it there.",
-        "fr": "Un cavalier est très fort sur une case qu'aucun pion adverse ne peut attaquer, ni maintenant ni plus tard. Trouve cette case, et installe-le."
+        "fr": "Un cavalier est très fort sur une case qu'aucun pion adverse ne peut attaquer, ni maintenant ni plus tard. Trouve cette case, et installe-le.",
+        "es": "Un caballo es muy fuerte en una casilla que ningún peón rival puede atacar, ni ahora ni más tarde. Encuentra esa casilla e instálalo.",
+        "pt": "Um cavalo é muito forte numa casa que nenhum peão adversário pode atacar, nem agora nem depois. Encontre essa casa e instale-o nela.",
+        "de": "Ein Springer ist sehr stark auf einem Feld, das kein gegnerischer Bauer angreifen kann, weder jetzt noch später. Finde dieses Feld und stell ihn dorthin.",
+        "ru": "Конь очень силён на поле, на которое не может напасть ни одна пешка соперника, ни сейчас, ни потом. Найди это поле и поставь туда коня.",
+        "it": "Un cavallo è fortissimo su una casa che nessun pedone avversario può attaccare, né ora né dopo. Trova quella casa e piazzalo lì.",
+        "tr": "At, hiçbir rakip piyonun ne şimdi ne sonra saldıramayacağı bir karede çok güçlüdür. Bu kareyi bul ve atını oraya yerleştir.",
+        "pl": "Skoczek jest bardzo silny na polu, którego żaden pion przeciwnika nie może zaatakować, ani teraz, ani później. Znajdź to pole i postaw tam skoczka.",
+        "id": "Kuda sangat kuat di petak yang tidak bisa diserang pion lawan, baik sekarang maupun nanti. Temukan petak itu, dan tempatkan kudamu di sana."
       },
       "exos": [
         {
@@ -27,11 +59,27 @@
           ],
           "consigne": {
             "en": "Black has no c-pawn left, and their e-pawn is already on e5. Your knight on c3 has a central square that no black pawn will ever attack. Find it.",
-            "fr": "Les Noirs n'ont plus de pion c, et leur pion e est déjà en e5. Ton cavalier c3 a une case au centre qu'aucun pion noir ne pourra attaquer. Trouve-la."
+            "fr": "Les Noirs n'ont plus de pion c, et leur pion e est déjà en e5. Ton cavalier c3 a une case au centre qu'aucun pion noir ne pourra attaquer. Trouve-la.",
+            "es": "Las negras ya no tienen peón c, y su peón e ya está en e5. Tu caballo de c3 tiene una casilla en el centro que ningún peón negro podrá atacar. Encuéntrala.",
+            "pt": "As pretas não têm mais o peão c, e o peão e delas já está em e5. Seu cavalo de c3 tem uma casa no centro que nenhum peão preto vai poder atacar. Encontre-a.",
+            "de": "Schwarz hat keinen c-Bauern mehr, und sein e-Bauer steht schon auf e5. Dein Springer c3 hat ein Feld im Zentrum, das kein schwarzer Bauer je angreifen kann. Finde es.",
+            "ru": "У чёрных больше нет пешки c, а их пешка e уже на e5. У твоего коня c3 есть поле в центре, на которое никогда не нападёт ни одна чёрная пешка. Найди его.",
+            "it": "Il Nero non ha più il pedone c, e il suo pedone e è già in e5. Il tuo cavallo c3 ha una casa al centro che nessun pedone nero potrà mai attaccare. Trovala.",
+            "tr": "Siyahın c piyonu kalmadı ve e piyonu zaten e5'te. c3'teki atının merkezde, hiçbir siyah piyonun saldıramayacağı bir karesi var. Onu bul.",
+            "pl": "Czarne nie mają już piona c, a ich pion e stoi już na e5. Twój skoczek c3 ma pole w centrum, którego żaden czarny pion nigdy nie zaatakuje. Znajdź je.",
+            "id": "Hitam tidak punya pion c lagi, dan pion e mereka sudah di e5. Kudamu di c3 punya petak di tengah yang tidak akan pernah diserang pion hitam. Temukan petak itu."
           },
           "apres": {
             "en": "Your knight is on d5, and no black pawn will be able to chase it away. On top of that, it attacks the queen on f6.",
-            "fr": "Ton cavalier est en d5, et aucun pion noir ne pourra l'en chasser. En plus, il attaque la dame f6."
+            "fr": "Ton cavalier est en d5, et aucun pion noir ne pourra l'en chasser. En plus, il attaque la dame f6.",
+            "es": "Tu caballo está en d5, y ningún peón negro podrá echarlo. Además, ataca a la dama de f6.",
+            "pt": "Seu cavalo está em d5, e nenhum peão preto vai poder expulsá-lo. Além disso, ele ataca a dama de f6.",
+            "de": "Dein Springer steht auf d5, und kein schwarzer Bauer kann ihn vertreiben. Außerdem greift er die Dame auf f6 an.",
+            "ru": "Твой конь на d5, и ни одна чёрная пешка не сможет его прогнать. К тому же он нападает на ферзя f6.",
+            "it": "Il tuo cavallo è in d5, e nessun pedone nero potrà scacciarlo. In più, attacca la donna in f6.",
+            "tr": "Atın d5'te ve hiçbir siyah piyon onu oradan kovalayamaz. Üstelik f6'daki vezire saldırıyor.",
+            "pl": "Twój skoczek stoi na d5 i żaden czarny pion nie zdoła go przegonić. Do tego atakuje hetmana na f6.",
+            "id": "Kudamu di d5, dan tidak ada pion hitam yang bisa mengusirnya. Selain itu, kuda itu menyerang menteri di f6."
           },
           "aussi": [],
           "fautes": [
@@ -55,11 +103,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the knight on d5.",
-            "fr": "L'idée de la leçon : le cavalier en d5."
+            "fr": "L'idée de la leçon : le cavalier en d5.",
+            "es": "La idea de la lección: el caballo en d5.",
+            "pt": "A ideia da lição: o cavalo em d5.",
+            "de": "Die Idee der Lektion: der Springer auf d5.",
+            "ru": "Идея урока: конь на d5.",
+            "it": "L'idea della lezione: il cavallo in d5.",
+            "tr": "Dersin fikri: d5'te at.",
+            "pl": "Pomysł lekcji: skoczek na d5.",
+            "id": "Ide pelajaran ini: kuda di d5."
           },
           "mieux": {
             "en": "Look for the square right in front of the black pawn on d6.",
-            "fr": "Cherche la case juste devant le pion noir d6."
+            "fr": "Cherche la case juste devant le pion noir d6.",
+            "es": "Busca la casilla justo delante del peón negro de d6.",
+            "pt": "Procure a casa logo na frente do peão preto de d6.",
+            "de": "Such das Feld direkt vor dem schwarzen Bauern d6.",
+            "ru": "Найди поле прямо перед чёрной пешкой d6.",
+            "it": "Cerca la casa proprio davanti al pedone nero d6.",
+            "tr": "d6'daki siyah piyonun hemen önündeki kareyi bul.",
+            "pl": "Szukaj pola tuż przed czarnym pionem d6.",
+            "id": "Cari petak tepat di depan pion hitam di d6."
           }
         },
         {
@@ -69,11 +133,27 @@
           ],
           "consigne": {
             "en": "Black has no b-pawn left, and their d-pawn is on d5. Settle your knight from b3 on the square your pawn on d4 defends.",
-            "fr": "Les Noirs n'ont plus de pion b, et leur pion d est en d5. Installe ton cavalier b3 sur la case que ton pion d4 défend."
+            "fr": "Les Noirs n'ont plus de pion b, et leur pion d est en d5. Installe ton cavalier b3 sur la case que ton pion d4 défend.",
+            "es": "Las negras ya no tienen peón b, y su peón d está en d5. Instala tu caballo de b3 en la casilla que defiende tu peón de d4.",
+            "pt": "As pretas não têm mais o peão b, e o peão d delas está em d5. Instale seu cavalo de b3 na casa que seu peão de d4 defende.",
+            "de": "Schwarz hat keinen b-Bauern mehr, und sein d-Bauer steht auf d5. Stell deinen Springer b3 auf das Feld, das dein Bauer d4 deckt.",
+            "ru": "У чёрных больше нет пешки b, а их пешка d стоит на d5. Поставь коня b3 на поле, которое защищает твоя пешка d4.",
+            "it": "Il Nero non ha più il pedone b, e il suo pedone d è in d5. Piazza il tuo cavallo b3 sulla casa difesa dal tuo pedone d4.",
+            "tr": "Siyahın b piyonu kalmadı ve d piyonu d5'te. b3'teki atını d4'teki piyonunun koruduğu kareye yerleştir.",
+            "pl": "Czarne nie mają już piona b, a ich pion d stoi na d5. Postaw skoczka b3 na polu, którego broni twój pion d4.",
+            "id": "Hitam tidak punya pion b lagi, dan pion d mereka di d5. Tempatkan kudamu dari b3 di petak yang dijaga pionmu di d4."
           },
           "apres": {
             "en": "On c5, your knight is defended by your pawn on d4, and no black pawn can chase it away. It attacks the queen on a6.",
-            "fr": "En c5, ton cavalier est défendu par ton pion d4, et aucun pion noir ne peut le chasser. Il attaque la dame a6."
+            "fr": "En c5, ton cavalier est défendu par ton pion d4, et aucun pion noir ne peut le chasser. Il attaque la dame a6.",
+            "es": "En c5, tu caballo está defendido por tu peón de d4, y ningún peón negro puede echarlo. Ataca a la dama de a6.",
+            "pt": "Em c5, seu cavalo está defendido pelo seu peão de d4, e nenhum peão preto pode expulsá-lo. Ele ataca a dama de a6.",
+            "de": "Auf c5 wird dein Springer von deinem Bauern d4 gedeckt, und kein schwarzer Bauer kann ihn vertreiben. Er greift die Dame auf a6 an.",
+            "ru": "На c5 твоего коня защищает пешка d4, и ни одна чёрная пешка не может его прогнать. Он нападает на ферзя a6.",
+            "it": "In c5, il tuo cavallo è difeso dal tuo pedone d4, e nessun pedone nero può scacciarlo. Attacca la donna in a6.",
+            "tr": "c5'te atını d4'teki piyonun koruyor ve hiçbir siyah piyon onu kovalayamıyor. a6'daki vezire saldırıyor.",
+            "pl": "Na c5 twojego skoczka broni pion d4 i żaden czarny pion nie może go przegonić. Atakuje hetmana na a6.",
+            "id": "Di c5, kudamu dijaga pionmu di d4, dan tidak ada pion hitam yang bisa mengusirnya. Kuda itu menyerang menteri di a6."
           },
           "aussi": [],
           "fautes": [
@@ -94,11 +174,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the knight on c5.",
-            "fr": "L'idée de la leçon : le cavalier en c5."
+            "fr": "L'idée de la leçon : le cavalier en c5.",
+            "es": "La idea de la lección: el caballo en c5.",
+            "pt": "A ideia da lição: o cavalo em c5.",
+            "de": "Die Idee der Lektion: der Springer auf c5.",
+            "ru": "Идея урока: конь на c5.",
+            "it": "L'idea della lezione: il cavallo in c5.",
+            "tr": "Dersin fikri: c5'te at.",
+            "pl": "Pomysł lekcji: skoczek na c5.",
+            "id": "Ide pelajaran ini: kuda di c5."
           },
           "mieux": {
             "en": "Look for the square where your pawn on d4 defends your knight.",
-            "fr": "Cherche la case où ton pion d4 défend ton cavalier."
+            "fr": "Cherche la case où ton pion d4 défend ton cavalier.",
+            "es": "Busca la casilla donde tu peón de d4 defiende a tu caballo.",
+            "pt": "Procure a casa onde seu peão de d4 defende seu cavalo.",
+            "de": "Such das Feld, auf dem dein Bauer d4 deinen Springer deckt.",
+            "ru": "Найди поле, где твоя пешка d4 защищает коня.",
+            "it": "Cerca la casa dove il tuo pedone d4 difende il tuo cavallo.",
+            "tr": "d4'teki piyonunun atını koruduğu kareyi bul.",
+            "pl": "Szukaj pola, na którym twój pion d4 broni skoczka.",
+            "id": "Cari petak tempat pionmu di d4 menjaga kudamu."
           }
         },
         {
@@ -108,11 +204,27 @@
           ],
           "consigne": {
             "en": "Black has no f-pawn left. Settle your knight on the square your pawn on d4 defends, and that no black pawn can attack.",
-            "fr": "Les Noirs n'ont plus de pion f. Installe ton cavalier sur la case que ton pion d4 défend, et qu'aucun pion noir ne peut attaquer."
+            "fr": "Les Noirs n'ont plus de pion f. Installe ton cavalier sur la case que ton pion d4 défend, et qu'aucun pion noir ne peut attaquer.",
+            "es": "Las negras ya no tienen peón f. Instala tu caballo en la casilla que defiende tu peón de d4 y que ningún peón negro puede atacar.",
+            "pt": "As pretas não têm mais o peão f. Instale seu cavalo na casa que seu peão de d4 defende e que nenhum peão preto pode atacar.",
+            "de": "Schwarz hat keinen f-Bauern mehr. Stell deinen Springer auf das Feld, das dein Bauer d4 deckt und das kein schwarzer Bauer angreifen kann.",
+            "ru": "У чёрных больше нет пешки f. Поставь коня на поле, которое защищает твоя пешка d4 и на которое не может напасть ни одна чёрная пешка.",
+            "it": "Il Nero non ha più il pedone f. Piazza il tuo cavallo sulla casa difesa dal tuo pedone d4, che nessun pedone nero può attaccare.",
+            "tr": "Siyahın f piyonu kalmadı. Atını d4'teki piyonunun koruduğu ve hiçbir siyah piyonun saldıramayacağı kareye yerleştir.",
+            "pl": "Czarne nie mają już piona f. Postaw skoczka na polu, którego broni twój pion d4 i którego nie może zaatakować żaden czarny pion.",
+            "id": "Hitam tidak punya pion f lagi. Tempatkan kudamu di petak yang dijaga pionmu di d4, dan yang tidak bisa diserang pion hitam mana pun."
           },
           "apres": {
             "en": "On e5, your knight is defended by d4, and no black pawn will be able to chase it away. It attacks the pawn on c6.",
-            "fr": "En e5, ton cavalier est défendu par d4, et aucun pion noir ne pourra l'en chasser. Il attaque le pion c6."
+            "fr": "En e5, ton cavalier est défendu par d4, et aucun pion noir ne pourra l'en chasser. Il attaque le pion c6.",
+            "es": "En e5, tu caballo está defendido por d4, y ningún peón negro podrá echarlo. Ataca el peón de c6.",
+            "pt": "Em e5, seu cavalo está defendido por d4, e nenhum peão preto vai poder expulsá-lo. Ele ataca o peão de c6.",
+            "de": "Auf e5 wird dein Springer von d4 gedeckt, und kein schwarzer Bauer kann ihn vertreiben. Er greift den Bauern c6 an.",
+            "ru": "На e5 твоего коня защищает d4, и ни одна чёрная пешка не сможет его прогнать. Он нападает на пешку c6.",
+            "it": "In e5, il tuo cavallo è difeso da d4, e nessun pedone nero potrà scacciarlo. Attacca il pedone c6.",
+            "tr": "e5'te atını d4 koruyor ve hiçbir siyah piyon onu oradan kovalayamaz. c6'daki piyona saldırıyor.",
+            "pl": "Na e5 twojego skoczka broni d4 i żaden czarny pion nie zdoła go przegonić. Atakuje piona c6.",
+            "id": "Di e5, kudamu dijaga oleh d4, dan tidak ada pion hitam yang bisa mengusirnya. Kuda itu menyerang pion di c6."
           },
           "aussi": [],
           "fautes": [
@@ -121,11 +233,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the knight on e5.",
-            "fr": "L'idée de la leçon : le cavalier en e5."
+            "fr": "L'idée de la leçon : le cavalier en e5.",
+            "es": "La idea de la lección: el caballo en e5.",
+            "pt": "A ideia da lição: o cavalo em e5.",
+            "de": "Die Idee der Lektion: der Springer auf e5.",
+            "ru": "Идея урока: конь на e5.",
+            "it": "L'idea della lezione: il cavallo in e5.",
+            "tr": "Dersin fikri: e5'te at.",
+            "pl": "Pomysł lekcji: skoczek na e5.",
+            "id": "Ide pelajaran ini: kuda di e5."
           },
           "mieux": {
             "en": "Look for the square in front of the black pawn on e6 that your pawn on d4 defends.",
-            "fr": "Cherche la case devant le pion noir e6 que ton pion d4 défend."
+            "fr": "Cherche la case devant le pion noir e6 que ton pion d4 défend.",
+            "es": "Busca la casilla delante del peón negro de e6 que defiende tu peón de d4.",
+            "pt": "Procure a casa na frente do peão preto de e6 que seu peão de d4 defende.",
+            "de": "Such das Feld vor dem schwarzen Bauern e6, das dein Bauer d4 deckt.",
+            "ru": "Найди поле перед чёрной пешкой e6, которое защищает твоя пешка d4.",
+            "it": "Cerca la casa davanti al pedone nero e6 difesa dal tuo pedone d4.",
+            "tr": "e6'daki siyah piyonun önünde, d4'teki piyonunun koruduğu kareyi bul.",
+            "pl": "Szukaj pola przed czarnym pionem e6, którego broni twój pion d4.",
+            "id": "Cari petak di depan pion hitam di e6 yang dijaga pionmu di d4."
           }
         }
       ]
@@ -133,11 +261,27 @@
     {
       "titre": {
         "en": "A bishop blocked by its own pawns",
-        "fr": "Le fou gêné par ses pions"
+        "fr": "Le fou gêné par ses pions",
+        "es": "El alfil estorbado por sus peones",
+        "pt": "O bispo atrapalhado pelos peões",
+        "de": "Der Läufer, den seine Bauern behindern",
+        "ru": "Слон, которому мешают пешки",
+        "it": "L'alfiere ostacolato dai suoi pedoni",
+        "tr": "Piyonlarının engellediği fil",
+        "pl": "Goniec, któremu przeszkadzają piony",
+        "id": "Gajah yang terhalang pionnya"
       },
       "intro": {
         "en": "A bishop whose pawns stand on squares of its own color has little room: it's a bad bishop. Put your pawns on the other color, to open lines for it.",
-        "fr": "Un fou dont les pions sont sur des cases de sa couleur a peu de place : c'est un mauvais fou. Mets tes pions sur l'autre couleur, pour lui ouvrir des lignes."
+        "fr": "Un fou dont les pions sont sur des cases de sa couleur a peu de place : c'est un mauvais fou. Mets tes pions sur l'autre couleur, pour lui ouvrir des lignes.",
+        "es": "Un alfil cuyos peones están en casillas de su color tiene poco espacio: es un alfil malo. Pon tus peones en el otro color para abrirle líneas.",
+        "pt": "Um bispo cujos peões estão em casas da cor dele tem pouco espaço: é um bispo ruim. Coloque seus peões na outra cor, para abrir linhas para ele.",
+        "de": "Ein Läufer, dessen Bauern auf Feldern seiner Farbe stehen, hat wenig Platz: Das ist ein schlechter Läufer. Stell deine Bauern auf die andere Farbe, damit er Linien bekommt.",
+        "ru": "Слон, чьи пешки стоят на полях его цвета, зажат: это плохой слон. Ставь пешки на поля другого цвета, чтобы открыть ему линии.",
+        "it": "Un alfiere i cui pedoni stanno su case del suo colore ha poco spazio: è un alfiere cattivo. Metti i tuoi pedoni sull'altro colore, per aprirgli delle linee.",
+        "tr": "Piyonları kendi renginde karelerde duran bir filin yeri azdır: bu kötü fildir. Ona yol açmak için piyonlarını öteki renge koy.",
+        "pl": "Goniec, którego piony stoją na polach jego koloru, ma mało miejsca: to zły goniec. Stawiaj piony na drugim kolorze, żeby otworzyć mu linie.",
+        "id": "Gajah yang pionnya berdiri di petak berwarna sama dengannya hanya punya sedikit ruang: itu gajah buruk. Taruh pionmu di warna lain, supaya jalurnya terbuka."
       },
       "exos": [
         {
@@ -147,11 +291,27 @@
           ],
           "consigne": {
             "en": "Your bishop on e2 moves on the light squares, like your pawns on c4, d5 and e4: they block its way. Push one of those pawns onto a dark square.",
-            "fr": "Ton fou e2 va sur les cases blanches, comme tes pions c4, d5 et e4 : ils lui bouchent la route. Pousse un de ces pions sur une case noire."
+            "fr": "Ton fou e2 va sur les cases blanches, comme tes pions c4, d5 et e4 : ils lui bouchent la route. Pousse un de ces pions sur une case noire.",
+            "es": "Tu alfil de e2 va por las casillas claras, como tus peones de c4, d5 y e4: le cierran el paso. Empuja uno de esos peones a una casilla oscura.",
+            "pt": "Seu bispo de e2 anda nas casas claras, como seus peões de c4, d5 e e4: eles fecham o caminho dele. Empurre um desses peões para uma casa escura.",
+            "de": "Dein Läufer e2 zieht auf den hellen Feldern, wie deine Bauern c4, d5 und e4: Sie versperren ihm den Weg. Schieb einen dieser Bauern auf ein dunkles Feld.",
+            "ru": "Твой слон e2 ходит по белым полям, как и пешки c4, d5 и e4: они загораживают ему путь. Двинь одну из этих пешек на тёмное поле.",
+            "it": "Il tuo alfiere e2 va sulle case chiare, come i tuoi pedoni c4, d5 ed e4: gli chiudono la strada. Spingi uno di questi pedoni su una casa scura.",
+            "tr": "e2'deki filin açık renkli karelerde gidiyor, tıpkı c4, d5 ve e4'teki piyonların gibi: onun yolunu kapatıyorlar. Bu piyonlardan birini koyu bir kareye sür.",
+            "pl": "Twój goniec e2 chodzi po jasnych polach, tak jak twoje piony c4, d5 i e4: zamykają mu drogę. Pchnij jednego z tych pionów na ciemne pole.",
+            "id": "Gajahmu di e2 berjalan di petak terang, sama seperti pionmu di c4, d5, dan e4: pion-pion itu menutup jalannya. Majukan salah satu pion itu ke petak gelap."
           },
           "apres": {
             "en": "Your pawn on c5 attacks d6, and the c4 square is free: your bishop can get out that way.",
-            "fr": "Ton pion c5 attaque d6, et la case c4 est libre : ton fou peut sortir par là."
+            "fr": "Ton pion c5 attaque d6, et la case c4 est libre : ton fou peut sortir par là.",
+            "es": "Tu peón de c5 ataca d6, y la casilla c4 está libre: tu alfil puede salir por ahí.",
+            "pt": "Seu peão de c5 ataca d6, e a casa c4 está livre: seu bispo pode sair por ali.",
+            "de": "Dein Bauer c5 greift d6 an, und das Feld c4 ist frei: Dein Läufer kann dort hinaus.",
+            "ru": "Твоя пешка c5 нападает на d6, а поле c4 свободно: твой слон может выйти через него.",
+            "it": "Il tuo pedone c5 attacca d6, e la casa c4 è libera: il tuo alfiere può uscire da lì.",
+            "tr": "c5'teki piyonun d6'ya saldırıyor ve c4 karesi boş: filin oradan çıkabilir.",
+            "pl": "Twój pion c5 atakuje d6, a pole c4 jest wolne: twój goniec może tamtędy wyjść.",
+            "id": "Pionmu di c5 menyerang d6, dan petak c4 kosong: gajahmu bisa keluar lewat sana."
           },
           "aussi": [],
           "fautes": [
@@ -159,11 +319,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: c5, to free your bishop.",
-            "fr": "L'idée de la leçon : c5, pour libérer ton fou."
+            "fr": "L'idée de la leçon : c5, pour libérer ton fou.",
+            "es": "La idea de la lección: c5, para liberar a tu alfil.",
+            "pt": "A ideia da lição: c5, para liberar seu bispo.",
+            "de": "Die Idee der Lektion: c5, um deinen Läufer zu befreien.",
+            "ru": "Идея урока: c5, чтобы освободить слона.",
+            "it": "L'idea della lezione: c5, per liberare il tuo alfiere.",
+            "tr": "Dersin fikri: filini serbest bırakmak için c5.",
+            "pl": "Pomysł lekcji: c5, żeby uwolnić gońca.",
+            "id": "Ide pelajaran ini: c5, untuk membebaskan gajahmu."
           },
           "mieux": {
             "en": "Look for the pawn that frees a square for your bishop when it moves forward.",
-            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou."
+            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou.",
+            "es": "Busca el peón que, al avanzar, deja libre una casilla para tu alfil.",
+            "pt": "Procure o peão que, ao avançar, libera uma casa para seu bispo.",
+            "de": "Such den Bauern, der beim Vorrücken ein Feld für deinen Läufer frei macht.",
+            "ru": "Найди пешку, которая, продвинувшись, освобождает поле для твоего слона.",
+            "it": "Cerca il pedone che, avanzando, libera una casa per il tuo alfiere.",
+            "tr": "İlerleyince filine bir kare açan piyonu bul.",
+            "pl": "Szukaj piona, który, idąc do przodu, zwalnia pole dla twojego gońca.",
+            "id": "Cari pion yang, kalau maju, mengosongkan petak untuk gajahmu."
           }
         },
         {
@@ -173,11 +349,27 @@
           ],
           "consigne": {
             "en": "Your pawns on c4, d5 and e4 stand on light squares, like your bishop on e2. Push a pawn to give your bishop some room.",
-            "fr": "Tes pions c4, d5 et e4 sont sur des cases blanches, comme ton fou e2. Avance un pion pour donner de la place à ton fou."
+            "fr": "Tes pions c4, d5 et e4 sont sur des cases blanches, comme ton fou e2. Avance un pion pour donner de la place à ton fou.",
+            "es": "Tus peones de c4, d5 y e4 están en casillas claras, como tu alfil de e2. Avanza un peón para darle espacio a tu alfil.",
+            "pt": "Seus peões de c4, d5 e e4 estão em casas claras, como seu bispo de e2. Avance um peão para dar espaço ao seu bispo.",
+            "de": "Deine Bauern c4, d5 und e4 stehen auf hellen Feldern, wie dein Läufer e2. Zieh einen Bauern vor, um deinem Läufer Platz zu geben.",
+            "ru": "Твои пешки c4, d5 и e4 стоят на белых полях, как и слон e2. Двинь пешку, чтобы дать слону простор.",
+            "it": "I tuoi pedoni c4, d5 ed e4 stanno su case chiare, come il tuo alfiere e2. Avanza un pedone per dare spazio al tuo alfiere.",
+            "tr": "c4, d5 ve e4'teki piyonların, e2'deki filin gibi açık renkli karelerde. Filine yer açmak için bir piyon sür.",
+            "pl": "Twoje piony c4, d5 i e4 stoją na jasnych polach, tak jak twój goniec e2. Pchnij piona, żeby dać gońcowi miejsce.",
+            "id": "Pionmu di c4, d5, dan e4 ada di petak terang, sama seperti gajahmu di e2. Majukan satu pion untuk memberi ruang pada gajahmu."
           },
           "apres": {
             "en": "Your pawn on c5 attacks d6. Your rook on c2 supports it, and your bishop can get out through c4.",
-            "fr": "Ton pion c5 attaque d6. Ta tour c2 le soutient, et ton fou peut sortir par c4."
+            "fr": "Ton pion c5 attaque d6. Ta tour c2 le soutient, et ton fou peut sortir par c4.",
+            "es": "Tu peón de c5 ataca d6. Tu torre de c2 lo apoya, y tu alfil puede salir por c4.",
+            "pt": "Seu peão de c5 ataca d6. Sua torre de c2 o apoia, e seu bispo pode sair por c4.",
+            "de": "Dein Bauer c5 greift d6 an. Dein Turm c2 unterstützt ihn, und dein Läufer kann über c4 hinaus.",
+            "ru": "Твоя пешка c5 нападает на d6. Её поддерживает ладья c2, а слон может выйти через c4.",
+            "it": "Il tuo pedone c5 attacca d6. La tua torre c2 lo sostiene, e il tuo alfiere può uscire da c4.",
+            "tr": "c5'teki piyonun d6'ya saldırıyor. c2'deki kalen onu destekliyor ve filin c4'ten çıkabilir.",
+            "pl": "Twój pion c5 atakuje d6. Wspiera go twoja wieża c2, a twój goniec może wyjść przez c4.",
+            "id": "Pionmu di c5 menyerang d6. Bentengmu di c2 mendukungnya, dan gajahmu bisa keluar lewat c4."
           },
           "aussi": [],
           "fautes": [
@@ -186,11 +378,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: c5, to free your bishop.",
-            "fr": "L'idée de la leçon : c5, pour libérer ton fou."
+            "fr": "L'idée de la leçon : c5, pour libérer ton fou.",
+            "es": "La idea de la lección: c5, para liberar a tu alfil.",
+            "pt": "A ideia da lição: c5, para liberar seu bispo.",
+            "de": "Die Idee der Lektion: c5, um deinen Läufer zu befreien.",
+            "ru": "Идея урока: c5, чтобы освободить слона.",
+            "it": "L'idea della lezione: c5, per liberare il tuo alfiere.",
+            "tr": "Dersin fikri: filini serbest bırakmak için c5.",
+            "pl": "Pomysł lekcji: c5, żeby uwolnić gońca.",
+            "id": "Ide pelajaran ini: c5, untuk membebaskan gajahmu."
           },
           "mieux": {
             "en": "Look for the pawn that frees a square for your bishop when it moves forward.",
-            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou."
+            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou.",
+            "es": "Busca el peón que, al avanzar, deja libre una casilla para tu alfil.",
+            "pt": "Procure o peão que, ao avançar, libera uma casa para seu bispo.",
+            "de": "Such den Bauern, der beim Vorrücken ein Feld für deinen Läufer frei macht.",
+            "ru": "Найди пешку, которая, продвинувшись, освобождает поле для твоего слона.",
+            "it": "Cerca il pedone che, avanzando, libera una casa per il tuo alfiere.",
+            "tr": "İlerleyince filine bir kare açan piyonu bul.",
+            "pl": "Szukaj piona, który, idąc do przodu, zwalnia pole dla twojego gońca.",
+            "id": "Cari pion yang, kalau maju, mengosongkan petak untuk gajahmu."
           }
         }
       ]
@@ -198,11 +406,27 @@
     {
       "titre": {
         "en": "The bishop gets out of its chain",
-        "fr": "Le fou sort de sa chaîne"
+        "fr": "Le fou sort de sa chaîne",
+        "es": "El alfil sale de su cadena",
+        "pt": "O bispo sai da corrente",
+        "de": "Der Läufer verlässt seine Kette",
+        "ru": "Слон выходит из цепи",
+        "it": "L'alfiere esce dalla catena",
+        "tr": "Fil zincirinden çıkıyor",
+        "pl": "Goniec wychodzi z łańcucha",
+        "id": "Gajah keluar dari rantainya"
       },
       "intro": {
         "en": "If your bishop is stuck behind its pawns, bring it out in front of them, onto an open diagonal.",
-        "fr": "Si ton fou est coincé derrière ses pions, fais-le passer devant eux, sur une diagonale libre."
+        "fr": "Si ton fou est coincé derrière ses pions, fais-le passer devant eux, sur une diagonale libre.",
+        "es": "Si tu alfil está atascado detrás de sus peones, hazlo pasar delante de ellos, a una diagonal libre.",
+        "pt": "Se seu bispo está preso atrás dos peões, faça-o passar na frente deles, para uma diagonal livre.",
+        "de": "Wenn dein Läufer hinter seinen Bauern feststeckt, bring ihn vor sie, auf eine freie Diagonale.",
+        "ru": "Если слон заперт за своими пешками, выведи его перед ними, на свободную диагональ.",
+        "it": "Se il tuo alfiere è bloccato dietro i suoi pedoni, fallo passare davanti a loro, su una diagonale libera.",
+        "tr": "Filin piyonlarının arkasında sıkıştıysa onu piyonların önüne, açık bir çapraza çıkar.",
+        "pl": "Jeśli twój goniec utknął za swoimi pionami, wyprowadź go przed nie, na wolną przekątną.",
+        "id": "Kalau gajahmu terjepit di belakang pionnya, bawa ke depan pion-pion itu, ke diagonal yang kosong."
       },
       "exos": [
         {
@@ -212,11 +436,27 @@
           ],
           "consigne": {
             "en": "Your bishop on c1 moves on the dark squares, like your pawns on c3, d4 and e5. Bring it out in front of its pawns, to a square where it has room.",
-            "fr": "Ton fou c1 va sur les cases noires, comme tes pions c3, d4 et e5. Fais-le passer devant ses pions, sur une case où il a de la place."
+            "fr": "Ton fou c1 va sur les cases noires, comme tes pions c3, d4 et e5. Fais-le passer devant ses pions, sur une case où il a de la place.",
+            "es": "Tu alfil de c1 va por las casillas oscuras, como tus peones de c3, d4 y e5. Hazlo pasar delante de sus peones, a una casilla donde tenga espacio.",
+            "pt": "Seu bispo de c1 anda nas casas escuras, como seus peões de c3, d4 e e5. Faça-o passar na frente dos peões, para uma casa onde ele tenha espaço.",
+            "de": "Dein Läufer c1 zieht auf den dunklen Feldern, wie deine Bauern c3, d4 und e5. Bring ihn vor seine Bauern, auf ein Feld, wo er Platz hat.",
+            "ru": "Твой слон c1 ходит по тёмным полям, как и пешки c3, d4 и e5. Выведи его перед пешками, на поле, где у него есть простор.",
+            "it": "Il tuo alfiere c1 va sulle case scure, come i tuoi pedoni c3, d4 ed e5. Fallo passare davanti ai suoi pedoni, su una casa dove ha spazio.",
+            "tr": "c1'deki filin koyu renkli karelerde gidiyor, tıpkı c3, d4 ve e5'teki piyonların gibi. Onu piyonlarının önüne, yeri olan bir kareye çıkar.",
+            "pl": "Twój goniec c1 chodzi po ciemnych polach, tak jak twoje piony c3, d4 i e5. Wyprowadź go przed piony, na pole, gdzie ma miejsce.",
+            "id": "Gajahmu di c1 berjalan di petak gelap, sama seperti pionmu di c3, d4, dan e5. Bawa ke depan pionnya, ke petak yang lapang."
           },
           "apres": {
             "en": "On g5, your bishop is in front of its pawns, and it sees all the way to d8.",
-            "fr": "En g5, ton fou est devant ses pions, et il voit jusqu'en d8."
+            "fr": "En g5, ton fou est devant ses pions, et il voit jusqu'en d8.",
+            "es": "En g5, tu alfil está delante de sus peones, y ve hasta d8.",
+            "pt": "Em g5, seu bispo está na frente dos peões, e enxerga até d8.",
+            "de": "Auf g5 steht dein Läufer vor seinen Bauern, und er sieht bis d8.",
+            "ru": "На g5 твой слон стоит перед своими пешками и видит до d8.",
+            "it": "In g5, il tuo alfiere è davanti ai suoi pedoni, e vede fino a d8.",
+            "tr": "g5'te filin piyonlarının önünde ve d8'e kadar görüyor.",
+            "pl": "Na g5 twój goniec stoi przed swoimi pionami i widzi aż do d8.",
+            "id": "Di g5, gajahmu ada di depan pionnya, dan bisa melihat sampai d8."
           },
           "aussi": [],
           "fautes": [
@@ -225,11 +465,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the bishop on g5, in front of its pawns.",
-            "fr": "L'idée de la leçon : le fou en g5, devant ses pions."
+            "fr": "L'idée de la leçon : le fou en g5, devant ses pions.",
+            "es": "La idea de la lección: el alfil en g5, delante de sus peones.",
+            "pt": "A ideia da lição: o bispo em g5, na frente dos peões.",
+            "de": "Die Idee der Lektion: der Läufer auf g5, vor seinen Bauern.",
+            "ru": "Идея урока: слон на g5, перед своими пешками.",
+            "it": "L'idea della lezione: l'alfiere in g5, davanti ai suoi pedoni.",
+            "tr": "Dersin fikri: g5'te fil, piyonlarının önünde.",
+            "pl": "Pomysł lekcji: goniec na g5, przed swoimi pionami.",
+            "id": "Ide pelajaran ini: gajah di g5, di depan pionnya."
           },
           "mieux": {
             "en": "Look for the most advanced square on the c1-h6 diagonal where your bishop can't be taken.",
-            "fr": "Cherche la case de la diagonale c1-h6 la plus avancée, où ton fou ne peut pas être pris."
+            "fr": "Cherche la case de la diagonale c1-h6 la plus avancée, où ton fou ne peut pas être pris.",
+            "es": "Busca la casilla más avanzada de la diagonal c1-h6 donde tu alfil no puede ser capturado.",
+            "pt": "Procure a casa mais avançada da diagonal c1-h6 onde seu bispo não pode ser capturado.",
+            "de": "Such das vorderste Feld der Diagonale c1-h6, auf dem dein Läufer nicht geschlagen werden kann.",
+            "ru": "Найди самое дальнее поле на диагонали c1-h6, где твоего слона нельзя взять.",
+            "it": "Cerca la casa più avanzata della diagonale c1-h6 dove il tuo alfiere non può essere preso.",
+            "tr": "c1-h6 çaprazında, filinin alınamayacağı en ileri kareyi bul.",
+            "pl": "Szukaj najdalszego pola na przekątnej c1-h6, na którym nie da się zbić twojego gońca.",
+            "id": "Cari petak paling depan di diagonal c1-h6 tempat gajahmu tidak bisa dimakan."
           }
         },
         {
@@ -239,11 +495,27 @@
           ],
           "consigne": {
             "en": "Your bishop on e1 is behind your pawns on c3, d4 and e5, on dark squares just like it. Put it on the open diagonal that leads to h6.",
-            "fr": "Ton fou e1 est derrière tes pions c3, d4 et e5, sur des cases noires comme lui. Mets-le sur la diagonale libre qui mène à h6."
+            "fr": "Ton fou e1 est derrière tes pions c3, d4 et e5, sur des cases noires comme lui. Mets-le sur la diagonale libre qui mène à h6.",
+            "es": "Tu alfil de e1 está detrás de tus peones de c3, d4 y e5, en casillas oscuras como él. Ponlo en la diagonal libre que lleva a h6.",
+            "pt": "Seu bispo de e1 está atrás dos seus peões de c3, d4 e e5, em casas escuras como ele. Coloque-o na diagonal livre que leva a h6.",
+            "de": "Dein Läufer e1 steht hinter deinen Bauern c3, d4 und e5, auf dunklen Feldern wie er. Stell ihn auf die freie Diagonale, die nach h6 führt.",
+            "ru": "Твой слон e1 стоит за пешками c3, d4 и e5, на тёмных полях, как и он сам. Поставь его на свободную диагональ, которая ведёт к h6.",
+            "it": "Il tuo alfiere e1 è dietro i tuoi pedoni c3, d4 ed e5, su case scure come lui. Mettilo sulla diagonale libera che porta a h6.",
+            "tr": "e1'deki filin, c3, d4 ve e5'teki piyonlarının arkasında, kendisi gibi koyu karelerde. Onu h6'ya giden açık çapraza koy.",
+            "pl": "Twój goniec e1 stoi za twoimi pionami c3, d4 i e5, na ciemnych polach tak jak on. Postaw go na wolnej przekątnej, która prowadzi do h6.",
+            "id": "Gajahmu di e1 ada di belakang pionmu di c3, d4, dan e5, di petak gelap seperti dirinya. Taruh di diagonal kosong yang menuju h6."
           },
           "apres": {
             "en": "On d2, your bishop sees the diagonal all the way to h6.",
-            "fr": "En d2, ton fou voit la diagonale jusqu'en h6."
+            "fr": "En d2, ton fou voit la diagonale jusqu'en h6.",
+            "es": "En d2, tu alfil ve la diagonal hasta h6.",
+            "pt": "Em d2, seu bispo enxerga a diagonal até h6.",
+            "de": "Auf d2 sieht dein Läufer die Diagonale bis h6.",
+            "ru": "На d2 твой слон видит диагональ до h6.",
+            "it": "In d2, il tuo alfiere vede la diagonale fino a h6.",
+            "tr": "d2'de filin çaprazı h6'ya kadar görüyor.",
+            "pl": "Na d2 twój goniec widzi przekątną aż do h6.",
+            "id": "Di d2, gajahmu melihat diagonal sampai h6."
           },
           "aussi": [],
           "fautes": [
@@ -252,11 +524,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the bishop on the c1-h6 diagonal.",
-            "fr": "L'idée de la leçon : le fou sur la diagonale c1-h6."
+            "fr": "L'idée de la leçon : le fou sur la diagonale c1-h6.",
+            "es": "La idea de la lección: el alfil en la diagonal c1-h6.",
+            "pt": "A ideia da lição: o bispo na diagonal c1-h6.",
+            "de": "Die Idee der Lektion: der Läufer auf der Diagonale c1-h6.",
+            "ru": "Идея урока: слон на диагонали c1-h6.",
+            "it": "L'idea della lezione: l'alfiere sulla diagonale c1-h6.",
+            "tr": "Dersin fikri: c1-h6 çaprazında fil.",
+            "pl": "Pomysł lekcji: goniec na przekątnej c1-h6.",
+            "id": "Ide pelajaran ini: gajah di diagonal c1-h6."
           },
           "mieux": {
             "en": "Look for the square from which your bishop sees all the way to h6.",
-            "fr": "Cherche la case d'où ton fou voit jusqu'en h6."
+            "fr": "Cherche la case d'où ton fou voit jusqu'en h6.",
+            "es": "Busca la casilla desde la que tu alfil ve hasta h6.",
+            "pt": "Procure a casa de onde seu bispo enxerga até h6.",
+            "de": "Such das Feld, von dem aus dein Läufer bis h6 sieht.",
+            "ru": "Найди поле, откуда твой слон видит до h6.",
+            "it": "Cerca la casa da cui il tuo alfiere vede fino a h6.",
+            "tr": "Filinin h6'ya kadar gördüğü kareyi bul.",
+            "pl": "Szukaj pola, z którego twój goniec widzi aż do h6.",
+            "id": "Cari petak tempat gajahmu bisa melihat sampai h6."
           }
         }
       ]
@@ -264,11 +552,27 @@
     {
       "titre": {
         "en": "Trap an enemy piece",
-        "fr": "Enfermer une pièce adverse"
+        "fr": "Enfermer une pièce adverse",
+        "es": "Encerrar una pieza rival",
+        "pt": "Prender uma peça adversária",
+        "de": "Eine gegnerische Figur einsperren",
+        "ru": "Запереть фигуру соперника",
+        "it": "Chiudere un pezzo avversario",
+        "tr": "Rakip bir taşı hapsetmek",
+        "pl": "Zamknąć figurę przeciwnika",
+        "id": "Mengurung buah lawan"
       },
       "intro": {
         "en": "A piece with no free square left is in danger. Close its last way out, often with a pawn.",
-        "fr": "Une pièce qui n'a plus aucune case libre est en danger. Ferme sa dernière sortie, souvent avec un pion."
+        "fr": "Une pièce qui n'a plus aucune case libre est en danger. Ferme sa dernière sortie, souvent avec un pion.",
+        "es": "Una pieza sin ninguna casilla libre está en peligro. Ciérrale la última salida, a menudo con un peón.",
+        "pt": "Uma peça que não tem mais nenhuma casa livre está em perigo. Feche a última saída dela, muitas vezes com um peão.",
+        "de": "Eine Figur ohne freies Feld ist in Gefahr. Schließ ihren letzten Ausgang, oft mit einem Bauern.",
+        "ru": "Фигура, у которой не осталось ни одного свободного поля, в опасности. Закрой ей последний выход, часто пешкой.",
+        "it": "Un pezzo che non ha più nessuna casa libera è in pericolo. Chiudigli l'ultima uscita, spesso con un pedone.",
+        "tr": "Hiç boş karesi kalmayan bir taş tehlikededir. Son çıkışını, çoğu zaman bir piyonla kapat.",
+        "pl": "Figura, która nie ma już żadnego wolnego pola, jest w niebezpieczeństwie. Zamknij jej ostatnie wyjście, często pionem.",
+        "id": "Buah yang tidak punya petak kosong lagi sedang dalam bahaya. Tutup jalan keluar terakhirnya, sering dengan pion."
       },
       "exos": [
         {
@@ -278,11 +582,27 @@
           ],
           "consigne": {
             "en": "The black bishop on h2 has come right up to your king. Push a pawn to close its way out.",
-            "fr": "Le fou noir h2 est venu tout près de ton roi. Avance un pion pour lui fermer la sortie."
+            "fr": "Le fou noir h2 est venu tout près de ton roi. Avance un pion pour lui fermer la sortie.",
+            "es": "El alfil negro de h2 ha venido muy cerca de tu rey. Avanza un peón para cerrarle la salida.",
+            "pt": "O bispo preto de h2 veio bem perto do seu rei. Avance um peão para fechar a saída dele.",
+            "de": "Der schwarze Läufer h2 ist ganz nah an deinen König gekommen. Zieh einen Bauern vor, um ihm den Ausgang zu versperren.",
+            "ru": "Чёрный слон h2 подошёл совсем близко к твоему королю. Двинь пешку, чтобы закрыть ему выход.",
+            "it": "L'alfiere nero h2 è arrivato vicinissimo al tuo re. Avanza un pedone per chiudergli l'uscita.",
+            "tr": "h2'deki siyah fil şahının hemen yanına geldi. Çıkışını kapatmak için bir piyon sür.",
+            "pl": "Czarny goniec h2 podszedł tuż pod twojego króla. Pchnij piona, żeby zamknąć mu wyjście.",
+            "id": "Gajah hitam di h2 datang dekat sekali dengan rajamu. Majukan pion untuk menutup jalan keluarnya."
           },
           "apres": {
             "en": "The bishop on h2 can't get out anymore: your king guards g1, and your pawn on f2 defends g3. Your king will come and take it.",
-            "fr": "Le fou h2 ne peut plus sortir : ton roi garde g1, et ton pion f2 défend g3. Ton roi va venir le prendre."
+            "fr": "Le fou h2 ne peut plus sortir : ton roi garde g1, et ton pion f2 défend g3. Ton roi va venir le prendre.",
+            "es": "El alfil de h2 ya no puede salir: tu rey protege g1, y tu peón de f2 defiende g3. Tu rey vendrá a capturarlo.",
+            "pt": "O bispo de h2 não pode mais sair: seu rei protege g1, e seu peão de f2 defende g3. Seu rei vai vir capturá-lo.",
+            "de": "Der Läufer h2 kommt nicht mehr heraus: Dein König deckt g1, und dein Bauer f2 deckt g3. Dein König wird ihn schlagen.",
+            "ru": "Слон h2 больше не может выйти: твой король защищает g1, а пешка f2 защищает g3. Твой король придёт и возьмёт его.",
+            "it": "L'alfiere h2 non può più uscire: il tuo re protegge g1, e il tuo pedone f2 difende g3. Il tuo re verrà a prenderlo.",
+            "tr": "h2'deki fil artık çıkamaz: şahın g1'i, f2'deki piyonun g3'ü koruyor. Şahın gelip onu alacak.",
+            "pl": "Goniec h2 nie może już wyjść: twój król broni g1, a twój pion f2 broni g3. Twój król przyjdzie go zbić.",
+            "id": "Gajah di h2 tidak bisa keluar lagi: rajamu menjaga g1, dan pionmu di f2 menjaga g3. Rajamu akan datang memakannya."
           },
           "aussi": [],
           "fautes": [
@@ -295,11 +615,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: g3, to trap the bishop.",
-            "fr": "L'idée de la leçon : g3, pour enfermer le fou."
+            "fr": "L'idée de la leçon : g3, pour enfermer le fou.",
+            "es": "La idea de la lección: g3, para encerrar al alfil.",
+            "pt": "A ideia da lição: g3, para prender o bispo.",
+            "de": "Die Idee der Lektion: g3, um den Läufer einzusperren.",
+            "ru": "Идея урока: g3, чтобы запереть слона.",
+            "it": "L'idea della lezione: g3, per chiudere l'alfiere.",
+            "tr": "Dersin fikri: fili hapsetmek için g3.",
+            "pl": "Pomysł lekcji: g3, żeby zamknąć gońca.",
+            "id": "Ide pelajaran ini: g3, untuk mengurung gajah."
           },
           "mieux": {
             "en": "Look for the pawn that closes the diagonal of the bishop on h2.",
-            "fr": "Cherche le pion qui ferme la diagonale du fou h2."
+            "fr": "Cherche le pion qui ferme la diagonale du fou h2.",
+            "es": "Busca el peón que cierra la diagonal del alfil de h2.",
+            "pt": "Procure o peão que fecha a diagonal do bispo de h2.",
+            "de": "Such den Bauern, der die Diagonale des Läufers h2 schließt.",
+            "ru": "Найди пешку, которая закрывает диагональ слона h2.",
+            "it": "Cerca il pedone che chiude la diagonale dell'alfiere h2.",
+            "tr": "h2'deki filin çaprazını kapatan piyonu bul.",
+            "pl": "Szukaj piona, który zamyka przekątną gońca h2.",
+            "id": "Cari pion yang menutup diagonal gajah di h2."
           }
         },
         {
@@ -309,11 +645,27 @@
           ],
           "consigne": {
             "en": "The black bishop on h4 is almost trapped: its only free square, g3, is guarded by your pawns. Attack it with a pawn.",
-            "fr": "Le fou noir h4 est presque enfermé : sa seule case libre, g3, est gardée par tes pions. Attaque-le avec un pion."
+            "fr": "Le fou noir h4 est presque enfermé : sa seule case libre, g3, est gardée par tes pions. Attaque-le avec un pion.",
+            "es": "El alfil negro de h4 está casi encerrado: su única casilla libre, g3, está protegida por tus peones. Atácalo con un peón.",
+            "pt": "O bispo preto de h4 está quase preso: a única casa livre dele, g3, é protegida pelos seus peões. Ataque-o com um peão.",
+            "de": "Der schwarze Läufer h4 ist fast eingesperrt: Sein einziges freies Feld, g3, wird von deinen Bauern gedeckt. Greif ihn mit einem Bauern an.",
+            "ru": "Чёрный слон h4 почти заперт: его единственное свободное поле, g3, защищают твои пешки. Напади на него пешкой.",
+            "it": "L'alfiere nero h4 è quasi chiuso: la sua unica casa libera, g3, è protetta dai tuoi pedoni. Attaccalo con un pedone.",
+            "tr": "h4'teki siyah fil neredeyse hapsoldu: tek boş karesi olan g3'ü piyonların koruyor. Ona bir piyonla saldır.",
+            "pl": "Czarny goniec h4 jest prawie zamknięty: jego jedyne wolne pole, g3, jest bronione przez twoje piony. Zaatakuj go pionem.",
+            "id": "Gajah hitam di h4 hampir terkurung: satu-satunya petak kosongnya, g3, dijaga pionmu. Serang dengan pion."
           },
           "apres": {
             "en": "Your pawn on g3 attacks the bishop, which can't go anywhere. If it takes your pawn, you take back.",
-            "fr": "Ton pion g3 attaque le fou, qui ne peut aller nulle part. S'il prend ton pion, tu le reprends."
+            "fr": "Ton pion g3 attaque le fou, qui ne peut aller nulle part. S'il prend ton pion, tu le reprends.",
+            "es": "Tu peón de g3 ataca al alfil, que no puede ir a ninguna parte. Si captura tu peón, lo recapturas.",
+            "pt": "Seu peão de g3 ataca o bispo, que não pode ir a lugar nenhum. Se ele capturar seu peão, você recaptura.",
+            "de": "Dein Bauer g3 greift den Läufer an, der nirgendwohin kann. Wenn er deinen Bauern schlägt, schlägst du zurück.",
+            "ru": "Твоя пешка g3 нападает на слона, которому некуда идти. Если он возьмёт пешку, ты берёшь его.",
+            "it": "Il tuo pedone g3 attacca l'alfiere, che non può andare da nessuna parte. Se prende il tuo pedone, riprendi.",
+            "tr": "g3'teki piyonun hiçbir yere gidemeyen file saldırıyor. Fil piyonunu alırsa sen de onu alırsın.",
+            "pl": "Twój pion g3 atakuje gońca, który nie może nigdzie pójść. Jeśli zbije twojego piona, odbijasz.",
+            "id": "Pionmu di g3 menyerang gajah, yang tidak bisa pergi ke mana pun. Kalau gajah itu memakan pionmu, kamu memakannya kembali."
           },
           "aussi": [],
           "fautes": [
@@ -326,11 +678,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: g3, against the trapped bishop.",
-            "fr": "L'idée de la leçon : g3, contre le fou enfermé."
+            "fr": "L'idée de la leçon : g3, contre le fou enfermé.",
+            "es": "La idea de la lección: g3, contra el alfil encerrado.",
+            "pt": "A ideia da lição: g3, contra o bispo preso.",
+            "de": "Die Idee der Lektion: g3, gegen den eingesperrten Läufer.",
+            "ru": "Идея урока: g3, против запертого слона.",
+            "it": "L'idea della lezione: g3, contro l'alfiere chiuso.",
+            "tr": "Dersin fikri: hapsolmuş file karşı g3.",
+            "pl": "Pomysł lekcji: g3, przeciw zamkniętemu gońcowi.",
+            "id": "Ide pelajaran ini: g3, melawan gajah yang terkurung."
           },
           "mieux": {
             "en": "Look for the pawn that can attack the bishop on h4.",
-            "fr": "Cherche le pion qui peut attaquer le fou h4."
+            "fr": "Cherche le pion qui peut attaquer le fou h4.",
+            "es": "Busca el peón que puede atacar al alfil de h4.",
+            "pt": "Procure o peão que pode atacar o bispo de h4.",
+            "de": "Such den Bauern, der den Läufer h4 angreifen kann.",
+            "ru": "Найди пешку, которая может напасть на слона h4.",
+            "it": "Cerca il pedone che può attaccare l'alfiere h4.",
+            "tr": "h4'teki file saldırabilecek piyonu bul.",
+            "pl": "Szukaj piona, który może zaatakować gońca h4.",
+            "id": "Cari pion yang bisa menyerang gajah di h4."
           }
         }
       ]
@@ -338,11 +706,27 @@
     {
       "titre": {
         "en": "The king becomes a good piece",
-        "fr": "Le roi devient une bonne pièce"
+        "fr": "Le roi devient une bonne pièce",
+        "es": "El rey se vuelve una buena pieza",
+        "pt": "O rei vira uma boa peça",
+        "de": "Der König wird eine gute Figur",
+        "ru": "Король становится хорошей фигурой",
+        "it": "Il re diventa un buon pezzo",
+        "tr": "Şah iyi bir taş oluyor",
+        "pl": "Król staje się dobrą figurą",
+        "id": "Raja menjadi buah yang baik"
       },
       "intro": {
         "en": "Once the queens have left the board, your king has little to fear. Walk it toward the center: it becomes one more piece.",
-        "fr": "Quand les dames ont quitté l'échiquier, ton roi ne craint plus grand-chose. Avance-le vers le centre : il devient une pièce de plus."
+        "fr": "Quand les dames ont quitté l'échiquier, ton roi ne craint plus grand-chose. Avance-le vers le centre : il devient une pièce de plus.",
+        "es": "Cuando las damas han salido del tablero, tu rey ya no teme gran cosa. Avánzalo hacia el centro: se convierte en una pieza más.",
+        "pt": "Quando as damas saíram do tabuleiro, seu rei não tem muito a temer. Avance-o para o centro: ele vira uma peça a mais.",
+        "de": "Wenn die Damen vom Brett sind, hat dein König kaum noch etwas zu fürchten. Bring ihn ins Zentrum: Er wird eine Figur mehr.",
+        "ru": "Когда ферзи ушли с доски, твоему королю почти нечего бояться. Веди его к центру: он становится ещё одной фигурой.",
+        "it": "Quando le donne hanno lasciato la scacchiera, il tuo re non ha più molto da temere. Portalo verso il centro: diventa un pezzo in più.",
+        "tr": "Vezirler tahtadan gidince şahının korkacak pek bir şeyi kalmaz. Onu merkeze doğru götür: bir taş daha olur.",
+        "pl": "Gdy hetmany zeszły z szachownicy, twój król nie ma się już czego bać. Prowadź go do centrum: staje się jeszcze jedną figurą.",
+        "id": "Kalau menteri sudah meninggalkan papan, rajamu tidak perlu takut banyak hal. Majukan ke tengah: raja menjadi satu buah tambahan."
       },
       "exos": [
         {
@@ -352,11 +736,27 @@
           ],
           "consigne": {
             "en": "There's only one bishop left on each side. Your king no longer fears checks: bring it closer to the center.",
-            "fr": "Il ne reste qu'un fou de chaque côté. Ton roi ne craint plus les échecs : rapproche-le du centre."
+            "fr": "Il ne reste qu'un fou de chaque côté. Ton roi ne craint plus les échecs : rapproche-le du centre.",
+            "es": "Solo queda un alfil por bando. Tu rey ya no teme los jaques: acércalo al centro.",
+            "pt": "Resta só um bispo de cada lado. Seu rei não teme mais os xeques: aproxime-o do centro.",
+            "de": "Es ist nur noch ein Läufer auf jeder Seite übrig. Dein König fürchtet keine Schachs mehr: Bring ihn näher ans Zentrum.",
+            "ru": "У каждой стороны осталось по одному слону. Твой король больше не боится шахов: приблизь его к центру.",
+            "it": "Resta solo un alfiere per parte. Il tuo re non teme più gli scacchi: avvicinalo al centro.",
+            "tr": "Her iki tarafta da birer fil kaldı. Şahın artık şahlardan korkmuyor: onu merkeze yaklaştır.",
+            "pl": "Po każdej stronie został tylko jeden goniec. Twój król nie boi się już szachów: zbliż go do centrum.",
+            "id": "Tinggal satu gajah di tiap pihak. Rajamu tidak takut skak lagi: dekatkan ke tengah."
           },
           "apres": {
             "en": "Your king heads for the center. From there, it can help your pawns and your bishop.",
-            "fr": "Ton roi part vers le centre. De là, il pourra aider tes pions et ton fou."
+            "fr": "Ton roi part vers le centre. De là, il pourra aider tes pions et ton fou.",
+            "es": "Tu rey sale hacia el centro. Desde ahí podrá ayudar a tus peones y a tu alfil.",
+            "pt": "Seu rei parte para o centro. De lá, ele vai poder ajudar seus peões e seu bispo.",
+            "de": "Dein König macht sich auf ins Zentrum. Von dort kann er deinen Bauern und deinem Läufer helfen.",
+            "ru": "Твой король идёт к центру. Оттуда он сможет помогать пешкам и слону.",
+            "it": "Il tuo re parte verso il centro. Da lì potrà aiutare i tuoi pedoni e il tuo alfiere.",
+            "tr": "Şahın merkeze doğru yola çıkıyor. Oradan piyonlarına ve filine yardım edebilecek.",
+            "pl": "Twój król rusza do centrum. Stamtąd będzie mógł pomóc pionom i gońcowi.",
+            "id": "Rajamu berangkat ke tengah. Dari sana, raja bisa membantu pion dan gajahmu."
           },
           "aussi": [],
           "fautes": [
@@ -370,11 +770,27 @@
           ],
           "idee": {
             "en": "The idea of the lesson: the king toward the center.",
-            "fr": "L'idée de la leçon : le roi vers le centre."
+            "fr": "L'idée de la leçon : le roi vers le centre.",
+            "es": "La idea de la lección: el rey hacia el centro.",
+            "pt": "A ideia da lição: o rei para o centro.",
+            "de": "Die Idee der Lektion: der König ins Zentrum.",
+            "ru": "Идея урока: король к центру.",
+            "it": "L'idea della lezione: il re verso il centro.",
+            "tr": "Dersin fikri: şah merkeze doğru.",
+            "pl": "Pomysł lekcji: król do centrum.",
+            "id": "Ide pelajaran ini: raja ke tengah."
           },
           "mieux": {
             "en": "Look for the king move that brings it closer to the center.",
-            "fr": "Cherche le coup de roi qui le rapproche du centre."
+            "fr": "Cherche le coup de roi qui le rapproche du centre.",
+            "es": "Busca la jugada de rey que lo acerca al centro.",
+            "pt": "Procure o lance de rei que o aproxima do centro.",
+            "de": "Such den Königszug, der ihn näher ans Zentrum bringt.",
+            "ru": "Найди ход королём, который приближает его к центру.",
+            "it": "Cerca la mossa di re che lo avvicina al centro.",
+            "tr": "Şahını merkeze yaklaştıran şah hamlesini bul.",
+            "pl": "Szukaj ruchu królem, który zbliża go do centrum.",
+            "id": "Cari langkah raja yang mendekatkannya ke tengah."
           }
         },
         {
@@ -384,21 +800,53 @@
           ],
           "consigne": {
             "en": "There's only one knight left on each side. Before moving your knight, bring your king closer to the center.",
-            "fr": "Il ne reste qu'un cavalier de chaque côté. Avant de bouger ton cavalier, rapproche ton roi du centre."
+            "fr": "Il ne reste qu'un cavalier de chaque côté. Avant de bouger ton cavalier, rapproche ton roi du centre.",
+            "es": "Solo queda un caballo por bando. Antes de mover tu caballo, acerca tu rey al centro.",
+            "pt": "Resta só um cavalo de cada lado. Antes de mexer seu cavalo, aproxime seu rei do centro.",
+            "de": "Es ist nur noch ein Springer auf jeder Seite übrig. Bevor du deinen Springer ziehst, bring deinen König näher ans Zentrum.",
+            "ru": "У каждой стороны осталось по одному коню. Прежде чем ходить конём, приблизь короля к центру.",
+            "it": "Resta solo un cavallo per parte. Prima di muovere il tuo cavallo, avvicina il tuo re al centro.",
+            "tr": "Her iki tarafta da birer at kaldı. Atını oynamadan önce şahını merkeze yaklaştır.",
+            "pl": "Po każdej stronie został tylko jeden skoczek. Zanim ruszysz skoczkiem, zbliż króla do centrum.",
+            "id": "Tinggal satu kuda di tiap pihak. Sebelum menggerakkan kudamu, dekatkan rajamu ke tengah."
           },
           "apres": {
             "en": "Your king heads for the center, where it will be more useful than in its corner.",
-            "fr": "Ton roi part vers le centre, où il sera plus utile que dans son coin."
+            "fr": "Ton roi part vers le centre, où il sera plus utile que dans son coin.",
+            "es": "Tu rey sale hacia el centro, donde será más útil que en su rincón.",
+            "pt": "Seu rei parte para o centro, onde vai ser mais útil do que no canto.",
+            "de": "Dein König macht sich auf ins Zentrum, wo er nützlicher ist als in seiner Ecke.",
+            "ru": "Твой король идёт к центру, где он полезнее, чем в углу.",
+            "it": "Il tuo re parte verso il centro, dove sarà più utile che nel suo angolo.",
+            "tr": "Şahın merkeze doğru yola çıkıyor, orada köşesinde olduğundan daha faydalı olacak.",
+            "pl": "Twój król rusza do centrum, gdzie będzie bardziej przydatny niż w swoim rogu.",
+            "id": "Rajamu berangkat ke tengah, tempat ia lebih berguna daripada di sudutnya."
           },
           "aussi": [],
           "fautes": [],
           "idee": {
             "en": "The idea of the lesson: the king toward the center.",
-            "fr": "L'idée de la leçon : le roi vers le centre."
+            "fr": "L'idée de la leçon : le roi vers le centre.",
+            "es": "La idea de la lección: el rey hacia el centro.",
+            "pt": "A ideia da lição: o rei para o centro.",
+            "de": "Die Idee der Lektion: der König ins Zentrum.",
+            "ru": "Идея урока: король к центру.",
+            "it": "L'idea della lezione: il re verso il centro.",
+            "tr": "Dersin fikri: şah merkeze doğru.",
+            "pl": "Pomysł lekcji: król do centrum.",
+            "id": "Ide pelajaran ini: raja ke tengah."
           },
           "mieux": {
             "en": "Look for the king move that brings it closer to the center.",
-            "fr": "Cherche le coup de roi qui le rapproche du centre."
+            "fr": "Cherche le coup de roi qui le rapproche du centre.",
+            "es": "Busca la jugada de rey que lo acerca al centro.",
+            "pt": "Procure o lance de rei que o aproxima do centro.",
+            "de": "Such den Königszug, der ihn näher ans Zentrum bringt.",
+            "ru": "Найди ход королём, который приближает его к центру.",
+            "it": "Cerca la mossa di re che lo avvicina al centro.",
+            "tr": "Şahını merkeze yaklaştıran şah hamlesini bul.",
+            "pl": "Szukaj ruchu królem, który zbliża go do centrum.",
+            "id": "Cari langkah raja yang mendekatkannya ke tengah."
           }
         }
       ]
@@ -409,15 +857,39 @@
     "niveau": 2,
     "titre": {
       "en": "The boss: good pieces",
-      "fr": "Le boss : les bonnes pièces"
+      "fr": "Le boss : les bonnes pièces",
+      "es": "El jefe: las piezas buenas",
+      "pt": "O chefão: as peças boas",
+      "de": "Der Boss: die guten Figuren",
+      "ru": "Босс: хорошие фигуры",
+      "it": "Il boss: i pezzi buoni",
+      "tr": "Boss: iyi taşlar",
+      "pl": "Boss: dobre figury",
+      "id": "Bos: buah yang baik"
     },
     "intro": {
       "en": "A game already under way, against the computer at level 2. Put your pieces on squares where no pawn can chase them, chase away its pieces, and win.",
-      "fr": "Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne."
+      "fr": "Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne.",
+      "es": "Una partida ya empezada, contra el ordenador en el nivel 2. Pon tus piezas en casillas donde ningún peón las eche, echa las suyas y gana.",
+      "pt": "Uma partida já começada, contra o computador no nível 2. Coloque suas peças em casas de onde nenhum peão as expulse, expulse as dele e vença.",
+      "de": "Eine schon begonnene Partie gegen den Computer auf Stufe 2. Stell deine Figuren auf Felder, wo kein Bauer sie vertreibt, vertreib seine und gewinne.",
+      "ru": "Уже начатая партия против компьютера на уровне 2. Ставь фигуры на поля, откуда их не прогонит ни одна пешка, прогоняй его фигуры и выигрывай.",
+      "it": "Una partita già iniziata, contro il computer al livello 2. Metti i tuoi pezzi su case da cui nessun pedone li scacci, scaccia i suoi e vinci.",
+      "tr": "Zaten başlamış bir oyun, 2. seviyedeki bilgisayara karşı. Taşlarını hiçbir piyonun kovalayamayacağı karelere koy, onun taşlarını kovala ve kazan.",
+      "pl": "Partia już rozpoczęta, przeciw komputerowi na poziomie 2. Stawiaj figury na polach, z których żaden pion ich nie przegoni, przeganiaj jego figury i wygraj.",
+      "id": "Partai yang sudah berjalan, melawan komputer di tingkat 2. Taruh buahmu di petak yang tidak bisa diusir pion, usir buahnya, dan menangkan."
     },
     "gagne": {
       "en": "Boss beaten. Your pieces were better than its pieces.",
-      "fr": "Boss battu. Tes pièces valaient mieux que les siennes."
+      "fr": "Boss battu. Tes pièces valaient mieux que les siennes.",
+      "es": "Jefe derrotado. Tus piezas valían más que las suyas.",
+      "pt": "Chefão derrotado. Suas peças valiam mais que as dele.",
+      "de": "Boss besiegt. Deine Figuren waren mehr wert als seine.",
+      "ru": "Босс побеждён. Твои фигуры были лучше его фигур.",
+      "it": "Boss battuto. I tuoi pezzi valevano più dei suoi.",
+      "tr": "Boss yenildi. Taşların onunkilerden daha değerliydi.",
+      "pl": "Boss pokonany. Twoje figury były lepsze od jego figur.",
+      "id": "Bos dikalahkan. Buahmu lebih berharga daripada buahnya."
     }
   }
 }

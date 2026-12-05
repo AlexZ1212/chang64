@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+/* Mesure des quatre chapitres de Milieu de partie a 360 x 780 dans les 10 langues
+   (2026-12-05) : chaque exercice pose, « il y a mieux », une faute, « bon coup aussi »,
+   reussi, et le boss. Rien ne doit depasser ni etre coupe.
+   Usage, le site construit etant servi sur le port 8071 (node serveur_local.js 8071) :
+   node ../design/apprendre/milieu/mesure-360.js [dossier des captures] [fr,en] */
+const path = require("path"), fs = require("fs");
+const SRC = path.join(__dirname, "..", "..", "..", "src");
+const { ouvrir } = require(path.join(SRC, "tests", "outils", "chrome_sans_fenetre.js"));
+const { CODES } = require(path.join(SRC, "langues", "registre.js"));
+const DOS = process.argv[2], BASE = "http://localhost:8071";
+const plan = require(path.join(SRC, "chemin", "plan.json")).chapitres, c = {};
+for (const x of plan) if (x !== "debut") { const n = require(path.join(SRC, "chemin", x + ".json")).etapes.length; c[x] = { e: n, x: 0, f: Array.from({ length: n + 1 }, (_, k) => k) }; }
+const prog = { "chang64:prefs": { anim: false, son: false }, "chang64:debut": { e: 0, x: 0, f: [0, 1, 2, 3, 4, 5] }, "chang64:chemin": { v: 2, c, o: [], p: { x: 1 } } };
+(async () => {
+  const b = await ouvrir({ largeur: 360, hauteur: 780 }), attendre = n => b.js("new Promise(r=>setTimeout(r," + n + "))");
+  let ennuis = 0, vus = 0;
+  for (const l of (process.argv[3] ? process.argv[3].split(",") : CODES)) {
+    const url = BASE + (l === "en" ? "/" : "/" + l + "/");
+    await b.aller(url);
+    await b.js("localStorage.clear();" + Object.keys(prog).map(k => "localStorage.setItem(" + JSON.stringify(k) + "," + JSON.stringify(JSON.stringify(prog[k])) + ");").join("") + "1");
+    await b.aller(url); await attendre(900);
+    await b.js("(function(){const s=document.createElement('style');s.textContent='#bravo{display:none!important}';document.head.appendChild(s);return 1;})()");
+    const controle = async nom => {
+      vus++;
+      const r = JSON.parse(await b.js("JSON.stringify((()=>{const d=[];for(const e of document.querySelectorAll('#pane-debut *, #pane-apprendre *, #debutTitre, #debutIntro, #debutStatus')){if(!e.offsetWidth||e.closest('svg')||e.closest('#board'))continue;const x=e.getBoundingClientRect();if(e.children.length===0&&e.textContent.trim()&&(x.right>360.5||x.left<-.5||(getComputedStyle(e).overflow!=='visible'&&e.scrollWidth>e.clientWidth+1)))d.push((e.id||e.className)+':'+e.textContent.slice(0,30));}return{l:document.documentElement.scrollWidth,d};})())"));
+      if (r.l > 360 || r.d.length) { ennuis++; console.log(l + " " + nom + " : " + r.l + " px " + r.d.slice(0, 3).join(" ; ")); }
+    };
+    await b.js("document.getElementById('tab-apprendre').click();1"); await attendre(700); await controle("chemin");
+    if (DOS) await b.capture(path.join(DOS, "chemin-" + l + ".png"));
+    for (const id of ["attaque", "bonnespieces", "faiblesses", "prophylaxie"]) {
+      const chap = require(path.join(SRC, "chemin", id + ".json"));
+      await b.js("cheminOuvrirChapitre(" + plan.indexOf(id) + ",'apprendre');1"); await attendre(700);
+      const jouer = u => b.js("(function(){const ex=leconEtapes()[lecon.e].exos[lecon.x];const m=legalCache.find(x=>game.uci(x)===" + JSON.stringify(u) + ");debutEssai(m,ex);return 1;})()");
+      const poser = async (e, x) => { await b.js("lecon.e=" + e + ";lecon.x=" + x + ";debutCharger();1"); const et = chap.etapes[e]; if (et && et.exos[x] && et.exos[x].avant) await attendre(720); };
+      for (let e = 0; e < chap.etapes.length; e++) for (let x = 0; x < chap.etapes[e].exos.length; x++) {
+        const ex = chap.etapes[e].exos[x], nom = id + " " + (e + 1) + "." + (x + 1);
+        await poser(e, x); await attendre(60); await controle(nom + " pose");
+        if (DOS && e === 1 && x === 0) { await b.js("window.scrollTo(0,0);1"); await b.capture(path.join(DOS, "exercice-" + id + "-" + l + ".png")); }
+        const m = await b.js("(function(){const ex=leconEtapes()[lecon.e].exos[lecon.x];const m=legalCache.map(x=>game.uci(x)).find(u=>!ex.sol.includes(u)&&!(ex.aussi||[]).includes(u)&&!(ex.fautes||[]).includes(u));return m||'';})()");
+        if (m) { await jouer(m); await attendre(40); await controle(nom + " refuse"); }
+        if ((ex.fautes || []).length) { await poser(e, x); await jouer(ex.fautes[0]); await attendre(40); await controle(nom + " faute"); }
+        if ((ex.aussi || []).length) { await poser(e, x); await jouer(ex.aussi[0]); await attendre(40); await controle(nom + " aussi"); if (DOS) await b.capture(path.join(DOS, "aussi-" + id + "-" + l + ".png")); }
+        await poser(e, x); await jouer(ex.sol[0]);
+        if (ex.suite) { await attendre(850); for (let k = 1; k < ex.suite.length; k += 2) { await jouer(ex.suite[k]); await attendre(850); } }
+        await attendre(40); await controle(nom + " reussi");
+      }
+      await poser(chap.etapes.length, 0); await attendre(150); await controle(id + " boss");
+      if (DOS) await b.capture(path.join(DOS, "boss-" + id + "-" + l + ".png"));
+    }
+  }
+  console.log(vus + " ecrans, " + (ennuis ? ennuis + " ennui(s)" : "rien ne deborde a 360 px"));
+  await b.fermer();
+})();

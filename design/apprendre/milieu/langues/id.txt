@@ -1,0 +1,220 @@
+Permainan tengah
+Serang raja, pilih buah terbaikmu, incar titik lemah, dan ganggu rencana lawan.
+Menyerang raja
+Raja lawan sudah rokade: dekatkan buahmu ke raja itu, majukan pionmu, dan usir para pembelanya.
+Satu buah lagi ke dekat raja
+Untuk menyerang raja yang sudah rokade, kamu perlu lebih banyak buah di dekatnya daripada pembelanya. Tidak ada yang bisa dimakan? Bawa satu buah lagi yang mengincar petak di sekitar rajanya.
+Pion hitam di g7 sudah maju ke g6, dan Hitam tidak punya gajah lagi di petak gelap. Taruh gajahmu di diagonal panjang yang menuju g7.
+Gajahmu mengincar g7. Kalau Hitam diam saja, menterimu datang ke h6, lalu memberi skakmat di g7.
+Ide pelajaran ini: gajah di d4, di diagonal g7.
+Cari petak di diagonal panjang, yang dari a1 sampai h8, tempat gajahmu mengincar g7.
+Pion di e4 menyerang menterimu. Mundurkan menterimu, tetapi ke arah raja hitam.
+Menterimu sangat dekat dengan raja hitam, dan menyerang pion di h7.
+Ide pelajaran ini: menteri di h5, dekat raja.
+Cari petak paling dekat dengan raja hitam tempat menterimu tidak bisa dimakan.
+Raja hitam tidak punya pion lagi di g7. Bawa gajahmu ke diagonal panjang, ke petak yang dijaga pionmu.
+Gajahmu mengincar g7 dan f6, tepat di samping raja, dan pionmu di d4 menjaganya.
+Ide pelajaran ini: gajah di e5, di diagonal g7.
+Cari petak di diagonal panjang yang dijaga pionmu di d4.
+Benteng lewat depan
+Benteng di belakang pionnya tidak bisa melihat raja lawan. Naikkan ke baris yang kosong: dari sana, benteng bisa bergeser ke arah raja.
+Bentengmu di e1 jauh dari raja hitam. Naikkan ke baris keempat sambil menyerang menteri hitam.
+Bentengmu menyerang menteri. Setelah itu, benteng bisa bergeser ke g4 dan memberi skak pada raja hitam.
+Ide pelajaran ini: benteng di e4, di baris keempat.
+Cari petak di lajur e tempat bentengmu menyerang menteri di h4.
+Bentengmu di d4 ada di baris yang kosong. Geser ke arah raja hitam sambil menyerang menteri.
+Bentengmu mengusir menteri hitam, dan mengincar h7, di samping raja.
+Ide pelajaran ini: benteng bergeser ke h4.
+Bentengmu bisa berjalan sampai ke tepi papan di barisnya.
+Pion menyerbu
+Kalau kedua raja rokade ke sisi yang berlawanan, pionmu bisa maju tanpa membuka rajamu. Majukan pion yang menyerang pion di depan raja lawan: sebuah lajur akan terbuka.
+Rajamu di c1, raja hitam di g8. Majukan pion yang menyerang g6, dengan bentengmu di belakangnya.
+Pionmu menyerang g6, dan bentengmu di h1 sudah ada di belakangnya, siap memakai lajur h.
+Ide pelajaran ini: h5, untuk membuka lajur h.
+Cari pion yang bisa menyerang pion di g6.
+Kedua raja rokade ke sisi yang berlawanan, dan kedua bentengmu ada di lajur g dan h. Majukan pion yang menyerang g6.
+Pionmu menyerang g6, dan bentengmu menunggu di belakang sampai lajurnya terbuka.
+Ide pelajaran ini: h5, melawan pion di g6.
+Usir pembelanya
+Kuda di f6 sering menjadi pembela raja yang terbaik: kuda itu menjaga h7 dan menghalangi buahmu. Majukan pion yang menyerangnya: kuda itu harus pergi, dan rajanya jadi kurang terjaga.
+Kuda di f6 menjaga raja hitam. Majukan pion yang menyerangnya.
+Kuda itu diserang pion. Kalau pergi, kuda itu tidak menjaga h7 lagi. Pionmu di e5 dijaga oleh d4.
+Ide pelajaran ini: e5, untuk mengusir kuda di f6.
+Cari pion yang menyerang kuda di f6, dari petak yang dijaga pion lain.
+Kedua raja rokade ke sisi yang berlawanan. Kuda di f6 menjaga raja hitam: usir dengan pion.
+Pionmu menyerang kuda di f6 dan pion di h6. Kalau h6 memakannya, bentengmu di h1 mendapat lajur terbuka.
+Ide pelajaran ini: g5, untuk mengusir kuda di f6.
+Cari pion yang menyerang kuda di f6.
+Petak di dekat raja
+Kalau pion di depan raja hilang atau maju, ia meninggalkan petak yang tidak dijaga pion mana pun lagi. Tempatkan buah di salah satu petak itu, dekat sekali dengan raja.
+Raja hitam tidak punya pion g lagi. Taruh menterimu dekat sekali dengannya, di petak yang tidak bisa diserang pion hitam mana pun.
+Menterimu di h6, dan tidak ada pion hitam yang bisa mengusirnya. Gajahmu di g5 bisa datang ke f6.
+Ide pelajaran ini: menteri di h6.
+Cari petak di lajur h, dekat sekali dengan raja, tempat menterimu aman.
+Pion di f6 dan h6 sudah maju: tidak ada lagi pion hitam yang menjaga g6. Taruh menterimu di petak itu.
+Menterimu dekat sekali dengan raja hitam, dan tidak ada pion yang bisa mengusirnya. Bersama kudamu, menteri mengincar g7.
+Ide pelajaran ini: menteri di g6.
+Cari petak di depan raja yang tidak dijaga pion hitam mana pun.
+Bos: menyerbu
+Komputer bermain di tingkat 4, tetapi mulai tanpa kudanya di g8: rajanya kurang satu pembela. Rokade, bawa buahmu, dan serang.
+Bos dikalahkan. Kamu tahu cara menyerang raja yang kurang terjaga.
+Buah yang baik dan yang buruk
+Buah itu baik kalau punya ruang dan tidak ada pion yang bisa mengusirnya. Tempatkan buahmu dengan baik, dan kurung buah lawan.
+Petak yang tidak bisa diusir pion
+Kuda sangat kuat di petak yang tidak bisa diserang pion lawan, baik sekarang maupun nanti. Temukan petak itu, dan tempatkan kudamu di sana.
+Hitam tidak punya pion c lagi, dan pion e mereka sudah di e5. Kudamu di c3 punya petak di tengah yang tidak akan pernah diserang pion hitam. Temukan petak itu.
+Kudamu di d5, dan tidak ada pion hitam yang bisa mengusirnya. Selain itu, kuda itu menyerang menteri di f6.
+Ide pelajaran ini: kuda di d5.
+Cari petak tepat di depan pion hitam di d6.
+Hitam tidak punya pion b lagi, dan pion d mereka di d5. Tempatkan kudamu dari b3 di petak yang dijaga pionmu di d4.
+Di c5, kudamu dijaga pionmu di d4, dan tidak ada pion hitam yang bisa mengusirnya. Kuda itu menyerang menteri di a6.
+Ide pelajaran ini: kuda di c5.
+Cari petak tempat pionmu di d4 menjaga kudamu.
+Hitam tidak punya pion f lagi. Tempatkan kudamu di petak yang dijaga pionmu di d4, dan yang tidak bisa diserang pion hitam mana pun.
+Di e5, kudamu dijaga oleh d4, dan tidak ada pion hitam yang bisa mengusirnya. Kuda itu menyerang pion di c6.
+Ide pelajaran ini: kuda di e5.
+Cari petak di depan pion hitam di e6 yang dijaga pionmu di d4.
+Gajah yang terhalang pionnya
+Gajah yang pionnya berdiri di petak berwarna sama dengannya hanya punya sedikit ruang: itu gajah buruk. Taruh pionmu di warna lain, supaya jalurnya terbuka.
+Gajahmu di e2 berjalan di petak terang, sama seperti pionmu di c4, d5, dan e4: pion-pion itu menutup jalannya. Majukan salah satu pion itu ke petak gelap.
+Pionmu di c5 menyerang d6, dan petak c4 kosong: gajahmu bisa keluar lewat sana.
+Ide pelajaran ini: c5, untuk membebaskan gajahmu.
+Cari pion yang, kalau maju, mengosongkan petak untuk gajahmu.
+Pionmu di c4, d5, dan e4 ada di petak terang, sama seperti gajahmu di e2. Majukan satu pion untuk memberi ruang pada gajahmu.
+Pionmu di c5 menyerang d6. Bentengmu di c2 mendukungnya, dan gajahmu bisa keluar lewat c4.
+Gajah keluar dari rantainya
+Kalau gajahmu terjepit di belakang pionnya, bawa ke depan pion-pion itu, ke diagonal yang kosong.
+Gajahmu di c1 berjalan di petak gelap, sama seperti pionmu di c3, d4, dan e5. Bawa ke depan pionnya, ke petak yang lapang.
+Di g5, gajahmu ada di depan pionnya, dan bisa melihat sampai d8.
+Ide pelajaran ini: gajah di g5, di depan pionnya.
+Cari petak paling depan di diagonal c1-h6 tempat gajahmu tidak bisa dimakan.
+Gajahmu di e1 ada di belakang pionmu di c3, d4, dan e5, di petak gelap seperti dirinya. Taruh di diagonal kosong yang menuju h6.
+Di d2, gajahmu melihat diagonal sampai h6.
+Ide pelajaran ini: gajah di diagonal c1-h6.
+Cari petak tempat gajahmu bisa melihat sampai h6.
+Mengurung buah lawan
+Buah yang tidak punya petak kosong lagi sedang dalam bahaya. Tutup jalan keluar terakhirnya, sering dengan pion.
+Gajah hitam di h2 datang dekat sekali dengan rajamu. Majukan pion untuk menutup jalan keluarnya.
+Gajah di h2 tidak bisa keluar lagi: rajamu menjaga g1, dan pionmu di f2 menjaga g3. Rajamu akan datang memakannya.
+Ide pelajaran ini: g3, untuk mengurung gajah.
+Cari pion yang menutup diagonal gajah di h2.
+Gajah hitam di h4 hampir terkurung: satu-satunya petak kosongnya, g3, dijaga pionmu. Serang dengan pion.
+Pionmu di g3 menyerang gajah, yang tidak bisa pergi ke mana pun. Kalau gajah itu memakan pionmu, kamu memakannya kembali.
+Ide pelajaran ini: g3, melawan gajah yang terkurung.
+Cari pion yang bisa menyerang gajah di h4.
+Raja menjadi buah yang baik
+Kalau menteri sudah meninggalkan papan, rajamu tidak perlu takut banyak hal. Majukan ke tengah: raja menjadi satu buah tambahan.
+Tinggal satu gajah di tiap pihak. Rajamu tidak takut skak lagi: dekatkan ke tengah.
+Rajamu berangkat ke tengah. Dari sana, raja bisa membantu pion dan gajahmu.
+Ide pelajaran ini: raja ke tengah.
+Cari langkah raja yang mendekatkannya ke tengah.
+Tinggal satu kuda di tiap pihak. Sebelum menggerakkan kudamu, dekatkan rajamu ke tengah.
+Rajamu berangkat ke tengah, tempat ia lebih berguna daripada di sudutnya.
+Bos: buah yang baik
+Partai yang sudah berjalan, melawan komputer di tingkat 2. Taruh buahmu di petak yang tidak bisa diusir pion, usir buahnya, dan menangkan.
+Bos dikalahkan. Buahmu lebih berharga daripada buahnya.
+Kelemahan
+Pion yang tidak bisa dijaga pion lain adalah sasaran. Incar, blokade, dan ciptakan kelemahan di kubu lawan.
+Pion yang sendirian
+Pion tanpa tetangga di lajur sebelahnya disebut pion terisolasi. Tidak ada pion yang bisa menjaganya: serang dengan satu buah tambahan.
+Pion di d5 tidak punya tetangga di lajur c dan e: tidak akan ada pion yang bisa menjaganya. Serang dengan bentengmu.
+Bentengmu menyerang d5. Untuk mempertahankannya, Hitam harus menjaganya dengan sebuah buah.
+Ide pelajaran ini: benteng melawan pion terisolasi.
+Taruh bentengmu di lajur pion terisolasi.
+Kudamu menyerang pion terisolasi di d5, dan benteng di f5 menjaganya. Tambahkan satu buah lagi untuk melawannya.
+Dua buahmu menyerang d5, dan hanya satu yang menjaganya.
+Ide pelajaran ini: satu buah tambahan melawan d5.
+Cari buah yang bisa mengincar d5 dalam satu langkah.
+Bentengmu menyerang pion terisolasi di d5, dan benteng di d6 menjaganya. Bawa gajahmu untuk melawannya.
+Benteng dan gajahmu menyerang d5, dan hanya satu buah yang menjaganya.
+Cari petak tempat gajahmu mengincar d5.
+Memblokade pion terisolasi
+Tepat di depan pion terisolasi ada petak yang tidak dijaga pion lawan. Taruh buah di sana: pion itu tidak bisa maju lagi.
+Tepat di depan pion terisolasi di d5, petak d4 milikmu: tidak ada pion hitam yang bisa menyerangnya. Taruh kudamu di sana.
+Kudamu memblokade pion di d5, dan pionmu di e3 menjaganya.
+Ide pelajaran ini: sebuah buah di d4, di depan pion terisolasi.
+Cari petak tepat di depan pion di d5.
+Taruh gajahmu di petak tepat di depan pion terisolasi di d5.
+Gajahmu memblokade d5. Tidak ada pion hitam yang bisa mengusirnya, dan pionmu di e3 menjaganya.
+Pion ganda
+Dua pion yang berbaris di lajur yang sama sulit saling menjaga. Incar yang di depan.
+Hitam punya dua pion di lajur c, satu di belakang yang lain. Yang di belakang tidak bisa menjaga yang di depan. Serang c6 dengan bentengmu.
+Bentengmu menyerang c6, dan pion di c7 tidak bisa menjaganya.
+Ide pelajaran ini: benteng melawan pion di c6.
+Taruh bentengmu di lajur pion ganda.
+Pion di c6 dan c7 berbaris satu di belakang yang lain. Taruh kudamu di petak tempat ia menyerang c6 dan dijaga pionmu di d4.
+Kudamu menyerang c6 dan f7, dan pionmu di d4 menjaganya.
+Ide pelajaran ini: kuda melawan pion di c6.
+Cari petak yang dijaga pionmu di d4, tempat kuda menyerang c6.
+Pion yang tertinggal
+Pion yang ditinggalkan tetangganya di belakang tidak bisa dijaga mereka lagi. Serang dengan buahmu.
+Pion di e5 sudah maju, dan pion di d6 tertinggal di belakang: tidak ada pion yang bisa menjaganya lagi. Serang dengan kudamu.
+Kudamu menyerang d6, dan tidak ada pion hitam yang bisa menjaganya.
+Ide pelajaran ini: kuda melawan pion di d6.
+Cari petak tempat kudamu menyerang d6.
+Pion di d6 tertinggal di belakang pion di e5. Serang dengan kudamu.
+Menciptakan kelemahan
+Lawan tidak punya kelemahan? Majukan pion melawan pionnya untuk menciptakan satu.
+Pion-pion hitam saling menjaga dengan baik. Majukan pionmu di b4 melawan pion di c6.
+Pionmu menyerang c6. Kalau c6 memakannya, pion di d5 tidak punya tetangga lagi: ia jadi terisolasi.
+Ide pelajaran ini: b5, melawan pion di c6.
+Cari pion yang bisa menyerang pion di c6.
+Majukan pion melawan pion di c6, untuk mematahkan rantai pion hitam.
+Pionmu menyerang c6. Kalau c6 memakannya, pion di d5 jadi terisolasi.
+Bos: titik lemah
+Partai yang sudah berjalan, melawan komputer di tingkat 3. Pionnya di f7 dan f5 adalah pion ganda, dan pionnya di d6 dan h5 tidak punya tetangga: incar mereka, dan menangkan.
+Bos dikalahkan. Kamu tahu cara mengincar titik lemahnya.
+Mengganggu rencananya
+Sebelum melangkah, tanyakan apa yang ingin dilakukan lawan, dan cegah. Kadang justru dia yang tidak punya langkah bagus lagi.
+Apa yang ingin ia mainkan?
+Sebelum melangkah, bayangkan giliran lawan. Langkah apa yang akan ia mainkan? Kalau langkah itu berbahaya, cegah dulu.
+Kalau giliran Hitam, kudanya akan melompat ke g4, dan menterinya akan memberi skakmat di h2. Cegah lompatan itu dengan menterimu.
+Menterimu menjaga g4: kuda tidak bisa ke sana lagi. Menterimu juga menyerang kuda di f6 dan pion di d5.
+Ide pelajaran ini: menteri di f3, yang menjaga g4.
+Cari petak tempat menterimu menjaga g4 dan juga menyerang kuda di f6.
+Kalau giliran Hitam, kudanya di f7 akan datang ke d6, tepat di depan pionmu di d5. Taruh bentengmu di petak tempat ia menjaga d6.
+Bentengmu menjaga d6: kalau kuda datang ke sana, kamu memakannya. Bentengmu juga menyerang pion di b6 dan g6.
+Ide pelajaran ini: benteng di e6, yang menjaga d6.
+Cari petak di lajur e tempat bentengmu menjaga d6.
+Kalau giliran Hitam, bentengnya akan datang ke d6, di lajur terbuka. Kuasai lajur itu lebih dulu.
+Bentengmu menguasai lajur d: kalau benteng hitam datang ke d6, kamu memakannya.
+Ide pelajaran ini: benteng di d4, di lajur terbuka.
+Cari petak di lajur d yang dicapai bentengmu dalam satu langkah.
+Menghentikan laju pion
+Pion lawan ingin maju untuk mengusir buahmu? Cegah: blokade dengan pion, atau jaga petak yang ingin ia datangi.
+Kalau giliran Hitam, pionnya di h5 akan maju ke h4 untuk mengusir kudamu di g3. Blokade pion itu.
+Pionmu di h4 memblokade pion di h5, dan menyerang pion di g5.
+Ide pelajaran ini: h4, di depan pion di h5.
+Cari pion yang bisa berdiri tepat di depan pion di h5.
+Kalau giliran Hitam, pionnya di f7 akan maju ke f6 untuk mengusir bentengmu di g5. Jaga petak f6 dengan kudamu.
+Kudamu menjaga f6: kalau pion dari f7 datang ke sana, kudamu bisa memakannya.
+Ide pelajaran ini: kuda menjaga f6.
+Cari petak tempat kudamu menjaga f6, tanpa bisa dimakan pion.
+Menjaga petak masuk
+Benteng lawan ingin masuk ke kubumu lewat lajur terbuka? Jaga petak tempat ia akan masuk, sebelum ia tiba.
+Kalau giliran Hitam, bentengnya akan turun ke d2, di baris keduamu, untuk menyerang pionmu. Jaga petak d2 dengan kudamu.
+Kudamu menjaga d2: kalau benteng datang ke sana, kamu memakannya.
+Ide pelajaran ini: kuda menjaga d2.
+Cari petak tempat kudamu menjaga d2.
+Benteng hitam ingin masuk ke d2 lewat lajur terbuka. Jaga petak itu dengan kudamu.
+Zugzwang
+Kadang lawan ingin melewatkan gilirannya: setiap langkahnya merusak posisinya. Itu disebut zugzwang. Mainkan langkah yang membiarkannya dalam kesulitan itu.
+Raja hitam terjepit di a8, di samping kudanya. Majukan rajamu sampai raja hitam maupun kudanya tidak punya petak aman.
+Zugzwang: Hitam harus melangkah, dan setiap langkah kuda membuat kuda itu hilang.
+Ide pelajaran ini: raja di b6.
+Cari petak untuk rajamu yang menjaga a7, b7, a6, dan c6.
+Raja hitam ada di sudut a1. Taruh rajamu di petak yang mengambil a2 dan b2 darinya: kudanya harus bergerak.
+Zugzwang: Hitam hanya punya langkah kuda, dan setiap langkah itu membuat kuda itu hilang.
+Ide pelajaran ini: raja di b3.
+Cari petak untuk rajamu yang menjaga a2, b2, a3, dan c3.
+Langkah menunggu
+Kalau lawan sudah terkunci, jangan ubah apa pun: mainkan langkah kecil yang tidak merusak apa-apa, dan dialah yang harus mengalah.
+Kuda di b8 tidak punya petak aman, dan raja hitam tidak bisa bergerak. Mainkan langkah yang tidak mengubah apa pun.
+Hitam harus melangkah, dan setiap langkah kuda membuat kuda itu hilang.
+Ide pelajaran ini: langkah menunggu.
+Raja dan pionmu di e6 menahan kuda itu. Cari langkah dengan pionmu yang lain.
+Raja dan pionmu di d6 mengurung raja hitam dan kudanya. Mainkan langkah yang membiarkan semuanya di tempat.
+Raja dan pionmu di d6 menahan kuda itu. Cari langkah dengan pionmu yang lain.
+Bos: selangkah lebih dulu
+Partai yang sudah berjalan, melawan komputer di tingkat 3. Sebelum tiap langkah, tanyakan apa yang ingin ia mainkan. Cegah rencananya, dan menangkan.
+Bos dikalahkan. Kamu selalu selangkah lebih dulu.

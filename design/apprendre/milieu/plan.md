@@ -5,7 +5,7 @@ Tous les textes français et toutes les positions sont dans `relecture.md` (fabr
 
 **Tes réponses du 05/12** : A aux 7 questions. Donc : plan tel quel, positions de 29 à 31 composées à la main et simples, notation comme en Stratégie, boss réglés un par un, titre « Gêner ses plans », les 5 médailles, relecture du 28 d'abord, puis 29 à 31, puis le code, puis les 8 autres langues.
 
-**Où on en est** : les quatre chapitres sont complets en français (44 exercices et 4 boss), et codés dans le site en français et en anglais (voir `a-coder.md`). Il reste ta relecture, puis les 8 autres langues.
+**Où on en est** : les quatre chapitres sont complets en français (44 exercices et 4 boss), et codés dans le site en dix langues, après ta relecture (voir `a-coder.md`). Il reste la fusion avec les autres sections et la suite complète.
 
 ## Le plan, du plus simple au plus dur
 

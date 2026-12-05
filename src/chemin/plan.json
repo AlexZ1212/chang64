@@ -215,11 +215,27 @@
       "de": "attaque",
       "titre": {
         "en": "Middlegame",
-        "fr": "Milieu de partie"
+        "fr": "Milieu de partie",
+        "es": "Medio juego",
+        "pt": "Meio-jogo",
+        "de": "Mittelspiel",
+        "ru": "Миттельшпиль",
+        "it": "Mediogioco",
+        "tr": "Oyun ortası",
+        "pl": "Gra środkowa",
+        "id": "Permainan tengah"
       },
       "desc": {
         "en": "Attack the king, choose your best pieces, aim at weak points, and spoil your opponent's plans.",
-        "fr": "Attaquer le roi, choisir tes meilleures pièces, viser les points faibles, et gêner les plans de l'adversaire."
+        "fr": "Attaquer le roi, choisir tes meilleures pièces, viser les points faibles, et gêner les plans de l'adversaire.",
+        "es": "Ataca al rey, elige tus mejores piezas, apunta a los puntos débiles y estorba los planes del rival.",
+        "pt": "Ataque o rei, escolha suas melhores peças, mire nos pontos fracos e atrapalhe os planos do adversário.",
+        "de": "Den König angreifen, deine besten Figuren wählen, auf Schwächen zielen und die Pläne des Gegners stören.",
+        "ru": "Атаковать короля, выбирать лучшие фигуры, бить по слабостям и мешать планам соперника.",
+        "it": "Attaccare il re, scegliere i tuoi pezzi migliori, mirare ai punti deboli e ostacolare i piani dell'avversario.",
+        "tr": "Şaha saldır, en iyi taşlarını seç, zayıf noktaları hedefle ve rakibin planlarını boz.",
+        "pl": "Atakuj króla, wybieraj najlepsze figury, celuj w słabe punkty i psuj plany przeciwnika.",
+        "id": "Serang raja, pilih buah terbaikmu, incar titik lemah, dan ganggu rencana lawan."
       }
     }
   ]

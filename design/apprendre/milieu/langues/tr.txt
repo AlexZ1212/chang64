@@ -1,0 +1,220 @@
+Oyun ortası
+Şaha saldır, en iyi taşlarını seç, zayıf noktaları hedefle ve rakibin planlarını boz.
+Şaha saldırmak
+Rakip şah rok yaptı: taşlarını ona yaklaştır, piyonlarını ileri sür ve savunucularını kovala.
+Şaha bir taş daha
+Rok yapmış bir şaha saldırmak için yanında savunucularından daha fazla taşın olmalı. Alacak bir şey yok mu? Şahın çevresindeki karelere nişan alan bir taş daha getir.
+Siyahın g7'deki piyonu g6'ya ilerledi ve Siyahın koyu karelerde fili kalmadı. Filini g7'ye giden büyük çapraza koy.
+Filin g7'ye nişan alıyor. Siyah bir şey yapmazsa vezirin h6'ya gelir, sonra g7'de mat eder.
+Dersin fikri: d4'te fil, g7'nin çaprazında.
+Büyük çaprazda, a1'den h8'e giden çaprazda, filinin g7'ye nişan aldığı kareyi bul.
+e4'teki piyon vezirine saldırıyor. Vezirini geri çek, ama siyah şaha doğru.
+Vezirin siyah şahın hemen yanında ve h7'deki piyona saldırıyor.
+Dersin fikri: h5'te vezir, şahın yanında.
+Siyah şaha en yakın, vezirinin alınamayacağı kareyi bul.
+Siyah şahın g7'de piyonu kalmadı. Filini büyük çapraza, piyonunun koruduğu bir kareye getir.
+Filin g7'ye ve f6'ya, şahın hemen yanına nişan alıyor, d4'teki piyonun da onu koruyor.
+Dersin fikri: e5'te fil, g7'nin çaprazında.
+Büyük çaprazda d4'teki piyonunun koruduğu kareyi bul.
+Kale öne çıkıyor
+Piyonlarının arkasındaki bir kale rakip şahı göremez. Onu boş bir yataya çıkar: oradan şaha doğru kayabilir.
+e1'deki kalen siyah şahtan uzakta. Onu 4. yataya çıkar ve siyah vezire saldır.
+Kalen vezire saldırıyor. Sonra g4'e kayıp siyah şaha şah çekebilir.
+Dersin fikri: e4'te kale, 4. yatayda.
+e dikeyinde kalenin h4'teki vezire saldırdığı kareyi bul.
+d4'teki kalen boş bir yatayda. Onu siyah şaha doğru kaydır ve vezire saldır.
+Kalen siyah veziri kovalıyor ve şahın yanındaki h7'ye nişan alıyor.
+Dersin fikri: kale h4'e kayıyor.
+Kalen kendi yatayında tahtanın kenarına kadar gidebilir.
+Piyonlar hücumda
+Şahlar ters taraflara rok yaptıysa piyonların şahını açıkta bırakmadan ilerleyebilir. Rakip şahın önündeki bir piyona saldıranı sür: bir dikey açılacak.
+Şahın c1'de, siyah şah g8'de. g6'ya saldıran piyonu sür, kalen de arkasında olsun.
+Piyonun g6'ya saldırıyor ve h1'deki kalen zaten arkasında, h dikeyini kullanmaya hazır.
+Dersin fikri: h dikeyini açmak için h5.
+g6'daki piyona saldırabilecek piyonu bul.
+Şahlar ters taraflara rok yaptı ve iki kalen g ile h dikeylerinde. g6'ya saldıran piyonu sür.
+Piyonun g6'ya saldırıyor, kalelerin de dikeylerin açılmasını arkada bekliyor.
+Dersin fikri: g6'daki piyona karşı h5.
+Savunucuyu kovalamak
+f6'daki at çoğu zaman şahın en iyi savunucusudur: h7'yi korur ve taşlarının önünü keser. Ona saldıran bir piyon sür: gitmek zorunda kalır ve şah daha az korunur.
+f6'daki at siyah şahı koruyor. Ona saldıran bir piyon sür.
+Ata bir piyon saldırıyor. Giderse h7'yi artık korumaz. e5'teki piyonunu d4 koruyor.
+Dersin fikri: f6'daki atı kovalamak için e5.
+f6'daki ata, başka bir piyonun koruduğu bir karede saldıran piyonu bul.
+Şahlar ters taraflara rok yaptı. f6'daki at siyah şahı koruyor: onu bir piyonla kovala.
+Piyonun f6'daki ata ve h6'daki piyona saldırıyor. h6 onu alırsa h1'deki kalen açık bir dikey bulur.
+Dersin fikri: f6'daki atı kovalamak için g5.
+f6'daki ata saldıran piyonu bul.
+Şahın yanındaki kare
+Şahın önündeki bir piyon gidince ya da ilerleyince, artık hiçbir piyonun korumadığı kareler bırakır. Bu karelerden birine, şahın hemen yanına bir taş yerleştir.
+Siyah şahın g piyonu kalmadı. Vezirini onun hemen yanına, hiçbir siyah piyonun saldıramayacağı bir kareye koy.
+Vezirin h6'da ve hiçbir siyah piyon onu kovalayamaz. g5'teki filin f6'ya gelebilir.
+Dersin fikri: h6'da vezir.
+h dikeyinde, şahın hemen yanında, vezirinin güvende olduğu kareyi bul.
+f6 ve h6'daki piyonlar ilerledi: artık hiçbir siyah piyon g6'yı korumuyor. Vezirini bu kareye koy.
+Vezirin siyah şahın hemen yanında ve hiçbir piyon onu kovalayamaz. Atınla birlikte g7'ye nişan alıyor.
+Dersin fikri: g6'da vezir.
+Şahın önünde, hiçbir siyah piyonun korumadığı kareyi bul.
+Boss: hücuma
+Bilgisayar 4. seviyede oynuyor ama g8'deki atı olmadan başlıyor: şahının bir savunucusu eksik olacak. Rok yap, taşlarını getir ve saldır.
+Boss yenildi. İyi korunmayan bir şaha saldırmayı biliyorsun.
+İyi ve kötü taşlar
+Bir taş, yeri varsa ve hiçbir piyon onu kovalayamıyorsa iyidir. Kendi taşlarını yerleştir, rakibinkileri hapset.
+Hiçbir piyonun kovalayamadığı kare
+At, hiçbir rakip piyonun ne şimdi ne sonra saldıramayacağı bir karede çok güçlüdür. Bu kareyi bul ve atını oraya yerleştir.
+Siyahın c piyonu kalmadı ve e piyonu zaten e5'te. c3'teki atının merkezde, hiçbir siyah piyonun saldıramayacağı bir karesi var. Onu bul.
+Atın d5'te ve hiçbir siyah piyon onu oradan kovalayamaz. Üstelik f6'daki vezire saldırıyor.
+Dersin fikri: d5'te at.
+d6'daki siyah piyonun hemen önündeki kareyi bul.
+Siyahın b piyonu kalmadı ve d piyonu d5'te. b3'teki atını d4'teki piyonunun koruduğu kareye yerleştir.
+c5'te atını d4'teki piyonun koruyor ve hiçbir siyah piyon onu kovalayamıyor. a6'daki vezire saldırıyor.
+Dersin fikri: c5'te at.
+d4'teki piyonunun atını koruduğu kareyi bul.
+Siyahın f piyonu kalmadı. Atını d4'teki piyonunun koruduğu ve hiçbir siyah piyonun saldıramayacağı kareye yerleştir.
+e5'te atını d4 koruyor ve hiçbir siyah piyon onu oradan kovalayamaz. c6'daki piyona saldırıyor.
+Dersin fikri: e5'te at.
+e6'daki siyah piyonun önünde, d4'teki piyonunun koruduğu kareyi bul.
+Piyonlarının engellediği fil
+Piyonları kendi renginde karelerde duran bir filin yeri azdır: bu kötü fildir. Ona yol açmak için piyonlarını öteki renge koy.
+e2'deki filin açık renkli karelerde gidiyor, tıpkı c4, d5 ve e4'teki piyonların gibi: onun yolunu kapatıyorlar. Bu piyonlardan birini koyu bir kareye sür.
+c5'teki piyonun d6'ya saldırıyor ve c4 karesi boş: filin oradan çıkabilir.
+Dersin fikri: filini serbest bırakmak için c5.
+İlerleyince filine bir kare açan piyonu bul.
+c4, d5 ve e4'teki piyonların, e2'deki filin gibi açık renkli karelerde. Filine yer açmak için bir piyon sür.
+c5'teki piyonun d6'ya saldırıyor. c2'deki kalen onu destekliyor ve filin c4'ten çıkabilir.
+Fil zincirinden çıkıyor
+Filin piyonlarının arkasında sıkıştıysa onu piyonların önüne, açık bir çapraza çıkar.
+c1'deki filin koyu renkli karelerde gidiyor, tıpkı c3, d4 ve e5'teki piyonların gibi. Onu piyonlarının önüne, yeri olan bir kareye çıkar.
+g5'te filin piyonlarının önünde ve d8'e kadar görüyor.
+Dersin fikri: g5'te fil, piyonlarının önünde.
+c1-h6 çaprazında, filinin alınamayacağı en ileri kareyi bul.
+e1'deki filin, c3, d4 ve e5'teki piyonlarının arkasında, kendisi gibi koyu karelerde. Onu h6'ya giden açık çapraza koy.
+d2'de filin çaprazı h6'ya kadar görüyor.
+Dersin fikri: c1-h6 çaprazında fil.
+Filinin h6'ya kadar gördüğü kareyi bul.
+Rakip bir taşı hapsetmek
+Hiç boş karesi kalmayan bir taş tehlikededir. Son çıkışını, çoğu zaman bir piyonla kapat.
+h2'deki siyah fil şahının hemen yanına geldi. Çıkışını kapatmak için bir piyon sür.
+h2'deki fil artık çıkamaz: şahın g1'i, f2'deki piyonun g3'ü koruyor. Şahın gelip onu alacak.
+Dersin fikri: fili hapsetmek için g3.
+h2'deki filin çaprazını kapatan piyonu bul.
+h4'teki siyah fil neredeyse hapsoldu: tek boş karesi olan g3'ü piyonların koruyor. Ona bir piyonla saldır.
+g3'teki piyonun hiçbir yere gidemeyen file saldırıyor. Fil piyonunu alırsa sen de onu alırsın.
+Dersin fikri: hapsolmuş file karşı g3.
+h4'teki file saldırabilecek piyonu bul.
+Şah iyi bir taş oluyor
+Vezirler tahtadan gidince şahının korkacak pek bir şeyi kalmaz. Onu merkeze doğru götür: bir taş daha olur.
+Her iki tarafta da birer fil kaldı. Şahın artık şahlardan korkmuyor: onu merkeze yaklaştır.
+Şahın merkeze doğru yola çıkıyor. Oradan piyonlarına ve filine yardım edebilecek.
+Dersin fikri: şah merkeze doğru.
+Şahını merkeze yaklaştıran şah hamlesini bul.
+Her iki tarafta da birer at kaldı. Atını oynamadan önce şahını merkeze yaklaştır.
+Şahın merkeze doğru yola çıkıyor, orada köşesinde olduğundan daha faydalı olacak.
+Boss: iyi taşlar
+Zaten başlamış bir oyun, 2. seviyedeki bilgisayara karşı. Taşlarını hiçbir piyonun kovalayamayacağı karelere koy, onun taşlarını kovala ve kazan.
+Boss yenildi. Taşların onunkilerden daha değerliydi.
+Zayıflıklar
+Hiçbir piyonun koruyamadığı bir piyon bir hedeftir. Ona nişan al, onu durdur ve rakibin kampında zayıflıklar yarat.
+Yalnız piyon
+Yan dikeylerde komşusu olmayan piyona izole piyon denir. Hiçbir piyon onu koruyamaz: ona bir taş daha ile saldır.
+d5'teki piyonun c ve e dikeylerinde komşusu yok: hiçbir piyon onu koruyamayacak. Ona kalenle saldır.
+Kalen d5'e saldırıyor. Onu tutmak için Siyah onu bir taşla korumak zorunda kalacak.
+Dersin fikri: izole piyona karşı kale.
+Kaleni izole piyonun dikeyine koy.
+Atın d5'teki izole piyona saldırıyor, f5'teki kale de onu koruyor. Ona karşı bir taş daha ekle.
+İki taşın d5'e saldırıyor, onu yalnızca biri koruyor.
+Dersin fikri: d5'e karşı bir taş daha.
+Tek hamlede d5'e nişan alabilecek taşı bul.
+Kalen d5'teki izole piyona saldırıyor, d6'daki kale de onu koruyor. Filini ona karşı getir.
+Kalen ve filin d5'e saldırıyor, onu yalnızca bir taş koruyor.
+Filinin d5'e nişan aldığı kareyi bul.
+İzole piyonu durdurmak
+İzole bir piyonun hemen önünde, hiçbir rakip piyonun korumadığı bir kare vardır. Oraya bir taş koy: piyon artık ilerleyemez.
+d5'teki izole piyonun hemen önündeki d4 karesi senin: hiçbir siyah piyon ona saldıramaz. Atını oraya koy.
+Atın d5'teki piyonu durduruyor, e3'teki piyonun da onu koruyor.
+Dersin fikri: izole piyonun önünde, d4'te bir taş.
+d5'teki piyonun hemen önündeki kareyi bul.
+Filini d5'teki izole piyonun hemen önündeki kareye koy.
+Filin d5'i durduruyor. Hiçbir siyah piyon onu kovalayamaz, e3'teki piyonun da onu koruyor.
+Katmerli piyonlar
+Aynı dikeyde arka arkaya duran iki piyon birbirini iyi koruyamaz. Öndekine nişan al.
+Siyahın c dikeyinde arka arkaya iki piyonu var. Arkadaki öndekini koruyamaz. c6'ya kalenle saldır.
+Kalen c6'ya saldırıyor ve c7'deki piyon onu koruyamıyor.
+Dersin fikri: c6'daki piyona karşı kale.
+Kaleni katmerli piyonların dikeyine koy.
+c6 ve c7'deki piyonlar arka arkaya. Atını c6'ya saldırdığı ve d4'teki piyonunun onu koruduğu bir kareye koy.
+Atın c6'ya ve f7'ye saldırıyor, d4'teki piyonun da onu koruyor.
+Dersin fikri: c6'daki piyona karşı at.
+d4'teki piyonunun koruduğu ve atın c6'ya saldırdığı kareyi bul.
+Geride kalan piyon
+Komşularının geride bıraktığı bir piyon artık onlar tarafından korunamaz. Ona taşlarınla saldır.
+e5'teki piyon öne gitti, d6'daki piyon geride kaldı: artık hiçbir piyon onu koruyamaz. Ona atınla saldır.
+Atın d6'ya saldırıyor ve hiçbir siyah piyon onu koruyamıyor.
+Dersin fikri: d6'daki piyona karşı at.
+Atının d6'ya saldırdığı kareyi bul.
+d6'daki piyon, e5'teki piyonun gerisinde kaldı. Ona atınla saldır.
+Bir zayıflık yaratmak
+Rakipte zayıflık yok mu? Bir tane yaratmak için onun piyonlarına karşı bir piyon sür.
+Siyah piyonlar birbirini iyi tutuyor. b4'teki piyonunu c6'daki piyona karşı sür.
+Piyonun c6'ya saldırıyor. c6 onu alırsa d5'teki piyonun komşusu kalmaz: izole olur.
+Dersin fikri: c6'daki piyona karşı b5.
+c6'daki piyona saldırabilecek piyonu bul.
+Siyah piyon zincirini kırmak için c6'daki piyona karşı bir piyon sür.
+Piyonun c6'ya saldırıyor. c6 onu alırsa d5'teki piyon izole olur.
+Boss: zayıf noktalar
+Zaten başlamış bir oyun, 3. seviyedeki bilgisayara karşı. f7 ve f5'teki piyonları katmerli, d6 ve h5'teki piyonlarının komşusu yok: onlara nişan al ve kazan.
+Boss yenildi. Zayıf noktalarına nişan almayı biliyorsun.
+Planlarını bozmak
+Oynamadan önce rakibin ne yapmak istediğini sor ve buna engel ol. Bazen hiç iyi hamlesi kalmayan o olur.
+Ne oynamak istiyor?
+Oynamadan önce sıranın rakipte olduğunu düşün. Hangi hamleyi yapardı? Bu hamle tehlikeliyse önce ona engel ol.
+Sıra Siyahta olsaydı atı g4'e sıçrar, veziri de h2'de mat ederdi. Bu sıçrayışı vezirinle engelle.
+Vezirin g4'ü koruyor: at artık oraya gidemez. Vezirin ayrıca f6'daki ata ve d5'teki piyona saldırıyor.
+Dersin fikri: g4'ü koruyan, f3'teki vezir.
+Vezirinin g4'ü koruduğu ve aynı zamanda f6'daki ata saldırdığı kareyi bul.
+Sıra Siyahta olsaydı f7'deki atı d6'ya, d5'teki piyonunun hemen önüne gelirdi. Kaleni d6'yı koruduğu bir kareye koy.
+Kalen d6'yı koruyor: at oraya gelirse onu alırsın. Kalen ayrıca b6 ve g6'daki piyonlara saldırıyor.
+Dersin fikri: d6'yı koruyan, e6'daki kale.
+e dikeyinde kalenin d6'yı koruduğu kareyi bul.
+Sıra Siyahta olsaydı kalesi açık dikeye, d6'ya gelirdi. Bu dikeyi ondan önce sen al.
+Kalen d dikeyini tutuyor: siyah kale d6'ya gelirse onu alırsın.
+Dersin fikri: açık dikeyde, d4'te kale.
+d dikeyinde kalenin tek hamlede ulaştığı kareyi bul.
+İlerleyişi durdurmak
+Rakip bir piyon taşını kovalamak için ilerlemek mi istiyor? Buna engel ol: onu bir piyonla durdur ya da gitmek istediği kareyi koru.
+Sıra Siyahta olsaydı h5'teki piyonu, g3'teki atını kovalamak için h4'e ilerlerdi. Onu durdur.
+h4'teki piyonun h5'teki piyonu durduruyor ve g5'teki piyona saldırıyor.
+Dersin fikri: h5'teki piyonun önünde h4.
+h5'teki piyonun hemen önüne geçebilecek piyonu bul.
+Sıra Siyahta olsaydı f7'deki piyonu, g5'teki kaleni kovalamak için f6'ya ilerlerdi. f6 karesini atınla koru.
+Atın f6'yı koruyor: f7'deki piyon oraya gelirse atın onu alabilir.
+Dersin fikri: at f6'yı koruyor.
+Atının, bir piyon tarafından alınmadan f6'yı koruduğu kareyi bul.
+Giriş karesini korumak
+Rakip bir kale açık bir dikeyden kampına girmek mi istiyor? Gireceği kareyi, o gelmeden önce koru.
+Sıra Siyahta olsaydı kalesi piyonlarına saldırmak için senin 2. yatayına, d2'ye inerdi. d2 karesini atınla koru.
+Atın d2'yi koruyor: kale oraya gelirse onu alırsın.
+Dersin fikri: at d2'yi koruyor.
+Atının d2'yi koruduğu kareyi bul.
+Siyah kale açık dikeyden d2'ye girmek istiyor. Bu kareyi atınla koru.
+Zugzwang
+Bazen rakip sırasını geçmek isterdi: her hamlesi konumunu bozar. Buna zugzwang denir. Onu bu zor durumda bırakan bir hamle yap.
+Siyah şah a8'de, atının yanında sıkıştı. Şahını öyle ilerlet ki ne siyah şahın ne de atın güvenli bir karesi kalsın.
+Zugzwang: Siyah oynamak zorunda ve her at hamlesi atı kaybettirir.
+Dersin fikri: b6'da şah.
+Şahının a7, b7, a6 ve c6'yı koruduğu kareyi bul.
+Siyah şah a1 köşesinde. Şahını ondan a2 ve b2'yi alan kareye koy: atı oynamak zorunda kalacak.
+Zugzwang: Siyahın yalnızca at hamleleri var ve her biri atı kaybettirir.
+Dersin fikri: b3'te şah.
+Şahının a2, b2, a3 ve c3'ü koruduğu kareyi bul.
+Bekleme hamlesi
+Rakip kıpırdayamıyorsa hiçbir şeyi değiştirme: hiçbir şeyi bozmayan küçük bir hamle yap, boyun eğmek zorunda kalan o olsun.
+b8'deki atın hiç güvenli karesi yok ve siyah şah oynayamıyor. Bunu hiç değiştirmeyen bir hamle yap.
+Siyah oynamak zorunda ve her at hamlesi atı kaybettirir.
+Dersin fikri: bir bekleme hamlesi.
+Şahın ve e6'daki piyonun atı tutuyor. Öteki piyonunla bir hamle bul.
+Şahın ve d6'daki piyonun siyah şahı ve atını hapsediyor. Her şeyi yerinde bırakan bir hamle yap.
+Şahın ve d6'daki piyonun atı tutuyor. Öteki piyonunla bir hamle bul.
+Boss: bir hamle önde
+Zaten başlamış bir oyun, 3. seviyedeki bilgisayara karşı. Her hamleden önce ne oynamak istediğini sor. Planlarını boz ve kazan.
+Boss yenildi. Her zaman bir hamle öndeydin.

@@ -135,6 +135,9 @@ let maintenant = MARDI, cas = {}, appels = [];
   T("...la pastille du rang, verte sur le podium", items[0].querySelector(".res").textContent === "2" && items[0].querySelector(".res.win") && items[1].querySelector(".res.draw"));
   T("...le rang sur le nombre de joueurs et les points (separes par « | »), le bilan avec des virgules", / \| 2e sur 23 \| 9 pts/.test(net(items[0].textContent)) &&/4 victoires, 1 nulle, 1 défaite/.test(net(items[0].textContent)), net(items[0].textContent));
   T("...les trois compteurs", net(vue().querySelector(".mt-tuiles").textContent).replace(/\s/g, "") === "3Tournois2Podiums11resplaces");
+  T("...sous les compteurs, les seuils dits en clair (essai du 5/12)", /Les podiums comptent à partir de 6 joueurs, les 1res places à partir de 4\./.test(net(vue().querySelector(".mt-tuiles").nextElementSibling.textContent)), vue().querySelector(".mt-tuiles").nextElementSibling && net(vue().querySelector(".mt-tuiles").nextElementSibling.textContent));
+  { const r = lire("functions/api/tournoi/regles.js"), m = lire("mes_tournois.js");
+    T("...et ces seuils sont ceux du serveur (PODIUM_MIN 6, VAINQUEUR_MIN 4)", /PODIUM_MIN = 6;/.test(r) && /VAINQUEUR_MIN = 4;/.test(r) && /\{ p: 6, v: 4 \}/.test(m)); }
   T("...et la duree de conservation", /Tes résultats sont gardés un an/.test(txt));
 
   /* Le classement d'un tournoi. */

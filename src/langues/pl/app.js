@@ -1774,6 +1774,7 @@ module.exports = {
 "Tournaments":"Turnieje",
 "Podiums":"Podia",
 "First places":"1. miejsca",
+"Podiums count from {p} players, first places from {v}.":"Podia liczą się od {p} graczy, 1. miejsca od {v}.",
 "Your tournaments":"Twoje turnieje",
 "You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Nie grałeś jeszcze w turnieju. Turniej jest w każdą sobotę i niedzielę o {time}: 30-minutowa arena Blitz otwarta dla wszystkich członków.",
 "Your results are kept for one year.":"Twoje wyniki są przechowywane przez rok.",

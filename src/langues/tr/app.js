@@ -1774,6 +1774,7 @@ module.exports = {
 "Tournaments":"Turnuvalar",
 "Podiums":"Podyumlar",
 "First places":"Birincilikler",
+"Podiums count from {p} players, first places from {v}.":"Podyumlar {p} oyuncudan, birincilikler {v} oyuncudan itibaren sayılır.",
 "Your tournaments":"Turnuvaların",
 "You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Henüz turnuva oynamadın. Her cumartesi ve pazar saat {time}'de bir turnuva var: tüm üyelere açık, 30 dakikalık bir Blitz arenası.",
 "Your results are kept for one year.":"Sonuçların bir yıl saklanır.",

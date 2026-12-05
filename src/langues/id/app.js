@@ -1774,6 +1774,7 @@ module.exports = {
 "Tournaments":"Turnamen",
 "Podiums":"Podium",
 "First places":"Juara 1",
+"Podiums count from {p} players, first places from {v}.":"Podium dihitung mulai {p} pemain, juara 1 mulai {v}.",
 "Your tournaments":"Turnamenmu",
 "You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.":"Kamu belum pernah ikut turnamen. Ada satu setiap Sabtu dan Minggu pukul {time}: arena Blitz 30 menit yang terbuka untuk semua anggota.",
 "Your results are kept for one year.":"Hasilmu disimpan selama satu tahun.",

@@ -34,3 +34,8 @@
 
 ## Reste
 - La fusion avec les autres sections (voir plus haut), puis la suite complète, par la session principale.
+
+## Réunion avec Penser avant de jouer (05/12, commit 0d118313c)
+- Penser (25-27, 3a1fe96a0) fusionné AVANT le Milieu : plan 25-27 puis 28-31, CHEMIN_SECTION_BADGE 6 = penser_fini, 7 = milieu_fini ; « À venir » = les finales avancées (10 langues).
+- Badges : 43 « apprendre », 319 visibles ; métaux 25-26 argent, 27 or, 28-30 argent, 31 or. `\u00ad` gardé écrit en clair dans les badges-textes.
+- Tests : badges_apprendre 218, sections 43, progression 224, penser 279, milieu 339, petits_points 87, noms_badges_cartes 39, traductions 130, positions (7 chapitres) 860, poids 43 (page allemande 479 729), tous à 0 FAIL.

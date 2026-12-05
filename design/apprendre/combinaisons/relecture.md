@@ -179,7 +179,7 @@ Ta dame et ton fou chassent le roi ensemble. Quatre coups, tous avec échec.
 
 **2.1** `8/p5kp/2P5/5pPQ/3P3P/2N5/PP5q/R3KBN1` bon coup : h5h6, puis g7f7, f1c4, f7e8, h6e6, e8f8, e6f7 (Stockfish 20 : mat en 4 coups ; premier coup refusé : c3e4, mat en 7 coups)
 - Consigne : Mat en quatre coups. Ta dame commence, ton fou suit.
-- Réussi : Dame en h6, fou en c4, dame en e6, et le mat en f7.
+- Réussi : Dame en h6, fou en c4, dame en e6, et ta dame fait mat en f7.
 
 **2.2** `3r2kr/pp6/8/2p5/3B4/P1N3Pp/1P1Qb2P/1B1R2K1` bon coup : d2g5, puis g8f7, g5g6, f7e7, d4f6, e7f8, d1d8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : d2e2, mat en 6 coups)
 - Consigne : Mat en quatre coups. Ta dame donne deux échecs, puis ton fou. Ta tour finit.

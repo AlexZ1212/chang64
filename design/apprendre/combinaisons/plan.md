@@ -92,7 +92,7 @@ Dans la maquette, les chapitres portent les numéros 25 à 27, et la section le 
 Les médailles : `design/badges/apprendre/planche-combinaisons-360.png`. Dessins faits avec des pièces et des pictos déjà au catalogue, dans des paires qui n'existent nulle part (rien téléchargé).
 
 ## Réponses d'Alexandre (05/12)
-A pour 1, 2, 4, 7 et 8. QCM 3 : A (les autres mats relevés par Stockfish sont acceptés ; petit ajout au site, rien de visuel, code à part si possible, sans envelopper de fonction). QCM 5 : boss 38 au niveau 3, avec un pion de moins. QCM 6 : la promotion en tour reste aux Finales avancées (leçon 35.4) ; la leçon 37.2 est remplacée par « Le moulin qui mange », placée après le premier moulin. Titre gardé : « Promouvoir et tourner ». Ensuite : relecture du français chapitre par chapitre (36, puis 37, puis 38), sans traduire avant son accord. Chapitre 36 validé le 05/12, et les coups qui continuent le moulin en 37.4.2 acceptés aussi.
+A pour 1, 2, 4, 7 et 8. QCM 3 : A (les autres mats relevés par Stockfish sont acceptés ; petit ajout au site, rien de visuel, code à part si possible, sans envelopper de fonction). QCM 5 : boss 38 au niveau 3, avec un pion de moins. QCM 6 : la promotion en tour reste aux Finales avancées (leçon 35.4) ; la leçon 37.2 est remplacée par « Le moulin qui mange », placée après le premier moulin. Titre gardé : « Promouvoir et tourner ». Ensuite : relecture du français chapitre par chapitre (36, puis 37, puis 38), sans traduire avant son accord. Chapitres 36 et 37 validés le 05/12, et les coups qui continuent le moulin en 37.4.2 acceptés aussi.
 
 ## QCM (conseil en premier)
 

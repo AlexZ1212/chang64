@@ -159,7 +159,7 @@ const chapitres = [
         exos: [
           { ref: "38.2.1", origine: "partie", fen: "8/p5kp/2P5/5pPQ/3P3P/2N5/PP5q/R3KBN1 w - - 0 1", sol: ["h5h6"], suite: ["g7f7", "f1c4", "f7e8", "h6e6", "e8f8", "e6f7"], suiteMat: true,
             consigne: "Mat en quatre coups. Ta dame commence, ton fou suit.",
-            apres: "Dame en h6, fou en c4, dame en e6, et le mat en f7." },
+            apres: "Dame en h6, fou en c4, dame en e6, et ta dame fait mat en f7." },
           { ref: "38.2.2", origine: "partie", fen: "3r2kr/pp6/8/2p5/3B4/P1N3Pp/1P1Qb2P/1B1R2K1 w - - 0 1", sol: ["d2g5"], suite: ["g8f7", "g5g6", "f7e7", "d4f6", "e7f8", "d1d8"], suiteMat: true,
             consigne: "Mat en quatre coups. Ta dame donne deux échecs, puis ton fou. Ta tour finit.",
             apres: "Dame en g5 puis en g6, ton fou donne échec en f6, et ta tour prend la tour d8 : mat." }

@@ -193,6 +193,8 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
   /* Section Defendre et sauver (QCM du 03/12). */
   parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 },
+  /* Section Penser avant de jouer (QCM du 05/12). */
+  revue: { manque: "b", niveau: 3 }, calculer: { manque: "n", niveau: 4 }, conclure: { manque: "r", niveau: 3 },
   /* Section Milieu de partie (QCM du 05/12). */
   attaque: { manque: "n", niveau: 4 } };
 /* Chapitres 29 a 31 (QCM du 05/12) : une partie deja commencee, tiree d'une partie

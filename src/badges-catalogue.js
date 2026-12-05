@@ -417,6 +417,15 @@ const BADGES_CATALOGUE = [
    "Avant de reprendre, tu regardes tes échecs et tes menaces. En allemand, ce coup s'appelle Zwischenzug."],
   ["defendre_fini","apprendre","Finir les leçons des trois chapitres de Défendre et sauver","Dur à cuire","une marmite",
    "Toute la section Défendre et sauver est faite. Te battre devient difficile."],
+  /* Section Penser avant de jouer (2026-12-05, planche acceptee par Alexandre). */
+  ["ch_revue","apprendre","Finir les leçons du chapitre 25 : Échecs, prises, menaces","Rien ne m'échappe","un fou et une liste cochée",
+   "Avant chaque coup, tu regardes tes échecs, tes prises et tes menaces, puis ceux de l'adversaire."],
+  ["ch_calculer","apprendre","Finir les leçons du chapitre 26 : Calculer","Tout calculé","un cavalier et des branches",
+   "Tu vois la partie deux ou trois coups plus loin, sans toucher les pièces."],
+  ["ch_conclure","apprendre","Finir les leçons du chapitre 27 : Gagner une partie gagnée","Sans trembler","une dame et une ancre",
+   "Quand tu as l'avantage, tu ne rends plus rien à l'adversaire."],
+  ["penser_fini","apprendre","Finir les leçons des trois chapitres de Penser avant de jouer","Tête froide","une tête et des circuits",
+   "Toute la section Penser avant de jouer est faite. Tu regardes, tu calcules, puis tu joues."],
   /* Section Milieu de partie (2026-12-05, planche acceptee par Alexandre). */
   ["ch_attaque","apprendre","Finir les leçons du chapitre 28 : Attaquer le roi","À l'assaut","un roi et une cible",
    "Tu sais amener tes pièces et tes pions contre le roi qui a roqué."],

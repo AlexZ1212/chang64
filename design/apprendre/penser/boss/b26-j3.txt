@@ -1,0 +1,8 @@
+b26 boss 4 joueur 3 partie 1 : g en 55 demi-coups, 72 s | {"g":1,"n":0,"p":0,"arret":0}
+b26 boss 4 joueur 3 partie 2 : n en 294 demi-coups, 275 s | {"g":1,"n":1,"p":0,"arret":0}
+b26 boss 4 joueur 3 partie 3 : g en 69 demi-coups, 90 s | {"g":2,"n":1,"p":0,"arret":0}
+b26 boss 4 joueur 3 partie 4 : g en 61 demi-coups, 80 s | {"g":3,"n":1,"p":0,"arret":0}
+b26 boss 4 joueur 3 partie 5 : p en 114 demi-coups, 140 s | {"g":3,"n":1,"p":1,"arret":0}
+b26 boss 4 joueur 3 partie 6 : g en 91 demi-coups, 108 s | {"g":4,"n":1,"p":1,"arret":0}
+b26 boss 4 joueur 3 partie 7 : n en 211 demi-coups, 272 s | {"g":4,"n":2,"p":1,"arret":0}
+b26 boss 4 joueur 3 partie 8 : g en 69 demi-coups, 88 s | {"g":5,"n":2,"p":1,"arret":0}

@@ -24,22 +24,25 @@
     "parer",
     "sauver",
     "intermediaire",
+    "revue",
+    "calculer",
+    "conclure",
     "attaque",
     "bonnespieces",
     "faiblesses",
     "prophylaxie"
   ],
   "aVenir": {
-    "en": "Coming next: thinking before you move.",
-    "fr": "À venir : penser avant de jouer.",
-    "es": "Próximamente: pensar antes de jugar.",
-    "pt": "Em breve: pensar antes de jogar.",
-    "de": "Demnächst: erst denken, dann ziehen.",
-    "ru": "Скоро: сначала думать, потом ходить.",
-    "it": "In arrivo: pensare prima di giocare.",
-    "tr": "Yakında: oynamadan önce düşünmek.",
-    "pl": "Wkrótce: najpierw myśl, potem ruch.",
-    "id": "Segera hadir: berpikir sebelum melangkah."
+    "en": "Coming next: advanced endgames.",
+    "fr": "À venir : les finales avancées.",
+    "es": "Próximamente: los finales avanzados.",
+    "pt": "Em breve: os finais avançados.",
+    "de": "Demnächst: fortgeschrittene Endspiele.",
+    "ru": "Скоро: сложные эндшпили.",
+    "it": "In arrivo: i finali avanzati.",
+    "tr": "Yakında: ileri oyun sonları.",
+    "pl": "Wkrótce: końcówki dla zaawansowanych.",
+    "id": "Segera hadir: akhir permainan lanjutan."
   },
   "sections": [
     {
@@ -208,6 +211,34 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "penser",
+      "de": "revue",
+      "titre": {
+        "en": "Think before you move",
+        "fr": "Penser avant de jouer",
+        "es": "Pensar antes de jugar",
+        "pt": "Pensar antes de jogar",
+        "de": "Denken vor dem Zug",
+        "ru": "Думай, прежде чем ходить",
+        "it": "Pensare prima di muovere",
+        "tr": "Oynamadan önce düşün",
+        "pl": "Pomyśl, zanim zagrasz",
+        "id": "Berpikir sebelum melangkah"
+      },
+      "desc": {
+        "en": "Go over checks, captures and threats, calculate correctly, and win the games you have already won.",
+        "fr": "Passer en revue les échecs, les prises et les menaces, calculer juste, et gagner les parties gagnées.",
+        "es": "Revisar los jaques, las capturas y las amenazas, calcular bien y ganar las partidas ganadas.",
+        "pt": "Revisar os xeques, as capturas e as ameaças, calcular bem e ganhar as partidas ganhas.",
+        "de": "Schachs, Schlagzüge und Drohungen durchgehen, richtig rechnen und gewonnene Partien auch gewinnen.",
+        "ru": "Перебирать шахи, взятия и угрозы, правильно считать и выигрывать выигранные партии.",
+        "it": "Passare in rassegna scacchi, catture e minacce, calcolare bene e vincere le partite già vinte.",
+        "tr": "Şahları, almaları ve tehditleri gözden geçirmek, doğru hesaplamak ve kazanılmış oyunları kazanmak.",
+        "pl": "Przeglądać szachy, bicia i groźby, dobrze liczyć i wygrywać wygrane partie.",
+        "id": "Memeriksa skak, makan, dan ancaman, menghitung dengan benar, dan memenangkan partai yang sudah menang."
       }
     },
     {

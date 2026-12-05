@@ -54,7 +54,7 @@ Boss : l'ordinateur au niveau 3, avec une tour de moins. Ta partie est gagnée d
 - Le site rejoue le contrôle à la profondeur 14 : même réponse partout.
 - Chaque phrase (« ta tour attaque… », « le roi n'a que g8… », « la tour fait mat en d1 ») est vérifiée par programme (`affirmations.js`, 153 phrases).
 - Contrôle complet : 790 points, aucun échec (`verifie.js`).
-- Dans ces positions, presque tout autre coup perd 1,5 pion ou plus : c'est donc une faute, en rouge. Un seul exercice (27.2.2) a un coup « il y a mieux ».
+- Notation du site, comme en Stratégie (règle de `fabrique.js`) : un coup est une faute s'il perd au moins 1,6 pion et qu'il est vraiment mauvais (sous -1, ou 1 pion sous le meilleur coup refusé), ou s'il a sa propre raison. Sinon, « il y a mieux », sans rouge. Résultat : 957 fautes et 117 coups « il y a mieux », dans 26 exercices sur 33.
 
 ### La force des boss
 Parties jouées par l'ordinateur du site contre lui-même, 8 parties par essai (`boss-joues.js`, résultats dans `boss/`). Tu as les Blancs.

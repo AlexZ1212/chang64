@@ -1,0 +1,209 @@
+Pomyśl, zanim zagrasz
+Przeglądać szachy, bicia i groźby, dobrze liczyć i wygrywać wygrane partie.
+Szachy, bicia, groźby
+Przed każdym ruchem spójrz na swoje szachy, swoje bicia i swoje groźby, a potem na te przeciwnika.
+Wszystkie twoje szachy
+Przed każdym ruchem przejrzyj wszystko, w tej kolejności: swoje szachy, swoje bicia, swoje groźby. Zacznij od szachów, nawet tych, które wyglądają, jakby oddawały bierkę. Przy każdym policz odpowiedzi przeciwnika: jeśli ma tylko jedną albo dwie, sprawdź, czy przegrywają.
+Czarny skoczek atakuje twojego hetmana. Zanim go uratujesz, spójrz na wszystkie swoje szachy: jeden z nich wygrywa czarnego hetmana.
+Czarny hetman musi zbić twoją wieżę, a twój hetman odbija z szachem. Jeśli król pójdzie na h7, twoja wieża bije hetmana.
+Pomysł lekcji: wieża na e8, szach, który wygrywa hetmana.
+Spójrz też na szachy swojej wieży: jeden z nich zostawia czarnym tylko dwie odpowiedzi.
+Król bije twojego hetmana: ten szach nic nie wygrywa.
+Czarny król idzie na e7, żeby zatrzymać twojego piona c7. Spójrz na wszystkie swoje szachy: jeden z nich zostawia mu tylko dwa pola, i oba przegrywają.
+Jeśli król pójdzie na e8, twoja wieża daje mata na d8. Jeśli pójdzie na e6, twoja wieża staje na d8 i broni pola c8 dla twojego piona.
+Pomysł lekcji: goniec na b4, szach, który zostawia królowi tylko dwa pola.
+Spójrz na szach swojego gońca i policz pola, które zostają królowi.
+Król idzie na d7, tuż obok c8, i zatrzymuje twojego piona.
+Piona e4 można zbić, ale najpierw spójrz na wszystkie swoje szachy. Jeden z nich zostawia czarnemu królowi tylko jedno pole, a twój pion h5 robi resztę.
+Król ma tylko g8. Potem twój pion idzie na h6, a twój hetman grozi matem na g7.
+Pomysł lekcji: hetman na f6, szach, który zostawia królowi jedno pole.
+Szukaj szacha hetmanem, który zostawia królowi jedno pole.
+Czarny hetman daje szacha na d1, a jego szachy już się nie kończą.
+Twoje groźby
+Groźba to ruch, który coś atakuje: bierkę bez obrony albo króla, żeby dać mu mata. Po swoich szachach i biciach szukaj swoich gróźb. Najlepsza zmusza przeciwnika, żeby rzucił wszystko i odpowiedział.
+Tu nie masz żadnego szacha. Szukaj groźby: twój hetman i twój goniec b2 mogą celować w to samo pole, tuż obok czarnego króla.
+Twój hetman i twój goniec celują w h8: grozisz matem na h8.
+Pomysł lekcji: hetman na e5, z groźbą mata na h8.
+Szukaj pola, na którym twój hetman, z pomocą gońca b2, grozi matem.
+Tu nie masz żadnego szacha. Szukaj groźby: jedna czarna bierka nie jest niczym broniona.
+Twoja wieża atakuje skoczka e7, którego nic nie broni. Jeśli nie ucieknie, zbijesz go z szachem.
+Pomysł lekcji: wieża na d7, która grozi skoczkowi bez obrony.
+Szukaj czarnej bierki, której nic nie broni, i zagroź jej.
+Wieża b7 odbija twojego gońca.
+Szach na nic
+Szach nie zawsze jest dobry. Zanim go dasz, zobacz, co może odpowiedzieć przeciwnik: jeśli zbija twoją bierkę albo jego król chowa się w bezpieczne miejsce, twój szach był na nic. Wtedy lepiej szukaj spokojnego ruchu.
+Czarna wieża atakuje twojego hetmana. Masz osiem szachów i żaden nie jest dobry. Uratuj hetmana na polu, z którego broni twojej wieży e5.
+Twój hetman jest bezpieczny i broni twojej wieży e5, którą atakuje czarny hetman.
+Pomysł lekcji: hetman na e4, spokojny ruch zamiast szacha.
+Tu nie ma szacha. Szukaj pola, z którego twój hetman broni wieży e5.
+Czarny hetman odbija na h6: oddałeś hetmana za wieżę.
+Skoczek bije twoją wieżę.
+Czarny hetman atakuje twojego gońca e2. Masz cztery szachy, ale zobacz, co odpowiadają czarne. Lepiej obroń gońca.
+Twoja wieża broni gońca. Każdy z twoich czterech szachów można było zbić.
+Pomysł lekcji: wieża na d2, żeby obronić gońca.
+Szukaj ruchu wieżą, który broni twojego gońca e2.
+Wieża a8 bije twoją wieżę.
+Czarny hetman bije twojego gońca z szachem.
+Bicie, które przegrywa
+Bierka, którą można zbić, kusi. Zanim zbijesz, spójrz na odpowiedź przeciwnika: szach, widełki, twoja bierka, która pada. Jeśli twoje bicie traci więcej, niż zyskuje, zagraj coś innego.
+Twój goniec może zbić piona h7. Najpierw zobacz, gdzie może skoczyć czarny skoczek. Lepiej obroń gońca e4, którego atakuje wieża d4.
+Twój goniec jest broniony. Gdybyś zbił na h7, skoczek dałby szacha na c4: twoja wieża c7 by go zbiła, a wieża d4 by ją odbiła.
+Pomysł lekcji: wieża na f4, która broni gońca zamiast bić.
+Szukaj ruchu wieżą, który broni twojego gońca e4.
+Skoczek daje szacha na c4: twoja wieża c7 go bije, a wieża d4 ją odbija.
+Twój hetman może zbić piona a4. Najpierw zobacz, gdzie może skoczyć skoczek d5. Lepiej szukaj ruchu, który atakuje dwie czarne bierki.
+Twój skoczek atakuje hetmana i wieżę g6. Gdyby twój hetman zbił na a4, skoczek dałby szacha na c3, atakując twojego hetmana.
+Pomysł lekcji: skoczek na e5, który atakuje hetmana i wieżę.
+Szukaj skoku skoczkiem, który atakuje dwie czarne bierki.
+Skoczek daje szacha na c3 i atakuje twojego hetmana: tracisz go.
+Wieża g6 odbija twojego hetmana.
+Jego szachy, jego bicia, jego groźby
+Po swoich ruchach spójrz na ruchy przeciwnika, w tej samej kolejności: jego szachy, jego bicia, jego groźby. Jego ostatni ruch często kryje atak. Znajdź go, zanim zagrasz.
+Czarny skoczek właśnie się ruszył. Zobacz, co teraz widzi goniec a6. Uratuj wieżę na polu, z którego sama atakuje.
+Goniec a6 atakował twoją wieżę f1. Twoja wieża idzie na e1 i atakuje skoczka e5.
+Pomysł lekcji: wieża na e1, bezpieczna i atakująca.
+Twoja wieża jest atakowana: szukaj pola, z którego sama atakuje.
+Goniec a6 bije twoją wieżę f1.
+Czarny skoczek idzie na d7. Co robi? Uratuj hetmana i nie przestawaj bronić piona c4.
+Twój hetman jest bezpieczny na b5 i broni piona c4. Twoja wieża nadal atakuje gońca e6.
+Pomysł lekcji: hetman na b5, bezpieczny, i broni piona c4.
+Szukaj bezpiecznego pola dla hetmana, z którego broni też piona c4.
+Skoczek bije twojego hetmana na b6.
+Boss: nic ci nie umknie
+Komputer gra na poziomie 3, bez jednego gońca. Przed każdym ruchem spójrz na szachy, bicia i groźby, twoje i jego. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Patrzysz na wszystko, zanim zagrasz.
+Liczyć
+Widzieć pozycję dwa albo trzy ruchy do przodu, nie dotykając bierek. Najpierw ruchy wymuszone.
+Wymuszona odpowiedź
+Liczyć to widzieć, co nadchodzi, nie dotykając bierek. Zacznij od ruchów wymuszonych: szacha, który zostawia przeciwnikowi tylko jedną odpowiedź. Wtedy wiesz, co zagra, i możesz zobaczyć ruch dalej.
+Szukaj szacha, który zostawia czarnemu królowi tylko jedną odpowiedź, a potem zobacz, co może zbić twoja wieża.
+Król ma tylko e7, bo twój goniec h3 broni d7. Potem twoja wieża bije wieżę h8.
+Pomysł lekcji: wieża na c8. Król ma tylko jedną odpowiedź, a wieża h8 pada.
+Szukaj szacha, który zostawia królowi jedno pole.
+Pion g7 odbija twoją wieżę.
+Szukaj szacha, który zostawia czarnemu królowi jedno pole. Potem spójrz na następny szach swojego hetmana: w co celuje?
+Król ma tylko f6. Twój hetman znowu daje szacha na h4, a potem bije wieżę e1.
+Pomysł lekcji: hetman na h5. Król ma tylko f6, a potem twój hetman znowu daje szacha, celując w wieżę.
+Król bije twojego hetmana.
+Goniec bije twojego hetmana.
+Szukaj szacha, który zostawia czarnym tylko jedną odpowiedź. Potem spójrz na swój następny ruch: znowu zostawia im jedną odpowiedź.
+Czarne muszą postawić wieżę na d7. Twój hetman bije ją z szachem, a królowi zostaje tylko b8.
+Pomysł lekcji: goniec na e6. Czarna wieża musi się zasłonić, a twój hetman ją bije.
+Szukaj szacha, który zostawia czarnym tylko jedną odpowiedź.
+Wieża h5 odbija twojego hetmana.
+Dwa ruchy dalej
+Dobry ruch nie zawsze wygrywa od razu. Zobacz, co może odpowiedzieć przeciwnik, a potem swój następny ruch. Jeśli każda odpowiedź zostawia ci wygrywający ruch, twój pierwszy ruch jest dobry.
+Czarny skoczek stoi na brzegu, na h4. Jeden ruch pionem sprawia, że twoja wieża go atakuje. Spójrz dwa ruchy dalej: co się stanie, jeśli zbije twojego piona?
+Twój pion otwiera linię poziomą: twoja wieża atakuje skoczka. Jeśli zbije na f5, twoja wieża daje szacha na g4 i atakuje gońca g2.
+Pomysł lekcji: pion na f5. Twoja wieża atakuje skoczka, a jeśli zbije na f5, goniec g2 pada.
+Przesuń piona, żeby twoja wieża zaatakowała skoczka, a potem spójrz dwa ruchy dalej.
+Dwa czarne gońce stoją na kolumnie d. Zaatakuj przedniego, a potem zobacz, co się stanie, jeśli odejdzie.
+Goniec d5 jest atakowany. Jeśli odejdzie, twoja wieża zbije gońca d6, którego nic nie broni.
+Pomysł lekcji: wieża na d1. Jeśli goniec d5 odejdzie, goniec d6 pada.
+Postaw wieżę na kolumnie dwóch gońców i spójrz ruch dalej.
+Liczyć do końca
+Gdy bierki są bite jedna po drugiej, licz aż do ostatniego bicia. Liczy się to, co zostaje na końcu, a nie pierwszy ruch.
+Czarny hetman idzie na h6, żeby się wymienić. Najpierw szukaj szacha, który zostawia tylko jedną odpowiedź, i policz do końca, co zostaje.
+Czarna wieża musi iść na f8. Bijesz hetmana, pion odbija, bijesz wieżę, król odbija: zostaje pięć pionów przeciw dwóm.
+Pomysł lekcji: wieża na a8. Czarne mają tylko jedną odpowiedź, i wszystko się wymienia aż do pięciu pionów przeciw dwóm.
+Porównaj natychmiastową wymianę hetmanów z szachem wieżą najpierw.
+Hetmany schodzą z planszy, ale czarna wieża f2 zostaje w grze: wygrywasz dużo mniej niż z szachem najpierw.
+Twoja wieża może się poświęcić z szachem. Policz do końca: kto co bije i co się dzieje z twoim pionem f6?
+Król musi zbić twoją wieżę, a twój goniec bije wieżę d7. Wieże zniknęły, twój goniec zostaje, a twojemu pionowi f6 brakuje już tylko dwóch pól do hetmana.
+Pomysł lekcji: wieża na e4. Król musi ją zbić, twój goniec bije wieżę d7, a twój pion biegnie.
+Jeden z twoich szachów oddaje wieżę, ale król nie ma wyboru. Policz, co dalej.
+Wszystkie jego odpowiedzi
+Ruch jest dobry, jeśli każda odpowiedź przeciwnika przegrywa, a nie tylko ta, której się spodziewasz. Po swoim ruchu zrób listę jego odpowiedzi, jedna po drugiej, i znajdź swoją odpowiedź na każdą.
+Twój skoczek d5 zasłania twojego hetmana. Szukaj skoku z szachem, a potem spójrz na wszystkie odpowiedzi czarnych.
+Twój skoczek daje szacha, a twój hetman atakuje hetmana d7. Cokolwiek odpowiedzą czarne, bijesz ich hetmana.
+Pomysł lekcji: skoczek na f6, szach i atak twojego hetmana naraz.
+Skocz skoczkiem z szachem: twój hetman d3 atakuje wtedy d7.
+Skoczka c3 można zbić, ale najpierw spójrz na swoje szachy. Przy jednym z nich policz wszystkie odpowiedzi czarnych: żadna ich nie ratuje.
+Jeśli król się ruszy, twoja wieża bije hetmana a8. Jeśli hetman zbije twoją wieżę, twój pion go odbija i zamienia się w hetmana z szachem.
+Pomysł lekcji: wieża na d8. Każda odpowiedź kosztuje czarne hetmana.
+Policz wszystkie odpowiedzi na swoje szachy: jeden z nich wygrywa czarnego hetmana.
+Czarny hetman daje szacha na a1, i jeszcze raz, i jeszcze: partia kończy się remisem.
+Wybrać jeden z dwóch ruchów
+Często dwa ruchy wyglądają dobrze. Policz oba trochę dalej i porównaj, co zostaje. Bicie nie zawsze jest najlepszym wyborem.
+Twojego gońca g7 atakuje wieża g8, a twoją wieżę d7 wieża b7. Porównaj dwa ruchy: zbić wieżę b7 albo dać szacha gońcem.
+Twój goniec ratuje się z szachem. Bijąc wieżę b7, zostawiałeś gońca g7 pod atakiem wieży g8.
+Pomysł lekcji: goniec na e5, który ratuje się z szachem.
+Porównaj wymianę na b7 z szachem swojego gońca.
+Król odbija na b7, a twój goniec g7 nadal jest atakowany.
+Skoczka d4 można zbić. Porównaj to z szachem hetmanem i zobacz, co potem może zrobić twój goniec b2.
+Jeśli czarny hetman zasłoni się na d8, twój hetman go bije. Jeśli król pójdzie na e7 albo skoczek zasłoni się na e8, twój goniec daje szacha na a3: czarny hetman musi się zasłonić, a twój goniec go bije. Jeśli król ucieknie na g8, twój hetman bije skoczka e8 i daje mata.
+Pomysł lekcji: hetman na c8, a potem szach gońcem na a3.
+Porównaj bicie na d4 z szachem hetmanem, dwa ruchy dalej.
+Wygrywasz skoczka, ale szach na c8 wygrywał dużo więcej.
+Boss: ruch przewagi
+Komputer gra na poziomie 4, bez jednego skoczka. Przed wymianą albo atakiem licz do końca. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Liczysz, zanim zagrasz.
+Wygrać wygraną partię
+Masz przewagę: nie zostawiaj przeciwnikowi już niczego, ani szachów bez końca, ani ruchu na twoją ostatnią linię, ani wiszącej bierki.
+Nie bij za szybko
+Masz przewagę. Kusi cię bicie? Najpierw zobacz, co oddaje przeciwnikowi: szacha, bierkę, piona, który przechodzi. Spokojny ruch często lepiej zachowuje przewagę niż bicie.
+Twoja wieża może zbić piona c2, ale która czarna bierka go broni? Lepiej obroń wieżę c1, którą atakuje wieża b1.
+Twój goniec broni wieży c1. Gdyby zbiła piona c2, goniec h7 by ją odbił.
+Pomysł lekcji: goniec na g5, który broni twojej wieży.
+Szukaj ruchu gońcem, który broni twojej wieży c1.
+Goniec h7 odbija twoją wieżę.
+Twoja wieża może zbić piona a6. Najpierw zobacz, gdzie czarny hetman mógłby dać szacha. Lepiej szukaj ataku na hetmana.
+Twoja wieża atakuje hetmana, a twój goniec jej broni. Bijąc na a6, pozwalałeś hetmanowi dać szacha na e5 z atakiem na twoją wieżę h8.
+Pomysł lekcji: wieża na f7, która atakuje hetmana, niczego nie oddając.
+Szukaj ruchu wieżą, który atakuje hetmana, pod osłoną twojego gońca.
+Hetman daje szacha na e5 i atakuje twoją wieżę h8.
+Czarna wieża poświęca się na f1. Jeśli twój król ją zbije, co zrobi pion h2? Lepiej szukaj szacha jedną ze swoich wież.
+Czarny król może iść tylko na f4 albo f5. Twoja wieża d8 da szacha na f8, a potem zbije wieżę f1.
+Pomysł lekcji: wieża na e2, szach zamiast bicia.
+Nie bij wieży f1 królem: szukaj szacha swoimi wieżami.
+Pion h2 zamienia się w hetmana z szachem.
+Jego ostatni pion
+Gdy wygrywasz, przeciwnikowi często zostaje pion bardzo blisko promocji. To jego ostatnia szansa: patrz na niego przed każdym ruchem i najpierw go zatrzymaj.
+Czarny pion g2 zaraz zamieni się w hetmana. Piona b5 można zbić, ale najpierw zatrzymaj piona g2.
+Twój król broni g1. Jeśli pion zamieni się w hetmana, twój król go zbije.
+Pomysł lekcji: król na f2, który zatrzymuje piona.
+Zbliż króla do pola, na którym pion zamienia się w hetmana.
+Pion zamienia się w hetmana z szachem.
+Pionowi e2 brakuje jednego kroku do hetmana. Zbicie tego piona kusi, ale policz, kto go broni. Lepiej zatrzymaj go na jego polu.
+Twoja wieża staje przed pionem: nie może już iść naprzód.
+Pomysł lekcji: wieża na e1, przed pionem.
+Postaw wieżę przed pionem e2.
+Wieża e7 odbija: oddałeś wieżę za piona.
+Ukryty mat
+Nawet gdy wygrywasz, twój król może dostać mata. Przed kuszącym ruchem spójrz na szachy przeciwnika: jeśli jeden z nich daje mata, nie pozwól na to.
+Piona c6 można zbić. Najpierw spójrz na szachy czarnych: jeden z nich byłby matem. Szukaj ruchu, który nie zostawia im tego mata.
+Twój hetman daje szacha na b7 i nie traci z oczu piona c6. Bicie na c6 od razu pozwalało wieży d4 dać mata na d1.
+Pomysł lekcji: hetman na b7, szach przed biciem na c6.
+Zanim zbijesz na c6, spójrz na szach wieży d4 na twojej pierwszej linii.
+Wieża d4 daje mata na d1.
+Czarna wieża g8 atakuje twojego hetmana. Piona h4 można zbić, ale zobacz, w co celuje stojący za nim hetman d5.
+Twój hetman staje między czarnym hetmanem a g2 i proponuje wymianę. Mat na g2 nie jest już możliwy.
+Pomysł lekcji: hetman na e4, między czarnym hetmanem a g2.
+Uratuj hetmana na polu, które zamyka czarnemu hetmanowi drogę do g2.
+Czarny hetman daje mata na g2.
+Jego własne szachy
+Szachy przeciwnika to jego ostatnia broń: szach, który wygrywa bierkę, albo szachy bez końca. Przed każdym ruchem zobacz, gdzie jego hetman i jego wieże mogą dać szacha, i nic im nie zostawiaj.
+Pion b2 zaraz zamieni się w hetmana, a piona h7 można zbić. Najpierw zobacz, gdzie czarny hetman może dać szacha. Szukaj własnego szacha, który rozwiązuje wszystko.
+Czarny król musi się ruszyć, a twój hetman bije piona b2. Bijąc na h7, pozwalałeś czarnemu hetmanowi dać szacha na f4 z atakiem na twojego skoczka.
+Pomysł lekcji: hetman na h8, szach, który celuje też w b2.
+Szukaj szacha hetmanem, który celuje też w piona b2.
+Czarny hetman daje szacha na f4 i atakuje twojego skoczka d2.
+Piona g6 można zbić. Najpierw spójrz, jakie szachy wieża d2 może dać twojemu królowi. Lepiej szukaj własnego szacha.
+Twój pion daje szacha. Jeśli król go zbije, twój hetman daje mata na e5. Bijąc na g6, pozwalałeś czarnej wieży zacząć szachy od d3.
+Pomysł lekcji: pion na f6, szach, który nic nie zostawia czarnym.
+Nie bij na g6: szukaj szacha pionem.
+Czarna wieża daje szacha na d3, a jej szachy już się nie kończą.
+Wszystko pod obroną
+Zanim zagrasz, sprawdź, czy każda twoja bierka zostaje broniona albo poza zasięgiem. Bierka zostawiona sama to szansa, na którą czeka przeciwnik.
+Piona a5 można zbić. Ale spójrz na swoje bierki: którą atakuje czarna wieża? Obroń ją.
+Twoja wieża broni gońca d3. Gdybyś zbił na a5, czarna wieża zbiłaby twojego gońca.
+Pomysł lekcji: wieża na d5, która broni twojego gońca.
+Szukaj pola, na którym twoja wieża broni gońca d3.
+Czarna wieża bije twojego gońca d3.
+Czarny hetman idzie zaatakować twojego gońca g4, którego nic nie broni. Pion d5 kusi: najpierw obroń gońca.
+Twój hetman broni gońca. Bijąc na d5, pozwalałeś czarnemu hetmanowi zbić twojego gońca z szachem.
+Pomysł lekcji: hetman na c8, który broni twojego gońca.
+Szukaj pola, z którego twój hetman broni gońca g4.
+Boss: pewna ręka
+Komputer gra na poziomie 3, bez jednej wieży. Twoja partia jest wygrana od początku: twoja rola to nic nie oddać. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz wygrać wygraną partię.

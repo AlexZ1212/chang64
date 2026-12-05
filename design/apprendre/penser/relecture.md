@@ -167,7 +167,7 @@ Quand les pièces se prennent l'une après l'autre, compte jusqu'à la dernière
 **3.2** `8/3r4/4RP1p/p5p1/P1P2kB1/7K/P6P/8` bon coup : e6e4 (Stockfish 20 : 18,92 ; premier coup refusé : g4h5, 9,31)
 - Les Noirs jouent d'abord : c7d7
 - Consigne : Ta tour peut se donner avec échec. Compte jusqu'au bout : qui prend quoi, et que devient ton pion f6 ?
-- Réussi : Le roi doit prendre ta tour, et ton fou prend la tour d7. Une tour contre une tour, et ton pion f6 n'est plus qu'à deux cases de devenir dame.
+- Réussi : Le roi doit prendre ta tour, et ton fou prend la tour d7. Les tours sont parties, ton fou reste, et ton pion f6 n'est plus qu'à deux cases de devenir dame.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Un de tes échecs donne ta tour, mais le roi n'a pas le choix. Compte la suite.
 
 ## Leçon 4 : Toutes ses réponses
@@ -198,7 +198,7 @@ Souvent, deux coups semblent bons. Calcule les deux un peu plus loin, et compare
 **5.2** `5k1r/5ppp/1q2pn2/3p4/3n1P2/1PQ5/NBPP2PP/4K2R` bon coup : c3c8 (Stockfish 20 : 9,36 ; premier coup refusé : c3d4, 5,28)
 - Les Noirs jouent d'abord : e8f8
 - Consigne : Le cavalier d4 est à prendre. Compare avec un échec de ta dame, et regarde ce que ton fou b2 peut faire ensuite.
-- Réussi : Si la dame noire se met en d8, ta dame la prend. Si le roi va en e7, ton fou fait échec en a3 : seule la dame noire peut se mettre devant, et ton fou la prend.
+- Réussi : Si la dame noire se met en d8, ta dame la prend. Si le roi va en e7, ou si le cavalier se met en e8, ton fou fait échec en a3 : la dame noire doit se mettre devant, et ton fou la prend. Si le roi fuit en g8, ta dame prend le cavalier e8 et fait mat.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Compare la prise en d4 et l'échec de ta dame, deux coups plus loin.
 - Raté avec c3d4 : Tu gagnes un cavalier, mais l'échec en c8 gagnait bien plus.
 

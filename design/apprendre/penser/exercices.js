@@ -136,7 +136,7 @@ const calculer = [
         faux: { "g6g7": "Le roi prend ta dame.", "g6h6": "Les dames partent, mais la tour noire f2 reste en jeu : tu gagnes bien moins qu'avec l'échec d'abord." } },
       { ref: "26.3.2", fen: "8/2r5/4RP1p/p5p1/P1P2kB1/7K/P6P/8 b - c3 0 52", avant: "c7d7", sol: ["e6e4"], aussi: [],
         consigne: "Ta tour peut se donner avec échec. Compte jusqu'au bout : qui prend quoi, et que devient ton pion f6 ?",
-        apres: "Le roi doit prendre ta tour, et ton fou prend la tour d7. Une tour contre une tour, et ton pion f6 n'est plus qu'à deux cases de devenir dame.",
+        apres: "Le roi doit prendre ta tour, et ton fou prend la tour d7. Les tours sont parties, ton fou reste, et ton pion f6 n'est plus qu'à deux cases de devenir dame.",
         idee: "L'idée de la leçon : la tour en e4. Le roi doit la prendre, ton fou prend la tour d7, et ton pion file.",
         mieux: "Un de tes échecs donne ta tour, mais le roi n'a pas le choix. Compte la suite." }
     ] },
@@ -166,7 +166,7 @@ const calculer = [
         faux: { "d7b7": "Le roi reprend en b7, et ton fou g7 est toujours attaqué." } },
       { ref: "26.5.2", fen: "4k2r/5ppp/1q2pn2/3p4/3n1P2/1PQ5/NBPP2PP/4K2R b Kk - 1 19", avant: "e8f8", sol: ["c3c8"], aussi: [],
         consigne: "Le cavalier d4 est à prendre. Compare avec un échec de ta dame, et regarde ce que ton fou b2 peut faire ensuite.",
-        apres: "Si la dame noire se met en d8, ta dame la prend. Si le roi va en e7, ton fou fait échec en a3 : seule la dame noire peut se mettre devant, et ton fou la prend.",
+        apres: "Si la dame noire se met en d8, ta dame la prend. Si le roi va en e7, ou si le cavalier se met en e8, ton fou fait échec en a3 : la dame noire doit se mettre devant, et ton fou la prend. Si le roi fuit en g8, ta dame prend le cavalier e8 et fait mat.",
         idee: "L'idée de la leçon : la dame en c8, puis l'échec du fou en a3.",
         mieux: "Compare la prise en d4 et l'échec de ta dame, deux coups plus loin.",
         faux: { "c3d4": "Tu gagnes un cavalier, mais l'échec en c8 gagnait bien plus." } }

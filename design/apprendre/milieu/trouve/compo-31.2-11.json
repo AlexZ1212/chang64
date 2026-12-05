@@ -1,0 +1,211 @@
+[
+ {
+  "t": "31.2",
+  "fen": "1n4kr/pp3ppp/2p5/3p4/3P4/2P1B1RP/PP3PP1/6K1 w - - 0 1",
+  "sol": "e3h6",
+  "cp": 488,
+  "gap": 202,
+  "deux": "e3f4:286",
+  "bons": 1,
+  "note": "menace h7h5 148/469",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "2n3k1/pp3ppp/2p5/3p4/R2P3r/2P4P/PP3PP1/1B4K1 w - - 0 1",
+  "sol": "b1f5",
+  "cp": 203,
+  "gap": 178,
+  "deux": "g2g3:25",
+  "bons": 1,
+  "note": "menace g7g6 2/186",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "3n2kb/pp3ppp/2pB4/3p4/3P4/1NP4P/PP3PP1/6K1 w - - 0 1",
+  "sol": "d6e7",
+  "cp": 275,
+  "gap": 78,
+  "deux": "g1f1:197",
+  "bons": 1,
+  "note": "menace f7f6 145/281",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/pp3ppp/1rp3b1/3pN3/3P4/2P4P/PP2RPP1/6K1 w - - 0 1",
+  "sol": "e5d7",
+  "cp": 446,
+  "gap": 96,
+  "deux": "e5c4:350",
+  "bons": 1,
+  "note": "menace f7f6 26/428",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "2nB2k1/pp3ppp/2p5/3p4/3P4/2P3NP/PP3PP1/4b1K1 w - - 0 1",
+  "sol": "d8g5",
+  "cp": 307,
+  "gap": 305,
+  "deux": "g1f1:2",
+  "bons": 1,
+  "note": "menace f7f6 -8/227",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "2n3k1/pp3ppp/2p5/3p2r1/R2P4/2P2B1P/PP3PP1/6K1 w - - 0 1",
+  "sol": "f3g4",
+  "cp": 204,
+  "gap": 167,
+  "deux": "h3h4:37",
+  "bons": 1,
+  "note": "menace f7f5 28/193",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "4N1k1/pp3ppp/2p3b1/3p4/3P2B1/2P4P/PP3PP1/n5K1 w - - 0 1",
+  "sol": "e8d6",
+  "cp": 153,
+  "gap": 78,
+  "deux": "g4c8:75",
+  "bons": 1,
+  "note": "menace f7f5 -177/176",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "4nrk1/pp3ppp/2p5/3p2B1/3P1R2/2P4P/PP3PP1/6K1 w - - 0 1",
+  "sol": "g5e7",
+  "cp": 316,
+  "gap": 324,
+  "deux": "g5d8:-8",
+  "bons": 1,
+  "note": "menace f7f6 -138/280",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6kr/pp3ppp/2p1n3/3p4/3P4/2P1R2P/PP2BPP1/6K1 w - - 0 1",
+  "sol": "e2g4",
+  "cp": 133,
+  "gap": 87,
+  "deux": "f2f4:46",
+  "bons": 1,
+  "note": "menace h7h5 19/183",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "1N4k1/pp3ppp/2p5/3p2n1/3P2B1/2Pb3P/PP3PP1/6K1 w - - 0 1",
+  "sol": "g4c8",
+  "cp": 243,
+  "gap": 213,
+  "deux": "b8d7:30",
+  "bons": 1,
+  "note": "menace f7f5 -48/242",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/ppn1Bppp/2p5/3p1r2/3P4/2P1R2P/PP3PP1/6K1 w - - 0 1",
+  "sol": "g2g4",
+  "cp": 392,
+  "gap": 216,
+  "deux": "f2f4:176",
+  "bons": 1,
+  "note": "menace h7h5 70/343",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6kn/pp1b1ppp/2p5/3p2B1/3P1R2/2P4P/PP3PP1/6K1 w - - 0 1",
+  "sol": "f4f3",
+  "cp": 338,
+  "gap": 110,
+  "deux": "g5d8:332",
+  "bons": 2,
+  "note": "menace f7f6 76/331",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6kn/pp1N1ppp/2p5/2Rp3r/3P4/2P4P/PP3PP1/6K1 w - - 0 1",
+  "sol": "c5a5",
+  "cp": 290,
+  "gap": 80,
+  "deux": "g1f1:210",
+  "bons": 1,
+  "note": "menace a7a6 126/323",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/pp1r1ppp/2p5/3p2R1/b2P4/2P3NP/PP3PP1/6K1 w - - 0 1",
+  "sol": "g3h5",
+  "cp": 185,
+  "gap": 159,
+  "deux": "g5e5:26",
+  "bons": 1,
+  "note": "menace f7f6 -50/175",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/pp3ppp/2pb1n2/3p4/3P3R/2P4P/PP3PPN/6K1 w - - 0 1",
+  "sol": "h2f3",
+  "cp": 249,
+  "gap": 71,
+  "deux": "h2g4:178",
+  "bons": 1,
+  "note": "menace g7g5 75/241",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "1b4k1/pp1B1ppp/2p5/3p4/3P4/2P4P/PP3PP1/3Nn1K1 w - - 0 1",
+  "sol": "d7f5",
+  "cp": 300,
+  "gap": 104,
+  "deux": "d7c8:196",
+  "bons": 1,
+  "note": "menace g7g6 -7/209",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "3b2kr/pp3ppp/2p5/3p4/3P4/2P4P/PPB2PP1/1R4K1 w - - 0 1",
+  "sol": "c2f5",
+  "cp": 90,
+  "gap": 64,
+  "deux": "b2b4:26",
+  "bons": 1,
+  "note": "menace g7g6 10/131",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/pp3ppp/2p3b1/3p4/3P2B1/N1P4P/PP1n1PP1/6K1 w - - 0 1",
+  "sol": "g4c8",
+  "cp": 180,
+  "gap": 187,
+  "deux": "g4e2:-7",
+  "bons": 1,
+  "note": "menace f7f5 -48/166",
+  "pieces": 4
+ },
+ {
+  "t": "31.2",
+  "fen": "6k1/ppb2ppp/2p5/3p4/B2P4/2P4P/PP3PPn/N5K1 w - - 0 1",
+  "sol": "a4d1",
+  "cp": 389,
+  "gap": 116,
+  "deux": "b2b4:273",
+  "bons": 1,
+  "note": "menace h7h5 153/350",
+  "pieces": 4
+ }
+]

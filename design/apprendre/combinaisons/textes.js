@@ -89,7 +89,7 @@ const chapitres = [
             consigne: "Ton pion e7 peut aller en e8. Choisis la pièce qui donne échec et attaque la dame.",
             apres: "Ton cavalier donne échec en e8 et attaque la dame d6 : tu la prends.",
             faux: { "e7e8q": "Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier." } },
-          { ref: "37.1.2", origine: "main", fen: "8/2P1q1pp/1k6/p7/P6P/6P1/7K/8 w - - 0 1", sol: ["c7c8n"], suite: ["b6c7", "c8e7"],
+          { ref: "37.1.2", origine: "main", fen: "8/2P1q1pp/1k6/p7/P6P/6P1/7K/8 w - - 0 1", sol: ["c7c8n"], suite: ["b6c5", "c8e7"],
             consigne: "Même idée : la dame noire e7 et le roi b6 sont à un saut de cavalier de c8.",
             apres: "Ton cavalier donne échec en c8 et attaque la dame e7 : tu la prends.",
             faux: { "c7c8q": "Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier." } }

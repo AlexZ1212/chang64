@@ -1,0 +1,193 @@
+Fortgeschrittene Endspiele
+Die Endspiele, die du am häufigsten triffst, und die, die du selten siehst: Türme, Freibauern, Dame gegen Bauer, seltene Matts.
+Turmendspiele
+Das häufigste Endspiel: dein Turm hinter deinem Bauern, der gegnerische König abgeschnitten, und die Verteidigung von hinten.
+Dein Turm hinter deinem Bauern
+Ein Freibauer kommt mit einem Turm hinter sich am besten voran: Je weiter er zieht, desto mehr Platz hat dein Turm, um ihn zu decken.
+Dein Bauer c6 ist ein Freibauer, und der schwarze Turm wartet auf c8 auf ihn. Stell deinen Turm hinter ihn.
+Von c2 aus deckt dein Turm deinen Bauern auf der ganzen Linie: auf c6, dann auf c7, wenn er vorrückt.
+Du würdest nicht mehr gewinnen.
+Dieselbe Idee auf der anderen Seite: Dein Bauer f6 ist ein Freibauer. Stell deinen Turm hinter ihn.
+Von f2 aus deckt dein Turm deinen Bauern auf der ganzen Linie: auf f6, dann auf f7, wenn er vorrückt.
+Den König abschneiden
+Der gegnerische König will sich vor deinen Bauern stellen. Stell deinen Turm auf eine Linie zwischen ihn und deinen Bauern: Er kommt nicht mehr durch.
+Der schwarze König will zurück vor deinen Bauern c5. Schneide ihm mit deinem Turm den Weg ab.
+Dein Turm hält die d-Linie: Der schwarze König kommt nicht mehr auf die Seite deines Bauern.
+Die Idee der Lektion: dein Turm nach d1, zwischen den schwarzen König und deinen Bauern.
+Such eine Linie zwischen dem schwarzen König und deinem Bauern.
+Der schwarze König will zurück vor deinen Bauern d5. Schneide ihm den Weg ab.
+Dein Turm hält die e-Linie: Der schwarze König kommt nicht mehr auf die Seite deines Bauern.
+Die Idee der Lektion: dein Turm nach e1, zwischen den schwarzen König und deinen Bauern.
+Der König bleibt bei seinem Bauern
+Dein Bauer ist einen Schritt von der Dame entfernt, und der gegnerische Turm gibt Schach. Dein König muss ausweichen, aber neben seinem Bauern bleiben: Sonst holt ihn der gegnerische König.
+Der schwarze Turm gibt Schach. Wohin geht dein König?
+Dein König deckt deinen Bauern c7: Der schwarze König kann ihn nicht schlagen.
+Die Idee der Lektion: Dein König bleibt neben deinem Bauern.
+Lass deinen König neben deinem Bauern.
+Der schwarze Turm würde deinen Turm schlagen.
+Dein König würde sich von seinem Bauern entfernen: Du würdest nicht mehr gewinnen.
+Noch ein Schach. Wohin geht dein König diesmal?
+Dein König deckt deinen Bauern g7: Der schwarze König kann ihn nicht schlagen.
+Die Falle auf der siebten Reihe
+Dein Bauer steht auf der siebten Reihe, dein Turm vor ihm, der gegnerische Turm dahinter. Steht der gegnerische König auch auf der siebten Reihe, zieh deinen Turm zur Seite: Schlägt der gegnerische Turm deinen Bauern, gewinnt ihn ein Schach.
+Der schwarze König steht auf d7, auf der siebten Reihe. Stell die Falle mit deinem Turm.
+Schlägt der schwarze Turm deinen Bauern, gibt dein Turm Schach auf h7 und schlägt im nächsten Zug den schwarzen Turm.
+Die Idee der Lektion: Dein Turm verlässt die a-Linie, weit weg vom schwarzen König, auf der achten Reihe.
+Lass deinen Turm auf der achten Reihe, weit weg vom schwarzen König.
+Dieselbe Falle auf der anderen Seite: Der schwarze König steht auf e7.
+Schlägt der schwarze Turm deinen Bauern, gibt dein Turm Schach auf a7 und schlägt im nächsten Zug den schwarzen Turm.
+Die Idee der Lektion: Dein Turm verlässt die h-Linie, weit weg vom schwarzen König, auf der achten Reihe.
+Schachs von hinten
+Du verteidigst gegen einen König und einen Bauern. Wenn der Bauer vorrückt, schützt er seinen König nicht mehr: Schick deinen Turm weit nach hinten, um Schach zu geben.
+Der schwarze Bauer ist gerade nach e3 gezogen. Schick deinen Turm weit hinter den schwarzen König.
+Von b8 aus kann dein Turm auf f8 Schach geben, von hinten: Der Bauer e3 schützt den schwarzen König nicht.
+Die Idee der Lektion: dein Turm weit hinter dem schwarzen König, auf der b-Linie.
+Zieh deinen Turm auf der b-Linie weiter nach oben.
+Du würdest verlieren.
+Der schwarze Bauer ist gerade nach d3 gezogen. Du bist dran: dieselbe Verteidigung.
+Von f8 aus kann dein Turm auf c8 Schach geben, von hinten: Der Bauer d3 schützt den schwarzen König nicht.
+Die Idee der Lektion: dein Turm weit hinter dem schwarzen König, auf der f-Linie.
+Zieh deinen Turm auf der f-Linie weiter nach oben.
+Der Boss: zwei Bauern mehr
+Der Computer spielt auf Stufe 3, mit König und Turm. Du hast zwei Bauern mehr. Halte deinen Turm aktiv, rück mit deinem König vor und mach eine Dame. Du darfst einen Zug zurücknehmen.
+Boss besiegt. Turmendspiele machen dir keine Angst mehr.
+Der Freibauer
+Einem Bauern den Weg öffnen, das Rennen zur Dame gewinnen, einen Turm mit zwei Bauern schlagen und die Fernopposition nehmen.
+Der Durchbruch
+Drei Bauern gegen drei Bauern, und der gegnerische König weit weg: Zieh den mittleren. Was Schwarz auch schlägt, einer deiner Bauern kommt durch.
+Deine Bauern f5, g5 und h5 stehen den schwarzen Bauern gegenüber, und der schwarze König ist weit weg. Öffne den Weg.
+Schlägt h7 auf g6, zieh f6: Nach dem Schlagen wird dein h-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.
+Dieselbe Idee auf dem anderen Flügel. Der schwarze König ist weit weg: Öffne den Weg.
+Schlägt a7 auf b6, zieh c6: Nach dem Schlagen wird dein a-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.
+Diesmal im Zentrum. Welchen Bauern ziehst du?
+Schlägt c7 auf d6, zieh e6: Nach dem Schlagen wird dein c-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.
+Ziehen oder laufen
+Dein Bauer und der des Gegners laufen um die Wette zur Dame. Zähl die Züge, bevor du spielst: Solltest du deinen Bauern ziehen oder mit deinem König laufen?
+Der schwarze König ist weit weg von deinem Bauern h4, und dein König ist nah am Bauern c4. Was machst du?
+Der schwarze König holt deinen h-Bauern nicht mehr ein. Und wenn der Bauer c4 vorrückt, hält dein König ihn auf.
+Diesmal ist der schwarze Bauer g4 schneller als dein Bauer a4. Lauf zuerst mit deinem König hin, um ihn aufzuhalten.
+Dein König hält den Bauern g4 auf. Der schwarze König dagegen ist zu weit weg, um deinen Bauern a4 aufzuhalten.
+Die Idee der Lektion: Dein König läuft sofort zum Bauern g4.
+Halte zuerst den schwarzen Bauern mit deinem König auf.
+Dame mit Schach
+In einem Rennen machen beide eine Dame. Kommt deine Dame mit Schach, verliert der Gegner einen Zug: Oft bleibt ihm keine Zeit mehr für seine eigene.
+Beide Bauern werden gleich zur Dame. Mach deine zuerst, mit Schach.
+Schach: Der schwarze König muss ziehen, und deine Dame hat Zeit, den Bauern b2 aufzuhalten.
+Die Idee der Lektion: eine Dame auf g8, mit Schach.
+Such die Dame, die Schach gibt.
+Dein Bauer b7 und der schwarze Bauer g2 werden gleich zur Dame. Mach deine mit Schach.
+Schach auf der Diagonale: Der schwarze König muss ziehen, und deine Dame hat Zeit, den Bauern g2 aufzuhalten.
+Zwei Bauern gegen einen Turm
+Zwei Bauern nebeneinander, ganz nah an der Dame, können einen Turm schlagen. Zieh den, den der andere deckt und der droht, zur Dame zu werden.
+Deine Bauern f6 und g6 sind zwei Schritte von der Dame entfernt. Welchen ziehst du?
+Dein Bauer f7 wird von g6 gedeckt und droht, auf f8 zur Dame zu werden: Der schwarze Turm kann nicht alles aufhalten.
+Der schwarze Turm würde auf h2 mattsetzen.
+Dieselbe Idee auf der anderen Seite. Welchen ziehst du?
+Dein Bauer c7 wird von b6 gedeckt und droht, auf c8 zur Dame zu werden: Der schwarze Turm kann nicht alles aufhalten.
+Der schwarze Turm würde auf a2 mattsetzen.
+Die Fernopposition
+In Kapitel 8 standen sich die Könige mit einem Feld dazwischen gegenüber. Aus größerer Entfernung, mit drei Feldern dazwischen, ist es genauso: Wer ziehen muss, weicht aus.
+Dein Bauer c3 steht weit hinten. Stell deinen König dem schwarzen König gegenüber, aus der Ferne.
+Dein König auf e4 steht dem schwarzen König auf e8 gegenüber, mit drei Feldern dazwischen: Der schwarze König muss ausweichen, und dein König kommt durch.
+Die Partie wäre remis.
+Dieselbe Idee mit deinem Bauern f3. Wohin geht dein König?
+Dein König auf d4 steht dem schwarzen König auf d8 gegenüber, mit drei Feldern dazwischen: Der schwarze König muss ausweichen, und dein König kommt durch.
+Der Boss: drei Bauern gegen zwei
+Der Computer spielt auf Stufe 3. Auf deiner Seite drei Bauern gegen zwei: Mach daraus einen Freibauern, zieh ihn im richtigen Moment, mach eine Dame und dann matt. Du darfst einen Zug zurücknehmen.
+Boss besiegt. Dein Freibauer ist bis ans Ende gekommen.
+Dame gegen einen Bauern
+Einen Bauern mit deiner Dame aufhalten: sein Umwandlungsfeld bewachen, Schach geben, deinen König heranholen, und erkennen, wann es remis ist.
+Das Umwandlungsfeld bewachen
+Eine Dame hält einen Bauern auf zwei Arten auf: Sie bewacht das Feld, auf dem er zur Dame wird, oder sie fesselt ihn an seinen König.
+Der Bauer b2 wird gleich auf b1 zur Dame. Bewach dieses Feld mit deiner Dame.
+Von h7 aus bewacht deine Dame b1: Zieht der Bauer dorthin, schlägst du ihn.
+Die Idee der Lektion: deine Dame auf h7, die b1 bewacht.
+Such ein Feld, von dem aus deine Dame b1 bewacht.
+Der Bauer e2 wird gleich zur Dame. Diesmal fessle ihn an seinen König.
+Von a2 aus greift deine Dame e2 an, mit dem schwarzen König direkt dahinter: Der Bauer kann nicht mehr vorrücken.
+Die Idee der Lektion: deine Dame auf a2, die den Bauern fesselt.
+Such das Feld, von dem aus deine Dame den Bauern an den schwarzen König fesselt.
+Der Bauer d2 wird gleich zur Dame, und deine Dame ist weit weg. Fessle ihn an seinen König.
+Von h2 aus greift deine Dame d2 an, mit dem schwarzen König direkt dahinter: Der Bauer kann nicht mehr vorrücken.
+Die Idee der Lektion: deine Dame auf h2, die den Bauern fesselt.
+Das Schach, das Zeit gewinnt
+Deine Dame ist weit vom Bauern weg? Gib Schach: Der gegnerische König muss ziehen, statt eine Dame zu machen, und deine Dame kommt näher.
+Der Bauer e2 wird gleich zur Dame. Gib das Schach, das deine Dame näher bringt.
+Schach: Der schwarze König muss ziehen, bevor er eine Dame macht, und deine Dame hat Zeit, e1 zu bewachen.
+Die Idee der Lektion: Schach auf f4, auf der Linie des schwarzen Königs.
+Such ein Schach, das deine Dame näher an den Bauern bringt.
+Dieselbe Idee mit dem Bauern d2. Gib das Schach, das deine Dame näher bringt.
+Schach: Der schwarze König muss ziehen, bevor er eine Dame macht, und deine Dame hat Zeit, d1 zu bewachen.
+Die Idee der Lektion: Schach auf c4, auf der Linie des schwarzen Königs.
+Der König vor seinem Bauern
+Zwing den gegnerischen König mit Schachs, sich vor seinen Bauern zu stellen. Solange er dort steht, kann der Bauer nicht vorrücken, und dein König kommt einen Schritt näher.
+Gib das Schach, das den schwarzen König zwingt, sich vor seinen Bauern zu stellen.
+Der schwarze König muss nach d1, vor seinen Bauern, sonst schlägst du den Bauern: Dein König hat Zeit für einen Schritt.
+Die Idee der Lektion: Schach auf c3, um den schwarzen König nach d1 zu drängen.
+Such das Schach, das den schwarzen König vor seinen Bauern drängt.
+Dieselbe Idee auf der anderen Seite. Gib das richtige Schach.
+Der schwarze König muss nach e1, vor seinen Bauern, sonst schlägst du den Bauern: Dein König hat Zeit für einen Schritt.
+Die Idee der Lektion: Schach auf f3, um den schwarzen König nach e1 zu drängen.
+Der Läuferbauer
+Gegen einen Läuferbauern versteckt sich der gegnerische König in der Ecke: Schlägst du den Bauern, ist es patt. Steht dein König aber ganz nah, gibt es Besseres: ein Matt.
+Den Bauern c2 zu schlagen wäre patt. Bring deinen König näher: Das Matt kommt.
+Dein König steht ganz nah: Was Schwarz auch spielt, du setzt in höchstens zwei Zügen matt.
+Die Idee der Lektion: dein König nach c3, ganz nah an der Ecke.
+Bring deinen König näher an die Ecke, ohne den Bauern zu schlagen.
+Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.
+Dasselbe mit dem Bauern f2. Mach kein Patt: Finde das Matt.
+Die Idee der Lektion: dein König nach f3, ganz nah an der Ecke.
+Der Randbauer
+Mit einem Randbauern versteckt sich der verteidigende König in der Ecke, und das Patt rettet ihn oft. Wenn du angreifst, such das Matt, ohne Patt zu machen. Wenn du verteidigst, bleib in der Ecke.
+Dein König steht ganz nah. Setz matt, ohne Patt zu machen.
+Matt: Der schwarze König ist von seinem eigenen Bauern in der Ecke eingesperrt.
+Diesmal hast du den Randbauern, und die schwarze Dame gibt Schach. Wohin geht dein König?
+Dein König bleibt neben deinem Bauern, nah an der Ecke: Die schwarze Dame kann nicht gewinnen, die Partie ist remis.
+Dein König würde die Ecke verlassen: Die schwarze Dame würde gewinnen.
+Der Boss: Dame gegen einen Bauern
+Der Computer spielt auf Stufe 3, mit einem Bauern einen Schritt vor der Dame. Halte ihn mit Schachs auf, hol deinen König heran und setz dann matt. Ist der Bauer geschlagen, hast du 50 Züge, um mattzusetzen. Du darfst einen Zug zurücknehmen.
+Boss besiegt. Kein Bauer kommt an deiner Dame vorbei.
+Seltene Matts
+Mattsetzen mit zwei Läufern, mit einem Bauern, mit einer gut gewählten Umwandlung, mit einem Springer in der Ecke.
+Zwei Läufer nebeneinander
+Zwei Läufer nebeneinander bilden eine Mauer: Der gegnerische König kann sie nicht überqueren. Schieb diese Mauer näher heran, um ihm weniger Platz zu lassen.
+Stell deinen Läufer neben den anderen, um eine Mauer zu bilden.
+Deine Läufer auf g4 und h4 bilden eine Mauer: Der schwarze König erreicht nur noch 9 Felder.
+Die Idee der Lektion: dein Läufer nach g4, neben den anderen.
+Stell deine beiden Läufer nebeneinander, nah am schwarzen König.
+Der schwarze König würde deinen Läufer schlagen.
+Noch eine Mauer zu bauen. Welchen Läufer ziehst du?
+Deine Läufer auf f4 und g4 bilden eine Mauer: Der schwarze König erreicht nur noch 10 Felder.
+Die Idee der Lektion: dein Läufer nach f4, neben den anderen.
+Die Läufer stehen weit voneinander entfernt. Bau die Mauer, die den schwarzen König einsperrt.
+Deine Läufer auf a3 und b3 bilden eine Mauer: Der schwarze König erreicht nur noch 12 Felder.
+Die Idee der Lektion: dein Läufer nach b3, neben den anderen.
+Das Matt mit zwei Läufern
+Um mit zwei Läufern mattzusetzen, treib den gegnerischen König in eine Ecke. Dein König bewacht die Felder ringsum, ein Läufer gibt Schach, der andere bewacht das letzte Feld.
+Setz in einem Zug matt.
+Matt. Dein Läufer e5 gibt Schach, dein Läufer b3 bewacht g8, und dein König bewacht g7 und h7.
+Setz in zwei Zügen matt. Beginne mit einem Schach, das den schwarzen König in die Ecke treibt.
+Matt. Dein Läufer e6 bewacht g8, und dein König bewacht g7 und h7.
+Der schwarze König steht in der Ecke. Setz matt.
+Der Bauer, der mattsetzt
+Auch ein Bauer kann mattsetzen, wenn der gegnerische König von seinen eigenen Bauern und von deinem König blockiert wird.
+Matt. Dein Bauer g7 gibt Schach, dein König deckt ihn und bewacht g8, und der Bauer h7 blockiert seinen eigenen König.
+Dieselbe Idee in der anderen Ecke. Setz in einem Zug matt.
+Matt. Dein Bauer b7 gibt Schach, dein König deckt ihn und bewacht b8, und der Bauer a7 blockiert seinen eigenen König.
+Die richtige Umwandlung
+Ein Bauer, der am Ende ankommt, wird nicht immer zur Dame. Manchmal macht eine Dame patt, während ein Turm oder ein Springer mattsetzt.
+Setz in zwei Zügen matt. Dein Bauer f7 kommt ans Ende: Welche Figur wählst du?
+Matt. Mit einer Dame auf f8 wäre es patt gewesen: Der schwarze König hatte keinen Zug mehr.
+Der schwarze König hatte nur ein Feld. Setz matt.
+Setz in einem Zug matt. Dein Bauer g7 kommt ans Ende: Welche Figur wählst du?
+Matt. Dein Springer g8 gibt Schach, dein König bewacht g5, g6 und g7, und die Bauern h5 und h7 blockieren ihren König.
+Deine Dame gibt kein Schach: Das ist kein Matt.
+Der Springer in der Ecke
+König und Springer setzen einen einzelnen König nie matt. Aber wenn der gegnerische König hinter seinem eigenen Bauern feststeckt, reicht der Springer.
+Matt. Dein Springer b3 gibt Schach, dein König bewacht b1 und b2, und der Bauer a2 blockiert seinen eigenen König.
+Setz in zwei Zügen matt. Sperr zuerst den schwarzen König in der Ecke ein: Sein Bauer muss dann ziehen.
+Matt. Dein Springer b3 gibt Schach, und der Bauer a2 blockiert seinen eigenen König.
+Der schwarze Bauer blockiert jetzt seinen König. Setz matt.
+Der Boss: zwei Läufer gegen einen König
+Der Computer hat nur noch seinen König. Bau mit deinen Läufern eine Mauer, treib den schwarzen König in eine Ecke und setz dann matt. Du hast 50 Züge. Du darfst einen Zug zurücknehmen.
+Boss besiegt. Selbst seltene Matts beherrschst du.

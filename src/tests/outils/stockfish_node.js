@@ -38,6 +38,14 @@ async function ouvrir(nom) {
       const best = bm ? bm.split(/\s+/)[1] : null;
       return { cp, mate, best: best && best !== "(none)" ? best : null };
     },
+    /* Nouvelle partie : table et historiques vides, comme un moteur neuf (2026-12-05). */
+    async neuf() {
+      capture = true; lignes = [];
+      await cmd("ucinewgame"); await cmd("isready");
+      const ok = await attendre(/^readyok/, 30000);
+      capture = false;
+      if (!ok) throw new Error("Stockfish ne repond plus (pas de readyok)");
+    },
     /* Chaque coup legal, evalue en le jouant puis en demandant la reponse :
        plus sur que MultiPV pour comparer TOUS les coups d'une position. */
     async coups(Game, fen, prof, avant) {

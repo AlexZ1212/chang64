@@ -109,7 +109,8 @@ Chapitre 38 et médailles validés. `fabrique.js` écrit `src/chemin/attirer.jso
 - Les autres coups relevés (QCM 3) : champ `suiteAussi` dans le fichier du chapitre, recopié dans la page par `chemin_build.js`, lu par `src/chemin_aussi.js`, abonné au nouveau point « lecon:essai » (`debutEssai`, ui3.js ; rang dans `AIG_ORDRE`). Aucune fonction enveloppée. Joué l'un d'eux, l'exercice est réussi tout de suite, avec la phrase de fin.
 - À savoir pour la suite : `suiteMat` n'est pas recopié dans la page (déjà vrai avant moi) : au dernier coup d'une suite, un autre mat serait refusé. Ici, les 4 autres mats du dernier coup (37.5.2, 38.1.2, 38.5.1) sont dans `suiteAussi`, et `check_chemin_combinaisons` vérifie qu'aucun ne manque.
 - Médailles au catalogue (4), symboles dans `symboles.js`, textes en 10 langues, nouveauté du 05/12 en tête de `nouveautes.json`, `CHAPITRES_CONNUS`, test `check_chemin_combinaisons.js`.
-- À la réunion avec les chapitres 25 à 35 : dans `apprendre.js`, `CHEMIN_SECTION_BADGE` donne ici le rang 6 à « Magicien » (rang réel une fois tout réuni : après Penser, Milieu de partie et Finales avancées) ; `check_badges_apprendre.js` (sections et métaux), les totaux de badges (314 ici) et `aVenir` sont à recaler.
+- Réunis le 05/12 aux chapitres 25 à 35 (claude/apprendre-finales2-6527a7, d0ed136a7) : chapitres 36 à 38 après le 35, « Magicien » au rang 9 de `CHEMIN_SECTION_BADGE`, 52 badges dans la famille « apprendre », 328 visibles, `aVenir` « À venir : autour de l'échiquier ».
+- 37.1.2 : la défense des Noirs devient b6c5 au lieu de b6c7. Avec la table de Stockfish vidée avant chaque exercice (d0ed136a7), b6c7 tombait à 62 centipions du meilleur coup (seuil 60). Aucun texte ne nomme la case du roi, le cavalier prend la dame e7 pareil.
 
 ## QCM (conseil en premier)
 

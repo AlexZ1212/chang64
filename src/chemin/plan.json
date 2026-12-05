@@ -24,6 +24,17 @@
     "parer",
     "sauver",
     "intermediaire",
+    "revue",
+    "calculer",
+    "conclure",
+    "attaque",
+    "bonnespieces",
+    "faiblesses",
+    "prophylaxie",
+    "tours",
+    "pionpasse",
+    "damepion",
+    "matsrares",
     "attirer",
     "tourner",
     "bout"
@@ -207,6 +218,90 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "penser",
+      "de": "revue",
+      "titre": {
+        "en": "Think before you move",
+        "fr": "Penser avant de jouer",
+        "es": "Pensar antes de jugar",
+        "pt": "Pensar antes de jogar",
+        "de": "Denken vor dem Zug",
+        "ru": "Думай, прежде чем ходить",
+        "it": "Pensare prima di muovere",
+        "tr": "Oynamadan önce düşün",
+        "pl": "Pomyśl, zanim zagrasz",
+        "id": "Berpikir sebelum melangkah"
+      },
+      "desc": {
+        "en": "Go over checks, captures and threats, calculate correctly, and win the games you have already won.",
+        "fr": "Passer en revue les échecs, les prises et les menaces, calculer juste, et gagner les parties gagnées.",
+        "es": "Revisar los jaques, las capturas y las amenazas, calcular bien y ganar las partidas ganadas.",
+        "pt": "Revisar os xeques, as capturas e as ameaças, calcular bem e ganhar as partidas ganhas.",
+        "de": "Schachs, Schlagzüge und Drohungen durchgehen, richtig rechnen und gewonnene Partien auch gewinnen.",
+        "ru": "Перебирать шахи, взятия и угрозы, правильно считать и выигрывать выигранные партии.",
+        "it": "Passare in rassegna scacchi, catture e minacce, calcolare bene e vincere le partite già vinte.",
+        "tr": "Şahları, almaları ve tehditleri gözden geçirmek, doğru hesaplamak ve kazanılmış oyunları kazanmak.",
+        "pl": "Przeglądać szachy, bicia i groźby, dobrze liczyć i wygrywać wygrane partie.",
+        "id": "Memeriksa skak, makan, dan ancaman, menghitung dengan benar, dan memenangkan partai yang sudah menang."
+      }
+    },
+    {
+      "id": "milieu",
+      "de": "attaque",
+      "titre": {
+        "en": "Middlegame",
+        "fr": "Milieu de partie",
+        "es": "Medio juego",
+        "pt": "Meio-jogo",
+        "de": "Mittelspiel",
+        "ru": "Миттельшпиль",
+        "it": "Mediogioco",
+        "tr": "Oyun ortası",
+        "pl": "Gra środkowa",
+        "id": "Permainan tengah"
+      },
+      "desc": {
+        "en": "Attack the king, choose your best pieces, aim at weak points, and spoil your opponent's plans.",
+        "fr": "Attaquer le roi, choisir tes meilleures pièces, viser les points faibles, et gêner les plans de l'adversaire.",
+        "es": "Ataca al rey, elige tus mejores piezas, apunta a los puntos débiles y estorba los planes del rival.",
+        "pt": "Ataque o rei, escolha suas melhores peças, mire nos pontos fracos e atrapalhe os planos do adversário.",
+        "de": "Den König angreifen, deine besten Figuren wählen, auf Schwächen zielen und die Pläne des Gegners stören.",
+        "ru": "Атаковать короля, выбирать лучшие фигуры, бить по слабостям и мешать планам соперника.",
+        "it": "Attaccare il re, scegliere i tuoi pezzi migliori, mirare ai punti deboli e ostacolare i piani dell'avversario.",
+        "tr": "Şaha saldır, en iyi taşlarını seç, zayıf noktaları hedefle ve rakibin planlarını boz.",
+        "pl": "Atakuj króla, wybieraj najlepsze figury, celuj w słabe punkty i psuj plany przeciwnika.",
+        "id": "Serang raja, pilih buah terbaikmu, incar titik lemah, dan ganggu rencana lawan."
+      }
+    },
+    {
+      "id": "finales5",
+      "de": "tours",
+      "titre": {
+        "en": "Advanced endgames",
+        "fr": "Finales avancées",
+        "es": "Finales avanzados",
+        "pt": "Finais avançados",
+        "de": "Fortgeschrittene Endspiele",
+        "ru": "Сложные эндшпили",
+        "it": "Finali avanzati",
+        "tr": "İleri oyun sonları",
+        "pl": "Końcówki dla zaawansowanych",
+        "id": "Akhir permainan lanjutan"
+      },
+      "desc": {
+        "en": "The endgames you meet most often, and the ones you rarely see: rooks, passed pawns, queen against pawn, rare mates.",
+        "fr": "Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares.",
+        "es": "Los finales que más te encontrarás, y los que se ven pocas veces: torres, peones pasados, dama contra peón, mates raros.",
+        "pt": "Os finais que você mais encontra, e os que quase nunca aparecem: torres, peões passados, dama contra peão, mates raros.",
+        "de": "Die Endspiele, die du am häufigsten triffst, und die, die du selten siehst: Türme, Freibauern, Dame gegen Bauer, seltene Matts.",
+        "ru": "Эндшпили, которые встречаются чаще всего, и те, что попадаются редко: ладьи, проходные пешки, ферзь против пешки, редкие маты.",
+        "it": "I finali che incontri più spesso, e quelli che si vedono di rado: torri, pedoni passati, donna contro pedone, matti rari.",
+        "tr": "En sık karşılaşılan oyun sonları ve nadiren görülenler: kaleler, geçer piyonlar, piyona karşı vezir, nadir matlar.",
+        "pl": "Końcówki, które spotyka się najczęściej, i te, które widuje się rzadko: wieże, wolne piony, hetman przeciw pionowi, rzadkie maty.",
+        "id": "Akhir permainan yang paling sering kamu temui, dan yang jarang terlihat: benteng, pion bebas, menteri lawan pion, skakmat langka."
       }
     },
     {

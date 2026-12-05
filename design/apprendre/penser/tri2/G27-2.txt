@@ -1,0 +1,56 @@
+## Gg0E 9 pieces, materiel 3 | 8/8/8/4k3/1p1NP3/1P1K4/1p5r/1R6 w - - 1 54 | avant d5e5
+   Nf3+:607 Nc6+:396 Kc4:347 Ke3:333 Rd1:328 Ne2:320 | ecart 211 | echecs Nf3+:607 Nc6+:396
+   bon : Nf3+ Kd6 Nxh2 Ke5 Nf3+ Ke6 Kc4
+   tentant Rxb2 (-6) : Rxb2 Rxb2 Nc6+ Kf4 Na5
+## GmE 10 pieces, materiel 4 | 3R4/p7/p7/B4k2/8/6p1/4R1Kp/5r2 w - - 4 47 | avant e4f5
+   Rf8+:612 Rh8:14 Rd5+:10 Kxg3:-156 Rf2+:-276 Re5+:-471 | ecart 598 | echecs Rf8+:612 Rd5+:10 Rf2+:-276 Re5+:-471
+   bon : Rf8+ Kg5 Rxf1 h1=Q+ Rxh1 Kf6 Kxg3
+   tentant Kxg3 (-156) : Kxg3 h1=Q Rf8+ Kg6 Re6+
+## GmE 11 pieces, materiel 3 | 8/8/R7/1p5R/2k3P1/K1P5/P4r1P/r7 w - - 7 37 | avant d5c4
+   Rc6+:224 Rc5+:-919 Ra4+:#-4 Ra7:#-1 Ra8:#-1 Rb6:#-1 | ecart 1143 | echecs Rc6+:224 Rc5+:-919 Ra4+:-19600
+   bon : Rc6+ Kd3 Rd5+ Ke4 Rd4+ Ke5 Rc5+
+   tentant Rxb5 (-19900) : Rxb5 Raxa2#
+## Gg0E 11 pieces, materiel 3 | 3k4/3n1R2/8/5p2/PP1r1N2/8/5b2/2R2K2 w - - 0 1 | avant d5d4
+   Ne6+:604 Ne2:421 Kxf2:346 Rc2:339 Rxf5:329 Ng6:327 | ecart 183 | echecs Ne6+:604 Rxd7+:21 Rf8+:3 Rc8+:2
+   bon : Ne6+ Ke8 Rh7 Nb6 Nxd4 Bxd4 a5
+   tentant Rxd7+ (21) : Rxd7+ Kxd7 Nd5 Rxd5 Kxf2
+## Gg 11 pieces, materiel 3 | 8/6pk/3q3p/RP5P/1P6/K1Q5/8/1b6 w - - 1 48 | avant e4b1
+   Ra7:574 Kb2:305 b6:304 Ra6:299 Qb2:272 Qb3:271 | ecart 269 | echecs Qxg7+:-533 Qc2+:-697 Qd3+:-19500
+   bon : Ra7 Qf8 b6 Be4 Rc7 Qg8 Kb2
+   tentant Qxg7+ (-533) : Qxg7+ Kxg7 Ra7+ Kf8 Ra8+
+## GgE 11 pieces, materiel 3 | 2k5/R7/2pR4/8/4p3/1r5P/1p6/1b2KB2 w - - 0 1 | avant a2b1
+   Ba6+:451 Rg6:324 Rh6:265 Rf6:245 Re6:234 Rxc6+:-18 | ecart 127 | echecs Ba6+:451 Rxc6+:-18 Ra8+:-249 Rc7+:-588 Rd8+:-613
+   bon : Ba6+ Kb8 Rdd7 Bd3 Rdb7+ Rxb7 Rxb7+
+   tentant Rxc6+ (-18) : Rxc6+ Kb8 Ra3 Rxa3 Rb6+
+## Gg 11 pieces, materiel 3 | 7R/2k1q3/p4R2/3B4/P2n3P/8/6PK/8 w - - 0 1 | avant b8c7
+   Rf7:591 Rh7:446 Rhh6:281 Rhf8:0 Rfh6:0 Rff8:-4 | ecart 145 | echecs Rc6+:-369 Rc8+:-423
+   bon : Rf7 Nf3+ gxf3 Kd7 Rxe7+ Kxe7 Kh3
+   tentant Rxa6 (-190) : Rxa6 Qe5+ g3 Qxh8 Ra7+
+## Gg 12 pieces, materiel 4 | Q7/5p1k/7p/3p4/3b1qB1/3P4/2R3KP/8 w - - 11 47 | avant d6f4
+   Qc8:470 Bd7:0 Bc8:0 Bf3:0 Be2:0 Bh3:0 | ecart 470 | echecs Bf5+:-117 Qg8+:-621 Qh8+:-625
+   bon : Qc8 Qe3 Qf5+ Kg8 Bh5 Qg5+ Qxg5+
+   tentant Qxd5 (-516) : Qxd5 Qxg4+ Kf1 Qd1+ Kg2
+## GgE 12 pieces, materiel 6 | 4Q3/5pk1/7p/2P3pP/p2PK1B1/6r1/8/8 w - - 0 1 | avant a3g3
+   Qe5+:#9 Kf5:742 Be6:732 c6:681 Be2:668 Kd5:640 | ecart 18358 | echecs Qe5+:19100 Qg8+:-357 Qh8+:-388 Qxf7+:-457 Qf8+:-490
+   bon : Qe5+ f6 Qxg3 Kf7 c6 a3 Qxa3
+   tentant Qxf7+ (-457) : Qxf7+ Kxf7 Be2 a3 Bc4+
+## GgE 12 pieces, materiel 6 | 4k3/p4n2/p5QP/4p3/P7/1rP5/8/R5K1 w - - 0 33 | avant d8f7
+   Qe6+:#7 Rf1:1880 h7:1313 Rd1:927 Qc6+:908 Qg8+:897 | ecart 17420 | echecs Qe6+:19300 Qc6+:908 Qg8+:897 Qxf7+:9
+   bon : Qe6+ Kf8 Rf1 Rb7 Qc8+ Ke7 Qxb7+
+   tentant Qxf7+ (9) : Qxf7+ Kxf7 Kf2 Kg6 Rh1
+## Gg0EP 13 pieces, materiel 3 | 1Q6/5pk1/2p3p1/5PR1/3P1n2/5K2/1P1r3b/8 w - - 1 34 | avant g8g7
+   f6+:520 Qe8:342 Qe5+:339 Qd8:268 Qd6:249 Qa7:237 | ecart 178 | echecs f6+:520 Qe5+:339 Rxg6+:0 Qg8+:-481 Qf8+:-511 Qh8+:-513
+   bon : f6+ Kh6 Re5 Rd3+ Ke4 Rxd4+ Kxd4
+   tentant fxg6 (0) : fxg6 Rd3+ Ke4 Rxd4+ Ke3
+## Gg0E 13 pieces, materiel 5 | 5r2/6bk/p6N/Pr1Q4/8/1p2RP2/6P1/7K w - - 0 1 | avant g8h7
+   Qe4+:399 Qd3+:164 Qd6:92 Qd7:84 Qd1:82 Qd2:77 | ecart 235 | echecs Qe4+:399 Qd3+:164 Qf5+:-523 Qg8+:-582
+   bon : Qe4+ Kxh6 Rxb3 Rxa5 Rb7 Rb5 Re7
+   tentant Qxb5 (21) : Qxb5 axb5 Rxb3 Kxh6 Rxb5
+## GmE 13 pieces, materiel 5 | 7R/8/5p2/3kn3/3b2pP/8/PP1Q1r1P/7K w - - 0 49 | avant f5f2
+   Rd8+:562 Qd1:219 Qa5+:205 Qxf2:205 Qe1:170 Qc1:40 | ecart 343 | echecs Rd8+:562 Qa5+:205 Qxd4+:-533
+   bon : Rd8+ Ke6 Qxd4 Rf1+ Kg2 Rf3 Re8+
+   tentant Qxd4+ (-533) : Qxd4+ Kxd4 Rd8+ Ke4 Kg1
+## GgE 14 pieces, materiel 10 | Q2Q4/6kp/P7/8/2bp1q2/6p1/3p1P1P/5RK1 w - - 0 1 | avant g4g3
+   Qh8+:#6 hxg3:1112 Qe7+:1021 Qa7+:935 Qb7+:933 Qd7+:817 | ecart 18288 | echecs Qh8+:19400 Qe7+:1021 Qa7+:935 Qb7+:933 Qd7+:817 Qf8+:531 Qg8+:391 Qg5+:51 Qc7+:48 Qxd4+:-223 Qf6+:-278
+   bon : Qh8+ Kh6 Qc6+ Kg5 Qg7+ Kh5 Qxh7+
+   tentant Qxd4+ (-223) : Qxd4+ Qxd4 Qf3 Bxf1 Qb7+

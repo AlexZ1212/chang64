@@ -1,0 +1,357 @@
+{
+ "33.1.1": {
+  "fen": "1k6/5ppp/8/5PPP/8/8/8/K7 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "g5g6",
+    "cp": 926,
+    "mate": null
+   },
+   {
+    "u": "a1b2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "f5f6",
+    "cp": -695,
+    "mate": null
+   },
+   {
+    "u": "h5h6",
+    "cp": -745,
+    "mate": null
+   },
+   {
+    "u": "a1a2",
+    "cp": -748,
+    "mate": null
+   },
+   {
+    "u": "a1b1",
+    "cp": -751,
+    "mate": null
+   }
+  ]
+ },
+ "33.1.2": {
+  "fen": "6k1/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "b5b6",
+    "cp": 894,
+    "mate": null
+   },
+   {
+    "u": "h1g2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h1h2",
+    "cp": -717,
+    "mate": null
+   },
+   {
+    "u": "h1g1",
+    "cp": -721,
+    "mate": null
+   },
+   {
+    "u": "c5c6",
+    "cp": -774,
+    "mate": null
+   },
+   {
+    "u": "a5a6",
+    "cp": -856,
+    "mate": null
+   }
+  ]
+ },
+ "33.1.3": {
+  "fen": "8/2ppp3/8/2PPP3/8/8/7k/K7 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "d5d6",
+    "cp": 829,
+    "mate": null
+   },
+   {
+    "u": "a1a2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a1b2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a1b1",
+    "cp": -46,
+    "mate": null
+   },
+   {
+    "u": "c5c6",
+    "cp": -816,
+    "mate": null
+   },
+   {
+    "u": "e5e6",
+    "cp": -830,
+    "mate": null
+   }
+  ]
+ },
+ "33.3.1": {
+  "fen": "k7/6P1/8/8/7K/8/1p6/8 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "g7g8q",
+    "cp": 18600,
+    "mate": 14
+   },
+   {
+    "u": "g7g8r",
+    "cp": 432,
+    "mate": null
+   },
+   {
+    "u": "h4g5",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h4h5",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h4g4",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h4g3",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h4h3",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "g7g8n",
+    "cp": -758,
+    "mate": null
+   },
+   {
+    "u": "g7g8b",
+    "cp": -837,
+    "mate": null
+   }
+  ]
+ },
+ "33.3.2": {
+  "fen": "8/1P6/8/8/8/K7/6pk/8 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "b7b8q",
+    "cp": 1217,
+    "mate": null
+   },
+   {
+    "u": "b7b8r",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "b7b8b",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3a4",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3b4",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3b3",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3a2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3b2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "b7b8n",
+    "cp": -1346,
+    "mate": null
+   }
+  ]
+ },
+ "33.4.1": {
+  "fen": "8/8/5PP1/8/5k2/7K/r7/8 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "f6f7",
+    "cp": 1999,
+    "mate": null
+   },
+   {
+    "u": "g6g7",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "h3h4",
+    "cp": -19900,
+    "mate": -1
+   }
+  ]
+ },
+ "33.4.2": {
+  "fen": "8/8/1PP5/8/2k5/K7/7r/8 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "c6c7",
+    "cp": 1488,
+    "mate": null
+   },
+   {
+    "u": "b6b7",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "a3a4",
+    "cp": -19900,
+    "mate": -1
+   }
+  ]
+ },
+ "boss": {
+  "fen": "8/pp3kpp/8/8/4K3/8/PPP3PP/8 w - - 0 1",
+  "prof": 24,
+  "cp": 471,
+  "mate": null,
+  "best": "e4e5"
+ },
+ "33.2.1": {
+  "fen": "8/8/8/2k5/2p4P/8/8/3K4 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "h4h5",
+    "cp": 1396,
+    "mate": null
+   },
+   {
+    "u": "d1c2",
+    "cp": 19,
+    "mate": null
+   },
+   {
+    "u": "d1d2",
+    "cp": 6,
+    "mate": null
+   },
+   {
+    "u": "d1e1",
+    "cp": 2,
+    "mate": null
+   },
+   {
+    "u": "d1e2",
+    "cp": 1,
+    "mate": null
+   },
+   {
+    "u": "d1c1",
+    "cp": 1,
+    "mate": null
+   }
+  ]
+ },
+ "33.2.2": {
+  "fen": "8/8/8/7k/P5p1/3K4/8/8 w - - 0 1",
+  "avant": null,
+  "prof": 20,
+  "coups": [
+   {
+    "u": "d3e2",
+    "cp": 8115,
+    "mate": null
+   },
+   {
+    "u": "d3e3",
+    "cp": 1114,
+    "mate": null
+   },
+   {
+    "u": "a4a5",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "d3d2",
+    "cp": 0,
+    "mate": null
+   },
+   {
+    "u": "d3c4",
+    "cp": -1454,
+    "mate": null
+   },
+   {
+    "u": "d3d4",
+    "cp": -4392,
+    "mate": null
+   },
+   {
+    "u": "d3e4",
+    "cp": -5650,
+    "mate": null
+   },
+   {
+    "u": "d3c3",
+    "cp": -5746,
+    "mate": null
+   },
+   {
+    "u": "d3c2",
+    "cp": -5811,
+    "mate": null
+   }
+  ]
+ }
+}

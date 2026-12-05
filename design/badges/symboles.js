@@ -50,6 +50,15 @@ function F(nom, tr = "") {
 /* Sujet principal decale en bas a gauche, accent en haut a droite : ils ne
    doivent jamais se toucher (regle d'Alexandre, verifiee par verif-contacts). */
 const G = "translate(-5.5 5.5) scale(.82)";
+/* Dessins faits main de la section Finales avancees (05/12), repere -24..24 */
+const FA2_CREUX = 'style="fill:var(--oeil);stroke:none"';
+const FA2_ANCRE = `<path fill-rule="evenodd" d="M0 -23a6 6 0 1 1 0 12a6 6 0 1 1 0-12zM0 -20a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"/><rect x="-2.6" y="-12" width="5.2" height="31" rx="1.5"/><rect x="-11" y="-8" width="22" height="4.6" rx="2.3"/><path d="M-19.5 3A19.5 19.5 0 0 0 19.5 3L14.5 3A14.5 14.5 0 0 1 -14.5 3Z"/><path d="M-23 7L-17 -2L-12 8Z"/><path d="M23 7L17 -2L12 8Z"/>`;
+const FA2_MUR = [[-21, -16, 19, 9], [0, -16, 21, 9], [-21, -4, 9, 9], [-10, -4, 20, 9], [12, -4, 9, 9], [-21, 8, 19, 9], [0, 8, 21, 9]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join("")
+  + `<path ${FA2_CREUX} d="M1 -18L-4 -6L3 -1L-3 9L2 18L5.5 18L1 9L7 -1L0.5 -6L5 -18Z"/>`;
+const FA2_oct = r => Array.from({ length: 8 }, (_, k) => { const a = (22.5 + 45 * k) * Math.PI / 180; return (r * Math.cos(a)).toFixed(2) + " " + (r * Math.sin(a)).toFixed(2); }).join("L");
+const FA2_STOP = `<path d="M${FA2_oct(17)}Z" transform="translate(3 -3)"/><rect ${FA2_CREUX} x="-7" y="-6" width="20" height="6" rx="1.5"/>`;
+const FA2_DIAMANT = `<path d="M-20 -6L-12 -17L12 -17L20 -6L0 20Z"/><rect ${FA2_CREUX} x="-19" y="-7.2" width="38" height="2.2"/><path ${FA2_CREUX} d="M-7.5 -5L-0.8 15L-4.2 -5Z"/><path ${FA2_CREUX} d="M7.5 -5L0.8 15L4.2 -5Z"/><path ${FA2_CREUX} d="M-12.5 -16.5L-9.5 -16.5L-6.5 -7.2L-9.5 -7.2Z"/><path ${FA2_CREUX} d="M12.5 -16.5L9.5 -16.5L6.5 -7.2L9.5 -7.2Z"/>`;
+const FA2 = corps => `<g data-accent="1"><g fill="currentColor" transform="translate(14.5 -14.5) scale(.5)">${corps}</g></g>`;
 const A = nom => `<g data-accent="1">${F(nom, "translate(14.5 -14.5) scale(.5)")}</g>`;
 const AP = l => P(l, "translate(14 -12) scale(.46)");
 /* Chiffres dans la typo du "64" du logo : JetBrains Mono 700, approche -0,03 em. */
@@ -371,6 +380,24 @@ const S = {
   ch_sauver: [P("k", G) + A("lifebuoy"), "argent"],
   ch_intermediaire: [P("q", G) + A("pause-circle"), "or"],
   defendre_fini: [F("cooking-pot"), "or"],
+  /* Section Penser avant de jouer (05/12, a valider sur planche) : chapitres 25 a 27, et la section. */
+  ch_revue: [P("b", G) + A("list-checks"), "argent"],
+  ch_calculer: [P("n", G) + A("git-branch"), "argent"],
+  ch_conclure: [P("q", G) + A("anchor"), "or"],
+  penser_fini: [F("head-circuit"), "or"],
+  /* Section Milieu de partie (05/12, a valider sur planche) : chapitres 28 a 31, et la section. */
+  ch_attaque: [P("k", G) + A("target"), "argent"],
+  ch_bonnespieces: [P("b", G) + A("wrench"), "argent"],
+  ch_faiblesses: [P("p", G) + A("bandaids"), "argent"],
+  ch_prophylaxie: [P("n", G) + A("prohibit"), "or"],
+  milieu_fini: [F("hammer"), "or"],
+  /* Section Finales avancees (05/12, planche acceptee par Alexandre) : chapitres 32 a 35, et la section.
+     Petits signes dessines a la main (FA2, apprendre/planche-finales2.js) : aucun n'existe dans Phosphor au catalogue. */
+  ch_tours: [P("r", G) + FA2(FA2_ANCRE), "argent"],
+  ch_pionpasse: [P("p", G) + FA2(FA2_MUR), "argent"],
+  ch_damepion: [P("q", G) + FA2(FA2_STOP), "or"],
+  ch_matsrares: [P("n", G) + FA2(FA2_DIAMANT), "or"],
+  finales5_fini: [P("b", "translate(-10.5 2) scale(.7)") + P("b", "translate(10.5 2) scale(.7)"), "or"],
   /* Section Combinaisons (05/12, planche acceptee par Alexandre) : chapitres 36 a 38, et la section
      (dessins faits par design/badges/apprendre/symboles-combinaisons.js). */
   ch_attirer: [P("r", G) + A("gift"), "argent"],

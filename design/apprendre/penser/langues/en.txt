@@ -1,0 +1,209 @@
+Think before you move
+Go over checks, captures and threats, calculate correctly, and win the games you have already won.
+Checks, captures, threats
+Before every move, look at your checks, your captures and your threats, then at your opponent's.
+All your checks
+Before every move, go through everything, in this order: your checks, your captures, your threats. Start with the checks, even the ones that seem to give a piece away. For each one, count your opponent's replies: if there are only one or two, see whether they lose.
+The black knight attacks your queen. Before you save it, look at all your checks: one of them wins the black queen.
+The black queen has to take your rook, and your queen takes it back with check. If the king goes to h7, your rook takes the queen.
+The idea of the lesson: the rook to e8, the check that wins the queen.
+Look at your rook's checks too: one of them leaves Black only two replies.
+The king takes your queen: this check wins nothing.
+The black king comes to e7 to stop your pawn on c7. Look at all your checks: one of them leaves it only two squares, and both lose.
+If the king goes to e8, your rook mates on d8. If it goes to e6, your rook comes to d8 and guards c8 for your pawn.
+The idea of the lesson: the bishop to b4, the check that leaves the king only two squares.
+Look at your bishop's check, and count the squares the king has left.
+The king goes to d7, right next to c8, and it stops your pawn.
+The pawn on e4 can be taken, but first look at all your checks. One of them leaves the black king only one square, and your pawn on h5 does the rest.
+The king only has g8. Your pawn then comes to h6, and your queen threatens mate on g7.
+The idea of the lesson: the queen to f6, the check that leaves the king only one square.
+Look for the queen check that leaves the king only one square.
+The black queen checks on d1, and its checks never stop.
+Your threats
+A threat is a move that attacks something: an undefended piece, or the king, to mate it. After your checks and your captures, look for your threats. The best one forces your opponent to drop everything to answer it.
+You have no checks here. Look for a threat: your queen and your bishop on b2 can aim at the same square, right next to the black king.
+Your queen and your bishop aim at h8: you threaten mate on h8.
+The idea of the lesson: the queen to e5, threatening mate on h8.
+Look for the square where your queen, helped by the bishop on b2, threatens mate.
+You have no checks here. Look for a threat: one black piece is not guarded by anything.
+Your rook attacks the knight on e7, and nothing guards it. If it doesn't move, you take it with check.
+The idea of the lesson: the rook to d7, threatening the undefended knight.
+Look for a black piece that nothing guards, and threaten it.
+The rook on b7 takes your bishop back.
+A check for nothing
+A check is not always good. Before you play it, look at what your opponent can reply: if they take your piece, or if their king steps to safety, your check was for nothing. Then look for a quiet move instead.
+The black rook attacks your queen. You have eight checks, and none of them is good. Save your queen on a square where it guards your rook on e5.
+Your queen is safe, and it guards your rook on e5, which the black queen attacks.
+The idea of the lesson: the queen to e4, a quiet move rather than a check.
+No check here. Look for a square where your queen guards the rook on e5.
+The black queen takes back on h6: you gave your queen for a rook.
+The knight takes your rook.
+The black queen attacks your bishop on e2. You have four checks, but look at what Black replies. Guard your bishop instead.
+Your rook guards your bishop. Each of your four checks could be taken.
+The idea of the lesson: the rook to d2, to guard your bishop.
+Look for the rook move that guards your bishop on e2.
+The rook on a8 takes your rook.
+The black queen takes your bishop with check.
+A capture that loses
+A piece you can take is tempting. Before you take, look at your opponent's reply: a check, a fork, one of your pieces falling. If your capture loses more than it wins, play something else.
+Your bishop can take the pawn on h7. First, look at where the black knight can jump. Guard your bishop on e4 instead, attacked by the rook on d4.
+Your bishop is guarded. If you took h7, the knight checked on c4: your rook on c7 took it, and the rook on d4 took your rook back.
+The idea of the lesson: the rook to f4, guarding your bishop instead of capturing.
+Look for the rook move that guards your bishop on e4.
+The knight checks on c4: your rook on c7 takes it, and the rook on d4 takes your rook back.
+Your queen can take the pawn on a4. First, look at where the knight on d5 can jump. Look instead for a move that attacks two black pieces.
+Your knight attacks the queen and the rook on g6. If your queen had taken a4, the knight checked on c3, attacking your queen.
+The idea of the lesson: the knight to e5, attacking the queen and the rook.
+Look for the knight jump that attacks two black pieces.
+The knight checks on c3 and attacks your queen: you lose it.
+The rook on g6 takes your queen back.
+Their checks, their captures, their threats
+After your moves, look at your opponent's, in the same order: their checks, their captures, their threats. Their last move often hides an attack. Find it before you play.
+The black knight has just moved. Look at what the bishop on a6 sees now. Save your rook on a square from which it attacks.
+The bishop on a6 was attacking your rook on f1. Your rook goes to e1, and it attacks the knight on e5.
+The idea of the lesson: the rook to e1, safe, and attacking.
+Your rook is attacked: look for the square where it attacks in turn.
+The bishop on a6 takes your rook on f1.
+The black knight comes to d7. What does it do? Save your queen, and keep your pawn on c4 guarded.
+Your queen is safe on b5, and it guards your pawn on c4. Your rook still attacks the bishop on e6.
+The idea of the lesson: the queen to b5, safe, and guarding your pawn on c4.
+Look for a safe square for your queen, from which it also guards your pawn on c4.
+The knight takes your queen on b6.
+The boss: nothing gets past you
+The computer plays at level 3, without a bishop. Before every move, look at the checks, the captures and the threats, yours and theirs. No clock, and you can take a move back.
+Boss beaten. You look at everything before you move.
+Calculate
+See the position two or three moves ahead, without touching the pieces. Forced moves first.
+The forced reply
+Calculating means seeing what comes next without touching the pieces. Start with forced moves: a check that leaves your opponent only one reply. Then you know what they will play, and you can see one move further.
+Look for the check that leaves the black king only one reply, then see what your rook can take.
+The king only has e7, because your bishop on h3 guards d7. Your rook then takes the rook on h8.
+The idea of the lesson: the rook to c8. The king has only one reply, and the rook on h8 falls.
+Look for the check that leaves the king only one square.
+The pawn on g7 takes your rook back.
+Look for the check that leaves the black king only one square. Then look at your queen's next check: what does it aim at?
+The king only has f6. Your queen checks again on h4, and then it takes the rook on e1.
+The idea of the lesson: the queen to h5. The king only has f6, then your queen checks again while aiming at the rook.
+The king takes your queen.
+The bishop takes your queen.
+Look for the check that leaves Black only one reply. Then look at your next move: it again leaves them only one reply.
+Black has to put their rook on d7. Your queen takes it with check, and the king only has b8 left.
+The idea of the lesson: the bishop to e6. The black rook has to block, and your queen takes it.
+Look for the check that leaves Black only one reply.
+The rook on h5 takes your queen back.
+Two moves ahead
+A good move doesn't always win right away. Look at what your opponent can reply, then at your next move. If every reply leaves you a winning move, your first move is good.
+The black knight is on the edge, on h4. One pawn move gets it attacked by your rook. Look two moves ahead: what happens if it takes your pawn?
+Your pawn opens the rank: your rook attacks the knight. If it takes on f5, your rook checks on g4 and attacks the bishop on g2.
+The idea of the lesson: the pawn to f5. Your rook attacks the knight, and if it takes on f5, the bishop on g2 falls.
+Push a pawn so that your rook attacks the knight, then look two moves ahead.
+The two black bishops are on the d-file. Attack the front one, then see what happens if it moves away.
+The bishop on d5 is attacked. If it moves away, your rook takes the bishop on d6, which nothing guards.
+The idea of the lesson: the rook to d1. If the bishop on d5 moves away, the bishop on d6 falls.
+Put your rook on the file of the two bishops, and look one move ahead.
+Count to the end
+When pieces are taken one after another, count until the last capture. What matters is what is left at the end, not the first move.
+The black queen comes to h6 to trade. First, look for the check that leaves only one reply, and count to the end what is left.
+The black rook has to come to f8. You take the queen, the pawn takes back, you take the rook, the king takes back: five pawns against two are left.
+The idea of the lesson: the rook to a8. Black has only one reply, and everything is traded down to five pawns against two.
+Compare trading queens right away with your rook's check first.
+The queens come off, but the black rook on f2 stays in the game: you win much less than with the check first.
+Your rook can give itself up with check. Count to the end: who takes what, and what happens to your pawn on f6?
+The king has to take your rook, and your bishop takes the rook on d7. The rooks are gone, your bishop stays, and your pawn on f6 is only two squares from becoming a queen.
+The idea of the lesson: the rook to e4. The king has to take it, your bishop takes the rook on d7, and your pawn runs.
+One of your checks gives up your rook, but the king has no choice. Count what follows.
+All their replies
+A move is good if every reply by your opponent loses, not just the one you expect. After your move, list their replies, one by one, and find your answer to each.
+Your knight on d5 hides your queen. Look for the jump that gives check, then look at all of Black's replies.
+Your knight gives check, and your queen attacks the queen on d7. Whatever Black replies, you take their queen.
+The idea of the lesson: the knight to f6, check and an attack by your queen at the same time.
+Jump with your knight with check: your queen on d3 then attacks d7.
+The knight on c3 can be taken, but first look at your checks. For one of them, count all of Black's replies: none saves them.
+If the king moves, your rook takes the queen on a8. If the queen takes your rook, your pawn takes back and becomes a queen with check.
+The idea of the lesson: the rook to d8. Every reply costs Black their queen.
+Count all the replies to your checks: one of them wins the black queen.
+The black queen checks on a1, then again and again: the game becomes a draw.
+Choosing between two moves
+Often, two moves look good. Calculate both a little further, and compare what is left. A capture is not always the best choice.
+Your bishop on g7 is attacked by the rook on g8, and your rook on d7 by the rook on b7. Compare two moves: taking the rook on b7, or checking with the bishop.
+Your bishop escapes with check. By taking the rook on b7, you left your bishop on g7 attacked by the rook on g8.
+The idea of the lesson: the bishop to e5, escaping with check.
+Compare the trade on b7 with your bishop's check.
+The king takes back on b7, and your bishop on g7 is still attacked.
+The knight on d4 can be taken. Compare it with a check by your queen, and look at what your bishop on b2 can do next.
+If the black queen blocks on d8, your queen takes it. If the king goes to e7, or if the knight blocks on e8, your bishop checks on a3: the black queen has to block, and your bishop takes it. If the king runs to g8, your queen takes the knight on e8 and mates.
+The idea of the lesson: the queen to c8, then the bishop check on a3.
+Compare the capture on d4 with your queen's check, two moves ahead.
+You win a knight, but the check on c8 won much more.
+The boss: one move ahead
+The computer plays at level 4, without a knight. Before a trade or an attack, count to the end. No clock, and you can take a move back.
+Boss beaten. You calculate before you move.
+Win a won game
+You are ahead: give your opponent nothing more, no endless checks, no move on your back rank, no piece left hanging.
+Don't take too fast
+You are ahead. A capture tempts you? First look at what it gives back to your opponent: a check, a piece, a pawn that gets through. A quiet move often keeps your advantage better than a capture.
+Your rook can take the pawn on c2, but which black piece guards it? Guard your rook on c1 instead, attacked by the rook on b1.
+Your bishop guards your rook on c1. If it had taken the pawn on c2, the bishop on h7 took it back.
+The idea of the lesson: the bishop to g5, guarding your rook.
+Look for a bishop move that guards your rook on c1.
+The bishop on h7 takes your rook back.
+Your rook can take the pawn on a6. First, look at where the black queen could give check. Look instead for a way to attack the queen.
+Your rook attacks the queen, and your bishop guards it. By taking a6, you let the queen check on e5 while attacking your rook on h8.
+The idea of the lesson: the rook to f7, attacking the queen without giving anything away.
+Look for the rook move that attacks the queen, guarded by your bishop.
+The queen checks on e5 and attacks your rook on h8.
+The black rook gives itself up on f1. If your king takes it, what does the pawn on h2 do? Look instead for a check with one of your rooks.
+The black king can only go to f4 or f5. Your rook on d8 will check on f8, then take the rook on f1.
+The idea of the lesson: the rook to e2, a check rather than the capture.
+Don't take the rook on f1 with your king: look for a check with your rooks.
+The pawn on h2 becomes a queen with check.
+Their last pawn
+When you are winning, your opponent often has a pawn close to becoming a queen. It is their last chance: look at it before every move, and stop it first.
+The black pawn on g2 is about to become a queen. The pawn on b5 can be taken, but stop the pawn on g2 first.
+Your king guards g1. If the pawn becomes a queen, your king takes it.
+The idea of the lesson: the king to f2, stopping the pawn.
+Bring your king close to the square where the pawn becomes a queen.
+The pawn becomes a queen with check.
+The pawn on e2 is one step from becoming a queen. Taking this pawn tempts you, but count who guards it. Stop it on its square instead.
+Your rook stands in front of the pawn: it can no longer move forward.
+The idea of the lesson: the rook to e1, in front of the pawn.
+Put a rook in front of the pawn on e2.
+The rook on e7 takes back: you gave your rook for a pawn.
+A hidden mate
+Even when you are winning, your king can get mated. Before a tempting move, look at your opponent's checks: if one of them is mate, don't allow it.
+The pawn on c6 can be taken. First, look at Black's checks: one of them would be mate. Look for a move that doesn't allow that mate.
+Your queen checks on b7, and it keeps the pawn on c6 in its sights. Taking c6 right away let the rook on d4 mate on d1.
+The idea of the lesson: the queen to b7, a check before taking c6.
+Before taking c6, look at the check of the rook on d4 on your back rank.
+The rook on d4 mates on d1.
+The black rook on g8 attacks your queen. The pawn on h4 can be taken, but look at what the queen on d5 aims at behind it.
+Your queen steps between the black queen and g2, and it offers a trade. Mate on g2 is no longer possible.
+The idea of the lesson: the queen to e4, between the black queen and g2.
+Save your queen on a square that blocks the black queen's road to g2.
+The black queen mates on g2.
+Their own checks
+Your opponent's checks are their last weapon: a check that wins a piece, or endless checks. Before every move, look at where their queen and their rooks can give check, and leave them nothing.
+The pawn on b2 is about to become a queen, and the pawn on h7 can be taken. First, look at where the black queen can give check. Look for a check of your own that settles everything.
+The black king has to move, and your queen takes the pawn on b2. By taking h7, you let the black queen check on f4 while attacking your knight.
+The idea of the lesson: the queen to h8, a check that also aims at b2.
+Look for the queen check that also aims at the pawn on b2.
+The black queen checks on f4 and attacks your knight on d2.
+The pawn on g6 can be taken. First, look at the checks the rook on d2 can give your king. Look instead for a check of your own.
+Your pawn gives check. If the king takes it, your queen mates on e5. By taking g6, you let the black rook start its checks on d3.
+The idea of the lesson: the pawn to f6, a check that leaves Black nothing.
+Don't take g6: look for a check with your pawn.
+The black rook checks on d3, and its checks never stop.
+Keep everything guarded
+Before you move, check that each of your pieces stays guarded or out of reach. A piece left alone is the chance your opponent is waiting for.
+The pawn on a5 can be taken. But look at your pieces: which one does the black rook attack? Guard it.
+Your rook guards your bishop on d3. If you had taken a5, the black rook took your bishop.
+The idea of the lesson: the rook to d5, guarding your bishop.
+Look for the square where your rook guards the bishop on d3.
+The black rook takes your bishop on d3.
+The black queen comes to attack your bishop on g4, which nothing guards. The pawn on d5 tempts you: guard your bishop first.
+Your queen guards the bishop. By taking d5, you let the black queen take your bishop with check.
+The idea of the lesson: the queen to c8, guarding your bishop.
+Look for a square from which your queen guards the bishop on g4.
+The boss: steady hands
+The computer plays at level 3, without a rook. Your game is won from the start: it's up to you to give nothing back. No clock, and you can take a move back.
+Boss beaten. You know how to win a won game.

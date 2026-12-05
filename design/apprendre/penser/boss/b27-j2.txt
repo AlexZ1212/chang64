@@ -1,0 +1,8 @@
+b27 boss 4 joueur 2 partie 1 : g en 173 demi-coups, 162 s | {"g":1,"n":0,"p":0,"arret":0}
+b27 boss 4 joueur 2 partie 2 : p en 142 demi-coups, 177 s | {"g":1,"n":0,"p":1,"arret":0}
+b27 boss 4 joueur 2 partie 3 : p en 100 demi-coups, 117 s | {"g":1,"n":0,"p":2,"arret":0}
+b27 boss 4 joueur 2 partie 4 : p en 52 demi-coups, 60 s | {"g":1,"n":0,"p":3,"arret":0}
+b27 boss 4 joueur 2 partie 5 : p en 160 demi-coups, 192 s | {"g":1,"n":0,"p":4,"arret":0}
+b27 boss 4 joueur 2 partie 6 : g en 131 demi-coups, 121 s | {"g":2,"n":0,"p":4,"arret":0}
+b27 boss 4 joueur 2 partie 7 : n en 94 demi-coups, 105 s | {"g":2,"n":1,"p":4,"arret":0}
+b27 boss 4 joueur 2 partie 8 : p en 124 demi-coups, 150 s | {"g":2,"n":1,"p":5,"arret":0}

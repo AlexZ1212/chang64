@@ -1,0 +1,17 @@
+fen 4k3/p5p1/b3p1P1/p1Bpn3/8/8/P5P1/5RK1 w - - 0 1
+avant c4e5 depuis 4k3/p5p1/b3p1P1/p1Bp4/2n5/8/P5P1/5RK1 b - - 0 1
+8 . . . . k . . .
+7 p . . . . . p .
+6 b . . . p . P .
+5 p . B p n . . .
+4 . . . . . . . .
+3 . . . . . . . .
+2 P . . . . . P .
+1 . . . . . R K .
+  a b c d e f g h
+Re1:398 Rf8+:147 Rb1:73 Rc1:36 Rf4:35 Rf2:34 Rd1:34 Ra1:27
+echecs : Rf8+:147
+prises : Bxa7:-349
+  Re1 Nc6 Rxe6+ Kd7 Rd6+ Kc7 Rxd5 Bc4 Rf5
+  Rf8+ Kd7 Rf7+ Kc6 Rxg7 Nxg6 Bf2 Nf4 Rxa7
+  Bxa7 -> Bxa7 Bxf1 Kxf1 Nxg6 Ke2 Ne7 Bb6 Nc6

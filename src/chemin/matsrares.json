@@ -1,0 +1,783 @@
+{
+  "id": "matsrares",
+  "titre": {
+    "en": "Rare mates",
+    "fr": "Les mats rares",
+    "es": "Los mates raros",
+    "pt": "Os mates raros",
+    "de": "Seltene Matts",
+    "ru": "Редкие маты",
+    "it": "I matti rari",
+    "tr": "Nadir matlar",
+    "pl": "Rzadkie maty",
+    "id": "Skakmat langka"
+  },
+  "desc": {
+    "en": "Checkmate with two bishops, with a pawn, with a well-chosen promotion, with a knight in the corner.",
+    "fr": "Mater avec deux fous, avec un pion, avec une promotion bien choisie, avec un cavalier dans le coin.",
+    "es": "Dar mate con dos alfiles, con un peón, con una coronación bien elegida, con un caballo en la esquina.",
+    "pt": "Dar mate com dois bispos, com um peão, com uma promoção bem escolhida, com um cavalo no canto.",
+    "de": "Mattsetzen mit zwei Läufern, mit einem Bauern, mit einer gut gewählten Umwandlung, mit einem Springer in der Ecke.",
+    "ru": "Мат двумя слонами, пешкой, удачно выбранным превращением, конём в углу.",
+    "it": "Dare matto con due alfieri, con un pedone, con una promozione ben scelta, con un cavallo nell'angolo.",
+    "tr": "İki fille, bir piyonla, iyi seçilmiş bir terfiyle, köşede bir atla mat etmek.",
+    "pl": "Mat dwoma gońcami, pionem, dobrze wybraną promocją, skoczkiem w rogu.",
+    "id": "Skakmat dengan dua gajah, dengan pion, dengan promosi yang dipilih dengan baik, dengan kuda di sudut."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Two bishops side by side",
+        "fr": "Deux fous côte à côte",
+        "es": "Dos alfiles uno al lado del otro",
+        "pt": "Dois bispos lado a lado",
+        "de": "Zwei Läufer nebeneinander",
+        "ru": "Два слона рядом",
+        "it": "Due alfieri affiancati",
+        "tr": "Yan yana iki fil",
+        "pl": "Dwa gońce obok siebie",
+        "id": "Dua gajah bersebelahan"
+      },
+      "intro": {
+        "en": "Two bishops placed side by side make a wall: the enemy king can't cross it. Bring this wall closer to leave it less room.",
+        "fr": "Deux fous posés côte à côte font un mur : le roi adverse ne peut pas le traverser. Rapproche ce mur pour lui laisser moins de place.",
+        "es": "Dos alfiles colocados uno al lado del otro forman un muro: el rey rival no puede cruzarlo. Acerca ese muro para dejarle menos espacio.",
+        "pt": "Dois bispos lado a lado formam um muro: o rei adversário não consegue atravessá-lo. Aproxime esse muro para deixar menos espaço para ele.",
+        "de": "Zwei Läufer nebeneinander bilden eine Mauer: Der gegnerische König kann sie nicht überqueren. Schieb diese Mauer näher heran, um ihm weniger Platz zu lassen.",
+        "ru": "Два слона, поставленные рядом, образуют стену: чужой король не может её пересечь. Придвигай эту стену, чтобы оставить ему меньше места.",
+        "it": "Due alfieri affiancati formano un muro: il re avversario non può attraversarlo. Avvicina questo muro per lasciargli meno spazio.",
+        "tr": "Yan yana konan iki fil bir duvar örer: rakip şah onu aşamaz. Ona daha az yer bırakmak için bu duvarı yaklaştır.",
+        "pl": "Dwa gońce postawione obok siebie tworzą mur: przeciwny król nie może go przejść. Przysuwaj ten mur, by zostawić mu mniej miejsca.",
+        "id": "Dua gajah yang bersebelahan membentuk tembok: raja lawan tak bisa melewatinya. Dekatkan tembok itu agar ruangnya makin sempit."
+      },
+      "exos": [
+        {
+          "fen": "8/8/6k1/8/7B/8/2K5/3B4 w - - 0 1",
+          "sol": [
+            "d1g4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "d1h5",
+            "h4f6",
+            "h4g5"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "Put your bishop next to the other one, to make a wall.",
+            "fr": "Place ton fou à côté de l'autre, pour faire un mur.",
+            "es": "Pon tu alfil al lado del otro, para formar un muro.",
+            "pt": "Coloque seu bispo ao lado do outro, para formar um muro.",
+            "de": "Stell deinen Läufer neben den anderen, um eine Mauer zu bilden.",
+            "ru": "Поставь слона рядом с другим, чтобы построить стену.",
+            "it": "Metti il tuo alfiere accanto all'altro, per formare un muro.",
+            "tr": "Bir duvar örmek için filini ötekinin yanına koy.",
+            "pl": "Postaw gońca obok drugiego, by zbudować mur.",
+            "id": "Taruh gajahmu di samping gajah yang lain, untuk membuat tembok."
+          },
+          "faux": {
+            "h4g5": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            },
+            "d1h5": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            },
+            "h4f6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to g4, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en g4, à côté de l'autre.",
+            "es": "La idea de la lección: tu alfil en g4, al lado del otro.",
+            "pt": "A ideia da lição: seu bispo em g4, ao lado do outro.",
+            "de": "Die Idee der Lektion: dein Läufer nach g4, neben den anderen.",
+            "ru": "Идея урока: слон на g4, рядом с другим.",
+            "it": "L'idea della lezione: il tuo alfiere in g4, accanto all'altro.",
+            "tr": "Dersin fikri: filin g4'e, ötekinin yanına.",
+            "pl": "Pomysł lekcji: goniec na g4, obok drugiego.",
+            "id": "Ide pelajaran ini: gajahmu ke g4, di samping yang lain."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir.",
+            "es": "Pon tus dos alfiles uno al lado del otro, cerca del rey negro.",
+            "pt": "Coloque seus dois bispos lado a lado, perto do rei preto.",
+            "de": "Stell deine beiden Läufer nebeneinander, nah am schwarzen König.",
+            "ru": "Поставь обоих слонов рядом, близко к чёрному королю.",
+            "it": "Metti i tuoi due alfieri affiancati, vicino al re nero.",
+            "tr": "İki filini yan yana, siyah şaha yakın koy.",
+            "pl": "Postaw oba gońce obok siebie, blisko czarnego króla.",
+            "id": "Taruh kedua gajahmu bersebelahan, dekat raja hitam."
+          },
+          "apres": {
+            "en": "Your bishops on g4 and h4 make a wall: the black king can now reach only 9 squares.",
+            "fr": "Tes fous en g4 et h4 font un mur : le roi noir ne peut plus aller que sur 9 cases.",
+            "es": "Tus alfiles en g4 y h4 forman un muro: el rey negro ya solo puede ir a 9 casillas.",
+            "pt": "Seus bispos em g4 e h4 formam um muro: o rei preto só pode ir para 9 casas.",
+            "de": "Deine Läufer auf g4 und h4 bilden eine Mauer: Der schwarze König erreicht nur noch 9 Felder.",
+            "ru": "Твои слоны на g4 и h4 образуют стену: чёрному королю остаётся всего 9 полей.",
+            "it": "I tuoi alfieri in g4 e h4 formano un muro: il re nero può andare solo su 9 case.",
+            "tr": "g4 ve h4'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 9 kareye gidebilir.",
+            "pl": "Twoje gońce na g4 i h4 tworzą mur: czarny król może już iść tylko na 9 pól.",
+            "id": "Gajahmu di g4 dan h4 membentuk tembok: raja hitam kini hanya bisa ke 9 petak."
+          }
+        },
+        {
+          "fen": "8/4k3/8/7K/6B1/8/8/2B5 w - - 0 1",
+          "sol": [
+            "c1f4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "g4d7",
+            "g4e6"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "Another wall to build. Which bishop do you move?",
+            "fr": "Encore un mur à construire. Quel fou bouges-tu ?",
+            "es": "Otro muro que construir. ¿Qué alfil mueves?",
+            "pt": "Mais um muro para construir. Qual bispo você move?",
+            "de": "Noch eine Mauer zu bauen. Welchen Läufer ziehst du?",
+            "ru": "Ещё одна стена. Каким слоном ты пойдёшь?",
+            "it": "Un altro muro da costruire. Quale alfiere muovi?",
+            "tr": "Kurulacak bir duvar daha. Hangi fili oynatırsın?",
+            "pl": "Kolejny mur do zbudowania. Którym gońcem ruszasz?",
+            "id": "Satu tembok lagi untuk dibangun. Gajah mana yang kamu gerakkan?"
+          },
+          "faux": {
+            "g4e6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            },
+            "g4d7": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to f4, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en f4, à côté de l'autre.",
+            "es": "La idea de la lección: tu alfil en f4, al lado del otro.",
+            "pt": "A ideia da lição: seu bispo em f4, ao lado do outro.",
+            "de": "Die Idee der Lektion: dein Läufer nach f4, neben den anderen.",
+            "ru": "Идея урока: слон на f4, рядом с другим.",
+            "it": "L'idea della lezione: il tuo alfiere in f4, accanto all'altro.",
+            "tr": "Dersin fikri: filin f4'e, ötekinin yanına.",
+            "pl": "Pomysł lekcji: goniec na f4, obok drugiego.",
+            "id": "Ide pelajaran ini: gajahmu ke f4, di samping yang lain."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir.",
+            "es": "Pon tus dos alfiles uno al lado del otro, cerca del rey negro.",
+            "pt": "Coloque seus dois bispos lado a lado, perto do rei preto.",
+            "de": "Stell deine beiden Läufer nebeneinander, nah am schwarzen König.",
+            "ru": "Поставь обоих слонов рядом, близко к чёрному королю.",
+            "it": "Metti i tuoi due alfieri affiancati, vicino al re nero.",
+            "tr": "İki filini yan yana, siyah şaha yakın koy.",
+            "pl": "Postaw oba gońce obok siebie, blisko czarnego króla.",
+            "id": "Taruh kedua gajahmu bersebelahan, dekat raja hitam."
+          },
+          "apres": {
+            "en": "Your bishops on f4 and g4 make a wall: the black king can now reach only 10 squares.",
+            "fr": "Tes fous en f4 et g4 font un mur : le roi noir ne peut plus aller que sur 10 cases.",
+            "es": "Tus alfiles en f4 y g4 forman un muro: el rey negro ya solo puede ir a 10 casillas.",
+            "pt": "Seus bispos em f4 e g4 formam um muro: o rei preto só pode ir para 10 casas.",
+            "de": "Deine Läufer auf f4 und g4 bilden eine Mauer: Der schwarze König erreicht nur noch 10 Felder.",
+            "ru": "Твои слоны на f4 и g4 образуют стену: чёрному королю остаётся всего 10 полей.",
+            "it": "I tuoi alfieri in f4 e g4 formano un muro: il re nero può andare solo su 10 case.",
+            "tr": "f4 ve g4'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 10 kareye gidebilir.",
+            "pl": "Twoje gońce na f4 i g4 tworzą mur: czarny król może już iść tylko na 10 pól.",
+            "id": "Gajahmu di f4 dan g4 membentuk tembok: raja hitam kini hanya bisa ke 10 petak."
+          }
+        },
+        {
+          "fen": "8/2k5/8/8/K7/B7/8/3B4 w - - 0 1",
+          "sol": [
+            "d1b3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a3d6"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "The bishops are far from each other. Make the wall that shuts in the black king.",
+            "fr": "Les fous sont loin l'un de l'autre. Fais le mur qui enferme le roi noir.",
+            "es": "Los alfiles están lejos el uno del otro. Forma el muro que encierra al rey negro.",
+            "pt": "Os bispos estão longe um do outro. Forme o muro que prende o rei preto.",
+            "de": "Die Läufer stehen weit voneinander entfernt. Bau die Mauer, die den schwarzen König einsperrt.",
+            "ru": "Слоны далеко друг от друга. Построй стену, которая запрёт чёрного короля.",
+            "it": "Gli alfieri sono lontani l'uno dall'altro. Forma il muro che chiude il re nero.",
+            "tr": "Filler birbirinden uzak. Siyah şahı kapatan duvarı ör.",
+            "pl": "Gońce są daleko od siebie. Zbuduj mur, który zamknie czarnego króla.",
+            "id": "Kedua gajah saling berjauhan. Buat tembok yang mengurung raja hitam."
+          },
+          "faux": {
+            "a3d6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou.",
+              "es": "El rey negro capturaría tu alfil.",
+              "pt": "O rei preto capturaria seu bispo.",
+              "de": "Der schwarze König würde deinen Läufer schlagen.",
+              "ru": "Чёрный король взял бы твоего слона.",
+              "it": "Il re nero prenderebbe il tuo alfiere.",
+              "tr": "Siyah şah filini alırdı.",
+              "pl": "Czarny król zbiłby twojego gońca.",
+              "id": "Raja hitam akan memakan gajahmu."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to b3, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en b3, à côté de l'autre.",
+            "es": "La idea de la lección: tu alfil en b3, al lado del otro.",
+            "pt": "A ideia da lição: seu bispo em b3, ao lado do outro.",
+            "de": "Die Idee der Lektion: dein Läufer nach b3, neben den anderen.",
+            "ru": "Идея урока: слон на b3, рядом с другим.",
+            "it": "L'idea della lezione: il tuo alfiere in b3, accanto all'altro.",
+            "tr": "Dersin fikri: filin b3'e, ötekinin yanına.",
+            "pl": "Pomysł lekcji: goniec na b3, obok drugiego.",
+            "id": "Ide pelajaran ini: gajahmu ke b3, di samping yang lain."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir.",
+            "es": "Pon tus dos alfiles uno al lado del otro, cerca del rey negro.",
+            "pt": "Coloque seus dois bispos lado a lado, perto do rei preto.",
+            "de": "Stell deine beiden Läufer nebeneinander, nah am schwarzen König.",
+            "ru": "Поставь обоих слонов рядом, близко к чёрному королю.",
+            "it": "Metti i tuoi due alfieri affiancati, vicino al re nero.",
+            "tr": "İki filini yan yana, siyah şaha yakın koy.",
+            "pl": "Postaw oba gońce obok siebie, blisko czarnego króla.",
+            "id": "Taruh kedua gajahmu bersebelahan, dekat raja hitam."
+          },
+          "apres": {
+            "en": "Your bishops on a3 and b3 make a wall: the black king can now reach only 12 squares.",
+            "fr": "Tes fous en a3 et b3 font un mur : le roi noir ne peut plus aller que sur 12 cases.",
+            "es": "Tus alfiles en a3 y b3 forman un muro: el rey negro ya solo puede ir a 12 casillas.",
+            "pt": "Seus bispos em a3 e b3 formam um muro: o rei preto só pode ir para 12 casas.",
+            "de": "Deine Läufer auf a3 und b3 bilden eine Mauer: Der schwarze König erreicht nur noch 12 Felder.",
+            "ru": "Твои слоны на a3 и b3 образуют стену: чёрному королю остаётся всего 12 полей.",
+            "it": "I tuoi alfieri in a3 e b3 formano un muro: il re nero può andare solo su 12 case.",
+            "tr": "a3 ve b3'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 12 kareye gidebilir.",
+            "pl": "Twoje gońce na a3 i b3 tworzą mur: czarny król może już iść tylko na 12 pól.",
+            "id": "Gajahmu di a3 dan b3 membentuk tembok: raja hitam kini hanya bisa ke 12 petak."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The two-bishop mate",
+        "fr": "Le mat des deux fous",
+        "es": "El mate de los dos alfiles",
+        "pt": "O mate dos dois bispos",
+        "de": "Das Matt mit zwei Läufern",
+        "ru": "Мат двумя слонами",
+        "it": "Il matto dei due alfieri",
+        "tr": "İki filli mat",
+        "pl": "Mat dwoma gońcami",
+        "id": "Skakmat dua gajah"
+      },
+      "intro": {
+        "en": "To checkmate with two bishops, push the enemy king into a corner. Your king guards the squares around it, one bishop gives check, the other guards the last square.",
+        "fr": "Pour mater avec deux fous, pousse le roi adverse dans un coin. Ton roi garde les cases autour, un fou donne échec, l'autre garde la dernière case.",
+        "es": "Para dar mate con dos alfiles, empuja al rey rival a una esquina. Tu rey controla las casillas de alrededor, un alfil da jaque, el otro controla la última casilla.",
+        "pt": "Para dar mate com dois bispos, empurre o rei adversário para um canto. Seu rei controla as casas em volta, um bispo dá xeque, o outro controla a última casa.",
+        "de": "Um mit zwei Läufern mattzusetzen, treib den gegnerischen König in eine Ecke. Dein König bewacht die Felder ringsum, ein Läufer gibt Schach, der andere bewacht das letzte Feld.",
+        "ru": "Чтобы поставить мат двумя слонами, загони чужого короля в угол. Твой король держит поля вокруг, один слон даёт шах, другой держит последнее поле.",
+        "it": "Per dare matto con due alfieri, spingi il re avversario in un angolo. Il tuo re controlla le case intorno, un alfiere dà scacco, l'altro controlla l'ultima casa.",
+        "tr": "İki fille mat etmek için rakip şahı bir köşeye it. Şahın çevredeki kareleri tutar, bir fil şah çeker, öteki son kareyi tutar.",
+        "pl": "Aby dać mata dwoma gońcami, zepchnij przeciwnego króla do rogu. Twój król pilnuje pól dookoła, jeden goniec daje szacha, drugi pilnuje ostatniego pola.",
+        "id": "Untuk skakmat dengan dua gajah, dorong raja lawan ke sudut. Rajamu menjaga petak di sekitarnya, satu gajah memberi skak, gajah lainnya menjaga petak terakhir."
+      },
+      "exos": [
+        {
+          "fen": "7k/8/6K1/8/5B2/1B6/8/8 w - - 0 1",
+          "sol": [
+            "f4e5"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup.",
+            "es": "Da mate en una jugada.",
+            "pt": "Dê mate em um lance.",
+            "de": "Setz in einem Zug matt.",
+            "ru": "Поставь мат в один ход.",
+            "it": "Dai matto in una mossa.",
+            "tr": "Tek hamlede mat et.",
+            "pl": "Daj mata w jednym ruchu.",
+            "id": "Skakmat dalam satu langkah."
+          },
+          "apres": {
+            "en": "Checkmate. Your bishop on e5 gives check, your bishop on b3 guards g8, and your king guards g7 and h7.",
+            "fr": "Mat. Ton fou e5 donne échec, ton fou b3 garde g8, et ton roi garde g7 et h7.",
+            "es": "Mate. Tu alfil e5 da jaque, tu alfil b3 controla g8, y tu rey controla g7 y h7.",
+            "pt": "Mate. Seu bispo e5 dá xeque, seu bispo b3 controla g8, e seu rei controla g7 e h7.",
+            "de": "Matt. Dein Läufer e5 gibt Schach, dein Läufer b3 bewacht g8, und dein König bewacht g7 und h7.",
+            "ru": "Мат. Слон e5 даёт шах, слон b3 держит g8, а король держит g7 и h7.",
+            "it": "Matto. Il tuo alfiere e5 dà scacco, il tuo alfiere b3 controlla g8, e il tuo re controlla g7 e h7.",
+            "tr": "Mat. e5'teki filin şah çekiyor, b3'teki filin g8'i tutuyor, şahın da g7 ile h7'yi tutuyor.",
+            "pl": "Mat. Goniec e5 daje szacha, goniec b3 pilnuje g8, a twój król pilnuje g7 i h7.",
+            "id": "Skakmat. Gajahmu di e5 memberi skak, gajahmu di b3 menjaga g8, dan rajamu menjaga g7 dan h7."
+          }
+        },
+        {
+          "fen": "6k1/8/7K/8/6B1/B7/8/8 w - - 0 1",
+          "sol": [
+            "g4e6"
+          ],
+          "reponse": "g8h8",
+          "consigne": {
+            "en": "Checkmate in two moves. Start with a check that pushes the black king into the corner.",
+            "fr": "Fais mat en deux coups. Commence par un échec qui pousse le roi noir dans le coin.",
+            "es": "Da mate en dos jugadas. Empieza con un jaque que empuje al rey negro a la esquina.",
+            "pt": "Dê mate em dois lances. Comece com um xeque que empurre o rei preto para o canto.",
+            "de": "Setz in zwei Zügen matt. Beginne mit einem Schach, das den schwarzen König in die Ecke treibt.",
+            "ru": "Поставь мат в два хода. Начни с шаха, который загонит чёрного короля в угол.",
+            "it": "Dai matto in due mosse. Comincia con uno scacco che spinge il re nero nell'angolo.",
+            "tr": "İki hamlede mat et. Siyah şahı köşeye iten bir şahla başla.",
+            "pl": "Daj mata w dwóch ruchach. Zacznij od szacha, który zepchnie czarnego króla do rogu.",
+            "id": "Skakmat dalam dua langkah. Mulailah dengan skak yang mendorong raja hitam ke sudut."
+          },
+          "apres": {
+            "en": "Checkmate. Your bishop on e6 guards g8, and your king guards g7 and h7.",
+            "fr": "Mat. Ton fou e6 garde g8, et ton roi garde g7 et h7.",
+            "es": "Mate. Tu alfil e6 controla g8, y tu rey controla g7 y h7.",
+            "pt": "Mate. Seu bispo e6 controla g8, e seu rei controla g7 e h7.",
+            "de": "Matt. Dein Läufer e6 bewacht g8, und dein König bewacht g7 und h7.",
+            "ru": "Мат. Слон e6 держит g8, а король держит g7 и h7.",
+            "it": "Matto. Il tuo alfiere e6 controlla g8, e il tuo re controlla g7 e h7.",
+            "tr": "Mat. e6'daki filin g8'i tutuyor, şahın da g7 ile h7'yi tutuyor.",
+            "pl": "Mat. Goniec e6 pilnuje g8, a twój król pilnuje g7 i h7.",
+            "id": "Skakmat. Gajahmu di e6 menjaga g8, dan rajamu menjaga g7 dan h7."
+          },
+          "ensuite": {
+            "en": "The black king is in the corner. Checkmate.",
+            "fr": "Le roi noir est dans le coin. Fais mat.",
+            "es": "El rey negro está en la esquina. Da mate.",
+            "pt": "O rei preto está no canto. Dê mate.",
+            "de": "Der schwarze König steht in der Ecke. Setz matt.",
+            "ru": "Чёрный король в углу. Поставь мат.",
+            "it": "Il re nero è nell'angolo. Dai matto.",
+            "tr": "Siyah şah köşede. Mat et.",
+            "pl": "Czarny król jest w rogu. Daj mata.",
+            "id": "Raja hitam ada di sudut. Skakmat."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The pawn that checkmates",
+        "fr": "Le pion qui fait mat",
+        "es": "El peón que da mate",
+        "pt": "O peão que dá mate",
+        "de": "Der Bauer, der mattsetzt",
+        "ru": "Пешка, которая ставит мат",
+        "it": "Il pedone che dà matto",
+        "tr": "Mat eden piyon",
+        "pl": "Pion, który daje mata",
+        "id": "Pion yang memberi skakmat"
+      },
+      "intro": {
+        "en": "A pawn can checkmate too, when the enemy king is blocked by its own pawns and by your king.",
+        "fr": "Un pion aussi peut faire mat, quand le roi adverse est bloqué par ses propres pions et par ton roi.",
+        "es": "Un peón también puede dar mate, cuando el rey rival está bloqueado por sus propios peones y por tu rey.",
+        "pt": "Um peão também pode dar mate, quando o rei adversário está bloqueado pelos próprios peões e pelo seu rei.",
+        "de": "Auch ein Bauer kann mattsetzen, wenn der gegnerische König von seinen eigenen Bauern und von deinem König blockiert wird.",
+        "ru": "Пешка тоже может поставить мат, когда чужого короля запирают его собственные пешки и твой король.",
+        "it": "Anche un pedone può dare matto, quando il re avversario è bloccato dai suoi stessi pedoni e dal tuo re.",
+        "tr": "Rakip şah kendi piyonları ve senin şahın tarafından engellendiğinde bir piyon da mat edebilir.",
+        "pl": "Pion też może dać mata, gdy przeciwnego króla blokują jego własne piony i twój król.",
+        "id": "Pion juga bisa memberi skakmat, saat raja lawan terhalang oleh pionnya sendiri dan oleh rajamu."
+      },
+      "exos": [
+        {
+          "fen": "7k/5K1p/6P1/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "g6g7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup.",
+            "es": "Da mate en una jugada.",
+            "pt": "Dê mate em um lance.",
+            "de": "Setz in einem Zug matt.",
+            "ru": "Поставь мат в один ход.",
+            "it": "Dai matto in una mossa.",
+            "tr": "Tek hamlede mat et.",
+            "pl": "Daj mata w jednym ruchu.",
+            "id": "Skakmat dalam satu langkah."
+          },
+          "apres": {
+            "en": "Checkmate. Your pawn on g7 gives check, your king defends it and guards g8, and the pawn on h7 blocks its own king.",
+            "fr": "Mat. Ton pion g7 donne échec, ton roi le défend et garde g8, et le pion h7 bloque son propre roi.",
+            "es": "Mate. Tu peón g7 da jaque, tu rey lo defiende y controla g8, y el peón h7 bloquea a su propio rey.",
+            "pt": "Mate. Seu peão g7 dá xeque, seu rei o defende e controla g8, e o peão h7 bloqueia o próprio rei.",
+            "de": "Matt. Dein Bauer g7 gibt Schach, dein König deckt ihn und bewacht g8, und der Bauer h7 blockiert seinen eigenen König.",
+            "ru": "Мат. Пешка g7 даёт шах, король защищает её и держит g8, а пешка h7 запирает собственного короля.",
+            "it": "Matto. Il tuo pedone g7 dà scacco, il tuo re lo difende e controlla g8, e il pedone h7 blocca il suo stesso re.",
+            "tr": "Mat. g7 piyonun şah çekiyor, şahın onu savunuyor ve g8'i tutuyor, h7 piyonu da kendi şahının yolunu kesiyor.",
+            "pl": "Mat. Twój pion g7 daje szacha, twój król go broni i pilnuje g8, a pion h7 blokuje własnego króla.",
+            "id": "Skakmat. Pionmu di g7 memberi skak, rajamu membelanya dan menjaga g8, dan pion h7 menghalangi rajanya sendiri."
+          }
+        },
+        {
+          "fen": "k7/p1K5/1P6/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "b6b7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Same idea in the other corner. Checkmate in one move.",
+            "fr": "Même idée dans l'autre coin. Fais mat en un coup.",
+            "es": "La misma idea en la otra esquina. Da mate en una jugada.",
+            "pt": "A mesma ideia no outro canto. Dê mate em um lance.",
+            "de": "Dieselbe Idee in der anderen Ecke. Setz in einem Zug matt.",
+            "ru": "Та же идея в другом углу. Поставь мат в один ход.",
+            "it": "Stessa idea nell'altro angolo. Dai matto in una mossa.",
+            "tr": "Öbür köşede aynı fikir. Tek hamlede mat et.",
+            "pl": "Ten sam pomysł w drugim rogu. Daj mata w jednym ruchu.",
+            "id": "Ide yang sama di sudut lain. Skakmat dalam satu langkah."
+          },
+          "apres": {
+            "en": "Checkmate. Your pawn on b7 gives check, your king defends it and guards b8, and the pawn on a7 blocks its own king.",
+            "fr": "Mat. Ton pion b7 donne échec, ton roi le défend et garde b8, et le pion a7 bloque son propre roi.",
+            "es": "Mate. Tu peón b7 da jaque, tu rey lo defiende y controla b8, y el peón a7 bloquea a su propio rey.",
+            "pt": "Mate. Seu peão b7 dá xeque, seu rei o defende e controla b8, e o peão a7 bloqueia o próprio rei.",
+            "de": "Matt. Dein Bauer b7 gibt Schach, dein König deckt ihn und bewacht b8, und der Bauer a7 blockiert seinen eigenen König.",
+            "ru": "Мат. Пешка b7 даёт шах, король защищает её и держит b8, а пешка a7 запирает собственного короля.",
+            "it": "Matto. Il tuo pedone b7 dà scacco, il tuo re lo difende e controlla b8, e il pedone a7 blocca il suo stesso re.",
+            "tr": "Mat. b7 piyonun şah çekiyor, şahın onu savunuyor ve b8'i tutuyor, a7 piyonu da kendi şahının yolunu kesiyor.",
+            "pl": "Mat. Twój pion b7 daje szacha, twój król go broni i pilnuje b8, a pion a7 blokuje własnego króla.",
+            "id": "Skakmat. Pionmu di b7 memberi skak, rajamu membelanya dan menjaga b8, dan pion a7 menghalangi rajanya sendiri."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The right promotion",
+        "fr": "La bonne promotion",
+        "es": "La coronación correcta",
+        "pt": "A promoção certa",
+        "de": "Die richtige Umwandlung",
+        "ru": "Правильное превращение",
+        "it": "La promozione giusta",
+        "tr": "Doğru terfi",
+        "pl": "Właściwa promocja",
+        "id": "Promosi yang tepat"
+      },
+      "intro": {
+        "en": "A pawn that reaches the end doesn't always become a queen. Sometimes a queen gives stalemate, while a rook or a knight gives checkmate.",
+        "fr": "Un pion qui arrive au bout ne devient pas toujours une dame. Parfois, une dame fait pat, alors qu'une tour ou un cavalier fait mat.",
+        "es": "Un peón que llega al final no siempre se convierte en dama. A veces, una dama hace ahogado, mientras que una torre o un caballo da mate.",
+        "pt": "Um peão que chega ao fim nem sempre vira dama. Às vezes, uma dama dá afogamento, enquanto uma torre ou um cavalo dá mate.",
+        "de": "Ein Bauer, der am Ende ankommt, wird nicht immer zur Dame. Manchmal macht eine Dame patt, während ein Turm oder ein Springer mattsetzt.",
+        "ru": "Пешка, дошедшая до конца, не всегда становится ферзём. Иногда ферзь даёт пат, а ладья или конь ставят мат.",
+        "it": "Un pedone che arriva in fondo non diventa sempre una donna. A volte una donna dà stallo, mentre una torre o un cavallo dà matto.",
+        "tr": "Sona ulaşan bir piyon her zaman vezir olmaz. Bazen vezir pat yapar, oysa bir kale ya da at mat eder.",
+        "pl": "Pion, który dojdzie do końca, nie zawsze staje się hetmanem. Czasem hetman daje pata, a wieża lub skoczek daje mata.",
+        "id": "Pion yang sampai ke ujung tidak selalu jadi menteri. Kadang menteri membuat pat, sedangkan benteng atau kuda memberi skakmat."
+      },
+      "exos": [
+        {
+          "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "f7f8r"
+          ],
+          "reponse": "h7h6",
+          "pat": [
+            "f7f8q"
+          ],
+          "consigne": {
+            "en": "Checkmate in two moves. Your pawn on f7 reaches the end: which piece do you choose?",
+            "fr": "Fais mat en deux coups. Ton pion f7 va au bout : quelle pièce choisis-tu ?",
+            "es": "Da mate en dos jugadas. Tu peón f7 llega al final: ¿qué pieza eliges?",
+            "pt": "Dê mate em dois lances. Seu peão f7 chega ao fim: qual peça você escolhe?",
+            "de": "Setz in zwei Zügen matt. Dein Bauer f7 kommt ans Ende: Welche Figur wählst du?",
+            "ru": "Поставь мат в два хода. Пешка f7 доходит до конца: какую фигуру ты выберешь?",
+            "it": "Dai matto in due mosse. Il tuo pedone f7 arriva in fondo: quale pezzo scegli?",
+            "tr": "İki hamlede mat et. f7 piyonun sona ulaşıyor: hangi taşı seçersin?",
+            "pl": "Daj mata w dwóch ruchach. Twój pion f7 dochodzi do końca: jaką figurę wybierasz?",
+            "id": "Skakmat dalam dua langkah. Pionmu di f7 sampai ke ujung: buah apa yang kamu pilih?"
+          },
+          "faux": {
+            "f7f8q": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. With a queen on f8, it was stalemate: the black king had no move left.",
+            "fr": "Mat. Avec une dame en f8, c'était pat : le roi noir n'avait plus aucun coup.",
+            "es": "Mate. Con una dama en f8, era ahogado: el rey negro no tenía ninguna jugada.",
+            "pt": "Mate. Com uma dama em f8, era afogamento: o rei preto não tinha mais nenhum lance.",
+            "de": "Matt. Mit einer Dame auf f8 wäre es patt gewesen: Der schwarze König hatte keinen Zug mehr.",
+            "ru": "Мат. С ферзём на f8 был бы пат: у чёрного короля не оставалось ни одного хода.",
+            "it": "Matto. Con una donna in f8, era stallo: il re nero non aveva più nessuna mossa.",
+            "tr": "Mat. f8'de vezirle pat olurdu: siyah şahın hiç hamlesi kalmamıştı.",
+            "pl": "Mat. Z hetmanem na f8 byłby pat: czarny król nie miał już żadnego ruchu.",
+            "id": "Skakmat. Dengan menteri di f8, terjadi pat: raja hitam tak punya langkah lagi."
+          },
+          "ensuite": {
+            "en": "The black king had only one square. Checkmate.",
+            "fr": "Le roi noir n'avait qu'une case. Fais mat.",
+            "es": "El rey negro solo tenía una casilla. Da mate.",
+            "pt": "O rei preto só tinha uma casa. Dê mate.",
+            "de": "Der schwarze König hatte nur ein Feld. Setz matt.",
+            "ru": "У чёрного короля было только одно поле. Поставь мат.",
+            "it": "Il re nero aveva una sola casa. Dai matto.",
+            "tr": "Siyah şahın tek bir karesi vardı. Mat et.",
+            "pl": "Czarny król miał tylko jedno pole. Daj mata.",
+            "id": "Raja hitam hanya punya satu petak. Skakmat."
+          }
+        },
+        {
+          "fen": "8/6Pp/5K1k/7p/8/8/8/8 w - - 0 1",
+          "sol": [
+            "g7g8n"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move. Your pawn on g7 reaches the end: which piece do you choose?",
+            "fr": "Fais mat en un coup. Ton pion g7 va au bout : quelle pièce choisis-tu ?",
+            "es": "Da mate en una jugada. Tu peón g7 llega al final: ¿qué pieza eliges?",
+            "pt": "Dê mate em um lance. Seu peão g7 chega ao fim: qual peça você escolhe?",
+            "de": "Setz in einem Zug matt. Dein Bauer g7 kommt ans Ende: Welche Figur wählst du?",
+            "ru": "Поставь мат в один ход. Пешка g7 доходит до конца: какую фигуру ты выберешь?",
+            "it": "Dai matto in una mossa. Il tuo pedone g7 arriva in fondo: quale pezzo scegli?",
+            "tr": "Tek hamlede mat et. g7 piyonun sona ulaşıyor: hangi taşı seçersin?",
+            "pl": "Daj mata w jednym ruchu. Twój pion g7 dochodzi do końca: jaką figurę wybierasz?",
+            "id": "Skakmat dalam satu langkah. Pionmu di g7 sampai ke ujung: buah apa yang kamu pilih?"
+          },
+          "faux": {
+            "g7g8q": {
+              "en": "Your queen doesn't give check: it isn't checkmate.",
+              "fr": "Ta dame ne donne pas échec : ce n'est pas mat.",
+              "es": "Tu dama no da jaque: no es mate.",
+              "pt": "Sua dama não dá xeque: não é mate.",
+              "de": "Deine Dame gibt kein Schach: Das ist kein Matt.",
+              "ru": "Ферзь не даёт шаха: это не мат.",
+              "it": "La tua donna non dà scacco: non è matto.",
+              "tr": "Vezirin şah çekmiyor: bu mat değil.",
+              "pl": "Twój hetman nie daje szacha: to nie mat.",
+              "id": "Menterimu tidak memberi skak: itu bukan skakmat."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on g8 gives check, your king guards g5, g6 and g7, and the pawns on h5 and h7 block their king.",
+            "fr": "Mat. Ton cavalier g8 donne échec, ton roi garde g5, g6 et g7, et les pions h5 et h7 bloquent leur roi.",
+            "es": "Mate. Tu caballo g8 da jaque, tu rey controla g5, g6 y g7, y los peones h5 y h7 bloquean a su rey.",
+            "pt": "Mate. Seu cavalo g8 dá xeque, seu rei controla g5, g6 e g7, e os peões h5 e h7 bloqueiam o próprio rei.",
+            "de": "Matt. Dein Springer g8 gibt Schach, dein König bewacht g5, g6 und g7, und die Bauern h5 und h7 blockieren ihren König.",
+            "ru": "Мат. Конь g8 даёт шах, король держит g5, g6 и g7, а пешки h5 и h7 запирают своего короля.",
+            "it": "Matto. Il tuo cavallo g8 dà scacco, il tuo re controlla g5, g6 e g7, e i pedoni h5 e h7 bloccano il loro re.",
+            "tr": "Mat. g8'deki atın şah çekiyor, şahın g5, g6 ve g7'yi tutuyor, h5 ve h7 piyonları da kendi şahlarının yolunu kesiyor.",
+            "pl": "Mat. Twój skoczek g8 daje szacha, twój król pilnuje g5, g6 i g7, a piony h5 i h7 blokują swojego króla.",
+            "id": "Skakmat. Kudamu di g8 memberi skak, rajamu menjaga g5, g6, dan g7, dan pion h5 dan h7 menghalangi raja mereka."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The knight in the corner",
+        "fr": "Le cavalier dans le coin",
+        "es": "El caballo en la esquina",
+        "pt": "O cavalo no canto",
+        "de": "Der Springer in der Ecke",
+        "ru": "Конь в углу",
+        "it": "Il cavallo nell'angolo",
+        "tr": "Köşedeki at",
+        "pl": "Skoczek w rogu",
+        "id": "Kuda di sudut"
+      },
+      "intro": {
+        "en": "A king and a knight can never checkmate a lone king. But if the enemy king is stuck behind its own pawn, the knight is enough.",
+        "fr": "Un roi et un cavalier ne font jamais mat contre un roi seul. Mais si le roi adverse est coincé par son propre pion, le cavalier suffit.",
+        "es": "Un rey y un caballo nunca dan mate a un rey solo. Pero si el rey rival está atrapado por su propio peón, el caballo basta.",
+        "pt": "Um rei e um cavalo nunca dão mate num rei sozinho. Mas se o rei adversário está preso pelo próprio peão, o cavalo basta.",
+        "de": "König und Springer setzen einen einzelnen König nie matt. Aber wenn der gegnerische König hinter seinem eigenen Bauern feststeckt, reicht der Springer.",
+        "ru": "Король и конь никогда не ставят мат одинокому королю. Но если чужой король зажат собственной пешкой, коня хватает.",
+        "it": "Un re e un cavallo non danno mai matto a un re solo. Ma se il re avversario è bloccato dal suo stesso pedone, il cavallo basta.",
+        "tr": "Bir şah ve bir at, yalnız bir şahı asla mat edemez. Ama rakip şah kendi piyonu yüzünden sıkışmışsa at yeter.",
+        "pl": "Król i skoczek nigdy nie dadzą mata samotnemu królowi. Ale jeśli przeciwny król jest zablokowany przez własnego piona, skoczek wystarczy.",
+        "id": "Raja dan kuda tak pernah bisa memberi skakmat pada raja sendirian. Tapi jika raja lawan terjepit oleh pionnya sendiri, kuda sudah cukup."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/3N4/8/p1K5/k7 w - - 0 1",
+          "sol": [
+            "d4b3"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup.",
+            "es": "Da mate en una jugada.",
+            "pt": "Dê mate em um lance.",
+            "de": "Setz in einem Zug matt.",
+            "ru": "Поставь мат в один ход.",
+            "it": "Dai matto in una mossa.",
+            "tr": "Tek hamlede mat et.",
+            "pl": "Daj mata w jednym ruchu.",
+            "id": "Skakmat dalam satu langkah."
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on b3 gives check, your king guards b1 and b2, and the pawn on a2 blocks its own king.",
+            "fr": "Mat. Ton cavalier b3 donne échec, ton roi garde b1 et b2, et le pion a2 bloque son propre roi.",
+            "es": "Mate. Tu caballo b3 da jaque, tu rey controla b1 y b2, y el peón a2 bloquea a su propio rey.",
+            "pt": "Mate. Seu cavalo b3 dá xeque, seu rei controla b1 e b2, e o peão a2 bloqueia o próprio rei.",
+            "de": "Matt. Dein Springer b3 gibt Schach, dein König bewacht b1 und b2, und der Bauer a2 blockiert seinen eigenen König.",
+            "ru": "Мат. Конь b3 даёт шах, король держит b1 и b2, а пешка a2 запирает собственного короля.",
+            "it": "Matto. Il tuo cavallo b3 dà scacco, il tuo re controlla b1 e b2, e il pedone a2 blocca il suo stesso re.",
+            "tr": "Mat. b3'teki atın şah çekiyor, şahın b1 ile b2'yi tutuyor, a2 piyonu da kendi şahının yolunu kesiyor.",
+            "pl": "Mat. Twój skoczek b3 daje szacha, twój król pilnuje b1 i b2, a pion a2 blokuje własnego króla.",
+            "id": "Skakmat. Kudamu di b3 memberi skak, rajamu menjaga b1 dan b2, dan pion a2 menghalangi rajanya sendiri."
+          }
+        },
+        {
+          "fen": "8/8/8/8/8/p7/2K1N3/k7 w - - 0 1",
+          "sol": [
+            "e2c1"
+          ],
+          "reponse": "a3a2",
+          "consigne": {
+            "en": "Checkmate in two moves. First shut the black king in the corner: its pawn will have to move.",
+            "fr": "Fais mat en deux coups. Enferme d'abord le roi noir dans le coin : son pion devra avancer.",
+            "es": "Da mate en dos jugadas. Primero encierra al rey negro en la esquina: su peón tendrá que avanzar.",
+            "pt": "Dê mate em dois lances. Primeiro prenda o rei preto no canto: o peão dele vai ter que avançar.",
+            "de": "Setz in zwei Zügen matt. Sperr zuerst den schwarzen König in der Ecke ein: Sein Bauer muss dann ziehen.",
+            "ru": "Поставь мат в два хода. Сначала запри чёрного короля в углу: его пешке придётся пойти вперёд.",
+            "it": "Dai matto in due mosse. Prima chiudi il re nero nell'angolo: il suo pedone dovrà avanzare.",
+            "tr": "İki hamlede mat et. Önce siyah şahı köşeye kapat: piyonu ilerlemek zorunda kalacak.",
+            "pl": "Daj mata w dwóch ruchach. Najpierw zamknij czarnego króla w rogu: jego pion będzie musiał pójść naprzód.",
+            "id": "Skakmat dalam dua langkah. Kurung dulu raja hitam di sudut: pionnya harus maju."
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on b3 gives check, and the pawn on a2 blocks its own king.",
+            "fr": "Mat. Ton cavalier b3 donne échec, et le pion a2 bloque son propre roi.",
+            "es": "Mate. Tu caballo b3 da jaque, y el peón a2 bloquea a su propio rey.",
+            "pt": "Mate. Seu cavalo b3 dá xeque, e o peão a2 bloqueia o próprio rei.",
+            "de": "Matt. Dein Springer b3 gibt Schach, und der Bauer a2 blockiert seinen eigenen König.",
+            "ru": "Мат. Конь b3 даёт шах, а пешка a2 запирает собственного короля.",
+            "it": "Matto. Il tuo cavallo b3 dà scacco, e il pedone a2 blocca il suo stesso re.",
+            "tr": "Mat. b3'teki atın şah çekiyor, a2 piyonu da kendi şahının yolunu kesiyor.",
+            "pl": "Mat. Twój skoczek b3 daje szacha, a pion a2 blokuje własnego króla.",
+            "id": "Skakmat. Kudamu di b3 memberi skak, dan pion a2 menghalangi rajanya sendiri."
+          },
+          "ensuite": {
+            "en": "The black pawn now blocks its king. Checkmate.",
+            "fr": "Le pion noir bloque maintenant son roi. Fais mat.",
+            "es": "El peón negro ahora bloquea a su rey. Da mate.",
+            "pt": "O peão preto agora bloqueia o próprio rei. Dê mate.",
+            "de": "Der schwarze Bauer blockiert jetzt seinen König. Setz matt.",
+            "ru": "Чёрная пешка теперь запирает своего короля. Поставь мат.",
+            "it": "Il pedone nero ora blocca il suo re. Dai matto.",
+            "tr": "Siyah piyon artık kendi şahının yolunu kesiyor. Mat et.",
+            "pl": "Czarny pion blokuje teraz swojego króla. Daj mata.",
+            "id": "Pion hitam kini menghalangi rajanya. Skakmat."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+    "niveau": 3,
+    "finale": true,
+    "titre": {
+      "en": "The boss: two bishops against a king",
+      "fr": "Le boss : deux fous contre un roi",
+      "es": "El jefe: dos alfiles contra un rey",
+      "pt": "O chefão: dois bispos contra um rei",
+      "de": "Der Boss: zwei Läufer gegen einen König",
+      "ru": "Босс: два слона против короля",
+      "it": "Il boss: due alfieri contro un re",
+      "tr": "Boss: şaha karşı iki fil",
+      "pl": "Boss: dwa gońce przeciw królowi",
+      "id": "Bos: dua gajah lawan raja"
+    },
+    "intro": {
+      "en": "The computer has only its king left. Make a wall with your bishops, push the black king into a corner, then checkmate. You have 50 moves. You can take a move back.",
+      "fr": "L'ordinateur n'a plus que son roi. Fais un mur avec tes fous, pousse le roi noir dans un coin, puis fais mat. Tu as 50 coups. Tu peux reprendre un coup.",
+      "es": "Al ordenador solo le queda su rey. Forma un muro con tus alfiles, empuja al rey negro a una esquina y luego da mate. Tienes 50 jugadas. Puedes deshacer una jugada.",
+      "pt": "O computador só tem o rei. Forme um muro com seus bispos, empurre o rei preto para um canto e depois dê mate. Você tem 50 lances. Você pode voltar um lance.",
+      "de": "Der Computer hat nur noch seinen König. Bau mit deinen Läufern eine Mauer, treib den schwarzen König in eine Ecke und setz dann matt. Du hast 50 Züge. Du darfst einen Zug zurücknehmen.",
+      "ru": "У компьютера остался только король. Построй стену слонами, загони чёрного короля в угол, а потом поставь мат. У тебя 50 ходов. Ход можно взять назад.",
+      "it": "Al computer resta solo il re. Forma un muro con i tuoi alfieri, spingi il re nero in un angolo e poi dai matto. Hai 50 mosse. Puoi ritirare una mossa.",
+      "tr": "Bilgisayarın yalnızca şahı kaldı. Fillerinle bir duvar ör, siyah şahı bir köşeye it, sonra mat et. 50 hamlen var. Hamleni geri alabilirsin.",
+      "pl": "Komputerowi został tylko król. Zbuduj mur gońcami, zepchnij czarnego króla do rogu, a potem daj mata. Masz 50 ruchów. Ruch można cofnąć.",
+      "id": "Komputer hanya punya rajanya. Buat tembok dengan gajahmu, dorong raja hitam ke sudut, lalu skakmat. Kamu punya 50 langkah. Kamu boleh membatalkan langkah."
+    },
+    "gagne": {
+      "en": "Boss beaten. Even rare mates, you know how to do them.",
+      "fr": "Boss battu. Même les mats rares, tu sais les faire.",
+      "es": "Jefe derrotado. Incluso los mates raros, sabes darlos.",
+      "pt": "Chefão derrotado. Até os mates raros você sabe dar.",
+      "de": "Boss besiegt. Selbst seltene Matts beherrschst du.",
+      "ru": "Босс побеждён. Даже редкие маты тебе по силам.",
+      "it": "Boss battuto. Anche i matti rari, li sai fare.",
+      "tr": "Boss yenildi. Nadir matları bile yapabiliyorsun.",
+      "pl": "Boss pokonany. Nawet rzadkie maty umiesz dawać.",
+      "id": "Bos dikalahkan. Bahkan skakmat langka pun bisa kamu lakukan."
+    }
+  }
+}

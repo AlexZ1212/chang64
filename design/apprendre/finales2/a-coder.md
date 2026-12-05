@@ -48,7 +48,7 @@ Aux boss 34 et 35, les nulles viennent du joueur, pas du boss : l'ordinateur du 
 Anciennes parties au niveau 4 : `boss-joues-niveau4.log`.
 
 ## Reste
-1. Relecture du français par Alexandre, chapitre par chapitre (`relecture.md`).
+1. Relecture du français par Alexandre, chapitre par chapitre (`relecture.md`) : chapitre 32 validé le 05/12 ; 33, 34, 35 à venir.
 2. Les 8 autres langues, après son accord : `langues/<code>.txt`, une ligne par texte dans l'ordre de `langues/en.txt`, puis `node design/apprendre/finales2/fabrique.js` ; badges (`badges-textes/`) et nouveauté.
 3. Réunir avec les sections des chapitres 25 à 31 : les quatre chapitres vont **après** eux dans `plan.json`, et « Fin connaisseur » change de rang dans `CHEMIN_SECTION_BADGE` (aujourd'hui 6). Les numéros affichés (25 à 28 aujourd'hui) deviennent alors 32 à 35. La nouveauté dit déjà « une fois le chapitre 31 fini ».
 4. La phrase « À venir » de `plan.json` n'a pas changé (penser avant de jouer).

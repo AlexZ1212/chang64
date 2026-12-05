@@ -126,5 +126,5 @@ Raja hitam sudah tiba di g1. Beri mat. Lasker melakukannya dengan rajanya.
 Mat. Raja putih menyingkir dan benteng di a1 memberi skak. Rokade panjang juga memberi mat.
 Rajamu bisa meninggalkan baris pertama: benteng di a1 lalu bisa melihat sampai g1.
 Bos: menggantikan Morphy
-Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 3: giliranmu untuk menang.
+Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 2: giliranmu untuk menang.
 Menang, seperti Morphy pada 1858!

@@ -126,5 +126,5 @@ Czarny król dotarł na g1. Daj mata. Lasker zrobił to swoim królem.
 Mat. Biały król usuwa się na bok, a wieża z a1 daje szacha. Długa roszada też dawała mata.
 Twój król może zejść z pierwszego rzędu: wtedy wieża z a1 widzi aż do g1.
 Boss: na miejscu Morphy'ego
-Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 3: twoja kolej, by wygrać.
+Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 2: twoja kolej, by wygrać.
 Wygrana, jak Morphy w 1858 roku!

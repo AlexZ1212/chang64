@@ -220,9 +220,9 @@ const chapitres = [
             faux: { "*": "Ton roi peut s'écarter de la première rangée : la tour a1 voit alors jusqu'en g1." } }
         ] }
     ],
-    boss: { partie: "opera", coup: 10, niveau: 3,
+    boss: { partie: "opera", coup: 10, niveau: 2,
       titre: "Le boss : à la place de Morphy",
-      intro: "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 3 : à toi de gagner.",
+      intro: "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 2 : à toi de gagner.",
       gagne: "Gagné, comme Morphy en 1858 !" }
   }
 ];

@@ -126,5 +126,5 @@ The black king has reached g1. Checkmate. Lasker did it with his king.
 Checkmate. The white king steps aside and the rook on a1 gives check. Queenside castling also gave checkmate.
 Your king can step off the first rank: the rook on a1 then sees all the way to g1.
 The boss: in Morphy's place
-The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 3: your turn to win.
+The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 2: your turn to win.
 You won, like Morphy in 1858!

@@ -126,5 +126,5 @@ Der schwarze König ist auf g1 angekommen. Setz matt. Lasker hat es mit seinem K
 Matt. Der weiße König geht zur Seite, und der Turm auf a1 gibt Schach. Die lange Rochade setzte auch matt.
 Dein König kann die erste Reihe verlassen: Dann sieht der Turm auf a1 bis nach g1.
 Der Boss: an Morphys Stelle
-Die Opernpartie, in dem Moment, in dem der schwarze Bauer nach b5 kommt. Du hast Weiß, an Morphys Stelle. Der Computer spielt Schwarz auf Stufe 3: Jetzt bist du dran, gewinne.
+Die Opernpartie, in dem Moment, in dem der schwarze Bauer nach b5 kommt. Du hast Weiß, an Morphys Stelle. Der Computer spielt Schwarz auf Stufe 2: Jetzt bist du dran, gewinne.
 Gewonnen, wie Morphy 1858!

@@ -779,7 +779,7 @@
   ],
   "boss": {
     "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10",
-    "niveau": 3,
+    "niveau": 2,
     "titre": {
       "en": "The boss: in Morphy's place",
       "fr": "Le boss : à la place de Morphy",
@@ -793,16 +793,16 @@
       "id": "Bos: menggantikan Morphy"
     },
     "intro": {
-      "en": "The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 3: your turn to win.",
-      "fr": "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 3 : à toi de gagner.",
-      "es": "La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 3: te toca ganar.",
-      "pt": "A partida da Ópera, no momento em que o peão preto chega a b5. Você está de brancas, no lugar de Morphy. O computador joga de pretas no nível 3: a sua vez de ganhar.",
-      "de": "Die Opernpartie, in dem Moment, in dem der schwarze Bauer nach b5 kommt. Du hast Weiß, an Morphys Stelle. Der Computer spielt Schwarz auf Stufe 3: Jetzt bist du dran, gewinne.",
-      "ru": "Партия в опере, в момент, когда чёрная пешка приходит на b5. У тебя белые, на месте Морфи. Компьютер играет чёрными на уровне 3: твоя очередь побеждать.",
-      "it": "La partita dell'Opera, nel momento in cui il pedone nero arriva in b5. Hai il Bianco, al posto di Morphy. Il computer gioca il Nero al livello 3: tocca a te vincere.",
-      "tr": "Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 3. seviyede oynuyor: kazanma sırası sende.",
-      "pl": "Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 3: twoja kolej, by wygrać.",
-      "id": "Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 3: giliranmu untuk menang."
+      "en": "The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 2: your turn to win.",
+      "fr": "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 2 : à toi de gagner.",
+      "es": "La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 2: te toca ganar.",
+      "pt": "A partida da Ópera, no momento em que o peão preto chega a b5. Você está de brancas, no lugar de Morphy. O computador joga de pretas no nível 2: a sua vez de ganhar.",
+      "de": "Die Opernpartie, in dem Moment, in dem der schwarze Bauer nach b5 kommt. Du hast Weiß, an Morphys Stelle. Der Computer spielt Schwarz auf Stufe 2: Jetzt bist du dran, gewinne.",
+      "ru": "Партия в опере, в момент, когда чёрная пешка приходит на b5. У тебя белые, на месте Морфи. Компьютер играет чёрными на уровне 2: твоя очередь побеждать.",
+      "it": "La partita dell'Opera, nel momento in cui il pedone nero arriva in b5. Hai il Bianco, al posto di Morphy. Il computer gioca il Nero al livello 2: tocca a te vincere.",
+      "tr": "Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 2. seviyede oynuyor: kazanma sırası sende.",
+      "pl": "Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 2: twoja kolej, by wygrać.",
+      "id": "Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 2: giliranmu untuk menang."
     },
     "gagne": {
       "en": "You won, like Morphy in 1858!",

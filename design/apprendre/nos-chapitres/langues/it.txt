@@ -126,5 +126,5 @@ Il re nero è arrivato in g1. Dai matto. Lasker l'ha fatto con il suo re.
 Matto. Il re bianco si sposta e la torre in a1 dà scacco. Anche l'arrocco lungo dava matto.
 Il tuo re può lasciare la prima traversa: la torre in a1 vede allora fino a g1.
 Il boss: al posto di Morphy
-La partita dell'Opera, nel momento in cui il pedone nero arriva in b5. Hai il Bianco, al posto di Morphy. Il computer gioca il Nero al livello 3: tocca a te vincere.
+La partita dell'Opera, nel momento in cui il pedone nero arriva in b5. Hai il Bianco, al posto di Morphy. Il computer gioca il Nero al livello 2: tocca a te vincere.
 Vinto, come Morphy nel 1858!

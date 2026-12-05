@@ -254,9 +254,9 @@ Anderssen encore, contre son élève Jean Dufresne, en 1852, sans doute à Berli
 
 ### Le boss : à la place de Morphy
 
-La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, Morphy était là. L'ordinateur joue les Noirs au niveau 3 : à toi de gagner.
+La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 2 : à toi de gagner.
 
-- Position : `rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10` | niveau 3
+- Position : `rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10` | niveau 2
 - Victoire : Gagné, comme Morphy en 1858 !
 
 ## Les cinq parties, coups complets (notation anglaise, rejouées par rejouer.js)

@@ -179,7 +179,7 @@ const MAKRUK = fs.readFileSync(path.join(__dirname, "..", "makruk.js"), "utf8");
     await ouvrirA(fini(FIN_BASES)); await entrer(id);
     await poser(c.etapes.length, 0);
     $("btnLeconBoss").click(); await pause(300);
-    T("la position de l'Opera, niveau 3, les Blancs, sans pendule", ev("gameStartFen") === c.boss.fen && ev("botLevel") === 3 && ev("myColor") === 0 && ev("clock.enabled") === false, ev("gameStartFen"));
+    T("la position de l'Opera, niveau 2, les Blancs, sans pendule", ev("gameStartFen") === c.boss.fen && ev("botLevel") === 2 && ev("myColor") === 0 && ev("clock.enabled") === false, ev("gameStartFen"));
   }
   w.close();
   console.log("\n" + ok + " OK, " + ko + " FAIL");

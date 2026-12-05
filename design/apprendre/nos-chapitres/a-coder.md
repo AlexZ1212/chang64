@@ -13,7 +13,7 @@ Réponses d'Alexandre au QCM (relayées par la session principale) : 1 A, 2 A, 3
   - `ui3.js` (`leconMakruk`, `leconMakrukOuvrir`) ouvre le plateau par-dessus la leçon. Le bouton « Indice » y devient « Plateau de makruk » pour le rouvrir.
   - `makrukCharger` charge `makruk.js` une seule fois, pour la porte comme pour le chapitre.
 - Boss du makruk : une partie contre l'ordinateur du makruk au niveau Facile. Chaque partie finie contre lui, à ce niveau ou plus fort, compte comme un boss (`cheminBossCompter`). Ses parties comptent pour les badges du makruk. La porte ช้าง n'a pas bougé.
-- Boss 41 : la partie de l'Opéra après 9…b5, niveau 3, sans pendule.
+- Boss 41 : la partie de l'Opéra après 9…b5, niveau 2 (choix d'Alexandre du 05/12, au lieu du 3 du QCM), sans pendule.
 - Quatre médailles (planche acceptée), entrée en tête de `nouveautes.json` (FR et EN), `CHAPITRES_CONNUS`, `LISEZ-MOI.md`.
 - « Grand voyageur » est repéré par le premier chapitre de sa section (`CHEMIN_SECTION_BADGE_DE`), pas par son rang : les sections 25 à 38 peuvent arriver avant sans rien casser.
 

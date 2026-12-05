@@ -126,5 +126,5 @@ El rey negro ha llegado a g1. Da mate. Lasker lo hizo con su rey.
 Mate. El rey blanco se aparta y la torre de a1 da jaque. El enroque largo también daba mate.
 Tu rey puede apartarse de la primera fila: la torre de a1 ve entonces hasta g1.
 El jefe: en lugar de Morphy
-La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 3: te toca ganar.
+La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 2: te toca ganar.
 ¡Ganada, como Morphy en 1858!

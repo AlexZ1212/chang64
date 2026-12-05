@@ -207,7 +207,7 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Chapitre 39 (QCM du 05/12) : depuis le depart, a la pendule, Blitz 5+3. */
   pendule: { manque: "", niveau: 2 } };
 /* Chapitre 41 (QCM du 05/12) : la partie de l'Opera apres 9...b5, a la place de Morphy. */
-const BOSS_HISTOIRE = { histoire: { fen: "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10", niveau: 3 } };
+const BOSS_HISTOIRE = { histoire: { fen: "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10", niveau: 2 } };
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */

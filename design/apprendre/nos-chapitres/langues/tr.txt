@@ -126,5 +126,5 @@ Siyah şah g1'e vardı. Mat et. Lasker bunu kendi şahıyla yaptı.
 Mat. Beyaz şah kenara çekiliyor ve a1'deki kale şah çekiyor. Uzun rok da mat ediyordu.
 Şahın birinci yataydan çekilebilir: o zaman a1'deki kale g1'e kadar görür.
 Boss: Morphy'nin yerinde
-Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 3. seviyede oynuyor: kazanma sırası sende.
+Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 2. seviyede oynuyor: kazanma sırası sende.
 Kazandın, 1858'deki Morphy gibi!

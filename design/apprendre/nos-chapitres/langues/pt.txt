@@ -126,5 +126,5 @@ O rei preto chegou a g1. Dê mate. Lasker fez isso com o rei.
 Mate. O rei branco sai da frente e a torre de a1 dá xeque. O roque grande também dava mate.
 O seu rei pode sair da primeira fileira: a torre de a1 passa então a ver até g1.
 O chefão: no lugar de Morphy
-A partida da Ópera, no momento em que o peão preto chega a b5. Você está de brancas, no lugar de Morphy. O computador joga de pretas no nível 3: a sua vez de ganhar.
+A partida da Ópera, no momento em que o peão preto chega a b5. Você está de brancas, no lugar de Morphy. O computador joga de pretas no nível 2: a sua vez de ganhar.
 Vitória, como Morphy em 1858!

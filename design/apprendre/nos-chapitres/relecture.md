@@ -17,14 +17,12 @@ Dans un tournoi du site, chacun a 30 secondes pour jouer son premier coup. Sinon
 - Bon coup : `e2e4`, `d2d4`, `g1f3`, `c2c4`
 - Après : Bon début, joué en quelques secondes. Ta pendule n'a presque pas bougé.
 - Autre bon coup : Ce coup se joue, mais un pion au centre ou un cavalier se prépare plus facilement.
-- Erreur (tout autre coup) : Ce coup se joue, mais il ne prend pas le centre. Avance le pion e ou le pion d, ou sors le cavalier g.
 
 **39.1.2** | `rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1` | les Noirs jouent d'abord `e7e5`
 - Consigne : Les Noirs répondent e5. Ton deuxième coup vient aussi vite : sors une pièce, ou attaque le centre.
 - Bon coup : `g1f3`, `b1c3`, `f1c4`, `d2d4`
 - Après : Deux coups, et tu as encore presque tout ton temps. Tu le gardes pour le milieu de la partie, quand il faudra chercher.
 - Autre bon coup : Ce coup se joue, mais sortir une pièce ou attaquer le centre est plus simple.
-- Erreur (tout autre coup) : Ce coup ne sort aucune pièce. Pense au cavalier g, au fou f ou au pion d.
 
 ### Leçon 2. Reprendre sans attendre
 

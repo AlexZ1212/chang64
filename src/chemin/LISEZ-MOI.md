@@ -16,6 +16,7 @@ on construit le site.
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
 | `parer.json`, `sauver.json`, `intermediaire.json` | Chapitres 22 à 24, section « Défendre et sauver » (2026-12-03). Écrits par `design/apprendre/defendre/fabrique.js`. |
+| `pendule.json`, `makruk.json`, `histoire.json` | Chapitres 39 à 41, section « Autour de l'échiquier » (2026-12-05), toujours à la fin du chemin. Écrits par `design/apprendre/nos-chapitres/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -65,6 +66,13 @@ les badges des bases (décision d'Alexandre du 01/12).
 - `liens` (facultatif, trois au plus) : les pages d'ouvertures citées sous le
   boss, chacune `{ "famille": nom anglais, "titre": { … } }`. L'adresse vient
   de la famille (`openingHref`), le titre est celui de la page.
+- `libre` (facultatif, `true`) : le chapitre s'ouvre dès que « Les bases » sont
+  passées, sans attendre le chapitre d'avant (chapitres 39 à 41, QCM du 05/12).
+- `makruk` (facultatif, `true`, chapitre 40) : les exercices sont des positions
+  de makruk (lettres de `makruk.js` : k m s n r p f, Blancs au trait). Ils se
+  jouent sur le plateau de `makruk.js`, ouvert par-dessus la leçon ; champs
+  permis : `fen`, `sol`, `mat`, `faux`, `consigne`, `apres`. Le contrôle passe par
+  les règles de `makruk.js` (Stockfish ne joue pas le makruk).
 - `etapes` : 3 à 6 leçons, chacune de 2 à 4 exercices.
 - `boss` : la partie de fin de chapitre contre l'ordinateur, depuis la position
   `fen`, sans pendule. `niveau` : 1 (700), 2 (1100), 3 (1600) ou 4 (1900).
@@ -84,6 +92,14 @@ les badges des bases (décision d'Alexandre du 01/12).
   cavalier (22), niveau 2 avec deux pions de moins chez les Blancs (23), niveau 4
   avec deux pions de moins (24). Avec `"nulle": true` (chapitre 23 seulement), une
   nulle bat le boss.
+  Section Autour de l'échiquier : depuis la position de départ, niveau 2, avec
+  `"pendule": "5+3"` (chapitre 39 : la seule partie de boss à la pendule, la
+  cadence de Jouer revient à la partie neuve suivante) ; `"makruk": true`, sans
+  `fen`, niveau 1 = Facile (chapitre 40, une partie sur le plateau du makruk) ; la
+  partie de l'Opéra après 9…b5, niveau 3 (chapitre 41, `BOSS_HISTOIRE`).
+  Un exercice à plusieurs solutions avec `"aussi": []` : tout autre coup se joue
+  (« il y a mieux », texte `mieux`), sauf les `fautes` ; `faux["*"]` est alors la
+  phrase des fautes (chapitres 39 et 41).
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la

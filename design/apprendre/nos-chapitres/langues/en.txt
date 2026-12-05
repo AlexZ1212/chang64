@@ -1,0 +1,130 @@
+Around the board
+The clock and tournaments, Thai chess, and the great games of history.
+The clock and your first tournament
+Playing with a clock, not wasting time on easy moves, and knowing how a weekend tournament works.
+The first move
+In a tournament on the site, each player has 30 seconds to make their first move. Otherwise, the game is lost. Have your first move ready before you start: a pawn in the center, or a knight.
+The game starts and you have White. Play your first move without waiting: a pawn in the center, or a knight.
+Good start, played in a few seconds. Your clock has hardly moved.
+This move can be played, but a center pawn or a knight is easier to prepare.
+Black answers e5. Your second move comes just as fast: bring out a piece, or attack the center.
+Two moves, and you still have almost all your time. Keep it for the middle of the game, when you will need to think.
+This move can be played, but bringing out a piece or attacking the center is simpler.
+Take back without waiting
+When your opponent takes a piece and only one of yours can take back, do not think for long: take back. Your time is for the positions where you really need to search.
+The black bishop takes your knight on d4. Only one piece can take it back: take back right away.
+Your queen takes back the bishop. Material is even, and you have hardly touched your clock.
+The black bishop stays on d4, and you are a piece down. Take it back with your queen.
+The black bishop takes your knight on c3, with check. Take it back with the only pawn that can.
+Your pawn takes back the bishop. The check is blocked and material is even.
+The black bishop stays on c3. Take it back with the b-pawn.
+A lone king does not win
+If your clock runs out, you lose the game. Unless your opponent has only their king left: a lone king cannot checkmate, so it is a draw. When time is short, take their last pawn: you can no longer lose.
+You have a few seconds left, and the black pawn is about to become a queen. Take it.
+Black has only the king left. You can win, and even if your clock runs out, you do not lose: it is a draw.
+This move can be played, but the safest is to take the pawn: Black would have only the king left.
+Your queen can take the pawn on b2, along the long diagonal.
+The black pawn is about to become a queen on c1, and your king blocks the first rank. Take the pawn.
+Only your king and rook are left against a lone king. You can checkmate, and your clock can no longer make you lose.
+The pawn becomes a queen. Your rook takes it on c2, along the second rank.
+The boss: a game with the clock
+A Blitz 5+3 game, like in a tournament: 5 minutes each, and 3 seconds added after every move. Play the easy moves fast, and keep time for the others.
+You won, with the clock running! On Saturdays and Sundays at 5 pm, Paris time, the site opens a 30-minute Blitz 5+3 tournament. You play game after game: a win is worth 2 points, a draw 1. You need a free account and a public profile.
+Makruk, Thai chess
+The chess game of Thailand, a cousin of ours: where the chang64 elephant comes from, its pieces, and its countdown.
+The met, one square diagonally
+In Thai, chang means elephant: that is the name of the site. Makruk is the chess game of Thailand. Like our chess, it comes from a very old Indian game, chaturanga. The khun moves like our king. Instead of the queen, the met moves only one step, diagonally.
+Checkmate with your met. It moves one square diagonally, and your khun protects it.
+Checkmate. The met gives check diagonally, and your khun guards h7 and the met.
+The met moves only one square, diagonally. Find the square where it touches the black khun, next to your khun.
+The black rua attacks your met. Save it by taking a piece: it only takes diagonally.
+Your met takes the ma, and it is no longer on the rua's file.
+Your met can take the ma on d5, one step diagonally.
+The khon, instead of the bishop
+The khon stands where we put the bishop. It moves one step diagonally, in all four directions, or one step straight ahead. Never straight sideways or straight back.
+The black rua attacks your khon. Your khon can take one of the two black pieces. Which one?
+The khon takes the rua straight ahead. It could not take the ma to its side.
+The khon also moves one step straight ahead. The rua is right in front of it.
+Take a piece with your khon. It moves back diagonally, but never straight back.
+The khon takes the rua diagonally, backwards. The ma, right behind it, was out of reach.
+The khon can move one step back diagonally: the rua is on d3.
+The bia, and the bia ngai
+The bia is the pawn. It starts on the third rank, moves one square, never two, and takes diagonally forward. On the sixth rank, it turns over: it becomes a bia ngai, which moves like the met.
+Your bia cannot move forward: the black bia blocks it. Take something instead.
+The bia takes the ma diagonally. Straight ahead, it never takes.
+Your bia takes diagonally forward: the ma is on d5.
+Move your bia to the sixth rank.
+It turns over and becomes a bia ngai. Like the met, it attacks d7 and f7 diagonally: the rua and the ma.
+Move the bia to e6: on the sixth rank, it changes into another piece.
+Checkmate in makruk
+The ma moves like our knight and the rua like our rook. As in chess, checkmate wins the game. There is no castling, and stalemate is a draw.
+The black khun is shut in by its own pieces. Checkmate with your ma.
+Checkmate. No black piece can take the ma on f7, and the khun has no free square.
+Your ma can give check on f7. No black piece can take it there.
+Checkmate with your khon, protected by your khun.
+Checkmate. The khon gives check and also guards the square next to the black khun.
+Move your khon straight ahead, or diagonally, next to the black khun.
+The countdown
+In makruk, the player who is winning has to hurry. When one side has only the khun left, the other has a limited number of moves to checkmate: 16 with one rua, 8 with two, minus the number of pieces on the board. Otherwise, it is a draw. This count is called counting.
+Khun and rua against a lone khun: there are 3 pieces, so 16 minus 3, 13 moves to checkmate. Do not waste them: checkmate right away.
+Checkmate, on the first move of the count.
+Your rua can checkmate on the last rank. Your khun already guards a7 and b7.
+With two rua, you only have 8 moves minus 4 pieces: 4 moves. Checkmate in one.
+Checkmate. The rua on a7 closes the seventh rank, the rua on h8 gives check.
+The rua on a7 already holds the seventh rank. The other rua checkmates on the eighth.
+The boss: a real game of makruk
+A full game, from the start, against the makruk computer on the Easy level. You have White. The bia never moves two squares, and it becomes a bia ngai on the sixth rank.
+Your first makruk win! The computer also has a Medium and a Hard level, and you can play with two players on the same device.
+The great games of history
+Five famous games, from 1851 to 1912. Your turn to find the moves that made them famous.
+Réti against Tartakower, 1910
+An eleven-move game, played in Vienna in 1910 between Richard Réti and Savielly Tartakower, two great players of the time. The black king stayed in the center, and the d-file is open in front of your rook.
+The black king has just taken your queen on d8. Checkmate in two moves, starting with a double check.
+The king goes to c7. Checkmate.
+Checkmate. In the game as published in 1910, Tartakower resigns after the bishop goes to g5. If the king goes to e8, the rook mates on d8.
+The black knight takes on e4. Réti finds an incredible move: he gives up his queen, with check.
+The king must take the queen. Then the bishop gives a double check with the rook, and mate follows.
+Look at the d8 square, in front of the black king. Your queen goes there with check; the king takes it, then your bishop on d2 opens the file for your rook.
+The Opera Game, 1858
+In Paris, in 1858, during an evening at the opera, the American Paul Morphy, 21 years old, plays against two amateurs who choose Black's moves together: the Duke of Brunswick and Count Isouard. Morphy brings out his pieces fast, and Black falls behind.
+The black pawn moves to b5 and attacks your bishop. Morphy does not retreat: he gives up his knight to open the way to the black king.
+If Black takes back, your bishop takes on b5 with check, and the black king stays in the middle, without having castled.
+Do not retreat your bishop. Your knight can take the b5 pawn.
+The black rook comes to d8. The knight on d7 is pinned in front of its king. Take it with your rook.
+The black rook takes back, then your second rook comes to d1. Black has more pieces, but they cannot move.
+This move can be played, but Morphy found something stronger: taking the pinned knight.
+The knight on d7 cannot move: it protects its king from the bishop on b5. Your rook on d1 takes it.
+Morphy finishes in two moves. Give up your queen with check, then checkmate.
+The knight takes your queen. Checkmate.
+Checkmate, with the rook, protected by the bishop on g5. Morphy gave up almost all his pieces, and he won.
+The Immortal Game, 1851
+In London, in 1851, during a break in the first great international tournament, Adolf Anderssen plays a friendly game against Lionel Kieseritzky. He gives up a bishop, both rooks and his queen. In 1855, Ernst Falkbeer calls it "the Immortal Game".
+Black has taken both your rooks. You still have your queen, a bishop and two knights. Start with a check by a knight.
+The black king must run to d8. Your queen, your bishop and your knights already surround it.
+Your knight on f5 can take on g7 with check.
+Checkmate in two moves. The first one gives up your queen, with check.
+The knight takes your queen. Checkmate with a minor piece.
+Checkmate, with the bishop. The two knights guard the black king's last squares.
+The Evergreen Game, 1852
+Anderssen again, against his student Jean Dufresne, in 1852, probably in Berlin. In 1879, Wilhelm Steinitz compared it to an evergreen branch in Anderssen's crown. It has been called the Evergreen ever since.
+The black queen takes your knight and threatens your king. Do not take it back: take the knight on e7 with check.
+The knight on c6 must take back your rook. Your queen now has a check on d7.
+Your rook on e1 takes on e7 with check. Black has no time to take on g2.
+Your queen gives itself up on d7, with check. The king will have to take it, and your two bishops will do the rest.
+The king takes the queen, then your bishops give check in turn, with the help of the rook on d1. Checkmate on e7.
+Your queen can take on d7 with check. The king takes it, then your bishops do the rest.
+The king hunt, 1912
+In London, on 29 October 1912, Edward Lasker plays a friendly game against George Thomas. He gives up his queen, and the black king crosses the whole board, from g8 all the way to g1, where it gets checkmated. Edward Lasker is not Emanuel Lasker, the world champion.
+Your queen gives itself up on h7, with check. The black king must take it, and your knights will chase it.
+The king takes the queen. It will not stop before the first rank.
+Your queen can take the h7 pawn with check. The king must take it.
+The black king is on h6. One of your knights gives check on g4: which one?
+The knight on e5 gives check, and the one on f6 guards the squares behind. The king must move forward to g5.
+The knight on f6 also gives check, but the black king finds the h5 square, and there is no more mate.
+Give check on g4 with the knight on e5.
+The black king has reached g1. Checkmate. Lasker did it with his king.
+Checkmate. The white king steps aside and the rook on a1 gives check. Queenside castling also gave checkmate.
+Your king can step off the first rank: the rook on a1 then sees all the way to g1.
+The boss: in Morphy's place
+The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 3: your turn to win.
+You won, like Morphy in 1858!

@@ -107,7 +107,7 @@ export async function horsDeSaClasse(env, de, a) {
    (data/theme-levels.json), et echoue si un nom manque ou n'existe plus :
    ajouter un chapitre ou un theme au site demande de l'ajouter ici, sinon le
    tableau de l'enseignant ne le montrerait pas. */
-export const CHAPITRES_CONNUS = ["debut", "regles", "securite", "mats", "menaces", "clouer", "ouverture", "finales", "mat2", "decouverte", "detourner", "surcharge", "motifs", "actives", "echanges", "planifier", "mattour", "roipions", "contrepion", "blancs", "noirs", "parer", "sauver", "intermediaire"];
+export const CHAPITRES_CONNUS = ["debut", "regles", "securite", "mats", "menaces", "clouer", "ouverture", "finales", "mat2", "decouverte", "detourner", "surcharge", "motifs", "actives", "echanges", "planifier", "mattour", "roipions", "contrepion", "blancs", "noirs", "parer", "sauver", "intermediaire", "pendule", "makruk", "histoire"];
 export const THEMES_CONNUS = ["Mate in one", "Double attack", "Skewer", "Winning move", "Knight fork", "Back-rank mate", "Mate in two", "Winning capture", "Deflection", "Quiet move", "Pin", "Pawn fork", "Mate in three"];
 export const themeCle = t => (typeof t === "string" && t.length <= 60 ? t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "");
 const CHAPITRES = new Set(CHAPITRES_CONNUS), THEMES = new Set(THEMES_CONNUS.map(themeCle));

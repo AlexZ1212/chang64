@@ -1,0 +1,130 @@
+Di sekitar papan
+Jam dan turnamen, catur Thailand, dan partai-partai besar dalam sejarah.
+Jam dan turnamen pertamamu
+Bermain dengan jam, tidak membuang waktu untuk langkah mudah, dan tahu jalannya turnamen akhir pekan.
+Langkah pertama
+Di turnamen situs ini, tiap pemain punya 30 detik untuk langkah pertamanya. Jika tidak, partai dianggap kalah. Siapkan langkah pertamamu sebelum mulai: pion ke tengah, atau kuda.
+Partai dimulai dan kamu memegang Putih. Mainkan langkah pertamamu tanpa menunggu: pion ke tengah, atau kuda.
+Awal yang bagus, dimainkan dalam beberapa detik. Jammu hampir tidak bergerak.
+Langkah ini boleh, tapi pion tengah atau kuda lebih mudah disiapkan.
+Hitam menjawab e5. Langkah keduamu datang sama cepatnya: keluarkan buah, atau serang tengah.
+Dua langkah, dan waktumu masih hampir utuh. Simpan untuk babak tengah, saat kamu perlu berpikir.
+Langkah ini boleh, tapi mengeluarkan buah atau menyerang tengah lebih sederhana.
+Makan balik tanpa menunggu
+Saat lawan memakan buah dan hanya satu buahmu yang bisa memakan balik, jangan berpikir lama: makan balik. Waktumu untuk posisi yang benar-benar perlu dicari.
+Gajah hitam memakan kudamu di d4. Hanya satu buah yang bisa memakannya balik: makan balik sekarang.
+Menterimu memakan balik gajah. Materi seimbang, dan jammu hampir tidak tersentuh.
+Gajah hitam tetap di d4, dan buahmu kurang satu. Makan balik dengan menterimu.
+Gajah hitam memakan kudamu di c3, dengan skak. Makan balik dengan satu-satunya pion yang bisa.
+Pionmu memakan balik gajah. Skak tertangkis dan materi seimbang.
+Gajah hitam tetap di c3. Makan balik dengan pion b.
+Raja sendirian tidak menang
+Jika jammu habis, kamu kalah. Kecuali lawan hanya punya rajanya: raja sendirian tidak bisa memberi mat, jadi hasilnya remis. Saat waktu mendesak, makan pion terakhirnya: kamu tidak bisa kalah lagi.
+Sisa waktumu beberapa detik, dan pion hitam akan menjadi menteri. Makan pion itu.
+Hitam hanya punya raja. Kamu bisa menang, dan meski jammu habis, kamu tidak kalah: remis.
+Langkah ini boleh, tapi yang paling aman adalah memakan pion: Hitam hanya akan punya raja.
+Menterimu bisa memakan pion di b2, lewat diagonal panjang.
+Pion hitam akan menjadi menteri di c1, dan rajamu menutup baris pertama. Makan pion itu.
+Tinggal raja dan bentengmu melawan raja sendirian. Kamu bisa memberi mat, dan jammu tidak bisa lagi membuatmu kalah.
+Pion menjadi menteri. Bentengmu memakannya di c2, menyusuri baris kedua.
+Bos: partai dengan jam
+Partai Blitz 5+3, seperti di turnamen: 5 menit untuk tiap pemain, dan tambahan 3 detik setelah tiap langkah. Mainkan langkah mudah dengan cepat, dan simpan waktu untuk yang lain.
+Menang, dengan jam berjalan! Setiap Sabtu dan Minggu pukul 17.00 waktu Paris, situs ini membuka turnamen Blitz 5+3 selama 30 menit. Kamu bermain partai demi partai: menang bernilai 2 poin, remis 1. Kamu perlu akun gratis dan profil publik.
+Makruk, catur Thailand
+Catur dari Thailand, sepupu catur kita: asal gajah chang64, buah-buahnya, dan hitung mundurnya.
+Met, satu petak diagonal
+Dalam bahasa Thai, chang berarti gajah: itulah nama situs ini. Makruk adalah catur Thailand. Seperti catur kita, makruk berasal dari permainan India yang sangat tua, chaturanga. Khun bergerak seperti raja kita. Sebagai ganti menteri, met hanya melangkah satu petak, secara diagonal.
+Beri mat dengan met-mu. Met maju satu petak secara diagonal, dan khun-mu melindunginya.
+Mat. Met memberi skak secara diagonal, dan khun-mu menjaga h7 dan met.
+Met hanya pergi satu petak, secara diagonal. Cari petak tempat met menyentuh khun hitam, di dekat khun-mu.
+Rua hitam menyerang met-mu. Selamatkan dengan memakan sebuah buah: met hanya memakan secara diagonal.
+Met-mu memakan ma, dan tidak lagi berada di lajur rua.
+Met-mu bisa memakan ma di d5, satu langkah diagonal.
+Khon, pengganti gajah
+Khon berdiri di tempat kita menaruh gajah. Khon melangkah satu petak diagonal ke empat arah, atau satu petak lurus ke depan. Tidak pernah lurus ke samping atau lurus ke belakang.
+Rua hitam menyerang khon-mu. Khon-mu bisa memakan salah satu dari dua buah hitam. Yang mana?
+Khon memakan rua lurus di depannya. Ma di sampingnya tidak bisa dimakan.
+Khon juga bisa maju satu petak lurus ke depan. Rua tepat di depannya.
+Makan sebuah buah dengan khon-mu. Khon mundur secara diagonal, tapi tidak pernah lurus.
+Khon memakan rua secara diagonal, ke belakang. Ma yang tepat di belakangnya berada di luar jangkauan.
+Khon bisa mundur satu langkah secara diagonal: rua ada di d3.
+Bia, dan bia ngai
+Bia adalah pion. Bia berangkat dari baris ketiga, maju satu petak, tidak pernah dua, dan memakan secara diagonal ke depan. Di baris keenam, bia berbalik: menjadi bia ngai, yang bergerak seperti met.
+Bia-mu tidak bisa maju: bia hitam menghalanginya. Lebih baik makan sesuatu.
+Bia memakan ma secara diagonal. Lurus ke depan, bia tidak pernah memakan.
+Bia-mu memakan secara diagonal ke depan: ma ada di d5.
+Majukan bia-mu ke baris keenam.
+Bia berbalik dan menjadi bia ngai. Seperti met, bia ngai menyerang d7 dan f7 secara diagonal: rua dan ma.
+Majukan bia ke e6: di baris keenam, bia berganti buah.
+Memberi mat di makruk
+Ma bergerak seperti kuda kita dan rua seperti benteng kita. Seperti di catur, mat memenangkan partai. Tidak ada rokade, dan pat berarti remis.
+Khun hitam terkurung oleh buahnya sendiri. Beri mat dengan ma-mu.
+Mat. Tidak ada buah hitam yang bisa memakan ma di f7, dan khun tidak punya petak kosong.
+Ma-mu bisa memberi skak dari f7. Tidak ada buah hitam yang bisa memakannya di sana.
+Beri mat dengan khon-mu, yang dilindungi khun-mu.
+Mat. Khon memberi skak dan juga menjaga petak di samping khun hitam.
+Majukan khon-mu lurus ke depan, atau secara diagonal, ke samping khun hitam.
+Hitung mundur
+Di makruk, pihak yang menang harus bergegas. Saat satu pihak hanya punya khun, pihak lain hanya punya sejumlah langkah untuk memberi mat: 16 dengan satu rua, 8 dengan dua, dikurangi jumlah buah di papan. Jika tidak, hasilnya remis. Hitungan ini disebut hitung mundur.
+Khun dan rua melawan khun sendirian: ada 3 buah, jadi 16 dikurangi 3, 13 langkah untuk memberi mat. Jangan disia-siakan: beri mat sekarang.
+Mat, pada langkah pertama hitungan.
+Rua-mu bisa memberi mat di baris terakhir. Khun-mu sudah menjaga a7 dan b7.
+Dengan dua rua, kamu hanya punya 8 langkah dikurangi 4 buah: 4 langkah. Beri mat dalam satu langkah.
+Mat. Rua di a7 menutup baris ketujuh, rua di h8 memberi skak.
+Rua di a7 sudah menguasai baris ketujuh. Rua yang lain memberi mat di baris kedelapan.
+Bos: partai makruk sungguhan
+Satu partai penuh, dari awal, melawan komputer makruk di tingkat Mudah. Kamu memegang Putih. Bia tidak pernah maju dua petak, dan menjadi bia ngai di baris keenam.
+Makruk pertamamu menang! Komputer juga punya tingkat Sedang dan Sulit, dan kamu bisa bermain berdua di perangkat yang sama.
+Partai-partai besar dalam sejarah
+Lima partai terkenal, dari 1851 sampai 1912. Giliranmu menemukan langkah yang membuatnya terkenal.
+Réti melawan Tartakower, 1910
+Partai sebelas langkah, dimainkan di Wina pada 1910 antara Richard Réti dan Savielly Tartakower, dua pemain besar pada masanya. Raja hitam tetap di tengah, dan lajur d terbuka di depan bentengmu.
+Raja hitam baru saja memakan menterimu di d8. Beri mat dalam dua langkah, dimulai dengan skak ganda.
+Raja pergi ke c7. Beri mat.
+Mat. Dalam partai yang diterbitkan pada 1910, Tartakower menyerah setelah gajah ke g5. Jika raja pergi ke e8, benteng memberi mat di d8.
+Kuda hitam memakan di e4. Réti menemukan langkah luar biasa: ia mengorbankan menterinya, dengan skak.
+Raja harus memakan menteri. Lalu gajah memberi skak ganda bersama benteng, dan mat menyusul.
+Lihat petak d8, di depan raja hitam. Menterimu pergi ke sana dengan skak; raja memakannya, lalu gajahmu di d2 membuka lajur untuk bentengmu.
+Partai Opera, 1858
+Di Paris, pada 1858, dalam satu malam di gedung opera, Paul Morphy dari Amerika, 21 tahun, melawan dua amatir yang memilih langkah Hitam bersama-sama: Adipati Brunswick dan Pangeran Isouard. Morphy mengeluarkan buah-buahnya dengan cepat, dan Hitam tertinggal.
+Pion hitam maju ke b5 dan menyerang gajahmu. Morphy tidak mundur: ia mengorbankan kudanya untuk membuka jalan ke raja hitam.
+Jika Hitam memakan balik, gajahmu memakan di b5 dengan skak, dan raja hitam tetap di tengah, tanpa sempat rokade.
+Jangan mundurkan gajahmu. Kudamu bisa memakan pion b5.
+Benteng hitam datang ke d8. Kuda di d7 terpaku di depan rajanya. Makan dengan bentengmu.
+Benteng hitam memakan balik, lalu benteng keduamu datang ke d1. Hitam punya lebih banyak buah, tapi semuanya tidak bisa bergerak.
+Langkah ini boleh, tapi Morphy menemukan yang lebih kuat: memakan kuda yang terpaku.
+Kuda di d7 tidak bisa bergerak: ia melindungi rajanya dari gajah di b5. Bentengmu di d1 memakannya.
+Morphy menyelesaikan dalam dua langkah. Korbankan menterimu dengan skak, lalu beri mat.
+Kuda memakan menterimu. Beri mat.
+Mat, dengan benteng, dilindungi gajah di g5. Morphy mengorbankan hampir semua buahnya, dan ia menang.
+Partai Abadi, 1851
+Di London, pada 1851, saat jeda turnamen internasional besar yang pertama, Adolf Anderssen memainkan partai persahabatan melawan Lionel Kieseritzky. Ia mengorbankan satu gajah, kedua bentengnya, dan menterinya. Pada 1855, Ernst Falkbeer menyebutnya "Partai Abadi".
+Hitam sudah memakan kedua bentengmu. Tersisa menteri, satu gajah, dan dua kuda. Mulailah dengan skak kuda.
+Raja hitam harus lari ke d8. Menteri, gajah, dan kuda-kudamu sudah mengepungnya.
+Kudamu di f5 bisa memakan di g7 dengan skak.
+Beri mat dalam dua langkah. Langkah pertama mengorbankan menterimu, dengan skak.
+Kuda memakan menterimu. Beri mat dengan buah ringan.
+Mat, dengan gajah. Kedua kuda menjaga petak-petak terakhir raja hitam.
+Partai Selalu Hijau, 1852
+Anderssen lagi, melawan muridnya Jean Dufresne, pada 1852, kemungkinan di Berlin. Pada 1879, Wilhelm Steinitz membandingkannya dengan ranting yang selalu hijau di mahkota Anderssen. Dalam bahasa Inggris, partai ini sejak itu disebut Evergreen.
+Menteri hitam memakan kudamu dan mengancam rajamu. Jangan makan balik: makan kuda di e7 dengan skak.
+Kuda di c6 harus memakan balik bentengmu. Menterimu sekarang punya skak di d7.
+Bentengmu di e1 memakan di e7 dengan skak. Hitam tidak sempat memakan di g2.
+Menterimu berkorban di d7, dengan skak. Raja harus memakannya, dan kedua gajahmu menyelesaikan sisanya.
+Raja memakan menteri, lalu gajah-gajahmu bergantian memberi skak, dibantu benteng di d1. Mat di e7.
+Menterimu bisa memakan di d7 dengan skak. Raja memakannya, lalu gajah-gajahmu menyelesaikan sisanya.
+Perburuan raja, 1912
+Di London, pada 29 Oktober 1912, Edward Lasker memainkan partai persahabatan melawan George Thomas. Ia mengorbankan menterinya, dan raja hitam menyeberangi seluruh papan, dari g8 sampai g1, tempat ia terkena mat. Edward Lasker bukan Emanuel Lasker, sang juara dunia.
+Menterimu berkorban di h7, dengan skak. Raja hitam harus memakannya, dan kuda-kudamu akan memburunya.
+Raja memakan menteri. Ia tidak akan berhenti sebelum baris pertama.
+Menterimu bisa memakan pion h7 dengan skak. Raja harus memakannya.
+Raja hitam ada di h6. Salah satu kudamu memberi skak di g4: yang mana?
+Kuda dari e5 memberi skak, dan kuda di f6 menjaga petak untuk mundur. Raja harus maju ke g5.
+Kuda dari f6 juga memberi skak, tapi raja hitam menemukan petak h5, dan tidak ada mat lagi.
+Beri skak di g4 dengan kuda dari e5.
+Raja hitam sudah tiba di g1. Beri mat. Lasker melakukannya dengan rajanya.
+Mat. Raja putih menyingkir dan benteng di a1 memberi skak. Rokade panjang juga memberi mat.
+Rajamu bisa meninggalkan baris pertama: benteng di a1 lalu bisa melihat sampai g1.
+Bos: menggantikan Morphy
+Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 3: giliranmu untuk menang.
+Menang, seperti Morphy pada 1858!

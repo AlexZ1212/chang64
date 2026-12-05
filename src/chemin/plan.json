@@ -23,7 +23,10 @@
     "noirs",
     "parer",
     "sauver",
-    "intermediaire"
+    "intermediaire",
+    "pendule",
+    "makruk",
+    "histoire"
   ],
   "aVenir": {
     "en": "Coming next: thinking before you move.",
@@ -204,6 +207,34 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "autour",
+      "de": "pendule",
+      "titre": {
+        "en": "Around the board",
+        "fr": "Autour de l'échiquier",
+        "es": "Alrededor del tablero",
+        "pt": "Ao redor do tabuleiro",
+        "de": "Rund ums Brett",
+        "ru": "Вокруг доски",
+        "it": "Intorno alla scacchiera",
+        "tr": "Tahtanın çevresinde",
+        "pl": "Wokół szachownicy",
+        "id": "Di sekitar papan"
+      },
+      "desc": {
+        "en": "The clock and tournaments, Thai chess, and the great games of history.",
+        "fr": "La pendule et les tournois, les échecs thaïs, et les grandes parties de l'histoire.",
+        "es": "El reloj y los torneos, el ajedrez tailandés y las grandes partidas de la historia.",
+        "pt": "O relógio e os torneios, o xadrez tailandês e as grandes partidas da história.",
+        "de": "Die Uhr und die Turniere, das thailändische Schach und die großen Partien der Geschichte.",
+        "ru": "Часы и турниры, тайские шахматы и великие партии истории.",
+        "it": "L'orologio e i tornei, gli scacchi thailandesi e le grandi partite della storia.",
+        "tr": "Saat ve turnuvalar, Tay satrancı ve tarihin büyük oyunları.",
+        "pl": "Zegar i turnieje, szachy tajskie i wielkie partie historii.",
+        "id": "Jam dan turnamen, catur Thailand, dan partai-partai besar dalam sejarah."
       }
     }
   ]

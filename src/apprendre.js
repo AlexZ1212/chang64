@@ -27,12 +27,15 @@
  * debute » (ui3.js), qui joue le chapitre designe par lecon / leconCh.
  *
  * Colle apres jouer.js et avant navigation.js (badges_build.js). */
-const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d,k}] dans l'ordre du chemin (s : section, h : hors du test, k : le joueur a les Noirs, v : la nulle bat le boss) */
+const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d,k}] dans l'ordre du chemin (s : section, h : hors du test, k : le joueur a les Noirs, v : la nulle bat le boss, l : ouvert apres les bases, m : makruk) */
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
 /* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
    « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12). */
 const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini" };
+/* Le meme, repere par le premier chapitre de la section (2026-12-05) : son
+   rang change quand d'autres sections arrivent avant elle. « Grand voyageur ». */
+const CHEMIN_SECTION_BADGE_DE = { pendule: "autour_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -153,10 +156,21 @@ function cheminPasse(i) {
 }
 function cheminOuvert(i) {
   if (i <= 0) return true;
-  return chemin.o.includes(CHEMIN_PLAN[i].id) || cheminPasse(i - 1);
+  return chemin.o.includes(CHEMIN_PLAN[i].id) || cheminPasse(i - 1) || (!!CHEMIN_PLAN[i].l && cheminBasesPassees());
 }
-/* Les lecons du chapitre sont finies, mais son boss tient encore la suite fermee. */
-function cheminBossBarre(i) { return i + 1 < CHEMIN_PLAN.length && cheminEtat(i).fini && !cheminOuvert(i + 1); }
+/* Chapitres libres (l, chapitres 39 a 41, QCM d'Alexandre du 05/12) : ouverts
+   des que « Les bases » (section 0) sont passees, chacun sans attendre les autres. */
+function cheminBasesPassees() {
+  let der = -1;
+  CHEMIN_PLAN.forEach((c, i) => { if (!c.s) der = i; });
+  return der >= 0 && cheminPasse(der);
+}
+/* Les lecons du chapitre sont finies, mais son boss tient encore la suite
+   fermee ; avant un chapitre libre, deja ouvert, le boss non passe compte encore. */
+function cheminBossBarre(i) {
+  if (i + 1 >= CHEMIN_PLAN.length || !cheminEtat(i).fini) return false;
+  return CHEMIN_PLAN[i + 1].l ? !cheminPasse(i) : !cheminOuvert(i + 1);
+}
 /* Le chapitre a continuer : le premier non fini a partir de l'entree donnee
    par le test, ou celui dont le boss barre la suite ; -1 quand il n'en reste
    pas. */
@@ -315,8 +329,23 @@ if ($("entrainementSwitch")) $("entrainementSwitch").addEventListener("click", (
   entrainementSync();
 });
 entrainementSync();
-function cheminLancerPartie(ch, fen, niveau) {
-  cheminPartie = { ch: ch, fen: fen || null, r: 0 }; cheminPartieGarder();
+/* Boss a la pendule (champ pendule, chapitre 39, QCM d'Alexandre du 05/12) :
+   la cadence du boss est posee pour sa partie ; celle choisie dans Jouer revient
+   a la partie neuve suivante (la cadence de la partie sert encore a sa fin :
+   badges, partie gardee, PGN). */
+let cheminCadence = null;
+function cheminCadenceRendre() {
+  if (!cheminCadence) return;
+  tcCat = cheminCadence.cat; tcIdx = cheminCadence.idx; cheminCadence = null;
+  if (typeof syncTC === "function") syncTC();
+}
+if (typeof onTCChange === "function") {
+  const av = onTCChange;
+  onTCChange = function () { cheminCadence = null; return av.apply(this, arguments); };
+}
+function cheminLancerPartie(ch, fen, niveau, pendule) {
+  cheminCadenceRendre();
+  cheminPartie = Object.assign({ ch: ch, fen: fen || null, r: 0 }, pendule ? { pendule: pendule } : {}); cheminPartieGarder();
   /* Le joueur a les Noirs (champ noir du chapitre, 2026-12-03) : pour cette
      partie seulement, la couleur choisie dans Jouer est rendue aussitot. */
   const noir = !!(CHEMIN_PLAN[cheminIndex(ch)] || {}).k, choix = colorMode;
@@ -324,7 +353,13 @@ function cheminLancerPartie(ch, fen, niveau) {
   if (typeof syncColorSeg === "function") syncColorSeg();
   botLevel = niveau || 1;
   if (typeof syncForce === "function") syncForce();
-  pendingNoClock = true;
+  let cadence = null;
+  if (pendule) {
+    const [m, inc] = pendule.split("+").map(Number);
+    for (const c of TC_CATS) c.items.forEach((it, k) => { if (!cadence && it[0] === m && it[1] === inc) cadence = { cat: c.id, idx: k }; });
+  }
+  if (cadence) { cheminCadence = { cat: tcCat, idx: tcIdx }; tcCat = cadence.cat; tcIdx = cadence.idx; if (typeof syncTC === "function") syncTC(); }
+  else pendingNoClock = true;
   if (fen) pendingStartFen = fen;
   cheminDepart = true;
   try { setMode("play", { fresh: true }); } finally {
@@ -335,8 +370,19 @@ function cheminLancerPartie(ch, fen, niveau) {
 }
 if ($("btnLeconBoss")) $("btnLeconBoss").onclick = () => {
   const et = leconEtapes()[lecon.e];
-  if (et && et.boss) cheminLancerPartie(leconCh, et.boss.fen, et.boss.niveau);
+  if (et && et.boss && et.boss.makruk) cheminMakrukBoss(leconCh, et.boss);
+  else if (et && et.boss) cheminLancerPartie(leconCh, et.boss.fen, et.boss.niveau, et.boss.pendule);
 };
+/* Boss du makruk (chapitre 40, QCM d'Alexandre du 05/12) : une partie contre
+   l'ordinateur du makruk, sur son plateau. niveau 1 du chapitre = Facile
+   (NIVEAUX[0] de makruk.js). Chaque partie finie contre lui compte comme
+   celle d'un boss d'echecs ; a la fermeture, la lecon se redessine. */
+function cheminMakrukBoss(ch, boss) {
+  const i = cheminIndex(ch); if (i < 1 || typeof makrukCharger !== "function") return;
+  makrukCharger(() => window.ouvrirMakruk($("btnLeconBoss"), { boss: { niveau: Math.max(0, (boss.niveau || 1) - 1), gagne: boss.gagne,
+    fin: issue => { cheminBossCompter(i, issue); },
+    ferme: () => { if (mode === "debut" && leconCh === ch) debutCharger(); } } }));
+}
 /* La premiere partie de « Je debute » est une partie du chemin : on peut y
    reprendre un coup. Sans reprise, elle compte comme avant. */
 if (typeof debutPremierePartie === "function") {
@@ -356,6 +402,7 @@ if (typeof newGame === "function") {
   const av = newGame;
   newGame = function () {
     if (!cheminDepart) {
+      cheminCadenceRendre();
       cheminPartie = entrainementOn ? { ch: null, fen: pendingStartFen || null, r: 0, e: 1 } : null;
       cheminPartieGarder();
     }
@@ -409,7 +456,15 @@ function bossFin() {
   const i = cheminIndex(cheminPartie.ch); if (i < 1) return;
   /* Sauver une partie perdue (v, chapitre 23, QCM d'Alexandre du 03/12) : la
      nulle bat ce boss, et lui seul. */
-  const issue = resultInfo.kind === "draw" && CHEMIN_PLAN[i].v ? "win" : resultInfo.kind, id = CHEMIN_PLAN[i].id, n = CHEMIN_PLAN[i].n;
+  const issue = resultInfo.kind === "draw" && CHEMIN_PLAN[i].v ? "win" : resultInfo.kind;
+  const ouvre = cheminBossCompter(i, issue);
+  /* La suite se propose sur la carte de fin (bossCarteMontrer, ci-dessous). */
+  bossCarte = { jeu: game, i: i, issue: issue, ouvre: ouvre, ch: cheminPartie.ch, fen: cheminPartie.fen, niveau: botLevel, pendule: cheminPartie.pendule };
+}
+/* Une partie finie contre le boss du chapitre i : victoire, defaite, ou nulle
+   (qui ne compte que dans une finale) ; rend vrai quand elle ouvre la suite. */
+function cheminBossCompter(i, issue) {
+  const id = CHEMIN_PLAN[i].id, n = CHEMIN_PLAN[i].n;
   let ouvre = false;
   /* Une finale gagnante au depart (d : chapitres 8 et 17 a 19) : la nulle y
      compte comme une defaite, sinon qui fait toujours nulle n'ouvrirait jamais
@@ -432,8 +487,7 @@ function bossFin() {
       cheminBadgesGagner();
     }
   }
-  /* La suite se propose sur la carte de fin (bossCarteMontrer, ci-dessous). */
-  bossCarte = { jeu: game, i: i, issue: issue, ouvre: ouvre, ch: cheminPartie.ch, fen: cheminPartie.fen, niveau: botLevel };
+  return ouvre;
 }
 
 /* ---------- La carte de fin d'une partie contre un boss (2026-11-23) ----------
@@ -461,7 +515,7 @@ function bossCarteContenu() {
   const suivantOuvert = !dernier && cheminOuvert(i + 1), e = cheminEtat(i);
   const auChemin = [t("Back to the path"), () => { setMode("apprendre"); goTop(); }];
   const suivant = [t("Next chapter"), () => cheminOuvrirChapitre(i + 1, "apprendre")];
-  const encore = [t("Try the boss again"), () => cheminLancerPartie(k.ch, k.fen, k.niveau)];
+  const encore = [t("Try the boss again"), () => cheminLancerPartie(k.ch, k.fen, k.niveau, k.pendule)];
   const perdu = k.issue === "lose" ? t("The boss won") : resultInfo.title;
   if (k.issue === "win") {
     if (dernier) return { titre: t("Boss beaten"), sous: t("That was the last boss of the path."),
@@ -559,6 +613,11 @@ function cheminBadgesIds() {
   for (const k in CHEMIN_SECTION_BADGE) {
     const L = CHEMIN_PLAN.map((c, i) => i).filter(i => CHEMIN_PLAN[i].s === +k);
     if (L.length && L.every(i => cheminEtat(i).fini)) ids.push(CHEMIN_SECTION_BADGE[k]);
+  }
+  for (const de in CHEMIN_SECTION_BADGE_DE) {
+    const j = cheminIndex(de); if (j < 0) continue;
+    const L = CHEMIN_PLAN.map((c, i) => i).filter(i => CHEMIN_PLAN[i].s === CHEMIN_PLAN[j].s);
+    if (L.every(i => cheminEtat(i).fini)) ids.push(CHEMIN_SECTION_BADGE_DE[de]);
   }
   const p = chemin.p;
   if (p && p.t) {

@@ -132,7 +132,17 @@ async function controlerExo(sf, ex, nom, noir) {
     for (const x of proches) { const d = -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), x.uci])).cp; if (d > minSol - 100) vrais.push(x.uci + ":" + d); }
     T(nom + " : Stockfish, tout autre coup est nettement moins bon", vrais.length === 0, vrais.join(" ") + " | " + resume);
   } else if (ex.controle === "premier") {
-    T(nom + " : Stockfish, la solution est son premier choix", ex.sol.includes(L[0].uci), resume);
+    /* Pendule 3.1 (2026-12-05) : la prise en b2 mate en 5, ce que la faible
+       profondeur ne voit pas (elle prefere Df6, notee plus haut sans mat) :
+       un doute est recherche a la profondeur 18 avant de refuser. */
+    let premier = ex.sol.includes(L[0].uci), revu = "";
+    if (!premier) {
+      const note = async u => -(await sf.evaluer(ex.fen, 18, [...(ex.avant ? [ex.avant] : []), u])).cp, v = {};
+      for (const x of L.slice(0, 5).map(x => x.uci).concat(ex.sol)) if (!(x in v)) v[x] = await note(x);
+      const s = Math.max(...ex.sol.map(u => v[u])), a = Object.keys(v).filter(u => !ex.sol.includes(u));
+      premier = a.every(u => v[u] <= s); revu = " | profondeur 18 : " + Object.keys(v).map(u => u + ":" + v[u]).join(" ");
+    }
+    T(nom + " : Stockfish, la solution est son premier choix", premier, resume + revu);
   } else if (ex.controle === "bon") {
     T(nom + " : Stockfish, la solution n'est pas une faute", minSol >= L[0].cp - 80, resume);
   }
@@ -140,7 +150,14 @@ async function controlerExo(sf, ex, nom, noir) {
      (aussi, a 0,3 pion du meilleur) et des vraies fautes (fautes, 1,5 pion
      perdu) vient de Stockfish a la profondeur 18 ; ici, profondeur 14, avec
      une marge pour le bruit. Aucune prise acceptee, quatre bons coups au plus. */
-  if (ex.aussi) {
+  /* Plusieurs solutions dans les chapitres 39 et 41 (2026-12-05), hors strategie :
+     tout autre coup se joue, sauf les fautes, qui laissent filer l'avantage
+     (releve.js de design/apprendre/nos-chapitres, profondeur 16). */
+  if (ex.aussi && !ex.aussi.length && /^(pendule|histoire) /.test(nom)) {
+    const F = ex.fautes || [], reste = L.filter(x => !ex.sol.includes(x.uci)), top = Math.min(L[0].cp, 1000);
+    T(nom + " : plusieurs solutions, chaque faute laisse filer l'avantage", F.every(u => cp(u) <= Math.max(150, top - 100)), F.map(u => u + ":" + cp(u)).join(" "));
+    T(nom + " : plusieurs solutions, aucune faute n'est oubliee", reste.every(x => F.includes(x.uci) || x.cp > Math.min(top - 250, -100)), reste.filter(x => !F.includes(x.uci) && x.cp <= Math.min(top - 250, -100)).map(x => x.uci + ":" + x.cp).join(" "));
+  } else if (ex.aussi) {
     const bons = ex.sol.concat(ex.aussi), reste = L.filter(x => !bons.includes(x.uci)), top = L[0].cp;
     const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
     T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
@@ -186,7 +203,11 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
   blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
   /* Section Defendre et sauver (QCM du 03/12). */
-  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 } };
+  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 },
+  /* Chapitre 39 (QCM du 05/12) : depuis le depart, a la pendule, Blitz 5+3. */
+  pendule: { manque: "", niveau: 2 } };
+/* Chapitre 41 (QCM du 05/12) : la partie de l'Opera apres 9...b5, a la place de Morphy. */
+const BOSS_HISTOIRE = { histoire: { fen: "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10", niveau: 3 } };
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
@@ -203,6 +224,17 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
     if (c.integre) continue;
     console.log("\n--- Chapitre " + c.id + " ---");
     T(c.id + " : entre 3 et 6 lecons", c.etapes.length >= 3 && c.etapes.length <= 6, String(c.etapes.length));
+    /* Chapitre 40, le makruk (2026-12-05) : Stockfish ne le joue pas ; les
+       regles de makruk.js sont passees par CHEMIN.controler (coups legaux,
+       mats exacts). Le boss : une partie contre l'ordinateur du makruk, Facile. */
+    if (c.makruk) {
+      for (let i = 0; i < c.etapes.length; i++) T(c.id + " lecon " + (i + 1) + " : 2 a 4 exercices", c.etapes[i].exos.length >= 2 && c.etapes[i].exos.length <= 4, String(c.etapes[i].exos.length));
+      T(c.id + " boss : une partie de makruk au niveau 1 (Facile), sans position", !!c.boss.makruk && c.boss.niveau === 1 && !c.boss.fen && !c.boss.pendule);
+      T(c.id + " : le chapitre du makruk est le chapitre makruk", c.id === "makruk");
+      continue;
+    }
+    T(c.id + " : un boss de makruk seulement au chapitre du makruk", !c.boss.makruk);
+    T(c.id + " boss : une pendule seulement au chapitre 39, en Blitz 5+3", (c.boss.pendule || "") === (c.id === "pendule" ? "5+3" : ""));
     for (let i = 0; i < c.etapes.length; i++) {
       T(c.id + " lecon " + (i + 1) + " : 2 a 4 exercices", c.etapes[i].exos.length >= 2 && c.etapes[i].exos.length <= 4, String(c.etapes[i].exos.length));
       for (let j = 0; j < c.etapes[i].exos.length; j++) await controlerExo(sf, c.etapes[i].exos[j], c.id + " " + (i + 1) + "." + (j + 1), c.noir);
@@ -222,6 +254,11 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
       if (pl === "KRkp") T(c.id + " boss : table, les Blancs gagnent", TABLE.coups(c.boss.fen).some(x => x.n === 1));
       T(c.id + " boss : la partie n'est ni finie ni nulle au depart", g.moves().length > 0 && !g.isDraw() && c.boss.fen.split(" ")[4] === "0");
       T(c.id + " boss : niveau 1 a 4", [1, 2, 3, 4].includes(c.boss.niveau));
+      continue;
+    }
+    if (BOSS_HISTOIRE[c.id]) {
+      const H = BOSS_HISTOIRE[c.id];
+      T(c.id + " boss : la position de la partie, les Blancs commencent, niveau " + H.niveau, c.boss.fen === H.fen && g.turn === 0 && c.boss.niveau === H.niveau && g.moves().length > 0, c.boss.fen);
       continue;
     }
     const compte = (x, coul) => x.fen().split(" ")[0].replace(/[^a-zA-Z]/g, "").split("").filter(p => (p === p.toUpperCase()) === (coul === "w")).sort().join("");

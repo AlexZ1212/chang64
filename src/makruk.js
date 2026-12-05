@@ -529,6 +529,16 @@ let racine=null,plateau=null,P=null,legaux=[],sel=-1,dernier=0,fini=null;
    nouvelle partie) ; camp : le camp reellement joue. */
 let campChoisi=1;
 let mode="ordi",niveau=1,camp=1,attente=false,demande=0,focale=-1,porte=null,moteur=null,enCours=null;
+/* Chapitre 40 d'Apprendre (2026-12-05, QCM d'Alexandre : « A ») :
+   - lecon : mode "lecon", une position, sa consigne et le bon coup ; l'hote
+     (ui3.js) garde la progression. {fen, sol, mat, faux, apres, consigne,
+     intro, compte, suivantTexte, ok(), suivant()} ;
+   - bossOpt : le boss, une partie contre l'ordinateur ; chaque partie finie
+     contre lui, au niveau du boss ou plus fort, est rendue a l'hote.
+     {niveau, gagne, fin(issue), ferme()}. Ses parties comptent pour les
+     badges du makruk, comme les autres.
+   La porte de l'accueil reste la meme (un secret, QCM 6). */
+let lecon=null,leconTexte="",leconOk=false,bossOpt=null;
 
 function construire(){
   const st=document.createElement("style");
@@ -565,9 +575,11 @@ function construire(){
           '<button type="button" class="chip" data-camp="0">'+echappe(tr("Random"))+"</button></span></div>"+
       '<p class="mk-etat" id="mkEtat" aria-live="polite"></p>'+
       '<p class="mk-compte" id="mkCompte"></p>'+
+      '<p class="mk-compte" id="mkIntro"></p>'+
       '<div class="board-frame"><div class="board" id="mkPlateau" role="group" aria-label="'+echappe(tr("Makruk board"))+'"></div></div>'+
       '<div class="mk-actions"><button type="button" class="btn primary" id="mkNouvelle">'+echappe(tr("New game"))+'</button>'+
-        '<button type="button" class="btn" id="mkAnnuler">'+echappe(tr("Take back"))+"</button></div>"+
+        '<button type="button" class="btn" id="mkAnnuler">'+echappe(tr("Take back"))+"</button>"+
+        '<button type="button" class="btn primary" id="mkSuite" hidden></button></div>'+
       "<details><summary>"+echappe(tr("Rules of makruk"))+"</summary>"+
         "<p>"+echappe(tr("Makruk is the chess of Thailand, a descendant of chaturanga. White moves first. The goal is the same: checkmate the khun."))+"</p>"+
         "<ul>"+regles.map(([n,r,p])=>'<li><strong>'+echappe(tr(n))+'</strong> <span class="mk-icone">'+dessinPiece(p)+"</span> "+echappe(tr(r))+"</li>").join("")+"</ul>"+
@@ -616,6 +628,7 @@ function construire(){
   racine.querySelectorAll("[data-camp]").forEach(b=>b.addEventListener("click",()=>{campChoisi=+b.dataset.camp;nouvelle();}));
   racine.querySelector("#mkNouvelle").addEventListener("click",nouvelle);
   racine.querySelector("#mkAnnuler").addEventListener("click",reprendre);
+  racine.querySelector("#mkSuite").addEventListener("click",()=>{if(lecon&&leconOk&&lecon.suivant)lecon.suivant();});
   try{if(SCRIPT&&typeof Worker==="function"){moteur=new Worker(SCRIPT);moteur.onmessage=recu;moteur.onerror=()=>{moteur=null;};}}catch(e){moteur=null;}
 }
 
@@ -642,11 +655,12 @@ function reprendre(){
   if(mode==="ordi"&&P.trait!==camp)lancerOrdi();
 }
 function toucher(i){
+  if(mode==="lecon"&&(leconOk||!lecon))return;
   if(fini||attente)return;
   if(mode==="ordi"&&P.trait!==camp)return;
   if(sel>=0){
     const m=legaux.find(m=>(m&63)===sel&&((m>>6)&63)===i);
-    if(m){jouerCoup(m);return;}
+    if(m){if(mode==="lecon")leconEssai(m);else jouerCoup(m);return;}
   }
   const p=P.b[i];
   sel=(p&&(p>0)===(P.trait>0)&&sel!==i)?i:-1;
@@ -667,6 +681,9 @@ function jouerCoup(m){
     if(Math.abs(avant)===1&&Math.abs(P.b[(m>>6)&63])===7)signaler({type:"promotion"});
   }
   if(fini)signaler({type:"fin",gagnant:fini.gagnant,raison:fini.raison,mode:mode,niveau:niveau,camp:camp});
+  if(fini&&bossOpt&&mode==="ordi"&&niveau>=bossOpt.niveau&&bossOpt.fin){
+    try{bossOpt.fin(fini.gagnant===0?"draw":fini.gagnant===camp?"win":"lose");}catch(e){}
+  }
   if(!fini&&mode==="ordi"&&P.trait!==camp)lancerOrdi();
 }
 /* Sons (2026-11-14) : ceux du site (objet SON de ui.js, qui respecte le
@@ -720,11 +737,39 @@ function recu(e){
   enCours(e.data.coup);
 }
 
+/* Lecon : le coup est juste (dans sol, ou tout mat quand la consigne dit
+   « fais mat »), il se joue et l'explication s'affiche ; sinon il ne se joue
+   pas, et la raison propre a ce coup s'affiche (faux, ou "*"). */
+function leconEssai(m){
+  const u=uci(m);
+  let bon=lecon.sol.includes(u);
+  if(!bon&&lecon.mat){P.jouer(m);bon=!P.coups().length&&P.enEchec(P.trait);P.annuler();}
+  sel=-1;
+  if(!bon){
+    if(typeof SON!=="undefined"&&SON.erreur)try{SON.erreur();}catch(e){}
+    leconTexte=(lecon.faux&&(lecon.faux[u]||lecon.faux["*"]))||tr("Not quite. Try again.");
+    dessiner();
+    return;
+  }
+  const prise=!!P.b[(m>>6)&63];
+  P.jouer(m);dernier=m;legaux=[];leconOk=true;
+  leconTexte=lecon.apres||tr("Well done.");
+  dessiner();glisserCoup(m);sonCoup(prise);
+  const b=racine.querySelector("#mkSuite");if(b)b.focus();
+  if(lecon.ok)try{lecon.ok();}catch(e){}
+}
+function leconPoser(L){
+  lecon=L;mode="lecon";demande++;attente=false;camp=1;
+  P=new Partie(L.fen);sel=-1;dernier=0;fini=null;leconOk=false;legaux=P.coups();
+  leconTexte=L.consigne||"";
+  if(focale<0)focale=52;
+  dessiner();
+}
 function texteEtat(){
   if(fini){
     const g=fini.gagnant;
     if(fini.raison==="mat"){
-      if(mode==="ordi")return tr(g===camp?"Checkmate. You win.":"Checkmate. The computer wins.");
+      if(mode==="ordi")return tr(g===camp?"Checkmate. You win.":"Checkmate. The computer wins.")+(g===camp&&bossOpt&&bossOpt.gagne&&niveau>=bossOpt.niveau?" "+bossOpt.gagne:"");
       return tr(g>0?"Checkmate, White wins.":"Checkmate, Black wins.");
     }
     return tr({pat:"Stalemate. The game is drawn.",comptage:"Draw by counting: no checkmate in time.",
@@ -746,10 +791,18 @@ function dessiner(){
   racine.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
   racine.querySelectorAll("[data-niveau]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.niveau===niveau)));
   racine.querySelectorAll("[data-camp]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.camp===campChoisi)));
+  const enLecon=mode==="lecon";
+  racine.querySelector("[data-mode]").parentNode.hidden=enLecon;
   racine.querySelector("#mkOptions").hidden=mode!=="ordi";
-  racine.querySelector("#mkEtat").textContent=texteEtat();
-  racine.querySelector("#mkCompte").textContent=texteCompte();
+  racine.querySelector("#mkEtat").textContent=enLecon?leconTexte:texteEtat();
+  racine.querySelector("#mkCompte").textContent=enLecon?lecon.compte||"":texteCompte();
+  racine.querySelector("#mkIntro").textContent=enLecon?lecon.intro||"":"";
   racine.querySelector("#mkAnnuler").disabled=!P.pile.length;
+  racine.querySelector("#mkAnnuler").hidden=enLecon;
+  racine.querySelector("#mkNouvelle").hidden=enLecon;
+  const suite=racine.querySelector("#mkSuite");
+  suite.hidden=!(enLecon&&leconOk);
+  suite.textContent=enLecon?lecon.suivantTexte||"":"";
   const cibles=new Set(sel>=0?legaux.filter(m=>(m&63)===sel).map(m=>(m>>6)&63):[]);
   const echec=P.enEchec(P.trait)?P.rois[P.trait>0?0:1]:-1;
   const der=dernier?[dernier&63,(dernier>>6)&63]:[];
@@ -772,9 +825,14 @@ function dessiner(){
   }
 }
 
-function ouvrir(depuis){
+function ouvrir(depuis,opt){
   porte=depuis||document.activeElement;
-  if(!racine){construire();nouvelle();}
+  if(!racine)construire();
+  lecon=null;bossOpt=null;
+  if(opt&&opt.lecon)leconPoser(opt.lecon);
+  else if(opt&&opt.boss){
+    bossOpt=opt.boss;mode="ordi";niveau=bossOpt.niveau||0;campChoisi=1;nouvelle();
+  } else if(!P||mode==="lecon"){if(mode==="lecon")mode="ordi";nouvelle();}
   racine.hidden=false;
   /* Puces construites ici, apres le premier passage de initGlisseurs :
      on les lui confie (marque qui glisse, fin de ui3.js). */
@@ -784,9 +842,15 @@ function ouvrir(depuis){
 }
 function fermer(){
   if(!racine)return;
+  const ferme=(lecon&&lecon.ferme)||(bossOpt&&bossOpt.ferme);
+  /* Le boss s'arrete avec la fenetre ; une partie en cours ne compte plus. */
+  bossOpt=null;
+  if(lecon){lecon=null;demande++;}
   racine.hidden=true;
   document.documentElement.classList.remove("mk-ouvert");
   if(porte&&porte.focus)porte.focus();
+  if(ferme)try{ferme();}catch(e){}
 }
 window.ouvrirMakruk=ouvrir;
+window.fermerMakruk=fermer;
 })();

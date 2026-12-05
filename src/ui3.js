@@ -2098,19 +2098,23 @@ function updateTabsScrollHint(){
    "L'elephant sur l'echiquier". Le mode tient dans un fichier a part
    (makruk.js), charge au premier clic seulement ; son adresse porte
    l'empreinte que le build pose a la place de __MAKRUK_V__. */
+/* makrukCharger(fn) : charge makruk.js une fois, puis appelle fn ; sert aussi
+   au chapitre 40 d'Apprendre (lecons et boss, 2026-12-05). */
+var makrukChargement=null,makrukApres=null;
+function makrukCharger(fn){
+  if(typeof window.ouvrirMakruk==="function"){fn();return;}
+  makrukApres=fn;
+  if(makrukChargement)return;
+  makrukChargement=document.createElement("script");
+  makrukChargement.src="/makruk.js?v=__MAKRUK_V__";
+  makrukChargement.onload=()=>{const f=makrukApres;makrukApres=null;if(f&&typeof window.ouvrirMakruk==="function")f();};
+  /* Hors ligne et jamais charge : on permet un nouvel essai au clic suivant. */
+  makrukChargement.onerror=()=>{makrukChargement.remove();makrukChargement=null;makrukApres=null;};
+  document.head.appendChild(makrukChargement);
+}
 {
   const porte=$("changPorte");
-  let chargement=null;
-  if(porte)porte.addEventListener("click",()=>{
-    if(typeof window.ouvrirMakruk==="function"){window.ouvrirMakruk(porte);return;}
-    if(chargement)return;
-    chargement=document.createElement("script");
-    chargement.src="/makruk.js?v=__MAKRUK_V__";
-    chargement.onload=()=>{if(typeof window.ouvrirMakruk==="function")window.ouvrirMakruk(porte);};
-    /* Hors ligne et jamais charge : on permet un nouvel essai au clic suivant. */
-    chargement.onerror=()=>{chargement.remove();chargement=null;};
-    document.head.appendChild(chargement);
-  });
+  if(porte)porte.addEventListener("click",()=>makrukCharger(()=>window.ouvrirMakruk(porte)));
 }
 
 /* ---------- parcours "Je debute" (2026-11-08) ----------
@@ -2222,17 +2226,38 @@ function debutAnnoncer(m){
   if(typeof announce!=="function")return;
   try{const s=game.san(m);announce(t("Opponent: {move}",{move:typeof sanEnMots==="function"?sanEnMots(s):s}),"move");}catch(e){}
 }
+/* Chapitre de makruk (40, 2026-12-05) : ses exercices se jouent sur le
+   plateau de makruk.js, ouvert par-dessus la lecon ; l'echiquier du site
+   garde la position de depart, sans coup possible. */
+function leconMakruk(){
+  if(lecon===debut||typeof cheminCh!=="function")return false;
+  return !!(cheminCh(leconCh)||{}).makruk;
+}
+function leconMakrukOuvrir(){
+  const E=leconEtapes(),et=E[lecon.e],ex=et&&et.exos[lecon.x];
+  if(!ex)return;
+  const g=lecon.gen,dernier=lecon.x>=et.exos.length-1;
+  makrukCharger(()=>{
+    if(g!==lecon.gen||mode!=="debut")return;
+    window.ouvrirMakruk($("btnDebutIndice"),{lecon:{fen:ex.fen,sol:ex.sol,mat:!!ex.mat,faux:ex.faux,apres:ex.apres,consigne:ex.consigne,
+      intro:lecon.x===0?et.intro:"",
+      compte:t("Step {n} of {total}, exercise {x} of {y}",{n:lecon.e+1,total:E.length,x:lecon.x+1,y:et.exos.length}),
+      suivantTexte:dernier?t("Next step"):t("Next"),
+      ok:()=>{if(g===lecon.gen&&!lecon.ok)debutReussi(ex);},
+      suivant:()=>{if(g===lecon.gen)debutSuivant();}}});
+  });
+}
 function debutCharger(){
   const E=leconEtapes();
   if(!E[lecon.e]){lecon.e=0;lecon.x=0;}
-  const et=E[lecon.e],ex=et.exos[lecon.x];
+  const et=E[lecon.e],ex=et.exos[lecon.x],mk=leconMakruk();
   lecon.gen++;lecon.ok=false;lecon.occupe=false;lecon.deux=false;lecon.suite=-1;
-  game=ex?new Game(ex.fen):et.fen?new Game(et.fen):new Game();
+  game=ex&&!mk?new Game(ex.fen):et.fen?new Game(et.fen):new Game();
   /* Le camp de celui qui joue est en bas : les Noirs au chapitre « Repondre avec
      les Noirs » (2026-12-03). Avec un coup prealable, c'est l'autre camp. */
-  flipped=ex?(game.turn===B)!==!!ex.avant:!!(et.boss&&et.boss.noir);
+  flipped=ex&&!mk?(game.turn===B)!==!!ex.avant:!!(et.boss&&et.boss.noir);
   selected=-1;lastMove=null;marks=debutMarques(ex);
-  legalCache=ex?game.moves():[];
+  legalCache=ex&&!mk?game.moves():[];
   const n=lecon.e+1,total=E.length;
   $("debutEtape").textContent=ex
     ?t("Step {n} of {total}, exercise {x} of {y}",{n:n,total:total,x:lecon.x+1,y:et.exos.length})
@@ -2256,6 +2281,8 @@ function debutCharger(){
   $("debutStatus").classList.toggle("hide",!ex);
   if(ex)debutStatut("",ex.consigne);
   $("btnDebutIndice").classList.toggle("hide",!ex);
+  /* Au makruk, le meme bouton rouvre le plateau du makruk. */
+  $("btnDebutIndice").textContent=mk?t("Makruk board"):t("Hint");
   $("btnDebutSuite").classList.add("hide");
   /* Derniere etape : la premiere partie de « Je debute », le boss ailleurs
      (leconFinRendre, apprendre.js). */
@@ -2275,6 +2302,8 @@ function debutCharger(){
     },650);
   }
   render();
+  if(mk&&ex)leconMakrukOuvrir();
+  else if(typeof window.fermerMakruk==="function"&&document.documentElement.classList.contains("mk-ouvert"))window.fermerMakruk();
 }
 function handleDebutClick(sq){
   if(lecon.ok||lecon.occupe||!legalCache.length)return;
@@ -2406,6 +2435,7 @@ function debutBadge(){
   if(debutFini()&&!prog.badges.includes("debut_fini")){checkBadges();saveProg();}
 }
 function debutIndice(){
+  if(leconMakruk()){if(!lecon.ok)leconMakrukOuvrir();return;}
   if(lecon.ok||lecon.occupe)return;
   const ex=leconEtapes()[lecon.e].exos[lecon.x];
   if(!ex)return;

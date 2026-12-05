@@ -39,13 +39,11 @@ const chapitres = [
           { ref: "39.1.1", fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", sol: ["e2e4", "d2d4", "g1f3", "c2c4"], aussi: [], controle: "bon",
             mieux: "Ce coup se joue, mais un pion au centre ou un cavalier se prépare plus facilement.",
             consigne: "La partie commence et tu as les Blancs. Joue ton premier coup sans attendre : un pion au centre, ou un cavalier.",
-            apres: "Bon début, joué en quelques secondes. Ta pendule n'a presque pas bougé.",
-            faux: { "*": "Ce coup se joue, mais il ne prend pas le centre. Avance le pion e ou le pion d, ou sors le cavalier g." } },
+            apres: "Bon début, joué en quelques secondes. Ta pendule n'a presque pas bougé." },
           { ref: "39.1.2", fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", avant: "e7e5", sol: ["g1f3", "b1c3", "f1c4", "d2d4"], aussi: [], controle: "bon",
             mieux: "Ce coup se joue, mais sortir une pièce ou attaquer le centre est plus simple.",
             consigne: "Les Noirs répondent e5. Ton deuxième coup vient aussi vite : sors une pièce, ou attaque le centre.",
-            apres: "Deux coups, et tu as encore presque tout ton temps. Tu le gardes pour le milieu de la partie, quand il faudra chercher.",
-            faux: { "*": "Ce coup ne sort aucune pièce. Pense au cavalier g, au fou f ou au pion d." } }
+            apres: "Deux coups, et tu as encore presque tout ton temps. Tu le gardes pour le milieu de la partie, quand il faudra chercher." }
         ] },
       { titre: "Reprendre sans attendre",
         intro: "Quand l'adversaire prend une pièce et qu'une seule des tiennes peut la reprendre, ne réfléchis pas longtemps : reprends. Ton temps sert aux positions où il faut vraiment chercher.",
@@ -224,7 +222,7 @@ const chapitres = [
     ],
     boss: { partie: "opera", coup: 10, niveau: 3,
       titre: "Le boss : à la place de Morphy",
-      intro: "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, Morphy était là. L'ordinateur joue les Noirs au niveau 3 : à toi de gagner.",
+      intro: "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 3 : à toi de gagner.",
       gagne: "Gagné, comme Morphy en 1858 !" }
   }
 ];

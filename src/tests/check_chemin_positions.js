@@ -249,8 +249,14 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
     T(c.id + " : entre 3 et 6 lecons", c.etapes.length >= 3 && c.etapes.length <= 6, String(c.etapes.length));
     for (let i = 0; i < c.etapes.length; i++) {
       T(c.id + " lecon " + (i + 1) + " : 2 a 4 exercices", c.etapes[i].exos.length >= 2 && c.etapes[i].exos.length <= 4, String(c.etapes[i].exos.length));
-      for (let j = 0; j < c.etapes[i].exos.length; j++) await controlerExo(sf, c.etapes[i].exos[j], c.id + " " + (i + 1) + "." + (j + 1), c.noir);
+      /* Table de Stockfish videe avant chaque exercice (2026-12-05) : sinon, a
+         faible profondeur, le jugement d'un coup depend des exercices d'avant, et
+         le verdict change selon les chapitres controles avant lui (reunion des
+         sections 25 a 35). Chaque exercice se juge ainsi toujours de la meme facon,
+         seul ou dans le controle complet. */
+      for (let j = 0; j < c.etapes[i].exos.length; j++) { await sf.neuf(); await controlerExo(sf, c.etapes[i].exos[j], c.id + " " + (i + 1) + "." + (j + 1), c.noir); }
     }
+    await sf.neuf();
     /* Le boss : une position de depart ou il manque une piece aux Noirs. */
     const g = new Game(c.boss.fen), depart = new Game();
     /* Boss en finale (chapitre 8, puis 17 a 19) : les pieces dites, l'ordinateur
@@ -261,8 +267,17 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
       T(c.id + " boss : les pieces de la finale, les Blancs commencent", !!F && pl === F.pieces && g.turn === 0, pl);
       if (F && F.niveau) T(c.id + " boss : niveau " + F.niveau, c.boss.niveau === F.niveau);
       /* Pas au chapitre 8 : un calcul de plus y change la memoire du moteur, et le verdict des chapitres suivants. */
-      const e = F && F.niveau ? await sf.evaluer(c.boss.fen, 18) : { cp: 999 };
-      T(c.id + " boss : Stockfish, les Blancs gagnent", e.cp >= 350, e.cp);
+      /* Deux fous contre roi seul (chapitre 35) : Stockfish sans table de finales l'estime mal
+         (2,5 pions ou 4 selon sa memoire) ; regle exacte : fous de couleurs differentes, aucun en prise, pas de pat. */
+      if (pl === "BBKk") {
+        const fous = [], rn = [];
+        c.boss.fen.split(" ")[0].split("/").forEach((r, y) => { let x = 0; for (const ch of r) { if (/\d/.test(ch)) x += +ch; else { if (ch === "B") fous.push([x, y]); if (ch === "k") rn.push([x, y]); x++; } } });
+        const prise = fous.some(([x, y]) => Math.abs(x - rn[0][0]) <= 1 && Math.abs(y - rn[0][1]) <= 1);
+        T(c.id + " boss : deux fous de couleurs differentes, aucun en prise, les Blancs gagnent", fous.length === 2 && (fous[0][0] + fous[0][1]) % 2 !== (fous[1][0] + fous[1][1]) % 2 && !prise && g.moves().length > 0, JSON.stringify(fous));
+      } else {
+        const e = F && F.niveau ? await sf.evaluer(c.boss.fen, 18) : { cp: 999 };
+        T(c.id + " boss : Stockfish, les Blancs gagnent", e.cp >= 350, e.cp);
+      }
       if (pl === "KRkp") T(c.id + " boss : table, les Blancs gagnent", TABLE.coups(c.boss.fen).some(x => x.n === 1));
       T(c.id + " boss : la partie n'est ni finie ni nulle au depart", g.moves().length > 0 && !g.isDraw() && c.boss.fen.split(" ")[4] === "0");
       T(c.id + " boss : niveau 1 a 4", [1, 2, 3, 4].includes(c.boss.niveau));

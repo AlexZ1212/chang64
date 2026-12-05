@@ -96,7 +96,7 @@ module.exports = {
 "Solve":"Rozwiąż",
 "Invite":"Zaproś",
 "Loading puzzles…":["Wyciągamy zadania z szafy…","Ustawiamy bierki…","Polerujemy bierki…"],
-"Couldn't load puzzles. Check your connection and try again.":["Zadania utknęły po drodze. Sprawdź połączenie i spróbuj ponownie.","Zadania spóźniły się na autobus. Sprawdź połączenie i spróbuj ponownie.","Nie dotarło żadne zadanie. Sprawdź połączenie i spróbuj ponownie."],
+"Couldn't load puzzles. Check your connection and try again.":["Zadania utknęły po drodze. Sprawdź połączenie i spróbuj ponownie.","Zadania spóźniły się na autobus. Sprawdź połączenie i spróbuj ponownie.","Nie dotarło żadne zadanie. Sprawdź połączenie i spróbuj ponownie."],"You're offline and the puzzles saved on this device are used up. Reconnect to get more.":"Jesteś offline, a zadania zapisane na tym urządzeniu się skończyły. Połącz się ponownie, aby dostać nowe.",
 "Quiet move":"Cichy ruch",
 "Mate in three":"Mat w trzech ruchach",
 "Free chess for beginners, easy puzzles | chang64":"Darmowe szachy dla początkujących, łatwe zadania | chang64",

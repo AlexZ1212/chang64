@@ -100,7 +100,10 @@ const txt = (w, id) => w.document.getElementById(id).textContent.replace(/\s+/g,
   T("economie de donnees : rien d'avance", e.legaux.length === 0, e.legaux.join());
   w.close();
   const sw = fs.readFileSync(path.join(SITE, "sw.js"), "utf8");
-  T("le service worker garde /data/ pour le hors-ligne", /url\.pathname\.startsWith\("\/data\/"\)/.test(sw) && /ranger\(c,r,resp\.clone\(\)\)/.test(sw));
+  /* Depuis le 2026-12-05, les textes (legaux compris) ont leur cache a part,
+     au nom fixe, que les publications n'effacent pas. */
+  T("le service worker garde /data/ pour le hors-ligne", /url\.pathname\.startsWith\("\/data\/"\)/.test(sw) && /ranger\(c,r,resp\.clone\(\),BANQUE_PLAFOND\)/.test(sw));
+  T("les textes legaux vont dans le cache des textes", /\(chemin\|[a-z|]*legaux[a-z|]*\)\[-\.\]/.test(sw) && /caches\.open\(TEXTES_CACHE\)\.then\(c=>ranger\(c,r,copy,TEXTES_PLAFOND\)\)/.test(sw));
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);

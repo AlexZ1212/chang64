@@ -30,25 +30,40 @@ T("cache de la coquille", /const CACHE="chang64-\d+-[0-9a-f]{10}"/.test(sw), (sw
 T("cache du programme a part, au nom fixe", /const PROG_CACHE="chang64-prog"/.test(sw));
 /* Depuis le 2026-10-25, la version du cache de donnees est une empreinte
    du contenu de data/ (hexadecimale), plus l'heure du build. */
-T("cache de donnees separe", /const DATA_CACHE="chang64-data-[0-9a-f]{12}"/.test(sw));
+/* Depuis le 2026-12-05, deux caches de donnees : la banque, nommee par
+   l'empreinte de ses seuls fichiers, et les textes, au nom fixe. Un texte
+   publie ne vide plus les exercices gardes hors ligne. */
+T("cache de la banque separe", /const BANQUE_CACHE="chang64-banque-[0-9a-f]{12}"/.test(sw));
+T("cache des textes a part, au nom fixe", /const TEXTES_CACHE="chang64-textes"/.test(sw));
+T("plus de cache de donnees unique", !/DATA_CACHE|chang64-data-/.test(sw));
 T("les deux versionnes par la construction",
-  (sw.match(/chang64-\d+/)||[])[0]&&(sw.match(/chang64-data-[0-9a-f]+/)||[])[0]);
+  (sw.match(/chang64-\d+/)||[])[0]&&(sw.match(/chang64-banque-[0-9a-f]+/)||[])[0]);
 {
-  /* L'empreinte suit les donnees : on la recalcule ici sur site/data. */
+  /* L'empreinte suit la banque : on la recalcule ici sur site/data, sans
+     les textes (meme liste que la regle « texte » de sw.js). */
+  const liste=(sw.match(/const texte=\/\^\\\/data\\\/\(([a-z|]+)\)/)||[])[1]||"";
+  T("la liste des textes est lue dans sw.js", liste.split("|").length>=8 && liste.includes("jour") && !/level|rush|ids|codes|theme/.test(liste), liste);
+  const estTexte=rel=>new RegExp("^data/("+liste+")[-.]").test(rel);
   const h=require("crypto").createHash("sha1"), path=require("path");
   const parcourir=d=>{for(const n of fs.readdirSync(d).sort()){const f=path.join(d,n);
     if(fs.statSync(f).isDirectory())parcourir(f);
-    else h.update(path.relative(SITE,f).replace(/\\/g,"/")+"\n").update(fs.readFileSync(f));}};
+    else{const rel=path.relative(SITE,f).replace(/\\/g,"/");if(!estTexte(rel))h.update(rel+"\n").update(fs.readFileSync(f));}}};
   parcourir(path.join(SITE,"data"));
-  const attendue=h.digest("hex").slice(0,12), lue=(sw.match(/chang64-data-([0-9a-f]+)/)||[])[1];
-  T("version des donnees = empreinte de data/", lue===attendue, lue+" / "+attendue);
+  const attendue=h.digest("hex").slice(0,12), lue=(sw.match(/chang64-banque-([0-9a-f]+)/)||[])[1];
+  T("version de la banque = empreinte de data/ sans les textes", lue===attendue, lue+" / "+attendue);
+  /* La vraie cause du 05/12 : rush-pool.json tire avec Math.random() a chaque
+     construction, donc une empreinte neuve a chaque publication. */
+  const b=fs.readFileSync(path.join(__dirname,"..","build_site.js"),"utf8");
+  const rush=b.slice(b.indexOf("const RUSH_CAP_PER_THEME"),b.indexOf('"/data/rush-pool.json"'));
+  T("le tirage du Sprint est fixe (pas de Math.random)", rush.length>200 && !/Math\.random/.test(rush));
 }
 T("les shards ne vont pas dans le cache de la coquille",
   !/\/data\/[\s\S]{0,400}caches\.open\(CACHE\)/.test(sw));
 
 console.log("\n--- Les shards sont bien servis, plus exclus ---");
 T("plus de sortie seche sur /data/", !/startsWith\("\/data\/"\)\)return;/.test(sw), "l'ancienne exclusion est revenue");
-T("/data/ passe par le cache de donnees", /startsWith\("\/data\/"\)[\s\S]{0,200}DATA_CACHE/.test(sw));
+T("/data/ passe par le cache de la banque", /startsWith\("\/data\/"\)[\s\S]{0,200}BANQUE_CACHE/.test(sw));
+T("les textes passent par le cache des textes", /const depuisCache=\(\)=>caches\.open\(TEXTES_CACHE\)/.test(sw));
 
 console.log("\n--- Le plafond ---");
 /* Plafond en octets depuis le 2026-10-25 (trois entrees ne gardaient plus
@@ -62,7 +77,7 @@ T("les ecritures sont serialisees", /fileDeco=fileDeco\.then/.test(sw),
 
 console.log("\n--- Le menage de l'activation ---");
 T("l'activation epargne les deux caches",
-  /k!==CACHE&&k!==DATA_CACHE/.test(sw), "un des deux caches serait efface a chaque activation");
+  /k!==CACHE&&k!==BANQUE_CACHE&&k!==TEXTES_CACHE/.test(sw), "un des caches serait efface a chaque activation");
 T("l'activation epargne aussi le cache du programme", /k!==PROG_CACHE/.test(sw));
 
 console.log("\n--- Le moteur reste dehors ---");
@@ -124,7 +139,8 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
     return !!p;
   };
   const coquille=()=>{const n=[...magasins.keys()].find(k=>/^chang64-\d+-[0-9a-f]+$/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
-  const donnees=()=>{const n=[...magasins.keys()].find(k=>/^chang64-data-/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
+  const donnees=()=>{const n=[...magasins.keys()].find(k=>/^chang64-banque-/.test(k));return n?[...magasins.get(n).m.keys()]:[];};
+  const textes=()=>magasins.has("chang64-textes")?[...magasins.get("chang64-textes").m.keys()]:[];
 
   for(const q of ["/","/?fbclid=IwAR0abc","/?utm_source=twitter&utm_medium=social"])await servir(q,true);
   const accueil=coquille().filter(u=>new URL(u).pathname==="/");
@@ -154,14 +170,15 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
      places du cache ne gardaient que les derniers. On rejoue cette seance
      avec les tailles reelles, puis on coupe le reseau. */
   console.log("\n--- Une seance, puis le mode avion ---");
-  const nomDonnees=[...magasins.keys()].find(k=>/^chang64-data-/.test(k));
+  const nomDonnees=[...magasins.keys()].find(k=>/^chang64-banque-/.test(k));
   magasins.get(nomDonnees).m.clear();
   const seance=["/data/level-1.json","/data/level-1-0.json","/data/jour.json","/data/ids/12.json",
     "/data/level-2.json","/data/level-2-2.json","/data/theme-counts.json","/data/rush-pool.json"];
   for(const f of seance)await servir(f,false);
   await new Promise(r=>setTimeout(r,50));
-  T("toute la seance tient dans le cache", seance.every(f=>donnees().includes(ORIGINE+f)),
-    seance.filter(f=>!donnees().includes(ORIGINE+f)).join(" "));
+  const garde=f=>donnees().includes(ORIGINE+f)||textes().includes(ORIGINE+f);
+  T("toute la seance tient dans le cache", seance.every(garde), seance.filter(f=>!garde(f)).join(" "));
+  T("jour.json va avec les textes, pas dans la banque", textes().includes(ORIGINE+"/data/jour.json") && !donnees().includes(ORIGINE+"/data/jour.json"));
   reseau=false;
   const horsLigne=async chemin=>{let p=null;
     ecouteurs.fetch({request:requete(chemin,false),respondWith:x=>{p=x;}});
@@ -178,9 +195,26 @@ console.log("\n--- Les pages HTML ignorent la chaine de requete ---");
   await new Promise(r=>setTimeout(r,100));
   const magasin=magasins.get(nomDonnees).m;
   let total=0;for(const v of magasin.values())total+=+v.headers.get("x-chang64-octets")||0;
-  T("le cache reste sous le plafond", total<=octets, total+" octets pour "+magasin.size+" entrees");
+  const textesPlafond=((sw.match(/const TEXTES_PLAFOND=([\d*]+);/)||[])[1]||"0").split("*").reduce((a,x)=>a*+x,1);
+  T("le cache de la banque reste sous sa part du plafond", total<=octets-textesPlafond, total+" octets pour "+magasin.size+" entrees");
   T("des entrees ont bien ete evincees", !donnees().includes(ORIGINE+"/data/rush-pool.json"));
   T("l'index relu survit a l'eviction", donnees().includes(ORIGINE+"/data/level-1.json"));
+
+  /* Les pages de la version precedente (2026-12-05) : la visite qui installe
+     une version neuve range sa page dans l'ancien cache, efface a
+     l'activation. Hors ligne, la page de langue manquait. */
+  console.log("\n--- Activation : la page de langue de la version precedente est reprise ---");
+  const ancien=await ouvrir("chang64-202601010000-0123456789");
+  await ancien.put(ORIGINE+"/fr/",new Response("ancienne page"));
+  await ancien.put(ORIGINE+"/fonts/x.woff2",new Response("x"));
+  const nomCoquille=[...magasins.keys()].find(k=>/^chang64-\d+-[0-9a-f]+$/.test(k)&&k!=="chang64-202601010000-0123456789");
+  await magasins.get(nomCoquille).put(ORIGINE+"/",new Response("accueil neuf"));
+  let fin=null;ecouteurs.activate({waitUntil:p=>{fin=p;}});await fin;
+  T("l'ancien cache de la coquille est efface", !magasins.has("chang64-202601010000-0123456789"));
+  T("la page /fr/ est reprise dans le cache neuf", coquille().includes(ORIGINE+"/fr/"), coquille().join(" | "));
+  T("rien d'autre n'est repris (pas de police)", !coquille().includes(ORIGINE+"/fonts/x.woff2"));
+  T("une page deja neuve n'est pas ecrasee", (await (await magasins.get(nomCoquille).match(ORIGINE+"/")).text())==="accueil neuf");
+  T("la banque et les textes survivent a l'activation", magasins.has(nomDonnees)&&magasins.has("chang64-textes"));
 })().catch(e=>{ko++;console.log("  FAIL execution de sw.js  -> "+e.message);}).then(()=>{
   console.log("\n=== "+ok+" OK, "+ko+" FAIL ===");
   process.exit(ko?1:0);

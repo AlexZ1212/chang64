@@ -96,7 +96,7 @@ module.exports = {
 "Solve":"Pecahkan",
 "Invite":"Undang",
 "Loading puzzles…":["Mengeluarkan teka-teki dari lemari…","Menata bidak…","Mengilapkan bidak…"],
-"Couldn't load puzzles. Check your connection and try again.":["Teka-tekinya tersangkut di jalan. Periksa koneksimu dan coba lagi.","Teka-tekinya ketinggalan bus. Periksa koneksimu dan coba lagi.","Tak ada teka-teki yang sampai. Periksa koneksimu dan coba lagi."],
+"Couldn't load puzzles. Check your connection and try again.":["Teka-tekinya tersangkut di jalan. Periksa koneksimu dan coba lagi.","Teka-tekinya ketinggalan bus. Periksa koneksimu dan coba lagi.","Tak ada teka-teki yang sampai. Periksa koneksimu dan coba lagi."],"You're offline and the puzzles saved on this device are used up. Reconnect to get more.":"Kamu sedang offline dan teka-teki yang tersimpan di perangkat ini sudah habis. Sambungkan lagi untuk mendapat yang baru.",
 "Quiet move":"Langkah tenang",
 "Mate in three":"Skakmat dalam tiga",
 "Free chess for beginners, easy puzzles | chang64":"Catur gratis untuk pemula, teka-teki mudah | chang64",

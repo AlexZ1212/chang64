@@ -574,9 +574,23 @@ fs.writeFileSync(OUT + "/makruk.js", makruk);
        dans les identifiants les plus bas et le Sprint perd la variete de
        difficulte qu'il est cense avoir au sein d'un theme. Le melange final
        cote client (startRush, ui2.js) s'occupe de l'ordre de jeu ; celui-ci
-       ne sert qu'a choisir QUELS exercices entrent dans l'echantillon. */
+       ne sert qu'a choisir QUELS exercices entrent dans l'echantillon.
+       Tirage FIXE depuis le 2026-12-05 : la graine vient des identifiants du
+       motif, donc le meme tirage tant que la banque ne change pas. Avec
+       le hasard du moment, rush-pool.json changeait a chaque construction, donc
+       l'empreinte du cache hors ligne aussi, et chaque publication (un
+       chapitre, une medaille) effacait les exercices gardes sur le
+       telephone (vu par Alexandre le 05/12, application ouverte en mode
+       avion : « pas d'exercices »). */
+    let graine = parseInt(require("crypto").createHash("sha1").update(th + ":" + list.map(p => p.id).join()).digest("hex").slice(0, 8), 16);
+    const hasard = () => {   /* mulberry32 */
+      graine = (graine + 0x6D2B79F5) | 0;
+      let t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
     for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(hasard() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
     }
     rushPool.push(...list.slice(0, RUSH_CAP_PER_THEME));
@@ -659,7 +673,7 @@ const NL = String(OP.o.split("\n").filter(Boolean).length);
 const PROG = require("./programme_build.js");
 const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
-  ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "bilan", "duel", "themes", "webapp", "resultats_lot"]],
+  ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "bilan", "duel", "themes", "webapp", "provision", "resultats_lot"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "guet", "premove", "badges_membres",
     "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "signaler", "navigation", "reglages_rapides"]]
 ];
@@ -2261,13 +2275,23 @@ const SW_VERSION = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
    entre-temps n'en avait plus aucun. Tout changement de donnees (banque,
    jour.json...) change l'empreinte, donc le cache repart a neuf, comme avant :
    pas de melange entre un ancien index de niveau et de nouveaux morceaux. */
+/* Deux caches depuis le 2026-12-05 : la BANQUE (niveaux, morceaux, index,
+   Sprint, codes) et les TEXTES (chapitres, lecons, medailles, nouveautes,
+   fiches, textes legaux, pieges, exercice du jour). L'empreinte ne porte plus
+   que sur la banque : un chapitre ou une medaille publies ne vident plus les
+   exercices gardes sur le telephone. Les textes vont dans un cache au nom
+   fixe, repris en reseau d'abord (voir TEXTES_CACHE dans sw.js).
+   jour.json compte parmi les textes : il s'allonge d'une publication a
+   l'autre sans toucher aux exercices, et il est relu en reseau d'abord. */
+const TEXTES_DATA = ["chemin", "badges", "nouveautes", "lecons", "fiches", "legaux", "pieges", "jour"];
+const estTexteData = rel => new RegExp("^data/(" + TEXTES_DATA.join("|") + ")[-.]").test(rel);
 const empreinteData = () => {
   const h = require("crypto").createHash("sha1");
   const parcourir = dossier => {
     for (const nom of fs.readdirSync(dossier).sort()) {
-      const f = path.join(dossier, nom);
+      const f = path.join(dossier, nom), rel = path.relative(OUT, f).replace(/\\/g, "/");
       if (fs.statSync(f).isDirectory()) parcourir(f);
-      else h.update(path.relative(OUT, f).replace(/\\/g, "/") + "\n").update(fs.readFileSync(f));
+      else if (!estTexteData(rel)) h.update(rel + "\n").update(fs.readFileSync(f));
     }
   };
   parcourir(path.join(OUT, "data"));
@@ -2293,7 +2317,13 @@ fs.writeFileSync(OUT + "/sw.js", `/* chang64 offline cache
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
 const CACHE="chang64-${SW_VERSION}-${PROG.empreinte(PROGRAMME.map(f => f.chemin).join())}";
-const DATA_CACHE="chang64-data-${DATA_VERSION}";
+/* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
+   fichiers, jamais celle des textes. Une banque neuve repart d'un cache
+   vide : un ancien index de niveau ne se melange jamais a de nouveaux
+   morceaux. Les textes ont leur cache au nom fixe, rafraichi fichier par
+   fichier en reseau d'abord : il survit a toutes les publications. */
+const BANQUE_CACHE="chang64-banque-${DATA_VERSION}";
+const TEXTES_CACHE="chang64-textes";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -2304,6 +2334,10 @@ const DATA_CACHE="chang64-data-${DATA_VERSION}";
    et, en mode avion, les exercices ne se chargeaient plus. On garde donc
    l'enveloppe de 5 Mo, mesuree fichier par fichier. */
 const DATA_PLAFOND=5*1024*1024;
+/* Partage de l'enveloppe entre les deux caches (2026-12-05). Les textes d'une
+   langue pesent environ 600 Ko (chapitres, medailles, lecons...). */
+const TEXTES_PLAFOND=3*512*1024;
+const BANQUE_PLAFOND=DATA_PLAFOND-TEXTES_PLAFOND;
 /* Les ecritures du cache de donnees sont mises a la queue leu leu. Mesure
    avant serialisation : cinq shards demandes en meme temps laissaient six
    entrees au lieu de trois, chaque requete lisant keys() avant qu'aucune
@@ -2319,7 +2353,7 @@ let fileDeco=Promise.resolve();
    partait le premier). La taille est notee dans un en-tete a l'ecriture,
    pour ne pas relire chaque corps a chaque eviction. L'entree qu'on vient
    de ranger n'est jamais evincee. */
-function ranger(c,r,resp){
+function ranger(c,r,resp,plafond){
   fileDeco=fileDeco.then(()=>resp.blob()).then(b=>{
     const h=new Headers(resp.headers);
     h.set("x-chang64-octets",String(b.size));
@@ -2327,7 +2361,7 @@ function ranger(c,r,resp){
   }).then(()=>c.keys()).then(ks=>Promise.all(ks.map(k=>c.match(k).then(x=>x&&+x.headers.get("x-chang64-octets")||0))).then(tailles=>{
     let total=tailles.reduce((a,t)=>a+t,0);
     const vieux=[];
-    for(let i=0;i<ks.length-1&&total>DATA_PLAFOND;i++){total-=tailles[i];vieux.push(c.delete(ks[i]));}
+    for(let i=0;i<ks.length-1&&total>plafond;i++){total-=tailles[i];vieux.push(c.delete(ks[i]));}
     return Promise.all(vieux);
   })).catch(()=>{});
 }
@@ -2357,8 +2391,24 @@ function rangerProgramme(){
       .then(()=>c.put(PROG_LISTE,new Response(JSON.stringify(PROG),{headers:{"content-type":"application/json"}})));
   })).catch(()=>{});
 }
+/* Les pages de la version precedente (2026-12-05). La visite qui installe une
+   version neuve passe encore par l'ancien service worker : sa page (/fr/...)
+   est rangee dans l'ancien cache, que l'activation efface. Hors ligne, au
+   lancement suivant, la page de langue manquait. On reprend donc les pages
+   (adresses en « / ») du dernier ancien cache, s'il n'y a rien de plus neuf :
+   leurs fichiers /prog/ sont gardes (rangerProgramme garde la version
+   precedente). Une visite en ligne les remplace aussitot (reseau d'abord). */
+function reprendrePages(){
+  return caches.keys().then(ks=>{
+    const vieux=ks.filter(k=>/^chang64-\\d{12}-/.test(k)&&k!==CACHE).sort().pop();
+    if(!vieux)return;
+    return Promise.all([caches.open(vieux),caches.open(CACHE)]).then(([a,n])=>a.keys().then(rs=>Promise.all(rs
+      .filter(r=>/\\/$/.test(new URL(r.url).pathname))
+      .map(r=>n.match(r).then(deja=>deja||a.match(r).then(x=>x&&n.put(r,x)))))));
+  }).catch(()=>{});
+}
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
+  e.waitUntil(reprendrePages().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==BANQUE_CACHE&&k!==TEXTES_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",e=>{
   const r=e.request;
@@ -2396,7 +2446,7 @@ self.addEventListener("fetch",e=>{
      d'abord, comme les pages (2026-12-02). La page est neuve des la premiere
      visite apres une publication ; ses textes, eux, sortaient encore du cache
      (vu le 02/12 : les chapitres 14 a 16 s'appelaient « … »). */
-  const texte=/^\\/data\\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges)[-.]/.test(url.pathname);
+  const texte=/^\\/data\\/(${TEXTES_DATA.join("|")})[-.]/.test(url.pathname);
   /* Toujours revalide aupres du serveur : le cache HTTP (dix minutes) rendait
      l'ancien fichier, range ensuite comme neuf jusqu'a la publication suivante. */
   const neuf=()=>fetch(r,{cache:"no-cache"});
@@ -2404,10 +2454,10 @@ self.addEventListener("fetch",e=>{
     e.respondWith(new Promise((ok,ko)=>{
       let fini=false;
       const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
-      const depuisCache=()=>caches.open(DATA_CACHE).then(c=>c.match(r));
+      const depuisCache=()=>caches.open(TEXTES_CACHE).then(c=>c.match(r));
       const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
       neuf().then(resp=>{
-        if(resp&&resp.ok){const copy=resp.clone();caches.open(DATA_CACHE).then(c=>ranger(c,r,copy));rendre(resp);return;}
+        if(resp&&resp.ok){const copy=resp.clone();caches.open(TEXTES_CACHE).then(c=>ranger(c,r,copy,TEXTES_PLAFOND));rendre(resp);return;}
         depuisCache().then(h=>rendre(h||resp));
       }).catch(err=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ko(err);}}));
     }));
@@ -2415,10 +2465,10 @@ self.addEventListener("fetch",e=>{
   }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
-      caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{
-        if(hit){ranger(c,r,hit.clone());return hit;}
+      caches.open(BANQUE_CACHE).then(c=>c.match(r).then(hit=>{
+        if(hit){ranger(c,r,hit.clone(),BANQUE_PLAFOND);return hit;}
         return neuf().then(resp=>{
-          if(resp&&resp.ok)ranger(c,r,resp.clone());
+          if(resp&&resp.ok)ranger(c,r,resp.clone(),BANQUE_PLAFOND);
           return resp;
         });
       }))
@@ -2587,8 +2637,11 @@ function pageApplication(lang) {
     LANGUES.map(l => `<a href="${l.accueil}" hreflang="${l.hreflang}" lang="${l.html}" data-lang="${l.code}"${l.code === lang ? ' aria-current="true"' : ""}>${l.nom}</a>`).join("") +
     `</div></details>`;
   const autres = LANGUES.filter(l => l.code !== "en").map(l => l.code);
+  /* Seulement depuis « / » (2026-12-05) : hors ligne, le service worker sert
+     « / » a la place d'une page de langue absente de son cache (repli), et
+     ce script renvoyait alors vers cette meme page, en boucle : ecran blanc. */
   const redirection = lang !== "en" ? "" :
-    `<script>try{var A=${JSON.stringify(autres)},l=localStorage.getItem("chang64:lang")||"";if(!l){var n=(navigator.language||"").toLowerCase();for(var i=0;i<A.length;i++)if(n.indexOf(A[i])===0)l=A[i];}if(A.indexOf(l)>=0)location.replace("/"+l+"/"+location.search+location.hash);}catch(e){}</script>`;
+    `<script>try{var A=${JSON.stringify(autres)},l=localStorage.getItem("chang64:lang")||"";if(!l){var n=(navigator.language||"").toLowerCase();for(var i=0;i<A.length;i++)if(n.indexOf(A[i])===0)l=A[i];}if(A.indexOf(l)>=0&&location.pathname==="/")location.replace("/"+l+"/"+location.search+location.hash);}catch(e){}</script>`;
   h = h.split("__CANONICAL__").join(URLS_APP[lang])
     .replace("__OG_LOCALE__", L_.og)
     .replace("<!--__HREFLANG__-->", lignesHreflang(URLS_APP))
@@ -2854,7 +2907,7 @@ const extraUrls = require("./content.js")({
   const v = empreinteData();
   if (v !== DATA_VERSION) {
     const swf = OUT + "/sw.js";
-    fs.writeFileSync(swf, fs.readFileSync(swf, "utf8").split("chang64-data-" + DATA_VERSION).join("chang64-data-" + v));
+    fs.writeFileSync(swf, fs.readFileSync(swf, "utf8").split("chang64-banque-" + DATA_VERSION).join("chang64-banque-" + v));
   }
 }
 /* Etiquette corrigee le 2026-09-07 : ce nombre n'a jamais compte les pages

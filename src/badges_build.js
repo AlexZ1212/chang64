@@ -57,6 +57,8 @@ function morceaux() {
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
     ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
+    /* Provision hors ligne (2026-12-05) : exercices et textes d'Apprendre ranges d'avance. */
+    ["provision", fs.readFileSync(path.join(__dirname, "provision.js"), "utf8")],
     /* Resultats d'exercices envoyes en un lot a la sortie (2026-11-29, lot 5A). */
     ["resultats_lot", fs.readFileSync(path.join(__dirname, "resultats_lot.js"), "utf8")],
     /* Compte (2026-11-16) : l'adresse de la page "Ton compte" par langue. */

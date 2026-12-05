@@ -23,7 +23,11 @@
     "noirs",
     "parer",
     "sauver",
-    "intermediaire"
+    "intermediaire",
+    "tours",
+    "pionpasse",
+    "damepion",
+    "matsrares"
   ],
   "aVenir": {
     "en": "Coming next: thinking before you move.",
@@ -204,6 +208,18 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "finales5",
+      "de": "tours",
+      "titre": {
+        "en": "Advanced endgames",
+        "fr": "Finales avancées"
+      },
+      "desc": {
+        "en": "The endgames you meet most often, and the ones you rarely see: rooks, passed pawns, queen against pawn, rare mates.",
+        "fr": "Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares."
       }
     }
   ]

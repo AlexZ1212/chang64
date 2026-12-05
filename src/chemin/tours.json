@@ -1,0 +1,816 @@
+{
+  "id": "tours",
+  "titre": {
+    "en": "Rook endgames",
+    "fr": "Les finales de tours"
+  },
+  "desc": {
+    "en": "The most common endgame: your rook behind your pawn, the enemy king cut off, and defending from behind.",
+    "fr": "La finale la plus fréquente : ta tour derrière ton pion, le roi adverse coupé, et la défense par derrière."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Your rook behind your pawn",
+        "fr": "Ta tour derrière ton pion"
+      },
+      "intro": {
+        "en": "A passed pawn moves forward best with a rook behind it: the further it goes, the more room your rook has to defend it.",
+        "fr": "Un pion passé avance mieux avec une tour derrière lui : plus il monte, plus ta tour a de place pour le défendre."
+      },
+      "exos": [
+        {
+          "fen": "2r5/5pk1/2P3p1/7p/7P/6P1/4RPK1/8 w - - 0 1",
+          "sol": [
+            "e2c2"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your pawn on c6 is passed, and the black rook waits for it on c8. Put your rook behind it.",
+            "fr": "Ton pion c6 est passé, et la tour noire l'attend en c8. Place ta tour derrière lui."
+          },
+          "faux": {
+            "*": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "apres": {
+            "en": "From c2, your rook defends your pawn all along the file: on c6, then on c7 if it moves up.",
+            "fr": "De c2, ta tour défend ton pion sur toute la colonne : en c6, puis en c7 s'il avance."
+          }
+        },
+        {
+          "fen": "5r2/1kp5/1p3P2/p7/P7/1P6/K1PR4/8 w - - 0 1",
+          "sol": [
+            "d2f2"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Same idea on the other side: your pawn on f6 is passed. Put your rook behind it.",
+            "fr": "Même idée de l'autre côté : ton pion f6 est passé. Place ta tour derrière lui."
+          },
+          "faux": {
+            "*": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "apres": {
+            "en": "From f2, your rook defends your pawn all along the file: on f6, then on f7 if it moves up.",
+            "fr": "De f2, ta tour défend ton pion sur toute la colonne : en f6, puis en f7 s'il avance."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Cut off the king",
+        "fr": "Couper le roi"
+      },
+      "intro": {
+        "en": "The enemy king wants to get in front of your pawn. Put your rook on a file between it and your pawn: it can no longer get through.",
+        "fr": "Le roi adverse veut se mettre devant ton pion. Place ta tour sur une colonne entre lui et ton pion : il ne peut plus passer."
+      },
+      "exos": [
+        {
+          "fen": "r7/8/4k3/2P5/2K5/8/8/7R w - - 0 1",
+          "sol": [
+            "h1d1"
+          ],
+          "aussi": [
+            "c4b5"
+          ],
+          "fautes": [
+            "c4b3",
+            "c4b4",
+            "c4c3",
+            "c4d3",
+            "c4d4",
+            "c5c6",
+            "h1a1",
+            "h1b1",
+            "h1c1",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ],
+          "consigne": {
+            "en": "The black king wants to come back in front of your pawn on c5. Cut it off with your rook.",
+            "fr": "Le roi noir veut revenir devant ton pion c5. Coupe-lui la route avec ta tour."
+          },
+          "faux": {
+            "c4b3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "c4b4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "c4c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "c4d3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "c4d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "c5c6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1a1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1c1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1e1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1f1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1g1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook to d1, between the black king and your pawn.",
+            "fr": "L'idée de la leçon : ta tour en d1, entre le roi noir et ton pion."
+          },
+          "mieux": {
+            "en": "Look for a file between the black king and your pawn.",
+            "fr": "Cherche une colonne entre le roi noir et ton pion."
+          },
+          "apres": {
+            "en": "Your rook holds the d-file: the black king can no longer cross to your pawn's side.",
+            "fr": "Ta tour tient la colonne d : le roi noir ne peut plus passer du côté de ton pion."
+          }
+        },
+        {
+          "fen": "6r1/8/5k2/3P4/3K4/8/8/R7 w - - 0 1",
+          "sol": [
+            "a1e1"
+          ],
+          "aussi": [
+            "d4c5"
+          ],
+          "fautes": [
+            "a1a2",
+            "a1a3",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1a8",
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a1f1",
+            "a1g1",
+            "a1h1",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "d5d6"
+          ],
+          "consigne": {
+            "en": "The black king wants to come back in front of your pawn on d5. Cut it off.",
+            "fr": "Le roi noir veut revenir devant ton pion d5. Coupe-lui la route."
+          },
+          "faux": {
+            "a1a2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1a8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1c1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1d1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1f1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1g1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1h1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4c4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4e3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d5d6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook to e1, between the black king and your pawn.",
+            "fr": "L'idée de la leçon : ta tour en e1, entre le roi noir et ton pion."
+          },
+          "mieux": {
+            "en": "Look for a file between the black king and your pawn.",
+            "fr": "Cherche une colonne entre le roi noir et ton pion."
+          },
+          "apres": {
+            "en": "Your rook holds the e-file: the black king can no longer cross to your pawn's side.",
+            "fr": "Ta tour tient la colonne e : le roi noir ne peut plus passer du côté de ton pion."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The king stays near its pawn",
+        "fr": "Le roi reste près de son pion"
+      },
+      "intro": {
+        "en": "Your pawn is one step from queening, and the enemy rook gives check. Your king must move away, but stay next to its pawn: otherwise the enemy king comes to take it.",
+        "fr": "Ton pion est à un pas de la dame, et la tour adverse donne échec. Ton roi doit fuir, mais en restant à côté de son pion : sinon, le roi adverse vient le prendre."
+      },
+      "exos": [
+        {
+          "fen": "8/2P1k3/2K5/8/3R4/8/8/2r5 w - - 0 1",
+          "sol": [
+            "c6b7"
+          ],
+          "aussi": [
+            "c6b6"
+          ],
+          "fautes": [
+            "c6b5",
+            "c6d5",
+            "d4c4"
+          ],
+          "consigne": {
+            "en": "The black rook gives check. Where does your king go?",
+            "fr": "La tour noire donne échec. Où va ton roi ?"
+          },
+          "faux": {
+            "d4c4": {
+              "en": "The black rook would take your rook.",
+              "fr": "La tour noire prendrait ta tour."
+            },
+            "c6b5": {
+              "en": "Your king would move away from its pawn: you would no longer win.",
+              "fr": "Ton roi s'éloignerait de son pion : tu ne gagnerais plus."
+            },
+            "c6d5": {
+              "en": "Your king would move away from its pawn: you would no longer win.",
+              "fr": "Ton roi s'éloignerait de son pion : tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king stays next to your pawn.",
+            "fr": "L'idée de la leçon : ton roi reste à côté de ton pion."
+          },
+          "mieux": {
+            "en": "Keep your king next to your pawn.",
+            "fr": "Garde ton roi à côté de ton pion."
+          },
+          "apres": {
+            "en": "Your king defends your pawn on c7: the black king won't be able to take it.",
+            "fr": "Ton roi défend ton pion c7 : le roi noir ne pourra pas le prendre."
+          }
+        },
+        {
+          "fen": "8/4k1P1/6K1/5R2/8/8/8/6r1 w - - 0 1",
+          "sol": [
+            "g6h7"
+          ],
+          "aussi": [
+            "g6h6"
+          ],
+          "fautes": [
+            "f5g5",
+            "g6h5"
+          ],
+          "consigne": {
+            "en": "Another check. Where does your king go this time?",
+            "fr": "Encore un échec. Où va ton roi, cette fois ?"
+          },
+          "faux": {
+            "g6h5": {
+              "en": "Your king would move away from its pawn: you would no longer win.",
+              "fr": "Ton roi s'éloignerait de son pion : tu ne gagnerais plus."
+            },
+            "f5g5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king stays next to your pawn.",
+            "fr": "L'idée de la leçon : ton roi reste à côté de ton pion."
+          },
+          "mieux": {
+            "en": "Keep your king next to your pawn.",
+            "fr": "Garde ton roi à côté de ton pion."
+          },
+          "apres": {
+            "en": "Your king defends your pawn on g7: the black king won't be able to take it.",
+            "fr": "Ton roi défend ton pion g7 : le roi noir ne pourra pas le prendre."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The seventh-rank trap",
+        "fr": "Le piège de la septième rangée"
+      },
+      "intro": {
+        "en": "Your pawn is on the seventh rank, your rook in front of it, the enemy rook behind it. If the enemy king is on the seventh rank too, move your rook aside: if the enemy rook takes your pawn, a check wins it.",
+        "fr": "Ton pion est sur la septième rangée, ta tour devant lui, la tour adverse derrière. Si le roi adverse est sur la septième rangée lui aussi, écarte ta tour : si la tour adverse prend ton pion, un échec la gagne."
+      },
+      "exos": [
+        {
+          "fen": "R7/P2k4/8/8/8/6K1/8/r7 w - - 0 1",
+          "sol": [
+            "a8h8"
+          ],
+          "aussi": [
+            "a8f8"
+          ],
+          "fautes": [
+            "a8b8",
+            "a8c8",
+            "a8d8",
+            "a8e8",
+            "a8g8",
+            "g3f2",
+            "g3f3",
+            "g3f4",
+            "g3g2",
+            "g3g4",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ],
+          "consigne": {
+            "en": "The black king is on d7, on the seventh rank. Set the trap with your rook.",
+            "fr": "Le roi noir est en d7, sur la septième rangée. Prépare le piège avec ta tour."
+          },
+          "faux": {
+            "a8b8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8c8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8g8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3f2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3f3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3f4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3g2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3g4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3h3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g3h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook leaves the a-file, far from the black king, on the eighth rank.",
+            "fr": "L'idée de la leçon : ta tour quitte la colonne a, loin du roi noir, sur la huitième rangée."
+          },
+          "mieux": {
+            "en": "Keep your rook on the eighth rank, far from the black king.",
+            "fr": "Garde ta tour sur la huitième rangée, loin du roi noir."
+          },
+          "apres": {
+            "en": "If the black rook takes your pawn, your rook gives check on h7, and it takes the black rook next move.",
+            "fr": "Si la tour noire prend ton pion, ta tour donne échec en h7, et elle prend la tour noire au coup suivant."
+          },
+          "suite": [
+            "a1a7",
+            "h8h7",
+            "d7c6",
+            "h7a7"
+          ]
+        },
+        {
+          "fen": "7R/4k2P/8/8/8/1K6/8/7r w - - 0 1",
+          "sol": [
+            "h8a8"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b3a2",
+            "b3a3",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4",
+            "h8b8",
+            "h8d8",
+            "h8e8",
+            "h8f8",
+            "h8g8"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "Same trap, on the other side: the black king is on e7.",
+            "fr": "Même piège, de l'autre côté : le roi noir est en e7."
+          },
+          "faux": {
+            "b3a2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3a3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3a4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3b4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3c2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "b3c4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8b8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8f8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8g8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook leaves the h-file, far from the black king, on the eighth rank.",
+            "fr": "L'idée de la leçon : ta tour quitte la colonne h, loin du roi noir, sur la huitième rangée."
+          },
+          "mieux": {
+            "en": "Keep your rook on the eighth rank, far from the black king.",
+            "fr": "Garde ta tour sur la huitième rangée, loin du roi noir."
+          },
+          "apres": {
+            "en": "If the black rook takes your pawn, your rook gives check on a7, and it takes the black rook next move.",
+            "fr": "Si la tour noire prend ton pion, ta tour donne échec en a7, et elle prend la tour noire au coup suivant."
+          },
+          "suite": [
+            "h1h7",
+            "a8a7",
+            "e7f6",
+            "a7h7"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Checks from behind",
+        "fr": "Les échecs par derrière"
+      },
+      "intro": {
+        "en": "You are defending against a king and a pawn. When the pawn moves up, it no longer shields its king: send your rook far behind, to give check.",
+        "fr": "Tu défends contre un roi et un pion. Quand le pion avance, il n'abrite plus son roi : envoie ta tour loin derrière, pour donner échec."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/4pk2/1R6/7r/4K3 b - - 0 1",
+          "avant": "e4e3",
+          "sol": [
+            "b3b8"
+          ],
+          "aussi": [
+            "b3b7",
+            "b3b6",
+            "b3b5"
+          ],
+          "fautes": [
+            "b3a3",
+            "b3b1",
+            "b3b2",
+            "b3b4",
+            "b3c3",
+            "b3d3",
+            "b3e3",
+            "e1d1",
+            "e1f1"
+          ],
+          "consigne": {
+            "en": "The black pawn has just moved to e3. Send your rook far behind the black king.",
+            "fr": "Le pion noir vient d'avancer en e3. Envoie ta tour loin derrière le roi noir."
+          },
+          "faux": {
+            "b3a3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3b1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3b2": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3b4": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3c3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3d3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "b3e3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "e1d1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "e1f1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook far behind the black king, on the b-file.",
+            "fr": "L'idée de la leçon : ta tour loin derrière le roi noir, sur la colonne b."
+          },
+          "mieux": {
+            "en": "Move your rook further up the b-file.",
+            "fr": "Monte ta tour plus loin sur la colonne b."
+          },
+          "apres": {
+            "en": "From b8, your rook can give check on f8, from behind: the pawn on e3 doesn't shield the black king.",
+            "fr": "De b8, ta tour peut donner échec en f8, par derrière : le pion e3 n'abrite pas le roi noir."
+          }
+        },
+        {
+          "fen": "8/8/8/8/2kp4/5R2/6r1/3K4 b - - 0 1",
+          "avant": "d4d3",
+          "sol": [
+            "f3f8"
+          ],
+          "aussi": [
+            "f3f7",
+            "f3f6",
+            "f3f5"
+          ],
+          "fautes": [
+            "d1c1",
+            "d1e1",
+            "f3d3",
+            "f3e3",
+            "f3f1",
+            "f3f2",
+            "f3f4",
+            "f3g3",
+            "f3h3"
+          ],
+          "consigne": {
+            "en": "The black pawn has just moved to d3. Your turn: the same defence.",
+            "fr": "Le pion noir vient d'avancer en d3. À toi : la même défense."
+          },
+          "faux": {
+            "d1c1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "d1e1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3d3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3e3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3f1": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3f2": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3f4": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3g3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            },
+            "f3h3": {
+              "en": "You would lose.",
+              "fr": "Tu perdrais."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your rook far behind the black king, on the f-file.",
+            "fr": "L'idée de la leçon : ta tour loin derrière le roi noir, sur la colonne f."
+          },
+          "mieux": {
+            "en": "Move your rook further up the f-file.",
+            "fr": "Monte ta tour plus loin sur la colonne f."
+          },
+          "apres": {
+            "en": "From f8, your rook can give check on c8, from behind: the pawn on d3 doesn't shield the black king.",
+            "fr": "De f8, ta tour peut donner échec en c8, par derrière : le pion d3 n'abrite pas le roi noir."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "1r6/6k1/8/8/5KPP/8/8/3R4 w - - 0 1",
+    "niveau": 3,
+    "finale": true,
+    "titre": {
+      "en": "The boss: two extra pawns",
+      "fr": "Le boss : deux pions de plus"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, with a king and a rook. You have two extra pawns. Keep your rook active, bring your king forward, and make a queen. You can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. Rook endgames don't scare you anymore.",
+      "fr": "Boss battu. Les finales de tours ne te font plus peur."
+    }
+  }
+}

@@ -23,6 +23,7 @@ const CHEMIN = require(path.join(SRC, "chemin_build.js"));
 const { CODES } = require(path.join(SRC, "langues", "registre.js"));
 const { ouvrir } = require("./outils/stockfish_node.js");
 const TABLE = require("./outils/finales_controle.js");
+const FOUS = require("./outils/finales_fous.js");
 
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
@@ -128,8 +129,11 @@ async function controlerExo(sf, ex, nom, noir) {
     /* Un echec perpetuel peut laisser un faux 0 dans la memoire du moteur a
        faible profondeur (sauver 2.1, 2026-12-03) : tout doute est recherche a
        la profondeur 17 avant de refuser. */
+    /* La solution est rejugee a la meme profondeur que le doute (finale de tours 32.1.2,
+       2026-12-05 : 0,65 a la profondeur 12, 1,5 a la 20) ; on garde la meilleure des deux mesures. */
     const proches = autres.filter(x => x.cp > minSol - 100), vrais = [];
-    for (const x of proches) { const d = -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), x.uci])).cp; if (d > minSol - 100) vrais.push(x.uci + ":" + d); }
+    const sol17 = proches.length ? Math.max(minSol, -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), ex.sol[0]])).cp) : minSol;
+    for (const x of proches) { const d = -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), x.uci])).cp; if (d > sol17 - 100) vrais.push(x.uci + ":" + d + " contre " + sol17); }
     T(nom + " : Stockfish, tout autre coup est nettement moins bon", vrais.length === 0, vrais.join(" ") + " | " + resume);
   } else if (ex.controle === "premier") {
     T(nom + " : Stockfish, la solution est son premier choix", ex.sol.includes(L[0].uci), resume);
@@ -140,7 +144,30 @@ async function controlerExo(sf, ex, nom, noir) {
      (aussi, a 0,3 pion du meilleur) et des vraies fautes (fautes, 1,5 pion
      perdu) vient de Stockfish a la profondeur 18 ; ici, profondeur 14, avec
      une marge pour le bruit. Aucune prise acceptee, quatre bons coups au plus. */
-  if (ex.aussi) {
+  /* Finales avancees (chapitres 32 a 35, 2026-12-05) : quand presque tout
+     gagne (gagneTout, dame contre pion, deux fous), on ne note pas au dixieme
+     de pion. Un coup accepte garde le gain, une faute ne gagne plus, tout autre
+     coup gagne encore (« il y a mieux »). Un doute a la profondeur 12 est
+     rejuge a la 17. Deux fous (mur) : la solution est le mur le plus serre,
+     les fautes perdent un fou ou font pat, calcul exact (finales_fous.js). */
+  if (ex.aussi && (ex.gagneTout || ex.mur)) {
+    /* Gain : 1,5 pion. Stockfish a faible profondeur sous-estime la dame contre un pion (34.1.3 : 2,9 a la profondeur 12, mat en 30 a la 20). */
+    const bons = ex.sol.concat(ex.aussi), F = ex.fautes || [], GAIN = 150;
+    const vaut = async x => x.cp >= 50 && x.cp < 700 ? -(await sf.evaluer(ex.fen, 17, [...(ex.avant ? [ex.avant] : []), x.uci])).cp : x.cp;
+    const gagnants = [], perdants = [];
+    for (const x of L) ((await vaut(x)) >= GAIN ? gagnants : perdants).push(x.uci);
+    T(nom + " : finale, les coups acceptes gardent le gain", bons.every(u => gagnants.includes(u)), resume);
+    T(nom + " : finale, les fautes sont les coups qui ne gagnent plus, et eux seuls", tri(perdants) === tri(F), tri(perdants) + " | " + tri(F));
+    const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
+    T(nom + " : finale, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
+    const mat = u => (L.find(x => x.uci === u) || {}).mate;
+    if (L[0].mate > 0 && bons.every(u => mat(u) > 0)) T(nom + " : finale, les coups acceptes matent au plus trois coups apres le plus court", bons.every(u => mat(u) <= L[0].mate + 3), bons.map(u => u + ":#" + mat(u)).join(" ") + " | " + resume);
+    if (ex.mur) {
+      const J = FOUS.juge(partie(ex).fen()), sur = J.filter(x => !x.perdu && !x.pat);
+      T(nom + " : deux fous, la solution est le mur le plus serre, et lui seul", sur[0].u === ex.sol[0] && (!sur[1] || sur[1].cage > sur[0].cage), sur.slice(0, 3).map(x => x.u + ":" + x.cage).join(" "));
+      T(nom + " : deux fous, les fautes perdent un fou ou font pat, toutes", tri(J.filter(x => x.perdu || x.pat).map(x => x.u)) === tri(F), J.filter(x => x.perdu || x.pat).map(x => x.u).join(" "));
+    }
+  } else if (ex.aussi) {
     const bons = ex.sol.concat(ex.aussi), reste = L.filter(x => !bons.includes(x.uci)), top = L[0].cp;
     const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
     T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
@@ -190,7 +217,9 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
-const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niveau: 4 }, roipions: { pieces: "KPPPPkppp", niveau: 4 }, contrepion: { pieces: "KRkpp", niveau: 4 } };
+const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niveau: 4 }, roipions: { pieces: "KPPPPkppp", niveau: 4 }, contrepion: { pieces: "KRkpp", niveau: 4 },
+  /* Finales avancees (QCM du 05/12 : niveau 3). */
+  tours: { pieces: "KPPRkr", niveau: 3 }, pionpasse: { pieces: "KPPPPPkpppp", niveau: 3 }, damepion: { pieces: "KQkp", niveau: 3 }, matsrares: { pieces: "BBKk", niveau: 3 } };
 (async () => {
   const D = CHEMIN.charger();
   T("le chemin se charge et passe le controle du moteur de regles", (() => { try { CHEMIN.controler(D); return true; } catch (e) { return e.message; } })() === true);
@@ -198,9 +227,11 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
   T("le chemin commence par Je debute, Toutes les regles, Ne rien donner", D.chapitres.map(c => c.id).slice(0, 3).join() === "debut,regles,securite", D.chapitres.map(c => c.id).join());
   T("le chapitre 1 est celui de l'application (integre)", D.chapitres[0].integre === true && !D.chapitres[0].etapes);
 
+  /* CHEMIN_SEUL=tours,damepion : seulement ces chapitres (pour travailler un chapitre ; la suite les controle tous). */
+  const SEUL = (process.env.CHEMIN_SEUL || "").split(",").filter(Boolean);
   const sf = await ouvrir("check-chemin");
   for (const c of D.chapitres) {
-    if (c.integre) continue;
+    if (c.integre || (SEUL.length && !SEUL.includes(c.id))) continue;
     console.log("\n--- Chapitre " + c.id + " ---");
     T(c.id + " : entre 3 et 6 lecons", c.etapes.length >= 3 && c.etapes.length <= 6, String(c.etapes.length));
     for (let i = 0; i < c.etapes.length; i++) {

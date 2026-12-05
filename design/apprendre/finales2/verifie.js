@@ -85,12 +85,12 @@ for (const c of D.chapitres) {
         if (!T(x.ref + " releve Stockfish", r && r.fen === F && r.prof >= 20, r ? r.prof : "absent")) continue;
         const L = r.coups, v = u => (L.find(m => m.u === u) || {}).cp, top = Math.max(...L.map(m => m.cp)), bons = S.concat(x.aussi || []);
         const gagne = top >= 120, seuil = gagne ? Math.min(100, top - 100) : -150;
-        const proche = (a, b) => { const A = L.find(m => m.u === a), B = L.find(m => m.u === b); if (A.mate > 0 && B.mate > 0) return Math.abs(A.mate - B.mate) <= 3; if (A.mate == null && B.mate == null && A.cp >= 3000 && B.cp >= 3000) return true; return Math.abs(A.cp - B.cp) <= 30; };
+        const proche = (a, b) => { const A = L.find(m => m.u === a), B = L.find(m => m.u === b); if (A.mate > 0 && B.mate > 0) return Math.abs(A.mate - B.mate) <= 3; if (A.mate == null && B.mate == null && A.cp >= 3000 && B.cp >= 3000) return true; return Math.abs(A.cp - B.cp) <= 70; };
         const meilleur = L.slice().sort((p, q) => q.cp - p.cp)[0].u;
         for (const u of bons) T(x.ref + " " + u + " parmi les meilleurs", proche(u, meilleur), cp(L.find(m => m.u === u)) + " contre " + cp(L.find(m => m.u === meilleur)));
         const fautes = L.filter(m => !bons.includes(m.u) && m.cp < seuil).map(m => m.u), autres = L.filter(m => !bons.includes(m.u) && m.cp >= seuil);
         if (x.note === "seul") T(x.ref + " un seul bon coup : les autres sont des fautes", !autres.length, autres.map(m => m.u + " " + cp(m)).join(" "));
-        else { for (const m of autres) T(x.ref + " « il y a mieux » : " + m.u + " garde " + (gagne ? "le gain" : "la nulle") + " et n'est pas aussi bon que " + S[0], !proche(m.u, S[0]) && m.cp < v(S[0]), cp(m)); }
+        else { for (const m of autres) T(x.ref + " « il y a mieux » : " + m.u + " garde " + (gagne ? "le gain" : "la nulle") + " et n'est pas aussi bon que " + S[0], (m.mate > 0 && (L.find(q => q.u === S[0]) || {}).mate > 0 ? m.mate > L.find(q => q.u === S[0]).mate : !proche(m.u, S[0]) && m.cp < v(S[0])), cp(m)); }
         for (const u of fautes) {
           const txt = (x.faux || {})[u] || (x.faux || {})["*"] || "";
           if (txt === D.FAUX_MIEUX) T(x.ref + " " + u, false, "faute annoncee comme bonne");

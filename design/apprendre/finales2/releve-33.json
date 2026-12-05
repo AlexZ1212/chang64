@@ -259,11 +259,11 @@
   ]
  },
  "boss": {
-  "fen": "8/pp3kpp/8/8/8/5K2/PPP3PP/8 w - - 0 1",
+  "fen": "8/pp3kpp/8/8/4K3/8/PPP3PP/8 w - - 0 1",
   "prof": 24,
-  "cp": 433,
+  "cp": 471,
   "mate": null,
-  "best": "c2c4"
+  "best": "e4e5"
  },
  "33.2.1": {
   "fen": "8/8/8/2k5/2p4P/8/8/3K4 w - - 0 1",

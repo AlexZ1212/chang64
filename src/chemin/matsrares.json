@@ -1,0 +1,351 @@
+{
+  "id": "matsrares",
+  "titre": {
+    "en": "Rare mates",
+    "fr": "Les mats rares"
+  },
+  "desc": {
+    "en": "Checkmate with two bishops, with a pawn, with a well-chosen promotion, with a knight in the corner.",
+    "fr": "Mater avec deux fous, avec un pion, avec une promotion bien choisie, avec un cavalier dans le coin."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Two bishops side by side",
+        "fr": "Deux fous côte à côte"
+      },
+      "intro": {
+        "en": "Two bishops placed side by side make a wall: the enemy king can't cross it. Bring this wall closer to leave it less room.",
+        "fr": "Deux fous posés côte à côte font un mur : le roi adverse ne peut pas le traverser. Rapproche ce mur pour lui laisser moins de place."
+      },
+      "exos": [
+        {
+          "fen": "8/8/6k1/8/7B/8/2K5/3B4 w - - 0 1",
+          "sol": [
+            "d1g4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "d1h5",
+            "h4f6",
+            "h4g5"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "Put your bishop next to the other one, to make a wall.",
+            "fr": "Place ton fou à côté de l'autre, pour faire un mur."
+          },
+          "faux": {
+            "h4g5": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            },
+            "d1h5": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            },
+            "h4f6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to g4, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en g4, à côté de l'autre."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir."
+          },
+          "apres": {
+            "en": "Your bishops on g4 and h4 make a wall: the black king can now reach only 9 squares.",
+            "fr": "Tes fous en g4 et h4 font un mur : le roi noir ne peut plus aller que sur 9 cases."
+          }
+        },
+        {
+          "fen": "8/4k3/8/7K/6B1/8/8/2B5 w - - 0 1",
+          "sol": [
+            "c1f4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "g4d7",
+            "g4e6"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "Another wall to build. Which bishop do you move?",
+            "fr": "Encore un mur à construire. Quel fou bouges-tu ?"
+          },
+          "faux": {
+            "g4e6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            },
+            "g4d7": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to f4, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en f4, à côté de l'autre."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir."
+          },
+          "apres": {
+            "en": "Your bishops on f4 and g4 make a wall: the black king can now reach only 10 squares.",
+            "fr": "Tes fous en f4 et g4 font un mur : le roi noir ne peut plus aller que sur 10 cases."
+          }
+        },
+        {
+          "fen": "8/2k5/8/8/K7/B7/8/3B4 w - - 0 1",
+          "sol": [
+            "d1b3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a3d6"
+          ],
+          "mur": true,
+          "consigne": {
+            "en": "The bishops are far from each other. Make the wall that shuts in the black king.",
+            "fr": "Les fous sont loin l'un de l'autre. Fais le mur qui enferme le roi noir."
+          },
+          "faux": {
+            "a3d6": {
+              "en": "The black king would take your bishop.",
+              "fr": "Le roi noir prendrait ton fou."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your bishop to b3, next to the other one.",
+            "fr": "L'idée de la leçon : ton fou en b3, à côté de l'autre."
+          },
+          "mieux": {
+            "en": "Put your two bishops side by side, close to the black king.",
+            "fr": "Mets tes deux fous côte à côte, près du roi noir."
+          },
+          "apres": {
+            "en": "Your bishops on a3 and b3 make a wall: the black king can now reach only 12 squares.",
+            "fr": "Tes fous en a3 et b3 font un mur : le roi noir ne peut plus aller que sur 12 cases."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The two-bishop mate",
+        "fr": "Le mat des deux fous"
+      },
+      "intro": {
+        "en": "To checkmate with two bishops, push the enemy king into a corner. Your king guards the squares around it, one bishop gives check, the other guards the last square.",
+        "fr": "Pour mater avec deux fous, pousse le roi adverse dans un coin. Ton roi garde les cases autour, un fou donne échec, l'autre garde la dernière case."
+      },
+      "exos": [
+        {
+          "fen": "7k/8/6K1/8/5B2/1B6/8/8 w - - 0 1",
+          "sol": [
+            "f4e5"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup."
+          },
+          "apres": {
+            "en": "Checkmate. Your bishop on e5 gives check, your bishop on b3 guards g8, and your king guards g7 and h7.",
+            "fr": "Mat. Ton fou e5 donne échec, ton fou b3 garde g8, et ton roi garde g7 et h7."
+          }
+        },
+        {
+          "fen": "6k1/8/7K/8/6B1/B7/8/8 w - - 0 1",
+          "sol": [
+            "g4e6"
+          ],
+          "reponse": "g8h8",
+          "consigne": {
+            "en": "Checkmate in two moves. Start with a check that pushes the black king into the corner.",
+            "fr": "Fais mat en deux coups. Commence par un échec qui pousse le roi noir dans le coin."
+          },
+          "apres": {
+            "en": "Checkmate. Your bishop on e6 guards g8, and your king guards g7 and h7.",
+            "fr": "Mat. Ton fou e6 garde g8, et ton roi garde g7 et h7."
+          },
+          "ensuite": {
+            "en": "The black king is in the corner. Checkmate.",
+            "fr": "Le roi noir est dans le coin. Fais mat."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The pawn that checkmates",
+        "fr": "Le pion qui fait mat"
+      },
+      "intro": {
+        "en": "A pawn can checkmate too, when the enemy king is blocked by its own pawns and by your king.",
+        "fr": "Un pion aussi peut faire mat, quand le roi adverse est bloqué par ses propres pions et par ton roi."
+      },
+      "exos": [
+        {
+          "fen": "7k/5K1p/6P1/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "g6g7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup."
+          },
+          "apres": {
+            "en": "Checkmate. Your pawn on g7 gives check, your king defends it and guards g8, and the pawn on h7 blocks its own king.",
+            "fr": "Mat. Ton pion g7 donne échec, ton roi le défend et garde g8, et le pion h7 bloque son propre roi."
+          }
+        },
+        {
+          "fen": "k7/p1K5/1P6/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "b6b7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Same idea in the other corner. Checkmate in one move.",
+            "fr": "Même idée dans l'autre coin. Fais mat en un coup."
+          },
+          "apres": {
+            "en": "Checkmate. Your pawn on b7 gives check, your king defends it and guards b8, and the pawn on a7 blocks its own king.",
+            "fr": "Mat. Ton pion b7 donne échec, ton roi le défend et garde b8, et le pion a7 bloque son propre roi."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The right promotion",
+        "fr": "La bonne promotion"
+      },
+      "intro": {
+        "en": "A pawn that reaches the end doesn't always become a queen. Sometimes a queen gives stalemate, while a rook or a knight gives checkmate.",
+        "fr": "Un pion qui arrive au bout ne devient pas toujours une dame. Parfois, une dame fait pat, alors qu'une tour ou un cavalier fait mat."
+      },
+      "exos": [
+        {
+          "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 0 1",
+          "sol": [
+            "f7f8r"
+          ],
+          "reponse": "h7h6",
+          "pat": [
+            "f7f8q"
+          ],
+          "consigne": {
+            "en": "Checkmate in two moves. Your pawn on f7 reaches the end: which piece do you choose?",
+            "fr": "Fais mat en deux coups. Ton pion f7 va au bout : quelle pièce choisis-tu ?"
+          },
+          "faux": {
+            "f7f8q": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. With a queen on f8, it was stalemate: the black king had no move left.",
+            "fr": "Mat. Avec une dame en f8, c'était pat : le roi noir n'avait plus aucun coup."
+          },
+          "ensuite": {
+            "en": "The black king had only one square. Checkmate.",
+            "fr": "Le roi noir n'avait qu'une case. Fais mat."
+          }
+        },
+        {
+          "fen": "8/6Pp/5K1k/7p/8/8/8/8 w - - 0 1",
+          "sol": [
+            "g7g8n"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move. Your pawn on g7 reaches the end: which piece do you choose?",
+            "fr": "Fais mat en un coup. Ton pion g7 va au bout : quelle pièce choisis-tu ?"
+          },
+          "faux": {
+            "g7g8q": {
+              "en": "Your queen doesn't give check: it isn't checkmate.",
+              "fr": "Ta dame ne donne pas échec : ce n'est pas mat."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on g8 gives check, your king guards g5, g6 and g7, and the pawns on h5 and h7 block their king.",
+            "fr": "Mat. Ton cavalier g8 donne échec, ton roi garde g5, g6 et g7, et les pions h5 et h7 bloquent leur roi."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The knight in the corner",
+        "fr": "Le cavalier dans le coin"
+      },
+      "intro": {
+        "en": "A king and a knight can never checkmate a lone king. But if the enemy king is stuck behind its own pawn, the knight is enough.",
+        "fr": "Un roi et un cavalier ne font jamais mat contre un roi seul. Mais si le roi adverse est coincé par son propre pion, le cavalier suffit."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/3N4/8/p1K5/k7 w - - 0 1",
+          "sol": [
+            "d4b3"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate in one move.",
+            "fr": "Fais mat en un coup."
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on b3 gives check, your king guards b1 and b2, and the pawn on a2 blocks its own king.",
+            "fr": "Mat. Ton cavalier b3 donne échec, ton roi garde b1 et b2, et le pion a2 bloque son propre roi."
+          }
+        },
+        {
+          "fen": "8/8/8/8/8/p7/2K1N3/k7 w - - 0 1",
+          "sol": [
+            "e2c1"
+          ],
+          "reponse": "a3a2",
+          "consigne": {
+            "en": "Checkmate in two moves. First shut the black king in the corner: its pawn will have to move.",
+            "fr": "Fais mat en deux coups. Enferme d'abord le roi noir dans le coin : son pion devra avancer."
+          },
+          "apres": {
+            "en": "Checkmate. Your knight on b3 gives check, and the pawn on a2 blocks its own king.",
+            "fr": "Mat. Ton cavalier b3 donne échec, et le pion a2 bloque son propre roi."
+          },
+          "ensuite": {
+            "en": "The black pawn now blocks its king. Checkmate.",
+            "fr": "Le pion noir bloque maintenant son roi. Fais mat."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+    "niveau": 3,
+    "finale": true,
+    "titre": {
+      "en": "The boss: two bishops against a king",
+      "fr": "Le boss : deux fous contre un roi"
+    },
+    "intro": {
+      "en": "The computer has only its king left. Make a wall with your bishops, push the black king into a corner, then checkmate. You have 50 moves. You can take a move back.",
+      "fr": "L'ordinateur n'a plus que son roi. Fais un mur avec tes fous, pousse le roi noir dans un coin, puis fais mat. Tu as 50 coups. Tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. Even rare mates, you know how to do them.",
+      "fr": "Boss battu. Même les mats rares, tu sais les faire."
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Section « Finales avancées » d'Apprendre (chapitres 32 à 35) : plan, maquette, QCM (05/12/2026)
 
+**Réponses d'Alexandre (05/12)** : A partout, sauf la question 4 : boss au niveau 3 (et non 4) pour les quatre chapitres, une nulle compte comme une défaite. Les chapitres sont codés en français et en anglais ; les 8 autres langues attendent son accord sur le français. Ce qui reste : `a-coder.md`.
+
 Branche `claude/apprendre-finales2-6527a7`. Aucun code du site touché. J'attends tes réponses avant de coder.
 Les textes français et toutes les positions sont dans `relecture.md`.
 
@@ -16,7 +18,7 @@ Cinq leçons par chapitre (trois exercices pour la première, sauf au chapitre 3
 4. **Le piège de la septième rangée** : si la tour noire prend le pion, ta tour la prend par un échec.
 5. **Les échecs par derrière** : avec un pion de moins, tu fais nulle en donnant échec de loin.
 
-Boss : niveau 4, roi et tour contre roi et tour, avec deux pions de plus pour toi.
+Boss : niveau 3, roi et tour contre roi et tour, avec deux pions de plus pour toi.
 
 ### Chapitre 33. Le pion passé
 « Ouvrir la route à un pion, gagner la course à la dame, battre une tour avec deux pions, et prendre l'opposition de loin. »
@@ -26,7 +28,7 @@ Boss : niveau 4, roi et tour contre roi et tour, avec deux pions de plus pour to
 4. **Deux pions contre une tour** : deux pions côte à côte sur la septième rangée battent une tour.
 5. **L'opposition de loin** : le face-à-face à trois cases.
 
-Boss : niveau 4, rois et pions seulement, trois pions contre deux sur une aile.
+Boss : niveau 3, rois et pions seulement, trois pions contre deux sur une aile.
 
 ### Chapitre 34. La dame contre un pion
 « Arrêter un pion avec ta dame : garder sa case, donner échec, faire venir ton roi, et voir quand c'est nulle. »
@@ -36,7 +38,7 @@ Boss : niveau 4, rois et pions seulement, trois pions contre deux sur une aile.
 4. **Le pion du fou** : prendre le pion ferait pat, mais avec ton roi tout près, il y a un mat.
 5. **Le pion de la tour** : le mat existe si ton roi est tout près ; sinon, c'est nulle, et tu apprends aussi à la tenir de l'autre côté.
 
-Boss : niveau 4, ta dame contre un pion à un pas de la dame. Le boss fait tout pour la nulle.
+Boss : niveau 3, ta dame contre un pion à un pas de la dame. Le boss fait tout pour la nulle.
 
 ### Chapitre 35. Les mats rares
 « Mater avec deux fous, avec un pion, avec une promotion bien choisie, avec un cavalier dans le coin. »
@@ -46,7 +48,7 @@ Boss : niveau 4, ta dame contre un pion à un pas de la dame. Le boss fait tout 
 4. **La bonne promotion** : une dame ferait pat, une tour ou un cavalier fait mat.
 5. **Le cavalier dans le coin** : un cavalier seul mate un roi coincé par son propre pion.
 
-Boss : niveau 4, deux fous contre un roi seul, 50 coups pour mater.
+Boss : niveau 3, deux fous contre un roi seul, 50 coups pour mater.
 
 ## Pas de doublon
 - **Chapitre 8** (mat avec la dame et la tour, carré du pion, opposition, roi devant son pion) : on ne le refait pas. La leçon 33.5 est l'opposition **de loin** (trois cases), le chapitre 8 l'opposition directe. La leçon 33.2 compare deux pions qui courent ; le chapitre 8 n'a qu'un pion.
@@ -63,7 +65,7 @@ Boss : niveau 4, deux fous contre un roi seul, 50 coups pour mater.
 - **Limite des finales de tours** : le projet n'a pas de table exacte pour tour et pion contre tour. Je n'ai gardé que des positions où Stockfish voit un écart net (au moins 1,5 pion) entre les bons coups et les autres. Ce contrôle a écarté une dizaine de positions classiques (défense de la troisième rangée, pont), où Stockfish n'était pas assez net.
 - Ce contrôle a aussi fait changer des positions et des phrases : en 33.2.2, pousser le pion gagnait aussi (sa dame arrivait avec une enfilade), donc nouvelle position où le pion noir va vraiment plus vite ; en 34.2.1, un clouage gagnait mieux que l'échec (il est devenu l'exercice 34.1.3) ; 33.1.2 était nulle ; une phrase disait « le roi noir ne peut pas bouger » à tort (35.5.2), une autre « mat au coup suivant » alors qu'il en faut parfois deux (34.4 : les Noirs font dame avec échec).
 - Contrôle complet : 936 points, aucun échec (`verifie.js`). Chaque phrase (« ta tour défend ton pion », « c'est pat », « le roi noir n'a que 9 cases »…) est vérifiée par programme.
-- Les boss : avant le premier coup, Stockfish te donne 4,9 pions d'avance (32), 4,3 (33) et un mat en 21 (34) ; deux fous contre un roi seul se gagnent toujours (35). Parties jouées par l'ordinateur du site contre lui-même, trois par cas (`boss-joues.js`) : un joueur de niveau 4 bat le boss 3 fois sur 3 aux chapitres 32 et 33, 2 fois sur 3 au 34, 1 fois sur 3 au 35 (deux nulles par la règle des 50 coups : l'ordinateur ne connaît pas la méthode du mur, toi si). Un joueur de niveau 2 ne gagne qu'une partie sur 12.
+- Les boss (premier essai, au niveau 4, avant ta réponse ; au niveau 3, voir `a-coder.md`) : avant le premier coup, Stockfish te donne 4,9 pions d'avance (32), 4,3 (33) et un mat en 21 (34) ; deux fous contre un roi seul se gagnent toujours (35). Parties jouées par l'ordinateur du site contre lui-même, trois par cas (`boss-joues.js`) : un joueur de niveau 4 bat le boss 3 fois sur 3 aux chapitres 32 et 33, 2 fois sur 3 au 34, 1 fois sur 3 au 35 (deux nulles par la règle des 50 coups : l'ordinateur ne connaît pas la méthode du mur, toi si). Un joueur de niveau 2 ne gagne qu'une partie sur 12.
 
 ## Maquette (360 et 1280 de large, vrai site construit, rien ne déborde)
 Captures dans `design/apprendre/finales2/captures/` et dans `apprendre-finales2-captures` (dossier de notes). Les 43 exercices, posés puis réussis à 360 px, sont dans `apprendre-finales2-captures/ex/` (dossier de notes seulement). Aucun élément visuel nouveau : mêmes écrans que les Finales et Défendre et sauver. Dans la maquette, la section suit le chapitre 24 : les numéros affichés (25 à 28) deviendront 32 à 35.

@@ -3,7 +3,7 @@
 Proposition du 05/12/2026, en français seulement. Rien n'est dans le site.
 Nouvelle section : « Finales avancées ». « Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares. »
 
-Contrôle : 936 points vérifiés, 0 échec (`verifie.js`).
+Contrôle : 928 points vérifiés, 0 échec (`verifie.js`).
 
 ## Chapitre 32. Les finales de tours
 
@@ -71,7 +71,7 @@ Ton pion est à un pas de la dame, et la tour adverse donne échec. Ton roi doit
 **32.3.2** `8/4k1P1/6K1/5R2/8/8/8/6r1 w - - 0 1`
 
 - Consigne : Encore un échec. Où va ton roi, cette fois ?
-- Bon coup : g6h6 (aussi : g6h7)
+- Bon coup : g6h7 (aussi : g6h6)
 - Après : Ton roi défend ton pion g7 : le roi noir ne pourra pas le prendre.
 - Idée : L'idée de la leçon : ton roi reste à côté de ton pion.
 - Coup moins bon : « Ce coup se joue, mais il y a mieux. Garde ton roi à côté de ton pion. »
@@ -86,7 +86,7 @@ Ton pion est sur la septième rangée, ta tour devant lui, la tour adverse derri
 **32.4.1** `R7/P2k4/8/8/8/6K1/8/r7 w - - 0 1`
 
 - Consigne : Le roi noir est en d7, sur la septième rangée. Prépare le piège avec ta tour.
-- Bon coup : a8h8
+- Bon coup : a8h8 (aussi : a8f8)
 - Après : Si la tour noire prend ton pion, ta tour donne échec en h7, et elle prend la tour noire au coup suivant.
 - Idée : L'idée de la leçon : ta tour quitte la colonne a, loin du roi noir, sur la huitième rangée.
 - Coup moins bon : « Ce coup se joue, mais il y a mieux. Garde ta tour sur la huitième rangée, loin du roi noir. »
@@ -131,9 +131,9 @@ Tu défends contre un roi et un pion. Quand le pion avance, il n'abrite plus son
 
 ### Boss : Le boss : deux pions de plus
 
-`1r6/6k1/8/8/5KPP/8/8/3R4 w - - 0 1`, niveau 4
+`1r6/6k1/8/8/5KPP/8/8/3R4 w - - 0 1`, niveau 3
 
-L'ordinateur joue à son meilleur niveau, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup.
+L'ordinateur joue au niveau 3, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup.
 
 Gagné : Boss battu. Les finales de tours ne te font plus peur.
 
@@ -262,13 +262,13 @@ Au chapitre 8, les rois se faisaient face avec une case entre eux. De plus loin,
 
 ### Boss : Le boss : trois pions contre deux
 
-`8/pp3kpp/8/8/8/5K2/PPP3PP/8 w - - 0 1`, niveau 4
+`8/pp3kpp/8/8/4K3/8/PPP3PP/8 w - - 0 1`, niveau 3
 
-L'ordinateur joue à son meilleur niveau. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.
+L'ordinateur joue au niveau 3. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.
 
 Gagné : Boss battu. Ton pion passé est arrivé au bout.
 
-Preuve : Stockfish, profondeur 24 : 4.33 pour toi.
+Preuve : Stockfish, profondeur 24 : 4.71 pour toi.
 
 ## Chapitre 34. La dame contre un pion
 
@@ -281,7 +281,7 @@ Une dame arrête un pion de deux façons : elle garde la case où il fait dame, 
 **34.1.1** `7Q/8/8/8/8/k7/1p6/6K1 w - - 0 1`
 
 - Consigne : Le pion b2 va faire dame en b1. Garde cette case avec ta dame.
-- Bon coup : h8h7 (aussi : h8b8, h8c3, h8a8, h8h3)
+- Bon coup : h8h7 (aussi : h8b8, h8c3, h8a8)
 - Après : De h7, ta dame garde b1 : si le pion y va, tu le prends.
 - Idée : L'idée de la leçon : ta dame en h7, qui garde b1.
 - Coup moins bon : « Ce coup se joue, mais il y a mieux. Cherche une case d'où ta dame garde b1. »
@@ -363,7 +363,7 @@ Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pi
 **34.4.1** `8/8/8/8/3K4/8/2pQ4/k7 w - - 0 1`
 
 - Consigne : Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive.
-- Bon coup : d4c3 (aussi : d2c1, d4d3)
+- Bon coup : d4c3
 - Après : Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.
 - Idée : L'idée de la leçon : ton roi en c3, tout près du coin.
 - Coup moins bon : « Ce coup se joue, mais il y a mieux. Approche ton roi du coin, sans prendre le pion. »
@@ -374,7 +374,7 @@ Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pi
 **34.4.2** `8/8/8/8/4K3/8/4Qp2/7k w - - 0 1`
 
 - Consigne : Même chose avec le pion f2. Ne fais pas pat : trouve le mat.
-- Bon coup : e4f3 (aussi : e2f1, e4e3)
+- Bon coup : e4f3
 - Après : Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.
 - Idée : L'idée de la leçon : ton roi en f3, tout près du coin.
 - Coup moins bon : « Ce coup se joue, mais il y a mieux. Approche ton roi du coin, sans prendre le pion. »
@@ -404,9 +404,9 @@ Avec un pion de la tour, le roi qui défend se cache dans le coin, et le pat le 
 
 ### Boss : Le boss : la dame contre un pion
 
-`8/6K1/8/8/8/8/3pk3/1Q6 w - - 0 1`, niveau 4
+`8/6K1/8/8/8/8/3pk3/1Q6 w - - 0 1`, niveau 3
 
-L'ordinateur joue à son meilleur niveau, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.
+L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.
 
 Gagné : Boss battu. Aucun pion ne passe devant ta dame.
 
@@ -529,7 +529,7 @@ Un roi et un cavalier ne font jamais mat contre un roi seul. Mais si le roi adve
 
 ### Boss : Le boss : deux fous contre un roi
 
-`8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1`, niveau 4
+`8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1`, niveau 3
 
 L'ordinateur n'a plus que son roi. Fais un mur avec tes fous, pousse le roi noir dans un coin, puis fais mat. Tu as 50 coups. Tu peux reprendre un coup.
 

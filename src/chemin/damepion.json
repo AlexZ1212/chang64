@@ -1,0 +1,1278 @@
+{
+  "id": "damepion",
+  "titre": {
+    "en": "Queen against a pawn",
+    "fr": "La dame contre un pion"
+  },
+  "desc": {
+    "en": "Stop a pawn with your queen: guard its square, give check, bring your king over, and see when it's a draw.",
+    "fr": "Arrêter un pion avec ta dame : garder sa case, donner échec, faire venir ton roi, et voir quand c'est nulle."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Guard the queening square",
+        "fr": "Garder la case de la dame"
+      },
+      "intro": {
+        "en": "A queen stops a pawn in two ways: it guards the square where the pawn queens, or it pins it against its king.",
+        "fr": "Une dame arrête un pion de deux façons : elle garde la case où il fait dame, ou elle le cloue contre son roi."
+      },
+      "exos": [
+        {
+          "fen": "7Q/8/8/8/8/k7/1p6/6K1 w - - 0 1",
+          "sol": [
+            "h8h7"
+          ],
+          "aussi": [
+            "h8b8",
+            "h8c3",
+            "h8a8"
+          ],
+          "fautes": [
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1h1",
+            "g1h2",
+            "h8b2",
+            "h8c8",
+            "h8d4",
+            "h8d8",
+            "h8e5",
+            "h8e8",
+            "h8f6",
+            "h8g7",
+            "h8g8",
+            "h8h1",
+            "h8h2",
+            "h8h4",
+            "h8h5",
+            "h8h6"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "The pawn on b2 is about to queen on b1. Guard that square with your queen.",
+            "fr": "Le pion b2 va faire dame en b1. Garde cette case avec ta dame."
+          },
+          "faux": {
+            "g1f1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g1f2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g1g2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g1h1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "g1h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8c8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8f6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8g7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8g8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your queen on h7, guarding b1.",
+            "fr": "L'idée de la leçon : ta dame en h7, qui garde b1."
+          },
+          "mieux": {
+            "en": "Look for a square from which your queen guards b1.",
+            "fr": "Cherche une case d'où ta dame garde b1."
+          },
+          "apres": {
+            "en": "From h7, your queen guards b1: if the pawn goes there, you take it.",
+            "fr": "De h7, ta dame garde b1 : si le pion y va, tu le prends."
+          }
+        },
+        {
+          "fen": "Q7/8/8/8/8/8/4pk2/K7 w - - 0 1",
+          "sol": [
+            "a8a2"
+          ],
+          "aussi": [
+            "a8f8",
+            "a8a7"
+          ],
+          "fautes": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a8a3",
+            "a8a4",
+            "a8a5",
+            "a8a6",
+            "a8b7",
+            "a8b8",
+            "a8c6",
+            "a8c8",
+            "a8d5",
+            "a8d8",
+            "a8e4",
+            "a8e8",
+            "a8f3",
+            "a8g2",
+            "a8g8",
+            "a8h1",
+            "a8h8"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "The pawn on e2 is about to queen. This time, pin it against its king.",
+            "fr": "Le pion e2 va faire dame. Cette fois, cloue-le contre son roi."
+          },
+          "faux": {
+            "a1a2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8a3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8a4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8a5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8a6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8b7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8b8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8c6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8c8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8d5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8f3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8g2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8g8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8h1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8h8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your queen on a2, pinning the pawn.",
+            "fr": "L'idée de la leçon : ta dame en a2, qui cloue le pion."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen pins the pawn against the black king.",
+            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir."
+          },
+          "apres": {
+            "en": "From a2, your queen attacks e2, with the black king right behind: the pawn can no longer move.",
+            "fr": "De a2, ta dame attaque e2, avec le roi noir juste derrière : le pion ne peut plus avancer."
+          }
+        },
+        {
+          "fen": "K6Q/8/8/8/8/8/2kp4/8 w - - 0 1",
+          "sol": [
+            "h8h2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a8a7",
+            "a8b7",
+            "a8b8",
+            "h8a1",
+            "h8b2",
+            "h8b8",
+            "h8c3",
+            "h8d4",
+            "h8d8",
+            "h8e5",
+            "h8e8",
+            "h8f6",
+            "h8f8",
+            "h8g7",
+            "h8g8",
+            "h8h1",
+            "h8h3",
+            "h8h4",
+            "h8h5",
+            "h8h6"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "The pawn on d2 is about to queen, and your queen is far away. Pin it against its king.",
+            "fr": "Le pion d2 va faire dame, et ta dame est loin. Cloue-le contre son roi."
+          },
+          "faux": {
+            "a8a7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8b7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a8b8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8a1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8b8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8f6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8f8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8g7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8g8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h8h6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your queen on h2, pinning the pawn.",
+            "fr": "L'idée de la leçon : ta dame en h2, qui cloue le pion."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen pins the pawn against the black king.",
+            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir."
+          },
+          "apres": {
+            "en": "From h2, your queen attacks d2, with the black king right behind: the pawn can no longer move.",
+            "fr": "De h2, ta dame attaque d2, avec le roi noir juste derrière : le pion ne peut plus avancer."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The check that gains time",
+        "fr": "L'échec qui gagne du temps"
+      },
+      "intro": {
+        "en": "Is your queen far from the pawn? Give check: the enemy king has to move instead of queening, and your queen gets closer.",
+        "fr": "Ta dame est loin du pion ? Donne échec : le roi adverse doit bouger au lieu de faire dame, et ta dame se rapproche."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/4Q3/8/4p3/5k1K w - - 0 1",
+          "sol": [
+            "e4f4"
+          ],
+          "aussi": [
+            "e4c4"
+          ],
+          "fautes": [
+            "e4a4",
+            "e4b1",
+            "e4b4",
+            "e4d4",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4e7",
+            "e4e8",
+            "e4h4",
+            "e4h7"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "The pawn on e2 is about to queen. Give the check that brings your queen closer.",
+            "fr": "Le pion e2 va faire dame. Donne l'échec qui rapproche ta dame."
+          },
+          "faux": {
+            "e4a4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4b4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4h7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: check on f4, on the black king's file.",
+            "fr": "L'idée de la leçon : échec en f4, sur la colonne du roi noir."
+          },
+          "mieux": {
+            "en": "Look for a check that brings your queen closer to the pawn.",
+            "fr": "Cherche un échec qui rapproche ta dame du pion."
+          },
+          "apres": {
+            "en": "Check: the black king must move before queening, and your queen will have time to guard e1.",
+            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder e1."
+          }
+        },
+        {
+          "fen": "8/8/8/8/3Q4/8/3p4/K1k5 w - - 0 1",
+          "sol": [
+            "d4c4"
+          ],
+          "aussi": [
+            "d4f4",
+            "a1a2"
+          ],
+          "fautes": [
+            "d4a4",
+            "d4a7",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4d7",
+            "d4d8",
+            "d4e4",
+            "d4g1",
+            "d4g4",
+            "d4h4"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "Same idea with the pawn on d2. Give the check that brings your queen closer.",
+            "fr": "Même idée avec le pion d2. Donne l'échec qui rapproche ta dame."
+          },
+          "faux": {
+            "d4a4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4a7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4g1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4g4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4h4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: check on c4, on the black king's file.",
+            "fr": "L'idée de la leçon : échec en c4, sur la colonne du roi noir."
+          },
+          "mieux": {
+            "en": "Look for a check that brings your queen closer to the pawn.",
+            "fr": "Cherche un échec qui rapproche ta dame du pion."
+          },
+          "apres": {
+            "en": "Check: the black king must move before queening, and your queen will have time to guard d1.",
+            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder d1."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The king in front of its pawn",
+        "fr": "Le roi devant son pion"
+      },
+      "intro": {
+        "en": "With checks, force the enemy king to stand in front of its pawn. While it's there, the pawn can't move, and your king gets one step closer.",
+        "fr": "Avec des échecs, oblige le roi adverse à se mettre devant son pion. Tant qu'il y est, le pion ne peut pas avancer, et ton roi se rapproche d'un pas."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/8/3Q4/3p4/2k4K w - - 0 1",
+          "sol": [
+            "d3c3"
+          ],
+          "aussi": [
+            "d3c4"
+          ],
+          "fautes": [
+            "d3a6",
+            "d3b1",
+            "d3b3",
+            "d3b5",
+            "d3c2",
+            "d3d2",
+            "d3d4",
+            "d3d5",
+            "d3d6",
+            "d3d7",
+            "d3d8",
+            "d3e2",
+            "d3e4",
+            "d3f1",
+            "d3f3",
+            "d3f5",
+            "d3g3",
+            "d3g6",
+            "d3h3",
+            "d3h7",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "Give the check that forces the black king in front of its pawn.",
+            "fr": "Donne l'échec qui oblige le roi noir à se mettre devant son pion."
+          },
+          "faux": {
+            "d3a6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3b3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3b5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3c2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3d8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3e2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3f1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3f3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3f5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3g3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3g6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3h3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d3h7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1g1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1g2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "h1h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: check on c3, to push the black king to d1.",
+            "fr": "L'idée de la leçon : échec en c3, pour pousser le roi noir en d1."
+          },
+          "mieux": {
+            "en": "Look for the check that pushes the black king in front of its pawn.",
+            "fr": "Cherche l'échec qui pousse le roi noir devant son pion."
+          },
+          "apres": {
+            "en": "The black king has to go to d1, in front of its pawn, or you take the pawn: your king has time to take a step.",
+            "fr": "Le roi noir doit aller en d1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas."
+          }
+        },
+        {
+          "fen": "8/8/8/8/8/4Q3/4p3/K4k2 w - - 0 1",
+          "sol": [
+            "e3f3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "e3a3",
+            "e3a7",
+            "e3b3",
+            "e3b6",
+            "e3c1",
+            "e3c3",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3e2",
+            "e3e4",
+            "e3e5",
+            "e3e6",
+            "e3e7",
+            "e3e8",
+            "e3f2",
+            "e3g1",
+            "e3g3",
+            "e3g5",
+            "e3h6"
+          ],
+          "gagneTout": true,
+          "consigne": {
+            "en": "Same idea on the other side. Give the right check.",
+            "fr": "Même idée de l'autre côté. Donne le bon échec."
+          },
+          "faux": {
+            "a1a2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1b1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "a1b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3a3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3a7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3b3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3b6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3c1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3c5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3d2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e7": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3e8": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3f2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3g1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3g3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3g5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e3h6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: check on f3, to push the black king to e1.",
+            "fr": "L'idée de la leçon : échec en f3, pour pousser le roi noir en e1."
+          },
+          "mieux": {
+            "en": "Look for the check that pushes the black king in front of its pawn.",
+            "fr": "Cherche l'échec qui pousse le roi noir devant son pion."
+          },
+          "apres": {
+            "en": "The black king has to go to e1, in front of its pawn, or you take the pawn: your king has time to take a step.",
+            "fr": "Le roi noir doit aller en e1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The bishop's pawn",
+        "fr": "Le pion du fou"
+      },
+      "intro": {
+        "en": "Against a bishop's pawn, the enemy king hides in the corner: if you take the pawn, it's stalemate. But if your king is very close, there's something better: a checkmate.",
+        "fr": "Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pion, c'est pat. Mais si ton roi est tout près, il y a mieux : un mat."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/3K4/8/2pQ4/k7 w - - 0 1",
+          "sol": [
+            "d4c3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "d2a5",
+            "d2b4",
+            "d2c2",
+            "d2c3",
+            "d2d1",
+            "d2d3",
+            "d2e1",
+            "d2e2",
+            "d2e3",
+            "d2f2",
+            "d2f4",
+            "d2g2",
+            "d2g5",
+            "d2h2",
+            "d2h6",
+            "d4c5",
+            "d4d5",
+            "d4e4",
+            "d4e5"
+          ],
+          "gagneTout": true,
+          "pat": [
+            "d2c2"
+          ],
+          "consigne": {
+            "en": "Taking the pawn on c2 would be stalemate. Bring your king closer: the mate is coming.",
+            "fr": "Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive."
+          },
+          "faux": {
+            "d2c2": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d2a5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2b4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2c3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2d1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2d3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2e1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2e2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2e3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2f2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2f4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2g2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2g5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2h2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d2h6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4c5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4d5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4e4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "d4e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king to c3, very close to the corner.",
+            "fr": "L'idée de la leçon : ton roi en c3, tout près du coin."
+          },
+          "mieux": {
+            "en": "Bring your king closer to the corner, without taking the pawn.",
+            "fr": "Approche ton roi du coin, sans prendre le pion."
+          },
+          "apres": {
+            "en": "Your king is very close: whatever Black plays, you checkmate in two moves at most.",
+            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus."
+          }
+        },
+        {
+          "fen": "8/8/8/8/4K3/8/4Qp2/7k w - - 0 1",
+          "sol": [
+            "e4f3"
+          ],
+          "aussi": [],
+          "fautes": [
+            "e2a2",
+            "e2a6",
+            "e2b2",
+            "e2b5",
+            "e2c2",
+            "e2c4",
+            "e2d1",
+            "e2d2",
+            "e2d3",
+            "e2e1",
+            "e2e3",
+            "e2f2",
+            "e2f3",
+            "e2g4",
+            "e2h5",
+            "e4d4",
+            "e4d5",
+            "e4e5",
+            "e4f5"
+          ],
+          "gagneTout": true,
+          "pat": [
+            "e2f2"
+          ],
+          "consigne": {
+            "en": "Same thing with the pawn on f2. Don't stalemate: find the mate.",
+            "fr": "Même chose avec le pion f2. Ne fais pas pat : trouve le mat."
+          },
+          "faux": {
+            "e2f2": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "e2a2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2a6": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2b2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2b5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2c2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2c4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2d1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2d2": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2d3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2e1": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2e3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2f3": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2g4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e2h5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4d4": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4d5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4e5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            },
+            "e4f5": {
+              "en": "You would no longer win.",
+              "fr": "Tu ne gagnerais plus."
+            }
+          },
+          "idee": {
+            "en": "The idea of the lesson: your king to f3, very close to the corner.",
+            "fr": "L'idée de la leçon : ton roi en f3, tout près du coin."
+          },
+          "mieux": {
+            "en": "Bring your king closer to the corner, without taking the pawn.",
+            "fr": "Approche ton roi du coin, sans prendre le pion."
+          },
+          "apres": {
+            "en": "Your king is very close: whatever Black plays, you checkmate in two moves at most.",
+            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The rook's pawn",
+        "fr": "Le pion de la tour"
+      },
+      "intro": {
+        "en": "With a rook's pawn, the defending king hides in the corner, and stalemate often saves it. When you attack, look for the mate without stalemating. When you defend, stay in the corner.",
+        "fr": "Avec un pion de la tour, le roi qui défend se cache dans le coin, et le pat le sauve souvent. Quand tu attaques, cherche le mat sans faire pat. Quand tu défends, reste dans le coin."
+      },
+      "exos": [
+        {
+          "fen": "8/8/8/8/8/1K1Q4/p7/k7 w - - 0 1",
+          "sol": [
+            "d3d1",
+            "d3f1"
+          ],
+          "mat": true,
+          "pat": [
+            "b3a3",
+            "b3c2",
+            "b3c3",
+            "d3c2",
+            "d3e4",
+            "d3f5",
+            "d3g6",
+            "d3h7"
+          ],
+          "consigne": {
+            "en": "Your king is very close. Checkmate, without stalemating.",
+            "fr": "Ton roi est tout près. Fais mat, sans faire pat."
+          },
+          "faux": {
+            "b3a3": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "b3c3": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "b3c2": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d3e4": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d3f5": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d3g6": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d3h7": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            },
+            "d3c2": {
+              "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+            }
+          },
+          "apres": {
+            "en": "Checkmate: the black king is shut in the corner by its own pawn.",
+            "fr": "Mat : le roi noir est enfermé dans le coin par son propre pion."
+          }
+        },
+        {
+          "fen": "8/PK6/8/8/4q3/8/8/6k1 w - - 0 1",
+          "sol": [
+            "b7b8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "This time, you are the one with the rook's pawn, and the black queen gives check. Where does your king go?",
+            "fr": "Cette fois, c'est toi qui as le pion de la tour, et la dame noire donne échec. Où va ton roi ?"
+          },
+          "faux": {
+            "*": {
+              "en": "Your king would leave the corner: the black queen would win.",
+              "fr": "Ton roi quitterait le coin : la dame noire gagnerait."
+            }
+          },
+          "apres": {
+            "en": "Your king stays next to your pawn, near the corner: the black queen can't win, the game is a draw.",
+            "fr": "Ton roi reste à côté de ton pion, près du coin : la dame noire ne peut pas gagner, la partie est nulle."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "8/6K1/8/8/8/8/3pk3/1Q6 w - - 0 1",
+    "niveau": 3,
+    "finale": true,
+    "titre": {
+      "en": "The boss: queen against a pawn",
+      "fr": "Le boss : la dame contre un pion"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, with a pawn one step from queening. Stop it with checks, bring your king over, then checkmate. Once the pawn is taken, you have 50 moves to checkmate. You can take a move back.",
+      "fr": "L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup."
+    },
+    "gagne": {
+      "en": "Boss beaten. No pawn gets past your queen.",
+      "fr": "Boss battu. Aucun pion ne passe devant ta dame."
+    }
+  }
+}

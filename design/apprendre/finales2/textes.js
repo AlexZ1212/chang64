@@ -58,7 +58,7 @@ const chapitres = [
             idee: "L'idée de la leçon : ton roi reste à côté de ton pion.",
             mieux: "Garde ton roi à côté de ton pion.",
             faux: { "d4c4": "La tour noire prendrait ta tour.", "*": "Ton roi s'éloignerait de son pion : tu ne gagnerais plus." } },
-          { ref: "32.3.2", note: "mieux", fen: "8/4k1P1/6K1/5R2/8/8/8/6r1 w - - 0 1", sol: ["g6h6"], aussi: ["g6h7"],
+          { ref: "32.3.2", note: "mieux", fen: "8/4k1P1/6K1/5R2/8/8/8/6r1 w - - 0 1", sol: ["g6h7"], aussi: ["g6h6"],
             consigne: "Encore un échec. Où va ton roi, cette fois ?",
             apres: "Ton roi défend ton pion g7 : le roi noir ne pourra pas le prendre.",
             idee: "L'idée de la leçon : ton roi reste à côté de ton pion.",
@@ -68,7 +68,7 @@ const chapitres = [
       { titre: "Le piège de la septième rangée",
         intro: "Ton pion est sur la septième rangée, ta tour devant lui, la tour adverse derrière. Si le roi adverse est sur la septième rangée lui aussi, écarte ta tour : si la tour adverse prend ton pion, un échec la gagne.",
         exos: [
-          { ref: "32.4.1", note: "mieux", fen: "R7/P2k4/8/8/8/6K1/8/r7 w - - 0 1", sol: ["a8h8"], aussi: [],
+          { ref: "32.4.1", note: "mieux", fen: "R7/P2k4/8/8/8/6K1/8/r7 w - - 0 1", sol: ["a8h8"], aussi: ["a8f8"],
             suite: ["a1a7", "h8h7", "d7c6", "h7a7"],
             consigne: "Le roi noir est en d7, sur la septième rangée. Prépare le piège avec ta tour.",
             apres: "Si la tour noire prend ton pion, ta tour donne échec en h7, et elle prend la tour noire au coup suivant.",
@@ -100,8 +100,8 @@ const chapitres = [
             faux: { "*": "Tu perdrais." } }
         ] }
     ],
-    boss: { fen: "1r6/6k1/8/8/5KPP/8/8/3R4 w - - 0 1", niveau: 4, finale: true, titre: "Le boss : deux pions de plus",
-      intro: "L'ordinateur joue à son meilleur niveau, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup.",
+    boss: { fen: "1r6/6k1/8/8/5KPP/8/8/3R4 w - - 0 1", niveau: 3, finale: true, titre: "Le boss : deux pions de plus",
+      intro: "L'ordinateur joue au niveau 3, avec un roi et une tour. Tu as deux pions de plus. Garde ta tour active, avance avec ton roi, et fais une dame. Tu peux reprendre un coup.",
       gagne: "Boss battu. Les finales de tours ne te font plus peur." }
   },
   {
@@ -177,8 +177,8 @@ const chapitres = [
             faux: { "*": "La partie serait nulle." } }
         ] }
     ],
-    boss: { fen: "8/pp3kpp/8/8/8/5K2/PPP3PP/8 w - - 0 1", niveau: 4, finale: true, titre: "Le boss : trois pions contre deux",
-      intro: "L'ordinateur joue à son meilleur niveau. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.",
+    boss: { fen: "8/pp3kpp/8/8/4K3/8/PPP3PP/8 w - - 0 1", niveau: 3, finale: true, titre: "Le boss : trois pions contre deux",
+      intro: "L'ordinateur joue au niveau 3. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.",
       gagne: "Boss battu. Ton pion passé est arrivé au bout." }
   },
   {
@@ -188,7 +188,7 @@ const chapitres = [
       { titre: "Garder la case de la dame",
         intro: "Une dame arrête un pion de deux façons : elle garde la case où il fait dame, ou elle le cloue contre son roi.",
         exos: [
-          { ref: "34.1.1", note: "mieux", fen: "7Q/8/8/8/8/k7/1p6/6K1 w - - 0 1", sol: ["h8h7"], aussi: ["h8b8", "h8c3", "h8a8", "h8h3"],
+          { ref: "34.1.1", note: "mieux", fen: "7Q/8/8/8/8/k7/1p6/6K1 w - - 0 1", sol: ["h8h7"], aussi: ["h8b8", "h8c3", "h8a8"],
             consigne: "Le pion b2 va faire dame en b1. Garde cette case avec ta dame.",
             apres: "De h7, ta dame garde b1 : si le pion y va, tu le prends.",
             idee: "L'idée de la leçon : ta dame en h7, qui garde b1.",
@@ -242,13 +242,13 @@ const chapitres = [
       { titre: "Le pion du fou",
         intro: "Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pion, c'est pat. Mais si ton roi est tout près, il y a mieux : un mat.",
         exos: [
-          { ref: "34.4.1", note: "mieux", fen: "8/8/8/8/3K4/8/2pQ4/k7 w - - 0 1", sol: ["d4c3"], aussi: ["d2c1", "d4d3"],
+          { ref: "34.4.1", note: "mieux", fen: "8/8/8/8/3K4/8/2pQ4/k7 w - - 0 1", sol: ["d4c3"], aussi: [],
             consigne: "Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive.",
             apres: "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.",
             idee: "L'idée de la leçon : ton roi en c3, tout près du coin.",
             mieux: "Approche ton roi du coin, sans prendre le pion.",
             faux: { "d2c2": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.", "*": PLUS } },
-          { ref: "34.4.2", note: "mieux", fen: "8/8/8/8/4K3/8/4Qp2/7k w - - 0 1", sol: ["e4f3"], aussi: ["e2f1", "e4e3"],
+          { ref: "34.4.2", note: "mieux", fen: "8/8/8/8/4K3/8/4Qp2/7k w - - 0 1", sol: ["e4f3"], aussi: [],
             consigne: "Même chose avec le pion f2. Ne fais pas pat : trouve le mat.",
             apres: "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.",
             idee: "L'idée de la leçon : ton roi en f3, tout près du coin.",
@@ -268,8 +268,8 @@ const chapitres = [
             faux: { "*": "Ton roi quitterait le coin : la dame noire gagnerait." } }
         ] }
     ],
-    boss: { fen: "8/6K1/8/8/8/8/3pk3/1Q6 w - - 0 1", niveau: 4, finale: true, titre: "Le boss : la dame contre un pion",
-      intro: "L'ordinateur joue à son meilleur niveau, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.",
+    boss: { fen: "8/6K1/8/8/8/8/3pk3/1Q6 w - - 0 1", niveau: 3, finale: true, titre: "Le boss : la dame contre un pion",
+      intro: "L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.",
       gagne: "Boss battu. Aucun pion ne passe devant ta dame." }
   },
   {
@@ -344,7 +344,7 @@ const chapitres = [
             apres: "Mat. Ton cavalier b3 donne échec, et le pion a2 bloque son propre roi." }
         ] }
     ],
-    boss: { fen: "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1", niveau: 4, finale: true, titre: "Le boss : deux fous contre un roi",
+    boss: { fen: "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1", niveau: 3, finale: true, titre: "Le boss : deux fous contre un roi",
       intro: "L'ordinateur n'a plus que son roi. Fais un mur avec tes fous, pousse le roi noir dans un coin, puis fais mat. Tu as 50 coups. Tu peux reprendre un coup.",
       gagne: "Boss battu. Même les mats rares, tu sais les faire." }
   }

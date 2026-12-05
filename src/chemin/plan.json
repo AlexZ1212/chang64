@@ -215,11 +215,27 @@
       "de": "tours",
       "titre": {
         "en": "Advanced endgames",
-        "fr": "Finales avancées"
+        "fr": "Finales avancées",
+        "es": "Finales avanzados",
+        "pt": "Finais avançados",
+        "de": "Fortgeschrittene Endspiele",
+        "ru": "Сложные эндшпили",
+        "it": "Finali avanzati",
+        "tr": "İleri oyun sonları",
+        "pl": "Końcówki dla zaawansowanych",
+        "id": "Akhir permainan lanjutan"
       },
       "desc": {
         "en": "The endgames you meet most often, and the ones you rarely see: rooks, passed pawns, queen against pawn, rare mates.",
-        "fr": "Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares."
+        "fr": "Les finales qu'on rencontre le plus, et celles qu'on voit rarement : tours, pions passés, dame contre pion, mats rares.",
+        "es": "Los finales que más te encontrarás, y los que se ven pocas veces: torres, peones pasados, dama contra peón, mates raros.",
+        "pt": "Os finais que você mais encontra, e os que quase nunca aparecem: torres, peões passados, dama contra peão, mates raros.",
+        "de": "Die Endspiele, die du am häufigsten triffst, und die, die du selten siehst: Türme, Freibauern, Dame gegen Bauer, seltene Matts.",
+        "ru": "Эндшпили, которые встречаются чаще всего, и те, что попадаются редко: ладьи, проходные пешки, ферзь против пешки, редкие маты.",
+        "it": "I finali che incontri più spesso, e quelli che si vedono di rado: torri, pedoni passati, donna contro pedone, matti rari.",
+        "tr": "En sık karşılaşılan oyun sonları ve nadiren görülenler: kaleler, geçer piyonlar, piyona karşı vezir, nadir matlar.",
+        "pl": "Końcówki, które spotyka się najczęściej, i te, które widuje się rzadko: wieże, wolne piony, hetman przeciw pionowi, rzadkie maty.",
+        "id": "Akhir permainan yang paling sering kamu temui, dan yang jarang terlihat: benteng, pion bebas, menteri lawan pion, skakmat langka."
       }
     }
   ]

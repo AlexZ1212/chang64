@@ -1,0 +1,193 @@
+Finales avanzados
+Los finales que más te encontrarás, y los que se ven pocas veces: torres, peones pasados, dama contra peón, mates raros.
+Los finales de torres
+El final más frecuente: tu torre detrás de tu peón, el rey rival cortado, y la defensa por detrás.
+Tu torre detrás de tu peón
+Un peón pasado avanza mejor con una torre detrás: cuanto más sube, más espacio tiene tu torre para defenderlo.
+Tu peón c6 es pasado, y la torre negra lo espera en c8. Pon tu torre detrás de él.
+Desde c2, tu torre defiende tu peón en toda la columna: en c6, y luego en c7 si avanza.
+Ya no ganarías.
+La misma idea en el otro lado: tu peón f6 es pasado. Pon tu torre detrás de él.
+Desde f2, tu torre defiende tu peón en toda la columna: en f6, y luego en f7 si avanza.
+Cortar al rey
+El rey rival quiere ponerse delante de tu peón. Pon tu torre en una columna entre él y tu peón: ya no puede pasar.
+El rey negro quiere volver delante de tu peón c5. Córtale el paso con tu torre.
+Tu torre controla la columna d: el rey negro ya no puede pasar al lado de tu peón.
+La idea de la lección: tu torre en d1, entre el rey negro y tu peón.
+Busca una columna entre el rey negro y tu peón.
+El rey negro quiere volver delante de tu peón d5. Córtale el paso.
+Tu torre controla la columna e: el rey negro ya no puede pasar al lado de tu peón.
+La idea de la lección: tu torre en e1, entre el rey negro y tu peón.
+El rey se queda cerca de su peón
+Tu peón está a un paso de coronar, y la torre rival da jaque. Tu rey debe huir, pero quedándose al lado de su peón: si no, el rey rival viene a capturarlo.
+La torre negra da jaque. ¿Adónde va tu rey?
+Tu rey defiende tu peón c7: el rey negro no podrá capturarlo.
+La idea de la lección: tu rey se queda al lado de tu peón.
+Mantén tu rey al lado de tu peón.
+La torre negra capturaría tu torre.
+Tu rey se alejaría de su peón: ya no ganarías.
+Otro jaque. ¿Adónde va tu rey esta vez?
+Tu rey defiende tu peón g7: el rey negro no podrá capturarlo.
+La trampa de la séptima fila
+Tu peón está en la séptima fila, tu torre delante de él, la torre rival detrás. Si el rey rival también está en la séptima fila, aparta tu torre: si la torre rival captura tu peón, un jaque la gana.
+El rey negro está en d7, en la séptima fila. Prepara la trampa con tu torre.
+Si la torre negra captura tu peón, tu torre da jaque en h7, y captura la torre negra en la jugada siguiente.
+La idea de la lección: tu torre deja la columna a, lejos del rey negro, en la octava fila.
+Mantén tu torre en la octava fila, lejos del rey negro.
+La misma trampa, en el otro lado: el rey negro está en e7.
+Si la torre negra captura tu peón, tu torre da jaque en a7, y captura la torre negra en la jugada siguiente.
+La idea de la lección: tu torre deja la columna h, lejos del rey negro, en la octava fila.
+Los jaques por detrás
+Defiendes contra un rey y un peón. Cuando el peón avanza, ya no protege a su rey: manda tu torre lejos por detrás, para dar jaque.
+El peón negro acaba de avanzar a e3. Manda tu torre lejos detrás del rey negro.
+Desde b8, tu torre puede dar jaque en f8, por detrás: el peón e3 no protege al rey negro.
+La idea de la lección: tu torre lejos detrás del rey negro, en la columna b.
+Sube tu torre más lejos en la columna b.
+Perderías.
+El peón negro acaba de avanzar a d3. Te toca: la misma defensa.
+Desde f8, tu torre puede dar jaque en c8, por detrás: el peón d3 no protege al rey negro.
+La idea de la lección: tu torre lejos detrás del rey negro, en la columna f.
+Sube tu torre más lejos en la columna f.
+El jefe: dos peones de más
+El ordenador juega en el nivel 3, con un rey y una torre. Tienes dos peones de más. Mantén tu torre activa, avanza con tu rey y corona una dama. Puedes deshacer una jugada.
+Jefe derrotado. Los finales de torres ya no te dan miedo.
+El peón pasado
+Abrir paso a un peón, ganar la carrera a coronar, vencer a una torre con dos peones y tomar la oposición a distancia.
+La ruptura
+Tres peones contra tres peones, y el rey rival lejos: empuja el del medio. Capturen lo que capturen las negras, uno de tus peones pasa.
+Tus peones f5, g5 y h5 están frente a los peones negros, y el rey negro está lejos. Abre paso.
+Si h7 captura en g6, empuja f6: tras la captura, tu peón h coronará. El rey negro está demasiado lejos para detenerlo.
+La misma idea en el otro flanco. El rey negro está lejos: abre paso.
+Si a7 captura en b6, empuja c6: tras la captura, tu peón a coronará. El rey negro está demasiado lejos para detenerlo.
+Esta vez en el centro. ¿Qué peón empujas?
+Si c7 captura en d6, empuja e6: tras la captura, tu peón c coronará. El rey negro está demasiado lejos para detenerlo.
+Empujar o correr
+Tu peón y el del rival corren a coronar. Cuenta las jugadas antes de jugar: ¿hay que empujar tu peón, o correr con tu rey?
+El rey negro está lejos de tu peón h4, y tu rey está cerca del peón c4. ¿Qué haces?
+El rey negro no alcanzará tu peón h. Y si el peón c4 avanza, tu rey lo detiene.
+Esta vez, el peón negro g4 va más rápido que tu peón a4. Primero corre a detenerlo con tu rey.
+Tu rey detendrá el peón g4. El rey negro, en cambio, está demasiado lejos para detener tu peón a4.
+La idea de la lección: tu rey sale enseguida hacia el peón g4.
+Primero detén el peón negro con tu rey.
+Coronar con jaque
+En una carrera, los dos van a coronar. Si tu dama llega con jaque, el rival pierde una jugada: a menudo ya no le da tiempo a coronar la suya.
+Los dos peones van a coronar. Corona el tuyo primero, con jaque.
+Jaque: el rey negro debe moverse, y tu dama tiene tiempo de detener el peón b2.
+La idea de la lección: una dama en g8, con jaque.
+Busca la dama que da jaque.
+Tu peón b7 y el peón negro g2 van a coronar. Corona el tuyo con jaque.
+Jaque en diagonal: el rey negro debe moverse, y tu dama tiene tiempo de detener el peón g2.
+Dos peones contra una torre
+Dos peones uno al lado del otro, muy cerca de coronar, pueden vencer a una torre. Empuja el que el otro defiende, y que amenaza coronar.
+Tus peones f6 y g6 están a dos pasos de coronar. ¿Cuál empujas?
+Tu peón f7 está defendido por g6, y amenaza coronar en f8: la torre negra no puede detenerlo todo.
+La torre negra daría mate en h2.
+La misma idea en el otro lado. ¿Cuál empujas?
+Tu peón c7 está defendido por b6, y amenaza coronar en c8: la torre negra no puede detenerlo todo.
+La torre negra daría mate en a2.
+La oposición a distancia
+En el capítulo 8, los reyes estaban frente a frente con una casilla entre ellos. Desde más lejos, con tres casillas entre ellos, es igual: el que tiene que mover cede el paso.
+Tu peón c3 está muy atrás. Pon tu rey frente al rey negro, a distancia.
+Tu rey en e4 está frente al rey negro en e8, con tres casillas entre ellos: el rey negro tendrá que apartarse, y tu rey pasará.
+La partida sería tablas.
+La misma idea con tu peón f3. ¿Adónde va tu rey?
+Tu rey en d4 está frente al rey negro en d8, con tres casillas entre ellos: el rey negro tendrá que apartarse, y tu rey pasará.
+El jefe: tres peones contra dos
+El ordenador juega en el nivel 3. Por tu lado, tres peones contra dos: consigue un peón pasado, empújalo en el momento justo, corona una dama y luego da mate. Puedes deshacer una jugada.
+Jefe derrotado. Tu peón pasado llegó hasta el final.
+La dama contra un peón
+Detener un peón con tu dama: controlar su casilla, dar jaque, acercar tu rey, y ver cuándo son tablas.
+Controlar la casilla de coronación
+Una dama detiene un peón de dos maneras: controla la casilla donde corona, o lo clava contra su rey.
+El peón b2 va a coronar en b1. Controla esa casilla con tu dama.
+Desde h7, tu dama controla b1: si el peón va allí, lo capturas.
+La idea de la lección: tu dama en h7, que controla b1.
+Busca una casilla desde donde tu dama controle b1.
+El peón e2 va a coronar. Esta vez, clávalo contra su rey.
+Desde a2, tu dama ataca e2, con el rey negro justo detrás: el peón ya no puede avanzar.
+La idea de la lección: tu dama en a2, que clava el peón.
+Busca la casilla desde donde tu dama clava el peón contra el rey negro.
+El peón d2 va a coronar, y tu dama está lejos. Clávalo contra su rey.
+Desde h2, tu dama ataca d2, con el rey negro justo detrás: el peón ya no puede avanzar.
+La idea de la lección: tu dama en h2, que clava el peón.
+El jaque que gana tiempo
+¿Tu dama está lejos del peón? Da jaque: el rey rival tiene que moverse en vez de coronar, y tu dama se acerca.
+El peón e2 va a coronar. Da el jaque que acerca tu dama.
+Jaque: el rey negro debe moverse antes de coronar, y tu dama tendrá tiempo de controlar e1.
+La idea de la lección: jaque en f4, en la columna del rey negro.
+Busca un jaque que acerque tu dama al peón.
+La misma idea con el peón d2. Da el jaque que acerca tu dama.
+Jaque: el rey negro debe moverse antes de coronar, y tu dama tendrá tiempo de controlar d1.
+La idea de la lección: jaque en c4, en la columna del rey negro.
+El rey delante de su peón
+Con jaques, obliga al rey rival a ponerse delante de su peón. Mientras está ahí, el peón no puede avanzar, y tu rey se acerca un paso.
+Da el jaque que obliga al rey negro a ponerse delante de su peón.
+El rey negro tiene que ir a d1, delante de su peón, o capturas el peón: tu rey tiene tiempo de dar un paso.
+La idea de la lección: jaque en c3, para empujar al rey negro a d1.
+Busca el jaque que empuja al rey negro delante de su peón.
+La misma idea en el otro lado. Da el jaque correcto.
+El rey negro tiene que ir a e1, delante de su peón, o capturas el peón: tu rey tiene tiempo de dar un paso.
+La idea de la lección: jaque en f3, para empujar al rey negro a e1.
+El peón del alfil
+Contra un peón del alfil, el rey rival se esconde en la esquina: si capturas el peón, es ahogado. Pero si tu rey está muy cerca, hay algo mejor: un mate.
+Capturar el peón c2 sería ahogado. Acerca tu rey: el mate llega.
+Tu rey está muy cerca: jueguen lo que jueguen las negras, das mate en dos jugadas como mucho.
+La idea de la lección: tu rey en c3, muy cerca de la esquina.
+Acerca tu rey a la esquina, sin capturar el peón.
+Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.
+Lo mismo con el peón f2. No hagas ahogado: encuentra el mate.
+La idea de la lección: tu rey en f3, muy cerca de la esquina.
+El peón de la torre
+Con un peón de la torre, el rey que defiende se esconde en la esquina, y el ahogado a menudo lo salva. Cuando atacas, busca el mate sin hacer ahogado. Cuando defiendes, quédate en la esquina.
+Tu rey está muy cerca. Da mate, sin hacer ahogado.
+Mate: el rey negro está encerrado en la esquina por su propio peón.
+Esta vez, eres tú quien tiene el peón de la torre, y la dama negra da jaque. ¿Adónde va tu rey?
+Tu rey se queda al lado de tu peón, cerca de la esquina: la dama negra no puede ganar, la partida es tablas.
+Tu rey dejaría la esquina: la dama negra ganaría.
+El jefe: la dama contra un peón
+El ordenador juega en el nivel 3, con un peón a un paso de coronar. Detenlo con jaques, acerca tu rey y luego da mate. Una vez capturado el peón, tienes 50 jugadas para dar mate. Puedes deshacer una jugada.
+Jefe derrotado. Ningún peón pasa delante de tu dama.
+Los mates raros
+Dar mate con dos alfiles, con un peón, con una coronación bien elegida, con un caballo en la esquina.
+Dos alfiles uno al lado del otro
+Dos alfiles colocados uno al lado del otro forman un muro: el rey rival no puede cruzarlo. Acerca ese muro para dejarle menos espacio.
+Pon tu alfil al lado del otro, para formar un muro.
+Tus alfiles en g4 y h4 forman un muro: el rey negro ya solo puede ir a 9 casillas.
+La idea de la lección: tu alfil en g4, al lado del otro.
+Pon tus dos alfiles uno al lado del otro, cerca del rey negro.
+El rey negro capturaría tu alfil.
+Otro muro que construir. ¿Qué alfil mueves?
+Tus alfiles en f4 y g4 forman un muro: el rey negro ya solo puede ir a 10 casillas.
+La idea de la lección: tu alfil en f4, al lado del otro.
+Los alfiles están lejos el uno del otro. Forma el muro que encierra al rey negro.
+Tus alfiles en a3 y b3 forman un muro: el rey negro ya solo puede ir a 12 casillas.
+La idea de la lección: tu alfil en b3, al lado del otro.
+El mate de los dos alfiles
+Para dar mate con dos alfiles, empuja al rey rival a una esquina. Tu rey controla las casillas de alrededor, un alfil da jaque, el otro controla la última casilla.
+Da mate en una jugada.
+Mate. Tu alfil e5 da jaque, tu alfil b3 controla g8, y tu rey controla g7 y h7.
+Da mate en dos jugadas. Empieza con un jaque que empuje al rey negro a la esquina.
+Mate. Tu alfil e6 controla g8, y tu rey controla g7 y h7.
+El rey negro está en la esquina. Da mate.
+El peón que da mate
+Un peón también puede dar mate, cuando el rey rival está bloqueado por sus propios peones y por tu rey.
+Mate. Tu peón g7 da jaque, tu rey lo defiende y controla g8, y el peón h7 bloquea a su propio rey.
+La misma idea en la otra esquina. Da mate en una jugada.
+Mate. Tu peón b7 da jaque, tu rey lo defiende y controla b8, y el peón a7 bloquea a su propio rey.
+La coronación correcta
+Un peón que llega al final no siempre se convierte en dama. A veces, una dama hace ahogado, mientras que una torre o un caballo da mate.
+Da mate en dos jugadas. Tu peón f7 llega al final: ¿qué pieza eliges?
+Mate. Con una dama en f8, era ahogado: el rey negro no tenía ninguna jugada.
+El rey negro solo tenía una casilla. Da mate.
+Da mate en una jugada. Tu peón g7 llega al final: ¿qué pieza eliges?
+Mate. Tu caballo g8 da jaque, tu rey controla g5, g6 y g7, y los peones h5 y h7 bloquean a su rey.
+Tu dama no da jaque: no es mate.
+El caballo en la esquina
+Un rey y un caballo nunca dan mate a un rey solo. Pero si el rey rival está atrapado por su propio peón, el caballo basta.
+Mate. Tu caballo b3 da jaque, tu rey controla b1 y b2, y el peón a2 bloquea a su propio rey.
+Da mate en dos jugadas. Primero encierra al rey negro en la esquina: su peón tendrá que avanzar.
+Mate. Tu caballo b3 da jaque, y el peón a2 bloquea a su propio rey.
+El peón negro ahora bloquea a su rey. Da mate.
+El jefe: dos alfiles contra un rey
+Al ordenador solo le queda su rey. Forma un muro con tus alfiles, empuja al rey negro a una esquina y luego da mate. Tienes 50 jugadas. Puedes deshacer una jugada.
+Jefe derrotado. Incluso los mates raros, sabes darlos.

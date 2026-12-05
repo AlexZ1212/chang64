@@ -2,21 +2,53 @@
   "id": "pionpasse",
   "titre": {
     "en": "The passed pawn",
-    "fr": "Le pion passé"
+    "fr": "Le pion passé",
+    "es": "El peón pasado",
+    "pt": "O peão passado",
+    "de": "Der Freibauer",
+    "ru": "Проходная пешка",
+    "it": "Il pedone passato",
+    "tr": "Geçer piyon",
+    "pl": "Wolny pion",
+    "id": "Pion bebas"
   },
   "desc": {
     "en": "Open the way for a pawn, win the race to queen, beat a rook with two pawns, and take the distant opposition.",
-    "fr": "Ouvrir la route à un pion, gagner la course à la dame, battre une tour avec deux pions, et prendre l'opposition de loin."
+    "fr": "Ouvrir la route à un pion, gagner la course à la dame, battre une tour avec deux pions, et prendre l'opposition de loin.",
+    "es": "Abrir paso a un peón, ganar la carrera a coronar, vencer a una torre con dos peones y tomar la oposición a distancia.",
+    "pt": "Abrir caminho para um peão, ganhar a corrida até a dama, vencer uma torre com dois peões, e tomar a oposição a distância.",
+    "de": "Einem Bauern den Weg öffnen, das Rennen zur Dame gewinnen, einen Turm mit zwei Bauern schlagen und die Fernopposition nehmen.",
+    "ru": "Открыть дорогу пешке, выиграть гонку к ферзю, победить ладью двумя пешками и взять дальнюю оппозицию.",
+    "it": "Aprire la strada a un pedone, vincere la corsa alla promozione, battere una torre con due pedoni e prendere l'opposizione a distanza.",
+    "tr": "Bir piyona yol açmak, vezir yarışını kazanmak, iki piyonla bir kaleyi yenmek ve uzaktan opozisyonu almak.",
+    "pl": "Otworzyć drogę pionowi, wygrać wyścig do hetmana, pokonać wieżę dwoma pionami i wziąć daleką opozycję.",
+    "id": "Membuka jalan bagi pion, memenangkan balapan menjadi menteri, mengalahkan benteng dengan dua pion, dan mengambil oposisi jarak jauh."
   },
   "etapes": [
     {
       "titre": {
         "en": "The breakthrough",
-        "fr": "La percée"
+        "fr": "La percée",
+        "es": "La ruptura",
+        "pt": "A ruptura",
+        "de": "Der Durchbruch",
+        "ru": "Прорыв",
+        "it": "La rottura",
+        "tr": "Yarma",
+        "pl": "Przełamanie",
+        "id": "Terobosan"
       },
       "intro": {
         "en": "Three pawns facing three pawns, and the enemy king far away: push the middle one. Whatever Black takes, one of your pawns gets through.",
-        "fr": "Trois pions face à trois pions, et le roi adverse loin : pousse celui du milieu. Quoi que prennent les Noirs, un de tes pions passe."
+        "fr": "Trois pions face à trois pions, et le roi adverse loin : pousse celui du milieu. Quoi que prennent les Noirs, un de tes pions passe.",
+        "es": "Tres peones contra tres peones, y el rey rival lejos: empuja el del medio. Capturen lo que capturen las negras, uno de tus peones pasa.",
+        "pt": "Três peões contra três peões, e o rei adversário longe: avance o do meio. Seja qual for a captura das pretas, um dos seus peões passa.",
+        "de": "Drei Bauern gegen drei Bauern, und der gegnerische König weit weg: Zieh den mittleren. Was Schwarz auch schlägt, einer deiner Bauern kommt durch.",
+        "ru": "Три пешки против трёх, а чужой король далеко: двинь среднюю. Что бы ни взяли чёрные, одна из твоих пешек пройдёт.",
+        "it": "Tre pedoni contro tre pedoni, e il re avversario lontano: spingi quello centrale. Qualunque cosa prenda il Nero, uno dei tuoi pedoni passa.",
+        "tr": "Üç piyona karşı üç piyon ve rakip şah uzakta: ortadakini sür. Siyah hangisini alırsa alsın, piyonlarından biri geçer.",
+        "pl": "Trzy piony naprzeciw trzech pionów, a przeciwny król daleko: pchnij środkowego. Cokolwiek zbiją czarne, jeden z twoich pionów przejdzie.",
+        "id": "Tiga pion berhadapan dengan tiga pion, dan raja lawan jauh: majukan pion yang di tengah. Apa pun yang dimakan Hitam, salah satu pionmu lolos."
       },
       "exos": [
         {
@@ -27,17 +59,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your pawns on f5, g5 and h5 face the black pawns, and the black king is far away. Open the way.",
-            "fr": "Tes pions f5, g5 et h5 font face aux pions noirs, et le roi noir est loin. Ouvre la route."
+            "fr": "Tes pions f5, g5 et h5 font face aux pions noirs, et le roi noir est loin. Ouvre la route.",
+            "es": "Tus peones f5, g5 y h5 están frente a los peones negros, y el rey negro está lejos. Abre paso.",
+            "pt": "Seus peões f5, g5 e h5 estão diante dos peões pretos, e o rei preto está longe. Abra o caminho.",
+            "de": "Deine Bauern f5, g5 und h5 stehen den schwarzen Bauern gegenüber, und der schwarze König ist weit weg. Öffne den Weg.",
+            "ru": "Твои пешки f5, g5 и h5 стоят против чёрных пешек, а чёрный король далеко. Открой дорогу.",
+            "it": "I tuoi pedoni f5, g5 e h5 stanno di fronte ai pedoni neri, e il re nero è lontano. Apri la strada.",
+            "tr": "f5, g5 ve h5 piyonların siyah piyonların karşısında ve siyah şah uzakta. Yolu aç.",
+            "pl": "Twoje piony f5, g5 i h5 stoją naprzeciw czarnych pionów, a czarny król jest daleko. Otwórz drogę.",
+            "id": "Pionmu di f5, g5, dan h5 berhadapan dengan pion hitam, dan raja hitam jauh. Buka jalannya."
           },
           "faux": {
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "If h7 takes on g6, push f6: after the capture, your h-pawn will queen. The black king is too far away to stop it.",
-            "fr": "Si h7 prend en g6, pousse f6 : après la prise, ton pion h ira à dame. Le roi noir est trop loin pour l'arrêter."
+            "fr": "Si h7 prend en g6, pousse f6 : après la prise, ton pion h ira à dame. Le roi noir est trop loin pour l'arrêter.",
+            "es": "Si h7 captura en g6, empuja f6: tras la captura, tu peón h coronará. El rey negro está demasiado lejos para detenerlo.",
+            "pt": "Se h7 capturar em g6, avance f6: depois da captura, seu peão h vira dama. O rei preto está longe demais para pará-lo.",
+            "de": "Schlägt h7 auf g6, zieh f6: Nach dem Schlagen wird dein h-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.",
+            "ru": "Если h7 возьмёт на g6, двинь f6: после взятия твоя пешка h станет ферзём. Чёрный король слишком далеко, чтобы её остановить.",
+            "it": "Se h7 prende in g6, spingi f6: dopo la presa, il tuo pedone h andrà a donna. Il re nero è troppo lontano per fermarlo.",
+            "tr": "h7 g6'da alırsa f6'yı sür: alıştan sonra h piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.",
+            "pl": "Jeśli h7 zbije na g6, pchnij f6: po biciu twój pion h zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.",
+            "id": "Jika h7 memakan di g6, majukan f6: setelah dimakan, pion h milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya."
           },
           "suite": [
             "h7g6",
@@ -55,17 +111,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Same idea on the other wing. The black king is far away: open the way.",
-            "fr": "Même idée sur l'autre aile. Le roi noir est loin : ouvre la route."
+            "fr": "Même idée sur l'autre aile. Le roi noir est loin : ouvre la route.",
+            "es": "La misma idea en el otro flanco. El rey negro está lejos: abre paso.",
+            "pt": "A mesma ideia na outra ala. O rei preto está longe: abra o caminho.",
+            "de": "Dieselbe Idee auf dem anderen Flügel. Der schwarze König ist weit weg: Öffne den Weg.",
+            "ru": "Та же идея на другом фланге. Чёрный король далеко: открой дорогу.",
+            "it": "Stessa idea sull'altra ala. Il re nero è lontano: apri la strada.",
+            "tr": "Öbür kanatta aynı fikir. Siyah şah uzakta: yolu aç.",
+            "pl": "Ten sam pomysł na drugim skrzydle. Czarny król jest daleko: otwórz drogę.",
+            "id": "Ide yang sama di sayap lain. Raja hitam jauh: buka jalannya."
           },
           "faux": {
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "If a7 takes on b6, push c6: after the capture, your a-pawn will queen. The black king is too far away to stop it.",
-            "fr": "Si a7 prend en b6, pousse c6 : après la prise, ton pion a ira à dame. Le roi noir est trop loin pour l'arrêter."
+            "fr": "Si a7 prend en b6, pousse c6 : après la prise, ton pion a ira à dame. Le roi noir est trop loin pour l'arrêter.",
+            "es": "Si a7 captura en b6, empuja c6: tras la captura, tu peón a coronará. El rey negro está demasiado lejos para detenerlo.",
+            "pt": "Se a7 capturar em b6, avance c6: depois da captura, seu peão a vira dama. O rei preto está longe demais para pará-lo.",
+            "de": "Schlägt a7 auf b6, zieh c6: Nach dem Schlagen wird dein a-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.",
+            "ru": "Если a7 возьмёт на b6, двинь c6: после взятия твоя пешка a станет ферзём. Чёрный король слишком далеко, чтобы её остановить.",
+            "it": "Se a7 prende in b6, spingi c6: dopo la presa, il tuo pedone a andrà a donna. Il re nero è troppo lontano per fermarlo.",
+            "tr": "a7 b6'da alırsa c6'yı sür: alıştan sonra a piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.",
+            "pl": "Jeśli a7 zbije na b6, pchnij c6: po biciu twój pion a zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.",
+            "id": "Jika a7 memakan di b6, majukan c6: setelah dimakan, pion a milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya."
           },
           "suite": [
             "a7b6",
@@ -83,17 +163,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "This time in the centre. Which pawn do you push?",
-            "fr": "Cette fois au centre. Quel pion pousses-tu ?"
+            "fr": "Cette fois au centre. Quel pion pousses-tu ?",
+            "es": "Esta vez en el centro. ¿Qué peón empujas?",
+            "pt": "Desta vez no centro. Qual peão você avança?",
+            "de": "Diesmal im Zentrum. Welchen Bauern ziehst du?",
+            "ru": "На этот раз в центре. Какую пешку ты двинешь?",
+            "it": "Questa volta al centro. Quale pedone spingi?",
+            "tr": "Bu kez merkezde. Hangi piyonu sürersin?",
+            "pl": "Tym razem w centrum. Którego piona pchasz?",
+            "id": "Kali ini di tengah. Pion mana yang kamu majukan?"
           },
           "faux": {
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "If c7 takes on d6, push e6: after the capture, your c-pawn will queen. The black king is too far away to stop it.",
-            "fr": "Si c7 prend en d6, pousse e6 : après la prise, ton pion c ira à dame. Le roi noir est trop loin pour l'arrêter."
+            "fr": "Si c7 prend en d6, pousse e6 : après la prise, ton pion c ira à dame. Le roi noir est trop loin pour l'arrêter.",
+            "es": "Si c7 captura en d6, empuja e6: tras la captura, tu peón c coronará. El rey negro está demasiado lejos para detenerlo.",
+            "pt": "Se c7 capturar em d6, avance e6: depois da captura, seu peão c vira dama. O rei preto está longe demais para pará-lo.",
+            "de": "Schlägt c7 auf d6, zieh e6: Nach dem Schlagen wird dein c-Bauer zur Dame. Der schwarze König ist zu weit weg, um ihn aufzuhalten.",
+            "ru": "Если c7 возьмёт на d6, двинь e6: после взятия твоя пешка c станет ферзём. Чёрный король слишком далеко, чтобы её остановить.",
+            "it": "Se c7 prende in d6, spingi e6: dopo la presa, il tuo pedone c andrà a donna. Il re nero è troppo lontano per fermarlo.",
+            "tr": "c7 d6'da alırsa e6'yı sür: alıştan sonra c piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.",
+            "pl": "Jeśli c7 zbije na d6, pchnij e6: po biciu twój pion c zostanie hetmanem. Czarny król jest za daleko, by go zatrzymać.",
+            "id": "Jika c7 memakan di d6, majukan e6: setelah dimakan, pion c milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya."
           },
           "suite": [
             "c7d6",
@@ -108,11 +212,27 @@
     {
       "titre": {
         "en": "Push or run",
-        "fr": "Pousser ou courir"
+        "fr": "Pousser ou courir",
+        "es": "Empujar o correr",
+        "pt": "Avançar ou correr",
+        "de": "Ziehen oder laufen",
+        "ru": "Двигать или бежать",
+        "it": "Spingere o correre",
+        "tr": "Sürmek mi, koşmak mı",
+        "pl": "Pchać czy biec",
+        "id": "Maju atau lari"
       },
       "intro": {
         "en": "Your pawn and your opponent's are racing to queen. Count the moves before you play: should you push your pawn, or run with your king?",
-        "fr": "Ton pion et celui de l'adversaire courent vers la dame. Compte les coups avant de jouer : faut-il pousser ton pion, ou courir avec ton roi ?"
+        "fr": "Ton pion et celui de l'adversaire courent vers la dame. Compte les coups avant de jouer : faut-il pousser ton pion, ou courir avec ton roi ?",
+        "es": "Tu peón y el del rival corren a coronar. Cuenta las jugadas antes de jugar: ¿hay que empujar tu peón, o correr con tu rey?",
+        "pt": "Seu peão e o do adversário correm para virar dama. Conte os lances antes de jogar: é melhor avançar seu peão, ou correr com seu rei?",
+        "de": "Dein Bauer und der des Gegners laufen um die Wette zur Dame. Zähl die Züge, bevor du spielst: Solltest du deinen Bauern ziehen oder mit deinem König laufen?",
+        "ru": "Твоя пешка и пешка соперника бегут в ферзи. Сосчитай ходы, прежде чем играть: двигать пешку или бежать королём?",
+        "it": "Il tuo pedone e quello dell'avversario corrono verso la promozione. Conta le mosse prima di giocare: devi spingere il pedone, o correre con il re?",
+        "tr": "Senin piyonun ve rakibinki vezir olmak için yarışıyor. Oynamadan önce hamleleri say: piyonunu mu sürmelisin, yoksa şahınla mı koşmalısın?",
+        "pl": "Twój pion i pion przeciwnika ścigają się do hetmana. Policz ruchy, zanim zagrasz: pchać piona czy biec królem?",
+        "id": "Pionmu dan pion lawan berlomba jadi menteri. Hitung langkahnya sebelum bermain: majukan pionmu, atau lari dengan rajamu?"
       },
       "exos": [
         {
@@ -123,17 +243,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "The black king is far from your pawn on h4, and your king is close to the pawn on c4. What do you do?",
-            "fr": "Le roi noir est loin de ton pion h4, et ton roi est près du pion c4. Que fais-tu ?"
+            "fr": "Le roi noir est loin de ton pion h4, et ton roi est près du pion c4. Que fais-tu ?",
+            "es": "El rey negro está lejos de tu peón h4, y tu rey está cerca del peón c4. ¿Qué haces?",
+            "pt": "O rei preto está longe do seu peão h4, e seu rei está perto do peão c4. O que você faz?",
+            "de": "Der schwarze König ist weit weg von deinem Bauern h4, und dein König ist nah am Bauern c4. Was machst du?",
+            "ru": "Чёрный король далеко от твоей пешки h4, а твой король рядом с пешкой c4. Что ты сделаешь?",
+            "it": "Il re nero è lontano dal tuo pedone h4, e il tuo re è vicino al pedone c4. Che cosa fai?",
+            "tr": "Siyah şah h4 piyonundan uzakta, senin şahın da c4 piyonuna yakın. Ne yaparsın?",
+            "pl": "Czarny król jest daleko od twojego piona h4, a twój król jest blisko piona c4. Co robisz?",
+            "id": "Raja hitam jauh dari pionmu di h4, dan rajamu dekat pion c4. Apa yang kamu lakukan?"
           },
           "faux": {
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "The black king won't catch your h-pawn. And if the pawn on c4 moves up, your king stops it.",
-            "fr": "Le roi noir ne rattrapera pas ton pion h. Et si le pion c4 avance, ton roi l'arrête."
+            "fr": "Le roi noir ne rattrapera pas ton pion h. Et si le pion c4 avance, ton roi l'arrête.",
+            "es": "El rey negro no alcanzará tu peón h. Y si el peón c4 avanza, tu rey lo detiene.",
+            "pt": "O rei preto não vai alcançar seu peão h. E se o peão c4 avançar, seu rei o para.",
+            "de": "Der schwarze König holt deinen h-Bauern nicht mehr ein. Und wenn der Bauer c4 vorrückt, hält dein König ihn auf.",
+            "ru": "Чёрный король не догонит твою пешку h. А если пешка c4 пойдёт вперёд, король её остановит.",
+            "it": "Il re nero non raggiungerà il tuo pedone h. E se il pedone c4 avanza, il tuo re lo ferma.",
+            "tr": "Siyah şah h piyonuna yetişemez. c4 piyonu ilerlerse de şahın onu durdurur.",
+            "pl": "Czarny król nie dogoni twojego piona h. A jeśli pion c4 pójdzie naprzód, twój król go zatrzyma.",
+            "id": "Raja hitam tak akan mengejar pion h milikmu. Dan jika pion c4 maju, rajamu menghentikannya."
           }
         },
         {
@@ -154,49 +298,137 @@
           "gagneTout": true,
           "consigne": {
             "en": "This time, the black pawn on g4 is faster than your pawn on a4. First run to stop it with your king.",
-            "fr": "Cette fois, le pion noir g4 va plus vite que ton pion a4. Cours d'abord l'arrêter avec ton roi."
+            "fr": "Cette fois, le pion noir g4 va plus vite que ton pion a4. Cours d'abord l'arrêter avec ton roi.",
+            "es": "Esta vez, el peón negro g4 va más rápido que tu peón a4. Primero corre a detenerlo con tu rey.",
+            "pt": "Desta vez, o peão preto g4 é mais rápido que seu peão a4. Primeiro corra para pará-lo com seu rei.",
+            "de": "Diesmal ist der schwarze Bauer g4 schneller als dein Bauer a4. Lauf zuerst mit deinem König hin, um ihn aufzuhalten.",
+            "ru": "На этот раз чёрная пешка g4 быстрее твоей пешки a4. Сначала беги королём, чтобы её остановить.",
+            "it": "Questa volta, il pedone nero g4 è più veloce del tuo pedone a4. Prima corri a fermarlo con il re.",
+            "tr": "Bu kez siyah g4 piyonu, senin a4 piyonundan hızlı. Önce şahınla koşup onu durdur.",
+            "pl": "Tym razem czarny pion g4 jest szybszy niż twój pion a4. Najpierw biegnij królem, by go zatrzymać.",
+            "id": "Kali ini, pion hitam di g4 lebih cepat dari pionmu di a4. Lari dulu untuk menghentikannya dengan rajamu."
           },
           "faux": {
             "a4a5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3c2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3c3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3c4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your king heads straight for the pawn on g4.",
-            "fr": "L'idée de la leçon : ton roi part tout de suite vers le pion g4."
+            "fr": "L'idée de la leçon : ton roi part tout de suite vers le pion g4.",
+            "es": "La idea de la lección: tu rey sale enseguida hacia el peón g4.",
+            "pt": "A ideia da lição: seu rei parte logo em direção ao peão g4.",
+            "de": "Die Idee der Lektion: Dein König läuft sofort zum Bauern g4.",
+            "ru": "Идея урока: король сразу идёт к пешке g4.",
+            "it": "L'idea della lezione: il tuo re parte subito verso il pedone g4.",
+            "tr": "Dersin fikri: şahın hemen g4 piyonuna doğru yola çıkar.",
+            "pl": "Pomysł lekcji: twój król od razu rusza w stronę piona g4.",
+            "id": "Ide pelajaran ini: rajamu langsung berangkat ke pion g4."
           },
           "mieux": {
             "en": "First stop the black pawn with your king.",
-            "fr": "Arrête d'abord le pion noir avec ton roi."
+            "fr": "Arrête d'abord le pion noir avec ton roi.",
+            "es": "Primero detén el peón negro con tu rey.",
+            "pt": "Primeiro pare o peão preto com seu rei.",
+            "de": "Halte zuerst den schwarzen Bauern mit deinem König auf.",
+            "ru": "Сначала останови чёрную пешку королём.",
+            "it": "Prima ferma il pedone nero con il re.",
+            "tr": "Önce siyah piyonu şahınla durdur.",
+            "pl": "Najpierw zatrzymaj czarnego piona królem.",
+            "id": "Hentikan dulu pion hitam dengan rajamu."
           },
           "apres": {
             "en": "Your king will stop the pawn on g4. The black king, for its part, is too far away to stop your pawn on a4.",
-            "fr": "Ton roi arrêtera le pion g4. Le roi noir, lui, est trop loin pour arrêter ton pion a4."
+            "fr": "Ton roi arrêtera le pion g4. Le roi noir, lui, est trop loin pour arrêter ton pion a4.",
+            "es": "Tu rey detendrá el peón g4. El rey negro, en cambio, está demasiado lejos para detener tu peón a4.",
+            "pt": "Seu rei vai parar o peão g4. Já o rei preto está longe demais para parar seu peão a4.",
+            "de": "Dein König hält den Bauern g4 auf. Der schwarze König dagegen ist zu weit weg, um deinen Bauern a4 aufzuhalten.",
+            "ru": "Король остановит пешку g4. А чёрный король слишком далеко, чтобы остановить твою пешку a4.",
+            "it": "Il tuo re fermerà il pedone g4. Il re nero, invece, è troppo lontano per fermare il tuo pedone a4.",
+            "tr": "Şahın g4 piyonunu durduracak. Siyah şah ise a4 piyonunu durduramayacak kadar uzakta.",
+            "pl": "Twój król zatrzyma piona g4. Czarny król natomiast jest za daleko, by zatrzymać twojego piona a4.",
+            "id": "Rajamu akan menghentikan pion g4. Sementara raja hitam terlalu jauh untuk menghentikan pionmu di a4."
           }
         }
       ]
@@ -204,11 +436,27 @@
     {
       "titre": {
         "en": "Queen with check",
-        "fr": "Faire dame avec échec"
+        "fr": "Faire dame avec échec",
+        "es": "Coronar con jaque",
+        "pt": "Fazer dama com xeque",
+        "de": "Dame mit Schach",
+        "ru": "Ферзь с шахом",
+        "it": "Promuovere con scacco",
+        "tr": "Şah çekerek vezir çıkmak",
+        "pl": "Hetman z szachem",
+        "id": "Jadi menteri dengan skak"
       },
       "intro": {
         "en": "In a race, both sides will make a queen. If your queen arrives with check, your opponent loses a move: often there's no time left to make theirs.",
-        "fr": "Dans une course, chacun va faire dame. Si ta dame arrive avec échec, l'adversaire perd un coup : souvent, il n'a plus le temps de faire la sienne."
+        "fr": "Dans une course, chacun va faire dame. Si ta dame arrive avec échec, l'adversaire perd un coup : souvent, il n'a plus le temps de faire la sienne.",
+        "es": "En una carrera, los dos van a coronar. Si tu dama llega con jaque, el rival pierde una jugada: a menudo ya no le da tiempo a coronar la suya.",
+        "pt": "Numa corrida, os dois lados vão fazer dama. Se sua dama chega com xeque, o adversário perde um lance: muitas vezes, não dá mais tempo de fazer a dele.",
+        "de": "In einem Rennen machen beide eine Dame. Kommt deine Dame mit Schach, verliert der Gegner einen Zug: Oft bleibt ihm keine Zeit mehr für seine eigene.",
+        "ru": "В гонке обе стороны проведут ферзя. Если твой ферзь появится с шахом, соперник теряет ход: часто ему уже не хватает времени провести своего.",
+        "it": "In una corsa, entrambi faranno donna. Se la tua donna arriva con scacco, l'avversario perde una mossa: spesso non ha più tempo di fare la sua.",
+        "tr": "Bir yarışta iki taraf da vezir çıkacak. Vezirin şah çekerek gelirse rakip bir hamle kaybeder: çoğu zaman kendi vezirini çıkarmaya vakti kalmaz.",
+        "pl": "W wyścigu obie strony zrobią hetmana. Jeśli twój hetman pojawi się z szachem, przeciwnik traci ruch: często nie zdąży już zrobić swojego.",
+        "id": "Dalam balapan, kedua pihak akan membuat menteri. Jika menterimu datang dengan skak, lawan kehilangan satu langkah: sering kali ia tak sempat lagi membuat menterinya."
       },
       "exos": [
         {
@@ -229,49 +477,137 @@
           "gagneTout": true,
           "consigne": {
             "en": "Both pawns are about to queen. Make yours first, with check.",
-            "fr": "Les deux pions vont faire dame. Fais la tienne en premier, avec échec."
+            "fr": "Les deux pions vont faire dame. Fais la tienne en premier, avec échec.",
+            "es": "Los dos peones van a coronar. Corona el tuyo primero, con jaque.",
+            "pt": "Os dois peões vão virar dama. Faça a sua primeiro, com xeque.",
+            "de": "Beide Bauern werden gleich zur Dame. Mach deine zuerst, mit Schach.",
+            "ru": "Обе пешки вот-вот станут ферзями. Проведи своего первым, с шахом.",
+            "it": "I due pedoni stanno per andare a donna. Fai prima la tua, con scacco.",
+            "tr": "İki piyon da vezir olmak üzere. Önce sen vezir çık, şah çekerek.",
+            "pl": "Oba piony zaraz zostaną hetmanami. Najpierw zrób swojego, z szachem.",
+            "id": "Kedua pion akan jadi menteri. Buat menterimu lebih dulu, dengan skak."
           },
           "faux": {
             "g7g8b": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "g7g8n": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h4g3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h4g4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h4g5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h4h3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h4h5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: a queen on g8, with check.",
-            "fr": "L'idée de la leçon : une dame en g8, avec échec."
+            "fr": "L'idée de la leçon : une dame en g8, avec échec.",
+            "es": "La idea de la lección: una dama en g8, con jaque.",
+            "pt": "A ideia da lição: uma dama em g8, com xeque.",
+            "de": "Die Idee der Lektion: eine Dame auf g8, mit Schach.",
+            "ru": "Идея урока: ферзь на g8, с шахом.",
+            "it": "L'idea della lezione: una donna in g8, con scacco.",
+            "tr": "Dersin fikri: g8'de şah çeken bir vezir.",
+            "pl": "Pomysł lekcji: hetman na g8, z szachem.",
+            "id": "Ide pelajaran ini: menteri di g8, dengan skak."
           },
           "mieux": {
             "en": "Look for the queen that gives check.",
-            "fr": "Cherche la dame qui donne échec."
+            "fr": "Cherche la dame qui donne échec.",
+            "es": "Busca la dama que da jaque.",
+            "pt": "Procure a dama que dá xeque.",
+            "de": "Such die Dame, die Schach gibt.",
+            "ru": "Найди ферзя, который даёт шах.",
+            "it": "Cerca la donna che dà scacco.",
+            "tr": "Şah çeken veziri ara.",
+            "pl": "Szukaj hetmana, który daje szacha.",
+            "id": "Cari menteri yang memberi skak."
           },
           "apres": {
             "en": "Check: the black king must move, and your queen has time to stop the pawn on b2.",
-            "fr": "Échec : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion b2."
+            "fr": "Échec : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion b2.",
+            "es": "Jaque: el rey negro debe moverse, y tu dama tiene tiempo de detener el peón b2.",
+            "pt": "Xeque: o rei preto precisa se mexer, e sua dama tem tempo de parar o peão b2.",
+            "de": "Schach: Der schwarze König muss ziehen, und deine Dame hat Zeit, den Bauern b2 aufzuhalten.",
+            "ru": "Шах: чёрный король должен сделать ход, и твой ферзь успевает остановить пешку b2.",
+            "it": "Scacco: il re nero deve muoversi, e la tua donna ha il tempo di fermare il pedone b2.",
+            "tr": "Şah: siyah şah hamle yapmak zorunda ve vezirin b2 piyonunu durdurmaya vakit bulur.",
+            "pl": "Szach: czarny król musi się ruszyć, a twój hetman zdąży zatrzymać piona b2.",
+            "id": "Skak: raja hitam harus bergerak, dan menterimu sempat menghentikan pion b2."
           }
         },
         {
@@ -282,17 +618,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your pawn on b7 and the black pawn on g2 are about to queen. Make yours with check.",
-            "fr": "Ton pion b7 et le pion noir g2 vont faire dame. Fais la tienne avec échec."
+            "fr": "Ton pion b7 et le pion noir g2 vont faire dame. Fais la tienne avec échec.",
+            "es": "Tu peón b7 y el peón negro g2 van a coronar. Corona el tuyo con jaque.",
+            "pt": "Seu peão b7 e o peão preto g2 vão virar dama. Faça a sua com xeque.",
+            "de": "Dein Bauer b7 und der schwarze Bauer g2 werden gleich zur Dame. Mach deine mit Schach.",
+            "ru": "Твоя пешка b7 и чёрная пешка g2 вот-вот станут ферзями. Проведи своего с шахом.",
+            "it": "Il tuo pedone b7 e il pedone nero g2 stanno per andare a donna. Fai la tua con scacco.",
+            "tr": "b7 piyonun ve siyah g2 piyonu vezir olmak üzere. Şah çekerek vezir çık.",
+            "pl": "Twój pion b7 i czarny pion g2 zaraz zostaną hetmanami. Zrób swojego z szachem.",
+            "id": "Pionmu di b7 dan pion hitam di g2 akan jadi menteri. Buat menterimu dengan skak."
           },
           "faux": {
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "Check on the diagonal: the black king must move, and your queen has time to stop the pawn on g2.",
-            "fr": "Échec sur la diagonale : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion g2."
+            "fr": "Échec sur la diagonale : le roi noir doit bouger, et ta dame a le temps d'arrêter le pion g2.",
+            "es": "Jaque en diagonal: el rey negro debe moverse, y tu dama tiene tiempo de detener el peón g2.",
+            "pt": "Xeque na diagonal: o rei preto precisa se mexer, e sua dama tem tempo de parar o peão g2.",
+            "de": "Schach auf der Diagonale: Der schwarze König muss ziehen, und deine Dame hat Zeit, den Bauern g2 aufzuhalten.",
+            "ru": "Шах по диагонали: чёрный король должен сделать ход, и твой ферзь успевает остановить пешку g2.",
+            "it": "Scacco sulla diagonale: il re nero deve muoversi, e la tua donna ha il tempo di fermare il pedone g2.",
+            "tr": "Çaprazdan şah: siyah şah hamle yapmak zorunda ve vezirin g2 piyonunu durdurmaya vakit bulur.",
+            "pl": "Szach po przekątnej: czarny król musi się ruszyć, a twój hetman zdąży zatrzymać piona g2.",
+            "id": "Skak di diagonal: raja hitam harus bergerak, dan menterimu sempat menghentikan pion g2."
           }
         }
       ]
@@ -300,11 +660,27 @@
     {
       "titre": {
         "en": "Two pawns against a rook",
-        "fr": "Deux pions contre une tour"
+        "fr": "Deux pions contre une tour",
+        "es": "Dos peones contra una torre",
+        "pt": "Dois peões contra uma torre",
+        "de": "Zwei Bauern gegen einen Turm",
+        "ru": "Две пешки против ладьи",
+        "it": "Due pedoni contro una torre",
+        "tr": "Kaleye karşı iki piyon",
+        "pl": "Dwa piony przeciw wieży",
+        "id": "Dua pion lawan benteng"
       },
       "intro": {
         "en": "Two pawns side by side, close to queening, can beat a rook. Push the one the other defends, which threatens to queen.",
-        "fr": "Deux pions côte à côte, tout près de la dame, peuvent battre une tour. Pousse celui que l'autre défend, et qui menace de faire dame."
+        "fr": "Deux pions côte à côte, tout près de la dame, peuvent battre une tour. Pousse celui que l'autre défend, et qui menace de faire dame.",
+        "es": "Dos peones uno al lado del otro, muy cerca de coronar, pueden vencer a una torre. Empuja el que el otro defiende, y que amenaza coronar.",
+        "pt": "Dois peões lado a lado, bem perto da promoção, podem vencer uma torre. Avance aquele que o outro defende, e que ameaça virar dama.",
+        "de": "Zwei Bauern nebeneinander, ganz nah an der Dame, können einen Turm schlagen. Zieh den, den der andere deckt und der droht, zur Dame zu werden.",
+        "ru": "Две пешки рядом, совсем близко от ферзя, могут победить ладью. Двинь ту, которую защищает другая и которая грозит стать ферзём.",
+        "it": "Due pedoni affiancati, vicinissimi alla promozione, possono battere una torre. Spingi quello che l'altro difende, e che minaccia di andare a donna.",
+        "tr": "Yan yana, vezire çok yakın iki piyon bir kaleyi yenebilir. Ötekinin savunduğu ve vezir olmakla tehdit eden piyonu sür.",
+        "pl": "Dwa piony obok siebie, tuż przed polem przemiany, mogą pokonać wieżę. Pchnij tego, którego broni drugi i który grozi zostaniem hetmanem.",
+        "id": "Dua pion bersebelahan, dekat sekali dengan petak promosi, bisa mengalahkan benteng. Majukan pion yang dibela pion satunya, dan yang mengancam jadi menteri."
       },
       "exos": [
         {
@@ -315,21 +691,53 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Your pawns on f6 and g6 are two steps from queening. Which one do you push?",
-            "fr": "Tes pions f6 et g6 sont à deux pas de la dame. Lequel pousses-tu ?"
+            "fr": "Tes pions f6 et g6 sont à deux pas de la dame. Lequel pousses-tu ?",
+            "es": "Tus peones f6 y g6 están a dos pasos de coronar. ¿Cuál empujas?",
+            "pt": "Seus peões f6 e g6 estão a dois passos da promoção. Qual você avança?",
+            "de": "Deine Bauern f6 und g6 sind zwei Schritte von der Dame entfernt. Welchen ziehst du?",
+            "ru": "Твоим пешкам f6 и g6 осталось два шага до ферзя. Какую ты двинешь?",
+            "it": "I tuoi pedoni f6 e g6 sono a due passi dalla promozione. Quale spingi?",
+            "tr": "f6 ve g6 piyonlarının vezire iki adımı kaldı. Hangisini sürersin?",
+            "pl": "Twoim pionom f6 i g6 brakuje dwóch kroków do hetmana. Którego pchasz?",
+            "id": "Pionmu di f6 dan g6 tinggal dua langkah lagi jadi menteri. Mana yang kamu majukan?"
           },
           "faux": {
             "h3h4": {
               "en": "The black rook would checkmate on h2.",
-              "fr": "La tour noire ferait mat en h2."
+              "fr": "La tour noire ferait mat en h2.",
+              "es": "La torre negra daría mate en h2.",
+              "pt": "A torre preta daria mate em h2.",
+              "de": "Der schwarze Turm würde auf h2 mattsetzen.",
+              "ru": "Чёрная ладья поставила бы мат на h2.",
+              "it": "La torre nera darebbe matto in h2.",
+              "tr": "Siyah kale h2'de mat ederdi.",
+              "pl": "Czarna wieża dałaby mata na h2.",
+              "id": "Benteng hitam akan memberi skakmat di h2."
             },
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "Your pawn on f7 is defended by g6, and it threatens to queen on f8: the black rook can't stop everything.",
-            "fr": "Ton pion f7 est défendu par g6, et il menace de faire dame en f8 : la tour noire ne peut pas tout arrêter."
+            "fr": "Ton pion f7 est défendu par g6, et il menace de faire dame en f8 : la tour noire ne peut pas tout arrêter.",
+            "es": "Tu peón f7 está defendido por g6, y amenaza coronar en f8: la torre negra no puede detenerlo todo.",
+            "pt": "Seu peão f7 é defendido por g6, e ameaça virar dama em f8: a torre preta não consegue parar tudo.",
+            "de": "Dein Bauer f7 wird von g6 gedeckt und droht, auf f8 zur Dame zu werden: Der schwarze Turm kann nicht alles aufhalten.",
+            "ru": "Пешку f7 защищает g6, и она грозит стать ферзём на f8: чёрная ладья не может остановить всё.",
+            "it": "Il tuo pedone f7 è difeso da g6, e minaccia di andare a donna in f8: la torre nera non può fermare tutto.",
+            "tr": "f7 piyonunu g6 savunuyor ve f8'de vezir olmakla tehdit ediyor: siyah kale her şeyi durduramaz.",
+            "pl": "Twój pion f7 jest broniony przez g6 i grozi zostaniem hetmanem na f8: czarna wieża nie zatrzyma wszystkiego.",
+            "id": "Pionmu di f7 dibela oleh g6, dan mengancam jadi menteri di f8: benteng hitam tak bisa menghentikan semuanya."
           }
         },
         {
@@ -340,21 +748,53 @@
           "controle": "meilleur",
           "consigne": {
             "en": "Same idea on the other side. Which one do you push?",
-            "fr": "Même idée de l'autre côté. Lequel pousses-tu ?"
+            "fr": "Même idée de l'autre côté. Lequel pousses-tu ?",
+            "es": "La misma idea en el otro lado. ¿Cuál empujas?",
+            "pt": "A mesma ideia do outro lado. Qual você avança?",
+            "de": "Dieselbe Idee auf der anderen Seite. Welchen ziehst du?",
+            "ru": "Та же идея на другом фланге. Какую ты двинешь?",
+            "it": "Stessa idea dall'altra parte. Quale spingi?",
+            "tr": "Öbür tarafta aynı fikir. Hangisini sürersin?",
+            "pl": "Ten sam pomysł po drugiej stronie. Którego pchasz?",
+            "id": "Ide yang sama di sisi lain. Mana yang kamu majukan?"
           },
           "faux": {
             "a3a4": {
               "en": "The black rook would checkmate on a2.",
-              "fr": "La tour noire ferait mat en a2."
+              "fr": "La tour noire ferait mat en a2.",
+              "es": "La torre negra daría mate en a2.",
+              "pt": "A torre preta daria mate em a2.",
+              "de": "Der schwarze Turm würde auf a2 mattsetzen.",
+              "ru": "Чёрная ладья поставила бы мат на a2.",
+              "it": "La torre nera darebbe matto in a2.",
+              "tr": "Siyah kale a2'de mat ederdi.",
+              "pl": "Czarna wieża dałaby mata na a2.",
+              "id": "Benteng hitam akan memberi skakmat di a2."
             },
             "*": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "apres": {
             "en": "Your pawn on c7 is defended by b6, and it threatens to queen on c8: the black rook can't stop everything.",
-            "fr": "Ton pion c7 est défendu par b6, et il menace de faire dame en c8 : la tour noire ne peut pas tout arrêter."
+            "fr": "Ton pion c7 est défendu par b6, et il menace de faire dame en c8 : la tour noire ne peut pas tout arrêter.",
+            "es": "Tu peón c7 está defendido por b6, y amenaza coronar en c8: la torre negra no puede detenerlo todo.",
+            "pt": "Seu peão c7 é defendido por b6, e ameaça virar dama em c8: a torre preta não consegue parar tudo.",
+            "de": "Dein Bauer c7 wird von b6 gedeckt und droht, auf c8 zur Dame zu werden: Der schwarze Turm kann nicht alles aufhalten.",
+            "ru": "Пешку c7 защищает b6, и она грозит стать ферзём на c8: чёрная ладья не может остановить всё.",
+            "it": "Il tuo pedone c7 è difeso da b6, e minaccia di andare a donna in c8: la torre nera non può fermare tutto.",
+            "tr": "c7 piyonunu b6 savunuyor ve c8'de vezir olmakla tehdit ediyor: siyah kale her şeyi durduramaz.",
+            "pl": "Twój pion c7 jest broniony przez b6 i grozi zostaniem hetmanem na c8: czarna wieża nie zatrzyma wszystkiego.",
+            "id": "Pionmu di c7 dibela oleh b6, dan mengancam jadi menteri di c8: benteng hitam tak bisa menghentikan semuanya."
           }
         }
       ]
@@ -362,11 +802,27 @@
     {
       "titre": {
         "en": "The distant opposition",
-        "fr": "L'opposition de loin"
+        "fr": "L'opposition de loin",
+        "es": "La oposición a distancia",
+        "pt": "A oposição a distância",
+        "de": "Die Fernopposition",
+        "ru": "Дальняя оппозиция",
+        "it": "L'opposizione a distanza",
+        "tr": "Uzak opozisyon",
+        "pl": "Daleka opozycja",
+        "id": "Oposisi jarak jauh"
       },
       "intro": {
         "en": "In chapter 8, the kings faced each other with one square between them. From further away, with three squares between them, it's the same: whoever has to move gives way.",
-        "fr": "Au chapitre 8, les rois se faisaient face avec une case entre eux. De plus loin, avec trois cases entre eux, c'est pareil : celui qui doit bouger cède le passage."
+        "fr": "Au chapitre 8, les rois se faisaient face avec une case entre eux. De plus loin, avec trois cases entre eux, c'est pareil : celui qui doit bouger cède le passage.",
+        "es": "En el capítulo 8, los reyes estaban frente a frente con una casilla entre ellos. Desde más lejos, con tres casillas entre ellos, es igual: el que tiene que mover cede el paso.",
+        "pt": "No capítulo 8, os reis ficavam frente a frente com uma casa entre eles. De mais longe, com três casas entre eles, é igual: quem precisa jogar cede a passagem.",
+        "de": "In Kapitel 8 standen sich die Könige mit einem Feld dazwischen gegenüber. Aus größerer Entfernung, mit drei Feldern dazwischen, ist es genauso: Wer ziehen muss, weicht aus.",
+        "ru": "В главе 8 короли стояли друг против друга через одно поле. Издалека, через три поля, всё так же: тот, чей ход, должен уступить дорогу.",
+        "it": "Nel capitolo 8, i re erano uno di fronte all'altro con una casa in mezzo. Da più lontano, con tre case in mezzo, è lo stesso: chi deve muovere cede il passo.",
+        "tr": "8. bölümde şahlar aralarında tek bir kareyle karşı karşıyaydı. Daha uzaktan, aralarında üç kareyle de aynısı geçerli: hamle sırası kimdeyse yol verir.",
+        "pl": "W rozdziale 8 królowie stali naprzeciw siebie z jednym polem pomiędzy. Z daleka, z trzema polami pomiędzy, jest tak samo: ten, kto ma ruch, musi ustąpić.",
+        "id": "Di bab 8, kedua raja berhadapan dengan satu petak di antaranya. Dari lebih jauh, dengan tiga petak di antaranya, sama saja: yang harus melangkah wajib memberi jalan."
       },
       "exos": [
         {
@@ -377,17 +833,41 @@
           "table": true,
           "consigne": {
             "en": "Your pawn on c3 is far behind. Put your king opposite the black king, from a distance.",
-            "fr": "Ton pion c3 est loin derrière. Place ton roi en face du roi noir, de loin."
+            "fr": "Ton pion c3 est loin derrière. Place ton roi en face du roi noir, de loin.",
+            "es": "Tu peón c3 está muy atrás. Pon tu rey frente al rey negro, a distancia.",
+            "pt": "Seu peão c3 está bem atrás. Coloque seu rei de frente para o rei preto, de longe.",
+            "de": "Dein Bauer c3 steht weit hinten. Stell deinen König dem schwarzen König gegenüber, aus der Ferne.",
+            "ru": "Твоя пешка c3 далеко позади. Поставь короля напротив чёрного короля, издалека.",
+            "it": "Il tuo pedone c3 è molto indietro. Metti il tuo re di fronte al re nero, a distanza.",
+            "tr": "c3 piyonun çok geride. Şahını siyah şahın karşısına, uzaktan koy.",
+            "pl": "Twój pion c3 jest daleko z tyłu. Postaw króla naprzeciw czarnego króla, z daleka.",
+            "id": "Pionmu di c3 jauh di belakang. Taruh rajamu berhadapan dengan raja hitam, dari jauh."
           },
           "faux": {
             "*": {
               "en": "The game would be a draw.",
-              "fr": "La partie serait nulle."
+              "fr": "La partie serait nulle.",
+              "es": "La partida sería tablas.",
+              "pt": "A partida seria empate.",
+              "de": "Die Partie wäre remis.",
+              "ru": "Партия закончилась бы вничью.",
+              "it": "La partita sarebbe patta.",
+              "tr": "Oyun berabere biterdi.",
+              "pl": "Partia skończyłaby się remisem.",
+              "id": "Permainan akan berakhir remis."
             }
           },
           "apres": {
             "en": "Your king on e4 faces the black king on e8, with three squares between them: the black king will have to step aside, and your king will get through.",
-            "fr": "Ton roi en e4 fait face au roi noir en e8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera."
+            "fr": "Ton roi en e4 fait face au roi noir en e8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera.",
+            "es": "Tu rey en e4 está frente al rey negro en e8, con tres casillas entre ellos: el rey negro tendrá que apartarse, y tu rey pasará.",
+            "pt": "Seu rei em e4 fica de frente para o rei preto em e8, com três casas entre eles: o rei preto vai ter que sair do caminho, e seu rei vai passar.",
+            "de": "Dein König auf e4 steht dem schwarzen König auf e8 gegenüber, mit drei Feldern dazwischen: Der schwarze König muss ausweichen, und dein König kommt durch.",
+            "ru": "Твой король на e4 стоит напротив чёрного короля на e8, через три поля: чёрному королю придётся отойти, и твой король пройдёт.",
+            "it": "Il tuo re in e4 sta di fronte al re nero in e8, con tre case in mezzo: il re nero dovrà spostarsi, e il tuo re passerà.",
+            "tr": "e4'teki şahın, e8'deki siyah şahla karşı karşıya ve aralarında üç kare var: siyah şah kenara çekilmek zorunda kalacak, şahın da geçecek.",
+            "pl": "Twój król na e4 stoi naprzeciw czarnego króla na e8, z trzema polami pomiędzy: czarny król będzie musiał zejść z drogi, a twój król przejdzie.",
+            "id": "Rajamu di e4 berhadapan dengan raja hitam di e8, dengan tiga petak di antaranya: raja hitam harus minggir, dan rajamu akan lewat."
           }
         },
         {
@@ -398,17 +878,41 @@
           "table": true,
           "consigne": {
             "en": "Same idea with your pawn on f3. Where does your king go?",
-            "fr": "Même idée avec ton pion f3. Où va ton roi ?"
+            "fr": "Même idée avec ton pion f3. Où va ton roi ?",
+            "es": "La misma idea con tu peón f3. ¿Adónde va tu rey?",
+            "pt": "A mesma ideia com seu peão f3. Para onde vai seu rei?",
+            "de": "Dieselbe Idee mit deinem Bauern f3. Wohin geht dein König?",
+            "ru": "Та же идея с пешкой f3. Куда пойдёт твой король?",
+            "it": "Stessa idea con il tuo pedone f3. Dove va il tuo re?",
+            "tr": "f3 piyonunla aynı fikir. Şahın nereye gider?",
+            "pl": "Ten sam pomysł z twoim pionem f3. Dokąd idzie twój król?",
+            "id": "Ide yang sama dengan pionmu di f3. Ke mana rajamu pergi?"
           },
           "faux": {
             "*": {
               "en": "The game would be a draw.",
-              "fr": "La partie serait nulle."
+              "fr": "La partie serait nulle.",
+              "es": "La partida sería tablas.",
+              "pt": "A partida seria empate.",
+              "de": "Die Partie wäre remis.",
+              "ru": "Партия закончилась бы вничью.",
+              "it": "La partita sarebbe patta.",
+              "tr": "Oyun berabere biterdi.",
+              "pl": "Partia skończyłaby się remisem.",
+              "id": "Permainan akan berakhir remis."
             }
           },
           "apres": {
             "en": "Your king on d4 faces the black king on d8, with three squares between them: the black king will have to step aside, and your king will get through.",
-            "fr": "Ton roi en d4 fait face au roi noir en d8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera."
+            "fr": "Ton roi en d4 fait face au roi noir en d8, avec trois cases entre eux : le roi noir devra s'écarter, et ton roi passera.",
+            "es": "Tu rey en d4 está frente al rey negro en d8, con tres casillas entre ellos: el rey negro tendrá que apartarse, y tu rey pasará.",
+            "pt": "Seu rei em d4 fica de frente para o rei preto em d8, com três casas entre eles: o rei preto vai ter que sair do caminho, e seu rei vai passar.",
+            "de": "Dein König auf d4 steht dem schwarzen König auf d8 gegenüber, mit drei Feldern dazwischen: Der schwarze König muss ausweichen, und dein König kommt durch.",
+            "ru": "Твой король на d4 стоит напротив чёрного короля на d8, через три поля: чёрному королю придётся отойти, и твой король пройдёт.",
+            "it": "Il tuo re in d4 sta di fronte al re nero in d8, con tre case in mezzo: il re nero dovrà spostarsi, e il tuo re passerà.",
+            "tr": "d4'teki şahın, d8'deki siyah şahla karşı karşıya ve aralarında üç kare var: siyah şah kenara çekilmek zorunda kalacak, şahın da geçecek.",
+            "pl": "Twój król na d4 stoi naprzeciw czarnego króla na d8, z trzema polami pomiędzy: czarny król będzie musiał zejść z drogi, a twój król przejdzie.",
+            "id": "Rajamu di d4 berhadapan dengan raja hitam di d8, dengan tiga petak di antaranya: raja hitam harus minggir, dan rajamu akan lewat."
           }
         }
       ]
@@ -420,15 +924,39 @@
     "finale": true,
     "titre": {
       "en": "The boss: three pawns against two",
-      "fr": "Le boss : trois pions contre deux"
+      "fr": "Le boss : trois pions contre deux",
+      "es": "El jefe: tres peones contra dos",
+      "pt": "O chefão: três peões contra dois",
+      "de": "Der Boss: drei Bauern gegen zwei",
+      "ru": "Босс: три пешки против двух",
+      "it": "Il boss: tre pedoni contro due",
+      "tr": "Boss: ikiye karşı üç piyon",
+      "pl": "Boss: trzy piony przeciw dwóm",
+      "id": "Bos: tiga pion lawan dua"
     },
     "intro": {
       "en": "The computer plays at level 3. On your side, three pawns against two: make a passed pawn, push it at the right time, make a queen, then checkmate. You can take a move back.",
-      "fr": "L'ordinateur joue au niveau 3. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup."
+      "fr": "L'ordinateur joue au niveau 3. De ton côté, trois pions contre deux : fais-en un pion passé, pousse-le au bon moment, et fais une dame, puis mat. Tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 3. Por tu lado, tres peones contra dos: consigue un peón pasado, empújalo en el momento justo, corona una dama y luego da mate. Puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 3. Do seu lado, três peões contra dois: crie um peão passado, avance-o na hora certa, faça uma dama e depois dê mate. Você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 3. Auf deiner Seite drei Bauern gegen zwei: Mach daraus einen Freibauern, zieh ihn im richtigen Moment, mach eine Dame und dann matt. Du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 3. У тебя три пешки против двух: сделай проходную, двинь её в нужный момент, проведи ферзя, а потом поставь мат. Ход можно взять назад.",
+      "it": "Il computer gioca al livello 3. Dalla tua parte, tre pedoni contro due: crea un pedone passato, spingilo al momento giusto, fai una donna e poi dai matto. Puoi ritirare una mossa.",
+      "tr": "Bilgisayar 3. seviyede oynuyor. Senin tarafında ikiye karşı üç piyon var: bir geçer piyon yap, onu doğru anda sür, vezir çık, sonra mat et. Hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 3. Po twojej stronie trzy piony przeciw dwóm: zrób z nich wolnego piona, pchnij go we właściwej chwili, zrób hetmana, a potem daj mata. Ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 3. Di pihakmu, tiga pion lawan dua: buat pion bebas, majukan pada saat yang tepat, buat menteri, lalu skakmat. Kamu boleh membatalkan langkah."
     },
     "gagne": {
       "en": "Boss beaten. Your passed pawn made it to the end.",
-      "fr": "Boss battu. Ton pion passé est arrivé au bout."
+      "fr": "Boss battu. Ton pion passé est arrivé au bout.",
+      "es": "Jefe derrotado. Tu peón pasado llegó hasta el final.",
+      "pt": "Chefão derrotado. Seu peão passado chegou até o fim.",
+      "de": "Boss besiegt. Dein Freibauer ist bis ans Ende gekommen.",
+      "ru": "Босс побеждён. Твоя проходная дошла до конца.",
+      "it": "Boss battuto. Il tuo pedone passato è arrivato in fondo.",
+      "tr": "Boss yenildi. Geçer piyonun sona kadar ulaştı.",
+      "pl": "Boss pokonany. Twój wolny pion doszedł do końca.",
+      "id": "Bos dikalahkan. Pion bebasmu sampai ke ujung."
     }
   }
 }

@@ -2,21 +2,53 @@
   "id": "damepion",
   "titre": {
     "en": "Queen against a pawn",
-    "fr": "La dame contre un pion"
+    "fr": "La dame contre un pion",
+    "es": "La dama contra un peón",
+    "pt": "A dama contra um peão",
+    "de": "Dame gegen einen Bauern",
+    "ru": "Ферзь против пешки",
+    "it": "La donna contro un pedone",
+    "tr": "Piyona karşı vezir",
+    "pl": "Hetman przeciw pionowi",
+    "id": "Menteri lawan pion"
   },
   "desc": {
     "en": "Stop a pawn with your queen: guard its square, give check, bring your king over, and see when it's a draw.",
-    "fr": "Arrêter un pion avec ta dame : garder sa case, donner échec, faire venir ton roi, et voir quand c'est nulle."
+    "fr": "Arrêter un pion avec ta dame : garder sa case, donner échec, faire venir ton roi, et voir quand c'est nulle.",
+    "es": "Detener un peón con tu dama: controlar su casilla, dar jaque, acercar tu rey, y ver cuándo son tablas.",
+    "pt": "Parar um peão com sua dama: controlar a casa dele, dar xeque, trazer seu rei, e saber quando é empate.",
+    "de": "Einen Bauern mit deiner Dame aufhalten: sein Umwandlungsfeld bewachen, Schach geben, deinen König heranholen, und erkennen, wann es remis ist.",
+    "ru": "Остановить пешку ферзём: держать поле превращения, давать шахи, подвести короля и понять, когда это ничья.",
+    "it": "Fermare un pedone con la donna: controllare la sua casa di promozione, dare scacco, avvicinare il re, e capire quando è patta.",
+    "tr": "Bir piyonu vezirinle durdurmak: karesini tutmak, şah çekmek, şahını getirmek ve ne zaman berabere olduğunu görmek.",
+    "pl": "Zatrzymać piona hetmanem: pilnować jego pola przemiany, dawać szachy, przyprowadzić króla i wiedzieć, kiedy jest remis.",
+    "id": "Menghentikan pion dengan menterimu: menjaga petaknya, memberi skak, mendekatkan rajamu, dan tahu kapan hasilnya remis."
   },
   "etapes": [
     {
       "titre": {
         "en": "Guard the queening square",
-        "fr": "Garder la case de la dame"
+        "fr": "Garder la case de la dame",
+        "es": "Controlar la casilla de coronación",
+        "pt": "Controlar a casa da promoção",
+        "de": "Das Umwandlungsfeld bewachen",
+        "ru": "Держать поле превращения",
+        "it": "Controllare la casa di promozione",
+        "tr": "Vezir çıkma karesini tutmak",
+        "pl": "Pilnować pola przemiany",
+        "id": "Menjaga petak promosi"
       },
       "intro": {
         "en": "A queen stops a pawn in two ways: it guards the square where the pawn queens, or it pins it against its king.",
-        "fr": "Une dame arrête un pion de deux façons : elle garde la case où il fait dame, ou elle le cloue contre son roi."
+        "fr": "Une dame arrête un pion de deux façons : elle garde la case où il fait dame, ou elle le cloue contre son roi.",
+        "es": "Una dama detiene un peón de dos maneras: controla la casilla donde corona, o lo clava contra su rey.",
+        "pt": "Uma dama para um peão de duas formas: ela controla a casa onde ele vira dama, ou o crava contra seu rei.",
+        "de": "Eine Dame hält einen Bauern auf zwei Arten auf: Sie bewacht das Feld, auf dem er zur Dame wird, oder sie fesselt ihn an seinen König.",
+        "ru": "Ферзь останавливает пешку двумя способами: держит поле, где она становится ферзём, или связывает её с королём.",
+        "it": "Una donna ferma un pedone in due modi: controlla la casa dove va a donna, o lo inchioda contro il suo re.",
+        "tr": "Bir vezir bir piyonu iki şekilde durdurur: piyonun vezir olacağı kareyi tutar ya da onu şahına karşı açmaza alır.",
+        "pl": "Hetman zatrzymuje piona na dwa sposoby: pilnuje pola, na którym pion zostaje hetmanem, albo wiąże go z jego królem.",
+        "id": "Menteri menghentikan pion dengan dua cara: menjaga petak tempat pion itu jadi menteri, atau melakukan pin padanya terhadap rajanya."
       },
       "exos": [
         {
@@ -53,97 +85,281 @@
           "gagneTout": true,
           "consigne": {
             "en": "The pawn on b2 is about to queen on b1. Guard that square with your queen.",
-            "fr": "Le pion b2 va faire dame en b1. Garde cette case avec ta dame."
+            "fr": "Le pion b2 va faire dame en b1. Garde cette case avec ta dame.",
+            "es": "El peón b2 va a coronar en b1. Controla esa casilla con tu dama.",
+            "pt": "O peão b2 vai virar dama em b1. Controle essa casa com sua dama.",
+            "de": "Der Bauer b2 wird gleich auf b1 zur Dame. Bewach dieses Feld mit deiner Dame.",
+            "ru": "Пешка b2 вот-вот станет ферзём на b1. Возьми это поле под контроль ферзём.",
+            "it": "Il pedone b2 sta per andare a donna in b1. Controlla quella casa con la tua donna.",
+            "tr": "b2 piyonu b1'de vezir olmak üzere. O kareyi vezirinle tut.",
+            "pl": "Pion b2 zaraz zostanie hetmanem na b1. Pilnuj tego pola hetmanem.",
+            "id": "Pion b2 akan jadi menteri di b1. Jaga petak itu dengan menterimu."
           },
           "faux": {
             "g1f1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "g1f2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "g1g2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "g1h1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "g1h2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8b2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8c8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8d8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8e8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8f6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8g7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8g8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your queen on h7, guarding b1.",
-            "fr": "L'idée de la leçon : ta dame en h7, qui garde b1."
+            "fr": "L'idée de la leçon : ta dame en h7, qui garde b1.",
+            "es": "La idea de la lección: tu dama en h7, que controla b1.",
+            "pt": "A ideia da lição: sua dama em h7, controlando b1.",
+            "de": "Die Idee der Lektion: deine Dame auf h7, die b1 bewacht.",
+            "ru": "Идея урока: ферзь на h7, который держит b1.",
+            "it": "L'idea della lezione: la tua donna in h7, che controlla b1.",
+            "tr": "Dersin fikri: vezirin h7'de, b1'i tutuyor.",
+            "pl": "Pomysł lekcji: hetman na h7, który pilnuje b1.",
+            "id": "Ide pelajaran ini: menterimu di h7, menjaga b1."
           },
           "mieux": {
             "en": "Look for a square from which your queen guards b1.",
-            "fr": "Cherche une case d'où ta dame garde b1."
+            "fr": "Cherche une case d'où ta dame garde b1.",
+            "es": "Busca una casilla desde donde tu dama controle b1.",
+            "pt": "Procure uma casa de onde sua dama controle b1.",
+            "de": "Such ein Feld, von dem aus deine Dame b1 bewacht.",
+            "ru": "Найди поле, с которого ферзь держит b1.",
+            "it": "Cerca una casa da cui la tua donna controlla b1.",
+            "tr": "Vezirinin b1'i tutacağı bir kare ara.",
+            "pl": "Szukaj pola, z którego twój hetman pilnuje b1.",
+            "id": "Cari petak tempat menterimu bisa menjaga b1."
           },
           "apres": {
             "en": "From h7, your queen guards b1: if the pawn goes there, you take it.",
-            "fr": "De h7, ta dame garde b1 : si le pion y va, tu le prends."
+            "fr": "De h7, ta dame garde b1 : si le pion y va, tu le prends.",
+            "es": "Desde h7, tu dama controla b1: si el peón va allí, lo capturas.",
+            "pt": "De h7, sua dama controla b1: se o peão for para lá, você o captura.",
+            "de": "Von h7 aus bewacht deine Dame b1: Zieht der Bauer dorthin, schlägst du ihn.",
+            "ru": "С h7 ферзь держит b1: если пешка пойдёт туда, ты её возьмёшь.",
+            "it": "Da h7, la tua donna controlla b1: se il pedone ci va, lo prendi.",
+            "tr": "Vezirin h7'den b1'i tutuyor: piyon oraya giderse onu alırsın.",
+            "pl": "Z h7 twój hetman pilnuje b1: jeśli pion tam pójdzie, zbijesz go.",
+            "id": "Dari h7, menterimu menjaga b1: jika pion ke sana, kamu memakannya."
           }
         },
         {
@@ -180,101 +396,293 @@
           "gagneTout": true,
           "consigne": {
             "en": "The pawn on e2 is about to queen. This time, pin it against its king.",
-            "fr": "Le pion e2 va faire dame. Cette fois, cloue-le contre son roi."
+            "fr": "Le pion e2 va faire dame. Cette fois, cloue-le contre son roi.",
+            "es": "El peón e2 va a coronar. Esta vez, clávalo contra su rey.",
+            "pt": "O peão e2 vai virar dama. Desta vez, crave-o contra seu rei.",
+            "de": "Der Bauer e2 wird gleich zur Dame. Diesmal fessle ihn an seinen König.",
+            "ru": "Пешка e2 вот-вот станет ферзём. На этот раз свяжи её с королём.",
+            "it": "Il pedone e2 sta per andare a donna. Questa volta, inchiodalo contro il suo re.",
+            "tr": "e2 piyonu vezir olmak üzere. Bu kez onu şahına karşı açmaza al.",
+            "pl": "Pion e2 zaraz zostanie hetmanem. Tym razem zwiąż go z jego królem.",
+            "id": "Pion e2 akan jadi menteri. Kali ini, lakukan pin padanya terhadap rajanya."
           },
           "faux": {
             "a1a2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a1b1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a1b2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8a3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8a4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8a5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8a6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8b7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8b8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8c6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8c8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8d5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8d8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8e8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8f3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8g2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8g8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8h1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8h8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your queen on a2, pinning the pawn.",
-            "fr": "L'idée de la leçon : ta dame en a2, qui cloue le pion."
+            "fr": "L'idée de la leçon : ta dame en a2, qui cloue le pion.",
+            "es": "La idea de la lección: tu dama en a2, que clava el peón.",
+            "pt": "A ideia da lição: sua dama em a2, cravando o peão.",
+            "de": "Die Idee der Lektion: deine Dame auf a2, die den Bauern fesselt.",
+            "ru": "Идея урока: ферзь на a2, который связывает пешку.",
+            "it": "L'idea della lezione: la tua donna in a2, che inchioda il pedone.",
+            "tr": "Dersin fikri: vezirin a2'de, piyonu açmaza alıyor.",
+            "pl": "Pomysł lekcji: hetman na a2, który wiąże piona.",
+            "id": "Ide pelajaran ini: menterimu di a2, melakukan pin pada pion."
           },
           "mieux": {
             "en": "Look for the square from which your queen pins the pawn against the black king.",
-            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir."
+            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir.",
+            "es": "Busca la casilla desde donde tu dama clava el peón contra el rey negro.",
+            "pt": "Procure a casa de onde sua dama crava o peão contra o rei preto.",
+            "de": "Such das Feld, von dem aus deine Dame den Bauern an den schwarzen König fesselt.",
+            "ru": "Найди поле, с которого ферзь связывает пешку с чёрным королём.",
+            "it": "Cerca la casa da cui la tua donna inchioda il pedone contro il re nero.",
+            "tr": "Vezirinin piyonu siyah şaha karşı açmaza alacağı kareyi ara.",
+            "pl": "Szukaj pola, z którego twój hetman wiąże piona z czarnym królem.",
+            "id": "Cari petak tempat menterimu melakukan pin pada pion terhadap raja hitam."
           },
           "apres": {
             "en": "From a2, your queen attacks e2, with the black king right behind: the pawn can no longer move.",
-            "fr": "De a2, ta dame attaque e2, avec le roi noir juste derrière : le pion ne peut plus avancer."
+            "fr": "De a2, ta dame attaque e2, avec le roi noir juste derrière : le pion ne peut plus avancer.",
+            "es": "Desde a2, tu dama ataca e2, con el rey negro justo detrás: el peón ya no puede avanzar.",
+            "pt": "De a2, sua dama ataca e2, com o rei preto logo atrás: o peão não pode mais avançar.",
+            "de": "Von a2 aus greift deine Dame e2 an, mit dem schwarzen König direkt dahinter: Der Bauer kann nicht mehr vorrücken.",
+            "ru": "С a2 ферзь нападает на e2, а чёрный король стоит прямо за ней: пешка больше не может идти вперёд.",
+            "it": "Da a2, la tua donna attacca e2, con il re nero subito dietro: il pedone non può più avanzare.",
+            "tr": "Vezirin a2'den e2'ye saldırıyor ve siyah şah hemen arkasında: piyon artık ilerleyemez.",
+            "pl": "Z a2 twój hetman atakuje e2, a czarny król stoi tuż za nim: pion nie może już iść naprzód.",
+            "id": "Dari a2, menterimu menyerang e2, dengan raja hitam tepat di belakangnya: pion tak bisa maju lagi."
           }
         },
         {
@@ -308,101 +716,293 @@
           "gagneTout": true,
           "consigne": {
             "en": "The pawn on d2 is about to queen, and your queen is far away. Pin it against its king.",
-            "fr": "Le pion d2 va faire dame, et ta dame est loin. Cloue-le contre son roi."
+            "fr": "Le pion d2 va faire dame, et ta dame est loin. Cloue-le contre son roi.",
+            "es": "El peón d2 va a coronar, y tu dama está lejos. Clávalo contra su rey.",
+            "pt": "O peão d2 vai virar dama, e sua dama está longe. Crave-o contra seu rei.",
+            "de": "Der Bauer d2 wird gleich zur Dame, und deine Dame ist weit weg. Fessle ihn an seinen König.",
+            "ru": "Пешка d2 вот-вот станет ферзём, а твой ферзь далеко. Свяжи её с королём.",
+            "it": "Il pedone d2 sta per andare a donna, e la tua donna è lontana. Inchiodalo contro il suo re.",
+            "tr": "d2 piyonu vezir olmak üzere ve vezirin uzakta. Onu şahına karşı açmaza al.",
+            "pl": "Pion d2 zaraz zostanie hetmanem, a twój hetman jest daleko. Zwiąż go z jego królem.",
+            "id": "Pion d2 akan jadi menteri, dan menterimu jauh. Lakukan pin padanya terhadap rajanya."
           },
           "faux": {
             "a8a7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8b7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a8b8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8a1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8b2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8b8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8c3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8d8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8e8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8f6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8f8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8g7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8g8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h8h6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your queen on h2, pinning the pawn.",
-            "fr": "L'idée de la leçon : ta dame en h2, qui cloue le pion."
+            "fr": "L'idée de la leçon : ta dame en h2, qui cloue le pion.",
+            "es": "La idea de la lección: tu dama en h2, que clava el peón.",
+            "pt": "A ideia da lição: sua dama em h2, cravando o peão.",
+            "de": "Die Idee der Lektion: deine Dame auf h2, die den Bauern fesselt.",
+            "ru": "Идея урока: ферзь на h2, который связывает пешку.",
+            "it": "L'idea della lezione: la tua donna in h2, che inchioda il pedone.",
+            "tr": "Dersin fikri: vezirin h2'de, piyonu açmaza alıyor.",
+            "pl": "Pomysł lekcji: hetman na h2, który wiąże piona.",
+            "id": "Ide pelajaran ini: menterimu di h2, melakukan pin pada pion."
           },
           "mieux": {
             "en": "Look for the square from which your queen pins the pawn against the black king.",
-            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir."
+            "fr": "Cherche la case d'où ta dame cloue le pion contre le roi noir.",
+            "es": "Busca la casilla desde donde tu dama clava el peón contra el rey negro.",
+            "pt": "Procure a casa de onde sua dama crava o peão contra o rei preto.",
+            "de": "Such das Feld, von dem aus deine Dame den Bauern an den schwarzen König fesselt.",
+            "ru": "Найди поле, с которого ферзь связывает пешку с чёрным королём.",
+            "it": "Cerca la casa da cui la tua donna inchioda il pedone contro il re nero.",
+            "tr": "Vezirinin piyonu siyah şaha karşı açmaza alacağı kareyi ara.",
+            "pl": "Szukaj pola, z którego twój hetman wiąże piona z czarnym królem.",
+            "id": "Cari petak tempat menterimu melakukan pin pada pion terhadap raja hitam."
           },
           "apres": {
             "en": "From h2, your queen attacks d2, with the black king right behind: the pawn can no longer move.",
-            "fr": "De h2, ta dame attaque d2, avec le roi noir juste derrière : le pion ne peut plus avancer."
+            "fr": "De h2, ta dame attaque d2, avec le roi noir juste derrière : le pion ne peut plus avancer.",
+            "es": "Desde h2, tu dama ataca d2, con el rey negro justo detrás: el peón ya no puede avanzar.",
+            "pt": "De h2, sua dama ataca d2, com o rei preto logo atrás: o peão não pode mais avançar.",
+            "de": "Von h2 aus greift deine Dame d2 an, mit dem schwarzen König direkt dahinter: Der Bauer kann nicht mehr vorrücken.",
+            "ru": "С h2 ферзь нападает на d2, а чёрный король стоит прямо за ней: пешка больше не может идти вперёд.",
+            "it": "Da h2, la tua donna attacca d2, con il re nero subito dietro: il pedone non può più avanzare.",
+            "tr": "Vezirin h2'den d2'ye saldırıyor ve siyah şah hemen arkasında: piyon artık ilerleyemez.",
+            "pl": "Z h2 twój hetman atakuje d2, a czarny król stoi tuż za nim: pion nie może już iść naprzód.",
+            "id": "Dari h2, menterimu menyerang d2, dengan raja hitam tepat di belakangnya: pion tak bisa maju lagi."
           }
         }
       ]
@@ -410,11 +1010,27 @@
     {
       "titre": {
         "en": "The check that gains time",
-        "fr": "L'échec qui gagne du temps"
+        "fr": "L'échec qui gagne du temps",
+        "es": "El jaque que gana tiempo",
+        "pt": "O xeque que ganha tempo",
+        "de": "Das Schach, das Zeit gewinnt",
+        "ru": "Шах, который выигрывает время",
+        "it": "Lo scacco che guadagna tempo",
+        "tr": "Zaman kazandıran şah",
+        "pl": "Szach, który zyskuje czas",
+        "id": "Skak yang menghemat waktu"
       },
       "intro": {
         "en": "Is your queen far from the pawn? Give check: the enemy king has to move instead of queening, and your queen gets closer.",
-        "fr": "Ta dame est loin du pion ? Donne échec : le roi adverse doit bouger au lieu de faire dame, et ta dame se rapproche."
+        "fr": "Ta dame est loin du pion ? Donne échec : le roi adverse doit bouger au lieu de faire dame, et ta dame se rapproche.",
+        "es": "¿Tu dama está lejos del peón? Da jaque: el rey rival tiene que moverse en vez de coronar, y tu dama se acerca.",
+        "pt": "Sua dama está longe do peão? Dê xeque: o rei adversário precisa se mexer em vez de fazer dama, e sua dama se aproxima.",
+        "de": "Deine Dame ist weit vom Bauern weg? Gib Schach: Der gegnerische König muss ziehen, statt eine Dame zu machen, und deine Dame kommt näher.",
+        "ru": "Ферзь далеко от пешки? Дай шах: чужой король должен уйти вместо того, чтобы провести ферзя, а твой ферзь приближается.",
+        "it": "La tua donna è lontana dal pedone? Dai scacco: il re avversario deve muoversi invece di andare a donna, e la tua donna si avvicina.",
+        "tr": "Vezirin piyondan uzak mı? Şah çek: rakip şah vezir çıkmak yerine hamle yapmak zorunda kalır ve vezirin yaklaşır.",
+        "pl": "Twój hetman jest daleko od piona? Daj szacha: przeciwny król musi się ruszyć zamiast robić hetmana, a twój hetman się zbliża.",
+        "id": "Menterimu jauh dari pion? Beri skak: raja lawan harus bergerak, bukannya membuat menteri, dan menterimu makin dekat."
       },
       "exos": [
         {
@@ -442,69 +1058,197 @@
           "gagneTout": true,
           "consigne": {
             "en": "The pawn on e2 is about to queen. Give the check that brings your queen closer.",
-            "fr": "Le pion e2 va faire dame. Donne l'échec qui rapproche ta dame."
+            "fr": "Le pion e2 va faire dame. Donne l'échec qui rapproche ta dame.",
+            "es": "El peón e2 va a coronar. Da el jaque que acerca tu dama.",
+            "pt": "O peão e2 vai virar dama. Dê o xeque que aproxima sua dama.",
+            "de": "Der Bauer e2 wird gleich zur Dame. Gib das Schach, das deine Dame näher bringt.",
+            "ru": "Пешка e2 вот-вот станет ферзём. Дай шах, который приближает ферзя.",
+            "it": "Il pedone e2 sta per andare a donna. Dai lo scacco che avvicina la tua donna.",
+            "tr": "e2 piyonu vezir olmak üzere. Vezirini yaklaştıran şahı çek.",
+            "pl": "Pion e2 zaraz zostanie hetmanem. Daj szacha, który przybliża twojego hetmana.",
+            "id": "Pion e2 akan jadi menteri. Beri skak yang mendekatkan menterimu."
           },
           "faux": {
             "e4a4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4b1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4b4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4h4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4h7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: check on f4, on the black king's file.",
-            "fr": "L'idée de la leçon : échec en f4, sur la colonne du roi noir."
+            "fr": "L'idée de la leçon : échec en f4, sur la colonne du roi noir.",
+            "es": "La idea de la lección: jaque en f4, en la columna del rey negro.",
+            "pt": "A ideia da lição: xeque em f4, na coluna do rei preto.",
+            "de": "Die Idee der Lektion: Schach auf f4, auf der Linie des schwarzen Königs.",
+            "ru": "Идея урока: шах на f4, по вертикали чёрного короля.",
+            "it": "L'idea della lezione: scacco in f4, sulla colonna del re nero.",
+            "tr": "Dersin fikri: f4'te şah, siyah şahın sütununda.",
+            "pl": "Pomysł lekcji: szach na f4, na kolumnie czarnego króla.",
+            "id": "Ide pelajaran ini: skak di f4, di kolom raja hitam."
           },
           "mieux": {
             "en": "Look for a check that brings your queen closer to the pawn.",
-            "fr": "Cherche un échec qui rapproche ta dame du pion."
+            "fr": "Cherche un échec qui rapproche ta dame du pion.",
+            "es": "Busca un jaque que acerque tu dama al peón.",
+            "pt": "Procure um xeque que aproxime sua dama do peão.",
+            "de": "Such ein Schach, das deine Dame näher an den Bauern bringt.",
+            "ru": "Найди шах, который приближает ферзя к пешке.",
+            "it": "Cerca uno scacco che avvicini la tua donna al pedone.",
+            "tr": "Vezirini piyona yaklaştıran bir şah ara.",
+            "pl": "Szukaj szacha, który przybliża twojego hetmana do piona.",
+            "id": "Cari skak yang mendekatkan menterimu ke pion."
           },
           "apres": {
             "en": "Check: the black king must move before queening, and your queen will have time to guard e1.",
-            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder e1."
+            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder e1.",
+            "es": "Jaque: el rey negro debe moverse antes de coronar, y tu dama tendrá tiempo de controlar e1.",
+            "pt": "Xeque: o rei preto precisa se mexer antes de fazer dama, e sua dama terá tempo de controlar e1.",
+            "de": "Schach: Der schwarze König muss ziehen, bevor er eine Dame macht, und deine Dame hat Zeit, e1 zu bewachen.",
+            "ru": "Шах: чёрный король должен уйти, прежде чем провести ферзя, и твой ферзь успеет взять под контроль e1.",
+            "it": "Scacco: il re nero deve muoversi prima di andare a donna, e la tua donna avrà il tempo di controllare e1.",
+            "tr": "Şah: siyah şah vezir çıkmadan önce hamle yapmak zorunda ve vezirin e1'i tutmaya vakit bulacak.",
+            "pl": "Szach: czarny król musi się ruszyć, zanim zrobi hetmana, a twój hetman zdąży przypilnować e1.",
+            "id": "Skak: raja hitam harus bergerak sebelum membuat menteri, dan menterimu akan sempat menjaga e1."
           }
         },
         {
@@ -533,69 +1277,197 @@
           "gagneTout": true,
           "consigne": {
             "en": "Same idea with the pawn on d2. Give the check that brings your queen closer.",
-            "fr": "Même idée avec le pion d2. Donne l'échec qui rapproche ta dame."
+            "fr": "Même idée avec le pion d2. Donne l'échec qui rapproche ta dame.",
+            "es": "La misma idea con el peón d2. Da el jaque que acerca tu dama.",
+            "pt": "A mesma ideia com o peão d2. Dê o xeque que aproxima sua dama.",
+            "de": "Dieselbe Idee mit dem Bauern d2. Gib das Schach, das deine Dame näher bringt.",
+            "ru": "Та же идея с пешкой d2. Дай шах, который приближает ферзя.",
+            "it": "Stessa idea con il pedone d2. Dai lo scacco che avvicina la tua donna.",
+            "tr": "d2 piyonuyla aynı fikir. Vezirini yaklaştıran şahı çek.",
+            "pl": "Ten sam pomysł z pionem d2. Daj szacha, który przybliża twojego hetmana.",
+            "id": "Ide yang sama dengan pion d2. Beri skak yang mendekatkan menterimu."
           },
           "faux": {
             "d4a4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4a7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4g1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4g4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4h4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: check on c4, on the black king's file.",
-            "fr": "L'idée de la leçon : échec en c4, sur la colonne du roi noir."
+            "fr": "L'idée de la leçon : échec en c4, sur la colonne du roi noir.",
+            "es": "La idea de la lección: jaque en c4, en la columna del rey negro.",
+            "pt": "A ideia da lição: xeque em c4, na coluna do rei preto.",
+            "de": "Die Idee der Lektion: Schach auf c4, auf der Linie des schwarzen Königs.",
+            "ru": "Идея урока: шах на c4, по вертикали чёрного короля.",
+            "it": "L'idea della lezione: scacco in c4, sulla colonna del re nero.",
+            "tr": "Dersin fikri: c4'te şah, siyah şahın sütununda.",
+            "pl": "Pomysł lekcji: szach na c4, na kolumnie czarnego króla.",
+            "id": "Ide pelajaran ini: skak di c4, di kolom raja hitam."
           },
           "mieux": {
             "en": "Look for a check that brings your queen closer to the pawn.",
-            "fr": "Cherche un échec qui rapproche ta dame du pion."
+            "fr": "Cherche un échec qui rapproche ta dame du pion.",
+            "es": "Busca un jaque que acerque tu dama al peón.",
+            "pt": "Procure um xeque que aproxime sua dama do peão.",
+            "de": "Such ein Schach, das deine Dame näher an den Bauern bringt.",
+            "ru": "Найди шах, который приближает ферзя к пешке.",
+            "it": "Cerca uno scacco che avvicini la tua donna al pedone.",
+            "tr": "Vezirini piyona yaklaştıran bir şah ara.",
+            "pl": "Szukaj szacha, który przybliża twojego hetmana do piona.",
+            "id": "Cari skak yang mendekatkan menterimu ke pion."
           },
           "apres": {
             "en": "Check: the black king must move before queening, and your queen will have time to guard d1.",
-            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder d1."
+            "fr": "Échec : le roi noir doit bouger avant de faire dame, et ta dame aura le temps de garder d1.",
+            "es": "Jaque: el rey negro debe moverse antes de coronar, y tu dama tendrá tiempo de controlar d1.",
+            "pt": "Xeque: o rei preto precisa se mexer antes de fazer dama, e sua dama terá tempo de controlar d1.",
+            "de": "Schach: Der schwarze König muss ziehen, bevor er eine Dame macht, und deine Dame hat Zeit, d1 zu bewachen.",
+            "ru": "Шах: чёрный король должен уйти, прежде чем провести ферзя, и твой ферзь успеет взять под контроль d1.",
+            "it": "Scacco: il re nero deve muoversi prima di andare a donna, e la tua donna avrà il tempo di controllare d1.",
+            "tr": "Şah: siyah şah vezir çıkmadan önce hamle yapmak zorunda ve vezirin d1'i tutmaya vakit bulacak.",
+            "pl": "Szach: czarny król musi się ruszyć, zanim zrobi hetmana, a twój hetman zdąży przypilnować d1.",
+            "id": "Skak: raja hitam harus bergerak sebelum membuat menteri, dan menterimu akan sempat menjaga d1."
           }
         }
       ]
@@ -603,11 +1475,27 @@
     {
       "titre": {
         "en": "The king in front of its pawn",
-        "fr": "Le roi devant son pion"
+        "fr": "Le roi devant son pion",
+        "es": "El rey delante de su peón",
+        "pt": "O rei na frente do próprio peão",
+        "de": "Der König vor seinem Bauern",
+        "ru": "Король перед своей пешкой",
+        "it": "Il re davanti al suo pedone",
+        "tr": "Piyonunun önündeki şah",
+        "pl": "Król przed swoim pionem",
+        "id": "Raja di depan pionnya"
       },
       "intro": {
         "en": "With checks, force the enemy king to stand in front of its pawn. While it's there, the pawn can't move, and your king gets one step closer.",
-        "fr": "Avec des échecs, oblige le roi adverse à se mettre devant son pion. Tant qu'il y est, le pion ne peut pas avancer, et ton roi se rapproche d'un pas."
+        "fr": "Avec des échecs, oblige le roi adverse à se mettre devant son pion. Tant qu'il y est, le pion ne peut pas avancer, et ton roi se rapproche d'un pas.",
+        "es": "Con jaques, obliga al rey rival a ponerse delante de su peón. Mientras está ahí, el peón no puede avanzar, y tu rey se acerca un paso.",
+        "pt": "Com xeques, obrigue o rei adversário a se colocar na frente do próprio peão. Enquanto ele está ali, o peão não pode avançar, e seu rei se aproxima um passo.",
+        "de": "Zwing den gegnerischen König mit Schachs, sich vor seinen Bauern zu stellen. Solange er dort steht, kann der Bauer nicht vorrücken, und dein König kommt einen Schritt näher.",
+        "ru": "Шахами заставь чужого короля встать перед своей пешкой. Пока он там, пешка не может идти, а твой король приближается на шаг.",
+        "it": "Con gli scacchi, costringi il re avversario a mettersi davanti al suo pedone. Finché resta lì, il pedone non può avanzare, e il tuo re si avvicina di un passo.",
+        "tr": "Şah çekerek rakip şahı kendi piyonunun önüne geçmeye zorla. O orada durdukça piyon ilerleyemez ve senin şahın bir adım yaklaşır.",
+        "pl": "Szachami zmuś przeciwnego króla, by stanął przed swoim pionem. Dopóki tam stoi, pion nie może iść naprzód, a twój król zbliża się o krok.",
+        "id": "Dengan skak, paksa raja lawan berdiri di depan pionnya. Selama ia di sana, pion tak bisa maju, dan rajamu mendekat satu langkah."
       },
       "exos": [
         {
@@ -646,113 +1534,329 @@
           "gagneTout": true,
           "consigne": {
             "en": "Give the check that forces the black king in front of its pawn.",
-            "fr": "Donne l'échec qui oblige le roi noir à se mettre devant son pion."
+            "fr": "Donne l'échec qui oblige le roi noir à se mettre devant son pion.",
+            "es": "Da el jaque que obliga al rey negro a ponerse delante de su peón.",
+            "pt": "Dê o xeque que obriga o rei preto a se colocar na frente do próprio peão.",
+            "de": "Gib das Schach, das den schwarzen König zwingt, sich vor seinen Bauern zu stellen.",
+            "ru": "Дай шах, который заставит чёрного короля встать перед своей пешкой.",
+            "it": "Dai lo scacco che costringe il re nero a mettersi davanti al suo pedone.",
+            "tr": "Siyah şahı kendi piyonunun önüne geçmeye zorlayan şahı çek.",
+            "pl": "Daj szacha, który zmusi czarnego króla, by stanął przed swoim pionem.",
+            "id": "Beri skak yang memaksa raja hitam berdiri di depan pionnya."
           },
           "faux": {
             "d3a6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3b1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3b3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3b5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3c2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3d8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3e2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3f1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3f3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3f5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3g3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3g6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3h3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d3h7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h1g1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h1g2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "h1h2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: check on c3, to push the black king to d1.",
-            "fr": "L'idée de la leçon : échec en c3, pour pousser le roi noir en d1."
+            "fr": "L'idée de la leçon : échec en c3, pour pousser le roi noir en d1.",
+            "es": "La idea de la lección: jaque en c3, para empujar al rey negro a d1.",
+            "pt": "A ideia da lição: xeque em c3, para empurrar o rei preto para d1.",
+            "de": "Die Idee der Lektion: Schach auf c3, um den schwarzen König nach d1 zu drängen.",
+            "ru": "Идея урока: шах на c3, чтобы загнать чёрного короля на d1.",
+            "it": "L'idea della lezione: scacco in c3, per spingere il re nero in d1.",
+            "tr": "Dersin fikri: siyah şahı d1'e itmek için c3'te şah.",
+            "pl": "Pomysł lekcji: szach na c3, by zepchnąć czarnego króla na d1.",
+            "id": "Ide pelajaran ini: skak di c3, untuk mendorong raja hitam ke d1."
           },
           "mieux": {
             "en": "Look for the check that pushes the black king in front of its pawn.",
-            "fr": "Cherche l'échec qui pousse le roi noir devant son pion."
+            "fr": "Cherche l'échec qui pousse le roi noir devant son pion.",
+            "es": "Busca el jaque que empuja al rey negro delante de su peón.",
+            "pt": "Procure o xeque que empurra o rei preto para a frente do próprio peão.",
+            "de": "Such das Schach, das den schwarzen König vor seinen Bauern drängt.",
+            "ru": "Найди шах, который загонит чёрного короля перед его пешкой.",
+            "it": "Cerca lo scacco che spinge il re nero davanti al suo pedone.",
+            "tr": "Siyah şahı kendi piyonunun önüne iten şahı ara.",
+            "pl": "Szukaj szacha, który zepchnie czarnego króla przed jego piona.",
+            "id": "Cari skak yang mendorong raja hitam ke depan pionnya."
           },
           "apres": {
             "en": "The black king has to go to d1, in front of its pawn, or you take the pawn: your king has time to take a step.",
-            "fr": "Le roi noir doit aller en d1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas."
+            "fr": "Le roi noir doit aller en d1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas.",
+            "es": "El rey negro tiene que ir a d1, delante de su peón, o capturas el peón: tu rey tiene tiempo de dar un paso.",
+            "pt": "O rei preto precisa ir para d1, na frente do próprio peão, senão você captura o peão: seu rei tem tempo de dar um passo.",
+            "de": "Der schwarze König muss nach d1, vor seinen Bauern, sonst schlägst du den Bauern: Dein König hat Zeit für einen Schritt.",
+            "ru": "Чёрный король должен пойти на d1, перед своей пешкой, иначе ты возьмёшь пешку: твой король успевает сделать шаг.",
+            "it": "Il re nero deve andare in d1, davanti al suo pedone, altrimenti prendi il pedone: il tuo re ha il tempo di fare un passo.",
+            "tr": "Siyah şah kendi piyonunun önüne, d1'e gitmek zorunda, yoksa piyonu alırsın: şahının bir adım atmaya vakti olur.",
+            "pl": "Czarny król musi pójść na d1, przed swojego piona, inaczej zbijesz piona: twój król zdąży zrobić krok.",
+            "id": "Raja hitam harus ke d1, di depan pionnya, atau kamu memakan pion itu: rajamu sempat melangkah satu kali."
           }
         },
         {
@@ -789,113 +1893,329 @@
           "gagneTout": true,
           "consigne": {
             "en": "Same idea on the other side. Give the right check.",
-            "fr": "Même idée de l'autre côté. Donne le bon échec."
+            "fr": "Même idée de l'autre côté. Donne le bon échec.",
+            "es": "La misma idea en el otro lado. Da el jaque correcto.",
+            "pt": "A mesma ideia do outro lado. Dê o xeque certo.",
+            "de": "Dieselbe Idee auf der anderen Seite. Gib das richtige Schach.",
+            "ru": "Та же идея на другом фланге. Дай нужный шах.",
+            "it": "Stessa idea dall'altra parte. Dai lo scacco giusto.",
+            "tr": "Öbür tarafta aynı fikir. Doğru şahı çek.",
+            "pl": "Ten sam pomysł po drugiej stronie. Daj właściwego szacha.",
+            "id": "Ide yang sama di sisi lain. Beri skak yang tepat."
           },
           "faux": {
             "a1a2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a1b1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "a1b2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3a3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3a7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3b3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3b6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3c1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3c3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3c5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3d2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e7": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3e8": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3f2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3g1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3g3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3g5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e3h6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: check on f3, to push the black king to e1.",
-            "fr": "L'idée de la leçon : échec en f3, pour pousser le roi noir en e1."
+            "fr": "L'idée de la leçon : échec en f3, pour pousser le roi noir en e1.",
+            "es": "La idea de la lección: jaque en f3, para empujar al rey negro a e1.",
+            "pt": "A ideia da lição: xeque em f3, para empurrar o rei preto para e1.",
+            "de": "Die Idee der Lektion: Schach auf f3, um den schwarzen König nach e1 zu drängen.",
+            "ru": "Идея урока: шах на f3, чтобы загнать чёрного короля на e1.",
+            "it": "L'idea della lezione: scacco in f3, per spingere il re nero in e1.",
+            "tr": "Dersin fikri: siyah şahı e1'e itmek için f3'te şah.",
+            "pl": "Pomysł lekcji: szach na f3, by zepchnąć czarnego króla na e1.",
+            "id": "Ide pelajaran ini: skak di f3, untuk mendorong raja hitam ke e1."
           },
           "mieux": {
             "en": "Look for the check that pushes the black king in front of its pawn.",
-            "fr": "Cherche l'échec qui pousse le roi noir devant son pion."
+            "fr": "Cherche l'échec qui pousse le roi noir devant son pion.",
+            "es": "Busca el jaque que empuja al rey negro delante de su peón.",
+            "pt": "Procure o xeque que empurra o rei preto para a frente do próprio peão.",
+            "de": "Such das Schach, das den schwarzen König vor seinen Bauern drängt.",
+            "ru": "Найди шах, который загонит чёрного короля перед его пешкой.",
+            "it": "Cerca lo scacco che spinge il re nero davanti al suo pedone.",
+            "tr": "Siyah şahı kendi piyonunun önüne iten şahı ara.",
+            "pl": "Szukaj szacha, który zepchnie czarnego króla przed jego piona.",
+            "id": "Cari skak yang mendorong raja hitam ke depan pionnya."
           },
           "apres": {
             "en": "The black king has to go to e1, in front of its pawn, or you take the pawn: your king has time to take a step.",
-            "fr": "Le roi noir doit aller en e1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas."
+            "fr": "Le roi noir doit aller en e1, devant son pion, sinon tu prends le pion : ton roi a le temps de faire un pas.",
+            "es": "El rey negro tiene que ir a e1, delante de su peón, o capturas el peón: tu rey tiene tiempo de dar un paso.",
+            "pt": "O rei preto precisa ir para e1, na frente do próprio peão, senão você captura o peão: seu rei tem tempo de dar um passo.",
+            "de": "Der schwarze König muss nach e1, vor seinen Bauern, sonst schlägst du den Bauern: Dein König hat Zeit für einen Schritt.",
+            "ru": "Чёрный король должен пойти на e1, перед своей пешкой, иначе ты возьмёшь пешку: твой король успевает сделать шаг.",
+            "it": "Il re nero deve andare in e1, davanti al suo pedone, altrimenti prendi il pedone: il tuo re ha il tempo di fare un passo.",
+            "tr": "Siyah şah kendi piyonunun önüne, e1'e gitmek zorunda, yoksa piyonu alırsın: şahının bir adım atmaya vakti olur.",
+            "pl": "Czarny król musi pójść na e1, przed swojego piona, inaczej zbijesz piona: twój król zdąży zrobić krok.",
+            "id": "Raja hitam harus ke e1, di depan pionnya, atau kamu memakan pion itu: rajamu sempat melangkah satu kali."
           }
         }
       ]
@@ -903,11 +2223,27 @@
     {
       "titre": {
         "en": "The bishop's pawn",
-        "fr": "Le pion du fou"
+        "fr": "Le pion du fou",
+        "es": "El peón del alfil",
+        "pt": "O peão do bispo",
+        "de": "Der Läuferbauer",
+        "ru": "Слоновая пешка",
+        "it": "Il pedone dell'alfiere",
+        "tr": "Fil piyonu",
+        "pl": "Pion gońcowy",
+        "id": "Pion gajah"
       },
       "intro": {
         "en": "Against a bishop's pawn, the enemy king hides in the corner: if you take the pawn, it's stalemate. But if your king is very close, there's something better: a checkmate.",
-        "fr": "Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pion, c'est pat. Mais si ton roi est tout près, il y a mieux : un mat."
+        "fr": "Contre un pion du fou, le roi adverse se cache dans le coin : si tu prends le pion, c'est pat. Mais si ton roi est tout près, il y a mieux : un mat.",
+        "es": "Contra un peón del alfil, el rey rival se esconde en la esquina: si capturas el peón, es ahogado. Pero si tu rey está muy cerca, hay algo mejor: un mate.",
+        "pt": "Contra um peão do bispo, o rei adversário se esconde no canto: se você capturar o peão, é afogamento. Mas se seu rei estiver bem perto, há coisa melhor: um mate.",
+        "de": "Gegen einen Läuferbauern versteckt sich der gegnerische König in der Ecke: Schlägst du den Bauern, ist es patt. Steht dein König aber ganz nah, gibt es Besseres: ein Matt.",
+        "ru": "Против слоновой пешки чужой король прячется в углу: если взять пешку, будет пат. Но если твой король совсем рядом, есть кое-что получше: мат.",
+        "it": "Contro un pedone dell'alfiere, il re avversario si nasconde nell'angolo: se prendi il pedone, è stallo. Ma se il tuo re è vicinissimo, c'è di meglio: un matto.",
+        "tr": "Bir fil piyonuna karşı rakip şah köşeye saklanır: piyonu alırsan pat olur. Ama şahın çok yakındaysa daha iyisi var: mat.",
+        "pl": "Przeciw pionowi gońcowemu przeciwny król chowa się w rogu: jeśli zbijesz piona, będzie pat. Ale jeśli twój król jest tuż obok, jest coś lepszego: mat.",
+        "id": "Melawan pion gajah, raja lawan bersembunyi di sudut: jika kamu memakan pionnya, terjadi pat. Tapi jika rajamu dekat sekali, ada yang lebih baik: skakmat."
       },
       "exos": [
         {
@@ -943,97 +2279,281 @@
           ],
           "consigne": {
             "en": "Taking the pawn on c2 would be stalemate. Bring your king closer: the mate is coming.",
-            "fr": "Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive."
+            "fr": "Prendre le pion c2 ferait pat. Approche ton roi : le mat arrive.",
+            "es": "Capturar el peón c2 sería ahogado. Acerca tu rey: el mate llega.",
+            "pt": "Capturar o peão c2 seria afogamento. Aproxime seu rei: o mate está chegando.",
+            "de": "Den Bauern c2 zu schlagen wäre patt. Bring deinen König näher: Das Matt kommt.",
+            "ru": "Взятие пешки c2 дало бы пат. Подведи короля: мат уже близко.",
+            "it": "Prendere il pedone c2 darebbe stallo. Avvicina il tuo re: il matto arriva.",
+            "tr": "c2 piyonunu almak pat olurdu. Şahını yaklaştır: mat geliyor.",
+            "pl": "Zbicie piona c2 dałoby pata. Zbliż króla: mat nadchodzi.",
+            "id": "Memakan pion c2 akan membuat pat. Dekatkan rajamu: skakmat segera datang."
           },
           "faux": {
             "d2c2": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d2a5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2b4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2c3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2d1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2d3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2e1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2e2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2e3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2f2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2f4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2g2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2g5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2h2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d2h6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4c5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4d5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4e4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "d4e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your king to c3, very close to the corner.",
-            "fr": "L'idée de la leçon : ton roi en c3, tout près du coin."
+            "fr": "L'idée de la leçon : ton roi en c3, tout près du coin.",
+            "es": "La idea de la lección: tu rey en c3, muy cerca de la esquina.",
+            "pt": "A ideia da lição: seu rei em c3, bem perto do canto.",
+            "de": "Die Idee der Lektion: dein König nach c3, ganz nah an der Ecke.",
+            "ru": "Идея урока: король на c3, совсем рядом с углом.",
+            "it": "L'idea della lezione: il tuo re in c3, vicinissimo all'angolo.",
+            "tr": "Dersin fikri: şahın c3'e, köşeye çok yakın.",
+            "pl": "Pomysł lekcji: twój król na c3, tuż przy rogu.",
+            "id": "Ide pelajaran ini: rajamu ke c3, dekat sekali dengan sudut."
           },
           "mieux": {
             "en": "Bring your king closer to the corner, without taking the pawn.",
-            "fr": "Approche ton roi du coin, sans prendre le pion."
+            "fr": "Approche ton roi du coin, sans prendre le pion.",
+            "es": "Acerca tu rey a la esquina, sin capturar el peón.",
+            "pt": "Aproxime seu rei do canto, sem capturar o peão.",
+            "de": "Bring deinen König näher an die Ecke, ohne den Bauern zu schlagen.",
+            "ru": "Подведи короля к углу, не забирая пешку.",
+            "it": "Avvicina il re all'angolo, senza prendere il pedone.",
+            "tr": "Piyonu almadan şahını köşeye yaklaştır.",
+            "pl": "Zbliż króla do rogu, nie bijąc piona.",
+            "id": "Dekatkan rajamu ke sudut, tanpa memakan pion."
           },
           "apres": {
             "en": "Your king is very close: whatever Black plays, you checkmate in two moves at most.",
-            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus."
+            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.",
+            "es": "Tu rey está muy cerca: jueguen lo que jueguen las negras, das mate en dos jugadas como mucho.",
+            "pt": "Seu rei está bem perto: seja qual for o lance das pretas, você dá mate em dois lances no máximo.",
+            "de": "Dein König steht ganz nah: Was Schwarz auch spielt, du setzt in höchstens zwei Zügen matt.",
+            "ru": "Твой король совсем рядом: что бы ни сыграли чёрные, ты ставишь мат не больше чем в два хода.",
+            "it": "Il tuo re è vicinissimo: qualunque cosa giochi il Nero, dai matto in due mosse al massimo.",
+            "tr": "Şahın çok yakında: Siyah ne oynarsa oynasın, en fazla iki hamlede mat edersin.",
+            "pl": "Twój król jest tuż obok: cokolwiek zagrają czarne, dasz mata najwyżej w dwóch ruchach.",
+            "id": "Rajamu dekat sekali: apa pun langkah Hitam, kamu memberi skakmat paling lama dalam dua langkah."
           }
         },
         {
@@ -1069,97 +2589,281 @@
           ],
           "consigne": {
             "en": "Same thing with the pawn on f2. Don't stalemate: find the mate.",
-            "fr": "Même chose avec le pion f2. Ne fais pas pat : trouve le mat."
+            "fr": "Même chose avec le pion f2. Ne fais pas pat : trouve le mat.",
+            "es": "Lo mismo con el peón f2. No hagas ahogado: encuentra el mate.",
+            "pt": "A mesma coisa com o peão f2. Não dê afogamento: encontre o mate.",
+            "de": "Dasselbe mit dem Bauern f2. Mach kein Patt: Finde das Matt.",
+            "ru": "То же самое с пешкой f2. Не допусти пата: найди мат.",
+            "it": "Stessa cosa con il pedone f2. Non dare stallo: trova il matto.",
+            "tr": "f2 piyonuyla aynı şey. Pat yapma: matı bul.",
+            "pl": "To samo z pionem f2. Nie dawaj pata: znajdź mata.",
+            "id": "Hal yang sama dengan pion f2. Jangan buat pat: temukan skakmatnya."
           },
           "faux": {
             "e2f2": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "e2a2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2a6": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2b2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2b5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2c2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2c4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2d1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2d2": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2d3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2e1": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2e3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2f3": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2g4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e2h5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4d4": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4d5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4e5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             },
             "e4f5": {
               "en": "You would no longer win.",
-              "fr": "Tu ne gagnerais plus."
+              "fr": "Tu ne gagnerais plus.",
+              "es": "Ya no ganarías.",
+              "pt": "Você não ganharia mais.",
+              "de": "Du würdest nicht mehr gewinnen.",
+              "ru": "Так уже не выиграть.",
+              "it": "Non vinceresti più.",
+              "tr": "Artık kazanamazdın.",
+              "pl": "Tak już nie wygrasz.",
+              "id": "Kamu tidak akan menang lagi."
             }
           },
           "idee": {
             "en": "The idea of the lesson: your king to f3, very close to the corner.",
-            "fr": "L'idée de la leçon : ton roi en f3, tout près du coin."
+            "fr": "L'idée de la leçon : ton roi en f3, tout près du coin.",
+            "es": "La idea de la lección: tu rey en f3, muy cerca de la esquina.",
+            "pt": "A ideia da lição: seu rei em f3, bem perto do canto.",
+            "de": "Die Idee der Lektion: dein König nach f3, ganz nah an der Ecke.",
+            "ru": "Идея урока: король на f3, совсем рядом с углом.",
+            "it": "L'idea della lezione: il tuo re in f3, vicinissimo all'angolo.",
+            "tr": "Dersin fikri: şahın f3'e, köşeye çok yakın.",
+            "pl": "Pomysł lekcji: twój król na f3, tuż przy rogu.",
+            "id": "Ide pelajaran ini: rajamu ke f3, dekat sekali dengan sudut."
           },
           "mieux": {
             "en": "Bring your king closer to the corner, without taking the pawn.",
-            "fr": "Approche ton roi du coin, sans prendre le pion."
+            "fr": "Approche ton roi du coin, sans prendre le pion.",
+            "es": "Acerca tu rey a la esquina, sin capturar el peón.",
+            "pt": "Aproxime seu rei do canto, sem capturar o peão.",
+            "de": "Bring deinen König näher an die Ecke, ohne den Bauern zu schlagen.",
+            "ru": "Подведи короля к углу, не забирая пешку.",
+            "it": "Avvicina il re all'angolo, senza prendere il pedone.",
+            "tr": "Piyonu almadan şahını köşeye yaklaştır.",
+            "pl": "Zbliż króla do rogu, nie bijąc piona.",
+            "id": "Dekatkan rajamu ke sudut, tanpa memakan pion."
           },
           "apres": {
             "en": "Your king is very close: whatever Black plays, you checkmate in two moves at most.",
-            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus."
+            "fr": "Ton roi est tout près : quoi que jouent les Noirs, tu fais mat en deux coups au plus.",
+            "es": "Tu rey está muy cerca: jueguen lo que jueguen las negras, das mate en dos jugadas como mucho.",
+            "pt": "Seu rei está bem perto: seja qual for o lance das pretas, você dá mate em dois lances no máximo.",
+            "de": "Dein König steht ganz nah: Was Schwarz auch spielt, du setzt in höchstens zwei Zügen matt.",
+            "ru": "Твой король совсем рядом: что бы ни сыграли чёрные, ты ставишь мат не больше чем в два хода.",
+            "it": "Il tuo re è vicinissimo: qualunque cosa giochi il Nero, dai matto in due mosse al massimo.",
+            "tr": "Şahın çok yakında: Siyah ne oynarsa oynasın, en fazla iki hamlede mat edersin.",
+            "pl": "Twój król jest tuż obok: cokolwiek zagrają czarne, dasz mata najwyżej w dwóch ruchach.",
+            "id": "Rajamu dekat sekali: apa pun langkah Hitam, kamu memberi skakmat paling lama dalam dua langkah."
           }
         }
       ]
@@ -1167,11 +2871,27 @@
     {
       "titre": {
         "en": "The rook's pawn",
-        "fr": "Le pion de la tour"
+        "fr": "Le pion de la tour",
+        "es": "El peón de la torre",
+        "pt": "O peão da torre",
+        "de": "Der Randbauer",
+        "ru": "Ладейная пешка",
+        "it": "Il pedone di torre",
+        "tr": "Kale piyonu",
+        "pl": "Pion skrajny",
+        "id": "Pion benteng"
       },
       "intro": {
         "en": "With a rook's pawn, the defending king hides in the corner, and stalemate often saves it. When you attack, look for the mate without stalemating. When you defend, stay in the corner.",
-        "fr": "Avec un pion de la tour, le roi qui défend se cache dans le coin, et le pat le sauve souvent. Quand tu attaques, cherche le mat sans faire pat. Quand tu défends, reste dans le coin."
+        "fr": "Avec un pion de la tour, le roi qui défend se cache dans le coin, et le pat le sauve souvent. Quand tu attaques, cherche le mat sans faire pat. Quand tu défends, reste dans le coin.",
+        "es": "Con un peón de la torre, el rey que defiende se esconde en la esquina, y el ahogado a menudo lo salva. Cuando atacas, busca el mate sin hacer ahogado. Cuando defiendes, quédate en la esquina.",
+        "pt": "Com um peão da torre, o rei que defende se esconde no canto, e o afogamento muitas vezes o salva. Quando você ataca, procure o mate sem dar afogamento. Quando você defende, fique no canto.",
+        "de": "Mit einem Randbauern versteckt sich der verteidigende König in der Ecke, und das Patt rettet ihn oft. Wenn du angreifst, such das Matt, ohne Patt zu machen. Wenn du verteidigst, bleib in der Ecke.",
+        "ru": "С ладейной пешкой защищающийся король прячется в углу, и его часто спасает пат. Когда нападаешь, ищи мат без пата. Когда защищаешься, оставайся в углу.",
+        "it": "Con un pedone di torre, il re che difende si nasconde nell'angolo, e spesso lo stallo lo salva. Quando attacchi, cerca il matto senza dare stallo. Quando difendi, resta nell'angolo.",
+        "tr": "Kale piyonuyla savunan şah köşeye saklanır ve onu çoğu zaman pat kurtarır. Saldırırken pat yapmadan matı ara. Savunurken köşede kal.",
+        "pl": "Przy pionie skrajnym broniący się król chowa się w rogu i często ratuje go pat. Gdy atakujesz, szukaj mata bez pata. Gdy się bronisz, zostań w rogu.",
+        "id": "Dengan pion benteng, raja yang bertahan bersembunyi di sudut, dan pat sering menyelamatkannya. Saat menyerang, cari skakmat tanpa membuat pat. Saat bertahan, tetaplah di sudut."
       },
       "exos": [
         {
@@ -1193,45 +2913,125 @@
           ],
           "consigne": {
             "en": "Your king is very close. Checkmate, without stalemating.",
-            "fr": "Ton roi est tout près. Fais mat, sans faire pat."
+            "fr": "Ton roi est tout près. Fais mat, sans faire pat.",
+            "es": "Tu rey está muy cerca. Da mate, sin hacer ahogado.",
+            "pt": "Seu rei está bem perto. Dê mate, sem dar afogamento.",
+            "de": "Dein König steht ganz nah. Setz matt, ohne Patt zu machen.",
+            "ru": "Твой король совсем рядом. Поставь мат, не допустив пата.",
+            "it": "Il tuo re è vicinissimo. Dai matto, senza dare stallo.",
+            "tr": "Şahın çok yakında. Pat yapmadan mat et.",
+            "pl": "Twój król jest tuż obok. Daj mata, nie dając pata.",
+            "id": "Rajamu dekat sekali. Beri skakmat, tanpa membuat pat."
           },
           "faux": {
             "b3a3": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "b3c3": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "b3c2": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d3e4": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d3f5": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d3g6": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d3h7": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             },
             "d3c2": {
               "en": "It's stalemate: the black king can no longer move, and the game is a draw.",
-              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle."
+              "fr": "C'est pat : le roi noir ne peut plus bouger, et la partie est nulle.",
+              "es": "Es ahogado: el rey negro ya no puede moverse, y la partida es tablas.",
+              "pt": "É afogamento: o rei preto não pode mais se mexer, e a partida é empate.",
+              "de": "Es ist patt: Der schwarze König kann nicht mehr ziehen, und die Partie ist remis.",
+              "ru": "Это пат: чёрный король больше не может ходить, и партия заканчивается вничью.",
+              "it": "È stallo: il re nero non può più muoversi, e la partita è patta.",
+              "tr": "Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.",
+              "pl": "To pat: czarny król nie może się już ruszyć, a partia kończy się remisem.",
+              "id": "Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis."
             }
           },
           "apres": {
             "en": "Checkmate: the black king is shut in the corner by its own pawn.",
-            "fr": "Mat : le roi noir est enfermé dans le coin par son propre pion."
+            "fr": "Mat : le roi noir est enfermé dans le coin par son propre pion.",
+            "es": "Mate: el rey negro está encerrado en la esquina por su propio peón.",
+            "pt": "Mate: o rei preto está preso no canto pelo próprio peão.",
+            "de": "Matt: Der schwarze König ist von seinem eigenen Bauern in der Ecke eingesperrt.",
+            "ru": "Мат: чёрный король заперт в углу собственной пешкой.",
+            "it": "Matto: il re nero è chiuso nell'angolo dal suo stesso pedone.",
+            "tr": "Mat: siyah şah kendi piyonu yüzünden köşede kapalı kaldı.",
+            "pl": "Mat: czarny król jest zamknięty w rogu przez własnego piona.",
+            "id": "Skakmat: raja hitam terkurung di sudut oleh pionnya sendiri."
           }
         },
         {
@@ -1242,17 +3042,41 @@
           "controle": "meilleur",
           "consigne": {
             "en": "This time, you are the one with the rook's pawn, and the black queen gives check. Where does your king go?",
-            "fr": "Cette fois, c'est toi qui as le pion de la tour, et la dame noire donne échec. Où va ton roi ?"
+            "fr": "Cette fois, c'est toi qui as le pion de la tour, et la dame noire donne échec. Où va ton roi ?",
+            "es": "Esta vez, eres tú quien tiene el peón de la torre, y la dama negra da jaque. ¿Adónde va tu rey?",
+            "pt": "Desta vez, é você quem tem o peão da torre, e a dama preta dá xeque. Para onde vai seu rei?",
+            "de": "Diesmal hast du den Randbauern, und die schwarze Dame gibt Schach. Wohin geht dein König?",
+            "ru": "На этот раз ладейная пешка у тебя, а чёрный ферзь даёт шах. Куда пойдёт твой король?",
+            "it": "Questa volta, sei tu ad avere il pedone di torre, e la donna nera dà scacco. Dove va il tuo re?",
+            "tr": "Bu kez kale piyonu sende ve siyah vezir şah çekiyor. Şahın nereye gider?",
+            "pl": "Tym razem to ty masz piona skrajnego, a czarny hetman daje szacha. Dokąd idzie twój król?",
+            "id": "Kali ini, kamulah yang punya pion benteng, dan menteri hitam memberi skak. Ke mana rajamu pergi?"
           },
           "faux": {
             "*": {
               "en": "Your king would leave the corner: the black queen would win.",
-              "fr": "Ton roi quitterait le coin : la dame noire gagnerait."
+              "fr": "Ton roi quitterait le coin : la dame noire gagnerait.",
+              "es": "Tu rey dejaría la esquina: la dama negra ganaría.",
+              "pt": "Seu rei sairia do canto: a dama preta ganharia.",
+              "de": "Dein König würde die Ecke verlassen: Die schwarze Dame würde gewinnen.",
+              "ru": "Король ушёл бы из угла: чёрный ферзь выиграл бы.",
+              "it": "Il tuo re lascerebbe l'angolo: la donna nera vincerebbe.",
+              "tr": "Şahın köşeden çıkardı: siyah vezir kazanırdı.",
+              "pl": "Twój król opuściłby róg: czarny hetman by wygrał.",
+              "id": "Rajamu akan meninggalkan sudut: menteri hitam akan menang."
             }
           },
           "apres": {
             "en": "Your king stays next to your pawn, near the corner: the black queen can't win, the game is a draw.",
-            "fr": "Ton roi reste à côté de ton pion, près du coin : la dame noire ne peut pas gagner, la partie est nulle."
+            "fr": "Ton roi reste à côté de ton pion, près du coin : la dame noire ne peut pas gagner, la partie est nulle.",
+            "es": "Tu rey se queda al lado de tu peón, cerca de la esquina: la dama negra no puede ganar, la partida es tablas.",
+            "pt": "Seu rei fica ao lado do seu peão, perto do canto: a dama preta não consegue ganhar, a partida é empate.",
+            "de": "Dein König bleibt neben deinem Bauern, nah an der Ecke: Die schwarze Dame kann nicht gewinnen, die Partie ist remis.",
+            "ru": "Король остаётся рядом с пешкой, возле угла: чёрный ферзь не может выиграть, это ничья.",
+            "it": "Il tuo re resta accanto al tuo pedone, vicino all'angolo: la donna nera non può vincere, la partita è patta.",
+            "tr": "Şahın piyonunun yanında, köşeye yakın kalıyor: siyah vezir kazanamaz, oyun berabere.",
+            "pl": "Twój król zostaje obok swojego piona, blisko rogu: czarny hetman nie może wygrać, partia kończy się remisem.",
+            "id": "Rajamu tetap di samping pionmu, dekat sudut: menteri hitam tak bisa menang, permainan berakhir remis."
           }
         }
       ]
@@ -1264,15 +3088,39 @@
     "finale": true,
     "titre": {
       "en": "The boss: queen against a pawn",
-      "fr": "Le boss : la dame contre un pion"
+      "fr": "Le boss : la dame contre un pion",
+      "es": "El jefe: la dama contra un peón",
+      "pt": "O chefão: a dama contra um peão",
+      "de": "Der Boss: Dame gegen einen Bauern",
+      "ru": "Босс: ферзь против пешки",
+      "it": "Il boss: la donna contro un pedone",
+      "tr": "Boss: piyona karşı vezir",
+      "pl": "Boss: hetman przeciw pionowi",
+      "id": "Bos: menteri lawan pion"
     },
     "intro": {
       "en": "The computer plays at level 3, with a pawn one step from queening. Stop it with checks, bring your king over, then checkmate. Once the pawn is taken, you have 50 moves to checkmate. You can take a move back.",
-      "fr": "L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup."
+      "fr": "L'ordinateur joue au niveau 3, avec un pion à un pas de la dame. Arrête-le avec des échecs, fais venir ton roi, puis fais mat. Une fois le pion pris, tu as 50 coups pour mater. Tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 3, con un peón a un paso de coronar. Detenlo con jaques, acerca tu rey y luego da mate. Una vez capturado el peón, tienes 50 jugadas para dar mate. Puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 3, com um peão a um passo da promoção. Pare-o com xeques, traga seu rei e depois dê mate. Depois de capturar o peão, você tem 50 lances para dar mate. Você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 3, mit einem Bauern einen Schritt vor der Dame. Halte ihn mit Schachs auf, hol deinen König heran und setz dann matt. Ist der Bauer geschlagen, hast du 50 Züge, um mattzusetzen. Du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 3, его пешке остался один шаг до ферзя. Останови её шахами, подведи короля, а потом поставь мат. Когда пешка взята, у тебя 50 ходов, чтобы поставить мат. Ход можно взять назад.",
+      "it": "Il computer gioca al livello 3, con un pedone a un passo dalla promozione. Fermalo con gli scacchi, avvicina il re e poi dai matto. Una volta preso il pedone, hai 50 mosse per dare matto. Puoi ritirare una mossa.",
+      "tr": "Bilgisayar 3. seviyede, vezire bir adımı kalmış bir piyonla oynuyor. Onu şah çekerek durdur, şahını getir, sonra mat et. Piyon alındıktan sonra mat etmek için 50 hamlen var. Hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 3, a jego pionowi brakuje jednego kroku do hetmana. Zatrzymaj go szachami, przyprowadź króla, a potem daj mata. Gdy pion zostanie zbity, masz 50 ruchów, by dać mata. Ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 3, dengan pion yang tinggal satu langkah lagi jadi menteri. Hentikan dengan skak, dekatkan rajamu, lalu skakmat. Setelah pion dimakan, kamu punya 50 langkah untuk skakmat. Kamu boleh membatalkan langkah."
     },
     "gagne": {
       "en": "Boss beaten. No pawn gets past your queen.",
-      "fr": "Boss battu. Aucun pion ne passe devant ta dame."
+      "fr": "Boss battu. Aucun pion ne passe devant ta dame.",
+      "es": "Jefe derrotado. Ningún peón pasa delante de tu dama.",
+      "pt": "Chefão derrotado. Nenhum peão passa pela sua dama.",
+      "de": "Boss besiegt. Kein Bauer kommt an deiner Dame vorbei.",
+      "ru": "Босс побеждён. Мимо твоего ферзя не пройдёт ни одна пешка.",
+      "it": "Boss battuto. Nessun pedone passa davanti alla tua donna.",
+      "tr": "Boss yenildi. Hiçbir piyon vezirinin önünden geçemez.",
+      "pl": "Boss pokonany. Żaden pion nie przejdzie obok twojego hetmana.",
+      "id": "Bos dikalahkan. Tak ada pion yang lolos dari menterimu."
     }
   }
 }

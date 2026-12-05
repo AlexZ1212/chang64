@@ -1,0 +1,502 @@
+{
+  "id": "prophylaxie",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Spoil their plans",
+    "fr": "Gêner ses plans"
+  },
+  "desc": {
+    "en": "Before you move, ask yourself what your opponent wants to do, and stop it. Sometimes, they're the one left without a single good move.",
+    "fr": "Avant de jouer, demande-toi ce que l'adversaire veut faire, et empêche-le. Parfois, c'est lui qui n'a plus aucun bon coup."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "What does your opponent want to play?",
+        "fr": "Que veut-il jouer ?"
+      },
+      "intro": {
+        "en": "Before you move, imagine it's your opponent's turn. What move would they play? If that move is dangerous, stop it first.",
+        "fr": "Avant de jouer, imagine que c'est à l'adversaire. Quel coup ferait-il ? Si ce coup est dangereux, empêche-le d'abord."
+      },
+      "exos": [
+        {
+          "fen": "r1b2k1r/p1p2p2/5n1p/1B1pq1p1/8/2N5/PPP3PP/R2Q1RK1 w - - 0 1",
+          "sol": [
+            "d1f3"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their knight would jump to g4, and their queen would mate on h2. Stop that jump with your queen.",
+            "fr": "Si c'était aux Noirs, leur cavalier sauterait en g4, et leur dame ferait mat en h2. Empêche ce saut avec ta dame."
+          },
+          "apres": {
+            "en": "Your queen guards g4: the knight can't go there anymore. She also attacks the knight on f6 and the pawn on d5.",
+            "fr": "Ta dame garde g4 : le cavalier ne peut plus y aller. Elle attaque aussi le cavalier f6 et le pion d5."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a1c1",
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "b5a4",
+            "b5a6",
+            "b5c4",
+            "b5d3",
+            "b5d7",
+            "b5e2",
+            "b5e8",
+            "c3a4",
+            "c3b1",
+            "c3d5",
+            "c3e2",
+            "c3e4",
+            "d1b1",
+            "d1c1",
+            "d1d2",
+            "d1d4",
+            "d1d5",
+            "d1e2",
+            "d1g4",
+            "d1h5",
+            "f1e1",
+            "f1f2",
+            "f1f3",
+            "f1f4",
+            "f1f5",
+            "f1f6",
+            "g1f2",
+            "g1h1",
+            "g2g3",
+            "g2g4",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the queen on f3, guarding g4.",
+            "fr": "L'idée de la leçon : la dame en f3, qui garde g4."
+          },
+          "mieux": {
+            "en": "Look for the square from which your queen guards g4 and also attacks the knight on f6.",
+            "fr": "Cherche la case d'où ta dame garde g4 et attaque aussi le cavalier f6."
+          }
+        },
+        {
+          "fen": "4r2k/p3Nnr1/Pp4pp/2pP4/2P2P1P/8/8/4RRK1 w - - 0 1",
+          "sol": [
+            "e1e6"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their knight on f7 would come to d6, right in front of your pawn on d5. Put your rook on a square from which it guards d6.",
+            "fr": "Si c'était aux Noirs, leur cavalier f7 viendrait en d6, juste devant ton pion d5. Mets ta tour sur une case d'où elle garde d6."
+          },
+          "apres": {
+            "en": "Your rook guards d6: if the knight comes there, you take it. It also attacks the pawns on b6 and g6.",
+            "fr": "Ta tour garde d6 : si le cavalier y vient, tu le prends. Elle attaque aussi les pions b6 et g6."
+          },
+          "aussi": [],
+          "fautes": [
+            "d5d6",
+            "e1a1",
+            "e1b1",
+            "e1c1",
+            "e1d1",
+            "e1e4",
+            "e1e5",
+            "e7c8",
+            "e7f5",
+            "e7g6",
+            "e7g8",
+            "f1f2",
+            "f1f3",
+            "f4f5",
+            "g1f2",
+            "g1h1",
+            "h4h5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook on e6, guarding d6.",
+            "fr": "L'idée de la leçon : la tour en e6, qui garde d6."
+          },
+          "mieux": {
+            "en": "Look for the square on the e-file from which your rook guards d6.",
+            "fr": "Cherche la case de la colonne e d'où ta tour garde d6."
+          }
+        },
+        {
+          "fen": "6k1/pp2nppp/2p4r/8/5R2/2P2N2/PP3PPP/6K1 w - - 0 1",
+          "sol": [
+            "f4d4"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their rook would come to d6, on the open file. Take that file before it does.",
+            "fr": "Si c'était aux Noirs, leur tour viendrait en d6, sur la colonne ouverte. Prends cette colonne avant elle."
+          },
+          "apres": {
+            "en": "Your rook holds the d-file: if the black rook comes to d6, you take it.",
+            "fr": "Ta tour tient la colonne d : si la tour noire vient en d6, tu la prends."
+          },
+          "aussi": [],
+          "fautes": [
+            "f4f5",
+            "f4f6",
+            "f4f7"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook on d4, on the open file.",
+            "fr": "L'idée de la leçon : la tour en d4, sur la colonne ouverte."
+          },
+          "mieux": {
+            "en": "Look for the square on the d-file your rook can reach in one move.",
+            "fr": "Cherche la case de la colonne d où ta tour arrive en un coup."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Stop the pawn push",
+        "fr": "Arrêter la poussée"
+      },
+      "intro": {
+        "en": "An enemy pawn wants to move up to chase your piece away? Stop it: block it with a pawn, or guard the square it wants to reach.",
+        "fr": "Un pion adverse veut avancer pour chasser ta pièce ? Empêche-le : bloque-le avec un pion, ou garde la case où il veut aller."
+      },
+      "exos": [
+        {
+          "fen": "r1bq1rk1/pp2b3/n1pp1n2/3P1ppp/2P1p3/1PN1P1N1/P4PPP/R1BQKB1R w - - 0 1",
+          "sol": [
+            "h2h4"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their pawn on h5 would move to h4 to chase away your knight on g3. Block it.",
+            "fr": "Si c'était aux Noirs, leur pion h5 avancerait en h4 pour chasser ton cavalier g3. Bloque-le."
+          },
+          "apres": {
+            "en": "Your pawn on h4 blocks the pawn on h5, and it attacks the pawn on g5.",
+            "fr": "Ton pion h4 bloque le pion h5, et il attaque le pion g5."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a2a4",
+            "b3b4",
+            "c1a3",
+            "c1d2",
+            "c3a4",
+            "c3b1",
+            "c3b5",
+            "c3e2",
+            "c3e4",
+            "c4c5",
+            "d1c2",
+            "d1d3",
+            "d1d4",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5",
+            "e1d2",
+            "e1e2",
+            "f1d3",
+            "f1e2",
+            "f2f3",
+            "f2f4",
+            "g3e4",
+            "g3f5",
+            "h1g1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: h4, in front of the pawn on h5.",
+            "fr": "L'idée de la leçon : h4, devant le pion h5."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can stand right in front of the pawn on h5.",
+            "fr": "Cherche le pion qui peut se mettre juste devant le pion h5."
+          }
+        },
+        {
+          "fen": "6k1/pp1r1ppp/2p5/3p2R1/b2P4/2P3NP/PP3PP1/6K1 w - - 0 1",
+          "sol": [
+            "g3h5"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their pawn on f7 would move to f6 to chase away your rook on g5. Guard the f6 square with your knight.",
+            "fr": "Si c'était aux Noirs, leur pion f7 avancerait en f6 pour chasser ta tour g5. Garde la case f6 avec ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight guards f6: if the pawn on f7 comes there, your knight can take it.",
+            "fr": "Ton cavalier garde f6 : si le pion f7 y vient, ton cavalier peut le prendre."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "c3c4",
+            "g1h1",
+            "g3e4",
+            "g5d5",
+            "g5g6",
+            "g5g7",
+            "g5h5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight guards f6.",
+            "fr": "L'idée de la leçon : le cavalier garde f6."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight guards f6, where no pawn can take it.",
+            "fr": "Cherche la case d'où ton cavalier garde f6, sans pouvoir être pris par un pion."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Guard the entry square",
+        "fr": "Garder la case d'entrée"
+      },
+      "intro": {
+        "en": "An enemy rook wants to break into your camp along an open file? Guard the square where it would come in, before it gets there.",
+        "fr": "Une tour adverse veut entrer chez toi par une colonne ouverte ? Garde la case où elle entrerait, avant qu'elle y arrive."
+      },
+      "exos": [
+        {
+          "fen": "3r2k1/pp3ppp/4p3/8/6B1/4P3/PP3PPP/N5K1 w - - 0 1",
+          "sol": [
+            "a1b3"
+          ],
+          "consigne": {
+            "en": "If it were Black's turn, their rook would come down to d2, on your second rank, to attack your pawns. Guard the d2 square with your knight.",
+            "fr": "Si c'était aux Noirs, leur tour descendrait en d2, sur ta deuxième rangée, pour attaquer tes pions. Garde la case d2 avec ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight guards d2: if the rook comes there, you take it.",
+            "fr": "Ton cavalier garde d2 : si la tour y vient, tu la prends."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1c2",
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "e3e4",
+            "f2f3",
+            "f2f4",
+            "g1f1",
+            "g1h1",
+            "g2g3",
+            "g4d1",
+            "g4e2",
+            "g4e6",
+            "g4f3",
+            "g4f5",
+            "g4h3",
+            "g4h5",
+            "h2h3",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight guards d2.",
+            "fr": "L'idée de la leçon : le cavalier garde d2."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight guards d2.",
+            "fr": "Cherche la case d'où ton cavalier garde d2."
+          }
+        },
+        {
+          "fen": "3r2k1/pp3ppp/4p3/8/7N/4P3/PPB2PPP/6K1 w - - 0 1",
+          "sol": [
+            "h4f3"
+          ],
+          "consigne": {
+            "en": "The black rook wants to come in on d2 along the open file. Guard that square with your knight.",
+            "fr": "La tour noire veut entrer en d2 par la colonne ouverte. Garde cette case avec ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight guards d2: if the rook comes there, you take it.",
+            "fr": "Ton cavalier garde d2 : si la tour y vient, tu la prends."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "c2a4",
+            "c2b1",
+            "c2d1",
+            "c2d3",
+            "c2e4",
+            "c2f5",
+            "c2g6",
+            "c2h7",
+            "e3e4",
+            "f2f3",
+            "g1h1",
+            "h2h3",
+            "h4f5",
+            "h4g6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight guards d2.",
+            "fr": "L'idée de la leçon : le cavalier garde d2."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight guards d2.",
+            "fr": "Cherche la case d'où ton cavalier garde d2."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Zugzwang",
+        "fr": "Le zugzwang"
+      },
+      "intro": {
+        "en": "Sometimes your opponent would like to skip their turn: every move they have damages their position. That's called zugzwang. Play a move that leaves them in that bind.",
+        "fr": "Parfois, l'adversaire voudrait passer son tour : chacun de ses coups abîme sa position. Ça s'appelle le zugzwang. Joue un coup qui le laisse dans cet embarras."
+      },
+      "exos": [
+        {
+          "fen": "kn2B3/8/2K5/6p1/6P1/8/8/8 w - - 0 1",
+          "sol": [
+            "c6b6"
+          ],
+          "consigne": {
+            "en": "The black king is stuck on a8, next to its knight. Bring your king up so that neither the black king nor the knight has a safe square.",
+            "fr": "Le roi noir est coincé en a8, à côté de son cavalier. Avance ton roi pour que ni le roi noir ni le cavalier n'aient une case sûre."
+          },
+          "apres": {
+            "en": "Zugzwang: Black has to move, and every knight move loses it.",
+            "fr": "Zugzwang : les Noirs doivent jouer, et chaque coup de cavalier le perd."
+          },
+          "aussi": [],
+          "fautes": [],
+          "idee": {
+            "en": "The idea of the lesson: the king on b6.",
+            "fr": "L'idée de la leçon : le roi en b6."
+          },
+          "mieux": {
+            "en": "Look for the square where your king guards a7, b7, a6 and c6.",
+            "fr": "Cherche la case de ton roi qui garde a7, b7, a6 et c6."
+          }
+        },
+        {
+          "fen": "8/8/8/6p1/6P1/2K5/8/kn2B3 w - - 0 1",
+          "sol": [
+            "c3b3"
+          ],
+          "consigne": {
+            "en": "The black king is in the a1 corner. Put your king on the square that takes a2 and b2 away from it: its knight will have to move.",
+            "fr": "Le roi noir est dans le coin a1. Mets ton roi sur la case qui lui enlève a2 et b2 : son cavalier devra bouger."
+          },
+          "apres": {
+            "en": "Zugzwang: Black only has knight moves, and every one of them loses it.",
+            "fr": "Zugzwang : les Noirs n'ont que des coups de cavalier, et chacun le perd."
+          },
+          "aussi": [],
+          "fautes": [
+            "c3b4",
+            "c3c4",
+            "c3d4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the king on b3.",
+            "fr": "L'idée de la leçon : le roi en b3."
+          },
+          "mieux": {
+            "en": "Look for the square where your king guards a2, b2, a3 and c3.",
+            "fr": "Cherche la case de ton roi qui garde a2, b2, a3 et c3."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The waiting move",
+        "fr": "Le coup d'attente"
+      },
+      "intro": {
+        "en": "When your opponent is stuck, change nothing: play a small move that spoils nothing, and they're the one who has to give way.",
+        "fr": "Quand l'adversaire est bloqué, ne change rien : joue un petit coup qui ne gâche rien, et c'est lui qui doit céder."
+      },
+      "exos": [
+        {
+          "fen": "kn6/4p3/1K2P3/8/8/6P1/8/8 w - - 0 1",
+          "sol": [
+            "g3g4"
+          ],
+          "consigne": {
+            "en": "The knight on b8 has no safe square, and the black king can't move. Play a move that changes nothing about that.",
+            "fr": "Le cavalier b8 n'a aucune case sûre, et le roi noir ne peut pas bouger. Joue un coup qui ne change rien à cela."
+          },
+          "apres": {
+            "en": "Black has to move, and every knight move loses it.",
+            "fr": "Les Noirs doivent jouer, et chaque coup de cavalier le perd."
+          },
+          "aussi": [],
+          "fautes": [
+            "b6a5",
+            "b6b5",
+            "b6c5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: a waiting move.",
+            "fr": "L'idée de la leçon : un coup d'attente."
+          },
+          "mieux": {
+            "en": "Your king and your pawn on e6 hold the knight. Look for a move with your other pawn.",
+            "fr": "Ton roi et ton pion e6 tiennent le cavalier. Cherche un coup avec ton autre pion."
+          }
+        },
+        {
+          "fen": "6nk/3p4/3P2K1/8/8/1P6/8/8 w - - 0 1",
+          "sol": [
+            "b3b4"
+          ],
+          "consigne": {
+            "en": "Your king and your pawn on d6 shut in the black king and its knight. Play a move that leaves everything in place.",
+            "fr": "Ton roi et ton pion d6 enferment le roi noir et son cavalier. Joue un coup qui laisse tout en place."
+          },
+          "apres": {
+            "en": "Black has to move, and every knight move loses it.",
+            "fr": "Les Noirs doivent jouer, et chaque coup de cavalier le perd."
+          },
+          "aussi": [],
+          "fautes": [
+            "g6f5",
+            "g6g5",
+            "g6h5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: a waiting move.",
+            "fr": "L'idée de la leçon : un coup d'attente."
+          },
+          "mieux": {
+            "en": "Your king and your pawn on d6 hold the knight. Look for a move with your other pawn.",
+            "fr": "Ton roi et ton pion d6 tiennent le cavalier. Cherche un coup avec ton autre pion."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "r3kb1r/1p1qn1p1/2b1p2p/3pPp2/2P5/P4N1P/Q2BBPP1/2R2RK1 w - - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: one move ahead",
+      "fr": "Le boss : un coup d'avance"
+    },
+    "intro": {
+      "en": "A game already under way, against the computer at level 3. Before each move, ask yourself what it wants to play. Stop its plans, and win.",
+      "fr": "Une partie déjà commencée, contre l'ordinateur au niveau 3. Avant chaque coup, demande-toi ce qu'il veut jouer. Empêche ses plans, et gagne."
+    },
+    "gagne": {
+      "en": "Boss beaten. You were always one move ahead.",
+      "fr": "Boss battu. Tu avais toujours un coup d'avance."
+    }
+  }
+}

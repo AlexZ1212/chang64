@@ -1,11 +1,11 @@
 # Section « Milieu de partie » d'Apprendre (chapitres 28 à 31) : plan, maquette, QCM (05/12/2026)
 
-Branche `claude/apprendre-milieu-fe6d99`. Aucun code du site touché, rien de publié ni poussé.
+Branche `claude/apprendre-milieu-fe6d99`. Rien de publié ni poussé.
 Tous les textes français et toutes les positions sont dans `relecture.md` (fabriqué par `verifie.js`).
 
 **Tes réponses du 05/12** : A aux 7 questions. Donc : plan tel quel, positions de 29 à 31 composées à la main et simples, notation comme en Stratégie, boss réglés un par un, titre « Gêner ses plans », les 5 médailles, relecture du 28 d'abord, puis 29 à 31, puis le code, puis les 8 autres langues.
 
-**Où on en est** : les quatre chapitres sont complets en français (44 exercices et 4 boss). Il reste ta relecture, puis le code.
+**Où on en est** : les quatre chapitres sont complets en français (44 exercices et 4 boss), et codés dans le site en français et en anglais (voir `a-coder.md`). Il reste ta relecture, puis les 8 autres langues.
 
 ## Le plan, du plus simple au plus dur
 

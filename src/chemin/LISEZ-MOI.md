@@ -16,6 +16,7 @@ on construit le site.
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
 | `parer.json`, `sauver.json`, `intermediaire.json` | Chapitres 22 à 24, section « Défendre et sauver » (2026-12-03). Écrits par `design/apprendre/defendre/fabrique.js`. |
+| `attaque.json`, `bonnespieces.json`, `faiblesses.json`, `prophylaxie.json` | Chapitres 28 à 31, section « Milieu de partie » (2026-12-05). Écrits par `design/apprendre/milieu/fabrique.js`. Les boss 29 à 31 partent d'une partie déjà commencée (`BOSS_MILIEU` dans `check_chemin_positions.js`). |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",

@@ -1,0 +1,738 @@
+{
+  "id": "attaque",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Attacking the king",
+    "fr": "Attaquer le roi"
+  },
+  "desc": {
+    "en": "Your opponent's king has castled: bring your pieces close to it, push your pawns, and chase away its defenders.",
+    "fr": "Le roi adverse a roqué : amène tes pièces près de lui, lance tes pions, et chasse ses défenseurs."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "One more piece near the king",
+        "fr": "Une pièce de plus vers le roi"
+      },
+      "intro": {
+        "en": "To attack a castled king, you need more pieces near it than it has defenders. Nothing to take? Bring one more piece that aims at the squares around the king.",
+        "fr": "Pour attaquer un roi qui a roqué, il faut plus de pièces près de lui que de défenseurs. Rien à prendre ? Amène une pièce de plus, qui vise les cases autour de son roi."
+      },
+      "exos": [
+        {
+          "fen": "r1b2rk1/1p3p1p/p3p1p1/q2n4/2B5/2P1BP2/P1PQ2PP/2KRR3 w - - 0 1",
+          "sol": [
+            "e3d4"
+          ],
+          "consigne": {
+            "en": "The black pawn on g7 has moved to g6, and Black has no bishop left on the dark squares. Put your bishop on the long diagonal that leads to g7.",
+            "fr": "Le pion noir g7 a avancé en g6, et les Noirs n'ont plus de fou sur les cases noires. Mets ton fou sur la grande diagonale qui mène à g7."
+          },
+          "apres": {
+            "en": "Your bishop aims at g7. If Black does nothing, your queen comes to h6 and then mates on g7.",
+            "fr": "Ton fou vise g7. Si les Noirs ne font rien, ta dame vient en h6, puis fait mat en g7."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "c1b1",
+            "c4a6",
+            "c4b3",
+            "c4b5",
+            "c4d3",
+            "c4e2",
+            "c4f1",
+            "d2d3",
+            "d2d4",
+            "d2d5",
+            "d2e2",
+            "d2f2",
+            "e1e2",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e3a7",
+            "e3b6",
+            "e3c5",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6",
+            "f3f4",
+            "g2g3",
+            "g2g4",
+            "h2h3",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop on d4, on the diagonal of g7.",
+            "fr": "L'idée de la leçon : le fou en d4, sur la diagonale de g7."
+          },
+          "mieux": {
+            "en": "Look for the square on the long diagonal, the one from a1 to h8, where your bishop aims at g7.",
+            "fr": "Cherche la case de la grande diagonale, celle de a1 à h8, d'où ton fou vise g7."
+          }
+        },
+        {
+          "fen": "r1bq1rk1/5pbp/p1np4/1p1N1P2/4p3/N1P2Q2/PP3PPP/R3KB1R w - - 0 1",
+          "sol": [
+            "f3h5"
+          ],
+          "consigne": {
+            "en": "The pawn on e4 attacks your queen. Move her back, but toward the black king.",
+            "fr": "Le pion e4 attaque ta dame. Retire-la, mais vers le roi noir."
+          },
+          "apres": {
+            "en": "Your queen is right next to the black king, and she attacks the pawn on h7.",
+            "fr": "Ta dame est tout près du roi noir, et elle attaque le pion h7."
+          },
+          "aussi": [
+            "f3g4",
+            "f3f4"
+          ],
+          "fautes": [
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a3b1",
+            "a3b5",
+            "a3c2",
+            "a3c4",
+            "b2b3",
+            "b2b4",
+            "c3c4",
+            "d5b4",
+            "d5b6",
+            "d5c7",
+            "d5e3",
+            "d5e7",
+            "d5f4",
+            "d5f6",
+            "e1d1",
+            "e1d2",
+            "e1e2",
+            "f1b5",
+            "f1c4",
+            "f1d3",
+            "f1e2",
+            "f3d3",
+            "f3e4",
+            "f5f6",
+            "g2g3",
+            "g2g4",
+            "h1g1",
+            "h2h3",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the queen on h5, near the king.",
+            "fr": "L'idée de la leçon : la dame en h5, près du roi."
+          },
+          "mieux": {
+            "en": "Look for the square closest to the black king where your queen can't be taken.",
+            "fr": "Cherche la case la plus proche du roi noir où ta dame ne peut pas être prise."
+          }
+        },
+        {
+          "fen": "r3r1k1/p4p1p/1p2q3/2p5/3PnB1P/4PQ2/P5P1/3R1RK1 w - - 0 1",
+          "sol": [
+            "f4e5"
+          ],
+          "consigne": {
+            "en": "The black king has no pawn left on g7. Bring your bishop to the long diagonal, on a square your pawn defends.",
+            "fr": "Le roi noir n'a plus de pion en g7. Amène ton fou sur la grande diagonale, sur une case que ton pion défend."
+          },
+          "apres": {
+            "en": "Your bishop aims at g7 and f6, right next to the king, and your pawn on d4 defends it.",
+            "fr": "Ton fou vise g7 et f6, tout près du roi, et ton pion d4 le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "d1a1",
+            "d1b1",
+            "d1c1",
+            "d1d2",
+            "d1e1",
+            "d4c5",
+            "f1f2",
+            "f3e2",
+            "f3e4",
+            "f3f2",
+            "f3g3",
+            "f3g4",
+            "f3h3",
+            "f4b8",
+            "f4d6",
+            "f4g5",
+            "f4h6",
+            "g2g3",
+            "g2g4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop on e5, on the diagonal of g7.",
+            "fr": "L'idée de la leçon : le fou en e5, sur la diagonale de g7."
+          },
+          "mieux": {
+            "en": "Look for the square on the long diagonal that your pawn on d4 defends.",
+            "fr": "Cherche la case de la grande diagonale que ton pion d4 défend."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The rook comes out in front",
+        "fr": "La tour passe par devant"
+      },
+      "intro": {
+        "en": "A rook behind its pawns can't see the enemy king. Bring it up to an open rank: from there, it can slide toward the king.",
+        "fr": "Une tour derrière ses pions ne voit pas le roi adverse. Fais-la monter sur une rangée libre : de là, elle peut glisser vers son roi."
+      },
+      "exos": [
+        {
+          "fen": "2r2rk1/p4p2/bpn4p/3N3n/7q/P7/1PB2PP1/2RQR1K1 w - - 0 1",
+          "sol": [
+            "e1e4"
+          ],
+          "consigne": {
+            "en": "Your rook on e1 is far from the black king. Bring it up to the 4th rank, attacking the black queen.",
+            "fr": "Ta tour e1 est loin du roi noir. Fais-la monter sur la 4e rangée, en attaquant la dame noire."
+          },
+          "apres": {
+            "en": "Your rook attacks the queen. Next, it can slide to g4 and check the black king.",
+            "fr": "Ta tour attaque la dame. Ensuite, elle peut glisser en g4 et donner échec au roi noir."
+          },
+          "aussi": [],
+          "fautes": [
+            "a3a4",
+            "b2b3",
+            "b2b4",
+            "c1a1",
+            "c1b1",
+            "c2a4",
+            "c2b3",
+            "c2d3",
+            "c2g6",
+            "c2h7",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5",
+            "d5b4",
+            "d5b6",
+            "d5c3",
+            "d5c7",
+            "d5e3",
+            "d5e7",
+            "d5f4",
+            "d5f6",
+            "e1e2",
+            "e1e3",
+            "e1e5",
+            "e1e6",
+            "e1e7",
+            "e1e8",
+            "e1f1",
+            "f2f3",
+            "f2f4",
+            "g2g3",
+            "g2g4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook on e4, on the 4th rank.",
+            "fr": "L'idée de la leçon : la tour en e4, sur la 4e rangée."
+          },
+          "mieux": {
+            "en": "Look for the square on the e-file where your rook attacks the queen on h4.",
+            "fr": "Cherche la case de la colonne e d'où ta tour attaque la dame h4."
+          }
+        },
+        {
+          "fen": "rb3rk1/pp1n1ppp/5n2/8/Q2R4/2N1PN1q/PP2BP2/R1B3K1 w - - 0 1",
+          "sol": [
+            "d4h4"
+          ],
+          "consigne": {
+            "en": "Your rook on d4 is on an open rank. Slide it toward the black king, attacking the queen.",
+            "fr": "Ta tour d4 est sur une rangée libre. Fais-la glisser vers le roi noir, en attaquant la dame."
+          },
+          "apres": {
+            "en": "Your rook chases the black queen away, and it aims at h7, next to the king.",
+            "fr": "Ta tour chasse la dame noire, et elle vise h7, à côté du roi."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1b1",
+            "a2a3",
+            "a4a3",
+            "a4a5",
+            "a4a6",
+            "a4a7",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "a4c2",
+            "a4c4",
+            "a4c6",
+            "a4d1",
+            "a4d7",
+            "b2b3",
+            "b2b4",
+            "c3b1",
+            "c3b5",
+            "c3d1",
+            "c3d5",
+            "c3e4",
+            "d4b4",
+            "d4c4",
+            "d4d1",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4d7",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "e2a6",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e3e4",
+            "f3d2",
+            "f3e1",
+            "f3e5",
+            "f3g5",
+            "f3h2",
+            "f3h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook slides to h4.",
+            "fr": "L'idée de la leçon : la tour glisse en h4."
+          },
+          "mieux": {
+            "en": "Your rook can go all the way to the edge of the board along its rank.",
+            "fr": "Ta tour peut aller jusqu'au bord de l'échiquier sur sa rangée."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Pawns on the attack",
+        "fr": "Les pions à l'assaut"
+      },
+      "intro": {
+        "en": "When the kings have castled on opposite sides, your pawns can move forward without exposing your king. Push the one that attacks a pawn in front of the enemy king: a file will open.",
+        "fr": "Quand les rois ont roqué de côtés opposés, tes pions peuvent avancer sans découvrir ton roi. Pousse celui qui attaque un pion devant son roi : une colonne va s'ouvrir."
+      },
+      "exos": [
+        {
+          "fen": "r2q1rk1/1b2pp1p/p2p1npQ/1p2n3/4P1PP/1PN2P2/P1P1N3/2KR1B1R w - - 0 1",
+          "sol": [
+            "h4h5"
+          ],
+          "consigne": {
+            "en": "Your king is on c1, the black king on g8. Push the pawn that attacks g6, with your rook behind it.",
+            "fr": "Ton roi est en c1, le roi noir en g8. Pousse le pion qui attaque g6, avec ta tour derrière lui."
+          },
+          "apres": {
+            "en": "Your pawn attacks g6, and your rook on h1 is already behind it, ready to use the h-file.",
+            "fr": "Ton pion attaque g6, et ta tour h1 est déjà derrière lui, prête à se servir de la colonne h."
+          },
+          "aussi": [
+            "h6e3"
+          ],
+          "fautes": [
+            "a2a4",
+            "b3b4",
+            "c1b2",
+            "c1d2",
+            "c3a4",
+            "c3b1",
+            "c3b5",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1d6",
+            "d1e1",
+            "e2f4",
+            "e2g1",
+            "e2g3",
+            "f3f4",
+            "g4g5",
+            "h1g1",
+            "h1h2",
+            "h6d2",
+            "h6f8",
+            "h6g5",
+            "h6g6",
+            "h6g7",
+            "h6h5",
+            "h6h7"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: h5, to open the h-file.",
+            "fr": "L'idée de la leçon : h5, pour ouvrir la colonne h."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on g6.",
+            "fr": "Cherche le pion qui peut attaquer le pion g6."
+          }
+        },
+        {
+          "fen": "2rq1rk1/p2bppb1/3p1np1/1p2n3/3NP1pP/2N1BP2/PPPQB3/1K4RR w - - 0 1",
+          "sol": [
+            "h4h5"
+          ],
+          "consigne": {
+            "en": "The kings have castled on opposite sides, and your two rooks are on the g-file and the h-file. Push the pawn that attacks g6.",
+            "fr": "Les rois ont roqué de côtés opposés, et tes deux tours sont sur les colonnes g et h. Lance le pion qui attaque g6."
+          },
+          "apres": {
+            "en": "Your pawn attacks g6, and your rooks wait behind for the files to open.",
+            "fr": "Ton pion attaque g6, et tes tours attendent derrière que les colonnes s'ouvrent."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a4",
+            "b1a1",
+            "b1c1",
+            "b2b3",
+            "b2b4",
+            "c3a4",
+            "c3b5",
+            "c3d1",
+            "d2c1",
+            "d2d1",
+            "d2d3",
+            "d2e1",
+            "d4b3",
+            "d4b5",
+            "d4c6",
+            "d4e6",
+            "d4f5",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e3f2",
+            "e3f4",
+            "e3g5",
+            "f3f4",
+            "f3g4",
+            "g1c1",
+            "g1d1",
+            "g1e1",
+            "g1f1",
+            "g1g2",
+            "g1g3",
+            "g1g4",
+            "h1h2",
+            "h1h3"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: h5, against the pawn on g6.",
+            "fr": "L'idée de la leçon : h5, contre le pion g6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on g6.",
+            "fr": "Cherche le pion qui peut attaquer le pion g6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Chase away the defender",
+        "fr": "Chasser le défenseur"
+      },
+      "intro": {
+        "en": "The knight on f6 is often the king's best defender: it guards h7, and it blocks your pieces. Push a pawn that attacks it: it has to leave, and the king is less well guarded.",
+        "fr": "Le cavalier f6 est souvent le meilleur défenseur du roi : il garde h7, et il bloque tes pièces. Avance un pion qui l'attaque : il doit partir, et son roi est moins bien gardé."
+      },
+      "exos": [
+        {
+          "fen": "r1r3k1/1p2ppbp/4qnp1/3p4/p2PP1P1/4BP2/PP1Q3P/1K1R1B1R w - - 0 1",
+          "sol": [
+            "e4e5"
+          ],
+          "consigne": {
+            "en": "The knight on f6 guards the black king. Push a pawn that attacks it.",
+            "fr": "Le cavalier f6 garde le roi noir. Avance un pion qui l'attaque."
+          },
+          "apres": {
+            "en": "The knight is attacked by a pawn. If it leaves, it no longer guards h7. Your pawn on e5 is defended by d4.",
+            "fr": "Le cavalier est attaqué par un pion. S'il part, il ne garde plus h7. Ton pion e5 est défendu par d4."
+          },
+          "aussi": [],
+          "fautes": [
+            "b1a1",
+            "b2b3",
+            "b2b4",
+            "d1c1",
+            "d1e1",
+            "d2a5",
+            "d2b4",
+            "d2c1",
+            "d2c2",
+            "d2c3",
+            "d2d3",
+            "d2e1",
+            "d2e2",
+            "d2f2",
+            "d2g2",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6",
+            "e4d5",
+            "f1a6",
+            "f1b5",
+            "f1c4",
+            "f1d3",
+            "f1e2",
+            "f1g2",
+            "f1h3",
+            "f3f4",
+            "h1g1",
+            "h2h3"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: e5, to chase away the knight on f6.",
+            "fr": "L'idée de la leçon : e5, pour chasser le cavalier f6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that attacks the knight on f6, on a square defended by another pawn.",
+            "fr": "Cherche le pion qui attaque le cavalier f6, sur une case défendue par un autre pion."
+          }
+        },
+        {
+          "fen": "r1b1qrk1/2Bn1pp1/p3pn1p/1p6/2pP2PP/4PN2/PPQ2P2/2KR1B1R w - - 0 1",
+          "sol": [
+            "g4g5"
+          ],
+          "consigne": {
+            "en": "The kings have castled on opposite sides. The knight on f6 guards the black king: chase it away with a pawn.",
+            "fr": "Les rois ont roqué de côtés opposés. Le cavalier f6 garde le roi noir : chasse-le avec un pion."
+          },
+          "apres": {
+            "en": "Your pawn attacks the knight on f6 and the pawn on h6. If h6 takes it, your rook on h1 gets an open file.",
+            "fr": "Ton pion attaque le cavalier f6 et le pion h6. Si h6 le prend, ta tour h1 trouve une colonne ouverte."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "c1b1",
+            "c1d2",
+            "c2a4",
+            "c2b1",
+            "c2b3",
+            "c2c3",
+            "c2c4",
+            "c2d2",
+            "c2d3",
+            "c2e4",
+            "c2f5",
+            "c2g6",
+            "c2h7",
+            "c7a5",
+            "c7b6",
+            "c7b8",
+            "c7d8",
+            "c7e5",
+            "c7f4",
+            "c7g3",
+            "c7h2",
+            "d1d2",
+            "d1d3",
+            "f1c4",
+            "f1d3",
+            "f1h3",
+            "f3g1",
+            "f3g5",
+            "f3h2",
+            "h1h2",
+            "h4h5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: g5, to chase away the knight on f6.",
+            "fr": "L'idée de la leçon : g5, pour chasser le cavalier f6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that attacks the knight on f6.",
+            "fr": "Cherche le pion qui attaque le cavalier f6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The square near the king",
+        "fr": "La case près du roi"
+      },
+      "intro": {
+        "en": "When a pawn in front of the king is gone or has moved up, it leaves squares that no pawn guards anymore. Put a piece on one of them, right next to the king.",
+        "fr": "Quand un pion devant le roi a disparu ou avancé, il laisse des cases qu'aucun pion ne garde plus. Installe une pièce sur l'une d'elles, tout près du roi."
+      },
+      "exos": [
+        {
+          "fen": "4rrk1/2q2p1p/1pb1p1n1/p5B1/3P4/P1P1R2Q/B4PP1/4R1K1 w - - 0 1",
+          "sol": [
+            "h3h6"
+          ],
+          "consigne": {
+            "en": "The black king has no g-pawn left. Put your queen right next to it, on a square no black pawn can attack.",
+            "fr": "Le roi noir n'a plus de pion g. Mets ta dame tout près de lui, sur une case qu'aucun pion noir ne peut attaquer."
+          },
+          "apres": {
+            "en": "Your queen is on h6, and no black pawn will be able to chase her away. Your bishop on g5 can come to f6.",
+            "fr": "Ta dame est en h6, et aucun pion noir ne pourra la chasser. Ton fou g5 peut venir en f6."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2b1",
+            "a2b3",
+            "a2c4",
+            "a2d5",
+            "a2e6",
+            "a3a4",
+            "c3c4",
+            "d4d5",
+            "e1a1",
+            "e1b1",
+            "e1c1",
+            "e1d1",
+            "e1e2",
+            "e1f1",
+            "e3d3",
+            "e3e2",
+            "e3e4",
+            "e3e5",
+            "e3e6",
+            "e3f3",
+            "e3g3",
+            "f2f3",
+            "f2f4",
+            "g1f1",
+            "g1h1",
+            "g2g4",
+            "g5d8",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6",
+            "h3e6",
+            "h3f3",
+            "h3f5",
+            "h3g3",
+            "h3g4",
+            "h3h2",
+            "h3h4",
+            "h3h7"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the queen on h6.",
+            "fr": "L'idée de la leçon : la dame en h6."
+          },
+          "mieux": {
+            "en": "Look for the square on the h-file, right next to the king, where your queen is safe.",
+            "fr": "Cherche la case de la colonne h, tout près du roi, où ta dame est à l'abri."
+          }
+        },
+        {
+          "fen": "6k1/3q2p1/1pn1Np1p/3p4/p2P2Q1/P6P/1Pr2PP1/4R1K1 w - - 0 1",
+          "sol": [
+            "g4g6"
+          ],
+          "consigne": {
+            "en": "The pawns on f6 and h6 have moved up: no black pawn guards g6 anymore. Put your queen on that square.",
+            "fr": "Les pions f6 et h6 ont avancé : plus aucun pion noir ne garde g6. Mets ta dame sur cette case."
+          },
+          "apres": {
+            "en": "Your queen is right next to the black king, and no pawn will be able to chase her away. With your knight, she aims at g7.",
+            "fr": "Ta dame est tout près du roi noir, et aucun pion ne pourra la chasser. Avec ton cavalier, elle vise g7."
+          },
+          "aussi": [
+            "e6g5"
+          ],
+          "fautes": [
+            "b2b3",
+            "b2b4",
+            "e1a1",
+            "e1b1",
+            "e1c1",
+            "e1d1",
+            "e1e2",
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e6c5",
+            "e6c7",
+            "e6d8",
+            "e6f4",
+            "e6f8",
+            "e6g7",
+            "f2f3",
+            "f2f4",
+            "g1f1",
+            "g1h1",
+            "g1h2",
+            "g2g3",
+            "g4d1",
+            "g4e2",
+            "g4e4",
+            "g4f3",
+            "g4f4",
+            "g4g3",
+            "g4g5",
+            "g4g7",
+            "g4h4",
+            "g4h5",
+            "h3h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the queen on g6.",
+            "fr": "L'idée de la leçon : la dame en g6."
+          },
+          "mieux": {
+            "en": "Look for the square in front of the king that no black pawn guards.",
+            "fr": "Cherche la case devant le roi qu'aucun pion noir ne garde."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 4,
+    "titre": {
+      "en": "The boss: on the attack",
+      "fr": "Le boss : à l'assaut"
+    },
+    "intro": {
+      "en": "The computer plays at level 4, but it starts without its knight on g8: its king will have one defender fewer. Castle, bring your pieces, and attack.",
+      "fr": "L'ordinateur joue au niveau 4, mais il commence sans son cavalier g8 : son roi aura un défenseur de moins. Roque, amène tes pièces, et attaque."
+    },
+    "gagne": {
+      "en": "Boss beaten. You knew how to attack a poorly defended king.",
+      "fr": "Boss battu. Tu as su attaquer un roi moins bien défendu."
+    }
+  }
+}

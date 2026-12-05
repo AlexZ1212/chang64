@@ -1,0 +1,438 @@
+{
+  "id": "faiblesses",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Weaknesses",
+    "fr": "Les faiblesses"
+  },
+  "desc": {
+    "en": "A pawn that no other pawn can defend is a target. Aim at it, block it, and create weaknesses in your opponent's camp.",
+    "fr": "Un pion qu'aucun autre pion ne peut défendre est une cible. Vise-le, bloque-le, et crée des faiblesses chez l'adversaire."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The lonely pawn",
+        "fr": "Le pion tout seul"
+      },
+      "intro": {
+        "en": "A pawn with no neighbor on the files next to it is called an isolated pawn. No pawn can defend it: attack it with one more piece.",
+        "fr": "Un pion sans voisin sur les colonnes d'à côté s'appelle un pion isolé. Aucun pion ne peut le défendre : attaque-le avec une pièce de plus."
+      },
+      "exos": [
+        {
+          "fen": "6k1/pp2rppp/8/2Np2n1/8/4P3/PP3PPP/R5K1 w - - 0 1",
+          "sol": [
+            "a1d1"
+          ],
+          "consigne": {
+            "en": "The pawn on d5 has no neighbor on the c-file or the e-file: no pawn will ever defend it. Attack it with your rook.",
+            "fr": "Le pion d5 n'a aucun voisin sur les colonnes c et e : aucun pion ne pourra le défendre. Attaque-le avec ta tour."
+          },
+          "apres": {
+            "en": "Your rook attacks d5. To keep it, Black will have to defend it with a piece.",
+            "fr": "Ta tour attaque d5. Pour le garder, les Noirs devront le défendre avec une pièce."
+          },
+          "aussi": [],
+          "fautes": [
+            "c5a6",
+            "c5b7",
+            "c5d7",
+            "c5e4",
+            "c5e6",
+            "e3e4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook against the isolated pawn.",
+            "fr": "L'idée de la leçon : la tour contre le pion isolé."
+          },
+          "mieux": {
+            "en": "Put your rook on the file of the isolated pawn.",
+            "fr": "Mets ta tour sur la colonne du pion isolé."
+          }
+        },
+        {
+          "fen": "5nk1/pp3ppp/8/3p1r2/5N2/4P3/PP2RPPP/6K1 w - - 0 1",
+          "sol": [
+            "e2d2"
+          ],
+          "consigne": {
+            "en": "Your knight attacks the isolated pawn on d5, and the rook on f5 defends it. Add one more piece against it.",
+            "fr": "Ton cavalier attaque le pion isolé d5, et la tour f5 le défend. Ajoute une pièce contre lui."
+          },
+          "apres": {
+            "en": "Two of your pieces attack d5, and only one defends it.",
+            "fr": "Deux de tes pièces attaquent d5, une seule le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a2a4",
+            "b2b3",
+            "b2b4",
+            "e2c2",
+            "e2e1",
+            "e3e4",
+            "f4d5",
+            "f4e6",
+            "f4g6",
+            "f4h3",
+            "f4h5",
+            "g1f1",
+            "g1h1",
+            "h2h3",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: one more piece against d5.",
+            "fr": "L'idée de la leçon : une pièce de plus contre d5."
+          },
+          "mieux": {
+            "en": "Look for the piece that can aim at d5 in one move.",
+            "fr": "Cherche la pièce qui peut viser d5 en un coup."
+          }
+        },
+        {
+          "fen": "6k1/pp3ppp/3r4/2np3B/8/4P3/PP1R1PPP/6K1 w - - 0 1",
+          "sol": [
+            "h5f3"
+          ],
+          "consigne": {
+            "en": "Your rook attacks the isolated pawn on d5, and the rook on d6 defends it. Bring your bishop against it.",
+            "fr": "Ta tour attaque le pion isolé d5, et la tour d6 le défend. Amène ton fou contre lui."
+          },
+          "apres": {
+            "en": "Your rook and your bishop attack d5, and only one piece defends it.",
+            "fr": "Ta tour et ton fou attaquent d5, une seule pièce le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a4",
+            "d2d3",
+            "d2d5",
+            "e3e4",
+            "g2g4",
+            "h5f7",
+            "h5g6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: one more piece against d5.",
+            "fr": "L'idée de la leçon : une pièce de plus contre d5."
+          },
+          "mieux": {
+            "en": "Look for the square from which your bishop aims at d5.",
+            "fr": "Cherche la case d'où ton fou vise d5."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Block the isolated pawn",
+        "fr": "Bloquer le pion isolé"
+      },
+      "intro": {
+        "en": "Right in front of an isolated pawn, there's a square that no enemy pawn guards. Put a piece there: the pawn can't move forward anymore.",
+        "fr": "Juste devant un pion isolé, il y a une case qu'aucun pion adverse ne garde. Mets-y une pièce : le pion ne peut plus avancer."
+      },
+      "exos": [
+        {
+          "fen": "6k1/pp3ppp/n7/3p4/6r1/4PN2/PP3PPP/1R4K1 w - - 0 1",
+          "sol": [
+            "f3d4"
+          ],
+          "consigne": {
+            "en": "Right in front of the isolated pawn on d5, the d4 square is yours: no black pawn can attack it. Put your knight there.",
+            "fr": "Juste devant le pion isolé d5, la case d4 est à toi : aucun pion noir ne peut l'attaquer. Mets-y ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight blocks the pawn on d5, and your pawn on e3 defends it.",
+            "fr": "Ton cavalier bloque le pion d5, et ton pion e3 le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a4",
+            "b2b4",
+            "e3e4",
+            "f3g5",
+            "f3h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: a piece on d4, in front of the isolated pawn.",
+            "fr": "L'idée de la leçon : une pièce en d4, devant le pion isolé."
+          },
+          "mieux": {
+            "en": "Look for the square right in front of the pawn on d5.",
+            "fr": "Cherche la case juste devant le pion d5."
+          }
+        },
+        {
+          "fen": "6k1/pp1n1ppp/8/3p4/N6b/2B1P3/PP3PPP/6K1 w - - 0 1",
+          "sol": [
+            "c3d4"
+          ],
+          "consigne": {
+            "en": "Put your bishop on the square right in front of the isolated pawn on d5.",
+            "fr": "Mets ton fou sur la case juste devant le pion isolé d5."
+          },
+          "apres": {
+            "en": "Your bishop blocks d5. No black pawn will be able to chase it away, and your pawn on e3 defends it.",
+            "fr": "Ton fou bloque d5. Aucun pion noir ne pourra le chasser, et ton pion e3 le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "a4b6",
+            "a4c5",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "e3e4",
+            "f2f3",
+            "f2f4",
+            "g1f1",
+            "g1h1",
+            "g2g4",
+            "h2h3"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: a piece on d4, in front of the isolated pawn.",
+            "fr": "L'idée de la leçon : une pièce en d4, devant le pion isolé."
+          },
+          "mieux": {
+            "en": "Look for the square right in front of the pawn on d5.",
+            "fr": "Cherche la case juste devant le pion d5."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Doubled pawns",
+        "fr": "Les pions doublés"
+      },
+      "intro": {
+        "en": "Two pawns one behind the other on the same file defend each other badly. Aim at the front one.",
+        "fr": "Deux pions l'un derrière l'autre sur la même colonne se défendent mal. Vise celui de devant."
+      },
+      "exos": [
+        {
+          "fen": "r5k1/p1p2ppp/2p1p3/1n4B1/3P4/4P3/PP3PPP/4R1K1 w - - 0 1",
+          "sol": [
+            "e1c1"
+          ],
+          "consigne": {
+            "en": "Black has two pawns on the c-file, one behind the other. The back one can't defend the front one. Attack c6 with your rook.",
+            "fr": "Les Noirs ont deux pions sur la colonne c, l'un derrière l'autre. Celui de derrière ne peut pas défendre celui de devant. Attaque c6 avec ta tour."
+          },
+          "apres": {
+            "en": "Your rook attacks c6, and the pawn on c7 can't defend it.",
+            "fr": "Ta tour attaque c6, et le pion c7 ne peut pas le défendre."
+          },
+          "aussi": [],
+          "fautes": [
+            "b2b4",
+            "d4d5",
+            "e3e4",
+            "g5d8",
+            "g5f6",
+            "g5h6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the rook against the pawn on c6.",
+            "fr": "L'idée de la leçon : la tour contre le pion c6."
+          },
+          "mieux": {
+            "en": "Put your rook on the file of the doubled pawns.",
+            "fr": "Mets ta tour sur la colonne des pions doublés."
+          }
+        },
+        {
+          "fen": "2n3k1/p1p2ppp/2p1p3/7r/3P2N1/4PR2/PP3PPP/6K1 w - - 0 1",
+          "sol": [
+            "g4e5"
+          ],
+          "consigne": {
+            "en": "The pawns on c6 and c7 are one behind the other. Put your knight on a square from which it attacks c6, and where your pawn on d4 defends it.",
+            "fr": "Les pions c6 et c7 sont l'un derrière l'autre. Mets ton cavalier sur une case d'où il attaque c6, et où ton pion d4 le défend."
+          },
+          "apres": {
+            "en": "Your knight attacks c6 and f7, and your pawn on d4 defends it.",
+            "fr": "Ton cavalier attaque c6 et f7, et ton pion d4 le défend."
+          },
+          "aussi": [],
+          "fautes": [
+            "d4d5",
+            "f3f5",
+            "f3f6",
+            "f3f7",
+            "g4f6",
+            "g4h6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight against the pawn on c6.",
+            "fr": "L'idée de la leçon : le cavalier contre le pion c6."
+          },
+          "mieux": {
+            "en": "Look for the square your pawn on d4 defends, from which the knight attacks c6.",
+            "fr": "Cherche la case que ton pion d4 défend, d'où le cavalier attaque c6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The pawn left behind",
+        "fr": "Le pion resté en arrière"
+      },
+      "intro": {
+        "en": "A pawn that its neighbors have left behind can't be defended by them anymore. Attack it with your pieces.",
+        "fr": "Un pion que ses voisins ont laissé derrière ne peut plus être défendu par eux. Attaque-le avec tes pièces."
+      },
+      "exos": [
+        {
+          "fen": "5nk1/pp3ppp/3p4/4p3/4P2N/8/PPP2PPP/6K1 w - - 0 1",
+          "sol": [
+            "h4f5"
+          ],
+          "consigne": {
+            "en": "The pawn on e5 has moved ahead, and the pawn on d6 has stayed behind: no pawn can defend it anymore. Attack it with your knight.",
+            "fr": "Le pion e5 est parti devant, et le pion d6 est resté en arrière : plus aucun pion ne peut le défendre. Attaque-le avec ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight attacks d6, and no black pawn can defend it.",
+            "fr": "Ton cavalier attaque d6, et aucun pion noir ne peut le défendre."
+          },
+          "aussi": [],
+          "fautes": [
+            "h4g6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight against the pawn on d6.",
+            "fr": "L'idée de la leçon : le cavalier contre le pion d6."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight attacks d6.",
+            "fr": "Cherche la case d'où ton cavalier attaque d6."
+          }
+        },
+        {
+          "fen": "6k1/pp3ppp/3p4/4p3/4P1n1/8/PPPN1PPP/6K1 w - - 0 1",
+          "sol": [
+            "d2c4"
+          ],
+          "consigne": {
+            "en": "The pawn on d6 has stayed behind the pawn on e5. Attack it with your knight.",
+            "fr": "Le pion d6 est resté derrière le pion e5. Attaque-le avec ton cavalier."
+          },
+          "apres": {
+            "en": "Your knight attacks d6, and no black pawn can defend it.",
+            "fr": "Ton cavalier attaque d6, et aucun pion noir ne peut le défendre."
+          },
+          "aussi": [],
+          "fautes": [
+            "g1h1"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight against the pawn on d6.",
+            "fr": "L'idée de la leçon : le cavalier contre le pion d6."
+          },
+          "mieux": {
+            "en": "Look for the square from which your knight attacks d6.",
+            "fr": "Cherche la case d'où ton cavalier attaque d6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Create a weakness",
+        "fr": "Créer une faiblesse"
+      },
+      "intro": {
+        "en": "No weakness in your opponent's camp? Push a pawn against theirs to create one.",
+        "fr": "Pas de faiblesse chez l'adversaire ? Avance un pion contre les siens pour en créer une."
+      },
+      "exos": [
+        {
+          "fen": "5rk1/pp3ppp/2p4n/3p4/1P1P4/1B2P3/PR3PPP/6K1 w - - 0 1",
+          "sol": [
+            "b4b5"
+          ],
+          "consigne": {
+            "en": "The black pawns hold together well. Push your pawn from b4 against the pawn on c6.",
+            "fr": "Les pions noirs se tiennent bien. Pousse ton pion b4 contre le pion c6."
+          },
+          "apres": {
+            "en": "Your pawn attacks c6. If c6 takes it, the pawn on d5 will have no neighbor left: it will be isolated.",
+            "fr": "Ton pion attaque c6. Si c6 le prend, le pion d5 n'aura plus de voisin : il sera isolé."
+          },
+          "aussi": [],
+          "fautes": [
+            "b3c4",
+            "b3d5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: b5, against the pawn on c6.",
+            "fr": "L'idée de la leçon : b5, contre le pion c6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on c6.",
+            "fr": "Cherche le pion qui peut attaquer le pion c6."
+          }
+        },
+        {
+          "fen": "3r2k1/pp3ppp/2p5/3p4/BP1P4/1R2P3/P1n2PPP/6K1 w - - 0 1",
+          "sol": [
+            "b4b5"
+          ],
+          "consigne": {
+            "en": "Push a pawn against the pawn on c6, to break the chain of black pawns.",
+            "fr": "Avance un pion contre le pion c6, pour casser la chaîne des pions noirs."
+          },
+          "apres": {
+            "en": "Your pawn attacks c6. If c6 takes it, the pawn on d5 will be isolated.",
+            "fr": "Ton pion attaque c6. Si c6 le prend, le pion d5 sera isolé."
+          },
+          "aussi": [],
+          "fautes": [
+            "a4b5",
+            "a4c6",
+            "b3a3",
+            "b3b1",
+            "b3c3",
+            "b3d3",
+            "e3e4",
+            "g1f1",
+            "g1h1",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: b5, against the pawn on c6.",
+            "fr": "L'idée de la leçon : b5, contre le pion c6."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the pawn on c6.",
+            "fr": "Cherche le pion qui peut attaquer le pion c6."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "4rr2/5pbk/p2p1q2/1p1P1p1p/5Q1P/P1P2P2/1P6/1K1R1BR1 w - - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: weak points",
+      "fr": "Le boss : les points faibles"
+    },
+    "intro": {
+      "en": "A game already under way, against the computer at level 3. Its pawns on f7 and f5 are doubled, and its pawns on d6 and h5 have no neighbor: aim at them, and win.",
+      "fr": "Une partie déjà commencée, contre l'ordinateur au niveau 3. Ses pions f7 et f5 sont doublés, et ses pions d6 et h5 n'ont pas de voisin : vise-les, et gagne."
+    },
+    "gagne": {
+      "en": "Boss beaten. You knew how to aim at its weak points.",
+      "fr": "Boss battu. Tu as su viser ses points faibles."
+    }
+  }
+}

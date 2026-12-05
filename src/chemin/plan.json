@@ -23,7 +23,11 @@
     "noirs",
     "parer",
     "sauver",
-    "intermediaire"
+    "intermediaire",
+    "attaque",
+    "bonnespieces",
+    "faiblesses",
+    "prophylaxie"
   ],
   "aVenir": {
     "en": "Coming next: thinking before you move.",
@@ -204,6 +208,18 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "milieu",
+      "de": "attaque",
+      "titre": {
+        "en": "Middlegame",
+        "fr": "Milieu de partie"
+      },
+      "desc": {
+        "en": "Attack the king, choose your best pieces, aim at weak points, and spoil your opponent's plans.",
+        "fr": "Attaquer le roi, choisir tes meilleures pièces, viser les points faibles, et gêner les plans de l'adversaire."
       }
     }
   ]

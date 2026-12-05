@@ -19,9 +19,10 @@ Pour attaquer un roi qui a roqué, il faut plus de pièces près de lui que de d
 - Réussi : Ton fou vise g7. Si les Noirs ne font rien, ta dame vient en h6, puis fait mat en g7.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de la grande diagonale, celle de a1 à h8, d'où ton fou vise g7.
 
-**1.2** `r1bq1rk1/5pbp/p1np4/1p1N1P2/4p3/N1P2Q2/PP3PPP/R3KB1R` bon coup : f3h5 (Stockfish 20 : 0,52 ; premier coup refusé : f3g4, -0,37)
+**1.2** `r1bq1rk1/5pbp/p1np4/1p1N1P2/4p3/N1P2Q2/PP3PPP/R3KB1R` bon coup : f3h5 (Stockfish 20, coup par coup : -0,37 ; acceptés aussi : f3g4, -0,35, et f3f4, -0,44 ; premier coup refusé : f3e3, -0,68)
 - Consigne : Le pion e4 attaque ta dame. Retire-la, mais vers le roi noir.
 - Réussi : Ta dame est tout près du roi noir, et elle attaque le pion h7.
+- Avec f3g4, f3f4 : Bon coup aussi. L'idée de la leçon : la dame en h5, près du roi.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case la plus proche du roi noir où ta dame ne peut pas être prise.
 
 **1.3** `r3r1k1/p4p1p/1p2q3/2p5/3PnB1P/4PQ2/P5P1/3R1RK1` bon coup : f4e5 (Stockfish 20 : 1,96 ; premier coup refusé : d4d5, 0,94)
@@ -88,7 +89,7 @@ Quand un pion devant le roi a disparu ou avancé, il laisse des cases qu'aucun p
 
 L'ordinateur joue au niveau 4, mais il commence sans son cavalier g8 : son roi aura un défenseur de moins. Roque, amène tes pièces, et attaque.
 
-Gagné : Gagné. Tu as su attaquer un roi moins bien défendu.
+Gagné : Boss battu. Tu as su attaquer un roi moins bien défendu.
 
 # Chapitre 29 : Bonnes et mauvaises pièces
 Une pièce est bonne quand elle a de la place et qu'aucun pion ne peut la chasser. Installe les tiennes, et enferme celles de l'adversaire.
@@ -168,7 +169,7 @@ Quand les dames ont quitté l'échiquier, ton roi ne craint plus grand-chose. Av
 
 Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne.
 
-Gagné : Gagné. Tes pièces valaient mieux que les siennes.
+Gagné : Boss battu. Tes pièces valaient mieux que les siennes.
 
 # Chapitre 30 : Les faiblesses
 Un pion qu'aucun autre pion ne peut défendre est une cible. Vise-le, bloque-le, et crée des faiblesses chez l'adversaire.
@@ -248,7 +249,7 @@ Pas de faiblesse chez l'adversaire ? Avance un pion contre les siens pour en cr�
 
 Une partie déjà commencée, contre l'ordinateur au niveau 3. Ses pions f7 et f5 sont doublés, et ses pions d6 et h5 n'ont pas de voisin : vise-les, et gagne.
 
-Gagné : Gagné. Tu as su viser ses points faibles.
+Gagné : Boss battu. Tu as su viser ses points faibles.
 
 # Chapitre 31 : Gêner ses plans
 Avant de jouer, demande-toi ce que l'adversaire veut faire, et empêche-le. Parfois, c'est lui qui n'a plus aucun bon coup.
@@ -328,7 +329,7 @@ Quand l'adversaire est bloqué, ne change rien : joue un petit coup qui ne gâch
 
 Une partie déjà commencée, contre l'ordinateur au niveau 3. Avant chaque coup, demande-toi ce qu'il veut jouer. Empêche ses plans, et gagne.
 
-Gagné : Gagné. Tu avais toujours un coup d'avance.
+Gagné : Boss battu. Tu avais toujours un coup d'avance.
 
 # Badges proposés
 - **À l'assaut** : Finir les leçons du chapitre 28 (médaille argent : un roi et une cible)

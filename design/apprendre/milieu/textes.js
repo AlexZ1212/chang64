@@ -20,7 +20,7 @@ const chapitres = [
             apres: "Ton fou vise g7. Si les Noirs ne font rien, ta dame vient en h6, puis fait mat en g7.",
             idee: "L'idée de la leçon : le fou en d4, sur la diagonale de g7.",
             mieux: "Cherche la case de la grande diagonale, celle de a1 à h8, d'où ton fou vise g7." },
-          { ref: "28.1.2", fen: "r1bq1rk1/5pbp/p1np4/1p1N1P2/4p3/N1P2Q2/PP3PPP/R3KB1R w - - 0 1", sol: ["f3h5"], aussi: [],
+          { ref: "28.1.2", fen: "r1bq1rk1/5pbp/p1np4/1p1N1P2/4p3/N1P2Q2/PP3PPP/R3KB1R w - - 0 1", sol: ["f3h5"], aussi: ["f3g4", "f3f4"],
             consigne: "Le pion e4 attaque ta dame. Retire-la, mais vers le roi noir.",
             apres: "Ta dame est tout près du roi noir, et elle attaque le pion h7.",
             idee: "L'idée de la leçon : la dame en h5, près du roi.",
@@ -90,7 +90,7 @@ const chapitres = [
     ],
     boss: { fen: "rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", niveau: 4, titre: "Le boss : à l'assaut",
       intro: "L'ordinateur joue au niveau 4, mais il commence sans son cavalier g8 : son roi aura un défenseur de moins. Roque, amène tes pièces, et attaque.",
-      gagne: "Gagné. Tu as su attaquer un roi moins bien défendu." }
+      gagne: "Boss battu. Tu as su attaquer un roi moins bien défendu." }
   },
   /* Chapitres 29 a 31 : plan complet, mais seulement les positions deja trouvees.
      Les lecons sans exercice sont a composer apres les reponses d'Alexandre (QCM 2). */
@@ -176,7 +176,7 @@ const chapitres = [
     ],
     boss: { fen: "r1b1k2r/2q2pbp/1pp3p1/p1p1p3/P1N1PPn1/3PB3/1PPN2PP/R2Q1RK1 w - - 0 1", niveau: 2, titre: "Le boss : les bonnes pièces",
       intro: "Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne.",
-      gagne: "Gagné. Tes pièces valaient mieux que les siennes." }
+      gagne: "Boss battu. Tes pièces valaient mieux que les siennes." }
   },
   {
     id: "faiblesses", num: 30, titre: "Les faiblesses",
@@ -255,7 +255,7 @@ const chapitres = [
     ],
     boss: { fen: "4rr2/5pbk/p2p1q2/1p1P1p1p/5Q1P/P1P2P2/1P6/1K1R1BR1 w - - 0 1", niveau: 3, titre: "Le boss : les points faibles",
       intro: "Une partie déjà commencée, contre l'ordinateur au niveau 3. Ses pions f7 et f5 sont doublés, et ses pions d6 et h5 n'ont pas de voisin : vise-les, et gagne.",
-      gagne: "Gagné. Tu as su viser ses points faibles." }
+      gagne: "Boss battu. Tu as su viser ses points faibles." }
   },
   {
     id: "prophylaxie", num: 31, titre: "Gêner ses plans",
@@ -339,7 +339,7 @@ const chapitres = [
     ],
     boss: { fen: "r3kb1r/1p1qn1p1/2b1p2p/3pPp2/2P5/P4N1P/Q2BBPP1/2R2RK1 w - - 0 1", niveau: 3, titre: "Le boss : un coup d'avance",
       intro: "Une partie déjà commencée, contre l'ordinateur au niveau 3. Avant chaque coup, demande-toi ce qu'il veut jouer. Empêche ses plans, et gagne.",
-      gagne: "Gagné. Tu avais toujours un coup d'avance." }
+      gagne: "Boss battu. Tu avais toujours un coup d'avance." }
   }
 ];
 const badges = [

@@ -1,0 +1,423 @@
+{
+  "id": "bonnespieces",
+  "theme": "Quiet move",
+  "titre": {
+    "en": "Good and bad pieces",
+    "fr": "Bonnes et mauvaises pièces"
+  },
+  "desc": {
+    "en": "A piece is good when it has room and no pawn can chase it away. Settle yours, and shut in your opponent's.",
+    "fr": "Une pièce est bonne quand elle a de la place et qu'aucun pion ne peut la chasser. Installe les tiennes, et enferme celles de l'adversaire."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The square no pawn can chase you from",
+        "fr": "La case qu'aucun pion ne chasse"
+      },
+      "intro": {
+        "en": "A knight is very strong on a square that no enemy pawn can attack, now or later. Find that square, and settle it there.",
+        "fr": "Un cavalier est très fort sur une case qu'aucun pion adverse ne peut attaquer, ni maintenant ni plus tard. Trouve cette case, et installe-le."
+      },
+      "exos": [
+        {
+          "fen": "r1b1kb1r/5ppp/p1np1q2/1p2p3/4P3/N1N5/PPP2PPP/R2QKB1R w - - 0 1",
+          "sol": [
+            "c3d5"
+          ],
+          "consigne": {
+            "en": "Black has no c-pawn left, and their e-pawn is already on e5. Your knight on c3 has a central square that no black pawn will ever attack. Find it.",
+            "fr": "Les Noirs n'ont plus de pion c, et leur pion e est déjà en e5. Ton cavalier c3 a une case au centre qu'aucun pion noir ne pourra attaquer. Trouve-la."
+          },
+          "apres": {
+            "en": "Your knight is on d5, and no black pawn will be able to chase it away. On top of that, it attacks the queen on f6.",
+            "fr": "Ton cavalier est en d5, et aucun pion noir ne pourra l'en chasser. En plus, il attaque la dame f6."
+          },
+          "aussi": [],
+          "fautes": [
+            "a3c4",
+            "b2b3",
+            "b2b4",
+            "c3a4",
+            "c3b1",
+            "c3e2",
+            "d1b1",
+            "d1d4",
+            "d1d6",
+            "d1f3",
+            "d1g4",
+            "e1d2",
+            "e1e2",
+            "f1b5",
+            "f1c4",
+            "f2f4",
+            "g2g4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight on d5.",
+            "fr": "L'idée de la leçon : le cavalier en d5."
+          },
+          "mieux": {
+            "en": "Look for the square right in front of the black pawn on d6.",
+            "fr": "Cherche la case juste devant le pion noir d6."
+          }
+        },
+        {
+          "fen": "r4rk1/4np2/q1p1pb2/P2p3p/Q2P2p1/PN1PP3/5PPP/RN2K2R w - - 0 1",
+          "sol": [
+            "b3c5"
+          ],
+          "consigne": {
+            "en": "Black has no b-pawn left, and their d-pawn is on d5. Settle your knight from b3 on the square your pawn on d4 defends.",
+            "fr": "Les Noirs n'ont plus de pion b, et leur pion d est en d5. Installe ton cavalier b3 sur la case que ton pion d4 défend."
+          },
+          "apres": {
+            "en": "On c5, your knight is defended by your pawn on d4, and no black pawn can chase it away. It attacks the queen on a6.",
+            "fr": "En c5, ton cavalier est défendu par ton pion d4, et aucun pion noir ne peut le chasser. Il attaque la dame a6."
+          },
+          "aussi": [],
+          "fautes": [
+            "a1a2",
+            "a4b5",
+            "a4c4",
+            "a4c6",
+            "b3c1",
+            "b3d2",
+            "e1d1",
+            "e1f1",
+            "e3e4",
+            "f2f3",
+            "f2f4",
+            "h1f1",
+            "h1g1",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight on c5.",
+            "fr": "L'idée de la leçon : le cavalier en c5."
+          },
+          "mieux": {
+            "en": "Look for the square where your pawn on d4 defends your knight.",
+            "fr": "Cherche la case où ton pion d4 défend ton cavalier."
+          }
+        },
+        {
+          "fen": "5nk1/pp4pp/2p1p3/3p4/3P2N1/2P5/PP3PPP/6K1 w - - 0 1",
+          "sol": [
+            "g4e5"
+          ],
+          "consigne": {
+            "en": "Black has no f-pawn left. Settle your knight on the square your pawn on d4 defends, and that no black pawn can attack.",
+            "fr": "Les Noirs n'ont plus de pion f. Installe ton cavalier sur la case que ton pion d4 défend, et qu'aucun pion noir ne peut attaquer."
+          },
+          "apres": {
+            "en": "On e5, your knight is defended by d4, and no black pawn will be able to chase it away. It attacks the pawn on c6.",
+            "fr": "En e5, ton cavalier est défendu par d4, et aucun pion noir ne pourra l'en chasser. Il attaque le pion c6."
+          },
+          "aussi": [],
+          "fautes": [
+            "g4f6",
+            "g4h6"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the knight on e5.",
+            "fr": "L'idée de la leçon : le cavalier en e5."
+          },
+          "mieux": {
+            "en": "Look for the square in front of the black pawn on e6 that your pawn on d4 defends.",
+            "fr": "Cherche la case devant le pion noir e6 que ton pion d4 défend."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A bishop blocked by its own pawns",
+        "fr": "Le fou gêné par ses pions"
+      },
+      "intro": {
+        "en": "A bishop whose pawns stand on squares of its own color has little room: it's a bad bishop. Put your pawns on the other color, to open lines for it.",
+        "fr": "Un fou dont les pions sont sur des cases de sa couleur a peu de place : c'est un mauvais fou. Mets tes pions sur l'autre couleur, pour lui ouvrir des lignes."
+      },
+      "exos": [
+        {
+          "fen": "r4nk1/ppp2p1p/3p2p1/3Pp3/2P1P3/2R5/PP2BPPP/6K1 w - - 0 1",
+          "sol": [
+            "c4c5"
+          ],
+          "consigne": {
+            "en": "Your bishop on e2 moves on the light squares, like your pawns on c4, d5 and e4: they block its way. Push one of those pawns onto a dark square.",
+            "fr": "Ton fou e2 va sur les cases blanches, comme tes pions c4, d5 et e4 : ils lui bouchent la route. Pousse un de ces pions sur une case noire."
+          },
+          "apres": {
+            "en": "Your pawn on c5 attacks d6, and the c4 square is free: your bishop can get out that way.",
+            "fr": "Ton pion c5 attaque d6, et la case c4 est libre : ton fou peut sortir par là."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2h5"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: c5, to free your bishop.",
+            "fr": "L'idée de la leçon : c5, pour libérer ton fou."
+          },
+          "mieux": {
+            "en": "Look for the pawn that frees a square for your bishop when it moves forward.",
+            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou."
+          }
+        },
+        {
+          "fen": "1r4kn/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PPR1BPPP/6K1 w - - 0 1",
+          "sol": [
+            "c4c5"
+          ],
+          "consigne": {
+            "en": "Your pawns on c4, d5 and e4 stand on light squares, like your bishop on e2. Push a pawn to give your bishop some room.",
+            "fr": "Tes pions c4, d5 et e4 sont sur des cases blanches, comme ton fou e2. Avance un pion pour donner de la place à ton fou."
+          },
+          "apres": {
+            "en": "Your pawn on c5 attacks d6. Your rook on c2 supports it, and your bishop can get out through c4.",
+            "fr": "Ton pion c5 attaque d6. Ta tour c2 le soutient, et ton fou peut sortir par c4."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2h5",
+            "f2f4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: c5, to free your bishop.",
+            "fr": "L'idée de la leçon : c5, pour libérer ton fou."
+          },
+          "mieux": {
+            "en": "Look for the pawn that frees a square for your bishop when it moves forward.",
+            "fr": "Cherche le pion qui, en avançant, libère une case pour ton fou."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The bishop gets out of its chain",
+        "fr": "Le fou sort de sa chaîne"
+      },
+      "intro": {
+        "en": "If your bishop is stuck behind its pawns, bring it out in front of them, onto an open diagonal.",
+        "fr": "Si ton fou est coincé derrière ses pions, fais-le passer devant eux, sur une diagonale libre."
+      },
+      "exos": [
+        {
+          "fen": "6k1/pppb1ppp/4p3/3pPn2/3P4/2P5/PP3PPP/2B2NK1 w - - 0 1",
+          "sol": [
+            "c1g5"
+          ],
+          "consigne": {
+            "en": "Your bishop on c1 moves on the dark squares, like your pawns on c3, d4 and e5. Bring it out in front of its pawns, to a square where it has room.",
+            "fr": "Ton fou c1 va sur les cases noires, comme tes pions c3, d4 et e5. Fais-le passer devant ses pions, sur une case où il a de la place."
+          },
+          "apres": {
+            "en": "On g5, your bishop is in front of its pawns, and it sees all the way to d8.",
+            "fr": "En g5, ton fou est devant ses pions, et il voit jusqu'en d8."
+          },
+          "aussi": [],
+          "fautes": [
+            "c1h6",
+            "c3c4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop on g5, in front of its pawns.",
+            "fr": "L'idée de la leçon : le fou en g5, devant ses pions."
+          },
+          "mieux": {
+            "en": "Look for the most advanced square on the c1-h6 diagonal where your bishop can't be taken.",
+            "fr": "Cherche la case de la diagonale c1-h6 la plus avancée, où ton fou ne peut pas être pris."
+          }
+        },
+        {
+          "fen": "2r3k1/ppp2ppp/4p3/3pP2n/3P4/2P5/PP2RPPP/4B1K1 w - - 0 1",
+          "sol": [
+            "e1d2"
+          ],
+          "consigne": {
+            "en": "Your bishop on e1 is behind your pawns on c3, d4 and e5, on dark squares just like it. Put it on the open diagonal that leads to h6.",
+            "fr": "Ton fou e1 est derrière tes pions c3, d4 et e5, sur des cases noires comme lui. Mets-le sur la diagonale libre qui mène à h6."
+          },
+          "apres": {
+            "en": "On d2, your bishop sees the diagonal all the way to h6.",
+            "fr": "En d2, ton fou voit la diagonale jusqu'en h6."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2e4",
+            "f2f4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the bishop on the c1-h6 diagonal.",
+            "fr": "L'idée de la leçon : le fou sur la diagonale c1-h6."
+          },
+          "mieux": {
+            "en": "Look for the square from which your bishop sees all the way to h6.",
+            "fr": "Cherche la case d'où ton fou voit jusqu'en h6."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Trap an enemy piece",
+        "fr": "Enfermer une pièce adverse"
+      },
+      "intro": {
+        "en": "A piece with no free square left is in danger. Close its last way out, often with a pawn.",
+        "fr": "Une pièce qui n'a plus aucune case libre est en danger. Ferme sa dernière sortie, souvent avec un pion."
+      },
+      "exos": [
+        {
+          "fen": "3r2k1/5p2/7p/8/2Np2p1/3P4/2P2PPb/4RK2 w - - 0 1",
+          "sol": [
+            "g2g3"
+          ],
+          "consigne": {
+            "en": "The black bishop on h2 has come right up to your king. Push a pawn to close its way out.",
+            "fr": "Le fou noir h2 est venu tout près de ton roi. Avance un pion pour lui fermer la sortie."
+          },
+          "apres": {
+            "en": "The bishop on h2 can't get out anymore: your king guards g1, and your pawn on f2 defends g3. Your king will come and take it.",
+            "fr": "Le fou h2 ne peut plus sortir : ton roi garde g1, et ton pion f2 défend g3. Ton roi va venir le prendre."
+          },
+          "aussi": [],
+          "fautes": [
+            "c4d6",
+            "c4e3",
+            "e1e3",
+            "e1e5",
+            "e1e6",
+            "e1e8"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: g3, to trap the bishop.",
+            "fr": "L'idée de la leçon : g3, pour enfermer le fou."
+          },
+          "mieux": {
+            "en": "Look for the pawn that closes the diagonal of the bishop on h2.",
+            "fr": "Cherche le pion qui ferme la diagonale du fou h2."
+          }
+        },
+        {
+          "fen": "4B1k1/ppp2ppp/8/6r1/7b/8/PPP1RPPP/6K1 w - - 0 1",
+          "sol": [
+            "g2g3"
+          ],
+          "consigne": {
+            "en": "The black bishop on h4 is almost trapped: its only free square, g3, is guarded by your pawns. Attack it with a pawn.",
+            "fr": "Le fou noir h4 est presque enfermé : sa seule case libre, g3, est gardée par tes pions. Attaque-le avec un pion."
+          },
+          "apres": {
+            "en": "Your pawn on g3 attacks the bishop, which can't go anywhere. If it takes your pawn, you take back.",
+            "fr": "Ton pion g3 attaque le fou, qui ne peut aller nulle part. S'il prend ton pion, tu le reprends."
+          },
+          "aussi": [],
+          "fautes": [
+            "e2e5",
+            "e2e6",
+            "e2e7",
+            "e8f7",
+            "f2f4",
+            "g2g4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: g3, against the trapped bishop.",
+            "fr": "L'idée de la leçon : g3, contre le fou enfermé."
+          },
+          "mieux": {
+            "en": "Look for the pawn that can attack the bishop on h4.",
+            "fr": "Cherche le pion qui peut attaquer le fou h4."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The king becomes a good piece",
+        "fr": "Le roi devient une bonne pièce"
+      },
+      "intro": {
+        "en": "Once the queens have left the board, your king has little to fear. Walk it toward the center: it becomes one more piece.",
+        "fr": "Quand les dames ont quitté l'échiquier, ton roi ne craint plus grand-chose. Avance-le vers le centre : il devient une pièce de plus."
+      },
+      "exos": [
+        {
+          "fen": "6k1/p3bppp/1p6/8/3B4/1P6/P4PPP/6K1 w - - 0 1",
+          "sol": [
+            "g1f1"
+          ],
+          "consigne": {
+            "en": "There's only one bishop left on each side. Your king no longer fears checks: bring it closer to the center.",
+            "fr": "Il ne reste qu'un fou de chaque côté. Ton roi ne craint plus les échecs : rapproche-le du centre."
+          },
+          "apres": {
+            "en": "Your king heads for the center. From there, it can help your pawns and your bishop.",
+            "fr": "Ton roi part vers le centre. De là, il pourra aider tes pions et ton fou."
+          },
+          "aussi": [],
+          "fautes": [
+            "a2a3",
+            "b3b4",
+            "d4b6",
+            "d4c5",
+            "d4f6",
+            "d4g7",
+            "h2h4"
+          ],
+          "idee": {
+            "en": "The idea of the lesson: the king toward the center.",
+            "fr": "L'idée de la leçon : le roi vers le centre."
+          },
+          "mieux": {
+            "en": "Look for the king move that brings it closer to the center.",
+            "fr": "Cherche le coup de roi qui le rapproche du centre."
+          }
+        },
+        {
+          "fen": "n5k1/p4ppp/1p6/8/8/1PN5/P4PPP/6K1 w - - 0 1",
+          "sol": [
+            "g1f1"
+          ],
+          "consigne": {
+            "en": "There's only one knight left on each side. Before moving your knight, bring your king closer to the center.",
+            "fr": "Il ne reste qu'un cavalier de chaque côté. Avant de bouger ton cavalier, rapproche ton roi du centre."
+          },
+          "apres": {
+            "en": "Your king heads for the center, where it will be more useful than in its corner.",
+            "fr": "Ton roi part vers le centre, où il sera plus utile que dans son coin."
+          },
+          "aussi": [],
+          "fautes": [],
+          "idee": {
+            "en": "The idea of the lesson: the king toward the center.",
+            "fr": "L'idée de la leçon : le roi vers le centre."
+          },
+          "mieux": {
+            "en": "Look for the king move that brings it closer to the center.",
+            "fr": "Cherche le coup de roi qui le rapproche du centre."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "r1b1k2r/2q2pbp/1pp3p1/p1p1p3/P1N1PPn1/3PB3/1PPN2PP/R2Q1RK1 w - - 0 1",
+    "niveau": 2,
+    "titre": {
+      "en": "The boss: good pieces",
+      "fr": "Le boss : les bonnes pièces"
+    },
+    "intro": {
+      "en": "A game already under way, against the computer at level 2. Put your pieces on squares where no pawn can chase them, chase away its pieces, and win.",
+      "fr": "Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne."
+    },
+    "gagne": {
+      "en": "Boss beaten. Your pieces were better than its pieces.",
+      "fr": "Boss battu. Tes pièces valaient mieux que les siennes."
+    }
+  }
+}

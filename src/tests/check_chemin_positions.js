@@ -145,15 +145,21 @@ async function controlerExo(sf, ex, nom, noir) {
     const prises = g.moves().filter(m => bons.includes(g.uci(m)) && m.captured).map(m => g.uci(m));
     T(nom + " : strategie, quatre bons coups au plus, aucun n'est une prise", bons.length <= 4 && !prises.length, bons.join(" "));
     T(nom + " : strategie, l'idee de la lecon est le meilleur coup, a 0,3 pion pres", ex.sol.some(u => cp(u) >= top - 30), resume);
-    T(nom + " : strategie, les coups acceptes sont tous presque aussi bons", bons.every(u => cp(u) >= top - 70), bons.map(u => u + ":" + cp(u)).join(" "));
-    /* Un refus douteux a cette profondeur est rejuge a la 18, celle du releve (2026-12-03). */
+    /* Un doute a cette profondeur est rejuge a la 18 ; s'il reste, a la 20, celle
+       du releve des chapitres 28 a 31 (2026-12-05) : la position bouge encore
+       entre ces profondeurs, le releve a le dernier mot. */
+    const juge = async (u, doute) => { let d = -(await sf.evaluer(ex.fen, 17, [u])).cp, h = -(await sf.evaluer(ex.fen, 17, [ex.sol[0]])).cp;
+      if (doute(d, h)) { d = -(await sf.evaluer(ex.fen, 19, [u])).cp; h = -(await sf.evaluer(ex.fen, 19, [ex.sol[0]])).cp; } return [d, h]; };
+    const loin = [];
+    for (const u of bons.filter(u => cp(u) < top - 70)) { const [d, h] = await juge(u, (d, h) => d < h - 70); if (d < h - 70) loin.push(u + ":" + d + " contre " + h); }
+    T(nom + " : strategie, les coups acceptes sont tous presque aussi bons", !loin.length, bons.map(u => u + ":" + cp(u)).join(" ") + " | " + loin.join(" "));
     const proches = [];
-    for (const x of reste.filter(x => x.cp > top - 25)) { const d = -(await sf.evaluer(ex.fen, 17, [x.uci])).cp, h = -(await sf.evaluer(ex.fen, 17, [ex.sol[0]])).cp; if (d > h - 25) proches.push(x.uci + ":" + d + " contre " + h); }
+    for (const x of reste.filter(x => x.cp > top - 25)) { const [d, h] = await juge(x.uci, (d, h) => d > h - 25); if (d > h - 25) proches.push(x.uci + ":" + d + " contre " + h); }
     T(nom + " : strategie, aucun coup refuse n'est aussi bon", !proches.length, resume + " | " + proches.join(" "));
     const F = ex.fautes || [];
-    /* Une faute douteuse a la profondeur 14 est rejugee a la 18, celle du releve. */
+    /* Une faute douteuse a la profondeur 14 est rejugee de meme. */
     const douteuses = [];
-    for (const u of F.filter(u => cp(u) > top - 110)) { const d = -(await sf.evaluer(ex.fen, 17, [u])).cp, h = -(await sf.evaluer(ex.fen, 17, [ex.sol[0]])).cp; if (d > h - 110) douteuses.push(u + ":" + d + " contre " + h); }
+    for (const u of F.filter(u => cp(u) > top - 110)) { const [d, h] = await juge(u, (d, h) => d > h - 110); if (d > h - 110) douteuses.push(u + ":" + d + " contre " + h); }
     T(nom + " : strategie, les fautes coutent vraiment cher", !douteuses.length, douteuses.join(" "));
     T(nom + " : strategie, aucune faute n'est oubliee", reste.every(x => x.cp > Math.min(top - 220, -170) || F.includes(x.uci)), reste.filter(x => x.cp <= Math.min(top - 220, -170) && !F.includes(x.uci)).map(x => x.uci + ":" + x.cp).join(" "));
   }
@@ -186,7 +192,12 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
   blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
   /* Section Defendre et sauver (QCM du 03/12). */
-  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 } };
+  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 },
+  /* Section Milieu de partie (QCM du 05/12). */
+  attaque: { manque: "n", niveau: 4 } };
+/* Chapitres 29 a 31 (QCM du 05/12) : une partie deja commencee, tiree d'une partie
+   de Stockfish, les Blancs un peu mieux ; niveau regle par boss-joues.js. */
+const BOSS_MILIEU = { bonnespieces: { niveau: 2 }, faiblesses: { niveau: 3 }, prophylaxie: { niveau: 3 } };
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */
@@ -199,8 +210,10 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
   T("le chapitre 1 est celui de l'application (integre)", D.chapitres[0].integre === true && !D.chapitres[0].etapes);
 
   const sf = await ouvrir("check-chemin");
+  /* CHEMIN_SEUL=id,id : Stockfish ne relit que ces chapitres (2026-12-05, une section en cours). */
+  const SEUL = process.env.CHEMIN_SEUL ? process.env.CHEMIN_SEUL.split(",") : null;
   for (const c of D.chapitres) {
-    if (c.integre) continue;
+    if (c.integre || (SEUL && !SEUL.includes(c.id))) continue;
     console.log("\n--- Chapitre " + c.id + " ---");
     T(c.id + " : entre 3 et 6 lecons", c.etapes.length >= 3 && c.etapes.length <= 6, String(c.etapes.length));
     for (let i = 0; i < c.etapes.length; i++) {
@@ -229,6 +242,12 @@ const BOSS_FINALE = { finales: { pieces: "KQk" }, mattour: { pieces: "KRkp", niv
     if (BOSS_SAUVER[c.id]) {
       const V = BOSS_SAUVER[c.id], man = compte(depart, "w").split(""); for (const x of compte(g, "w")) { const k = man.indexOf(x); if (k >= 0) man.splice(k, 1); }
       T(c.id + " boss : il manque au joueur « " + V.manque + " », les Noirs sont au complet, niveau " + V.niveau, g.turn === 0 && man.join("") === V.manque && compte(g, "b") === compte(depart, "b") && c.boss.niveau === V.niveau, man.join(""));
+      continue;
+    }
+    if (BOSS_MILIEU[c.id]) {
+      const V = BOSS_MILIEU[c.id], e = await sf.evaluer(c.boss.fen, 16);
+      T(c.id + " boss : une partie deja commencee, les Blancs jouent, niveau " + V.niveau, g.turn === 0 && g.moves().length > 0 && !g.isDraw() && !g.inCheck(g.turn) && c.boss.niveau === V.niveau, c.boss.niveau);
+      T(c.id + " boss : Stockfish, les Blancs un peu mieux (entre 0,8 et 3 pions)", !e.mate && e.cp >= 80 && e.cp <= 300, e.cp);
       continue;
     }
     T(c.id + " boss : les Blancs ont toutes leurs pieces et commencent", g.turn === 0 && compte(g, "w") === compte(depart, "w"));

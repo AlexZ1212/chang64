@@ -156,7 +156,10 @@ async function mtVue(ecran, d) {
     let h = mtProchain(j);
     if (j && j.ferme && !miens.length) { poser(t("My tournaments"), h); return; }
     if (tnNb(c.n)) h += '<div class="menu-tuiles trois mt-tuiles">' + [["Tournaments", tnNb(c.n)], ["Podiums", tnNb(c.podium)], ["First places", tnNb(c.v)]]
-      .map(([e, x]) => '<div class="menu-tuile">' + tuileChiffre(x) + "<span>" + mtE(e) + "</span></div>").join("") + "</div>";
+      .map(([e, x]) => '<div class="menu-tuile">' + tuileChiffre(x) + "<span>" + mtE(e) + "</span></div>").join("") + "</div>" +
+      /* Les seuils du serveur (PODIUM_MIN, VAINQUEUR_MIN, tournoi/regles.js) :
+         un « 1er sur 3 » restait a 0 sans explication (essai du 5/12). */
+      mtNote(echapper(t("Podiums count from {p} players, first places from {v}.", { p: 6, v: 4 })));
     h += mtSect("Your tournaments");
     if (!miens.length) h += mtNote(echapper(t("You have not played a tournament yet. There is one every Saturday and Sunday at {time}, a 30-minute Blitz arena open to all members.", { time: tnHeure(l.prochain && l.prochain.debut ? l.prochain.debut : Date.UTC(2026, 11, 5, 16)) })));
     else {

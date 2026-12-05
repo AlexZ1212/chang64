@@ -1,0 +1,182 @@
+Savunma ve kurtarma
+Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.
+Tehdide karşılık vermek
+Rakibin neyle tehdit ettiğini görmek, bunu savuşturmak ve bundan yararlanıp sen de saldırmak.
+Matı savuşturmak
+Rakip bir sonraki hamlede matla tehdit ediyor. Şahının yakınındaki aynı kareyi hangi taşların hedef aldığına bak. Sonra birinin yolunu kapat ya da o kareyi korut.
+Siyah fil b7'ye geliyor. Vezirle birlikte g2'de matla tehdit ediyor. Vezire saldıran bir piyonla filin çaprazını kapat.
+Piyonun filin çaprazını kapatıyor ve siyah vezire saldırıyor.
+Dersin fikri: filin çaprazını kapatmak için f3.
+Çaprazı kapatan ve g4'teki vezire saldıran piyonu ara.
+Fil atını alıyor ve mat tehdidi hâlâ duruyor.
+Siyah vezir kalesinin önüne geçiyor: g2'de matla tehdit ediyor. g sütununu iyi korunan bir piyonla kapat.
+g sütunu kapandı; f2 ve h2'deki piyonlar g3'teki piyonunu koruyor.
+Dersin fikri: g sütununu kapatmak için g3.
+Piyonunu iki başka piyonun koruduğu kareyi ara.
+f3'teki piyon ve siyah vezir g2'de matla tehdit ediyor. g2'yi atınla koru; hiçbir taşın onu alamayacağı bir kareye koy.
+Atın g2'yi koruyor ve hiçbir siyah taş onu alamıyor.
+Dersin fikri: g2'yi korumak için at e3'e.
+İki kare g2'yi korur. f8'deki kalenin hedef almadığını seç.
+Saldırı altında iki taş
+Rakip aynı anda iki taşına saldırıyor ve ikisini birden çekemezsin. Daha büyük bir tehdit yapan bir hamle oyna: karşılık vermek zorunda kalır, sen de iki taşını korursun.
+c6'daki piyon filine ve atına saldırıyor. Fili, vezirinle birlikte matla tehdit ettiği kareye çek.
+Vezirin ve filin h7'de matla tehdit ediyor. Piyon atını alırsa mat olur.
+Dersin fikri: h7'de matla tehdit etmek için fil d3'e.
+Filinin vezirinin arkasından h7'yi hedef aldığı kareyi ara.
+Siyah at iki kalene de saldırıyor. Atınla siyah vezire saldır ve filinin yolunu aç.
+Atın vezire, filin de e4'teki ata saldırıyor. Siyah, daha fazlasını kaybetmeden bir kale almaya vakit bulamaz.
+Dersin fikri: vezire saldırmak ve filin yolunu açmak için at e5'e.
+Atın g2'deki filini kapatıyor. d7'deki vezire saldırdığı kareyi ara.
+Karşı saldırı
+Bir taşına saldırılıyor mu? Çekmeden önce, aynı güçte bir taşa saldırabilir misin ya da matla tehdit edebilir misin diye bak. Bazen en iyi savunma budur.
+Siyah şah atına saldırıyor. Onu yerinde bırak: bir piyonla siyah file saldır.
+Şah atını aldı, piyonun fili aldı: herkese üç puan.
+Dersin fikri: file saldırmak için d5.
+e6'daki file saldıran piyonu ara.
+Siyah at a1'deki filine saldırıyor. Filini bırak: kalenle o ata saldır ve son sırayı hedef al.
+At filini alırsa kalen b8'de şah çeker ve mat gelir.
+Dersin fikri: ata saldıran ve b8'i hedef alan kale b4'e.
+Kalenin ata saldırdığı ve son sırayı gördüğü sütunu ara.
+Taşın açmazdayken
+Taşlarından biri açmazda ve rakip ona saldırıyor. Artık kaçamaz. Onu koru ya da saldıranla arasına başka bir taş koy.
+Siyah fil, şahının önünde açmazda olan atına saldırıyor. Onu şahınla koru.
+Şahın atı koruyor: fil onu alırsa geri alırsın.
+Dersin fikri: açmazdaki taşı korumak için şah c2'ye.
+Şahının ata dokunduğu kareyi ara.
+c5'teki fil, şahının önünde açmazda olan vezirine saldırıyor. İkisinin arasına bir taş koy.
+Filin çaprazı kapatıyor, vezirin de onu koruyor.
+Dersin fikri: siyah fil ile vezirinin arasına, fil e3'e.
+c5'teki fil ile vezirinin arasına gelebilecek taşı ara.
+Her şeyi kurtaran tek hamle
+İki taş saldırı altında ve daha büyük bir tehdit yok mu? İkisine de karşılık veren tek bir hamle ara: kaçıp bir yolu kapatan ya da saldıranı açmaza alan bir taş.
+c8'deki kale vezirine, b5'teki piyon atına saldırıyor. Tek bir hamle ikisini de kurtarır.
+Atın kurtuldu ve vezirinin önündeki sütunu kapatıyor. b2'deki piyon onu koruyor.
+Dersin fikri: vezirinin önüne, at c3'e.
+Atının, bir piyonun korumasıyla c sütununu kapattığı kareyi ara.
+f7'deki kale c7'deki filine, d3'teki kale h3'teki filine saldırıyor. Tek bir hamle ikisini de kurtarır.
+Filin kurtuldu ve f7'deki kaleyi şahının önünde açmaza alıyor: kale artık c7'de alamaz.
+Dersin fikri: f7'deki kaleyi açmaza almak için fil e6'ya.
+h3'teki filinin f7'deki kaleyi açmaza aldığı korunan kareyi ara.
+Boss: durmadan saldırıyor
+Bilgisayar 3. seviyede oynuyor ama bir atı eksik. Her hamlede neyle tehdit ettiğini sor. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Bir tehdide karşılık vermeyi biliyorsun.
+Kaybedilmiş oyunu kurtarmak
+Her şey kötü gittiğinde beraberlik kalır: pat, bitmeyen şahlar ve son piyon.
+Kurtaran pat
+Pat olunca, rakibin bir vezir fazlası olsa bile oyun berabere biter. Şahının hamlesi kalmadı mı? Son taşını şahla ver: rakip onu almak zorundaysa pat olur.
+Şahın artık oynayamıyor. Kaleni şahla ver.
+Siyah kale almak zorundaydı: hamlen kalmadı, bu pat.
+Şahın sıkıştı: Siyahı kaleni almaya zorlayan şahı ara.
+Şahın artık oynayamıyor. Vezirini, siyah şahın almak zorunda kalacağı yerde ver.
+Siyah şah vezirini almak zorundaydı ve pat oldu.
+Siyah şah kaçıyor ve vezirin alınmadı.
+Siyah şahı vezirini almaya zorlayan şahı ara.
+Hem şahın hem kalenin vezirini alabildiği kareyi bul.
+Vezirini ister şah ister kale alsın, pat olur.
+Siyah şahın hemen yanındaki şahı ara.
+Bitmeyen şahlar
+Her hamlede şah çekersen ve şah kaçamazsa, rakibin kazanmaya hiç vakti olmaz. Aynı konum üç kez gelir: beraberlik. Buna sürekli şah denir.
+Bir kale eksiğin var. Siyah şahı kaçırmadan bir şah, sonra bir şah daha çek.
+Vezirin e8'den h5'e, siyah şah g8'den h7'ye gidiyor ve oyun berabere bitiyor.
+Vezirinin h5'e dönebileceği, son sıradaki şahı ara.
+g sütununda üç şah mümkün. Yalnızca biri f6'da devam etmene izin verir.
+g5, f6, g5, f6: siyah şah kaçamaz.
+Vezirin g4'ten f6'ya gidemez.
+Vezirin g3'ten f6'ya gidemez.
+g sütununda bir şah ara.
+Şahın peşini bırakmayan kale
+Şahın sıkıştı ve yalnızca kalen oynayabiliyor. Rakip şahın hemen yanında tekrar tekrar şah çek: kaleni alırsa pat olur.
+Siyah d1'de matla tehdit ediyor. Kalenle, şahın hemen yanında şah çek.
+Şah aldı, bu pat. Almasaydı kalen devam ederdi.
+Şahın sıkıştı. Siyah şahın yanında şah çek.
+Siyah bir piyon kalene saldırıyor ve bir vezir daha olmak üzere. Siyah şahın hemen yanında şah çek.
+Şah aldı, bu pat. Sıra değiştirirse kalen onu g sütununda izler.
+Mat edecek bir şey kalmadı
+Yalnız bir filli ya da yalnız bir atlı şah mat edemez. Rakibin tek bir piyonu mu kaldı? Son taşını verme pahasına da olsa o piyonu kazan: beraberlik.
+Siyah şah atına saldırıyor. Onu, son piyona da saldıran bir şahla kurtar.
+Atın e5'teki piyonu alacak. Siyah geri alsa bile elinde yalnız bir fil kalır: beraberlik.
+Atının e5'teki piyona da saldırdığı şahı ara.
+Siyah şah, aynı çapraz üzerinde son piyonunun önünde. Bundan yararlan.
+Son piyon düştü. Tek at mat edemez: beraberlik.
+Şah g3'te, piyon h4'te: bu çaprazdaki şahı bul.
+Seni tek bir şah kurtarır
+Birkaç şah mümkün, ama oyunu yalnızca biri kurtarır. Oynamadan önce cevabı düşün: taşını kim alabilir, şah nereye gidebilir?
+Vezirinin birkaç şahı var. Siyahın hiçbir zaman durduramayacağını bul.
+Siyah kale gidip geliyor, vezirin de: bu sürekli şah.
+Siyah at vezirini alıyor.
+Hiçbir taşın vezirini alamadığı şahı ara.
+Atının iki şahı var. Siyah vezirin alamayacağını seç.
+Atını yalnızca kale alabilirdi ve pat oldu.
+Siyah vezir atını alıyor: şahın yeniden kare buluyor ve artık pat değil.
+Atınla bir şah ara.
+Boss: oyunu kurtar
+İki piyon eksiğin var ve bilgisayar 2. seviyede oynuyor. Kazan ya da berabere kal: ikisi de sayılır. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Bir oyunu kurtarmayı biliyorsun.
+Ara hamle
+Geri almadan ya da kaçmadan önce, araya giren bir hamle: bir şah ya da daha güçlü bir tehdit.
+Geri almadan önce bir şah
+Rakip az önce aldı ve geri alabilirsin. Önce şahlarına bak: şah karşılık vermek zorunda ve bazen geri almaktan daha çok kazanırsın. Buna ara hamle denir.
+Siyah at az önce filini aldı. Geri almadan önce bir kaleye de saldıran bir şah çek.
+Bir kale aldın; geri alabileceğin attan daha değerli.
+Dersin fikri: c8'deki kaleye de saldıran, e7'deki şah.
+Atının c8'deki kaleye saldıran şahını ara.
+Önce atının şahlarına bak.
+Siyah bir piyon az önce filini aldı. Geri almadan önce d8'deki kaleye de saldıran bir şah çek.
+Bir kale aldın: bir piyondan çok daha fazla.
+Dersin fikri: d8'deki kaleye de saldıran, c6'daki şah.
+a5'teki atının şahını ara.
+Önce atının şahına bak.
+Siyah kale az önce filini aldı. Geri almadan önce atınla bir şah çek: kalen için e sütununu açar.
+Atın e sütununu açtı: iki siyah kaleyi de aldın.
+Dersin fikri: e sütununu açan, f6'daki şah.
+e4'teki atının şahını ara.
+Geri almadan önce bir tehdit
+Ara hamle her zaman şah değildir. Rakibin daha güçlü bir hamlesi yoksa bir tehdit yeter. Senin alışın bekleyebilir.
+Siyah fil az önce c3'te aldı. Geri alırsan d5'teki at şahla alır. Bunun yerine o ata saldır.
+Filin d5'teki ata saldırıyor, b2'deki piyonun da hâlâ c3'teki file saldırıyor.
+Dersin fikri: önce ata saldırmak için fil f3'e.
+d5'teki ata saldırabilecek fili ara.
+At c3'te şahla alır, sonra e2'deki filini alır.
+Siyah fil az önce atını aldı. Hemen geri alma: g8'de matla tehdit et.
+Filin ve vezirin g8'de matla tehdit ediyor, f3'teki alış da bekliyor.
+Dersin fikri: g8'de matla tehdit etmek için fil h7'ye.
+Vezirin için g8'i koruyabilecek fili ara.
+Önce g8'de matla tehdit edebilir misin diye bak.
+Kaçmadan önce bir şah
+Taşına saldırılıyor mu? Çekmeden önce bir şah ara. Rakip şah karşılık vermek zorunda, sen de her şeyi kurtaracak vakti kazanırsın.
+Siyah at d7'deki kalene saldırıyor, öteki iki kale de birbirine saldırıyor. Kaleni d7'den şahla çıkar.
+Saldırı altındaki kalen şahla kaçtı, öteki de siyah kaleyi aldı.
+Dersin fikri: saldırı altındaki kaleyi şahla d5'e çıkarmak.
+d7'deki kalenin, siyah şahın sırasındaki şahını ara.
+At d7'deki kaleni alır. Önce onu şahla çıkar.
+Siyah şah e8'deki kalene saldırıyor. Çekmeden önce, birinci sırayı h1'deki kalene açan bir şah çek.
+Filin şahla gitti, h1'deki kalen de a1'deki kaleyi aldı.
+Dersin fikri: birinci sırayı açan, b5'teki şah.
+Filinin şahını ara: h1'deki kalenle a1'deki kalenin arasında duruyor.
+Rakibinki
+Rakibin de ara hamleleri vardır. Almadan önce sor: hemen karşılık vermek yerine şah çekebilir mi?
+e8'deki kale vezirine saldırıyor. Vezirin a7'de alırsa Siyah e1'de şah çeker ve mat eder. Onu e1'i koruduğu yere koy.
+Vezirin e1'i koruyor ve vezir değişimi öneriyor.
+Dersin fikri: e1'i korumak için vezir d2'ye.
+Vezirinin, siyah vezirin karşısında e1 ve d1'i koruduğu kareyi ara.
+Siyah kale e1'de şah çeker ve mat gelir.
+Kalen h5'te alırsa siyah vezir d1'de şah çeker, sonra kaleni alır. Bunun yerine atını siyah şaha yakın bir kareye oyna.
+Atın f7'de ya da h7'de matla tehdit ediyor.
+Dersin fikri: siyah şahın yakınına, at g5'e.
+Atının f7 ve e6'yı hedef aldığı kareyi ara.
+Siyah vezir d1'de şah çeker, sonra kaleni alır.
+Doğru şahı seçmek
+Bazen geri almadan önce birkaç şah mümkündür. Karşılaştır: hangisi rakibi en iyi taşını bırakmaya zorlar?
+Siyah bir piyon az önce c5'teki filini aldı. Geri alma: şahı açan ve vezire saldıran bir piyon sür.
+Filin şah çekiyor, piyonun vezire saldırıyor: Siyah ne oynarsa oynasın veziri alırsın.
+Dersin fikri: d6, açarak şah ve vezire saldırı.
+c4'teki filin, d5'teki piyonunun arkasından siyah şahı hedef alıyor.
+Siyah vezir seninkini alır. Bunun yerine bir şah ara.
+Siyah kale az önce filini aldı ve vezirine saldırıyor. Birkaç şah mümkün: doğrusunu bul.
+Siyah d8'e gelmek zorunda. Gelen kaleyse onu alırsın. Filse d4'teki kaleyi alırsın.
+Dersin fikri: kalenle a8'de şah.
+Kalenin şahını vezirinin şahlarıyla karşılaştır.
+Siyah kale d8'e döner ve vezirine saldırır. Daha az değerli bir taşla şah çek.
+Boss: acele yok
+Bilgisayar 4. seviyede, iki piyon eksik oynuyor. Geri almadan önce kendi şahlarına ve onun şahlarına bak. Saat yok ve hamleni geri alabilirsin.
+Boss yenildi. Ara hamleyi oynamayı biliyorsun.

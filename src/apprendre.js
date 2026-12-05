@@ -27,12 +27,12 @@
  * debute » (ui3.js), qui joue le chapitre designe par lecon / leconCh.
  *
  * Colle apres jouer.js et avant navigation.js (badges_build.js). */
-const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d}] dans l'ordre du chemin (s : section, h : hors du test) */
+const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d,k}] dans l'ordre du chemin (s : section, h : hors du test, k : le joueur a les Noirs, v : la nulle bat le boss) */
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
 /* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
-   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste » le 03/12). */
-const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini" };
+   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -317,14 +317,20 @@ if ($("entrainementSwitch")) $("entrainementSwitch").addEventListener("click", (
 entrainementSync();
 function cheminLancerPartie(ch, fen, niveau) {
   cheminPartie = { ch: ch, fen: fen || null, r: 0 }; cheminPartieGarder();
-  colorMode = "w"; myColor = W;
+  /* Le joueur a les Noirs (champ noir du chapitre, 2026-12-03) : pour cette
+     partie seulement, la couleur choisie dans Jouer est rendue aussitot. */
+  const noir = !!(CHEMIN_PLAN[cheminIndex(ch)] || {}).k, choix = colorMode;
+  colorMode = noir ? "b" : "w"; myColor = noir ? B : W;
   if (typeof syncColorSeg === "function") syncColorSeg();
   botLevel = niveau || 1;
   if (typeof syncForce === "function") syncForce();
   pendingNoClock = true;
   if (fen) pendingStartFen = fen;
   cheminDepart = true;
-  try { setMode("play", { fresh: true }); } finally { cheminDepart = false; }
+  try { setMode("play", { fresh: true }); } finally {
+    cheminDepart = false;
+    if (noir) { colorMode = choix; if (typeof syncColorSeg === "function") syncColorSeg(); }
+  }
   goTop();
 }
 if ($("btnLeconBoss")) $("btnLeconBoss").onclick = () => {
@@ -401,7 +407,9 @@ function bossFin() {
   bossCarte = null;
   if (!cheminPartie || !cheminPartie.fen || !cheminPartieActive() || !resultInfo) return;
   const i = cheminIndex(cheminPartie.ch); if (i < 1) return;
-  const issue = resultInfo.kind, id = CHEMIN_PLAN[i].id, n = CHEMIN_PLAN[i].n;
+  /* Sauver une partie perdue (v, chapitre 23, QCM d'Alexandre du 03/12) : la
+     nulle bat ce boss, et lui seul. */
+  const issue = resultInfo.kind === "draw" && CHEMIN_PLAN[i].v ? "win" : resultInfo.kind, id = CHEMIN_PLAN[i].id, n = CHEMIN_PLAN[i].n;
   let ouvre = false;
   /* Une finale gagnante au depart (d : chapitres 8 et 17 a 19) : la nulle y
      compte comme une defaite, sinon qui fait toujours nulle n'ouvrirait jamais
@@ -507,7 +515,7 @@ if (typeof renderResult === "function") {
 });
 
 /* ---------- Badges du chemin (2026-11-23, liste validee par Alexandre) ----------
-   Vingt-sept badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12, quatre de finales le 03/12), famille « apprendre » :
+   Trente-quatre badges (quatorze le 23/11, cinq de tactique le 01/12, quatre de strategie le 02/12, quatre de finales, trois d'ouvertures et quatre de defense le 03/12), famille « apprendre » :
    - ch_<chapitre> : toutes les lecons du chapitre sont reussies (chapitres 2 a
      9 ; le chapitre 1 a deja les siens, famille « debut »). Le boss n'est pas
      demande, et le test de placement ne donne aucun badge de chapitre : il
@@ -518,6 +526,8 @@ if (typeof renderResult === "function") {
    - tactique_fini (« Tacticien », 01/12) : les lecons des quatre chapitres de tactique ;
    - strategie_fini (« Stratege », 02/12) : les lecons des trois chapitres de strategie ;
    - finales_fini (« Finaliste », 03/12) : les lecons des trois chapitres de finales ;
+   - ouvertures_fini (« Grand ouvert », 03/12) : les lecons des deux chapitres d'ouvertures ;
+   - defendre_fini (« Dur à cuire », 03/12) : les lecons des trois chapitres de Défendre et sauver ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a

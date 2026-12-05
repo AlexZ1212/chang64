@@ -135,7 +135,7 @@
     "apprendre": {
       "titre": "Onglet Apprendre, chemin et lecons",
       "tests": [
-        "check_aucune_aide_en_partie", "check_badges_apprendre", "check_chemin_positions", "check_chemin_sections", "check_chemin_textes_tactique", "check_chemin_textes_strategie", "check_chemin_strategie", "check_chemin_finales",
+        "check_aucune_aide_en_partie", "check_badges_apprendre", "check_chemin_positions", "check_chemin_sections", "check_chemin_textes_tactique", "check_chemin_textes_strategie", "check_chemin_strategie", "check_chemin_finales", "check_chemin_ouvertures", "check_chemin_defendre",
         "check_chemin_progression", "check_entrainement", "check_fin_de_boss",
         "check_lecon_pat", "check_liens_pages", "check_liens_pedagogiques",
         "check_noms_badges_cartes", "check_onglet_apprendre", "check_parcours_debut",
@@ -166,7 +166,7 @@
         "check_clavier_lien", "check_correspondance", "check_correspondance_ecran",
         "check_correspondance_fil", "check_direct_sons", "check_duel_regle", "check_tournois_relecture",
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
-        "check_groupes_parties", "check_notifs_serveur", "check_partie_directe", "check_partie_lien_amis", "check_nulle_revanche",
+        "check_groupes_parties", "check_notifs_serveur", "check_partie_directe", "check_parties_gardees", "check_partie_lien_amis", "check_nulle_revanche",
         "check_partie_ecran", "check_partie_fil", "check_profil_membre",
         "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournoi_classe_arene", "check_tournoi_classe_ecrans", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois"
       ],

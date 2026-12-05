@@ -1,0 +1,116 @@
+Aberturas
+Saber o que jogar no começo, com as brancas e depois com as pretas, e entender cada lance.
+Abrir com as brancas
+A italiana, um começo para usar em todas as suas partidas: a ideia de cada lance, os erros a punir e como continuar.
+O peão pequeno prepara o grande
+No capítulo 7, você levou seu cavalo a f3 e seu bispo a c4: é a italiana. Eis o plano: um pequeno lance de peão em c3, depois o peão da dama em d4. Se as pretas capturarem em d4, você recaptura com c3 e fica com dois peões no centro.
+As pretas perderam um lance com h6. Prepare d4 com um pequeno lance de peão.
+A ideia da lição: primeiro c3, para poder recapturar em d4 com um peão.
+Procure o pequeno lance de peão que guarda a casa d4.
+Seu peão c3 guarda a casa d4. Se o bispo preto ficar em c5, seu peão vai atacá-lo ao chegar a d4.
+Seu peão c3 está pronto. Avance o peão da dama e ataque o bispo preto.
+A ideia da lição: d4, para ocupar o centro e atacar o bispo.
+Procure o peão que ocupa o centro e ataca o bispo c5.
+Seus dois peões estão lado a lado no centro, e seu peão d4 ataca o bispo.
+Você tem o centro, e o bispo preto recuou. Avance um peão e expulse o cavalo f6.
+A ideia da lição: e5, para expulsar o cavalo f6.
+Procure o peão do centro que ataca o cavalo f6.
+Seu peão ataca o cavalo f6, e seu centro avança ainda mais.
+A francesa e a siciliana
+Quando as pretas não respondem e5, mantenha a mesma ideia: um peão em e4, depois um peão em d4, e peças que os defendem. Duas respostas comuns: a francesa, com um peão em e6, e a siciliana, com um peão em c5.
+É a francesa. O peão c5 ataca seu peão d4. Defenda-o com outro peão.
+A ideia da lição: c3, para recapturar em d4 com um peão.
+Procure o peão que defende d4.
+Se as pretas capturarem em d4, você vai recapturar com seu peão c3: seu centro aguenta.
+É a siciliana. O peão e5 ataca seu cavalo, mas não guarda mais d6. Mire d6, de uma casa que o bispo c8 não vai atacar se o peão d7 avançar.
+A ideia da lição: o cavalo em b5, para mirar o buraco deixado em d6.
+Duas casas miram d6. Fique com a que não está no caminho do bispo c8.
+Seu cavalo mira d6, que nenhum peão preto guarda mais.
+Para onde foge a dama preta?
+Na escandinava, as pretas tiram a dama, e seu cavalo c3 a ataca: você viu isso no capítulo 7. Agora veja para onde ela foge. Conforme a casa, sua resposta muda.
+A dama preta dá xeque em você. Defenda-se desenvolvendo uma peça, e guarde f3 para o outro cavalo.
+A ideia da lição: bloquear o xeque com o bispo e guardar f3 para o cavalo.
+Procure a peça que bloqueia o xeque sem atrapalhar o cavalo g1 nem o bispo.
+Seu bispo bloqueia o xeque. Depois, seu cavalo irá a f3, e você poderá rocar.
+A dama preta está na mesma diagonal que o rei dela. Aproveite.
+A dama preta está em c6, o rei dela em e8: encontre a peça que a crava.
+A dama estava cravada na frente do rei: você ganha uma dama por um bispo.
+As pretas copiam seus lances
+Na defesa russa, seu cavalo captura em e5, e as pretas copiam você: o cavalo delas captura em e4. É a sua vez: sua dama vai a e2 e ataca esse cavalo. Atrás dele, na mesma coluna, está o rei preto.
+As pretas defenderam o cavalo com o peão d5. Ataque-o mais uma vez, com um peão.
+A ideia da lição: d3, para atacar o cavalo que está na frente do rei preto.
+Procure o peão que ataca o cavalo e4.
+Seu peão e sua dama atacam o cavalo e4. Se ele sair, seu cavalo e5 se move e descobre o xeque da dama.
+O cavalo preto fugiu. Descubra o xeque da sua dama: escolha uma casa de onde seu cavalo ataca a dama preta e onde nada pode capturá-lo.
+O rei preto capturaria seu cavalo. Procure a outra casa de onde ele ataca a dama preta.
+Seu cavalo e5 esconde sua dama: encontre a casa de onde ele ataca a dama preta.
+As pretas precisaram responder ao xeque, e seu cavalo capturou a dama.
+E depois do roque?
+Seu rei está seguro e suas peças saíram. Antes de cada lance, faça duas perguntas. Que coluna está aberta para a minha torre? O que o adversário gostaria de jogar?
+O cavalo preto capturou em e4, e o rei preto não rocou. Ponha sua torre na coluna certa.
+A ideia da lição: a torre em e1, na coluna aberta, diante do rei preto.
+Procure a coluna em que o cavalo e o rei pretos estão um atrás do outro.
+Sua torre ataca o cavalo e4, cravado na frente do rei.
+As pretas gostariam de pôr o bispo em g4, para cravar seu cavalo f3 na sua dama. Impeça isso.
+A ideia da lição: h3, para guardar a casa g4.
+Procure o pequeno lance de peão que guarda a casa g4.
+Se o bispo for a g4, seu peão h3 o captura.
+O chefão: uma partida italiana
+O computador joga no nível 3, com todas as suas peças. Você começa da italiana: ocupe o centro, faça o roque e fique de olho nos erros. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe abrir com as brancas.
+Responder com as pretas
+Contra e4 e contra d4: o que responder, como quebrar o centro das brancas e o que fazer depois.
+O cavalo branco salta para g5
+Neste capítulo, você joga com as pretas. Contra e4, responda e5 e depois leve seu cavalo a c6. O bispo branco costuma ir a c4, e o cavalo branco às vezes salta para g5: os dois miram f7. Defenda f7 ou barre o caminho do bispo.
+O cavalo e o bispo brancos miram seu peão f7. Dê a ele mais um defensor e ponha seu rei em segurança.
+A ideia da lição: rocar, para defender f7 com a torre.
+Procure o lance que põe seu rei em segurança e defende f7 mais uma vez.
+Seu peão f7 está defendido pelo rei e pela torre.
+Desta vez, seu bispo ainda está em f8: você não pode rocar. Barre a diagonal do bispo branco.
+A ideia da lição: d5, para fechar a diagonal do bispo.
+As brancas capturariam em f7. Procure o peão que barra o caminho do bispo delas.
+Seu peão fecha a diagonal do bispo até f7 e ataca esse bispo.
+O peão branco capturou em d5 e ataca seu cavalo c6. Ponha esse cavalo em segurança atacando o bispo.
+A ideia da lição: o cavalo em a5, seguro, para atacar o bispo.
+Se seu cavalo f6 capturasse em d5, o cavalo branco saltaria para f7. Procure a casa de onde seu cavalo c6 ataca o bispo c4.
+Seu cavalo ataca o bispo c4: você ganha um lance. Depois, seu peão em h6 vai expulsar o cavalo g5.
+Quebrar o centro das brancas
+As brancas querem dois peões no centro, como você no capítulo 20. Não deixe que se instalem. Golpeie o centro com seu peão em d5, ou ganhe um lance com um xeque.
+O peão e5 ataca seu cavalo. Não recue: ataque uma peça branca com um peão.
+A ideia da lição: d5, para responder a um ataque com outro ataque.
+Procure o peão que ataca o bispo c4.
+Seu peão ataca o bispo c4. Se as brancas capturarem seu cavalo, você captura o bispo delas.
+As brancas ocuparam o centro, e o peão d4 ataca seu bispo. Ponha-o em segurança ganhando um lance.
+A ideia da lição: um xeque, para ganhar um lance.
+Procure a casa de onde seu bispo dá xeque.
+Xeque: as brancas precisam responder e não têm tempo de avançar os peões.
+Contra d4, garanta seu lugar
+Contra d4, responda d5 e depois leve seu cavalo a f6. Se as brancas jogarem com calma, ocupe seu lugar no centro. Se atacarem cedo demais, uma das peças delas costuma ficar sem defesa: procure-a.
+As brancas jogam com calma. Seu cavalo c6 está pronto: ocupe seu lugar no centro.
+A ideia da lição: e5, para ocupar seu lugar no centro.
+Procure o peão que avança duas casas e ataca d4.
+Seu peão ameaça avançar para e4 e expulsar o bispo d3.
+As brancas atacam cedo demais: o cavalo delas quer saltar para c7. Encontre um xeque que ataque também esse cavalo.
+Nada defende o cavalo b5: procure o xeque que o ataca.
+Sua dama dá xeque e ataca o cavalo b5: ela não saiu à toa.
+O bispo preso na rede
+É a espanhola: o bispo branco foi a b5, e seus peões o perseguiram até b3. Uma peça sem casas pode cair diante de um simples peão. Ataque primeiro a dama, depois feche a rede.
+A dama branca capturou em d4. Expulse-a com um peão que também vai servir para prender o bispo.
+Procure o peão que ataca a dama e que depois poderá ir a c4.
+A dama precisa se mover. Depois, seu peão irá a c4 e prenderá o bispo b3.
+A dama branca recuou. Feche a rede sobre o bispo b3.
+Procure o peão que ataca o bispo b3 e tira dele a última casa.
+O bispo b3 está preso na rede: aonde quer que vá, um dos seus peões o captura.
+Seu plano com as pretas
+A abertura está acabando: você precisa de um plano. O mais simples é dar espaço às suas peças: um caminho para o bispo, uma coluna para a torre.
+Seu bispo c8 está fechado atrás do seu peão e6. Dê espaço a ele e ocupe o centro.
+A ideia da lição: e5, para abrir o caminho do bispo.
+Procure o peão que abre a diagonal do seu bispo c8.
+Seu bispo c8 agora vê até h3, e você ameaça e4, que expulsaria o cavalo f3.
+Os peões brancos avançaram muito. O peão b4 defende o peão c5: ataque-o e dê espaço à sua torre a8.
+A ideia da lição: a5, para atacar o peão que defende o outro e abrir a coluna da torre.
+Procure o peão que ataca b4.
+Seu peão ataca b4. Se a3 o defender, você captura em b4: o peão branco da coluna a não pode recapturar sem perder a torre a1.
+O chefão: com as pretas
+O computador joga no nível 3, com todas as suas peças, e ele começa: você joga com as pretas. Contra e4, responda e5; contra d4, responda d5. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe responder com as pretas.

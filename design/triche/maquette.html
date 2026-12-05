@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : parties à regarder</title>
+<style>
+:root{
+  --ink:#101413;--slate:#191F1D;--raise:#232B28;--chalk:#ECEAE3;--sage:#97A49D;
+  --brass:#E0A93B;--jade:#5FBF92;--brick:#D9584A;--rule:#2A312E;--r:8px;
+  --e1:0 1px 2px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--chalk);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 48px}
+h1{font:600 34px/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:0 0 8px}
+h2{font:600 22px/1.22 "Source Serif 4",Georgia,serif;margin:32px 0 12px}
+.petit{font-size:13px;line-height:1.45;color:var(--sage)}
+.note{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:16px 0;color:var(--sage);font-size:13px}
+.carte{background:var(--slate);border-radius:12px;padding:16px;box-shadow:var(--e1);margin:0 0 16px}
+.tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pseudo{font-weight:600;font-size:18px}
+.pastille{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.pastille.fort{background:var(--brick);color:#101413}
+.pastille.suivre{background:var(--brass);color:#101413}
+.pastille.rien{background:var(--raise);color:var(--sage)}
+.droite{margin-left:auto}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 8px}
+.chiffre{background:var(--raise);border-radius:var(--r);padding:12px}
+.chiffre b{display:block;font:500 20px/1.2 "JetBrains Mono",Consolas,monospace}
+.chiffre span{font-size:13px;color:var(--sage)}
+.jauge{height:8px;border-radius:999px;background:var(--raise);position:relative;margin:8px 0 4px}
+.jauge i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:var(--brass)}
+.jauge i.fort{background:var(--brick)}
+.jauge u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--chalk)}
+.phrase{margin:12px 0}
+.boutons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--raise);color:var(--chalk);border:1px solid var(--rule);border-radius:var(--r);padding:8px 12px;font:600 14px Archivo,system-ui,sans-serif}
+.btn.principal{background:var(--brass);color:#101413;border-color:var(--brass)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--rule);text-align:left}
+th{color:var(--sage);font-weight:600;font-size:13px}
+td.n{font-family:"JetBrains Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+<main>
+  <p class="petit">MAQUETTE, rien n'est codé. Pseudos et chiffres inventés. Cette page ne serait pas sur le site : c'est un rapport écrit sur ton PC, pour toi seul.</p>
+  <h1>Parties à regarder</h1>
+  <p class="petit">Contrôle du dimanche 6 décembre | 412 parties classées entre membres relues | 187 joueurs | 2 à regarder, 3 à suivre</p>
+  <div class="note">Un signe n'est pas une preuve. Le contrôle ne punit personne et personne d'autre que toi ne voit cette page. Un joueur n'apparaît ici qu'après 10 parties relues au moins.</div>
+
+  <h2>À regarder</h2>
+
+  <div class="carte">
+    <div class="tete">
+      <span class="pseudo">Marabout22</span>
+      <span class="pastille fort">Signe fort</span>
+      <span class="petit droite">Compte créé il y a 6 jours | Elo Blitz 1 480 (+480 en 6 jours)</span>
+    </div>
+    <div class="chiffres">
+      <div class="chiffre"><b>14</b><span>parties relues, 13 gagnées</span></div>
+      <div class="chiffre"><b>58 %</b><span>de coups du moteur (un très bon joueur honnête : 36 %)</span></div>
+      <div class="chiffre"><b>16</b><span>de perte par coup (un très bon joueur honnête : 43)</span></div>
+      <div class="chiffre"><b>6 s</b><span>par coup, simples ou difficiles</span></div>
+    </div>
+    <div class="jauge"><i class="fort" style="width:92%"></i><u style="left:60%"></u></div>
+    <p class="petit">Le trait blanc : au-delà, moins d'un joueur honnête sur cent.</p>
+    <p class="phrase">Il joue plus juste que le meilleur niveau de l'ordinateur du site, sur 14 parties de suite, et met le même temps pour un coup évident que pour un coup difficile.</p>
+    <div class="boutons">
+      <span class="btn principal">Voir ses 14 parties</span>
+      <span class="btn">Le suivre encore 10 parties</span>
+      <span class="btn">Sortir des classements et des tournois</span>
+      <span class="btn">Ce n'est rien</span>
+    </div>
+  </div>
+
+  <div class="carte">
+    <div class="tete">
+      <span class="pseudo">Tour_de_Lyon</span>
+      <span class="pastille fort">Signe fort</span>
+      <span class="petit droite">Compte de 3 semaines | Elo Rapide 1 610</span>
+    </div>
+    <div class="chiffres">
+      <div class="chiffre"><b>11</b><span>parties relues, 9 gagnées</span></div>
+      <div class="chiffre"><b>47 %</b><span>de coups du moteur</span></div>
+      <div class="chiffre"><b>31</b><span>de perte par coup</span></div>
+      <div class="chiffre"><b>3 fois</b><span>signalé par un adversaire</span></div>
+    </div>
+    <div class="jauge"><i class="fort" style="width:70%"></i><u style="left:60%"></u></div>
+    <p class="phrase">Juste au-dessus du trait. Peut aussi être un joueur de club : à regarder avant de conclure.</p>
+    <div class="boutons">
+      <span class="btn principal">Voir ses 11 parties</span>
+      <span class="btn">Le suivre encore 10 parties</span>
+      <span class="btn">Sortir des classements et des tournois</span>
+      <span class="btn">Ce n'est rien</span>
+    </div>
+  </div>
+
+  <h2>À suivre</h2>
+  <div class="carte">
+    <table>
+      <tr><th>Joueur</th><th>Parties</th><th>Coups du moteur</th><th>Perte par coup</th><th>Pourquoi</th></tr>
+      <tr><td>Fou_Blanc</td><td class="n">10</td><td class="n">42 %</td><td class="n">36</td><td>Proche du trait, trop peu de parties</td></tr>
+      <tr><td>Mimi_la_Tour</td><td class="n">12</td><td class="n">39 %</td><td class="n">41</td><td>Elo monté de 300 en une semaine</td></tr>
+      <tr><td>Roque77</td><td class="n">10</td><td class="n">37 %</td><td class="n">44</td><td>Signalé 2 fois</td></tr>
+    </table>
+    <p class="petit">Rien à faire : ils seront relus au prochain contrôle.</p>
+  </div>
+
+  <h2>Jamais dans cette page</h2>
+  <p class="petit">Les élèves d'une Classe, les parties amicales non classées, les parties de moins de 10 coups, les parties contre l'ordinateur.</p>
+</main>
+</body>
+</html>

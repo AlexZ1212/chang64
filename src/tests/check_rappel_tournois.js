@@ -233,6 +233,11 @@ function dechiffrer(a, corps) {
   /* Fiche privee : ni lien ni interrupteurs. */
   w.eval('TN.j.ferme = "prive"'); w.tnCarteDessiner();
   T("fiche privee : pas de lien de rappel dans la carte", !$("tnCarte").querySelector("[data-tn-rappel]"));
+  /* Inscriptions ouvertes : le rappel a fait son travail, le lien s'en va (essai du 5/12). */
+  w.eval('TN.j.ferme = null; TN.j.prochain = Object.assign({}, TN.j.prochain, { inscription: tnMaintenant() - 1000, debut: tnMaintenant() + 60000 })'); w.tnCarteDessiner();
+  T("inscriptions ouvertes : « J'entre → », sans lien de rappel", /J'entre →/.test(net($("tnCarte").textContent)) && !$("tnCarte").querySelector("[data-tn-rappel]"), net($("tnCarte").textContent));
+  w.eval('TN.j.prochain = Object.assign({}, TN.j.prochain, { debut: tnMaintenant() - 1000 })'); w.tnCarteDessiner();
+  T("tournoi en cours : « Retour au tournoi → » ou « J'entre → », sans lien de rappel", /En cours/.test(net($("tnCarte").textContent)) && !$("tnCarte").querySelector("[data-tn-rappel]"), net($("tnCarte").textContent));
 
   try { w.close(); } catch (e) {}
   console.log("\n" + ok + " OK, " + ko + " FAIL");

@@ -73,6 +73,15 @@
  *   POST /api/partie/tournoi-classe-fin     {id} -> {ok, fait}
  *   Rien ne change dans une partie : c'est une partie de tournoi.
  *
+ * Parties gardees 30 jours (2026-12-03, decision d'Alexandre : design/triche/) :
+ *   a la fin d'une partie classee en direct, UNE ligne dans la table
+ *   parties_gardees (les coups, le temps de chaque coup, les deux joueurs, le
+ *   resultat), pour verifier plus tard, hors du serveur, que personne ne se
+ *   fait aider par un programme. Voir garder(). Jamais la correspondance,
+ *   jamais un eleve d'une Classe. Effacee au bout de 30 jours par le passage
+ *   de chaque heure, et avec le compte de l'un des deux (serveur du compte).
+ *   Rien ici ne juge ni ne punit ; sans la table, rien n'est garde.
+ *
  * Messages recus (JSON) : {t:"coup", c:"e2e4"} {t:"abandon"} {t:"nulle"}
  *   {t:"nulle-non"} {t:"revanche"} {t:"revanche-non"} {t:"loin"} {t:"la"} (la page est cachee, ou
  *   revenue : sert seulement a savoir s'il faut prevenir) ; le texte "ping" recoit "pong" sans
@@ -85,6 +94,8 @@ import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
+/* Parties gardees (2026-12-03) : la sorte « Classe », pour ne rien garder d'un eleve. */
+import { SORTE_CLASSE } from "../functions/api/groupe/regles.js";
 /* Tournois du week-end (2026-11-30) : l'arene vit dans un fichier a part. Ici,
    seulement ce qu'une partie de tournoi a de particulier (cherchez « p.ar »). */
 import { Arene, areneRepondre, nomArene, PREMIER_COUP_TOURNOI, ouvertA } from "./arene.js";
@@ -144,6 +155,12 @@ const INVITATIONS_BOITE = 10;            /* en attente chez un invite */
 const CORR_ATTENTE = 7 * JOUR;           /* invitation ou recherche restee sans reponse */
 const CORR_GARDE = 14 * JOUR;            /* partie finie gardee, le temps que chacun voie la fin */
 const CORR_MAX = 10;                     /* parties par correspondance en cours, par membre */
+/* Parties gardees (2026-12-03, voir garder) : pendant 30 jours ; pas en dessous
+   de 20 demi-coups (10 coups chacun), dont le controle ne pourrait rien tirer ;
+   le temps d'un coup est note en dixiemes de seconde, borne a 99 999. */
+const PARTIES_GARDE = 30 * JOUR;
+const PARTIES_COUPS_MIN = 20;
+const TEMPS_COUP_MAX = 99999;
 const ID = /^[a-z2-9]{12}$/;
 const ALPHA_ID = "abcdefghjkmnpqrstuvwxyz23456789";   /* sans i, l, o, 0, 1 */
 
@@ -308,6 +325,12 @@ async function balayer(env, now) {
     } catch (e) {}
   }
   return l.length;
+}
+
+/* Parties gardees : ce qui a plus de 30 jours part. Sans la table, rien. */
+async function partiesPurger(env, now) {
+  if (!env.DB) return;
+  try { await env.DB.prepare("DELETE FROM parties_gardees WHERE fin < ?1").bind(now - PARTIES_GARDE).run(); } catch (e) {}
 }
 
 /* ---------- Entree du Worker ---------- */
@@ -612,6 +635,9 @@ export default {
     if (evenement && CRONS_RAPPEL.includes(evenement.cron)) { await rappelsLancer(env, Date.now()); return; }
     let traitees = 0;
     try { traitees = await balayer(env, Date.now()); } catch (e) {}
+    /* Parties gardees (2026-12-03) : effacees au bout de 30 jours. La table est
+       rangee par date de fin : seules les lignes a effacer sont lues. */
+    await partiesPurger(env, Date.now());
     /* Notifications (2026-11-28) : les rappels et les avis qui ont attendu la
        fin de la nuit, pour ce qui est tombe depuis le passage precedent
        (lu AVANT que le temoin ci-dessous soit reecrit ; une heure sinon). */
@@ -815,7 +841,7 @@ export class Partie {
 
   nouvelle(now) {
     const p = this.p, base = CADENCES[p.cad][0] * 1000;
-    p.coups = []; p.t = { b: base, n: base }; p.maj = now; p.phase = "debut";
+    p.coups = []; p.tc = []; p.t = { b: base, n: base }; p.maj = now; p.phase = "debut";
     p.fin = null; p.finA = 0; p.nulle = null; p.nulleA = { b: -1, n: -1 }; p.rev = { b: false, n: false }; p.revNon = null;
     p.elo = null; p.cpt = null; p.vu = 0;
     this.jeu = null;
@@ -877,6 +903,50 @@ export class Partie {
       if (cpt) { p.cpt = cpt; change = true; }
     } catch (e) {}
     if (change) { try { await this.ecrire(); this.diffuser(Date.now()); } catch (e) {} }
+    /* Parties gardees (2026-12-03) : en dernier, une fois les joueurs servis.
+       L'ecriture ne retient pas la suite (waitUntil) ; sans lui (essais), on
+       l'attend. Jamais d'erreur vers la partie. */
+    const garde = this.garder(db, p);
+    if (garde) {
+      if (typeof this.ctx.waitUntil === "function") { try { this.ctx.waitUntil(garde); return; } catch (e) {} }
+      await garde;
+    }
+  }
+  /* Parties gardees 30 jours (2026-12-03, decisions d'Alexandre, QCM de
+     design/triche/qcm.md) : la partie classee en direct qui vient de finir est
+     ecrite dans la table parties_gardees, en UNE ligne et UNE instruction. Un
+     controle la relira plus tard sur le PC d'Alexandre (aucun moteur ne tient
+     ici) ; rien n'est juge ni puni par le serveur.
+     Ne sont PAS gardees : la correspondance ; une partie sans resultat
+     (annulee, refusee) ou trop courte ; une partie dont un joueur est eleve
+     d'une Classe (la meme regle que protege(), regles.js : membre d'un groupe
+     de sorte 1), ou dont un compte n'existe plus. Ces deux dernieres
+     conditions sont verifiees DANS l'instruction qui ecrit : si la base ne
+     peut pas repondre (table des classes absente, panne), rien n'est ecrit,
+     plutot que de garder la partie d'un eleve.
+     Les valeurs sont prises ICI, avant toute attente : une revanche peut
+     remettre la partie a zero pendant que l'ecriture est en route.
+     Rend la promesse de l'ecriture (jamais rejetee), ou null s'il n'y a rien
+     a garder. La meme partie n'est jamais ecrite deux fois (cle fin + partie). */
+  garder(db, p) {
+    if (!db || !p || corr(p.cad) || p.phase !== "fin" || !p.fin || !p.fin.r || !p.finA) return null;
+    if (!Array.isArray(p.coups) || p.coups.length < PARTIES_COUPS_MIN) return null;
+    const b = p.j.b && p.j.b.id, n = p.j.n && p.j.n.id;
+    if (!b || !n || b === n) return null;
+    /* Un temps par coup, sinon rien : une partie commencee avant la mise en
+       ligne n'a pas tous les siens. */
+    const temps = Array.isArray(p.tc) && p.tc.length === p.coups.length ? p.tc.join(" ") : "";
+    let ecriture;
+    try {
+      ecriture = db.prepare(
+        "INSERT OR IGNORE INTO parties_gardees (fin, partie, b, n, cad, res, motif, coups, temps, elo_b, elo_n) " +
+        "SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11 " +
+        "WHERE (SELECT COUNT(*) FROM comptes WHERE id IN (?3, ?4)) = 2 " +
+        "AND NOT EXISTS (SELECT 1 FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id WHERE m.compte_id IN (?3, ?4) AND g.sorte = ?12)"
+      ).bind(p.finA, p.id, b, n, p.cad, p.fin.r, String(p.fin.m || ""), p.coups.join(" "), temps,
+        p.elo && p.elo.b ? p.elo.b.r : 0, p.elo && p.elo.n ? p.elo.n.r : 0, SORTE_CLASSE).run();
+    } catch (e) { return null; }
+    return Promise.resolve(ecriture).then(() => {}, () => {});
   }
   /* Parties gagnees, nulles et perdues (v, n, d) et parties classees par
      famille (f : Blitz, Rapide, Classique, Correspondance) des deux joueurs.
@@ -1174,6 +1244,10 @@ export class Partie {
           else p.t[moi] += CADENCES[p.cad][1] * 1000;
         }
         g.makeMove(coup);
+        /* Le temps mis pour ce coup, en dixiemes de seconde (parties gardees,
+           2026-12-03). Dans la meme ligne que le reste : aucune ecriture de
+           plus. Jamais envoye aux joueurs (vue), jamais par correspondance. */
+        if (!corr(p.cad)) { if (!Array.isArray(p.tc)) p.tc = []; p.tc.push(Math.max(0, Math.min(TEMPS_COUP_MAX, Math.round((now - p.maj) / 100)))); }
         p.coups.push(d.c); p.maj = now; p.nulle = null;
         if (p.coups.length >= 2) p.phase = "jeu";
         if (g.isCheckmate()) this.finir(moi === "b" ? "1-0" : "0-1", "mat", now);
@@ -1286,3 +1360,4 @@ export class Partie {
 
 /* Pour les tests : les fonctions pures de l'Elo, sans export de plus. */
 Partie._elo = { eloDepart, eloApres, famille, ELO_COLONNES, DIRECT_COLONNES };
+Partie._garde = { PARTIES_GARDE, PARTIES_COUPS_MIN, TEMPS_COUP_MAX };

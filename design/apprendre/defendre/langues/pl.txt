@@ -1,0 +1,182 @@
+Obrona i ratunek
+Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.
+Odpowiedź na groźbę
+Zobaczyć, czym grozi przeciwnik, odeprzeć to i samemu przejść do ataku.
+Odeprzeć mata
+Przeciwnik grozi matem w następnym ruchu. Zobacz, które bierki celują w to samo pole blisko twojego króla. Potem zamknij linię jednej z nich albo obroń to pole.
+Czarny goniec staje na b7. Razem z hetmanem grozi matem na g2. Zamknij jego przekątną pionem, atakując hetmana.
+Twój pion zamyka przekątną gońca i atakuje czarnego hetmana.
+Pomysł lekcji: f3, żeby zamknąć przekątną gońca.
+Szukaj piona, który zamyka przekątną i atakuje hetmana na g4.
+Goniec zbija twojego skoczka, a groźba mata nadal trwa.
+Czarny hetman staje przed swoją wieżą: grozi matem na g2. Zamknij kolumnę g dobrze bronionym pionem.
+Kolumna g jest zamknięta, a piony na f2 i h2 bronią twojego piona na g3.
+Pomysł lekcji: g3, żeby zamknąć kolumnę g.
+Szukaj pola, na którym twojego piona bronią dwa inne piony.
+Pion na f3 i czarny hetman grożą matem na g2. Obroń g2 skoczkiem, na polu, gdzie nic nie może go zbić.
+Twój skoczek broni g2 i żadna czarna bierka nie może go zbić.
+Pomysł lekcji: skoczek na e3, żeby bronić g2.
+Z dwóch pól można bronić g2. Wybierz to, w które nie celuje wieża na f8.
+Dwie zaatakowane bierki
+Przeciwnik atakuje naraz dwie twoje bierki i nie możesz odejść obiema. Zagraj ruch z większą groźbą: będzie musiał odpowiedzieć, a ty zachowasz obie.
+Pion na c6 atakuje twojego gońca i skoczka. Odejdź gońcem na pole, z którego razem z hetmanem grozi matem.
+Twój hetman i goniec grożą matem na h7. Jeśli pion zbije skoczka, jest mat.
+Pomysł lekcji: goniec na d3, żeby grozić matem na h7.
+Szukaj pola, z którego goniec celuje w h7 zza twojego hetmana.
+Czarny skoczek atakuje obie twoje wieże. Zaatakuj skoczkiem czarnego hetmana i odsłoń swojego gońca.
+Twój skoczek atakuje hetmana, a goniec atakuje skoczka na e4. Czarne nie mają czasu zbić wieży, nie tracąc więcej.
+Pomysł lekcji: skoczek na e5, żeby zaatakować hetmana i odsłonić gońca.
+Twój skoczek zasłania gońca na g2. Szukaj pola, z którego atakuje hetmana na d7.
+Kontratak
+Jedna z twoich bierek jest zaatakowana? Zanim nią odejdziesz, zobacz, czy możesz zaatakować równie silną bierkę albo zagrozić matem. Czasem to najlepsza obrona.
+Czarny król atakuje twojego skoczka. Zostaw go na miejscu: zaatakuj czarnego gońca pionem.
+Król zbił skoczka, twój pion zbił gońca: po trzy punkty.
+Pomysł lekcji: d5, żeby zaatakować gońca.
+Szukaj piona, który atakuje gońca na e6.
+Czarny skoczek atakuje twojego gońca na a1. Zostaw gońca: zaatakuj tego skoczka wieżą i celuj w ostatnią linię.
+Jeśli skoczek zbije gońca, twoja wieża da szacha na b8 i będzie mat.
+Pomysł lekcji: wieża na b4, która atakuje skoczka i celuje w b8.
+Szukaj kolumny, z której wieża atakuje skoczka i widzi ostatnią linię.
+Gdy twoja bierka jest związana
+Jedna z twoich bierek jest związana, a przeciwnik ją atakuje. Nie może już uciec. Obroń ją albo postaw inną bierkę między nią a atakującym.
+Czarny goniec atakuje twojego skoczka, związanego przed królem. Obroń go królem.
+Twój król broni skoczka: jeśli goniec go zbije, odbijesz.
+Pomysł lekcji: król na c2, żeby bronić związanej bierki.
+Szukaj pola, z którego król dotyka skoczka.
+Goniec na c5 atakuje twojego hetmana, związanego przed królem. Postaw między nimi bierkę.
+Twój goniec zamyka przekątną, a hetman go broni.
+Pomysł lekcji: goniec na e3, między czarnym gońcem a twoim hetmanem.
+Szukaj bierki, która może stanąć między gońcem na c5 a twoim hetmanem.
+Jeden ruch ratuje wszystko
+Dwie bierki zaatakowane i nie ma większej groźby? Szukaj jednego ruchu, który odpowiada na oba ataki: bierka ucieka i zamyka linię albo wiąże atakującego.
+Wieża na c8 atakuje twojego hetmana, a pion na b5 atakuje skoczka. Jeden ruch ratuje obie bierki.
+Twój skoczek jest bezpieczny i zamyka kolumnę przed hetmanem. Broni go pion na b2.
+Pomysł lekcji: skoczek na c3, przed hetmanem.
+Szukaj pola, na którym skoczek zamyka kolumnę c, broniony przez piona.
+Wieża na f7 atakuje twojego gońca na c7, a wieża na d3 atakuje gońca na h3. Jeden ruch ratuje oba gońce.
+Twój goniec jest bezpieczny i wiąże wieżę na f7 przed jej królem: nie może już zbić na c7.
+Pomysł lekcji: goniec na e6, żeby związać wieżę na f7.
+Szukaj bronionego pola, z którego goniec na h3 wiąże wieżę na f7.
+Boss: atakuje bez przerwy
+Komputer gra na poziomie 3, ale brakuje mu skoczka. W każdym ruchu pytaj, czym grozi. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz odpowiedzieć na groźbę.
+Uratować przegraną partię
+Gdy wszystko idzie źle, zostaje remis: pat, szachy bez końca i ostatni pion.
+Pat, który ratuje
+Pat to remis, nawet jeśli przeciwnik ma o hetmana więcej. Twój król nie ma już ruchu? Oddaj ostatnią bierkę z szachem: jeśli przeciwnik musi ją zbić, jest pat.
+Twój król nie może się już ruszyć. Oddaj wieżę z szachem.
+Czarna wieża musiała zbić: nie masz już ruchu, jest pat.
+Twój król jest zablokowany: szukaj szacha, który zmusza czarne do zbicia wieży.
+Twój król nie może się już ruszyć. Oddaj hetmana tam, gdzie czarny król musi go zbić.
+Czarny król musiał zbić hetmana i jest pat.
+Czarny król ucieka, a hetman nie został zbity.
+Szukaj szacha, który zmusza czarnego króla do zbicia hetmana.
+Znajdź pole, na którym hetmana może zbić zarówno król, jak i wieża.
+Czy zbije król, czy wieża, jest pat.
+Szukaj szacha tuż obok czarnego króla.
+Szachy bez końca
+Jeśli dajesz szacha w każdym ruchu, a król nie może uciec, przeciwnik nigdy nie ma czasu wygrać. Ta sama pozycja powtarza się trzy razy: remis. To wieczny szach.
+Masz o wieżę mniej. Daj szacha, potem następnego, nie pozwalając uciec czarnemu królowi.
+Hetman idzie z e8 na h5, czarny król z g8 na h7, i partia kończy się remisem.
+Szukaj szacha na ostatniej linii, z którego hetman może wrócić na h5.
+Na kolumnie g możliwe są trzy szachy. Tylko jeden pozwala grać dalej na f6.
+g5, f6, g5, f6: czarny król nie może uciec.
+Z g4 hetman nie dojdzie na f6.
+Z g3 hetman nie dojdzie na f6.
+Szukaj szacha na kolumnie g.
+Wieża, która nie puszcza króla
+Twój król jest zablokowany i ruszać się może tylko wieża. Dawaj szacha tuż obok króla przeciwnika, raz po raz: jeśli zbije wieżę, jest pat.
+Czarne grożą matem na d1. Daj szacha wieżą, tuż obok króla.
+Król zbił, jest pat. Gdyby nie zbił, wieża szachowałaby dalej.
+Twój król jest zablokowany. Daj szacha obok czarnego króla.
+Czarny pion atakuje twoją wieżę i zaraz stanie się kolejnym hetmanem. Daj szacha tuż obok czarnego króla.
+Król zbił, jest pat. Jeśli zmieni linię, wieża pójdzie za nim po kolumnie g.
+Nie ma już czym matować
+Król z jednym gońcem albo z jednym skoczkiem nie może dać mata. Przeciwnikowi został tylko jeden pion? Zdobądź go, nawet oddając ostatnią bierkę: remis.
+Czarny król atakuje twojego skoczka. Uratuj go szachem, który atakuje też ostatniego piona.
+Twój skoczek zbije piona na e5. Nawet jeśli czarne odbiją, zostanie im tylko goniec: remis.
+Szukaj szacha, z którego skoczek atakuje też piona na e5.
+Czarny król stoi przed swoim ostatnim pionem, na tej samej przekątnej. Wykorzystaj to.
+Ostatni pion padł. Sam skoczek nie daje mata: remis.
+Król jest na g3, pion na h4: znajdź szacha na tej przekątnej.
+Ratuje cię tylko jeden szach
+Możliwych jest kilka szachów, ale partię ratuje tylko jeden. Przed ruchem wyobraź sobie odpowiedź: kto może zbić twoją bierkę i dokąd może pójść król?
+Twój hetman ma kilka szachów. Znajdź ten, którego czarne nigdy nie zatrzymają.
+Czarna wieża chodzi tam i z powrotem, hetman też: to wieczny szach.
+Czarny skoczek zbija twojego hetmana.
+Szukaj szacha, przy którym nic nie może zbić hetmana.
+Twój skoczek ma dwa szachy. Wybierz ten, po którym czarny hetman nie może go zbić.
+Skoczka mogła zbić tylko wieża i jest pat.
+Czarny hetman zbija skoczka: twój król znów ma pola i to już nie pat.
+Szukaj szacha skoczkiem.
+Boss: uratuj partię
+Masz o dwa piony mniej, a komputer gra na poziomie 2. Wygraj albo zremisuj: liczy się jedno i drugie. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz uratować partię.
+Ruch pośredni
+Zanim odbijesz albo uciekniesz, najpierw inny ruch: szach albo silniejsza groźba.
+Szach przed odbiciem
+Przeciwnik właśnie zbił, a ty możesz odbić. Najpierw zobacz swoje szachy: król musi odpowiedzieć, a czasem zyskasz więcej niż odbiciem. To ruch pośredni.
+Czarny skoczek właśnie zbił twojego gońca. Przed odbiciem daj szacha, który atakuje też wieżę.
+Wieża zbita, a jest warta więcej niż skoczek, którego można było odbić.
+Pomysł lekcji: szach na e7, który atakuje też wieżę na c8.
+Szukaj szacha skoczkiem, który atakuje wieżę na c8.
+Najpierw zobacz szachy skoczka.
+Czarny pion właśnie zbił twojego gońca. Przed odbiciem daj szacha, który atakuje też wieżę na d8.
+Wieża zbita: to dużo więcej niż pion.
+Pomysł lekcji: szach na c6, który atakuje też wieżę na d8.
+Szukaj szacha skoczkiem z a5.
+Najpierw zobacz szacha skoczkiem.
+Czarna wieża właśnie zbiła twojego gońca. Przed odbiciem daj szacha skoczkiem: otworzy kolumnę e dla twojej wieży.
+Twój skoczek otworzył kolumnę e: obie czarne wieże zbite.
+Pomysł lekcji: szach na f6, który otwiera kolumnę e.
+Szukaj szacha skoczkiem z e4.
+Groźba przed odbiciem
+Ruch pośredni nie zawsze jest szachem. Wystarczy groźba, jeśli przeciwnik nie ma nic silniejszego. Twoje bicie poczeka.
+Czarny goniec właśnie zbił na c3. Jeśli odbijesz, skoczek z d5 zbije z szachem. Lepiej zaatakuj tego skoczka.
+Twój goniec atakuje skoczka na d5, a pion na b2 nadal atakuje gońca na c3.
+Pomysł lekcji: goniec na f3, żeby najpierw zaatakować skoczka.
+Szukaj gońca, który może zaatakować skoczka na d5.
+Skoczek zbija na c3 z szachem, a potem zbija twojego gońca na e2.
+Czarny goniec właśnie zbił twojego skoczka. Nie odbijaj od razu: zagroź matem na g8.
+Twój goniec i hetman grożą matem na g8, a bicie na f3 poczeka.
+Pomysł lekcji: goniec na h7, żeby grozić matem na g8.
+Szukaj gońca, który może bronić g8 dla hetmana.
+Najpierw zobacz, czy możesz zagrozić matem na g8.
+Szach przed ucieczką
+Twoja bierka jest zaatakowana? Zanim nią odejdziesz, szukaj szacha. Król przeciwnika musi odpowiedzieć, a ty zyskujesz czas, żeby wszystko uratować.
+Czarny skoczek atakuje twoją wieżę na d7, a dwie pozostałe wieże atakują się nawzajem. Odejdź wieżą z d7 z szachem.
+Zaatakowana wieża odeszła z szachem, a druga zbiła czarną wieżę.
+Pomysł lekcji: odejść zaatakowaną wieżą z szachem na d5.
+Szukaj szacha wieżą z d7, na linii czarnego króla.
+Skoczek zbija twoją wieżę na d7. Najpierw odejdź nią z szachem.
+Czarny król atakuje twoją wieżę na e8. Zanim nią odejdziesz, daj szacha, który otworzy pierwszą linię wieży na h1.
+Twój goniec odszedł z szachem, a wieża z h1 zbiła wieżę na a1.
+Pomysł lekcji: szach na b5, który otwiera pierwszą linię.
+Szukaj szacha gońcem: stoi między twoją wieżą na h1 a wieżą na a1.
+Ruch pośredni przeciwnika
+Przeciwnik też ma ruchy pośrednie. Zanim zbijesz, zapytaj: czy zamiast od razu odpowiedzieć, może dać szacha?
+Wieża na e8 atakuje twojego hetmana. Jeśli zbije na a7, czarne dadzą szacha na e1 i mata. Postaw go tam, gdzie broni e1.
+Twój hetman broni e1 i proponuje wymianę hetmanów.
+Pomysł lekcji: hetman na d2, żeby bronić e1.
+Szukaj pola, z którego hetman broni e1 i d1, naprzeciw czarnego hetmana.
+Czarna wieża daje szacha na e1 i będzie mat.
+Jeśli twoja wieża zbije na h5, czarny hetman da szacha na d1, a potem zbije wieżę. Lepiej zagraj skoczkiem, na pole blisko czarnego króla.
+Twój skoczek grozi matem na f7 albo na h7.
+Pomysł lekcji: skoczek na g5, blisko czarnego króla.
+Szukaj pola, z którego skoczek celuje w f7 i e6.
+Czarny hetman daje szacha na d1, a potem zbija twoją wieżę.
+Wybór właściwego szacha
+Czasem przed odbiciem możliwych jest kilka szachów. Porównaj je: który zmusza przeciwnika do oddania najlepszej bierki?
+Czarny pion właśnie zbił twojego gońca na c5. Nie odbijaj: przesuń piona, który odsłania szacha i atakuje hetmana.
+Twój goniec daje szacha, pion atakuje hetmana: cokolwiek zagrają czarne, zbijesz go.
+Pomysł lekcji: d6, szach z odsłony i atak na hetmana.
+Twój goniec na c4 celuje w czarnego króla zza twojego piona na d5.
+Czarny hetman zbija twojego. Lepiej szukaj szacha.
+Czarna wieża właśnie zbiła twojego gońca i atakuje hetmana. Możliwych jest kilka szachów: znajdź właściwy.
+Czarne muszą zagrać na d8. Jeśli to wieża, zbijasz ją. Jeśli goniec, zbijasz wieżę na d4.
+Pomysł lekcji: szach na a8 wieżą.
+Porównaj szacha wieżą z szachami hetmanem.
+Czarna wieża wraca na d8 i atakuje hetmana. Daj szacha mniej wartościową bierką.
+Boss: nie tak szybko
+Komputer gra na poziomie 4, bez dwóch pionów. Przed odbiciem zobacz swoje szachy i jego szachy. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz zagrać ruch pośredni.

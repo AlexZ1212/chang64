@@ -211,9 +211,11 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
   ev("flipped=true;mainFlipped=true");
   for (const [id, n] of CHAPITRES.map(c => [c, c === "debut" ? 6 : 5])) {
     ev("cheminActiver('" + id + "');setMode('apprendre');setMode('debut')"); await pause(200);
+    /* Chapitre 21 (03/12) : le joueur a les Noirs, ils sont en bas. */
+    const noir = id !== "debut" && !!require("../chemin/" + id + ".json").noir;
     let envers = [];
-    for (let e = 0; e <= n; e++) { ev("flipped=true;lecon.e=" + e + ";lecon.x=0;debutCharger()"); if (ev("flipped") !== false) envers.push(e + 1); }
-    T("chapitre " + id + " : chaque etape, boss compris, remet l'echiquier du cote des Blancs", envers.length === 0, envers.join());
+    for (let e = 0; e <= n; e++) { ev("flipped=" + !noir + ";lecon.e=" + e + ";lecon.x=0;debutCharger()"); if (ev("flipped") !== noir) envers.push(e + 1); }
+    T("chapitre " + id + " : chaque etape, boss compris, remet l'echiquier du cote " + (noir ? "des Noirs" : "des Blancs"), envers.length === 0, envers.join());
   }
 
   console.log("--- Une partie ordinaire n'a pas de reprise ---");

@@ -433,7 +433,10 @@ function directMontrer() {
   else if (e.nulle === autre) directDire(t("Your opponent offers a draw."), "appel");
   else if (directEstCorr() && directRefus !== e.id + "/" + e.n + "/" + e.coups.length && e.nulle !== e.moi)
     directDire(trait === e.moi ? t("Your move.") : t("{name} to move. You can close the site: the game waits for you.", { name: directAdv() }));
-  else if (!e.la[autre] && !directEstCorr()) directDire(t("Your opponent is away. Their clock keeps running."));
+  /* Pas pendant les premiers coups : la page de l'adversaire met souvent
+     quelques secondes a s'ouvrir (tournoi, essai du 5/12), et le delai du
+     premier coup s'en charge. */
+  else if (!e.la[autre] && !directEstCorr() && e.phase !== "debut") directDire(t("Your opponent is away. Their clock keeps running."));
   else if (directRefus === e.id + "/" + e.n + "/" + e.coups.length) directDire(t("Your opponent declined the draw."));
   else if (e.phase === "debut") directDire(t(e.ar ? "First moves: each player has 30 seconds to play, then the clocks start." : "First moves: each player has one minute to play, then the clocks start.") + " " + (trait === e.moi ? t("Your move.") : ""));
   else if (e.nulle === e.moi) directDire(t("Draw offered."));

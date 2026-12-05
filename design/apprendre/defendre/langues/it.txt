@@ -1,0 +1,182 @@
+Difendere e salvare
+Parare una minaccia, salvare una partita persa e giocare una mossa che l'avversario non si aspetta.
+Rispondere a una minaccia
+Vedere che cosa minaccia l'avversario, pararlo e approfittarne per attaccare a tua volta.
+Parare un matto
+L'avversario minaccia matto alla prossima mossa. Guarda quali pezzi mirano alla stessa casa, vicino al tuo re. Poi chiudi la linea di uno di loro, o fai difendere quella casa.
+L'alfiere nero arriva in b7. Con la donna, minaccia matto in g2. Chiudi la sua diagonale con un pedone, attaccando la donna.
+Il tuo pedone chiude la diagonale dell'alfiere e attacca la donna nera.
+L'idea della lezione: f3, per chiudere la diagonale dell'alfiere.
+Cerca il pedone che chiude la diagonale e attacca la donna in g4.
+L'alfiere prende il tuo cavallo, e la minaccia di matto c'è ancora.
+La donna nera si mette davanti alla sua torre: minaccia matto in g2. Chiudi la colonna g con un pedone ben difeso.
+La colonna g è chiusa, e i pedoni in f2 e h2 difendono il tuo pedone in g3.
+L'idea della lezione: g3, per chiudere la colonna g.
+Cerca la casa dove due altri pedoni difendono il tuo pedone.
+Il pedone in f3 e la donna nera minacciano matto in g2. Difendi g2 con il tuo cavallo, su una casa dove niente può prenderlo.
+Il tuo cavallo difende g2, e nessun pezzo nero può prenderlo.
+L'idea della lezione: il cavallo in e3, per difendere g2.
+Due case difendono g2. Scegli quella che la torre in f8 non mira.
+Due pezzi attaccati
+L'avversario attacca due tuoi pezzi insieme, e non puoi spostarli entrambi. Gioca una mossa che minaccia di più: dovrà rispondere, e terrai i tuoi due pezzi.
+Il pedone in c6 attacca il tuo alfiere e il tuo cavallo. Sposta l'alfiere sulla casa da cui minaccia matto con la tua donna.
+La tua donna e il tuo alfiere minacciano matto in h7. Se il pedone prende il tuo cavallo, è matto.
+L'idea della lezione: l'alfiere in d3, per minacciare matto in h7.
+Cerca la casa da cui il tuo alfiere mira h7, dietro la tua donna.
+Il cavallo nero attacca le tue due torri. Con il tuo cavallo, attacca la donna nera e scopri il tuo alfiere.
+Il tuo cavallo attacca la donna, e il tuo alfiere attacca il cavallo in e4. Il Nero non ha il tempo di prendere una torre senza perdere di più.
+L'idea della lezione: il cavallo in e5, per attaccare la donna e scoprire l'alfiere.
+Il tuo cavallo nasconde il tuo alfiere in g2. Cerca la casa da cui attacca la donna in d7.
+Contrattaccare
+Un tuo pezzo è attaccato? Prima di spostarlo, guarda se puoi attaccare un pezzo altrettanto forte, o minacciare matto. A volte è la difesa migliore.
+Il re nero attacca il tuo cavallo. Lascialo dov'è: attacca l'alfiere nero con un pedone.
+Il re ha preso il tuo cavallo, il tuo pedone ha preso l'alfiere: tre punti a testa.
+L'idea della lezione: d5, per attaccare l'alfiere.
+Cerca il pedone che attacca l'alfiere in e6.
+Il cavallo nero attacca il tuo alfiere in a1. Lascia il tuo alfiere: con la tua torre, attacca quel cavallo e mira l'ultima traversa.
+Se il cavallo prende il tuo alfiere, la tua torre dà scacco in b8, e segue il matto.
+L'idea della lezione: la torre in b4, che attacca il cavallo e mira b8.
+Cerca la colonna da cui la tua torre attacca il cavallo e vede l'ultima traversa.
+Quando il tuo pezzo è inchiodato
+Un tuo pezzo è inchiodato, e l'avversario lo attacca. Non può più scappare. Difendilo, o metti un altro pezzo tra lui e l'attaccante.
+L'alfiere nero attacca il tuo cavallo, inchiodato davanti al tuo re. Difendilo con il tuo re.
+Il tuo re difende il cavallo: se l'alfiere lo prende, riprendi.
+L'idea della lezione: il re in c2, per difendere il pezzo inchiodato.
+Cerca la casa da cui il tuo re tocca il cavallo.
+L'alfiere in c5 attacca la tua donna, inchiodata davanti al tuo re. Metti un pezzo tra i due.
+Il tuo alfiere chiude la diagonale, e la tua donna lo difende.
+L'idea della lezione: l'alfiere in e3, tra l'alfiere nero e la tua donna.
+Cerca il pezzo che può mettersi tra l'alfiere in c5 e la tua donna.
+Una mossa che salva tutto
+Due pezzi attaccati, e niente di più grosso da minacciare? Cerca una sola mossa che risponde a entrambi: un pezzo che si salva e chiude una linea, o che inchioda l'attaccante.
+La torre in c8 attacca la tua donna, e il pedone in b5 attacca il tuo cavallo. Una sola mossa li salva entrambi.
+Il tuo cavallo si è salvato, e chiude la colonna davanti alla tua donna. Il pedone in b2 lo difende.
+L'idea della lezione: il cavallo in c3, davanti alla tua donna.
+Cerca la casa dove il tuo cavallo chiude la colonna c, difeso da un pedone.
+La torre in f7 attacca il tuo alfiere in c7, e la torre in d3 attacca il tuo alfiere in h3. Una sola mossa li salva entrambi.
+Il tuo alfiere si è salvato, e inchioda la torre in f7 davanti al suo re: non può più prendere in c7.
+L'idea della lezione: l'alfiere in e6, per inchiodare la torre in f7.
+Cerca la casa difesa da cui il tuo alfiere in h3 inchioda la torre in f7.
+Il boss: attacca senza sosta
+Il computer gioca al livello 3, ma gli manca un cavallo. A ogni mossa, chiediti che cosa minaccia. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai rispondere a una minaccia.
+Salvare una partita persa
+Quando tutto va male, resta la patta: lo stallo, gli scacchi senza fine e l'ultimo pedone.
+Lo stallo che salva
+Con lo stallo la partita è patta, anche se l'avversario ha una donna in più. Il tuo re non ha più mosse? Dai il tuo ultimo pezzo con scacco: se l'avversario deve prenderlo, è stallo.
+Il tuo re non può più muoversi. Dai la tua torre con scacco.
+La torre nera doveva prendere: non hai più mosse, è stallo.
+Il tuo re è bloccato: cerca lo scacco che obbliga il Nero a prendere la tua torre.
+Il tuo re non può più muoversi. Dai la tua donna dove il re nero deve prenderla.
+Il re nero doveva prendere la tua donna, ed è stallo.
+Il re nero scappa, e la tua donna non è stata presa.
+Cerca lo scacco che obbliga il re nero a prendere la tua donna.
+Trova la casa dove sia il re sia la torre possono prendere la tua donna.
+Che prenda il re o la torre, è stallo.
+Cerca lo scacco proprio accanto al re nero.
+Gli scacchi senza fine
+Se dai scacco a ogni mossa e il re non può scappare, l'avversario non ha mai il tempo di vincere. La stessa posizione torna tre volte: è patta. Si chiama scacco perpetuo.
+Hai una torre in meno. Dai uno scacco, poi un altro, senza lasciar scappare il re nero.
+La tua donna va da e8 a h5, il re nero da g8 a h7, e la partita è patta.
+Cerca lo scacco sull'ultima traversa da cui la tua donna potrà tornare in h5.
+Sulla colonna g sono possibili tre scacchi. Uno solo ti lascia continuare in f6.
+g5, f6, g5, f6: il re nero non può scappare.
+Da g4, la tua donna non può andare in f6.
+Da g3, la tua donna non può andare in f6.
+Cerca uno scacco sulla colonna g.
+La torre che non molla il re
+Il tuo re è bloccato, e solo la tua torre può ancora muoversi. Dai scacco proprio accanto al re avversario, ancora e ancora: se prende la tua torre, è stallo.
+Il Nero minaccia matto in d1. Dai scacco con la tua torre, proprio accanto al re.
+Il re ha preso, è stallo. Se non avesse preso, la tua torre avrebbe continuato.
+Il tuo re è bloccato. Dai scacco accanto al re nero.
+Un pedone nero attacca la tua torre, e sta per diventare un'altra donna. Dai scacco proprio accanto al re nero.
+Il re ha preso, è stallo. Se cambia traversa, la tua torre lo segue sulla colonna g.
+Niente con cui dare matto
+Un re con un solo alfiere, o un solo cavallo, non può dare matto. All'avversario resta un solo pedone? Vinci quel pedone, anche dando il tuo ultimo pezzo: è patta.
+Il re nero attacca il tuo cavallo. Salvalo con uno scacco che attacca anche l'ultimo pedone.
+Il tuo cavallo prenderà il pedone in e5. Anche se il Nero riprende, gli resterà solo un alfiere: è patta.
+Cerca lo scacco da cui il tuo cavallo attacca anche il pedone in e5.
+Il re nero è davanti al suo ultimo pedone, sulla stessa diagonale. Approfittane.
+L'ultimo pedone è caduto. Un cavallo da solo non dà matto: è patta.
+Il re è in g3, il pedone in h4: trova lo scacco su quella diagonale.
+Un solo scacco ti salva
+Sono possibili più scacchi, e uno solo salva la partita. Prima di muovere, immagina la risposta: chi può prendere il tuo pezzo, e dove può andare il re?
+La tua donna ha più scacchi. Trova quello che il Nero non potrà mai fermare.
+La torre nera va e viene, e anche la tua donna: è scacco perpetuo.
+Il cavallo nero prende la tua donna.
+Cerca lo scacco in cui niente può prendere la tua donna.
+Il tuo cavallo ha due scacchi. Scegli quello che la donna nera non può prendere.
+Solo la torre poteva prendere il tuo cavallo, ed è stallo.
+La donna nera prende il tuo cavallo: il tuo re ritrova delle case, e non è più stallo.
+Cerca uno scacco con il tuo cavallo.
+Il boss: salva la partita
+Hai due pedoni in meno, e il computer gioca al livello 2. Vinci o pareggia: contano entrambi. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai salvare una partita.
+La mossa intermedia
+Prima di riprendere o di scappare, una mossa che passa avanti: uno scacco, o una minaccia più forte.
+Uno scacco prima di riprendere
+L'avversario ha appena preso, e puoi riprendere. Guarda prima i tuoi scacchi: il re deve rispondere, e a volte guadagni più che riprendendo. È la mossa intermedia.
+Il cavallo nero ha appena preso il tuo alfiere. Prima di riprendere, dai uno scacco che attacca anche una torre.
+Hai preso una torre, che vale più del cavallo che potevi riprendere.
+L'idea della lezione: lo scacco in e7, che attacca anche la torre in c8.
+Cerca lo scacco del tuo cavallo che attacca la torre in c8.
+Guarda prima gli scacchi del tuo cavallo.
+Un pedone nero ha appena preso il tuo alfiere. Prima di riprendere, dai uno scacco che attacca anche la torre in d8.
+Hai preso una torre: è molto più di un pedone.
+L'idea della lezione: lo scacco in c6, che attacca anche la torre in d8.
+Cerca lo scacco del tuo cavallo in a5.
+Guarda prima lo scacco del tuo cavallo.
+La torre nera ha appena preso il tuo alfiere. Prima di riprendere, dai uno scacco con il tuo cavallo: apre la colonna e alla tua torre.
+Il tuo cavallo ha aperto la colonna e: hai preso le due torri nere.
+L'idea della lezione: lo scacco in f6, che apre la colonna e.
+Cerca lo scacco del tuo cavallo in e4.
+Una minaccia prima di riprendere
+La mossa intermedia non è sempre uno scacco. Basta una minaccia, se l'avversario non ha niente di più forte. La tua presa può aspettare.
+L'alfiere nero ha appena preso in c3. Se riprendi, il cavallo in d5 prende con scacco. Attacca piuttosto quel cavallo.
+Il tuo alfiere attacca il cavallo in d5, e il tuo pedone in b2 attacca sempre l'alfiere in c3.
+L'idea della lezione: l'alfiere in f3, per attaccare prima il cavallo.
+Cerca l'alfiere che può attaccare il cavallo in d5.
+Il cavallo prende in c3 con scacco, poi prende il tuo alfiere in e2.
+L'alfiere nero ha appena preso il tuo cavallo. Non riprendere subito: minaccia matto in g8.
+Il tuo alfiere e la tua donna minacciano matto in g8, e la presa in f3 aspetta.
+L'idea della lezione: l'alfiere in h7, per minacciare matto in g8.
+Cerca l'alfiere che può difendere g8 per la tua donna.
+Guarda prima se puoi minacciare matto in g8.
+Uno scacco prima di scappare
+Il tuo pezzo è attaccato? Prima di spostarlo, cerca uno scacco. Il re avversario deve rispondere, e guadagni il tempo di salvare tutto.
+Il cavallo nero attacca la tua torre in d7, e le altre due torri si attaccano. Sposta la tua torre da d7 con uno scacco.
+La tua torre attaccata è andata via con scacco, e l'altra ha preso la torre nera.
+L'idea della lezione: spostare la torre attaccata con scacco, in d5.
+Cerca lo scacco della tua torre in d7, sulla traversa del re nero.
+Il cavallo prende la tua torre in d7. Spostala prima, con scacco.
+Il re nero attacca la tua torre in e8. Prima di spostarla, dai uno scacco che apre la prima traversa alla tua torre in h1.
+Il tuo alfiere è andato via con scacco, e la tua torre in h1 ha preso la torre in a1.
+L'idea della lezione: lo scacco in b5, che apre la prima traversa.
+Cerca lo scacco del tuo alfiere: è tra la tua torre in h1 e la torre in a1.
+Quella dell'avversario
+Anche l'avversario ha le sue mosse intermedie. Prima di prendere, chiediti: invece di rispondere subito, può dare uno scacco?
+La torre in e8 attacca la tua donna. Se prende in a7, il Nero dà scacco in e1 e dà matto. Mettila dove difende e1.
+La tua donna difende e1 e propone il cambio delle donne.
+L'idea della lezione: la donna in d2, per difendere e1.
+Cerca la casa da cui la tua donna difende e1 e d1, di fronte alla donna nera.
+La torre nera dà scacco in e1, e segue il matto.
+Se la tua torre prende in h5, la donna nera dà scacco in d1, poi prende la tua torre. Gioca piuttosto il tuo cavallo, su una casa vicino al re nero.
+Il tuo cavallo minaccia matto in f7 o in h7.
+L'idea della lezione: il cavallo in g5, vicino al re nero.
+Cerca la casa da cui il tuo cavallo mira f7 ed e6.
+La donna nera dà scacco in d1, poi prende la tua torre.
+Scegliere lo scacco giusto
+A volte sono possibili più scacchi prima di riprendere. Confrontali: quale obbliga l'avversario a lasciare il suo pezzo migliore?
+Un pedone nero ha appena preso il tuo alfiere in c5. Non riprendere: avanza un pedone che scopre uno scacco e attacca la donna.
+Il tuo alfiere dà scacco, il tuo pedone attacca la donna: qualunque cosa giochi il Nero, la prendi.
+L'idea della lezione: d6, scacco di scoperta e attacco alla donna.
+Il tuo alfiere in c4 mira al re nero, dietro il tuo pedone in d5.
+La donna nera prende la tua. Cerca piuttosto uno scacco.
+La torre nera ha appena preso il tuo alfiere, e attacca la tua donna. Sono possibili più scacchi: trova quello giusto.
+Il Nero deve venire in d8. Se è la torre, la prendi. Se è l'alfiere, prendi la torre in d4.
+L'idea della lezione: lo scacco in a8, con la tua torre.
+Confronta lo scacco della tua torre con quelli della tua donna.
+La torre nera torna in d8 e attacca la tua donna. Dai scacco con un pezzo che vale meno.
+Il boss: non così in fretta
+Il computer gioca al livello 4, con due pedoni in meno. Prima di riprendere, guarda i tuoi scacchi e i suoi. Niente orologio, e puoi ritirare una mossa.
+Boss battuto. Sai giocare la mossa intermedia.

@@ -1,0 +1,459 @@
+{
+ "parties": 480,
+ "table1": [
+  {
+   "qui": "H400",
+   "parties": 76,
+   "perte": 75.38611315209405,
+   "accord": 0.27736958119030125,
+   "score": 0.5,
+   "perteMin": 28,
+   "perteMax": 153.14705882352942
+  },
+  {
+   "qui": "H700",
+   "parties": 72,
+   "perte": 74.45693857653559,
+   "accord": 0.2694182645433864,
+   "score": 0.5,
+   "perteMin": 15.125,
+   "perteMax": 162.55555555555554
+  },
+  {
+   "qui": "H1000",
+   "parties": 76,
+   "perte": 62.10006949270327,
+   "accord": 0.2751911049339819,
+   "score": 0.5,
+   "perteMin": 26.727272727272727,
+   "perteMax": 138.66666666666666
+  },
+  {
+   "qui": "H1300",
+   "parties": 80,
+   "perte": 67.67506036564332,
+   "accord": 0.31355639875819247,
+   "score": 0.5,
+   "perteMin": 21,
+   "perteMax": 140.54545454545453
+  },
+  {
+   "qui": "H1300 (face a un joueur aide)",
+   "parties": 222,
+   "perte": 54.81375245579568,
+   "accord": 0.3063523248199083,
+   "score": 0.19144144144144143,
+   "perteMin": 17.571428571428573,
+   "perteMax": 152.58823529411765
+  },
+  {
+   "qui": "H1600",
+   "parties": 80,
+   "perte": 50.943039814007555,
+   "accord": 0.3687881429816914,
+   "score": 0.5,
+   "perteMin": 17.916666666666668,
+   "perteMax": 113.46153846153847
+  },
+  {
+   "qui": "H1900",
+   "parties": 80,
+   "perte": 43.407364787111625,
+   "accord": 0.35051783659378594,
+   "score": 0.5,
+   "perteMin": 20.553571428571427,
+   "perteMax": 103.47058823529412
+  },
+  {
+   "qui": "T700-100",
+   "parties": 33,
+   "perte": 15.911196911196912,
+   "accord": 0.5817245817245817,
+   "score": 1,
+   "perteMin": 4.571428571428571,
+   "perteMax": 33.76190476190476
+  },
+  {
+   "qui": "T700-20",
+   "parties": 38,
+   "perte": 56.45910780669145,
+   "accord": 0.3451053283767038,
+   "score": 0.4868421052631579,
+   "perteMin": 23.11864406779661,
+   "perteMax": 148
+  },
+  {
+   "qui": "T700-50",
+   "parties": 38,
+   "perte": 41.54135338345865,
+   "accord": 0.44771018455228984,
+   "score": 0.7631578947368421,
+   "perteMin": 9.5,
+   "perteMax": 78.67857142857143
+  },
+  {
+   "qui": "T1300-100",
+   "parties": 35,
+   "perte": 18.265882352941176,
+   "accord": 0.5858823529411765,
+   "score": 1,
+   "perteMin": 4.5,
+   "perteMax": 32.78260869565217
+  },
+  {
+   "qui": "T1300-20",
+   "parties": 38,
+   "perte": 49.11990549320733,
+   "accord": 0.3880685174246899,
+   "score": 0.6973684210526315,
+   "perteMin": 27.75,
+   "perteMax": 147.375
+  },
+  {
+   "qui": "T1300-50",
+   "parties": 36,
+   "perte": 36.58867924528302,
+   "accord": 0.4830188679245283,
+   "score": 0.9305555555555556,
+   "perteMin": 11.8,
+   "perteMax": 76.58333333333333
+  }
+ ],
+ "table2": [
+  {
+   "N": 1,
+   "seuilPerte": 20.553571428571427,
+   "seuilAccord": 0.5833333333333334,
+   "vus": {
+    "H400": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H700": {
+     "perte": 0.01625,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1000": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1300": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1600": {
+     "perte": 0.02075,
+     "accord": 0.01125,
+     "lesDeux": 0.01125
+    },
+    "H1900": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "T700-100": {
+     "perte": 0.87675,
+     "accord": 0.7105,
+     "lesDeux": 0.6785
+    },
+    "T700-20": {
+     "perte": 0,
+     "accord": 0.025,
+     "lesDeux": 0
+    },
+    "T700-50": {
+     "perte": 0.104,
+     "accord": 0.133,
+     "lesDeux": 0.02375
+    },
+    "T1300-100": {
+     "perte": 0.65925,
+     "accord": 0.5985,
+     "lesDeux": 0.45475
+    },
+    "T1300-20": {
+     "perte": 0,
+     "accord": 0.05,
+     "lesDeux": 0
+    },
+    "T1300-50": {
+     "perte": 0.0875,
+     "accord": 0.0885,
+     "lesDeux": 0.03
+    }
+   }
+  },
+  {
+   "N": 3,
+   "seuilPerte": 26.35,
+   "seuilAccord": 0.48623853211009177,
+   "vus": {
+    "H400": {
+     "perte": 0,
+     "accord": 0.001,
+     "lesDeux": 0
+    },
+    "H700": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1000": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1300": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1600": {
+     "perte": 0.00275,
+     "accord": 0.02325,
+     "lesDeux": 0.00175
+    },
+    "H1900": {
+     "perte": 0.01275,
+     "accord": 0.013,
+     "lesDeux": 0.0015
+    },
+    "T700-100": {
+     "perte": 0.989,
+     "accord": 0.852,
+     "lesDeux": 0.8425
+    },
+    "T700-20": {
+     "perte": 0.00075,
+     "accord": 0.01075,
+     "lesDeux": 0
+    },
+    "T700-50": {
+     "perte": 0.029,
+     "accord": 0.272,
+     "lesDeux": 0.02
+    },
+    "T1300-100": {
+     "perte": 0.96225,
+     "accord": 0.9205,
+     "lesDeux": 0.901
+    },
+    "T1300-20": {
+     "perte": 0,
+     "accord": 0.041,
+     "lesDeux": 0
+    },
+    "T1300-50": {
+     "perte": 0.064,
+     "accord": 0.4955,
+     "lesDeux": 0.049
+    }
+   }
+  },
+  {
+   "N": 5,
+   "seuilPerte": 30.280898876404493,
+   "seuilAccord": 0.455026455026455,
+   "vus": {
+    "H400": {
+     "perte": 0,
+     "accord": 0.00025,
+     "lesDeux": 0
+    },
+    "H700": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1000": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1300": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1600": {
+     "perte": 0.0015,
+     "accord": 0.028,
+     "lesDeux": 0.00025
+    },
+    "H1900": {
+     "perte": 0.01275,
+     "accord": 0.0115,
+     "lesDeux": 0.00075
+    },
+    "T700-100": {
+     "perte": 0.99975,
+     "accord": 0.9455,
+     "lesDeux": 0.94525
+    },
+    "T700-20": {
+     "perte": 0.0005,
+     "accord": 0.00575,
+     "lesDeux": 0
+    },
+    "T700-50": {
+     "perte": 0.03,
+     "accord": 0.4405,
+     "lesDeux": 0.0235
+    },
+    "T1300-100": {
+     "perte": 1,
+     "accord": 0.99675,
+     "lesDeux": 0.99675
+    },
+    "T1300-20": {
+     "perte": 0,
+     "accord": 0.051,
+     "lesDeux": 0
+    },
+    "T1300-50": {
+     "perte": 0.1265,
+     "accord": 0.7825,
+     "lesDeux": 0.1165
+    }
+   }
+  },
+  {
+   "N": 10,
+   "seuilPerte": 33.867283950617285,
+   "seuilAccord": 0.42567567567567566,
+   "vus": {
+    "H400": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H700": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1000": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1300": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1600": {
+     "perte": 0,
+     "accord": 0.03925,
+     "lesDeux": 0
+    },
+    "H1900": {
+     "perte": 0.0115,
+     "accord": 0.0065,
+     "lesDeux": 0
+    },
+    "T700-100": {
+     "perte": 1,
+     "accord": 0.99725,
+     "lesDeux": 0.99725
+    },
+    "T700-20": {
+     "perte": 0,
+     "accord": 0.00175,
+     "lesDeux": 0
+    },
+    "T700-50": {
+     "perte": 0.03425,
+     "accord": 0.77475,
+     "lesDeux": 0.033
+    },
+    "T1300-100": {
+     "perte": 1,
+     "accord": 1,
+     "lesDeux": 1
+    },
+    "T1300-20": {
+     "perte": 0,
+     "accord": 0.11025,
+     "lesDeux": 0
+    },
+    "T1300-50": {
+     "perte": 0.26675,
+     "accord": 0.9765,
+     "lesDeux": 0.26375
+    }
+   }
+  },
+  {
+   "N": 20,
+   "seuilPerte": 36.409937888198755,
+   "seuilAccord": 0.4033989266547406,
+   "vus": {
+    "H400": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H700": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1000": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1300": {
+     "perte": 0,
+     "accord": 0,
+     "lesDeux": 0
+    },
+    "H1600": {
+     "perte": 0,
+     "accord": 0.053,
+     "lesDeux": 0
+    },
+    "H1900": {
+     "perte": 0.0075,
+     "accord": 0.01125,
+     "lesDeux": 0.00075
+    },
+    "T700-100": {
+     "perte": 1,
+     "accord": 1,
+     "lesDeux": 1
+    },
+    "T700-20": {
+     "perte": 0,
+     "accord": 0.001,
+     "lesDeux": 0
+    },
+    "T700-50": {
+     "perte": 0.03825,
+     "accord": 0.98325,
+     "lesDeux": 0.03825
+    },
+    "T1300-100": {
+     "perte": 1,
+     "accord": 1,
+     "lesDeux": 1
+    },
+    "T1300-20": {
+     "perte": 0,
+     "accord": 0.23,
+     "lesDeux": 0
+    },
+    "T1300-50": {
+     "perte": 0.47925,
+     "accord": 1,
+     "lesDeux": 0.47925
+    }
+   }
+  }
+ ]
+}

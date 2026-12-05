@@ -18,19 +18,24 @@
     "planifier",
     "mattour",
     "roipions",
-    "contrepion"
+    "contrepion",
+    "blancs",
+    "noirs",
+    "parer",
+    "sauver",
+    "intermediaire"
   ],
   "aVenir": {
-    "en": "Coming next: openings.",
-    "fr": "À venir : les ouvertures.",
-    "es": "Próximamente: las aperturas.",
-    "pt": "Em breve: as aberturas.",
-    "de": "Demnächst: Eröffnungen.",
-    "ru": "Скоро: дебюты.",
-    "it": "In arrivo: le aperture.",
-    "tr": "Yakında: açılışlar.",
-    "pl": "Wkrótce: debiuty.",
-    "id": "Segera hadir: pembukaan."
+    "en": "Coming next: thinking before you move.",
+    "fr": "À venir : penser avant de jouer.",
+    "es": "Próximamente: pensar antes de jugar.",
+    "pt": "Em breve: pensar antes de jogar.",
+    "de": "Demnächst: erst denken, dann ziehen.",
+    "ru": "Скоро: сначала думать, потом ходить.",
+    "it": "In arrivo: pensare prima di giocare.",
+    "tr": "Yakında: oynamadan önce düşünmek.",
+    "pl": "Wkrótce: najpierw myśl, potem ruch.",
+    "id": "Segera hadir: berpikir sebelum melangkah."
   },
   "sections": [
     {
@@ -143,6 +148,62 @@
         "tr": "Az taş kaldığında: kaleyle mat etmek, bir piyonu vezire götürmek, rakibinkini durdurmak.",
         "pl": "Gdy zostaje mało bierek: dać mata wieżą, doprowadzić piona do hetmana, zatrzymać piona przeciwnika.",
         "id": "Saat bidak tinggal sedikit: skakmat dengan satu benteng, membawa pion jadi menteri, menghentikan pion lawan."
+      }
+    },
+    {
+      "id": "ouvertures",
+      "de": "blancs",
+      "titre": {
+        "en": "Openings",
+        "fr": "Ouvertures",
+        "es": "Aperturas",
+        "pt": "Aberturas",
+        "de": "Eröffnungen",
+        "ru": "Дебюты",
+        "it": "Aperture",
+        "tr": "Açılışlar",
+        "pl": "Debiuty",
+        "id": "Pembukaan"
+      },
+      "desc": {
+        "en": "Know what to play at the start, with White then with Black, and understand every move.",
+        "fr": "Savoir quoi jouer au début, avec les Blancs puis avec les Noirs, et comprendre chaque coup.",
+        "es": "Saber qué jugar al principio, con blancas y luego con negras, y entender cada jugada.",
+        "pt": "Saber o que jogar no começo, com as brancas e depois com as pretas, e entender cada lance.",
+        "de": "Wissen, was man am Anfang spielt, mit Weiß und dann mit Schwarz, und jeden Zug verstehen.",
+        "ru": "Знать, что играть в начале, сначала белыми, потом чёрными, и понимать каждый ход.",
+        "it": "Sapere cosa giocare all'inizio, con il Bianco e poi con il Nero, e capire ogni mossa.",
+        "tr": "Başta ne oynayacağını bilmek, önce Beyazla sonra Siyahla, ve her hamleyi anlamak.",
+        "pl": "Wiedzieć, co grać na początku, najpierw białymi, potem czarnymi, i rozumieć każdy ruch.",
+        "id": "Tahu apa yang dimainkan di awal, dengan Putih lalu dengan Hitam, dan memahami setiap langkah."
+      }
+    },
+    {
+      "id": "defendre",
+      "de": "parer",
+      "titre": {
+        "en": "Defend and save",
+        "fr": "Défendre et sauver",
+        "es": "Defender y salvar",
+        "pt": "Defender e salvar",
+        "de": "Verteidigen und retten",
+        "ru": "Защита и спасение",
+        "it": "Difendere e salvare",
+        "tr": "Savunma ve kurtarma",
+        "pl": "Obrona i ratunek",
+        "id": "Bertahan dan menyelamatkan"
+      },
+      "desc": {
+        "en": "Stop a threat, save a lost game, and play a move your opponent doesn't expect.",
+        "fr": "Parer une menace, sauver une partie perdue, et jouer un coup que l'adversaire n'attend pas.",
+        "es": "Parar una amenaza, salvar una partida perdida y jugar una jugada que el rival no espera.",
+        "pt": "Parar uma ameaça, salvar uma partida perdida e jogar um lance que o adversário não espera.",
+        "de": "Eine Drohung abwehren, eine verlorene Partie retten und einen Zug spielen, den dein Gegner nicht erwartet.",
+        "ru": "Отразить угрозу, спасти проигранную партию и сделать ход, которого соперник не ждёт.",
+        "it": "Parare una minaccia, salvare una partita persa e giocare una mossa che l'avversario non si aspetta.",
+        "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
+        "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
+        "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
       }
     }
   ]

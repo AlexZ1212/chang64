@@ -260,6 +260,7 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   T("16 h 51 : « J'entre → »", /J'entre →/.test(carteTexte(A)) && /Commence dans [89]:/.test(carteTexte(A)), net(carte(A).textContent));
   carte(A).click(); await avancer(1500);
   T("Anna entre : l'arene, le compte a rebours, 1 joueur", A.mode === "tournoi" && A.tnFilOuvert() && /avant la première partie/.test(arene(A)) && /1 joueur/.test(arene(A)), arene(A));
+  T("l'adresse dit #tournoi : une page rechargee revient a l'arene (essai du 5/12)", A.location.hash === "#tournoi", A.location.hash);
   T("Garde cette page ouverte, et « Sortir du tournoi »", /Garde cette page ouverte/.test(arene(A)) && /Sortir du tournoi/.test(arene(A)));
   const B = await page("en", { p: "Bob" });
   B.setMode("jouer"); await avancer(1500);
@@ -281,6 +282,8 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   T("...avec le temps restant du tournoi (30 minutes)", /^(29|30):\d\d/.test(net(bandeau.querySelector("b").textContent)), net(bandeau.textContent));
   T("premiers coups : 30 secondes, pas une minute", /30 secondes/.test(A.document.getElementById("directStatus").textContent), A.document.getElementById("directStatus").textContent);
   T("le fil de l'arene reste ouvert pendant la partie", A.tnFilOuvert() && B.tnFilOuvert());
+  T("pendant la partie, l'adresse est celle de la partie (#partie=)", A.location.hash === "#partie=" + id1, A.location.hash);
+  T("pendant les premiers coups, jamais « Ton adversaire s'est absenté » (sa page met quelques secondes a s'ouvrir)", lire("direct_ecran.js").includes('!e.la[autre] && !directEstCorr() && e.phase !== "debut") directDire(t("Your opponent is away'));
   /* Bob abandonne. */
   /* Deux coups (une partie de moins de deux coups ne compte ni pour l'Elo
      ni pour les badges), puis Bob abandonne. */
@@ -296,6 +299,17 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   T("3 secondes plus tard, retour tout seul a l'arene", A.mode === "tournoi" && B.mode === "tournoi", A.mode + " " + B.mode);
   T("l'arene : Reste / Rang / Points, Anna 1re avec 2 points", /Restant/.test(arene(A)) && /Rang/.test(arene(A)) && A.TN.m.moi.pts === 2 && A.TN.m.moi.rang === 1, arene(A));
   T("le classement : Anna 2 pts, Bob 0 pt, ma ligne marquee", /Classement/.test(arene(A)) && /Anna \(Toi\)/.test(arene(A)) && /2 pts/.test(arene(A)) && /0 pt/.test(arene(A)) && !!A.document.querySelector(".tn-liste .cpj-moi"), arene(A));
+  T("de retour a l'arene, l'adresse redit #tournoi", A.location.hash === "#tournoi", A.location.hash);
+  /* Ce que fait une page rechargee sur #tournoi (notifs.js, au chargement) :
+     tnAllerAuTournoi rouvre l'arene du tournoi en cours, pas l'accueil. */
+  A.setMode("jouer"); await avancer(200);
+  T("en quittant l'arene, l'adresse perd #tournoi", A.location.hash === "", A.location.hash);
+  A.tnAllerAuTournoi(); await avancer(1000);
+  T("#tournoi au chargement, tournoi en cours : retour a l'arene, fil rouvert", A.mode === "tournoi" && A.tnFilOuvert() && A.location.hash === "#tournoi", A.mode + " " + A.location.hash);
+  T("notifs.js lit bien #tournoi au chargement", /location\.hash === "#tournoi"/.test(lire("notifs.js")) && /tnAllerAuTournoi\(\); return;/.test(lire("notifs.js")));
+  { const attente = jeu => net(A.eval("(() => { const m = TN.m; TN.m = Object.assign({}, m, { jeu: " + jeu + ", moi: Object.assign({}, m.moi, { libre: 0, partie: '', pause: 0 }) }); try { return tnAreneHtml(); } finally { TN.m = m; } })()").replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, " "));
+    T("en attente sans partie en cours : « On cherche ton adversaire… », sans « bientôt finir » (essai du 5/12)", /On cherche ton adversaire…/.test(attente(0)) && !/bientôt finir/.test(attente(0)), net(attente(0).replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, " ")).slice(0, 300) + " | phase=" + A.TN.m.phase + " moi=" + JSON.stringify(A.TN.m.moi));
+    T("...avec une partie en cours : « Les parties en cours vont bientôt finir. »", /On cherche ton adversaire… Les parties en cours vont bientôt finir./.test(attente(1))); }
   T("« avant ta prochaine partie » et « Faire une pause »", /avant ta prochaine partie|On cherche ton adversaire/.test(arene(A)) && /Faire une pause/.test(arene(A)), arene(A));
 
   /* Pause et reprise. */

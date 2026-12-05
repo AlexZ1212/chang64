@@ -1,0 +1,116 @@
+Aperturas
+Saber qué jugar al principio, con blancas y luego con negras, y entender cada jugada.
+Abrir con blancas
+La italiana, un comienzo que sirve para todas tus partidas: la idea de cada jugada, los errores que castigar y cómo seguir.
+El peón pequeño prepara el grande
+En el capítulo 7 sacaste tu caballo a f3 y tu alfil a c4: es la italiana. Este es su plan: un pequeño paso de peón a c3, y luego el peón de tu dama a d4. Si las negras capturan en d4, recapturas con c3 y tienes dos peones en el centro.
+Las negras han perdido una jugada con h6. Prepara d4 con un pequeño paso de peón.
+La idea de la lección: primero c3, para poder recapturar en d4 con un peón.
+Busca el pequeño paso de peón que guarda la casilla d4.
+Tu peón c3 guarda la casilla d4. Si el alfil negro se queda en c5, tu peón lo atacará al llegar a d4.
+Tu peón c3 está listo. Avanza el peón de tu dama y ataca al alfil negro.
+La idea de la lección: d4, para tomar el centro y atacar al alfil.
+Busca el peón que toma el centro y ataca al alfil c5.
+Tus dos peones están juntos en el centro, y tu peón d4 ataca al alfil.
+Tienes el centro, y el alfil negro se ha retirado. Avanza un peón y echa al caballo f6.
+La idea de la lección: e5, para echar al caballo f6.
+Busca el peón del centro que ataca al caballo f6.
+Tu peón ataca al caballo f6, y tu centro sigue avanzando.
+La francesa y la siciliana
+Cuando las negras no responden e5, mantén la misma idea: un peón en e4, luego un peón en d4, y piezas que los defiendan. Dos respuestas frecuentes: la francesa, con un peón en e6, y la siciliana, con un peón en c5.
+Es la francesa. El peón c5 ataca tu peón d4. Defiéndelo con otro peón.
+La idea de la lección: c3, para recapturar en d4 con un peón.
+Busca el peón que defiende d4.
+Si las negras capturan en d4, recapturarás con tu peón c3: tu centro aguanta.
+Es la siciliana. El peón e5 ataca tu caballo, pero ya no guarda d6. Apunta a d6, desde una casilla que el alfil c8 no ataque si el peón d7 avanza.
+La idea de la lección: el caballo a b5, para apuntar al hueco que queda en d6.
+Dos casillas apuntan a d6. Quédate con la que no está en el camino del alfil c8.
+Tu caballo apunta a d6, que ya no guarda ningún peón negro.
+¿Adónde huye la dama negra?
+En la escandinava, las negras sacan la dama y tu caballo c3 la ataca: lo viste en el capítulo 7. Mira ahora adónde huye. Según la casilla, tu respuesta cambia.
+La dama negra te da jaque. Páralo sacando una pieza, y guarda f3 para tu otro caballo.
+La idea de la lección: parar el jaque con el alfil y guardar f3 para el caballo.
+Busca la pieza que para el jaque sin quitar el camino al caballo g1 ni al alfil.
+Tu alfil para el jaque. Después, tu caballo irá a f3 y podrás enrocar.
+La dama negra está en la misma diagonal que su rey. Aprovéchalo.
+La dama negra está en c6 y su rey en e8: encuentra la pieza que la clava.
+La dama estaba clavada delante de su rey: ganas una dama por un alfil.
+Las negras copian tus jugadas
+En la defensa rusa, tu caballo captura en e5 y las negras te copian: su caballo captura en e4. Te toca a ti: tu dama va a e2 y ataca a ese caballo. Detrás de él, en la misma columna, está su rey.
+Las negras han defendido su caballo con el peón d5. Atácalo una vez más, con un peón.
+La idea de la lección: d3, para atacar al caballo que está delante del rey negro.
+Busca el peón que ataca al caballo e4.
+Tu peón y tu dama atacan al caballo e4. Si se va, tu caballo e5 se mueve y descubre el jaque de tu dama.
+El caballo negro ha huido. Descubre el jaque de tu dama: elige una casilla desde la que tu caballo ataque a la dama negra y donde nada pueda capturarlo.
+El rey negro capturaría tu caballo. Busca la otra casilla desde la que ataca a la dama negra.
+Tu caballo e5 tapa a tu dama: encuentra la casilla desde la que ataca a la dama negra.
+Las negras han tenido que parar el jaque, y tu caballo ha capturado su dama.
+¿Y después del enroque?
+Tu rey está a salvo y tus piezas han salido. Antes de cada jugada, hazte dos preguntas. ¿Qué columna está abierta para mi torre? ¿Qué querría jugar el rival?
+El caballo negro ha capturado en e4, y el rey negro no ha enrocado. Pon tu torre en la columna correcta.
+La idea de la lección: la torre a e1, en la columna abierta, frente al rey negro.
+Busca la columna donde el caballo y el rey negros están uno detrás del otro.
+Tu torre ataca al caballo e4, clavado delante de su rey.
+Las negras querrían poner su alfil en g4, para clavar tu caballo f3 a tu dama. Impídeselo.
+La idea de la lección: h3, para guardar la casilla g4.
+Busca el pequeño paso de peón que guarda la casilla g4.
+Si el alfil va a g4, tu peón h3 lo captura.
+El jefe: una partida italiana
+El ordenador juega en el nivel 3, con todas sus piezas. Empiezas desde la italiana: toma el centro, enroca y vigila sus errores. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Sabes abrir con blancas.
+Responder con negras
+Contra e4 y contra d4: qué responder, cómo romper el centro de las blancas y qué hacer después.
+El caballo blanco salta a g5
+En este capítulo llevas las negras. Contra e4, responde e5 y luego saca tu caballo a c6. El alfil blanco suele ir a c4, y el caballo blanco salta a veces a g5: los dos apuntan a f7. Defiende f7, o corta el camino al alfil.
+El caballo y el alfil blancos apuntan a tu peón f7. Dale un defensor más y pon a salvo a tu rey.
+La idea de la lección: enrocar, para defender f7 con la torre.
+Busca la jugada que pone a salvo a tu rey y defiende f7 una vez más.
+Tu peón f7 está defendido por tu rey y por tu torre.
+Esta vez, tu alfil sigue en f8: no puedes enrocar. Corta la diagonal del alfil blanco.
+La idea de la lección: d5, para cerrar la diagonal del alfil.
+Las blancas capturarían en f7. Busca el peón que corta el camino a su alfil.
+Tu peón cierra la diagonal del alfil hacia f7, y ataca a ese alfil.
+El peón blanco ha capturado en d5 y ataca tu caballo c6. Pon a salvo ese caballo atacando al alfil.
+La idea de la lección: el caballo a a5, a salvo, para atacar al alfil.
+Si tu caballo f6 capturara en d5, el caballo blanco saltaría a f7. Busca mejor la casilla desde la que tu caballo c6 ataca al alfil c4.
+Tu caballo ataca al alfil c4: ganas una jugada. Después, tu peón en h6 echará al caballo g5.
+Romper el centro de las blancas
+Las blancas quieren dos peones en el centro, como tú en el capítulo 20. No dejes que se instalen. Golpea el centro con tu peón en d5, o gana una jugada con un jaque.
+El peón e5 ataca tu caballo. No retrocedas: ataca una pieza blanca con un peón.
+La idea de la lección: d5, para responder a un ataque con otro ataque.
+Busca el peón que ataca al alfil c4.
+Tu peón ataca al alfil c4. Si las blancas capturan tu caballo, capturas su alfil.
+Las blancas han tomado el centro, y su peón d4 ataca tu alfil. Ponlo a salvo ganando una jugada.
+La idea de la lección: un jaque, para ganar una jugada.
+Busca la casilla desde la que tu alfil da jaque.
+Jaque: las blancas tienen que pararlo y no tienen tiempo de avanzar sus peones.
+Contra d4, defiende tu sitio
+Contra d4, responde d5 y luego saca tu caballo a f6. Si las blancas juegan despacio, ocupa tu sitio en el centro. Si atacan demasiado pronto, una de sus piezas suele quedar sin defensa: búscala.
+Las blancas juegan despacio. Tu caballo c6 está listo: ocupa tu sitio en el centro.
+La idea de la lección: e5, para ocupar tu sitio en el centro.
+Busca el peón que avanza dos casillas y ataca d4.
+Tu peón amenaza con avanzar a e4 y echar al alfil d3.
+Las blancas atacan demasiado pronto: su caballo quiere saltar a c7. Encuentra un jaque que ataque también a ese caballo.
+Nada defiende al caballo b5: busca el jaque que lo ataca.
+Tu dama da jaque y ataca al caballo b5: no ha salido en vano.
+El alfil atrapado en la red
+Es la española: el alfil blanco fue a b5, y tus peones lo persiguieron hasta b3. Una pieza sin casillas puede caer ante un simple peón. Ataca primero a la dama y luego cierra la red.
+La dama blanca ha capturado en d4. Échala con un peón que servirá también para encerrar al alfil.
+Busca el peón que ataca a la dama y que después podrá ir a c4.
+La dama tiene que moverse. Después, tu peón irá a c4 y encerrará al alfil b3.
+La dama blanca se ha retirado. Cierra la red sobre el alfil b3.
+Busca el peón que ataca al alfil b3 y le quita su última casilla.
+El alfil b3 está atrapado en la red: vaya adonde vaya, uno de tus peones lo captura.
+Tu plan con negras
+La apertura se acaba: necesitas un plan. El más sencillo es dar aire a tus piezas: un camino para el alfil, una columna para la torre.
+Tu alfil c8 está encerrado detrás de tu peón e6. Dale aire y toma el centro.
+La idea de la lección: e5, para abrir el camino al alfil.
+Busca el peón que abre la diagonal de tu alfil c8.
+Tu alfil c8 ve ahora hasta h3, y amenazas e4, que echaría al caballo f3.
+Los peones blancos han avanzado mucho. El peón b4 defiende al peón c5: atácalo y da aire a tu torre a8.
+La idea de la lección: a5, para atacar al peón que defiende al otro y abrir la columna de la torre.
+Busca el peón que ataca b4.
+Tu peón ataca b4. Si a3 lo defiende, capturas en b4: su peón de la columna a no puede recapturar sin perder la torre a1.
+El jefe: con negras
+El ordenador juega en el nivel 3, con todas sus piezas, y empieza él: llevas las negras. Contra e4, responde e5; contra d4, responde d5. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Sabes responder con negras.

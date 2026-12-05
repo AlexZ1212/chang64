@@ -1,0 +1,182 @@
+Defender e salvar
+Parar uma ameaça, salvar uma partida perdida e jogar um lance que o adversário não espera.
+Responder a uma ameaça
+Ver o que o adversário ameaça, se defender e aproveitar para atacar também.
+Parar um mate
+O adversário ameaça mate no próximo lance. Veja quais peças miram a mesma casa, perto do seu rei. Depois feche a linha de uma delas, ou faça essa casa ser defendida.
+O bispo preto vem para b7. Com a dama, ele ameaça mate em g2. Feche a diagonal dele com um peão, atacando a dama.
+Seu peão fecha a diagonal do bispo e ataca a dama preta.
+A ideia da lição: f3, para fechar a diagonal do bispo.
+Procure o peão que fecha a diagonal e ataca a dama de g4.
+O bispo captura seu cavalo, e a ameaça de mate continua lá.
+A dama preta fica na frente da torre: ela ameaça mate em g2. Feche a coluna g com um peão bem defendido.
+A coluna g está fechada, e os peões de f2 e h2 defendem seu peão de g3.
+A ideia da lição: g3, para fechar a coluna g.
+Procure a casa onde dois outros peões defendem seu peão.
+O peão de f3 e a dama preta ameaçam mate em g2. Defenda g2 com seu cavalo, em uma casa onde nada possa capturá-lo.
+Seu cavalo defende g2, e nenhuma peça preta pode capturá-lo.
+A ideia da lição: o cavalo em e3, para defender g2.
+Duas casas defendem g2. Escolha a que a torre de f8 não mira.
+Duas peças atacadas
+O adversário ataca duas das suas peças ao mesmo tempo, e você não pode retirar as duas. Faça uma ameaça maior: ele terá de responder, e você guarda as duas peças.
+O peão de c6 ataca seu bispo e seu cavalo. Leve o bispo para a casa de onde ele ameaça mate com sua dama.
+Sua dama e seu bispo ameaçam mate em h7. Se o peão capturar seu cavalo, é mate.
+A ideia da lição: o bispo em d3, para ameaçar mate em h7.
+Procure a casa de onde seu bispo mira h7, atrás da sua dama.
+O cavalo preto ataca suas duas torres. Com seu cavalo, ataque a dama preta e descubra seu bispo.
+Seu cavalo ataca a dama, e seu bispo ataca o cavalo de e4. As pretas não têm tempo de capturar uma torre sem perder mais.
+A ideia da lição: o cavalo em e5, para atacar a dama e descobrir o bispo.
+Seu cavalo esconde seu bispo de g2. Procure a casa de onde ele ataca a dama de d7.
+Contra-atacar
+Uma das suas peças está atacada? Antes de retirá-la, veja se você pode atacar uma peça tão forte quanto ela, ou ameaçar mate. Às vezes é a melhor defesa.
+O rei preto ataca seu cavalo. Deixe-o onde está: ataque o bispo preto com um peão.
+O rei capturou seu cavalo, seu peão capturou o bispo: três pontos para cada lado.
+A ideia da lição: d5, para atacar o bispo.
+Procure o peão que ataca o bispo de e6.
+O cavalo preto ataca seu bispo de a1. Deixe seu bispo: com sua torre, ataque esse cavalo e mire a última fileira.
+Se o cavalo capturar seu bispo, sua torre dá xeque em b8, e o mate vem em seguida.
+A ideia da lição: a torre em b4, que ataca o cavalo e mira b8.
+Procure a coluna de onde sua torre ataca o cavalo e vê a última fileira.
+Quando sua peça está cravada
+Uma das suas peças está cravada, e o adversário a ataca. Ela não pode mais fugir. Defenda-a, ou coloque outra peça entre ela e o atacante.
+O bispo preto ataca seu cavalo, cravado na frente do seu rei. Defenda-o com seu rei.
+Seu rei defende o cavalo: se o bispo o capturar, você recaptura.
+A ideia da lição: o rei em c2, para defender a peça cravada.
+Procure a casa de onde seu rei toca o cavalo.
+O bispo de c5 ataca sua dama, cravada na frente do seu rei. Coloque uma peça entre os dois.
+Seu bispo fecha a diagonal, e sua dama o defende.
+A ideia da lição: o bispo em e3, entre o bispo preto e sua dama.
+Procure a peça que pode ficar entre o bispo de c5 e sua dama.
+Um lance que salva tudo
+Duas peças atacadas, e nada maior para ameaçar? Procure um único lance que responda às duas: uma peça que se salva e fecha uma linha, ou que crava o atacante.
+A torre de c8 ataca sua dama, e o peão de b5 ataca seu cavalo. Um único lance salva as duas peças.
+Seu cavalo se salvou e fecha a coluna na frente da sua dama. O peão de b2 o defende.
+A ideia da lição: o cavalo em c3, na frente da sua dama.
+Procure a casa onde seu cavalo fecha a coluna c, defendido por um peão.
+A torre de f7 ataca seu bispo de c7, e a torre de d3 ataca seu bispo de h3. Um único lance salva os dois.
+Seu bispo se salvou e crava a torre de f7 na frente do rei: ela não pode mais capturar em c7.
+A ideia da lição: o bispo em e6, para cravar a torre de f7.
+Procure a casa defendida de onde seu bispo de h3 crava a torre de f7.
+O chefão: ele ataca sem parar
+O computador joga no nível 3, mas falta um cavalo para ele. A cada lance, pergunte-se o que ele ameaça. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe responder a uma ameaça.
+Salvar uma partida perdida
+Quando tudo vai mal, ainda há o empate: o afogamento, os xeques sem fim e o último peão.
+O afogamento que salva
+No afogamento, a partida empata, mesmo que o adversário tenha uma dama a mais. Seu rei não tem mais lances? Entregue sua última peça com xeque: se o adversário tiver de capturá-la, é afogamento.
+Seu rei não pode mais se mover. Entregue sua torre com xeque.
+A torre preta tinha de capturar: você não tem mais lances, é afogamento.
+Seu rei está bloqueado: procure o xeque que obriga as pretas a capturar sua torre.
+Seu rei não pode mais se mover. Entregue sua dama onde o rei preto tem de capturá-la.
+O rei preto tinha de capturar sua dama, e é afogamento.
+O rei preto escapa, e sua dama não foi capturada.
+Procure o xeque que obriga o rei preto a capturar sua dama.
+Encontre a casa onde tanto o rei quanto a torre podem capturar sua dama.
+Quer o rei, quer a torre capture sua dama, é afogamento.
+Procure o xeque bem ao lado do rei preto.
+Os xeques sem fim
+Se você der xeque a cada lance e o rei não puder escapar, o adversário nunca tem tempo de ganhar. A mesma posição volta três vezes: é empate. Chama-se xeque perpétuo.
+Você tem uma torre a menos. Dê um xeque, depois outro, sem deixar o rei preto escapar.
+Sua dama vai de e8 a h5, o rei preto de g8 a h7, e a partida empata.
+Procure o xeque na última fileira de onde sua dama poderá voltar a h5.
+Há três xeques possíveis na coluna g. Só um deixa você continuar em f6.
+g5, f6, g5, f6: o rei preto não pode escapar.
+De g4, sua dama não pode ir a f6.
+De g3, sua dama não pode ir a f6.
+Procure um xeque na coluna g.
+A torre que não larga o rei
+Seu rei está bloqueado, e só sua torre ainda pode jogar. Dê xeque bem ao lado do rei adversário, de novo e de novo: se ele capturar sua torre, é afogamento.
+As pretas ameaçam mate em d1. Dê xeque com sua torre, bem ao lado do rei.
+O rei capturou, é afogamento. Se não tivesse capturado, sua torre teria continuado.
+Seu rei está bloqueado. Dê xeque ao lado do rei preto.
+Um peão preto ataca sua torre e vai virar mais uma dama. Dê xeque bem ao lado do rei preto.
+O rei capturou, é afogamento. Se ele mudar de fileira, sua torre o segue pela coluna g.
+Nada para dar mate
+Um rei com um único bispo, ou um único cavalo, não consegue dar mate. O adversário só tem um peão? Ganhe esse peão, mesmo entregando sua última peça: é empate.
+O rei preto ataca seu cavalo. Salve-o com um xeque que também ataca o último peão.
+Seu cavalo vai capturar o peão de e5. Mesmo que as pretas recapturem, só resta um bispo: é empate.
+Procure o xeque de onde seu cavalo também ataca o peão de e5.
+O rei preto está na frente do último peão, na mesma diagonal. Aproveite.
+O último peão caiu. Um cavalo sozinho não dá mate: é empate.
+O rei está em g3, o peão em h4: encontre o xeque nessa diagonal.
+Um só xeque salva você
+Vários xeques são possíveis, e só um salva a partida. Antes de jogar, imagine a resposta: quem pode capturar sua peça, e para onde o rei pode ir?
+Sua dama tem vários xeques. Encontre o que as pretas nunca poderão parar.
+A torre preta vai e volta, e sua dama também: é xeque perpétuo.
+O cavalo preto captura sua dama.
+Procure o xeque em que nada pode capturar sua dama.
+Seu cavalo tem dois xeques. Escolha o que a dama preta não pode capturar.
+Só a torre podia capturar seu cavalo, e é afogamento.
+A dama preta captura seu cavalo: seu rei volta a ter casas, e não é mais afogamento.
+Procure um xeque com seu cavalo.
+O chefão: salve a partida
+Você tem dois peões a menos, e o computador joga no nível 2. Ganhe ou empate: as duas coisas contam. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe salvar uma partida.
+O lance intermediário
+Antes de recapturar ou de fugir, um lance que vem primeiro: um xeque, ou uma ameaça mais forte.
+Um xeque antes de recapturar
+O adversário acabou de capturar, e você pode recapturar. Veja primeiro seus xeques: o rei tem de responder, e às vezes você ganha mais do que recapturando. É o lance intermediário.
+O cavalo preto acabou de capturar seu bispo. Antes de recapturar, dê um xeque que também ataca uma torre.
+Você capturou uma torre, que vale mais que o cavalo que podia recapturar.
+A ideia da lição: o xeque em e7, que também ataca a torre de c8.
+Procure o xeque do seu cavalo que ataca a torre de c8.
+Veja primeiro os xeques do seu cavalo.
+Um peão preto acabou de capturar seu bispo. Antes de recapturar, dê um xeque que também ataca a torre de d8.
+Você capturou uma torre: é muito mais que um peão.
+A ideia da lição: o xeque em c6, que também ataca a torre de d8.
+Procure o xeque do seu cavalo de a5.
+Veja primeiro o xeque do seu cavalo.
+A torre preta acabou de capturar seu bispo. Antes de recapturar, dê um xeque com seu cavalo: ele abre a coluna e para sua torre.
+Seu cavalo abriu a coluna e: você capturou as duas torres pretas.
+A ideia da lição: o xeque em f6, que abre a coluna e.
+Procure o xeque do seu cavalo de e4.
+Uma ameaça antes de recapturar
+O lance intermediário nem sempre é um xeque. Uma ameaça basta, se o adversário não tiver nada mais forte. Sua captura pode esperar.
+O bispo preto acabou de capturar em c3. Se você recapturar, o cavalo de d5 captura com xeque. Ataque esse cavalo.
+Seu bispo ataca o cavalo de d5, e seu peão de b2 ainda ataca o bispo de c3.
+A ideia da lição: o bispo em f3, para atacar primeiro o cavalo.
+Procure o bispo que pode atacar o cavalo de d5.
+O cavalo captura em c3 com xeque e depois captura seu bispo de e2.
+O bispo preto acabou de capturar seu cavalo. Não recapture logo: ameace mate em g8.
+Seu bispo e sua dama ameaçam mate em g8, e a captura em f3 espera.
+A ideia da lição: o bispo em h7, para ameaçar mate em g8.
+Procure o bispo que pode defender g8 para sua dama.
+Veja primeiro se você pode ameaçar mate em g8.
+Um xeque antes de fugir
+Sua peça está atacada? Antes de retirá-la, procure um xeque. O rei adversário tem de responder, e você ganha tempo para salvar tudo.
+O cavalo preto ataca sua torre de d7, e as outras duas torres se atacam. Tire sua torre de d7 com um xeque.
+Sua torre atacada saiu com xeque, e a outra capturou a torre preta.
+A ideia da lição: tirar a torre atacada com xeque, em d5.
+Procure o xeque da sua torre de d7, na fileira do rei preto.
+O cavalo captura sua torre de d7. Tire-a primeiro, com xeque.
+O rei preto ataca sua torre de e8. Antes de retirá-la, dê um xeque que abre a primeira fileira para sua torre de h1.
+Seu bispo saiu com xeque, e sua torre de h1 capturou a torre de a1.
+A ideia da lição: o xeque em b5, que abre a primeira fileira.
+Procure o xeque do seu bispo: ele está entre sua torre de h1 e a torre de a1.
+O do adversário
+O adversário também tem lances intermediários. Antes de capturar, pergunte-se: em vez de responder logo, ele pode dar um xeque?
+A torre de e8 ataca sua dama. Se ela capturar em a7, as pretas dão xeque em e1 e dão mate. Coloque-a onde ela defende e1.
+Sua dama defende e1 e propõe a troca das damas.
+A ideia da lição: a dama em d2, para defender e1.
+Procure a casa de onde sua dama defende e1 e d1, diante da dama preta.
+A torre preta dá xeque em e1, e o mate vem em seguida.
+Se sua torre capturar em h5, a dama preta dá xeque em d1 e depois captura sua torre. Jogue seu cavalo, em uma casa perto do rei preto.
+Seu cavalo ameaça mate em f7 ou em h7.
+A ideia da lição: o cavalo em g5, perto do rei preto.
+Procure a casa de onde seu cavalo mira f7 e e6.
+A dama preta dá xeque em d1 e depois captura sua torre.
+Escolher o xeque certo
+Às vezes, vários xeques são possíveis antes de recapturar. Compare: qual obriga o adversário a largar a melhor peça dele?
+Um peão preto acabou de capturar seu bispo de c5. Não recapture: avance um peão que descobre um xeque e ataca a dama.
+Seu bispo dá xeque, seu peão ataca a dama: seja qual for o lance das pretas, você a captura.
+A ideia da lição: d6, xeque à descoberta e ataque à dama.
+Seu bispo de c4 mira o rei preto, atrás do seu peão de d5.
+A dama preta captura a sua. Procure um xeque.
+A torre preta acabou de capturar seu bispo e ataca sua dama. Vários xeques são possíveis: encontre o certo.
+As pretas têm de ir para d8. Se for a torre, você a captura. Se for o bispo, você captura a torre de d4.
+A ideia da lição: o xeque em a8, com sua torre.
+Compare o xeque da sua torre e os da sua dama.
+A torre preta volta para d8 e ataca sua dama. Dê xeque com uma peça menos valiosa.
+O chefão: calma aí
+O computador joga no nível 4, com dois peões a menos. Antes de recapturar, veja seus xeques e os dele. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe jogar o lance intermediário.

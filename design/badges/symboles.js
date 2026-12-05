@@ -362,6 +362,15 @@ const S = {
   ch_roipions: [P("p", G) + A("plant"), "argent"],
   ch_contrepion: [P("b", G) + A("hand-palm"), "or"],
   finales_fini: [P("k", "translate(-9 1) scale(.7)") + P("p", "translate(12 7) scale(.54)"), "or"],
+  /* Section Ouvertures (03/12, a valider sur planche) : chapitres 20 et 21, et la section. */
+  ch_blancs: [P("b", G) + A("soccer-ball"), "argent"],
+  ch_noirs: [P("n", G) + A("ping-pong"), "or"],
+  ouvertures_fini: [F("lock-key-open"), "or"],
+  /* Section Defendre et sauver (03/12, a valider sur planche) : chapitres 22 a 24, et la section. */
+  ch_parer: [P("r", G) + A("umbrella"), "argent"],
+  ch_sauver: [P("k", G) + A("lifebuoy"), "argent"],
+  ch_intermediaire: [P("q", G) + A("pause-circle"), "or"],
+  defendre_fini: [F("cooking-pot"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

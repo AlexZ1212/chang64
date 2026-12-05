@@ -72,6 +72,16 @@ Parties jouées par l'ordinateur du site contre lui-même (`boss-joues.js`), le 
 
 Au niveau 4, le boss 38 était nettement le plus dur. Réponse d'Alexandre au QCM 5 : niveau 3, avec un pion de moins.
 
+Rejoués le 05/12 depuis les fichiers codés (`src/chemin/<id>.json`), quatre parties par essai :
+
+| Boss codé | Contre un joueur de niveau 2 | Contre un joueur de niveau 3 |
+|---|---|---|
+| 36 (attirer), niveau 4, sans un cavalier | | le joueur gagne 2 fois, le boss 2 fois |
+| 37 (tourner), niveau 4, sans un fou | | le joueur gagne 4 fois sur 4 |
+| 38 (bout), niveau 3, sans un pion | le boss gagne 4 fois sur 4 | 2 nulles, le boss gagne 2 fois |
+
+Le 38 reste le plus dur des trois, comme voulu pour la fin de la section.
+
 ## Maquette (360 et 1280 de large, vrai site construit, rien ne déborde)
 Captures dans `design/apprendre/combinaisons/captures/` et dans `apprendre-combinaisons-captures` (dossier de notes). Aucun élément visuel nouveau.
 Dans la maquette, les chapitres portent les numéros 25 à 27, et la section le numéro 7 : les chapitres 25 à 35 ne sont pas encore là. Une fois tout réuni, ils seront 36 à 38.
@@ -93,6 +103,13 @@ Les médailles : `design/badges/apprendre/planche-combinaisons-360.png`. Dessins
 
 ## Réponses d'Alexandre (05/12)
 A pour 1, 2, 4, 7 et 8. QCM 3 : A (les autres mats relevés par Stockfish sont acceptés ; petit ajout au site, rien de visuel, code à part si possible, sans envelopper de fonction). QCM 5 : boss 38 au niveau 3, avec un pion de moins. QCM 6 : la promotion en tour reste aux Finales avancées (leçon 35.4) ; la leçon 37.2 est remplacée par « Le moulin qui mange », placée après le premier moulin. Titre gardé : « Promouvoir et tourner ». Ensuite : relecture du français chapitre par chapitre (36, puis 37, puis 38), sans traduire avant son accord. Chapitres 36 et 37 validés le 05/12, et les coups qui continuent le moulin en 37.4.2 acceptés aussi.
+
+## Codé le 05/12 (rien de publié)
+Chapitre 38 et médailles validés. `fabrique.js` écrit `src/chemin/attirer.json`, `tourner.json`, `bout.json` depuis `textes.js` et `langues/<code>.txt` (10 langues, mêmes cases citées que le français). Section ajoutée à `plan.json`, « À venir : autour de l'échiquier ».
+- Les autres coups relevés (QCM 3) : champ `suiteAussi` dans le fichier du chapitre, recopié dans la page par `chemin_build.js`, lu par `src/chemin_aussi.js`, abonné au nouveau point « lecon:essai » (`debutEssai`, ui3.js ; rang dans `AIG_ORDRE`). Aucune fonction enveloppée. Joué l'un d'eux, l'exercice est réussi tout de suite, avec la phrase de fin.
+- À savoir pour la suite : `suiteMat` n'est pas recopié dans la page (déjà vrai avant moi) : au dernier coup d'une suite, un autre mat serait refusé. Ici, les 4 autres mats du dernier coup (37.5.2, 38.1.2, 38.5.1) sont dans `suiteAussi`, et `check_chemin_combinaisons` vérifie qu'aucun ne manque.
+- Médailles au catalogue (4), symboles dans `symboles.js`, textes en 10 langues, nouveauté du 05/12 en tête de `nouveautes.json`, `CHAPITRES_CONNUS`, test `check_chemin_combinaisons.js`.
+- À la réunion avec les chapitres 25 à 35 : dans `apprendre.js`, `CHEMIN_SECTION_BADGE` donne ici le rang 6 à « Magicien » (rang réel une fois tout réuni : après Penser, Milieu de partie et Finales avancées) ; `check_badges_apprendre.js` (sections et métaux), les totaux de badges (314 ici) et `aVenir` sont à recaler.
 
 ## QCM (conseil en premier)
 

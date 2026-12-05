@@ -371,6 +371,12 @@ const S = {
   ch_sauver: [P("k", G) + A("lifebuoy"), "argent"],
   ch_intermediaire: [P("q", G) + A("pause-circle"), "or"],
   defendre_fini: [F("cooking-pot"), "or"],
+  /* Section Combinaisons (05/12, planche acceptee par Alexandre) : chapitres 36 a 38, et la section
+     (dessins faits par design/badges/apprendre/symboles-combinaisons.js). */
+  ch_attirer: [P("r", G) + A("gift"), "argent"],
+  ch_tourner: [P("r", G) + A("fan"), "or"],
+  ch_bout: [P("b", G) + A("binoculars"), "or"],
+  combinaisons_fini: [P("n", G) + A("magic-wand"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

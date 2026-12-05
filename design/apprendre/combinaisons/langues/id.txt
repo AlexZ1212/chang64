@@ -1,0 +1,118 @@
+Kombinasi
+Mengorbankan bidak untuk memancing atau memotong, memilih promosi yang tepat, dan menghitung sampai skakmat.
+Memancing dan memotong
+Bidak yang dikorbankan memancing raja atau menteri ke petak yang salah, atau memotong jalur yang menjaga sebuah petak.
+Memancing raja
+Kudamu bisa menyerang raja dan menteri sekaligus, tetapi raja tidak berada di petak yang tepat. Korbankan bentengmu dengan skak: raja harus memakannya, dan ia tiba tepat di tempat kudamu menunggu.
+Kudamu bisa ke e6, tetapi raja hitam tidak di f8. Korbankan bentengmu untuk membawanya ke sana.
+Raja terpaksa memakan bentengmu di f8. Kudamu memberi skak dari e6 dan menyerang menteri di d4: kamu memakannya.
+Kudamu menyerang menteri, tetapi tanpa skak: menteri lolos. Bawa dulu raja ke f8.
+Dari c7, kudamu akan menyerang petak e8 dan menteri di a6. Korbankan bentengmu untuk membawa raja ke e8.
+Raja memakan bentengmu di e8. Kudamu memberi skak dari c7 dan menyerang menteri di a6: kamu memakannya.
+Kudamu menyerang menteri, tetapi tanpa skak: menteri lolos. Bawa dulu raja ke e8.
+Kali ini, petak yang tepat untuk raja adalah h8. Korbankan bentengmu: setelah itu, kudamu memakan pion dengan skak.
+Raja memakan bentengmu di h8. Kudamu memakan di f7 dengan skak dan menyerang menteri di d8: kamu memakannya.
+Raja memakan balik kudamu. Bawa dulu raja ke h8.
+Memancing menteri
+Ide yang sama dengan menteri. Bentengmu memberi skak di baris terakhir, hanya menteri hitam yang bisa memakannya, dan kudamu merebutnya dengan garpu.
+Dari f7, kudamu akan menyerang raja di h8 dan petak d8. Korbankan bentengmu di d8: hanya menteri yang bisa memakannya.
+Menteri memakan bentengmu di d8. Kudamu memberi skak dari f7 dan menyerang menteri: kamu memakannya.
+Menteri memakan kudamu. Pancing dulu menteri ke d8.
+Ide yang sama, dengan menteri hitam di c7. Cari petak tempat bentengmu memancingnya.
+Memancing raja ke skakmat
+Bentengmu mengorbankan diri di kolom h. Raja memakannya, dan kini ia terjebak di sudut. Menterimu datang ke kolom h dengan skak, lalu skakmat menyusul di h7.
+Kudamu menjaga h7. Korbankan bentengmu di h8, lalu bawa menterimu ke kolom h.
+Raja memakan bentengmu. Menterimu memberi skak dari h1, raja kembali ke g8, dan menterimu memberi skakmat di h7, dijaga oleh kuda.
+Di sini, gajahmu yang menjaga h7. Korbankan bentengmu di h8, lalu menterimu datang ke kolom h.
+Menteri hitam menghadang di depan menterimu di h5. Kamu memakannya dengan skak, dan menterimu memberi skakmat di h7, dijaga oleh gajah.
+Memotong jalan
+Pionmu hampir promosi, tetapi benteng hitam menjaga petak itu dari jauh, sepanjang baris terakhir. Taruh sebuah bidak di antara keduanya. Jika benteng memakannya, pionmu ganti memakan benteng dan menjadi menteri.
+Benteng a8 menjaga e8. Potong jalannya dengan bentengmu dari d1.
+Bentengmu memotong jalan benteng a8. Jika benteng itu memakan, pion e7 memakannya dan menjadi menteri.
+Benteng a8 memakan menteri barumu. Potong dulu jalannya.
+Benteng h8 menjaga c8. Potong jalannya.
+Bentengmu memotong jalan benteng h8. Jika benteng itu memakan, pion c7 memakannya dan menjadi menteri.
+Benteng h8 memakan menteri barumu. Potong dulu jalannya.
+Gajah yang memotong
+Ide yang sama dengan gajahmu. Ia berdiri di baris terakhir, tepat di samping petak promosi: benteng tak bisa lewat lagi.
+Benteng b8 menjaga f8. Taruh gajahmu di jalannya.
+Gajahmu memotong jalan benteng. Jika benteng memakannya, pion f7 memakan benteng dan menjadi menteri.
+Benteng b8 memakan menteri barumu. Potong dulu jalannya.
+Benteng g8 menjaga c8, dan ia menyerang gajahmu. Taruh gajahmu di jalannya.
+Gajahmu memotong jalan benteng. Jika benteng memakannya, pion c7 memakan benteng dan menjadi menteri.
+Benteng g8 memakan menteri barumu. Potong dulu jalannya.
+Bos: hadiah beracun
+Komputer bermain di tingkat 4, tetapi kurang satu kuda. Cari petak tempat bidak yang dikorbankan memancing raja atau menterinya. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara memancing dan memotong.
+Promosi dan kincir angin
+Membuat kuda alih-alih menteri, memberi skakmat dengan menteri baru, dan kincir angin.
+Kuda alih-alih menteri
+Pionmu sampai di ujung. Menteri tak berguna di sini, sedangkan kuda memberi skak dan menyerang menteri sekaligus.
+Pion e7 bisa maju ke e8. Pilih bidak yang memberi skak dan menyerang menteri.
+Kudamu memberi skak dari e8 dan menyerang menteri di d6: kamu memakannya.
+Menterimu tidak memberi skak, dan menteri hitam mulai memberi skak. Pilih kuda.
+Ide yang sama: menteri hitam di e7 dan raja di b6 berjarak satu lompatan kuda dari c8.
+Kudamu memberi skak dari c8 dan menyerang menteri di e7: kamu memakannya.
+Menteri baru memberi skakmat
+Pionmu menjadi menteri dengan skak. Jangan berhenti di situ: dengan menteri barumu dan bidak lainnya, terus beri skak sampai skakmat.
+Promosi dengan skak, lalu cari skakmat di baris terakhir. Sebuah benteng dikorbankan di tengah jalan.
+Menterimu memakan gajah di d8. Benteng hitam menghadang, bentengmu berkorban di f8, dan saat benteng hitam memakannya, menterimu memberi skakmat di f8.
+Promosi dengan skak, lalu giring raja hitam dengan menterimu. Kudamu memberi pukulan terakhir.
+Menterimu mengejar raja dari h7 ke g5, dan kudamu memberi skakmat di f3.
+Kincir angin
+Bentengmu memberi skak dengan berdiri di depan gajahmu, di diagonal raja. Begitu benteng pergi, gajahmu yang memberi skak: bentengmu bebas ke mana saja. Itulah ide kincir angin.
+Taruh bentengmu di depan gajahmu, dengan skak. Lalu pindahkan benteng itu: gajahmu akan memberi skak.
+Raja ke h8. Bentengmu pergi, gajahmu memberi skak. Menteri hitam menghadang, gajahmu memakannya, lalu benteng hitam menghadang, dan gajahmu memberi skakmat di f6.
+Ide yang sama, dengan gajahmu di d4.
+Raja ke h8. Bentengmu pergi, gajahmu memberi skak, benteng hitam menghadang, dan gajahmu memberi skakmat di f6.
+Kincir angin yang memakan
+Kincir angin yang sama, tetapi kali ini bentengmu memakan bidak setiap kali pergi. Setiap kali, gajahmu memberi skak: Hitam harus mengurus rajanya, dan bentengmu memakan apa saja yang ia mau.
+Taruh bentengmu di g7 dengan skak, lalu makan pion f7: gajahmu akan memberi skak.
+Raja ke h8. Bentengmu memakan di f7, dan gajahmu memberi skak. Bentengmu juga menyerang benteng f8, dan Hitam harus lebih dulu menangkis skak.
+Kincir angin berputar dua kali: bentengmu memakan di f7, kembali ke g7, lalu memburu gajah.
+Bentengmu memakan di f7, kembali ke g7 dengan skak, lalu memakan gajah d7, selalu dengan skak dari gajahmu di b2.
+Skak dulu, lalu menteri
+Pionmu hampir sampai di ujung, tetapi sebuah bidak hitam mengawasinya. Skak dulu: skak itu memberi waktu yang dibutuhkan, atau mengusir bidak yang menghalangi.
+Benteng d8 bisa kembali untuk menghentikan pion a6. Beri skak dengan bentengmu untuk menukarnya.
+Raja menyingkir, dan kamu memakan benteng d8. Jika raja memakan balik di d8, ia terlalu jauh untuk menghentikan pion a6.
+Benteng d8 kembali ke a8, dan pionmu terhenti. Tukar dulu bentengnya.
+Skak dulu dengan pion e6. Setelah itu, kedua pionmu menjadi menteri.
+Pionmu memberi skak di e7, pion lainnya maju ke g7. Menteri baru dikorbankan di e8, raja memakannya, dan pion lainnya memberi skakmat di g8.
+Bos: kincir angin
+Komputer bermain di tingkat 4, tetapi kurang satu gajah. Saat pion sampai di ujung, pilih bidak barumu dengan baik. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu tahu cara promosi dan memutar bidakmu.
+Menghitung sampai tuntas
+Tiga, empat, lima langkah berturut-turut, semuanya terpaksa, sampai skakmat: kamu melihatnya sebelum memainkan yang pertama.
+Tiga skak, satu skakmat
+Setiap langkah adalah skak, dan raja hitam hanya punya satu atau dua jawaban. Sebelum melangkah, ikuti variasinya di kepalamu sampai skakmat.
+Skakmat dalam tiga langkah, semuanya dengan skak. Menterimu mulai.
+Menterimu mengejar raja ke h6, kudamu mendorongnya ke h5, dan menterimu memberi skakmat di g5.
+Skakmat dalam tiga langkah. Menteri dan bentengmu bekerja sama.
+Menterimu mendorong raja ke h8, bentengmu memberi skak di e8, gajah menghadang, dan kamu memberi skakmat di g8.
+Menteri dan gajah
+Menteri dan gajahmu mengejar raja bersama. Empat langkah, semuanya dengan skak.
+Skakmat dalam empat langkah. Menterimu mulai, gajahmu menyusul.
+Menteri ke h6, gajah ke c4, menteri ke e6, dan menterimu memberi skakmat di f7.
+Skakmat dalam empat langkah. Menterimu memberi dua skak, lalu gajahmu. Bentengmu menutup.
+Menteri ke g5 lalu ke g6, gajahmu memberi skak di f6, dan bentengmu memakan benteng di d8: skakmat.
+Raja yang diburu
+Raja hitam mengira bisa kabur ke tepi. Setiap skak merebut satu petak darinya, sampai tak tersisa satu pun.
+Skakmat dalam empat langkah dengan menterimu. Benteng h7 menguasai baris ketujuh.
+Menterimu memberi skak di e5 lalu di b8, memakan kuda di c8, lalu menteri di d8: skakmat.
+Skakmat dalam empat langkah. Kedua bentengmu dan kudamu masing-masing memberi satu skak.
+Benteng ke g7, kuda ke c6, benteng lainnya ke e1, dan benteng g7 memberi skakmat di g8.
+Memakan di tengah jalan
+Di tengah variasi, satu langkah memakan bidak, dengan skak. Memakan bukan berarti sudah selesai: hitung dengan cermat sampai skakmat.
+Skakmat dalam empat langkah. Menterimu mulai dengan skak di h6.
+Benteng hitam menghadang di g7, menterimu memakannya dengan skak. Bentengmu memberi skak di e5, kuda menghadang, dan bentengmu memakannya: skakmat.
+Skakmat dalam empat langkah. Menterimu memberi dua skak, lalu bentengmu berkorban di e6.
+Benteng hitam dua kali menghadang menterimu. Bentengmu memakan di e6, kuda memakan balik, dan menterimu memberi skakmat di e6.
+Sampai skakmat
+Yang paling panjang: empat dan lima langkah. Jika sebuah langkah bukan skak, lawan punya waktu untuk bertahan. Selalu cari skak lebih dulu.
+Skakmat dalam empat langkah dengan kedua bentengmu. Kuda e6 menjaga petak di sekitar raja.
+Bentengmu memberi skak bergantian, di f6, f7, dan h6, lalu benteng f7 memberi skakmat di f8.
+Skakmat dalam lima langkah. Menterimu mulai, dan bentengmu bergabung di baris ketujuh.
+Menteri ke d8, benteng ke g7, lalu bentengmu memakan semua yang menghadang, dan menterimu memberi skakmat di a8.
+Bos: sampai tuntas
+Komputer bermain di tingkat 3, kurang satu pion. Sebelum setiap skak, lihat ke mana raja bisa pergi. Tanpa jam, dan kamu boleh membatalkan langkah.
+Bos dikalahkan. Kamu menghitung sampai tuntas.

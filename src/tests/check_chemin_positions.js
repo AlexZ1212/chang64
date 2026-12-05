@@ -70,8 +70,12 @@ async function controlerExo(sf, ex, nom, noir) {
   if (ex.suite) {
     const h = partie(ex); h.makeMove(coup(h, ex.sol[0]));
     let jouable = true;
-    for (const u of ex.suite) { const m = coup(h, u); if (!m) { jouable = false; break; } h.makeMove(m); }
+    /* suiteAussi (Combinaisons, 05/12) : les autres coups acceptes sont des coups du joueur, legaux a leur place. */
+    const aussiKo = [];
+    for (const k in ex.suiteAussi || {}) if (!(k % 2) || k >= ex.suite.length) aussiKo.push("indice " + k);
+    ex.suite.forEach((u, k) => { if (!jouable) return; for (const v of (ex.suiteAussi || {})[k] || []) if (v === u || !coup(h, v)) aussiKo.push(k + ":" + v); const m = coup(h, u); if (!m) { jouable = false; return; } h.makeMove(m); });
     T(nom + " : la suite est jouable", jouable, ex.suite.join(" "));
+    if (ex.suiteAussi) T(nom + " : les autres coups acceptes de la suite sont des coups du joueur, legaux", !aussiKo.length, aussiKo.join(" "));
     if (jouable && ex.suiteMat) T(nom + " : la suite finit par un mat", h.isCheckmate());
     if (jouable && ex.suitePat) T(nom + " : la suite finit par un pat", h.isStalemate());
     if (jouable && ex.suiteCalme) T(nom + " : la suite finit par un coup calme (suiteCalme)", !h.history[h.history.length - 1].m.captured);
@@ -186,7 +190,9 @@ const BOSS_TACTIQUE = { decouverte: { manque: "b", niveau: 2 }, detourner: { man
   /* Section Ouvertures (QCM du 03/12) : a egalite, depuis l'italienne puis depuis le depart, avec les Noirs. */
   blancs: { manque: "", niveau: 3, coups: 33 }, noirs: { manque: "", niveau: 3 },
   /* Section Defendre et sauver (QCM du 03/12). */
-  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 } };
+  parer: { manque: "n", niveau: 3 }, intermediaire: { manque: "pp", niveau: 4 },
+  /* Section Combinaisons (QCM du 05/12). */
+  attirer: { manque: "n", niveau: 4 }, tourner: { manque: "b", niveau: 4 }, bout: { manque: "p", niveau: 3 } };
 /* Chapitre 23 (QCM du 03/12) : c'est au joueur qu'il manque deux pions, et une nulle bat ce boss. */
 const BOSS_SAUVER = { sauver: { manque: "PP", niveau: 2 } };
 /* Les boss qui sont des finales (QCM du 02/12 pour 17 a 19) : pieces et niveau. */

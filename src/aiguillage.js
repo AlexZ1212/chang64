@@ -197,7 +197,11 @@ const AIG_ORDRE = {
   /* L'onglet Apprendre dessine (apRendre, apprendre.js, 2026-12-02). Apres le
      coeur : chemin_sections pose les titres des sections et replie celles
      qui sont finies. */
-  "apprendre:rendu": ["chemin_sections"]
+  "apprendre:rendu": ["chemin_sections"],
+  /* Un coup joue dans une lecon du chemin (debutEssai, ui3.js, 2026-12-05).
+     Avant le coeur : chemin_aussi accepte, au milieu d'une suite, un autre
+     coup releve par Stockfish (ex.suiteAussi), et remplace le coeur. */
+  "lecon:essai": ["chemin_aussi"]
 };
 const AIG_COUCHES = {};
 const AIG_ECRANS = {};

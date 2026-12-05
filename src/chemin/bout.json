@@ -1,0 +1,637 @@
+{
+  "id": "bout",
+  "titre": {
+    "en": "Calculate to the end",
+    "fr": "Calculer jusqu'au bout",
+    "es": "Calcular hasta el final",
+    "pt": "Calcular até o fim",
+    "de": "Bis zum Ende rechnen",
+    "ru": "Считать до конца",
+    "it": "Calcolare fino in fondo",
+    "tr": "Sonuna kadar hesaplamak",
+    "pl": "Liczyć do końca",
+    "id": "Menghitung sampai tuntas"
+  },
+  "desc": {
+    "en": "Three, four, five moves in a row, all forced, all the way to mate: you see them before you play the first one.",
+    "fr": "Trois, quatre, cinq coups de suite, tous forcés, jusqu'au mat : tu les vois avant de jouer le premier.",
+    "es": "Tres, cuatro, cinco jugadas seguidas, todas forzadas, hasta el mate: las ves antes de jugar la primera.",
+    "pt": "Três, quatro, cinco lances seguidos, todos forçados, até o mate: você os vê antes de jogar o primeiro.",
+    "de": "Drei, vier, fünf Züge hintereinander, alle erzwungen, bis zum Matt: Du siehst sie, bevor du den ersten spielst.",
+    "ru": "Три, четыре, пять ходов подряд, все вынужденные, до самого мата: ты видишь их раньше, чем сделаешь первый.",
+    "it": "Tre, quattro, cinque mosse di fila, tutte forzate, fino al matto: le vedi prima di giocare la prima.",
+    "tr": "Üst üste üç, dört, beş hamle, hepsi zorunlu, mata kadar: ilkini oynamadan önce hepsini görürsün.",
+    "pl": "Trzy, cztery, pięć ruchów z rzędu, wszystkie wymuszone, aż do mata: widzisz je, zanim zagrasz pierwszy.",
+    "id": "Tiga, empat, lima langkah berturut-turut, semuanya terpaksa, sampai skakmat: kamu melihatnya sebelum memainkan yang pertama."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Three checks, one mate",
+        "fr": "Trois échecs, un mat",
+        "es": "Tres jaques, un mate",
+        "pt": "Três xeques, um mate",
+        "de": "Drei Schachs, ein Matt",
+        "ru": "Три шаха, один мат",
+        "it": "Tre scacchi, un matto",
+        "tr": "Üç şah, bir mat",
+        "pl": "Trzy szachy, jeden mat",
+        "id": "Tiga skak, satu skakmat"
+      },
+      "intro": {
+        "en": "Every move is a check, and the black king has only one or two answers. Before you play, follow the line in your head all the way to mate.",
+        "fr": "Chaque coup est un échec, et le roi noir n'a qu'une ou deux réponses. Avant de jouer, suis la ligne dans ta tête jusqu'au mat.",
+        "es": "Cada jugada es un jaque, y el rey negro solo tiene una o dos respuestas. Antes de jugar, sigue la línea en tu cabeza hasta el mate.",
+        "pt": "Cada lance é um xeque, e o rei preto só tem uma ou duas respostas. Antes de jogar, siga a linha na cabeça até o mate.",
+        "de": "Jeder Zug ist ein Schach, und der schwarze König hat nur ein oder zwei Antworten. Bevor du ziehst, folge der Variante im Kopf bis zum Matt.",
+        "ru": "Каждый ход шах, и у чёрного короля всего один или два ответа. Прежде чем ходить, проследи вариант в голове до мата.",
+        "it": "Ogni mossa è uno scacco, e il re nero ha solo una o due risposte. Prima di giocare, segui la linea nella tua testa fino al matto.",
+        "tr": "Her hamle bir şah ve siyah şahın yalnızca bir ya da iki cevabı var. Oynamadan önce varyantı kafanda mata kadar izle.",
+        "pl": "Każdy ruch to szach, a czarny król ma tylko jedną albo dwie odpowiedzi. Zanim zagrasz, prześledź wariant w głowie aż do mata.",
+        "id": "Setiap langkah adalah skak, dan raja hitam hanya punya satu atau dua jawaban. Sebelum melangkah, ikuti variasinya di kepalamu sampai skakmat."
+      },
+      "exos": [
+        {
+          "fen": "5Q2/8/np1p2k1/p1p1P3/2P2P2/PK2N3/1P6/8 w - - 0 1",
+          "sol": [
+            "f8g8"
+          ],
+          "consigne": {
+            "en": "Mate in three moves, all with check. Your queen starts.",
+            "fr": "Mat en trois coups, tous avec échec. Ta dame commence.",
+            "es": "Mate en tres jugadas, todas con jaque. Empieza tu dama.",
+            "pt": "Mate em três lances, todos com xeque. Sua dama começa.",
+            "de": "Matt in drei Zügen, alle mit Schach. Deine Dame fängt an.",
+            "ru": "Мат в три хода, все с шахом. Начинает ферзь.",
+            "it": "Matto in tre mosse, tutte con scacco. Comincia la tua donna.",
+            "tr": "Üç hamlede mat, hepsi şah çekerek. Vezirin başlıyor.",
+            "pl": "Mat w trzech ruchach, wszystkie z szachem. Zaczyna hetman.",
+            "id": "Skakmat dalam tiga langkah, semuanya dengan skak. Menterimu mulai."
+          },
+          "apres": {
+            "en": "Your queen chases the king to h6, your knight pushes it to h5, and your queen mates on g5.",
+            "fr": "Ta dame chasse le roi en h6, ton cavalier le pousse en h5, et ta dame fait mat en g5.",
+            "es": "Tu dama persigue al rey hasta h6, tu caballo lo empuja a h5, y tu dama da mate en g5.",
+            "pt": "Sua dama persegue o rei até h6, seu cavalo o empurra para h5, e sua dama dá mate em g5.",
+            "de": "Deine Dame jagt den König nach h6, dein Springer treibt ihn nach h5, und deine Dame setzt auf g5 matt.",
+            "ru": "Ферзь гонит короля на h6, конь оттесняет его на h5, и ферзь ставит мат на g5.",
+            "it": "La tua donna caccia il re in h6, il tuo cavallo lo spinge in h5, e la tua donna dà matto in g5.",
+            "tr": "Vezirin şahı h6'ya kovalıyor, atın onu h5'e itiyor ve vezirin g5'te mat ediyor.",
+            "pl": "Hetman goni króla na h6, skoczek spycha go na h5, a hetman matuje na g5.",
+            "id": "Menterimu mengejar raja ke h6, kudamu mendorongnya ke h5, dan menterimu memberi skakmat di g5."
+          },
+          "suite": [
+            "g6h6",
+            "e3f5",
+            "h6h5",
+            "g8g5"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "1": [
+              "e3g4"
+            ]
+          }
+        },
+        {
+          "fen": "6k1/pp6/2p2p2/3b1Q2/P6p/1P6/6PP/4R2K w - - 0 1",
+          "sol": [
+            "f5g6"
+          ],
+          "consigne": {
+            "en": "Mate in three moves. Your queen and your rook work together.",
+            "fr": "Mat en trois coups. Ta dame et ta tour travaillent ensemble.",
+            "es": "Mate en tres jugadas. Tu dama y tu torre trabajan juntas.",
+            "pt": "Mate em três lances. Sua dama e sua torre trabalham juntas.",
+            "de": "Matt in drei Zügen. Deine Dame und dein Turm arbeiten zusammen.",
+            "ru": "Мат в три хода. Ферзь и ладья работают вместе.",
+            "it": "Matto in tre mosse. La tua donna e la tua torre lavorano insieme.",
+            "tr": "Üç hamlede mat. Vezirin ve kalen birlikte çalışıyor.",
+            "pl": "Mat w trzech ruchach. Hetman i wieża pracują razem.",
+            "id": "Skakmat dalam tiga langkah. Menteri dan bentengmu bekerja sama."
+          },
+          "apres": {
+            "en": "Your queen pushes the king to h8, your rook checks on e8, the bishop steps in, and you mate on g8.",
+            "fr": "Ta dame pousse le roi en h8, ta tour donne échec en e8, le fou se met devant, et tu fais mat en g8.",
+            "es": "Tu dama empuja al rey a h8, tu torre da jaque en e8, el alfil se interpone, y das mate en g8.",
+            "pt": "Sua dama empurra o rei para h8, sua torre dá xeque em e8, o bispo se coloca na frente, e você dá mate em g8.",
+            "de": "Deine Dame treibt den König nach h8, dein Turm gibt auf e8 Schach, der Läufer stellt sich dazwischen, und du setzt auf g8 matt.",
+            "ru": "Ферзь загоняет короля на h8, ладья даёт шах на e8, слон закрывается, и ты ставишь мат на g8.",
+            "it": "La tua donna spinge il re in h8, la tua torre dà scacco in e8, l'alfiere si mette davanti, e dai matto in g8.",
+            "tr": "Vezirin şahı h8'e itiyor, kalen e8'de şah çekiyor, fil araya giriyor ve sen g8'de mat ediyorsun.",
+            "pl": "Hetman spycha króla na h8, wieża daje szacha na e8, goniec się zasłania, a ty matujesz na g8.",
+            "id": "Menterimu mendorong raja ke h8, bentengmu memberi skak di e8, gajah menghadang, dan kamu memberi skakmat di g8."
+          },
+          "suite": [
+            "g8h8",
+            "e1e8",
+            "d5g8",
+            "g6g8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "3": [
+              "e8g8",
+              "g6h6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The queen and the bishop",
+        "fr": "La dame et le fou",
+        "es": "La dama y el alfil",
+        "pt": "A dama e o bispo",
+        "de": "Die Dame und der Läufer",
+        "ru": "Ферзь и слон",
+        "it": "La donna e l'alfiere",
+        "tr": "Vezir ve fil",
+        "pl": "Hetman i goniec",
+        "id": "Menteri dan gajah"
+      },
+      "intro": {
+        "en": "Your queen and your bishop chase the king together. Four moves, all with check.",
+        "fr": "Ta dame et ton fou chassent le roi ensemble. Quatre coups, tous avec échec.",
+        "es": "Tu dama y tu alfil persiguen juntos al rey. Cuatro jugadas, todas con jaque.",
+        "pt": "Sua dama e seu bispo perseguem o rei juntos. Quatro lances, todos com xeque.",
+        "de": "Deine Dame und dein Läufer jagen den König gemeinsam. Vier Züge, alle mit Schach.",
+        "ru": "Ферзь и слон вместе гонят короля. Четыре хода, все с шахом.",
+        "it": "La tua donna e il tuo alfiere cacciano il re insieme. Quattro mosse, tutte con scacco.",
+        "tr": "Vezirin ve filin şahı birlikte kovalıyor. Dört hamle, hepsi şah çekerek.",
+        "pl": "Hetman i goniec razem gonią króla. Cztery ruchy, wszystkie z szachem.",
+        "id": "Menteri dan gajahmu mengejar raja bersama. Empat langkah, semuanya dengan skak."
+      },
+      "exos": [
+        {
+          "fen": "8/p5kp/2P5/5pPQ/3P3P/2N5/PP5q/R3KBN1 w - - 0 1",
+          "sol": [
+            "h5h6"
+          ],
+          "consigne": {
+            "en": "Mate in four moves. Your queen starts, your bishop follows.",
+            "fr": "Mat en quatre coups. Ta dame commence, ton fou suit.",
+            "es": "Mate en cuatro jugadas. Empieza tu dama, sigue tu alfil.",
+            "pt": "Mate em quatro lances. Sua dama começa, seu bispo vem em seguida.",
+            "de": "Matt in vier Zügen. Deine Dame fängt an, dein Läufer folgt.",
+            "ru": "Мат в четыре хода. Начинает ферзь, за ним слон.",
+            "it": "Matto in quattro mosse. Comincia la tua donna, segue il tuo alfiere.",
+            "tr": "Dört hamlede mat. Vezirin başlıyor, filin takip ediyor.",
+            "pl": "Mat w czterech ruchach. Zaczyna hetman, za nim goniec.",
+            "id": "Skakmat dalam empat langkah. Menterimu mulai, gajahmu menyusul."
+          },
+          "apres": {
+            "en": "Queen to h6, bishop to c4, queen to e6, and your queen mates on f7.",
+            "fr": "Dame en h6, fou en c4, dame en e6, et ta dame fait mat en f7.",
+            "es": "Dama a h6, alfil a c4, dama a e6, y tu dama da mate en f7.",
+            "pt": "Dama em h6, bispo em c4, dama em e6, e sua dama dá mate em f7.",
+            "de": "Dame nach h6, Läufer nach c4, Dame nach e6, und deine Dame setzt auf f7 matt.",
+            "ru": "Ферзь на h6, слон на c4, ферзь на e6, и ферзь ставит мат на f7.",
+            "it": "Donna in h6, alfiere in c4, donna in e6, e la tua donna dà matto in f7.",
+            "tr": "Vezir h6'ya, fil c4'e, vezir e6'ya ve vezirin f7'de mat ediyor.",
+            "pl": "Hetman na h6, goniec na c4, hetman na e6, a hetman matuje na f7.",
+            "id": "Menteri ke h6, gajah ke c4, menteri ke e6, dan menterimu memberi skakmat di f7."
+          },
+          "suite": [
+            "g7f7",
+            "f1c4",
+            "f7e8",
+            "h6e6",
+            "e8f8",
+            "e6f7"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        },
+        {
+          "fen": "3r2kr/pp6/8/2p5/3B4/P1N3Pp/1P1Qb2P/1B1R2K1 w - - 0 1",
+          "sol": [
+            "d2g5"
+          ],
+          "consigne": {
+            "en": "Mate in four moves. Your queen gives two checks, then your bishop. Your rook finishes.",
+            "fr": "Mat en quatre coups. Ta dame donne deux échecs, puis ton fou. Ta tour finit.",
+            "es": "Mate en cuatro jugadas. Tu dama da dos jaques, luego tu alfil. Tu torre termina.",
+            "pt": "Mate em quatro lances. Sua dama dá dois xeques, depois seu bispo. Sua torre termina.",
+            "de": "Matt in vier Zügen. Deine Dame gibt zwei Schachs, dann dein Läufer. Dein Turm macht den Schluss.",
+            "ru": "Мат в четыре хода. Ферзь даёт два шаха, потом слон. Заканчивает ладья.",
+            "it": "Matto in quattro mosse. La tua donna dà due scacchi, poi il tuo alfiere. La tua torre chiude.",
+            "tr": "Dört hamlede mat. Vezirin iki şah çekiyor, sonra filin. Kalen bitiriyor.",
+            "pl": "Mat w czterech ruchach. Hetman daje dwa szachy, potem goniec. Kończy wieża.",
+            "id": "Skakmat dalam empat langkah. Menterimu memberi dua skak, lalu gajahmu. Bentengmu menutup."
+          },
+          "apres": {
+            "en": "Queen to g5, then to g6, your bishop checks on f6, and your rook takes the rook on d8: mate.",
+            "fr": "Dame en g5 puis en g6, ton fou donne échec en f6, et ta tour prend la tour d8 : mat.",
+            "es": "Dama a g5 y luego a g6, tu alfil da jaque en f6, y tu torre toma la torre de d8: mate.",
+            "pt": "Dama em g5 e depois em g6, seu bispo dá xeque em f6, e sua torre captura a torre de d8: mate.",
+            "de": "Dame nach g5, dann nach g6, dein Läufer gibt auf f6 Schach, und dein Turm schlägt den Turm auf d8: Matt.",
+            "ru": "Ферзь на g5, потом на g6, слон даёт шах на f6, и ладья берёт ладью d8: мат.",
+            "it": "Donna in g5, poi in g6, il tuo alfiere dà scacco in f6, e la tua torre prende la torre in d8: matto.",
+            "tr": "Vezir önce g5'e, sonra g6'ya, filin f6'da şah çekiyor ve kalen d8'deki kaleyi alıyor: mat.",
+            "pl": "Hetman na g5, potem na g6, goniec daje szacha na f6, a wieża bije wieżę na d8: mat.",
+            "id": "Menteri ke g5 lalu ke g6, gajahmu memberi skak di f6, dan bentengmu memakan benteng di d8: skakmat."
+          },
+          "suite": [
+            "g8f7",
+            "g5g6",
+            "f7e7",
+            "d4f6",
+            "e7f8",
+            "d1d8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The hunted king",
+        "fr": "Le roi chassé",
+        "es": "El rey perseguido",
+        "pt": "O rei caçado",
+        "de": "Der gejagte König",
+        "ru": "Загнанный король",
+        "it": "Il re braccato",
+        "tr": "Kovalanan şah",
+        "pl": "Osaczony król",
+        "id": "Raja yang diburu"
+      },
+      "intro": {
+        "en": "The black king thinks it can escape toward the edge. Each check takes a square away from it, until none are left.",
+        "fr": "Le roi noir croit s'échapper vers le bord. Chaque échec lui prend une case, jusqu'à ce qu'il n'en reste plus.",
+        "es": "El rey negro cree que escapa hacia el borde. Cada jaque le quita una casilla, hasta que no le queda ninguna.",
+        "pt": "O rei preto acha que vai escapar para a borda. Cada xeque tira uma casa dele, até não sobrar nenhuma.",
+        "de": "Der schwarze König glaubt, zum Rand entkommen zu können. Jedes Schach nimmt ihm ein Feld, bis keines mehr bleibt.",
+        "ru": "Чёрный король думает, что убежит к краю. Каждый шах отнимает у него поле, пока не останется ни одного.",
+        "it": "Il re nero crede di scappare verso il bordo. Ogni scacco gli toglie una casa, finché non ne resta nessuna.",
+        "tr": "Siyah şah kenara kaçabileceğini sanıyor. Her şah ondan bir kare alır, hiç kare kalmayana kadar.",
+        "pl": "Czarny król myśli, że ucieknie do krawędzi. Każdy szach zabiera mu pole, aż nie zostanie żadne.",
+        "id": "Raja hitam mengira bisa kabur ke tepi. Setiap skak merebut satu petak darinya, sampai tak tersisa satu pun."
+      },
+      "exos": [
+        {
+          "fen": "4k1r1/1p5R/pn4p1/8/2b1PQBq/1P6/P4P1P/6K1 w - - 0 1",
+          "sol": [
+            "f4e5"
+          ],
+          "consigne": {
+            "en": "Mate in four moves with your queen. Your rook on h7 guards the seventh rank.",
+            "fr": "Mat en quatre coups avec ta dame. Ta tour h7 garde la septième rangée.",
+            "es": "Mate en cuatro jugadas con tu dama. Tu torre de h7 controla la séptima fila.",
+            "pt": "Mate em quatro lances com sua dama. Sua torre de h7 controla a sétima fileira.",
+            "de": "Matt in vier Zügen mit deiner Dame. Dein Turm auf h7 beherrscht die siebte Reihe.",
+            "ru": "Мат в четыре хода ферзём. Твоя ладья h7 держит седьмую горизонталь.",
+            "it": "Matto in quattro mosse con la tua donna. La tua torre in h7 controlla la settima traversa.",
+            "tr": "Vezirinle dört hamlede mat. Kalen h7'den yedinci sırayı tutuyor.",
+            "pl": "Mat w czterech ruchach hetmanem. Twoja wieża h7 trzyma siódmą linię.",
+            "id": "Skakmat dalam empat langkah dengan menterimu. Benteng h7 menguasai baris ketujuh."
+          },
+          "apres": {
+            "en": "Your queen checks on e5, then on b8, takes the knight on c8, then the queen on d8: mate.",
+            "fr": "Ta dame donne échec en e5 puis en b8, prend le cavalier c8, puis la dame d8 : mat.",
+            "es": "Tu dama da jaque en e5 y luego en b8, toma el caballo de c8 y después la dama de d8: mate.",
+            "pt": "Sua dama dá xeque em e5 e depois em b8, captura o cavalo de c8 e depois a dama de d8: mate.",
+            "de": "Deine Dame gibt auf e5 Schach, dann auf b8, schlägt den Springer auf c8, dann die Dame auf d8: Matt.",
+            "ru": "Ферзь даёт шах на e5, потом на b8, берёт коня c8, потом ферзя d8: мат.",
+            "it": "La tua donna dà scacco in e5, poi in b8, prende il cavallo in c8, poi la donna in d8: matto.",
+            "tr": "Vezirin e5'te, sonra b8'de şah çekiyor, c8'deki atı, sonra d8'deki veziri alıyor: mat.",
+            "pl": "Hetman daje szacha na e5, potem na b8, bije skoczka na c8, potem hetmana na d8: mat.",
+            "id": "Menterimu memberi skak di e5 lalu di b8, memakan kuda di c8, lalu menteri di d8: skakmat."
+          },
+          "suite": [
+            "e8f8",
+            "e5b8",
+            "b6c8",
+            "b8c8",
+            "h4d8",
+            "c8d8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        },
+        {
+          "fen": "6R1/p2k4/8/1p3p1p/1N1P4/rB6/P4P1P/2R2K2 w - - 0 1",
+          "sol": [
+            "g8g7"
+          ],
+          "consigne": {
+            "en": "Mate in four moves. Your two rooks and your knight each give a check.",
+            "fr": "Mat en quatre coups. Tes deux tours et ton cavalier donnent chacun un échec.",
+            "es": "Mate en cuatro jugadas. Tus dos torres y tu caballo dan un jaque cada uno.",
+            "pt": "Mate em quatro lances. Suas duas torres e seu cavalo dão um xeque cada um.",
+            "de": "Matt in vier Zügen. Deine beiden Türme und dein Springer geben je ein Schach.",
+            "ru": "Мат в четыре хода. Обе ладьи и конь дают по одному шаху.",
+            "it": "Matto in quattro mosse. Le tue due torri e il tuo cavallo danno uno scacco ciascuno.",
+            "tr": "Dört hamlede mat. İki kalen ve atın birer şah çekiyor.",
+            "pl": "Mat w czterech ruchach. Obie wieże i skoczek dają po jednym szachu.",
+            "id": "Skakmat dalam empat langkah. Kedua bentengmu dan kudamu masing-masing memberi satu skak."
+          },
+          "apres": {
+            "en": "Rook to g7, knight to c6, the other rook to e1, and the rook on g7 mates on g8.",
+            "fr": "Tour en g7, cavalier en c6, l'autre tour en e1, et la tour g7 fait mat en g8.",
+            "es": "Torre a g7, caballo a c6, la otra torre a e1, y la torre de g7 da mate en g8.",
+            "pt": "Torre em g7, cavalo em c6, a outra torre em e1, e a torre de g7 dá mate em g8.",
+            "de": "Turm nach g7, Springer nach c6, der andere Turm nach e1, und der Turm auf g7 setzt auf g8 matt.",
+            "ru": "Ладья на g7, конь на c6, другая ладья на e1, и ладья g7 ставит мат на g8.",
+            "it": "Torre in g7, cavallo in c6, l'altra torre in e1, e la torre in g7 dà matto in g8.",
+            "tr": "Kale g7'ye, at c6'ya, öteki kale e1'e ve g7'deki kale g8'de mat ediyor.",
+            "pl": "Wieża na g7, skoczek na c6, druga wieża na e1, a wieża g7 matuje na g8.",
+            "id": "Benteng ke g7, kuda ke c6, benteng lainnya ke e1, dan benteng g7 memberi skakmat di g8."
+          },
+          "suite": [
+            "d7d8",
+            "b4c6",
+            "d8e8",
+            "c1e1",
+            "e8f8",
+            "g7g8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "1": [
+              "b3e6",
+              "c1c7"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Capture on the way",
+        "fr": "Prendre en chemin",
+        "es": "Tomar por el camino",
+        "pt": "Capturar no caminho",
+        "de": "Unterwegs schlagen",
+        "ru": "Взять по пути",
+        "it": "Prendere lungo la strada",
+        "tr": "Yolda almak",
+        "pl": "Bić po drodze",
+        "id": "Memakan di tengah jalan"
+      },
+      "intro": {
+        "en": "In the middle of the line, one move takes a piece, with check. A capture does not mean it is over: count carefully all the way to mate.",
+        "fr": "Au milieu de la ligne, un coup prend une pièce, avec échec. Une prise ne veut pas dire que c'est fini : compte bien jusqu'au mat.",
+        "es": "En medio de la línea, una jugada toma una pieza, con jaque. Una captura no quiere decir que se acabó: cuenta bien hasta el mate.",
+        "pt": "No meio da linha, um lance captura uma peça, com xeque. Uma captura não quer dizer que acabou: conte bem até o mate.",
+        "de": "Mitten in der Variante schlägt ein Zug eine Figur, mit Schach. Ein Schlagzug heißt nicht, dass es vorbei ist: Zähl genau bis zum Matt.",
+        "ru": "В середине варианта один ход берёт фигуру, с шахом. Взятие не значит, что всё кончено: считай внимательно до мата.",
+        "it": "A metà della linea, una mossa prende un pezzo, con scacco. Una presa non vuol dire che è finita: conta bene fino al matto.",
+        "tr": "Varyantın ortasında bir hamle şah çekerek bir taş alır. Bir taş almak işin bittiği anlamına gelmez: mata kadar dikkatle say.",
+        "pl": "W środku wariantu jeden ruch bije bierkę, z szachem. Bicie nie znaczy, że to koniec: licz uważnie aż do mata.",
+        "id": "Di tengah variasi, satu langkah memakan bidak, dengan skak. Memakan bukan berarti sudah selesai: hitung dengan cermat sampai skakmat."
+      },
+      "exos": [
+        {
+          "fen": "3r1k2/qpnr4/8/3p2R1/Pp3p2/1P3P2/2P5/1K5Q w - - 0 1",
+          "sol": [
+            "h1h6"
+          ],
+          "consigne": {
+            "en": "Mate in four moves. Your queen starts with a check on h6.",
+            "fr": "Mat en quatre coups. Ta dame commence par un échec en h6.",
+            "es": "Mate en cuatro jugadas. Tu dama empieza con un jaque en h6.",
+            "pt": "Mate em quatro lances. Sua dama começa com um xeque em h6.",
+            "de": "Matt in vier Zügen. Deine Dame beginnt mit einem Schach auf h6.",
+            "ru": "Мат в четыре хода. Ферзь начинает с шаха на h6.",
+            "it": "Matto in quattro mosse. La tua donna comincia con uno scacco in h6.",
+            "tr": "Dört hamlede mat. Vezirin h6'da bir şahla başlıyor.",
+            "pl": "Mat w czterech ruchach. Hetman zaczyna od szacha na h6.",
+            "id": "Skakmat dalam empat langkah. Menterimu mulai dengan skak di h6."
+          },
+          "apres": {
+            "en": "The black rook steps in on g7, your queen takes it with check. Your rook checks on e5, the knight steps in, and your rook takes it: mate.",
+            "fr": "La tour noire se met devant en g7, ta dame la prend avec échec. Ta tour donne échec en e5, le cavalier se met devant, et ta tour le prend : mat.",
+            "es": "La torre negra se interpone en g7, tu dama la toma con jaque. Tu torre da jaque en e5, el caballo se interpone, y tu torre lo toma: mate.",
+            "pt": "A torre preta se coloca na frente em g7, sua dama a captura com xeque. Sua torre dá xeque em e5, o cavalo se coloca na frente, e sua torre o captura: mate.",
+            "de": "Der schwarze Turm stellt sich auf g7 dazwischen, deine Dame schlägt ihn mit Schach. Dein Turm gibt auf e5 Schach, der Springer stellt sich dazwischen, und dein Turm schlägt ihn: Matt.",
+            "ru": "Чёрная ладья закрывается на g7, ферзь берёт её с шахом. Ладья даёт шах на e5, конь закрывается, и ладья его берёт: мат.",
+            "it": "La torre nera si mette davanti in g7, la tua donna la prende con scacco. La tua torre dà scacco in e5, il cavallo si mette davanti, e la tua torre lo prende: matto.",
+            "tr": "Siyah kale g7'de araya giriyor, vezirin onu şah çekerek alıyor. Kalen e5'te şah çekiyor, at araya giriyor ve kalen onu alıyor: mat.",
+            "pl": "Czarna wieża zasłania się na g7, hetman bije ją z szachem. Wieża daje szacha na e5, skoczek się zasłania, a wieża go bije: mat.",
+            "id": "Benteng hitam menghadang di g7, menterimu memakannya dengan skak. Bentengmu memberi skak di e5, kuda menghadang, dan bentengmu memakannya: skakmat."
+          },
+          "suite": [
+            "d7g7",
+            "h6g7",
+            "f8e8",
+            "g5e5",
+            "c7e6",
+            "e5e6"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        },
+        {
+          "fen": "r3kr2/p1n5/1p2p3/6B1/q6P/P2Q3N/1PP2P2/2KRR3 w - - 0 1",
+          "sol": [
+            "d3g6"
+          ],
+          "consigne": {
+            "en": "Mate in four moves. Your queen gives two checks, then your rook gives itself up on e6.",
+            "fr": "Mat en quatre coups. Ta dame donne deux échecs, puis ta tour se donne en e6.",
+            "es": "Mate en cuatro jugadas. Tu dama da dos jaques, luego tu torre se entrega en e6.",
+            "pt": "Mate em quatro lances. Sua dama dá dois xeques, depois sua torre se entrega em e6.",
+            "de": "Matt in vier Zügen. Deine Dame gibt zwei Schachs, dann opfert sich dein Turm auf e6.",
+            "ru": "Мат в четыре хода. Ферзь даёт два шаха, потом ладья жертвуется на e6.",
+            "it": "Matto in quattro mosse. La tua donna dà due scacchi, poi la tua torre si sacrifica in e6.",
+            "tr": "Dört hamlede mat. Vezirin iki şah çekiyor, sonra kalen e6'da kendini veriyor.",
+            "pl": "Mat w czterech ruchach. Hetman daje dwa szachy, potem wieża oddaje się na e6.",
+            "id": "Skakmat dalam empat langkah. Menterimu memberi dua skak, lalu bentengmu berkorban di e6."
+          },
+          "apres": {
+            "en": "The black rook steps in front of your queen twice. Your rook takes on e6, the knight takes it back, and your queen mates on e6.",
+            "fr": "La tour noire se met deux fois devant ta dame. Ta tour prend e6, le cavalier la reprend, et ta dame fait mat en e6.",
+            "es": "La torre negra se interpone dos veces delante de tu dama. Tu torre toma en e6, el caballo la recupera, y tu dama da mate en e6.",
+            "pt": "A torre preta se coloca duas vezes na frente da sua dama. Sua torre captura em e6, o cavalo a recaptura, e sua dama dá mate em e6.",
+            "de": "Der schwarze Turm stellt sich zweimal vor deine Dame. Dein Turm schlägt auf e6, der Springer schlägt zurück, und deine Dame setzt auf e6 matt.",
+            "ru": "Чёрная ладья дважды закрывается от твоего ферзя. Ладья берёт на e6, конь забирает её, и ферзь ставит мат на e6.",
+            "it": "La torre nera si mette due volte davanti alla tua donna. La tua torre prende in e6, il cavallo la riprende, e la tua donna dà matto in e6.",
+            "tr": "Siyah kale iki kez vezirinin önüne giriyor. Kalen e6'yı alıyor, at onu geri alıyor ve vezirin e6'da mat ediyor.",
+            "pl": "Czarna wieża dwa razy zasłania się przed twoim hetmanem. Wieża bije na e6, skoczek ją odbija, a hetman matuje na e6.",
+            "id": "Benteng hitam dua kali menghadang menterimu. Bentengmu memakan di e6, kuda memakan balik, dan menterimu memberi skakmat di e6."
+          },
+          "suite": [
+            "f8f7",
+            "g6g8",
+            "f7f8",
+            "e1e6",
+            "c7e6",
+            "g8e6"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "All the way to mate",
+        "fr": "Jusqu'au mat",
+        "es": "Hasta el mate",
+        "pt": "Até o mate",
+        "de": "Bis zum Matt",
+        "ru": "До мата",
+        "it": "Fino al matto",
+        "tr": "Mata kadar",
+        "pl": "Aż do mata",
+        "id": "Sampai skakmat"
+      },
+      "intro": {
+        "en": "The longest ones: four and five moves. If a move is not a check, your opponent has time to defend. Always look for a check first.",
+        "fr": "Les plus longues : quatre et cinq coups. Si un coup ne fait pas échec, l'adversaire a le temps de se défendre. Cherche toujours l'échec d'abord.",
+        "es": "Las más largas: cuatro y cinco jugadas. Si una jugada no es jaque, el rival tiene tiempo de defenderse. Busca siempre primero el jaque.",
+        "pt": "As mais longas: quatro e cinco lances. Se um lance não é xeque, o adversário tem tempo de se defender. Procure sempre o xeque primeiro.",
+        "de": "Die längsten: vier und fünf Züge. Ist ein Zug kein Schach, hat der Gegner Zeit, sich zu verteidigen. Such immer zuerst das Schach.",
+        "ru": "Самые длинные: четыре и пять ходов. Если ход не шах, у соперника есть время защититься. Всегда сначала ищи шах.",
+        "it": "Le più lunghe: quattro e cinque mosse. Se una mossa non dà scacco, l'avversario ha il tempo di difendersi. Cerca sempre prima lo scacco.",
+        "tr": "En uzunları: dört ve beş hamle. Bir hamle şah değilse, rakibin savunmaya vakti olur. Her zaman önce şahı ara.",
+        "pl": "Najdłuższe: cztery i pięć ruchów. Jeśli ruch nie jest szachem, przeciwnik ma czas się bronić. Zawsze najpierw szukaj szacha.",
+        "id": "Yang paling panjang: empat dan lima langkah. Jika sebuah langkah bukan skak, lawan punya waktu untuk bertahan. Selalu cari skak lebih dulu."
+      },
+      "exos": [
+        {
+          "fen": "5R2/8/4N2k/pr4p1/3p4/P1nPb2P/6P1/5R1K w - - 0 1",
+          "sol": [
+            "f1f6"
+          ],
+          "consigne": {
+            "en": "Mate in four moves with your two rooks. Your knight on e6 guards squares around the king.",
+            "fr": "Mat en quatre coups avec tes deux tours. Ton cavalier e6 garde des cases autour du roi.",
+            "es": "Mate en cuatro jugadas con tus dos torres. Tu caballo de e6 controla casillas alrededor del rey.",
+            "pt": "Mate em quatro lances com suas duas torres. Seu cavalo de e6 controla casas em volta do rei.",
+            "de": "Matt in vier Zügen mit deinen beiden Türmen. Dein Springer auf e6 deckt Felder rund um den König.",
+            "ru": "Мат в четыре хода двумя ладьями. Твой конь e6 держит поля вокруг короля.",
+            "it": "Matto in quattro mosse con le tue due torri. Il tuo cavallo in e6 controlla delle case intorno al re.",
+            "tr": "İki kalenle dört hamlede mat. Atın e6'dan şahın çevresindeki kareleri tutuyor.",
+            "pl": "Mat w czterech ruchach dwiema wieżami. Twój skoczek e6 pilnuje pól wokół króla.",
+            "id": "Skakmat dalam empat langkah dengan kedua bentengmu. Kuda e6 menjaga petak di sekitar raja."
+          },
+          "apres": {
+            "en": "Your rooks give check one after the other, on f6, f7 and h6, then the rook on f7 mates on f8.",
+            "fr": "Tes tours donnent échec l'une après l'autre, en f6, f7 et h6, puis la tour f7 fait mat en f8.",
+            "es": "Tus torres dan jaque una tras otra, en f6, f7 y h6, y luego la torre de f7 da mate en f8.",
+            "pt": "Suas torres dão xeque uma depois da outra, em f6, f7 e h6, e depois a torre de f7 dá mate em f8.",
+            "de": "Deine Türme geben nacheinander Schach, auf f6, f7 und h6, dann setzt der Turm von f7 auf f8 matt.",
+            "ru": "Ладьи дают шах одна за другой, на f6, f7 и h6, потом ладья f7 ставит мат на f8.",
+            "it": "Le tue torri danno scacco una dopo l'altra, in f6, f7 e h6, poi la torre in f7 dà matto in f8.",
+            "tr": "Kalelerin sırayla f6, f7 ve h6'da şah çekiyor, sonra f7'deki kale f8'de mat ediyor.",
+            "pl": "Wieże dają szacha jedna po drugiej, na f6, f7 i h6, potem wieża f7 matuje na f8.",
+            "id": "Bentengmu memberi skak bergantian, di f6, f7, dan h6, lalu benteng f7 memberi skakmat di f8."
+          },
+          "suite": [
+            "h6h7",
+            "f8f7",
+            "h7h8",
+            "f6h6",
+            "h8g8",
+            "f7f8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "5": [
+              "f7g7"
+            ]
+          }
+        },
+        {
+          "fen": "1k2b3/8/1p2r3/2p2p1p/P2Q1P2/1P1K3p/7P/6R1 w - - 0 1",
+          "sol": [
+            "d4d8"
+          ],
+          "consigne": {
+            "en": "Mate in five moves. Your queen starts, and your rook joins it on the seventh rank.",
+            "fr": "Mat en cinq coups. Ta dame commence, ta tour la rejoint sur la septième rangée.",
+            "es": "Mate en cinco jugadas. Empieza tu dama, y tu torre se le une en la séptima fila.",
+            "pt": "Mate em cinco lances. Sua dama começa, e sua torre se junta a ela na sétima fileira.",
+            "de": "Matt in fünf Zügen. Deine Dame fängt an, dein Turm kommt auf der siebten Reihe dazu.",
+            "ru": "Мат в пять ходов. Начинает ферзь, ладья присоединяется к нему на седьмой горизонтали.",
+            "it": "Matto in cinque mosse. Comincia la tua donna, e la tua torre la raggiunge sulla settima traversa.",
+            "tr": "Beş hamlede mat. Vezirin başlıyor, kalen yedinci sırada ona katılıyor.",
+            "pl": "Mat w pięciu ruchach. Zaczyna hetman, a wieża dołącza do niego na siódmej linii.",
+            "id": "Skakmat dalam lima langkah. Menterimu mulai, dan bentengmu bergabung di baris ketujuh."
+          },
+          "apres": {
+            "en": "Queen to d8, rook to g7, then your rook takes everything that steps in, and your queen mates on a8.",
+            "fr": "Dame en d8, tour en g7, puis ta tour prend tout ce qui se met devant, et ta dame fait mat en a8.",
+            "es": "Dama a d8, torre a g7, luego tu torre toma todo lo que se interpone, y tu dama da mate en a8.",
+            "pt": "Dama em d8, torre em g7, depois sua torre captura tudo o que se coloca na frente, e sua dama dá mate em a8.",
+            "de": "Dame nach d8, Turm nach g7, dann schlägt dein Turm alles, was sich dazwischenstellt, und deine Dame setzt auf a8 matt.",
+            "ru": "Ферзь на d8, ладья на g7, потом ладья берёт всё, что закрывается, и ферзь ставит мат на a8.",
+            "it": "Donna in d8, torre in g7, poi la tua torre prende tutto quello che si mette davanti, e la tua donna dà matto in a8.",
+            "tr": "Vezir d8'e, kale g7'ye, sonra kalen araya giren her şeyi alıyor ve vezirin a8'de mat ediyor.",
+            "pl": "Hetman na d8, wieża na g7, potem wieża bije wszystko, co się zasłania, a hetman matuje na a8.",
+            "id": "Menteri ke d8, benteng ke g7, lalu bentengmu memakan semua yang menghadang, dan menterimu memberi skakmat di a8."
+          },
+          "suite": [
+            "b8a7",
+            "g1g7",
+            "e6e7",
+            "g7e7",
+            "e8d7",
+            "e7d7",
+            "a7a6",
+            "d8a8"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "3": [
+              "d8e7"
+            ],
+            "5": [
+              "d8d7"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/ppppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 3,
+    "titre": {
+      "en": "The boss: to the end",
+      "fr": "Le boss : jusqu'au bout",
+      "es": "El jefe: hasta el final",
+      "pt": "O chefão: até o fim",
+      "de": "Der Boss: bis zum Ende",
+      "ru": "Босс: до конца",
+      "it": "Il boss: fino in fondo",
+      "tr": "Boss: sonuna kadar",
+      "pl": "Boss: do samego końca",
+      "id": "Bos: sampai tuntas"
+    },
+    "intro": {
+      "en": "The computer plays at level 3, one pawn down. Before each check, look at where the king can go. No clock, and you can take back a move.",
+      "fr": "L'ordinateur joue au niveau 3, avec un pion de moins. Avant chaque échec, regarde où le roi peut aller. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 3, con un peón de menos. Antes de cada jaque, mira adónde puede ir el rey. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 3, com um peão a menos. Antes de cada xeque, veja para onde o rei pode ir. Sem relógio, e você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 3, mit einem Bauern weniger. Schau vor jedem Schach, wohin der König gehen kann. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 3 без одной пешки. Перед каждым шахом смотри, куда может пойти король. Без часов, и ход можно взять назад.",
+      "it": "Il computer gioca al livello 3, con un pedone in meno. Prima di ogni scacco, guarda dove può andare il re. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "Bilgisayar 3. seviyede, bir piyon eksik oynuyor. Şah çekmeden önce, şahın nereye gidebileceğine bak. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 3, bez jednego piona. Przed każdym szachem zobacz, dokąd może pójść król. Bez zegara, a ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 3, kurang satu pion. Sebelum setiap skak, lihat ke mana raja bisa pergi. Tanpa jam, dan kamu boleh membatalkan langkah."
+    },
+    "gagne": {
+      "en": "Boss beaten. You calculate to the end.",
+      "fr": "Boss battu. Tu calcules jusqu'au bout.",
+      "es": "Jefe derrotado. Calculas hasta el final.",
+      "pt": "Chefão derrotado. Você calcula até o fim.",
+      "de": "Boss besiegt. Du rechnest bis zum Ende.",
+      "ru": "Босс побеждён. Ты считаешь до конца.",
+      "it": "Boss battuto. Calcoli fino in fondo.",
+      "tr": "Boss yenildi. Sonuna kadar hesaplıyorsun.",
+      "pl": "Boss pokonany. Liczysz do samego końca.",
+      "id": "Bos dikalahkan. Kamu menghitung sampai tuntas."
+    }
+  }
+}

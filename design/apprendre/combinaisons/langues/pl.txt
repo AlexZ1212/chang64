@@ -1,0 +1,118 @@
+Kombinacje
+Oddać bierkę, żeby zwabić albo odciąć, wybrać właściwą promocję i liczyć aż do mata.
+Zwabić i odciąć
+Oddana bierka zwabia króla albo hetmana na złe pole albo przecina linię, która broni pola.
+Zwabić króla
+Twój skoczek mógłby zaatakować króla i hetmana naraz, ale król nie stoi na właściwym polu. Oddaj wieżę z szachem: król musi ją zbić i trafia dokładnie tam, gdzie czeka twój skoczek.
+Twój skoczek może pójść na e6, ale czarny król nie stoi na f8. Oddaj wieżę, żeby go tam sprowadzić.
+Król musiał zbić twoją wieżę na f8. Twój skoczek daje szacha z e6 i atakuje hetmana na d4: zbijasz go.
+Twój skoczek atakuje hetmana, ale bez szacha: hetman ucieka. Najpierw sprowadź króla na f8.
+Z c7 twój skoczek atakowałby pole e8 i hetmana na a6. Oddaj wieżę, żeby sprowadzić króla na e8.
+Król zbił twoją wieżę na e8. Twój skoczek daje szacha z c7 i atakuje hetmana na a6: zbijasz go.
+Twój skoczek atakuje hetmana, ale bez szacha: hetman ucieka. Najpierw sprowadź króla na e8.
+Tym razem właściwe pole dla króla to h8. Oddaj wieżę: potem twój skoczek bije piona z szachem.
+Król zbił twoją wieżę na h8. Twój skoczek bije na f7 z szachem i atakuje hetmana na d8: zbijasz go.
+Król odbija twojego skoczka. Najpierw sprowadź króla na h8.
+Zwabić hetmana
+Ten sam pomysł z hetmanem. Twoja wieża daje szacha na ostatniej linii, tylko czarny hetman może ją zbić, a twój skoczek wygrywa go widełkami.
+Z f7 twój skoczek atakowałby króla na h8 i pole d8. Oddaj wieżę na d8: tylko hetman może ją zbić.
+Hetman zbił twoją wieżę na d8. Twój skoczek daje szacha z f7 i atakuje hetmana: zbijasz go.
+Hetman bije twojego skoczka. Najpierw zwab go na d8.
+Ten sam pomysł, czarny hetman stoi na c7. Znajdź pole, na które wieża go zwabi.
+Zwabić króla do mata
+Twoja wieża oddaje się na kolumnie h. Król ją bije i ląduje w rogu. Twój hetman wchodzi z szachem na kolumnę h, a mat przychodzi na h7.
+Twój skoczek broni h7. Oddaj wieżę na h8, a potem przeprowadź hetmana na kolumnę h.
+Król zbił twoją wieżę. Twój hetman daje szacha z h1, król wraca na g8, a hetman matuje na h7, broniony przez skoczka.
+Tutaj h7 broni twój goniec. Oddaj wieżę na h8, potem hetman wchodzi na kolumnę h.
+Czarny hetman zasłania się na h5 przed twoim. Zbijasz go z szachem, a twój hetman matuje na h7, broniony przez gońca.
+Odciąć drogę
+Twój pion zaraz się promuje, ale czarna wieża z daleka broni tego pola wzdłuż ostatniej linii. Postaw bierkę między nimi. Jeśli wieża ją zbije, twój pion zbije wieżę i zostanie hetmanem.
+Wieża a8 broni e8. Odetnij jej drogę wieżą z d1.
+Twoja wieża odcina drogę wieży a8. Jeśli ta zbije, twój pion e7 zbije ją i zostanie hetmanem.
+Wieża a8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.
+Wieża h8 broni c8. Odetnij jej drogę.
+Twoja wieża odcina drogę wieży h8. Jeśli ta zbije, twój pion c7 zbije ją i zostanie hetmanem.
+Wieża h8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.
+Goniec, który odcina
+Ten sam pomysł z gońcem. Staje na ostatniej linii, tuż obok pola promocji: wieża już nie przejdzie.
+Wieża b8 broni f8. Postaw gońca na jej drodze.
+Twój goniec odcina drogę wieży. Jeśli wieża go zbije, twój pion f7 zbije ją i zostanie hetmanem.
+Wieża b8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.
+Wieża g8 broni c8 i atakuje twojego gońca. Postaw gońca na jej drodze.
+Twój goniec odcina drogę wieży. Jeśli wieża go zbije, twój pion c7 zbije ją i zostanie hetmanem.
+Wieża g8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.
+Boss: zatruty prezent
+Komputer gra na poziomie 4, ale brakuje mu skoczka. Szukaj pól, na które oddana bierka zwabia jego króla albo hetmana. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz zwabiać i odcinać.
+Promocja i wiatrak
+Skoczek zamiast hetmana, mat nowym hetmanem i wiatrak.
+Skoczek zamiast hetmana
+Twój pion dochodzi do końca. Hetman nic tu nie da, a skoczek daje szacha i jednocześnie atakuje hetmana.
+Twój pion e7 może pójść na e8. Wybierz bierkę, która daje szacha i atakuje hetmana.
+Twój skoczek daje szacha z e8 i atakuje hetmana na d6: zbijasz go.
+Twój hetman nie daje szacha, a czarny hetman zaczyna swoje szachy. Wybierz skoczka.
+Ten sam pomysł: czarny hetman na e7 i król na b6 są o jeden skok skoczka od c8.
+Twój skoczek daje szacha z c8 i atakuje hetmana na e7: zbijasz go.
+Nowy hetman matuje
+Twój pion zostaje hetmanem z szachem. Nie zatrzymuj się: nowym hetmanem i innymi bierkami dawaj szachy aż do mata.
+Promuj z szachem, potem szukaj mata na ostatniej linii. Po drodze oddaje się wieża.
+Twój hetman bije gońca na d8. Czarna wieża się zasłania, twoja wieża oddaje się na f8, a gdy czarna wieża ją zbije, twój hetman matuje na f8.
+Promuj z szachem, potem goń czarnego króla hetmanem. Ostatni cios zadaje skoczek.
+Twój hetman goni króla z h7 na g5, a skoczek matuje na f3.
+Wiatrak
+Twoja wieża daje szacha, stając przed twoim gońcem na przekątnej króla. Gdy tylko odejdzie, szacha daje goniec: wieża może iść, gdzie chce. Na tym polega wiatrak.
+Postaw wieżę przed gońcem, z szachem. Potem ją odsuń: goniec da szacha.
+Król idzie na h8. Wieża odchodzi, goniec daje szacha. Czarny hetman się zasłania, goniec go bije, potem zasłania się czarna wieża, a goniec matuje na f6.
+Ten sam pomysł, z gońcem na d4.
+Król idzie na h8. Wieża odchodzi, goniec daje szacha, czarna wieża się zasłania, a goniec matuje na f6.
+Wiatrak, który zjada
+Ten sam wiatrak, ale tym razem wieża bije bierkę za każdym razem, gdy odchodzi. Przy każdym odejściu goniec daje szacha: czarne muszą ratować króla, a wieża zjada, co chce.
+Postaw wieżę na g7 z szachem, potem zbij piona f7: goniec da szacha.
+Król idzie na h8. Wieża bije na f7, a goniec daje szacha. Wieża atakuje też wieżę f8, a czarne muszą najpierw uciec przed szachem.
+Wiatrak obraca się dwa razy: wieża bije na f7, wraca na g7, a potem idzie po gońca.
+Wieża bije na f7, wraca z szachem na g7, a potem bije gońca d7, za każdym razem z szachem twojego gońca b2.
+Najpierw szach, potem hetman
+Twój pion jest prawie na końcu, ale pilnuje go czarna bierka. Najpierw szach: zyskuje potrzebny czas albo odpędza bierkę, która przeszkadza.
+Wieża d8 może wrócić i zatrzymać twojego piona a6. Daj szacha wieżą, żeby ją wymienić.
+Król odchodzi, a ty bijesz wieżę d8. Jeśli król odbije na d8, będzie za daleko, żeby zatrzymać twojego piona a6.
+Wieża d8 wraca na a8 i twój pion jest zatrzymany. Najpierw wymień wieże.
+Najpierw szach pionem e6. Potem oba twoje piony idą na hetmana.
+Twój pion daje szacha na e7, drugi idzie na g7. Nowy hetman oddaje się na e8, król go bije, a drugi pion matuje na g8.
+Boss: wiatrak
+Komputer gra na poziomie 4, ale brakuje mu gońca. Gdy pion dojdzie do końca, dobrze wybierz nową bierkę. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Umiesz promować i kręcić wiatrakiem.
+Liczyć do końca
+Trzy, cztery, pięć ruchów z rzędu, wszystkie wymuszone, aż do mata: widzisz je, zanim zagrasz pierwszy.
+Trzy szachy, jeden mat
+Każdy ruch to szach, a czarny król ma tylko jedną albo dwie odpowiedzi. Zanim zagrasz, prześledź wariant w głowie aż do mata.
+Mat w trzech ruchach, wszystkie z szachem. Zaczyna hetman.
+Hetman goni króla na h6, skoczek spycha go na h5, a hetman matuje na g5.
+Mat w trzech ruchach. Hetman i wieża pracują razem.
+Hetman spycha króla na h8, wieża daje szacha na e8, goniec się zasłania, a ty matujesz na g8.
+Hetman i goniec
+Hetman i goniec razem gonią króla. Cztery ruchy, wszystkie z szachem.
+Mat w czterech ruchach. Zaczyna hetman, za nim goniec.
+Hetman na h6, goniec na c4, hetman na e6, a hetman matuje na f7.
+Mat w czterech ruchach. Hetman daje dwa szachy, potem goniec. Kończy wieża.
+Hetman na g5, potem na g6, goniec daje szacha na f6, a wieża bije wieżę na d8: mat.
+Osaczony król
+Czarny król myśli, że ucieknie do krawędzi. Każdy szach zabiera mu pole, aż nie zostanie żadne.
+Mat w czterech ruchach hetmanem. Twoja wieża h7 trzyma siódmą linię.
+Hetman daje szacha na e5, potem na b8, bije skoczka na c8, potem hetmana na d8: mat.
+Mat w czterech ruchach. Obie wieże i skoczek dają po jednym szachu.
+Wieża na g7, skoczek na c6, druga wieża na e1, a wieża g7 matuje na g8.
+Bić po drodze
+W środku wariantu jeden ruch bije bierkę, z szachem. Bicie nie znaczy, że to koniec: licz uważnie aż do mata.
+Mat w czterech ruchach. Hetman zaczyna od szacha na h6.
+Czarna wieża zasłania się na g7, hetman bije ją z szachem. Wieża daje szacha na e5, skoczek się zasłania, a wieża go bije: mat.
+Mat w czterech ruchach. Hetman daje dwa szachy, potem wieża oddaje się na e6.
+Czarna wieża dwa razy zasłania się przed twoim hetmanem. Wieża bije na e6, skoczek ją odbija, a hetman matuje na e6.
+Aż do mata
+Najdłuższe: cztery i pięć ruchów. Jeśli ruch nie jest szachem, przeciwnik ma czas się bronić. Zawsze najpierw szukaj szacha.
+Mat w czterech ruchach dwiema wieżami. Twój skoczek e6 pilnuje pól wokół króla.
+Wieże dają szacha jedna po drugiej, na f6, f7 i h6, potem wieża f7 matuje na f8.
+Mat w pięciu ruchach. Zaczyna hetman, a wieża dołącza do niego na siódmej linii.
+Hetman na d8, wieża na g7, potem wieża bije wszystko, co się zasłania, a hetman matuje na a8.
+Boss: do samego końca
+Komputer gra na poziomie 3, bez jednego piona. Przed każdym szachem zobacz, dokąd może pójść król. Bez zegara, a ruch można cofnąć.
+Boss pokonany. Liczysz do samego końca.

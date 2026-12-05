@@ -31,8 +31,8 @@ const CHEMIN_PLAN = __CHEMIN_PLAN__;   /* [{id:"debut"},{id,n,boss,s,h,d,k}] dan
 const CHEMIN_TEST = __CHEMIN_TEST__;   /* nombre de positions du test de placement */
 const CHEMIN_CLE = "chang64:chemin";
 /* Le badge de chaque section apres les bases, par rang de section (2026-12-01,
-   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12). */
-const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini" };
+   « Tacticien » valide par Alexandre ; « Stratege » le 02/12 ; « Finaliste », « Grand ouvert » et « Dur à cuire » le 03/12, « Magicien » le 05/12). */
+const CHEMIN_SECTION_BADGE = { 1: "tactique_fini", 2: "strategie_fini", 3: "finales_fini", 4: "ouvertures_fini", 5: "defendre_fini", 6: "combinaisons_fini" };
 /* Defaites contre un boss apres lesquelles le chapitre suivant s'ouvre quand meme. */
 const BOSS_ESSAIS = 3;
 
@@ -528,6 +528,7 @@ if (typeof renderResult === "function") {
    - finales_fini (« Finaliste », 03/12) : les lecons des trois chapitres de finales ;
    - ouvertures_fini (« Grand ouvert », 03/12) : les lecons des deux chapitres d'ouvertures ;
    - defendre_fini (« Dur à cuire », 03/12) : les lecons des trois chapitres de Défendre et sauver ;
+   - combinaisons_fini (« Magicien », 05/12) : les lecons des trois chapitres de Combinaisons ;
    - test_fait : le test de placement mene jusqu'au resultat ; test_parfait :
      toutes ses positions trouvees.
    Tout se lit dans la progression (chemin, debut) : rien de plus a garder ni a

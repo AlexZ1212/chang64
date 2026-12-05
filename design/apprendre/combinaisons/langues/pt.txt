@@ -1,0 +1,118 @@
+Combinações
+Entregar uma peça para atrair ou cortar, escolher a promoção certa e calcular até o mate.
+Atrair e cortar
+Uma peça entregue atrai o rei ou a dama para a casa errada, ou corta a linha que protege uma casa.
+Atrair o rei
+Seu cavalo poderia atacar o rei e a dama ao mesmo tempo, mas o rei não está na casa certa. Entregue sua torre com xeque: o rei tem de capturá-la e chega justamente onde seu cavalo o espera.
+Seu cavalo pode ir para e6, mas o rei preto não está em f8. Entregue sua torre para levá-lo até lá.
+O rei teve de capturar sua torre em f8. Seu cavalo dá xeque em e6 e ataca a dama de d4: você a captura.
+Seu cavalo ataca a dama, mas sem xeque: ela foge. Primeiro leve o rei para f8.
+Em c7, seu cavalo atacaria a casa e8 e a dama de a6. Entregue sua torre para levar o rei para e8.
+O rei capturou sua torre em e8. Seu cavalo dá xeque em c7 e ataca a dama de a6: você a captura.
+Seu cavalo ataca a dama, mas sem xeque: ela foge. Primeiro leve o rei para e8.
+Desta vez, a casa certa para o rei é h8. Entregue sua torre: depois, seu cavalo captura um peão com xeque.
+O rei capturou sua torre em h8. Seu cavalo captura em f7 com xeque e ataca a dama de d8: você a captura.
+O rei recaptura seu cavalo. Primeiro leve o rei para h8.
+Atrair a dama
+A mesma ideia com a dama. Sua torre dá xeque na última fileira, a dama preta é a única que pode capturá-la, e seu cavalo a ganha com um garfo.
+Em f7, seu cavalo atacaria o rei de h8 e a casa d8. Entregue sua torre em d8: só a dama pode capturá-la.
+A dama capturou sua torre em d8. Seu cavalo dá xeque em f7 e ataca a dama: você a captura.
+A dama captura seu cavalo. Primeiro atraia a dama para d8.
+A mesma ideia, com a dama preta em c7. Encontre a casa para onde sua torre a atrai.
+Atrair o rei para o mate
+Sua torre se entrega na coluna h. O rei a captura e fica no canto. Sua dama chega à coluna h com xeque, e o mate vem em h7.
+Seu cavalo protege h7. Entregue sua torre em h8 e depois leve sua dama para a coluna h.
+O rei capturou sua torre. Sua dama dá xeque em h1, o rei volta para g8, e sua dama dá mate em h7, protegida pelo cavalo.
+Aqui é o seu bispo que protege h7. Entregue sua torre em h8, e depois sua dama vem para a coluna h.
+A dama preta se coloca na frente da sua em h5. Você a captura com xeque, e sua dama dá mate em h7, protegida pelo bispo.
+Cortar o caminho
+Seu peão vai promover, mas uma torre preta protege a casa de longe, pela última fileira. Coloque uma peça entre as duas. Se a torre capturá-la, seu peão captura a torre e vira dama.
+A torre de a8 protege e8. Corte o caminho dela com sua torre de d1.
+Sua torre corta o caminho da torre de a8. Se ela capturar, seu peão de e7 a captura e vira dama.
+A torre de a8 captura sua nova dama. Primeiro corte o caminho dela.
+A torre de h8 protege c8. Corte o caminho dela.
+Sua torre corta o caminho da torre de h8. Se ela capturar, seu peão de c7 a captura e vira dama.
+A torre de h8 captura sua nova dama. Primeiro corte o caminho dela.
+O bispo que corta
+A mesma ideia com seu bispo. Ele se coloca na última fileira, bem ao lado da casa de promoção: a torre não passa mais.
+A torre de b8 protege f8. Coloque seu bispo no caminho dela.
+Seu bispo corta o caminho da torre. Se ela o capturar, seu peão de f7 captura a torre e vira dama.
+A torre de b8 captura sua nova dama. Primeiro corte o caminho dela.
+A torre de g8 protege c8 e ataca seu bispo. Coloque seu bispo no caminho dela.
+Seu bispo corta o caminho da torre. Se ela o capturar, seu peão de c7 captura a torre e vira dama.
+A torre de g8 captura sua nova dama. Primeiro corte o caminho dela.
+O chefão: um presente envenenado
+O computador joga no nível 4, mas falta um cavalo para ele. Procure as casas para onde uma peça entregue atrai o rei ou a dama dele. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe atrair e cortar.
+Promover e girar
+Fazer um cavalo em vez de uma dama, dar mate com a dama nova, e o moinho.
+O cavalo em vez da dama
+Seu peão chega ao fim. Uma dama não serve para nada aqui: um cavalo dá xeque e ataca a dama ao mesmo tempo.
+Seu peão de e7 pode ir para e8. Escolha a peça que dá xeque e ataca a dama.
+Seu cavalo dá xeque em e8 e ataca a dama de d6: você a captura.
+Sua dama não dá xeque, e a dama preta começa os xeques dela. Escolha um cavalo.
+A mesma ideia: a dama preta de e7 e o rei de b6 estão a um salto de cavalo de c8.
+Seu cavalo dá xeque em c8 e ataca a dama de e7: você a captura.
+A dama nova dá mate
+Seu peão vira dama com xeque. Não pare por aí: com sua nova dama e suas outras peças, continue dando xeques até o mate.
+Promova com xeque e depois procure o mate na última fileira. Uma torre se entrega no caminho.
+Sua dama captura o bispo de d8. A torre preta se coloca na frente, sua torre se entrega em f8, e quando a torre preta a captura, sua dama dá mate em f8.
+Promova com xeque e depois empurre o rei preto com sua dama. Seu cavalo dá o golpe final.
+Sua dama persegue o rei de h7 até g5, e seu cavalo dá mate em f3.
+O moinho
+Sua torre dá xeque colocando-se na frente do seu bispo, na diagonal do rei. Assim que ela sai, é o seu bispo que dá xeque: sua torre pode ir aonde quiser. É a ideia do moinho.
+Coloque sua torre na frente do seu bispo, com xeque. Depois faça-a sair: seu bispo dará xeque.
+O rei vai para h8. Sua torre sai, seu bispo dá xeque. A dama preta se coloca na frente, seu bispo a captura, depois a torre preta se coloca na frente, e seu bispo dá mate em f6.
+A mesma ideia, com seu bispo em d4.
+O rei vai para h8. Sua torre sai, seu bispo dá xeque, a torre preta se coloca na frente, e seu bispo dá mate em f6.
+O moinho que come
+O mesmo moinho, mas desta vez sua torre captura uma peça cada vez que sai. A cada saída, seu bispo dá xeque: as pretas precisam cuidar do rei, e sua torre come o que quiser.
+Coloque sua torre em g7 com xeque e depois capture o peão de f7: seu bispo dará xeque.
+O rei vai para h8. Sua torre captura em f7, e seu bispo dá xeque. Sua torre também ataca a torre de f8, e as pretas precisam primeiro se livrar do xeque.
+O moinho gira duas vezes: sua torre captura em f7, volta para g7 e depois vai buscar o bispo.
+Sua torre captura em f7, volta para g7 com xeque e depois captura o bispo de d7, sempre com o xeque do seu bispo de b2.
+Um xeque, depois a dama
+Seu peão está quase no fim, mas uma peça preta o vigia. Primeiro um xeque: ele ganha o tempo necessário, ou afasta a peça que atrapalha.
+A torre de d8 pode voltar para parar seu peão de a6. Dê xeque com sua torre para trocá-la.
+O rei se afasta, e você captura a torre de d8. Se o rei recapturar em d8, ele fica longe demais para parar seu peão de a6.
+A torre de d8 volta para a8, e seu peão fica parado. Primeiro troque as torres.
+Primeiro um xeque do seu peão de e6. Depois, seus dois peões viram dama.
+Seu peão dá xeque em e7, o outro avança para g7. Uma dama nova se entrega em e8, o rei a captura, e o outro peão dá mate em g8.
+O chefão: o moinho
+O computador joga no nível 4, mas falta um bispo para ele. Quando um peão chegar ao fim, escolha bem sua nova peça. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você sabe promover e fazer suas peças girarem.
+Calcular até o fim
+Três, quatro, cinco lances seguidos, todos forçados, até o mate: você os vê antes de jogar o primeiro.
+Três xeques, um mate
+Cada lance é um xeque, e o rei preto só tem uma ou duas respostas. Antes de jogar, siga a linha na cabeça até o mate.
+Mate em três lances, todos com xeque. Sua dama começa.
+Sua dama persegue o rei até h6, seu cavalo o empurra para h5, e sua dama dá mate em g5.
+Mate em três lances. Sua dama e sua torre trabalham juntas.
+Sua dama empurra o rei para h8, sua torre dá xeque em e8, o bispo se coloca na frente, e você dá mate em g8.
+A dama e o bispo
+Sua dama e seu bispo perseguem o rei juntos. Quatro lances, todos com xeque.
+Mate em quatro lances. Sua dama começa, seu bispo vem em seguida.
+Dama em h6, bispo em c4, dama em e6, e sua dama dá mate em f7.
+Mate em quatro lances. Sua dama dá dois xeques, depois seu bispo. Sua torre termina.
+Dama em g5 e depois em g6, seu bispo dá xeque em f6, e sua torre captura a torre de d8: mate.
+O rei caçado
+O rei preto acha que vai escapar para a borda. Cada xeque tira uma casa dele, até não sobrar nenhuma.
+Mate em quatro lances com sua dama. Sua torre de h7 controla a sétima fileira.
+Sua dama dá xeque em e5 e depois em b8, captura o cavalo de c8 e depois a dama de d8: mate.
+Mate em quatro lances. Suas duas torres e seu cavalo dão um xeque cada um.
+Torre em g7, cavalo em c6, a outra torre em e1, e a torre de g7 dá mate em g8.
+Capturar no caminho
+No meio da linha, um lance captura uma peça, com xeque. Uma captura não quer dizer que acabou: conte bem até o mate.
+Mate em quatro lances. Sua dama começa com um xeque em h6.
+A torre preta se coloca na frente em g7, sua dama a captura com xeque. Sua torre dá xeque em e5, o cavalo se coloca na frente, e sua torre o captura: mate.
+Mate em quatro lances. Sua dama dá dois xeques, depois sua torre se entrega em e6.
+A torre preta se coloca duas vezes na frente da sua dama. Sua torre captura em e6, o cavalo a recaptura, e sua dama dá mate em e6.
+Até o mate
+As mais longas: quatro e cinco lances. Se um lance não é xeque, o adversário tem tempo de se defender. Procure sempre o xeque primeiro.
+Mate em quatro lances com suas duas torres. Seu cavalo de e6 controla casas em volta do rei.
+Suas torres dão xeque uma depois da outra, em f6, f7 e h6, e depois a torre de f7 dá mate em f8.
+Mate em cinco lances. Sua dama começa, e sua torre se junta a ela na sétima fileira.
+Dama em d8, torre em g7, depois sua torre captura tudo o que se coloca na frente, e sua dama dá mate em a8.
+O chefão: até o fim
+O computador joga no nível 3, com um peão a menos. Antes de cada xeque, veja para onde o rei pode ir. Sem relógio, e você pode voltar um lance.
+Chefão derrotado. Você calcula até o fim.

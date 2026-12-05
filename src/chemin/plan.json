@@ -23,19 +23,22 @@
     "noirs",
     "parer",
     "sauver",
-    "intermediaire"
+    "intermediaire",
+    "attirer",
+    "tourner",
+    "bout"
   ],
   "aVenir": {
-    "en": "Coming next: thinking before you move.",
-    "fr": "À venir : penser avant de jouer.",
-    "es": "Próximamente: pensar antes de jugar.",
-    "pt": "Em breve: pensar antes de jogar.",
-    "de": "Demnächst: erst denken, dann ziehen.",
-    "ru": "Скоро: сначала думать, потом ходить.",
-    "it": "In arrivo: pensare prima di giocare.",
-    "tr": "Yakında: oynamadan önce düşünmek.",
-    "pl": "Wkrótce: najpierw myśl, potem ruch.",
-    "id": "Segera hadir: berpikir sebelum melangkah."
+    "en": "Coming next: around the board.",
+    "fr": "À venir : autour de l'échiquier.",
+    "es": "Próximamente: alrededor del tablero.",
+    "pt": "Em breve: em volta do tabuleiro.",
+    "de": "Demnächst: rund ums Schachbrett.",
+    "ru": "Скоро: вокруг доски.",
+    "it": "In arrivo: intorno alla scacchiera.",
+    "tr": "Yakında: tahtanın çevresinde.",
+    "pl": "Wkrótce: wokół szachownicy.",
+    "id": "Segera hadir: di sekitar papan catur."
   },
   "sections": [
     {
@@ -204,6 +207,34 @@
         "tr": "Bir tehdidi savuşturmak, kaybedilmiş bir oyunu kurtarmak ve rakibin beklemediği bir hamle yapmak.",
         "pl": "Odeprzeć groźbę, uratować przegraną partię i zagrać ruch, którego przeciwnik się nie spodziewa.",
         "id": "Menangkis ancaman, menyelamatkan partai yang kalah, dan memainkan langkah yang tak disangka lawan."
+      }
+    },
+    {
+      "id": "combinaisons",
+      "de": "attirer",
+      "titre": {
+        "en": "Combinations",
+        "fr": "Combinaisons",
+        "es": "Combinaciones",
+        "pt": "Combinações",
+        "de": "Kombinationen",
+        "ru": "Комбинации",
+        "it": "Combinazioni",
+        "tr": "Kombinasyonlar",
+        "pl": "Kombinacje",
+        "id": "Kombinasi"
+      },
+      "desc": {
+        "en": "Give up a piece to lure or to cut off, choose the right promotion, and calculate all the way to mate.",
+        "fr": "Donner une pièce pour attirer ou couper, choisir la bonne promotion, et calculer jusqu'au mat.",
+        "es": "Entregar una pieza para atraer o cortar, elegir la buena coronación y calcular hasta el mate.",
+        "pt": "Entregar uma peça para atrair ou cortar, escolher a promoção certa e calcular até o mate.",
+        "de": "Eine Figur opfern, um anzulocken oder abzuschneiden, die richtige Umwandlung wählen und bis zum Matt rechnen.",
+        "ru": "Отдать фигуру, чтобы завлечь или перекрыть, выбрать правильное превращение и считать до мата.",
+        "it": "Dare un pezzo per attirare o tagliare, scegliere la promozione giusta e calcolare fino al matto.",
+        "tr": "Çekmek ya da kesmek için bir taş vermek, doğru terfiyi seçmek ve mata kadar hesaplamak.",
+        "pl": "Oddać bierkę, żeby zwabić albo odciąć, wybrać właściwą promocję i liczyć aż do mata.",
+        "id": "Mengorbankan bidak untuk memancing atau memotong, memilih promosi yang tepat, dan menghitung sampai skakmat."
       }
     }
   ]

@@ -135,7 +135,7 @@
     "apprendre": {
       "titre": "Onglet Apprendre, chemin et lecons",
       "tests": [
-        "check_aucune_aide_en_partie", "check_badges_apprendre", "check_chemin_positions", "check_chemin_sections", "check_chemin_textes_tactique", "check_chemin_textes_strategie", "check_chemin_strategie", "check_chemin_finales", "check_chemin_ouvertures", "check_chemin_defendre",
+        "check_aucune_aide_en_partie", "check_badges_apprendre", "check_chemin_positions", "check_chemin_sections", "check_chemin_textes_tactique", "check_chemin_textes_strategie", "check_chemin_strategie", "check_chemin_finales", "check_chemin_ouvertures", "check_chemin_defendre", "check_chemin_combinaisons",
         "check_chemin_progression", "check_entrainement", "check_fin_de_boss",
         "check_lecon_pat", "check_liens_pages", "check_liens_pedagogiques",
         "check_noms_badges_cartes", "check_onglet_apprendre", "check_parcours_debut",

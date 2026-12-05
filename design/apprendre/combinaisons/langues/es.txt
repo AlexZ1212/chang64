@@ -1,0 +1,118 @@
+Combinaciones
+Entregar una pieza para atraer o cortar, elegir la buena coronación y calcular hasta el mate.
+Atraer y cortar
+Una pieza entregada atrae al rey o a la dama a la casilla equivocada, o corta la línea que defiende una casilla.
+Atraer al rey
+Tu caballo podría atacar al rey y a la dama a la vez, pero el rey no está en la casilla buena. Entrega tu torre con jaque: el rey tiene que tomarla y llega justo adonde tu caballo lo espera.
+Tu caballo puede ir a e6, pero el rey negro no está en f8. Entrega tu torre para llevarlo allí.
+El rey tuvo que tomar tu torre en f8. Tu caballo da jaque en e6 y ataca la dama de d4: la tomas.
+Tu caballo ataca la dama, pero sin jaque: se escapa. Primero lleva al rey a f8.
+En c7, tu caballo atacaría la casilla e8 y la dama de a6. Entrega tu torre para llevar al rey a e8.
+El rey tomó tu torre en e8. Tu caballo da jaque en c7 y ataca la dama de a6: la tomas.
+Tu caballo ataca la dama, pero sin jaque: se escapa. Primero lleva al rey a e8.
+Esta vez, la casilla buena para el rey es h8. Entrega tu torre: después, tu caballo toma un peón con jaque.
+El rey tomó tu torre en h8. Tu caballo toma en f7 con jaque y ataca la dama de d8: la tomas.
+El rey recupera tu caballo. Primero lleva al rey a h8.
+Atraer a la dama
+La misma idea con la dama. Tu torre da jaque en la última fila, la dama negra es la única que puede tomarla, y tu caballo la gana con una horquilla.
+En f7, tu caballo atacaría al rey de h8 y la casilla d8. Entrega tu torre en d8: solo la dama puede tomarla.
+La dama tomó tu torre en d8. Tu caballo da jaque en f7 y ataca la dama: la tomas.
+La dama toma tu caballo. Primero atráela a d8.
+La misma idea, con la dama negra en c7. Encuentra la casilla adonde tu torre la atrae.
+Atraer al rey hacia el mate
+Tu torre se entrega en la columna h. El rey la toma, y queda en la esquina. Tu dama llega a la columna h con jaque, y el mate sigue en h7.
+Tu caballo defiende h7. Entrega tu torre en h8 y luego lleva tu dama a la columna h.
+El rey tomó tu torre. Tu dama da jaque en h1, el rey vuelve a g8, y tu dama da mate en h7, defendida por el caballo.
+Aquí es tu alfil el que defiende h7. Entrega tu torre en h8 y luego tu dama llega a la columna h.
+La dama negra se interpone delante de la tuya en h5. La tomas con jaque, y tu dama da mate en h7, defendida por el alfil.
+Cortar el camino
+Tu peón va a coronar, pero una torre negra defiende la casilla desde lejos, por la última fila. Pon una pieza entre las dos. Si la torre la toma, tu peón toma la torre a su vez y corona.
+La torre de a8 defiende e8. Corta su camino con tu torre de d1.
+Tu torre corta el camino de la torre de a8. Si la toma, tu peón de e7 la toma y corona.
+La torre de a8 toma tu nueva dama. Primero corta su camino.
+La torre de h8 defiende c8. Corta su camino.
+Tu torre corta el camino de la torre de h8. Si la toma, tu peón de c7 la toma y corona.
+La torre de h8 toma tu nueva dama. Primero corta su camino.
+El alfil que corta
+La misma idea con tu alfil. Se coloca en la última fila, justo al lado de la casilla de coronación: la torre ya no pasa.
+La torre de b8 defiende f8. Pon tu alfil en su camino.
+Tu alfil corta el camino de la torre. Si lo toma, tu peón de f7 toma la torre y corona.
+La torre de b8 toma tu nueva dama. Primero corta su camino.
+La torre de g8 defiende c8 y ataca tu alfil. Pon tu alfil en su camino.
+Tu alfil corta el camino de la torre. Si lo toma, tu peón de c7 toma la torre y corona.
+La torre de g8 toma tu nueva dama. Primero corta su camino.
+El jefe: un regalo envenenado
+El ordenador juega en el nivel 4, pero le falta un caballo. Busca las casillas adonde una pieza entregada atrae a su rey o a su dama. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Sabes atraer y cortar.
+Coronar y girar
+Hacer un caballo en lugar de una dama, dar mate con la dama nueva, y el molino.
+El caballo en lugar de la dama
+Tu peón llega al final. Una dama no sirve de nada aquí: un caballo da jaque y ataca la dama a la vez.
+Tu peón de e7 puede ir a e8. Elige la pieza que da jaque y ataca la dama.
+Tu caballo da jaque en e8 y ataca la dama de d6: la tomas.
+Tu dama no da jaque, y la dama negra empieza sus jaques. Elige un caballo.
+La misma idea: la dama negra de e7 y el rey de b6 están a un salto de caballo de c8.
+Tu caballo da jaque en c8 y ataca la dama de e7: la tomas.
+La dama nueva da mate
+Tu peón corona con jaque. No te detengas ahí: con tu nueva dama y tus otras piezas, sigue dando jaques hasta el mate.
+Corona con jaque y luego busca el mate en la última fila. Una torre se entrega por el camino.
+Tu dama toma el alfil de d8. La torre negra se interpone, tu torre se entrega en f8, y cuando la torre negra la toma, tu dama da mate en f8.
+Corona con jaque y luego empuja al rey negro con tu dama. Tu caballo da el último golpe.
+Tu dama persigue al rey de h7 a g5, y tu caballo da mate en f3.
+El molino
+Tu torre da jaque poniéndose delante de tu alfil, en la diagonal del rey. En cuanto se va, es tu alfil el que da jaque: tu torre puede ir adonde quiera. Es la idea del molino.
+Pon tu torre delante de tu alfil, con jaque. Luego hazla salir: tu alfil dará jaque.
+El rey va a h8. Tu torre sale, tu alfil da jaque. La dama negra se interpone, tu alfil la toma, luego se interpone la torre negra, y tu alfil da mate en f6.
+La misma idea, con tu alfil en d4.
+El rey va a h8. Tu torre sale, tu alfil da jaque, la torre negra se interpone, y tu alfil da mate en f6.
+El molino que come
+El mismo molino, pero esta vez tu torre toma una pieza cada vez que sale. En cada salida, tu alfil da jaque: las negras tienen que ocuparse de su rey, y tu torre come lo que quiere.
+Pon tu torre en g7 con jaque y luego toma el peón de f7: tu alfil dará jaque.
+El rey va a h8. Tu torre toma en f7, y tu alfil da jaque. Tu torre también ataca la torre de f8, y las negras primero tienen que parar el jaque.
+El molino gira dos veces: tu torre toma en f7, vuelve a g7 y luego va a por el alfil.
+Tu torre toma en f7, vuelve a g7 con jaque y luego toma el alfil de d7, siempre con el jaque de tu alfil de b2.
+Un jaque, y luego la dama
+Tu peón está casi al final, pero una pieza negra lo vigila. Primero un jaque: gana el tiempo necesario, o aleja la pieza que molesta.
+La torre de d8 puede volver para parar tu peón de a6. Da jaque con tu torre para cambiarla.
+El rey se aparta, y tomas la torre de d8. Si el rey recaptura en d8, está demasiado lejos para parar tu peón de a6.
+La torre de d8 vuelve a a8, y tu peón queda parado. Primero cambia las torres.
+Primero un jaque de tu peón de e6. Después, tus dos peones coronan.
+Tu peón da jaque en e7, el otro avanza a g7. Una dama nueva se entrega en e8, el rey la toma, y el otro peón da mate en g8.
+El jefe: el molino
+El ordenador juega en el nivel 4, pero le falta un alfil. Cuando un peón llegue al final, elige bien tu nueva pieza. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Sabes coronar y hacer girar tus piezas.
+Calcular hasta el final
+Tres, cuatro, cinco jugadas seguidas, todas forzadas, hasta el mate: las ves antes de jugar la primera.
+Tres jaques, un mate
+Cada jugada es un jaque, y el rey negro solo tiene una o dos respuestas. Antes de jugar, sigue la línea en tu cabeza hasta el mate.
+Mate en tres jugadas, todas con jaque. Empieza tu dama.
+Tu dama persigue al rey hasta h6, tu caballo lo empuja a h5, y tu dama da mate en g5.
+Mate en tres jugadas. Tu dama y tu torre trabajan juntas.
+Tu dama empuja al rey a h8, tu torre da jaque en e8, el alfil se interpone, y das mate en g8.
+La dama y el alfil
+Tu dama y tu alfil persiguen juntos al rey. Cuatro jugadas, todas con jaque.
+Mate en cuatro jugadas. Empieza tu dama, sigue tu alfil.
+Dama a h6, alfil a c4, dama a e6, y tu dama da mate en f7.
+Mate en cuatro jugadas. Tu dama da dos jaques, luego tu alfil. Tu torre termina.
+Dama a g5 y luego a g6, tu alfil da jaque en f6, y tu torre toma la torre de d8: mate.
+El rey perseguido
+El rey negro cree que escapa hacia el borde. Cada jaque le quita una casilla, hasta que no le queda ninguna.
+Mate en cuatro jugadas con tu dama. Tu torre de h7 controla la séptima fila.
+Tu dama da jaque en e5 y luego en b8, toma el caballo de c8 y después la dama de d8: mate.
+Mate en cuatro jugadas. Tus dos torres y tu caballo dan un jaque cada uno.
+Torre a g7, caballo a c6, la otra torre a e1, y la torre de g7 da mate en g8.
+Tomar por el camino
+En medio de la línea, una jugada toma una pieza, con jaque. Una captura no quiere decir que se acabó: cuenta bien hasta el mate.
+Mate en cuatro jugadas. Tu dama empieza con un jaque en h6.
+La torre negra se interpone en g7, tu dama la toma con jaque. Tu torre da jaque en e5, el caballo se interpone, y tu torre lo toma: mate.
+Mate en cuatro jugadas. Tu dama da dos jaques, luego tu torre se entrega en e6.
+La torre negra se interpone dos veces delante de tu dama. Tu torre toma en e6, el caballo la recupera, y tu dama da mate en e6.
+Hasta el mate
+Las más largas: cuatro y cinco jugadas. Si una jugada no es jaque, el rival tiene tiempo de defenderse. Busca siempre primero el jaque.
+Mate en cuatro jugadas con tus dos torres. Tu caballo de e6 controla casillas alrededor del rey.
+Tus torres dan jaque una tras otra, en f6, f7 y h6, y luego la torre de f7 da mate en f8.
+Mate en cinco jugadas. Empieza tu dama, y tu torre se le une en la séptima fila.
+Dama a d8, torre a g7, luego tu torre toma todo lo que se interpone, y tu dama da mate en a8.
+El jefe: hasta el final
+El ordenador juega en el nivel 3, con un peón de menos. Antes de cada jaque, mira adónde puede ir el rey. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Calculas hasta el final.

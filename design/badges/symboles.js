@@ -371,6 +371,11 @@ const S = {
   ch_sauver: [P("k", G) + A("lifebuoy"), "argent"],
   ch_intermediaire: [P("q", G) + A("pause-circle"), "or"],
   defendre_fini: [F("cooking-pot"), "or"],
+  /* Section Autour de l'echiquier (05/12, a valider sur planche) : chapitres 39 a 41, et la section. */
+  ch_pendule: [P("p", G) + A("ticket"), "argent"],
+  ch_makruk: [MK("s"), "argent"],
+  ch_histoire: [P("k", G) + A("clock-counter-clockwise"), "or"],
+  autour_fini: [F("suitcase-rolling"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

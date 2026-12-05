@@ -1,0 +1,16 @@
+fen 4q1k1/4Pp1p/6pb/8/p7/1p4P1/1B1N3P/4Q1K1 w - - 0 38
+avant a5a4 depuis 4q1k1/4Pp1p/6pb/p7/8/1p4P1/1B1N3P/4Q1K1 b - - 0 37
+8 . . . . q . k .
+7 . . . . P p . p
+6 . . . . . . p b
+5 . . . . . . . .
+4 p . . . . . . .
+3 . p . . . . P .
+2 . B . N . . . P
+1 . . . . Q . K .
+  a b c d e f g h
+Qe5:1263 Nc4:526 Kf2:473 h3:451 h4:434 Ne4:399 Kf1:351 Qe4:346
+echecs : 
+prises : Nxb3:334
+  Qe5 Be3+ Qxe3 a3 Bxa3 f6 Qe6+ Kg7 Bb2
+  Nc4 a3 Bxa3 Bg5 Qe5 Bxe7 Qxe7 Qxe7 Bxe7

@@ -1,0 +1,16 @@
+fen 3k3r/p5p1/1pR2n2/7p/3P4/P5PB/1P3P1P/3K4 w - - 1 26
+avant d5f6 depuis 3k3r/p5p1/1pR5/3n3p/3P4/P5PB/1P3P1P/3K4 b - - 0 25
+8 . . . k . . . r
+7 p . . . . . p .
+6 . p R . . n . .
+5 . . . . . . . p
+4 . . . P . . . .
+3 P . . . . . P B
+2 . P . . . P . P
+1 . . . K . . . .
+  a b c d e f g h
+Rc8+:593 Bf5:422 Ke2:387 Kd2:381 a4:380 Be6:376 f4:369 Ke1:369
+echecs : Rc8+:593 Rd6+:339
+prises : Rxf6:-56 Rxb6:-460
+  Rc8+ Ke7 Rxh8 Ne4 Bg2 Nd6 Rxh5 Kf6 Bf1
+  Bf5 Ke7 Rc7+ Kd6 Rxg7 Kd5 Rxa7 Kxd4 h4

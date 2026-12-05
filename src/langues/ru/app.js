@@ -1724,6 +1724,7 @@ module.exports = {
 "Resume":"Продолжить",
 "Take a break":"Сделать паузу",
 "Looking for your opponent… Games in progress will finish soon.":"Ищем тебе соперника… Текущие партии скоро закончатся.",
+"Looking for your opponent…":"Ищем тебе соперника…",
 "The dot: playing now.":"Точка: сейчас играет.",
 "The ranking starts after the first games.":"Таблица появится после первых партий.",
 "{n} g.":"{n} п.",

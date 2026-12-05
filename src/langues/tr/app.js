@@ -1722,6 +1722,7 @@ module.exports = {
 "Resume":"Devam et",
 "Take a break":"Mola ver",
 "Looking for your opponent… Games in progress will finish soon.":"Rakibin aranıyor… Süren oyunlar birazdan biter.",
+"Looking for your opponent…":"Rakibin aranıyor…",
 "The dot: playing now.":"Nokta: şu an oynuyor.",
 "The ranking starts after the first games.":"Sıralama ilk oyunlardan sonra başlar.",
 "{n} g.":"{n} o.",

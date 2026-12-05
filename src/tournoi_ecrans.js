@@ -142,13 +142,16 @@ function tnCarteHtml(c) {
     '<span class="tn-quand">' + quand + "</span>" +
     (desc ? '<span class="jouer-desc">' + echapper(desc) + "</span>" : "") +
     (ferme ? '<span class="tn-ferme">' + echapper(ferme) + "</span>" : "") +
-    (go || tnRappelLien() ? '<span class="tn-liens">' + (go ? '<span class="jouer-go">' + echapper(go) + "</span>" : "") + tnRappelLien() + "</span>" : "") + "</span>";
+    (go || tnRappelLien(c) ? '<span class="tn-liens">' + (go ? '<span class="jouer-go">' + echapper(go) + "</span>" : "") + tnRappelLien(c) + "</span>" : "") + "</span>";
 }
 /* Rappel des tournois (2026-12-01, choix d'Alexandre : DANS la carte, a cote
    de « Les regles → ») : il ouvre « Mes tournois » sur les deux interrupteurs.
-   Pas pour une porte fermee, ni sans notifications possibles sur l'appareil. */
-function tnRappelLien() {
+   Pas pour une porte fermee, ni sans notifications possibles sur l'appareil.
+   Seulement avant l'ouverture des inscriptions : le rappel part a 16 h 50,
+   apres il n'a plus rien a dire (essai du 5/12). */
+function tnRappelLien(c) {
   const j = TN.j;
+  if (!c || c.etat !== "avant") return "";
   if (!j || !j.actif || j.ferme || !j.cle || typeof notifsCas !== "function" || notifsCas() === "non") return "";
   return '<span class="jouer-go tn-rappel" data-tn-rappel="1">' + tnE(j.rappel ? "Reminder on →" : "Notify me →") + "</span>";
 }
@@ -290,6 +293,14 @@ function tnAreneOuvrir() {
    partie du tournoi. */
 abonner("ecran", "tournoi", {
   apres() {
+    /* L'adresse dit #tournoi tant que l'arene est ouverte : une page
+       rechargee y revient (notifs.js lit #tournoi au chargement), au lieu de
+       l'accueil (essai du 5/12). L'etat de l'historique est garde tel quel. */
+    try {
+      const ici = location.pathname + location.search;
+      if (mode === "tournoi" && location.hash !== "#tournoi") window.history.replaceState(window.history.state, "", ici + "#tournoi");
+      else if (mode !== "tournoi" && location.hash === "#tournoi") window.history.replaceState(window.history.state, "", ici);
+    } catch (e) {}
     if (!tnWs && !tnVoulu) return;
     if (mode === "tournoi") return;
     if (mode === "friend" && TN.partie && (TN.entrant || directId === TN.partie)) return;
@@ -369,7 +380,8 @@ function tnAreneHtml() {
   else if (m.phase === "prolongation") milieu = tnStatut(t(tnNb(m.jeu) === 1 ? "No new games. Provisional ranking: 1 game still in progress." : "No new games. Provisional ranking: {n} games still in progress.", { n: tnNb(m.jeu) }));
   else if (moi.pause) milieu = tnStatut(t(moi.office ? "You are on a break: you did not play your first move twice in a row. Resume when you are ready." : "You are on a break: you will not be paired.")) + tnBouton("reprise", "Resume", true);
   else if (moi.libre && moi.libre > now) milieu = tnAttente(moi.libre, "before your next game") + tnBouton("pause", "Take a break");
-  else milieu = tnStatut(t("Looking for your opponent… Games in progress will finish soon.")) + tnBouton("pause", "Take a break");
+  /* « Les parties en cours vont bientot finir » seulement s'il y en a (essai du 5/12). */
+  else milieu = tnStatut(t(tnNb(m.jeu) ? "Looking for your opponent… Games in progress will finish soon." : "Looking for your opponent…")) + tnBouton("pause", "Take a break");
   return tnTete(m.phase === "jeu" || m.phase === "prolongation" ? sous : tnMeta(meta), tuiles) + milieu +
     '<p class="eyebrow">' + tnE("Ranking") + "</p>" + tnClassement(m) +
     '<p class="cp-note">' + echapper(tnJoueurs(tnNb(m.n))) + ". " + tnE("The dot: playing now.") + "</p>";

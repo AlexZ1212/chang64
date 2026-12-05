@@ -1722,6 +1722,7 @@ module.exports = {
 "Resume":"Lanjutkan",
 "Take a break":"Istirahat",
 "Looking for your opponent… Games in progress will finish soon.":"Mencari lawanmu… Permainan yang berlangsung akan segera selesai.",
+"Looking for your opponent…":"Mencari lawanmu…",
 "The dot: playing now.":"Titik: sedang bermain.",
 "The ranking starts after the first games.":"Peringkat dimulai setelah permainan pertama.",
 "{n} g.":"{n} p.",

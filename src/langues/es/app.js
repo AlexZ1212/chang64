@@ -1724,6 +1724,7 @@ module.exports = {
 "Resume":"Volver",
 "Take a break":"Hacer una pausa",
 "Looking for your opponent… Games in progress will finish soon.":"Buscando a tu rival… Las partidas en curso terminarán pronto.",
+"Looking for your opponent…":"Buscando a tu rival…",
 "The dot: playing now.":"El punto: jugando ahora.",
 "The ranking starts after the first games.":"La clasificación empieza tras las primeras partidas.",
 "{n} g.":"{n} p.",

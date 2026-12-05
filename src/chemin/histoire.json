@@ -1,0 +1,820 @@
+{
+  "id": "histoire",
+  "libre": true,
+  "titre": {
+    "en": "The great games of history",
+    "fr": "Les grandes parties de l'histoire",
+    "es": "Las grandes partidas de la historia",
+    "pt": "As grandes partidas da história",
+    "de": "Die großen Partien der Geschichte",
+    "ru": "Великие партии истории",
+    "it": "Le grandi partite della storia",
+    "tr": "Tarihin büyük oyunları",
+    "pl": "Wielkie partie historii",
+    "id": "Partai-partai besar dalam sejarah"
+  },
+  "desc": {
+    "en": "Five famous games, from 1851 to 1912. Your turn to find the moves that made them famous.",
+    "fr": "Cinq parties célèbres, de 1851 à 1912. À toi de trouver les coups qui les ont rendues célèbres.",
+    "es": "Cinco partidas famosas, de 1851 a 1912. Te toca encontrar las jugadas que las hicieron famosas.",
+    "pt": "Cinco partidas famosas, de 1851 a 1912. A sua vez de achar os lances que as tornaram famosas.",
+    "de": "Fünf berühmte Partien, von 1851 bis 1912. Jetzt bist du dran: Finde die Züge, die sie berühmt gemacht haben.",
+    "ru": "Пять знаменитых партий, с 1851 по 1912 год. Твоя очередь найти ходы, которые их прославили.",
+    "it": "Cinque partite famose, dal 1851 al 1912. Tocca a te trovare le mosse che le hanno rese famose.",
+    "tr": "1851'den 1912'ye beş ünlü oyun. Onları ünlü yapan hamleleri bulma sırası sende.",
+    "pl": "Pięć słynnych partii, od 1851 do 1912 roku. Twoja kolej, by znaleźć ruchy, które je rozsławiły.",
+    "id": "Lima partai terkenal, dari 1851 sampai 1912. Giliranmu menemukan langkah yang membuatnya terkenal."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Réti against Tartakower, 1910",
+        "fr": "Réti contre Tartakower, 1910",
+        "es": "Réti contra Tartakower, 1910",
+        "pt": "Réti contra Tartakower, 1910",
+        "de": "Réti gegen Tartakower, 1910",
+        "ru": "Рети против Тартаковера, 1910",
+        "it": "Réti contro Tartakower, 1910",
+        "tr": "Réti - Tartakower, 1910",
+        "pl": "Réti przeciw Tartakowerowi, 1910",
+        "id": "Réti melawan Tartakower, 1910"
+      },
+      "intro": {
+        "en": "An eleven-move game, played in Vienna in 1910 between Richard Réti and Savielly Tartakower, two great players of the time. The black king stayed in the center, and the d-file is open in front of your rook.",
+        "fr": "Une partie de onze coups, jouée à Vienne en 1910 entre Richard Réti et Savielly Tartakower, deux grands joueurs de l'époque. Le roi noir est resté au centre, et la colonne d est ouverte devant ta tour.",
+        "es": "Una partida de once jugadas, jugada en Viena en 1910 entre Richard Réti y Savielly Tartakower, dos grandes jugadores de la época. El rey negro se quedó en el centro, y la columna d está abierta delante de tu torre.",
+        "pt": "Uma partida de onze lances, jogada em Viena em 1910 entre Richard Réti e Savielly Tartakower, dois grandes jogadores da época. O rei preto ficou no centro, e a coluna d está aberta na frente da sua torre.",
+        "de": "Eine Partie von elf Zügen, gespielt 1910 in Wien zwischen Richard Réti und Savielly Tartakower, zwei großen Spielern ihrer Zeit. Der schwarze König ist in der Mitte geblieben, und die d-Linie ist vor deinem Turm offen.",
+        "ru": "Партия из одиннадцати ходов, сыгранная в Вене в 1910 году между Рихардом Рети и Савелием Тартаковером, двумя великими шахматистами того времени. Чёрный король остался в центре, а вертикаль d открыта перед твоей ладьёй.",
+        "it": "Una partita di undici mosse, giocata a Vienna nel 1910 tra Richard Réti e Savielly Tartakower, due grandi giocatori dell'epoca. Il re nero è rimasto al centro, e la colonna d è aperta davanti alla tua torre.",
+        "tr": "1910'da Viyana'da, dönemin iki büyük oyuncusu Richard Réti ile Savielly Tartakower arasında oynanan on bir hamlelik bir oyun. Siyah şah merkezde kalmış, ve d dikeyi kalenin önünde açık.",
+        "pl": "Partia jedenastu ruchów, rozegrana w Wiedniu w 1910 roku między Richardem Rétim a Ksawerym Tartakowerem, dwoma wielkimi graczami tamtych czasów. Czarny król został w centrum, a linia d jest otwarta przed twoją wieżą.",
+        "id": "Partai sebelas langkah, dimainkan di Wina pada 1910 antara Richard Réti dan Savielly Tartakower, dua pemain besar pada masanya. Raja hitam tetap di tengah, dan lajur d terbuka di depan bentengmu."
+      },
+      "exos": [
+        {
+          "fen": "rnbQkb1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR b kq - 1 9",
+          "avant": "e8d8",
+          "sol": [
+            "d2g5"
+          ],
+          "reponse": "d8c7",
+          "consigne": {
+            "en": "The black king has just taken your queen on d8. Checkmate in two moves, starting with a double check.",
+            "fr": "Le roi noir vient de prendre ta dame en d8. Mate en deux coups, en commençant par un échec double.",
+            "es": "El rey negro acaba de capturar tu dama en d8. Da mate en dos jugadas, empezando con un jaque doble.",
+            "pt": "O rei preto acabou de capturar a sua dama em d8. Dê mate em dois lances, começando com um xeque duplo.",
+            "de": "Der schwarze König hat gerade deine Dame auf d8 geschlagen. Setz in zwei Zügen matt, beginnend mit einem Doppelschach.",
+            "ru": "Чёрный король только что взял твоего ферзя на d8. Поставь мат в два хода, начав с двойного шаха.",
+            "it": "Il re nero ha appena preso la tua donna in d8. Dai matto in due mosse, cominciando con uno scacco doppio.",
+            "tr": "Siyah şah az önce d8'de vezirini aldı. Çifte şahla başlayarak iki hamlede mat et.",
+            "pl": "Czarny król właśnie zbił twojego hetmana na d8. Daj mata w dwóch ruchach, zaczynając od podwójnego szacha.",
+            "id": "Raja hitam baru saja memakan menterimu di d8. Beri mat dalam dua langkah, dimulai dengan skak ganda."
+          },
+          "ensuite": {
+            "en": "The king goes to c7. Checkmate.",
+            "fr": "Le roi va en c7. Fais mat.",
+            "es": "El rey va a c7. Da mate.",
+            "pt": "O rei vai para c7. Dê mate.",
+            "de": "Der König geht nach c7. Setz matt.",
+            "ru": "Король идёт на c7. Поставь мат.",
+            "it": "Il re va in c7. Dai matto.",
+            "tr": "Şah c7'ye gidiyor. Mat et.",
+            "pl": "Król idzie na c7. Daj mata.",
+            "id": "Raja pergi ke c7. Beri mat."
+          },
+          "apres": {
+            "en": "Checkmate. In the game as published in 1910, Tartakower resigns after the bishop goes to g5. If the king goes to e8, the rook mates on d8.",
+            "fr": "Mat. Dans la partie publiée en 1910, Tartakower abandonne après le fou en g5. Si le roi va en e8, la tour mate en d8.",
+            "es": "Mate. En la partida publicada en 1910, Tartakower abandona tras el alfil a g5. Si el rey va a e8, la torre da mate en d8.",
+            "pt": "Mate. Na partida publicada em 1910, Tartakower abandona depois do bispo em g5. Se o rei for para e8, a torre dá mate em d8.",
+            "de": "Matt. In der 1910 veröffentlichten Partie gibt Tartakower nach dem Läuferzug nach g5 auf. Geht der König nach e8, setzt der Turm auf d8 matt.",
+            "ru": "Мат. В партии, опубликованной в 1910 году, Тартаковер сдаётся после хода слоном на g5. Если король пойдёт на e8, ладья ставит мат на d8.",
+            "it": "Matto. Nella partita pubblicata nel 1910, Tartakower abbandona dopo l'alfiere in g5. Se il re va in e8, la torre dà matto in d8.",
+            "tr": "Mat. 1910'da yayımlanan oyunda Tartakower, fil g5'e gelince terk ediyor. Şah e8'e giderse kale d8'de mat eder.",
+            "pl": "Mat. W partii opublikowanej w 1910 roku Tartakower poddaje się po ruchu gońcem na g5. Jeśli król pójdzie na e8, wieża matuje na d8.",
+            "id": "Mat. Dalam partai yang diterbitkan pada 1910, Tartakower menyerah setelah gajah ke g5. Jika raja pergi ke e8, benteng memberi mat di d8."
+          }
+        },
+        {
+          "fen": "rnb1kb1r/pp3ppp/2p2n2/4q3/4N3/3Q4/PPPB1PPP/2KR1BNR b kq - 1 8",
+          "avant": "f6e4",
+          "sol": [
+            "d3d8"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black knight takes on e4. Réti finds an incredible move: he gives up his queen, with check.",
+            "fr": "Le cavalier noir prend en e4. Réti trouve un coup incroyable : sa dame se donne, avec échec.",
+            "es": "El caballo negro captura en e4. Réti encuentra una jugada increíble: entrega su dama, con jaque.",
+            "pt": "O cavalo preto captura em e4. Réti encontra um lance incrível: ele entrega a dama, com xeque.",
+            "de": "Der schwarze Springer schlägt auf e4. Réti findet einen unglaublichen Zug: Er opfert seine Dame, mit Schach.",
+            "ru": "Чёрный конь берёт на e4. Рети находит невероятный ход: он отдаёт ферзя с шахом.",
+            "it": "Il cavallo nero prende in e4. Réti trova una mossa incredibile: sacrifica la donna, con scacco.",
+            "tr": "Siyah at e4'te alıyor. Réti inanılmaz bir hamle buluyor: vezirini şah çekerek feda ediyor.",
+            "pl": "Czarny skoczek bije na e4. Réti znajduje niesamowity ruch: oddaje hetmana, z szachem.",
+            "id": "Kuda hitam memakan di e4. Réti menemukan langkah luar biasa: ia mengorbankan menterinya, dengan skak."
+          },
+          "faux": {
+            "*": {
+              "en": "Look at the d8 square, in front of the black king. Your queen goes there with check; the king takes it, then your bishop on d2 opens the file for your rook.",
+              "fr": "Regarde la case d8, devant le roi noir. Ta dame y va avec échec ; le roi la prend, puis ton fou d2 ouvre la colonne à ta tour.",
+              "es": "Mira la casilla d8, delante del rey negro. Tu dama va allí con jaque; el rey la captura, y luego tu alfil de d2 abre la columna a tu torre.",
+              "pt": "Olhe a casa d8, na frente do rei preto. A sua dama vai para lá com xeque; o rei a captura, depois o seu bispo de d2 abre a coluna para a sua torre.",
+              "de": "Schau auf das Feld d8, vor dem schwarzen König. Deine Dame geht mit Schach dorthin; der König schlägt sie, dann öffnet dein Läufer auf d2 deinem Turm die Linie.",
+              "ru": "Посмотри на поле d8 перед чёрным королём. Ферзь идёт туда с шахом; король его берёт, а затем слон с d2 открывает вертикаль твоей ладье.",
+              "it": "Guarda la casa d8, davanti al re nero. La tua donna ci va con scacco; il re la prende, poi il tuo alfiere in d2 apre la colonna alla tua torre.",
+              "tr": "Siyah şahın önündeki d8 karesine bak. Vezirin oraya şah çekerek gider; şah onu alır, sonra d2'deki filin dikeyi kalene açar.",
+              "pl": "Spójrz na pole d8, przed czarnym królem. Twój hetman idzie tam z szachem; król go bije, a potem twój goniec z d2 otwiera linię twojej wieży.",
+              "id": "Lihat petak d8, di depan raja hitam. Menterimu pergi ke sana dengan skak; raja memakannya, lalu gajahmu di d2 membuka lajur untuk bentengmu."
+            }
+          },
+          "apres": {
+            "en": "The king must take the queen. Then the bishop gives a double check with the rook, and mate follows.",
+            "fr": "Le roi doit prendre la dame. Puis le fou fait échec double avec la tour, et le mat suit.",
+            "es": "El rey tiene que capturar la dama. Luego el alfil da jaque doble con la torre, y llega el mate.",
+            "pt": "O rei precisa capturar a dama. Depois o bispo dá xeque duplo com a torre, e o mate vem em seguida.",
+            "de": "Der König muss die Dame schlagen. Dann gibt der Läufer Doppelschach mit dem Turm, und das Matt folgt.",
+            "ru": "Король должен взять ферзя. Затем слон объявляет двойной шах вместе с ладьёй, и следует мат.",
+            "it": "Il re deve prendere la donna. Poi l'alfiere dà scacco doppio con la torre, e segue il matto.",
+            "tr": "Şah veziri almak zorunda. Sonra fil kaleyle birlikte çifte şah çekiyor, ve mat geliyor.",
+            "pl": "Król musi zbić hetmana. Potem goniec daje podwójnego szacha razem z wieżą, i nadchodzi mat.",
+            "id": "Raja harus memakan menteri. Lalu gajah memberi skak ganda bersama benteng, dan mat menyusul."
+          },
+          "suite": [
+            "e8d8",
+            "d2g5",
+            "d8c7",
+            "g5d8"
+          ],
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The Opera Game, 1858",
+        "fr": "La partie de l'Opéra, 1858",
+        "es": "La partida de la Ópera, 1858",
+        "pt": "A partida da Ópera, 1858",
+        "de": "Die Opernpartie, 1858",
+        "ru": "Партия в опере, 1858",
+        "it": "La partita dell'Opera, 1858",
+        "tr": "Opera Oyunu, 1858",
+        "pl": "Partia w operze, 1858",
+        "id": "Partai Opera, 1858"
+      },
+      "intro": {
+        "en": "In Paris, in 1858, during an evening at the opera, the American Paul Morphy, 21 years old, plays against two amateurs who choose Black's moves together: the Duke of Brunswick and Count Isouard. Morphy brings out his pieces fast, and Black falls behind.",
+        "fr": "À Paris, en 1858, pendant une soirée à l'opéra, l'Américain Paul Morphy, 21 ans, joue contre deux amateurs qui choisissent les coups noirs ensemble : le duc de Brunswick et le comte Isouard. Morphy sort ses pièces vite, et les Noirs restent en retard.",
+        "es": "En París, en 1858, durante una velada en la ópera, el estadounidense Paul Morphy, de 21 años, juega contra dos aficionados que eligen juntos las jugadas negras: el duque de Brunswick y el conde Isouard. Morphy saca sus piezas rápido, y las negras se quedan atrasadas.",
+        "pt": "Em Paris, em 1858, durante uma noite na ópera, o americano Paul Morphy, de 21 anos, joga contra dois amadores que escolhem juntos os lances das pretas: o duque de Brunswick e o conde Isouard. Morphy desenvolve as peças rápido, e as pretas ficam para trás.",
+        "de": "In Paris, 1858, an einem Abend in der Oper, spielt der Amerikaner Paul Morphy, 21 Jahre alt, gegen zwei Amateure, die die schwarzen Züge gemeinsam wählen: den Herzog von Braunschweig und den Grafen Isouard. Morphy entwickelt seine Figuren schnell, und Schwarz gerät in Rückstand.",
+        "ru": "В Париже, в 1858 году, во время вечера в опере, американец Пол Морфи, 21 года, играет против двух любителей, которые вместе выбирают ходы за чёрных: герцога Брауншвейгского и графа Изуара. Морфи быстро выводит фигуры, и чёрные отстают.",
+        "it": "A Parigi, nel 1858, durante una serata all'opera, l'americano Paul Morphy, 21 anni, gioca contro due dilettanti che scelgono insieme le mosse del Nero: il duca di Brunswick e il conte Isouard. Morphy sviluppa i pezzi in fretta, e il Nero resta indietro.",
+        "tr": "Paris'te, 1858'de, operadaki bir akşam, 21 yaşındaki Amerikalı Paul Morphy, siyahın hamlelerini birlikte seçen iki amatöre karşı oynuyor: Brunswick Dükü ve Kont Isouard. Morphy taşlarını hızla çıkarıyor, ve siyah geride kalıyor.",
+        "pl": "W Paryżu, w 1858 roku, podczas wieczoru w operze, 21-letni Amerykanin Paul Morphy gra przeciw dwóm amatorom, którzy razem wybierają ruchy czarnych: księciu Brunszwiku i hrabiemu Isouardowi. Morphy szybko wyprowadza figury, a czarne zostają w tyle.",
+        "id": "Di Paris, pada 1858, dalam satu malam di gedung opera, Paul Morphy dari Amerika, 21 tahun, melawan dua amatir yang memilih langkah Hitam bersama-sama: Adipati Brunswick dan Pangeran Isouard. Morphy mengeluarkan buah-buahnya dengan cepat, dan Hitam tertinggal."
+      },
+      "exos": [
+        {
+          "fen": "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9",
+          "avant": "b7b5",
+          "sol": [
+            "c3b5"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black pawn moves to b5 and attacks your bishop. Morphy does not retreat: he gives up his knight to open the way to the black king.",
+            "fr": "Le pion noir avance en b5 et attaque ton fou. Morphy ne recule pas : il donne son cavalier pour ouvrir le chemin vers le roi noir.",
+            "es": "El peón negro avanza a b5 y ataca tu alfil. Morphy no retrocede: entrega su caballo para abrir el camino hacia el rey negro.",
+            "pt": "O peão preto avança para b5 e ataca o seu bispo. Morphy não recua: ele entrega o cavalo para abrir o caminho até o rei preto.",
+            "de": "Der schwarze Bauer rückt nach b5 vor und greift deinen Läufer an. Morphy zieht nicht zurück: Er opfert seinen Springer, um den Weg zum schwarzen König zu öffnen.",
+            "ru": "Чёрная пешка идёт на b5 и нападает на твоего слона. Морфи не отступает: он отдаёт коня, чтобы открыть путь к чёрному королю.",
+            "it": "Il pedone nero avanza in b5 e attacca il tuo alfiere. Morphy non arretra: sacrifica il cavallo per aprire la strada verso il re nero.",
+            "tr": "Siyah piyon b5'e ilerleyip filine saldırıyor. Morphy geri çekilmiyor: siyah şaha giden yolu açmak için atını feda ediyor.",
+            "pl": "Czarny pion idzie na b5 i atakuje twojego gońca. Morphy się nie cofa: oddaje skoczka, by otworzyć drogę do czarnego króla.",
+            "id": "Pion hitam maju ke b5 dan menyerang gajahmu. Morphy tidak mundur: ia mengorbankan kudanya untuk membuka jalan ke raja hitam."
+          },
+          "faux": {
+            "*": {
+              "en": "Do not retreat your bishop. Your knight can take the b5 pawn.",
+              "fr": "Ne recule pas ton fou. Ton cavalier peut prendre le pion b5.",
+              "es": "No retrocedas tu alfil. Tu caballo puede capturar el peón b5.",
+              "pt": "Não recue o seu bispo. O seu cavalo pode capturar o peão b5.",
+              "de": "Zieh deinen Läufer nicht zurück. Dein Springer kann den Bauern b5 schlagen.",
+              "ru": "Не отводи слона. Твой конь может взять пешку b5.",
+              "it": "Non arretrare l'alfiere. Il tuo cavallo può prendere il pedone b5.",
+              "tr": "Filini geri çekme. Atın b5 piyonunu alabilir.",
+              "pl": "Nie cofaj gońca. Twój skoczek może zbić piona b5.",
+              "id": "Jangan mundurkan gajahmu. Kudamu bisa memakan pion b5."
+            }
+          },
+          "apres": {
+            "en": "If Black takes back, your bishop takes on b5 with check, and the black king stays in the middle, without having castled.",
+            "fr": "Si les Noirs reprennent, ton fou prend en b5 avec échec, et le roi noir reste au milieu, sans avoir roqué.",
+            "es": "Si las negras recapturan, tu alfil captura en b5 con jaque, y el rey negro se queda en el medio, sin haber enrocado.",
+            "pt": "Se as pretas retomarem, o seu bispo captura em b5 com xeque, e o rei preto fica no meio, sem ter rocado.",
+            "de": "Schlägt Schwarz zurück, schlägt dein Läufer auf b5 mit Schach, und der schwarze König bleibt in der Mitte, ohne rochiert zu haben.",
+            "ru": "Если чёрные возьмут, твой слон берёт на b5 с шахом, и чёрный король остаётся в центре, так и не рокировав.",
+            "it": "Se il Nero riprende, il tuo alfiere prende in b5 con scacco, e il re nero resta al centro, senza aver arroccato.",
+            "tr": "Siyah geri alırsa filin b5'te şah çekerek alır, ve siyah şah rok yapmadan ortada kalır.",
+            "pl": "Jeśli czarne odbiją, twój goniec bije na b5 z szachem, a czarny król zostaje w środku, bez roszady.",
+            "id": "Jika Hitam memakan balik, gajahmu memakan di b5 dengan skak, dan raja hitam tetap di tengah, tanpa sempat rokade."
+          }
+        },
+        {
+          "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12",
+          "avant": "a8d8",
+          "sol": [
+            "d1d7"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b3a3",
+            "b3b4",
+            "b3d5",
+            "b3e3",
+            "b3e6",
+            "b3f7",
+            "b5a6",
+            "b5c4",
+            "b5d3",
+            "b5e2",
+            "b5f1",
+            "c1d2",
+            "d1d4",
+            "d1d6",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "g5e3",
+            "g5f4",
+            "g5h6"
+          ],
+          "controle": "premier",
+          "consigne": {
+            "en": "The black rook comes to d8. The knight on d7 is pinned in front of its king. Take it with your rook.",
+            "fr": "La tour noire vient en d8. Le cavalier d7 est cloué devant son roi. Prends-le avec ta tour.",
+            "es": "La torre negra llega a d8. El caballo de d7 está clavado delante de su rey. Captúralo con tu torre.",
+            "pt": "A torre preta vem para d8. O cavalo de d7 está cravado na frente do rei. Capture-o com a sua torre.",
+            "de": "Der schwarze Turm kommt nach d8. Der Springer auf d7 ist vor seinem König gefesselt. Schlag ihn mit deinem Turm.",
+            "ru": "Чёрная ладья приходит на d8. Конь на d7 связан перед своим королём. Возьми его ладьёй.",
+            "it": "La torre nera arriva in d8. Il cavallo in d7 è inchiodato davanti al suo re. Prendilo con la tua torre.",
+            "tr": "Siyah kale d8'e geliyor. d7'deki at şahının önünde açmazda. Onu kalenle al.",
+            "pl": "Czarna wieża przychodzi na d8. Skoczek na d7 jest związany przed swoim królem. Zbij go wieżą.",
+            "id": "Benteng hitam datang ke d8. Kuda di d7 terpaku di depan rajanya. Makan dengan bentengmu."
+          },
+          "faux": {
+            "*": {
+              "en": "The knight on d7 cannot move: it protects its king from the bishop on b5. Your rook on d1 takes it.",
+              "fr": "Le cavalier d7 ne peut pas bouger : il protège son roi du fou b5. Ta tour d1 le prend.",
+              "es": "El caballo de d7 no puede moverse: protege a su rey del alfil de b5. Tu torre de d1 lo captura.",
+              "pt": "O cavalo de d7 não pode se mexer: ele protege o rei do bispo de b5. A sua torre de d1 o captura.",
+              "de": "Der Springer auf d7 kann sich nicht bewegen: Er schützt seinen König vor dem Läufer auf b5. Dein Turm auf d1 schlägt ihn.",
+              "ru": "Конь на d7 не может двинуться: он закрывает своего короля от слона на b5. Ладья с d1 берёт его.",
+              "it": "Il cavallo in d7 non può muoversi: protegge il suo re dall'alfiere in b5. La tua torre in d1 lo prende.",
+              "tr": "d7'deki at kımıldayamaz: şahını b5'teki filden koruyor. d1'deki kalen onu alır.",
+              "pl": "Skoczek na d7 nie może się ruszyć: osłania swojego króla przed gońcem z b5. Twoja wieża z d1 go bije.",
+              "id": "Kuda di d7 tidak bisa bergerak: ia melindungi rajanya dari gajah di b5. Bentengmu di d1 memakannya."
+            }
+          },
+          "mieux": {
+            "en": "This move can be played, but Morphy found something stronger: taking the pinned knight.",
+            "fr": "Ce coup se joue, mais Morphy a trouvé plus fort : prendre le cavalier cloué.",
+            "es": "Esta jugada vale, pero Morphy encontró algo más fuerte: capturar el caballo clavado.",
+            "pt": "Esse lance é possível, mas Morphy achou algo mais forte: capturar o cavalo cravado.",
+            "de": "Dieser Zug geht, aber Morphy hat etwas Stärkeres gefunden: den gefesselten Springer zu schlagen.",
+            "ru": "Так можно играть, но Морфи нашёл ход сильнее: взять связанного коня.",
+            "it": "Questa mossa si può giocare, ma Morphy ha trovato di meglio: prendere il cavallo inchiodato.",
+            "tr": "Bu hamle oynanabilir, ama Morphy daha güçlüsünü buldu: açmazdaki atı almak.",
+            "pl": "Ten ruch można zagrać, ale Morphy znalazł coś mocniejszego: zbić związanego skoczka.",
+            "id": "Langkah ini boleh, tapi Morphy menemukan yang lebih kuat: memakan kuda yang terpaku."
+          },
+          "apres": {
+            "en": "The black rook takes back, then your second rook comes to d1. Black has more pieces, but they cannot move.",
+            "fr": "La tour noire reprend, puis ta deuxième tour vient en d1. Les Noirs ont plus de pièces, mais elles ne bougent pas.",
+            "es": "La torre negra recaptura, y luego tu segunda torre llega a d1. Las negras tienen más piezas, pero no pueden moverse.",
+            "pt": "A torre preta retoma, depois a sua segunda torre vem para d1. As pretas têm mais peças, mas elas não se mexem.",
+            "de": "Der schwarze Turm schlägt zurück, dann kommt dein zweiter Turm nach d1. Schwarz hat mehr Figuren, aber sie können sich nicht bewegen.",
+            "ru": "Чёрная ладья забирает, затем твоя вторая ладья приходит на d1. У чёрных больше фигур, но они не могут двинуться.",
+            "it": "La torre nera riprende, poi la tua seconda torre arriva in d1. Il Nero ha più pezzi, ma non possono muoversi.",
+            "tr": "Siyah kale geri alıyor, sonra ikinci kalen d1'e geliyor. Siyahın daha çok taşı var, ama kımıldayamıyorlar.",
+            "pl": "Czarna wieża odbija, a potem twoja druga wieża przychodzi na d1. Czarne mają więcej figur, ale nie mogą się ruszyć.",
+            "id": "Benteng hitam memakan balik, lalu benteng keduamu datang ke d1. Hitam punya lebih banyak buah, tapi semuanya tidak bisa bergerak."
+          }
+        },
+        {
+          "fen": "4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 15",
+          "avant": "f6d7",
+          "sol": [
+            "b3b8"
+          ],
+          "reponse": "d7b8",
+          "consigne": {
+            "en": "Morphy finishes in two moves. Give up your queen with check, then checkmate.",
+            "fr": "Morphy finit en deux coups. Donne ta dame avec échec, puis fais mat.",
+            "es": "Morphy termina en dos jugadas. Entrega tu dama con jaque, y luego da mate.",
+            "pt": "Morphy termina em dois lances. Entregue a sua dama com xeque, depois dê mate.",
+            "de": "Morphy macht es in zwei Zügen fertig. Opfere deine Dame mit Schach, dann setz matt.",
+            "ru": "Морфи заканчивает в два хода. Отдай ферзя с шахом, затем поставь мат.",
+            "it": "Morphy chiude in due mosse. Sacrifica la donna con scacco, poi dai matto.",
+            "tr": "Morphy iki hamlede bitiriyor. Vezirini şah çekerek feda et, sonra mat et.",
+            "pl": "Morphy kończy w dwóch ruchach. Oddaj hetmana z szachem, potem daj mata.",
+            "id": "Morphy menyelesaikan dalam dua langkah. Korbankan menterimu dengan skak, lalu beri mat."
+          },
+          "ensuite": {
+            "en": "The knight takes your queen. Checkmate.",
+            "fr": "Le cavalier prend ta dame. Fais mat.",
+            "es": "El caballo captura tu dama. Da mate.",
+            "pt": "O cavalo captura a sua dama. Dê mate.",
+            "de": "Der Springer schlägt deine Dame. Setz matt.",
+            "ru": "Конь берёт твоего ферзя. Поставь мат.",
+            "it": "Il cavallo prende la tua donna. Dai matto.",
+            "tr": "At vezirini alıyor. Mat et.",
+            "pl": "Skoczek bije twojego hetmana. Daj mata.",
+            "id": "Kuda memakan menterimu. Beri mat."
+          },
+          "apres": {
+            "en": "Checkmate, with the rook, protected by the bishop on g5. Morphy gave up almost all his pieces, and he won.",
+            "fr": "Mat, avec la tour, protégée par le fou g5. Morphy a donné presque toutes ses pièces, et il a gagné.",
+            "es": "Mate, con la torre, protegida por el alfil de g5. Morphy entregó casi todas sus piezas, y ganó.",
+            "pt": "Mate, com a torre, protegida pelo bispo de g5. Morphy entregou quase todas as peças, e ganhou.",
+            "de": "Matt, mit dem Turm, gedeckt vom Läufer auf g5. Morphy hat fast alle seine Figuren geopfert, und er hat gewonnen.",
+            "ru": "Мат ладьёй под защитой слона на g5. Морфи отдал почти все свои фигуры и выиграл.",
+            "it": "Matto, con la torre, protetta dall'alfiere in g5. Morphy ha dato quasi tutti i suoi pezzi, e ha vinto.",
+            "tr": "Mat, g5'teki filin koruduğu kaleyle. Morphy neredeyse bütün taşlarını verdi, ve kazandı.",
+            "pl": "Mat wieżą, bronioną przez gońca z g5. Morphy oddał prawie wszystkie figury, i wygrał.",
+            "id": "Mat, dengan benteng, dilindungi gajah di g5. Morphy mengorbankan hampir semua buahnya, dan ia menang."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The Immortal Game, 1851",
+        "fr": "L'Immortelle, 1851",
+        "es": "La Inmortal, 1851",
+        "pt": "A Imortal, 1851",
+        "de": "Die Unsterbliche, 1851",
+        "ru": "Бессмертная партия, 1851",
+        "it": "L'Immortale, 1851",
+        "tr": "Ölümsüz Oyun, 1851",
+        "pl": "Nieśmiertelna, 1851",
+        "id": "Partai Abadi, 1851"
+      },
+      "intro": {
+        "en": "In London, in 1851, during a break in the first great international tournament, Adolf Anderssen plays a friendly game against Lionel Kieseritzky. He gives up a bishop, both rooks and his queen. In 1855, Ernst Falkbeer calls it \"the Immortal Game\".",
+        "fr": "À Londres, en 1851, pendant une pause du premier grand tournoi international, Adolf Anderssen joue une partie amicale contre Lionel Kieseritzky. Il donne un fou, ses deux tours et sa dame. En 1855, Ernst Falkbeer l'appelle « l'Immortelle ».",
+        "es": "En Londres, en 1851, durante una pausa del primer gran torneo internacional, Adolf Anderssen juega una partida amistosa contra Lionel Kieseritzky. Entrega un alfil, sus dos torres y su dama. En 1855, Ernst Falkbeer la llama «la Inmortal».",
+        "pt": "Em Londres, em 1851, durante uma pausa do primeiro grande torneio internacional, Adolf Anderssen joga uma partida amistosa contra Lionel Kieseritzky. Ele entrega um bispo, as duas torres e a dama. Em 1855, Ernst Falkbeer a chama de \"a Imortal\".",
+        "de": "In London, 1851, in einer Pause des ersten großen internationalen Turniers, spielt Adolf Anderssen eine freie Partie gegen Lionel Kieseritzky. Er opfert einen Läufer, beide Türme und seine Dame. 1855 nennt Ernst Falkbeer sie „die Unsterbliche“.",
+        "ru": "В Лондоне, в 1851 году, в перерыве первого большого международного турнира, Адольф Андерсен играет товарищескую партию с Лионелем Кизерицким. Он отдаёт слона, обе ладьи и ферзя. В 1855 году Эрнст Фалькбеер называет её «Бессмертной».",
+        "it": "A Londra, nel 1851, durante una pausa del primo grande torneo internazionale, Adolf Anderssen gioca una partita amichevole contro Lionel Kieseritzky. Sacrifica un alfiere, le due torri e la donna. Nel 1855 Ernst Falkbeer la chiama «l'Immortale».",
+        "tr": "Londra'da, 1851'de, ilk büyük uluslararası turnuvanın bir arasında Adolf Anderssen, Lionel Kieseritzky'ye karşı bir dostluk oyunu oynuyor. Bir fil, iki kalesini ve vezirini feda ediyor. 1855'te Ernst Falkbeer ona \"Ölümsüz Oyun\" diyor.",
+        "pl": "W Londynie, w 1851 roku, podczas przerwy w pierwszym wielkim turnieju międzynarodowym, Adolf Anderssen gra towarzyską partię z Lionelem Kieseritzkym. Oddaje gońca, obie wieże i hetmana. W 1855 roku Ernst Falkbeer nazywa ją „Nieśmiertelną”.",
+        "id": "Di London, pada 1851, saat jeda turnamen internasional besar yang pertama, Adolf Anderssen memainkan partai persahabatan melawan Lionel Kieseritzky. Ia mengorbankan satu gajah, kedua bentengnya, dan menterinya. Pada 1855, Ernst Falkbeer menyebutnya \"Partai Abadi\"."
+      },
+      "exos": [
+        {
+          "fen": "rnb1k1nr/p2p1ppp/3B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 b kq - 1 20",
+          "avant": "b8a6",
+          "sol": [
+            "f5g7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Black has taken both your rooks. You still have your queen, a bishop and two knights. Start with a check by a knight.",
+            "fr": "Les Noirs ont pris tes deux tours. Il te reste ta dame, un fou et deux cavaliers. Commence par un échec avec un cavalier.",
+            "es": "Las negras han capturado tus dos torres. Te quedan tu dama, un alfil y dos caballos. Empieza con un jaque de caballo.",
+            "pt": "As pretas capturaram as suas duas torres. Restam a sua dama, um bispo e dois cavalos. Comece com um xeque de cavalo.",
+            "de": "Schwarz hat deine beiden Türme geschlagen. Dir bleiben deine Dame, ein Läufer und zwei Springer. Fang mit einem Springerschach an.",
+            "ru": "Чёрные взяли обе твои ладьи. У тебя остались ферзь, слон и два коня. Начни с шаха конём.",
+            "it": "Il Nero ha preso le tue due torri. Ti restano la donna, un alfiere e due cavalli. Comincia con uno scacco di cavallo.",
+            "tr": "Siyah iki kaleni de aldı. Vezirin, bir filin ve iki atın kaldı. Bir at şahıyla başla.",
+            "pl": "Czarne zbiły obie twoje wieże. Zostały ci hetman, goniec i dwa skoczki. Zacznij od szacha skoczkiem.",
+            "id": "Hitam sudah memakan kedua bentengmu. Tersisa menteri, satu gajah, dan dua kuda. Mulailah dengan skak kuda."
+          },
+          "faux": {
+            "*": {
+              "en": "Your knight on f5 can take on g7 with check.",
+              "fr": "Ton cavalier f5 peut prendre en g7 avec échec.",
+              "es": "Tu caballo de f5 puede capturar en g7 con jaque.",
+              "pt": "O seu cavalo de f5 pode capturar em g7 com xeque.",
+              "de": "Dein Springer auf f5 kann auf g7 mit Schach schlagen.",
+              "ru": "Конь с f5 может взять на g7 с шахом.",
+              "it": "Il tuo cavallo in f5 può prendere in g7 con scacco.",
+              "tr": "f5'teki atın g7'de şah çekerek alabilir.",
+              "pl": "Twój skoczek z f5 może zbić na g7 z szachem.",
+              "id": "Kudamu di f5 bisa memakan di g7 dengan skak."
+            }
+          },
+          "apres": {
+            "en": "The black king must run to d8. Your queen, your bishop and your knights already surround it.",
+            "fr": "Le roi noir doit fuir en d8. Ta dame, ton fou et tes cavaliers l'entourent déjà.",
+            "es": "El rey negro tiene que huir a d8. Tu dama, tu alfil y tus caballos ya lo rodean.",
+            "pt": "O rei preto precisa fugir para d8. A sua dama, o seu bispo e os seus cavalos já o cercam.",
+            "de": "Der schwarze König muss nach d8 fliehen. Deine Dame, dein Läufer und deine Springer umzingeln ihn schon.",
+            "ru": "Чёрный король должен бежать на d8. Ферзь, слон и кони уже окружают его.",
+            "it": "Il re nero deve fuggire in d8. La tua donna, il tuo alfiere e i tuoi cavalli lo circondano già.",
+            "tr": "Siyah şah d8'e kaçmak zorunda. Vezirin, filin ve atların onu zaten sarıyor.",
+            "pl": "Czarny król musi uciekać na d8. Twój hetman, goniec i skoczki już go otaczają.",
+            "id": "Raja hitam harus lari ke d8. Menteri, gajah, dan kuda-kudamu sudah mengepungnya."
+          }
+        },
+        {
+          "fen": "r1b1k1nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 b kq - 0 21",
+          "avant": "e8d8",
+          "sol": [
+            "f3f6"
+          ],
+          "reponse": "g8f6",
+          "consigne": {
+            "en": "Checkmate in two moves. The first one gives up your queen, with check.",
+            "fr": "Mate en deux coups. Le premier donne ta dame, avec échec.",
+            "es": "Da mate en dos jugadas. La primera entrega tu dama, con jaque.",
+            "pt": "Dê mate em dois lances. O primeiro entrega a sua dama, com xeque.",
+            "de": "Setz in zwei Zügen matt. Der erste opfert deine Dame, mit Schach.",
+            "ru": "Поставь мат в два хода. Первым ты отдаёшь ферзя с шахом.",
+            "it": "Dai matto in due mosse. La prima sacrifica la tua donna, con scacco.",
+            "tr": "İki hamlede mat et. İlki vezirini şah çekerek feda eder.",
+            "pl": "Daj mata w dwóch ruchach. Pierwszy oddaje hetmana, z szachem.",
+            "id": "Beri mat dalam dua langkah. Langkah pertama mengorbankan menterimu, dengan skak."
+          },
+          "ensuite": {
+            "en": "The knight takes your queen. Checkmate with a minor piece.",
+            "fr": "Le cavalier prend ta dame. Fais mat avec une petite pièce.",
+            "es": "El caballo captura tu dama. Da mate con una pieza menor.",
+            "pt": "O cavalo captura a sua dama. Dê mate com uma peça menor.",
+            "de": "Der Springer schlägt deine Dame. Setz mit einer Leichtfigur matt.",
+            "ru": "Конь берёт твоего ферзя. Поставь мат лёгкой фигурой.",
+            "it": "Il cavallo prende la tua donna. Dai matto con un pezzo leggero.",
+            "tr": "At vezirini alıyor. Hafif bir taşla mat et.",
+            "pl": "Skoczek bije twojego hetmana. Daj mata lekką figurą.",
+            "id": "Kuda memakan menterimu. Beri mat dengan buah ringan."
+          },
+          "apres": {
+            "en": "Checkmate, with the bishop. The two knights guard the black king's last squares.",
+            "fr": "Mat, avec le fou. Les deux cavaliers gardent les dernières cases du roi noir.",
+            "es": "Mate, con el alfil. Los dos caballos cubren las últimas casillas del rey negro.",
+            "pt": "Mate, com o bispo. Os dois cavalos controlam as últimas casas do rei preto.",
+            "de": "Matt, mit dem Läufer. Die beiden Springer decken die letzten Felder des schwarzen Königs.",
+            "ru": "Мат слоном. Два коня держат последние поля чёрного короля.",
+            "it": "Matto, con l'alfiere. I due cavalli controllano le ultime case del re nero.",
+            "tr": "Mat, filin ile. İki at siyah şahın son karelerini koruyor.",
+            "pl": "Mat gońcem. Dwa skoczki pilnują ostatnich pól czarnego króla.",
+            "id": "Mat, dengan gajah. Kedua kuda menjaga petak-petak terakhir raja hitam."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The Evergreen Game, 1852",
+        "fr": "La partie toujours verte, 1852",
+        "es": "La Siempreviva, 1852",
+        "pt": "A Sempre-Viva, 1852",
+        "de": "Die Immergrüne, 1852",
+        "ru": "Вечнозелёная партия, 1852",
+        "it": "La Sempreverde, 1852",
+        "tr": "Her Dem Taze Oyun, 1852",
+        "pl": "Wiecznie zielona, 1852",
+        "id": "Partai Selalu Hijau, 1852"
+      },
+      "intro": {
+        "en": "Anderssen again, against his student Jean Dufresne, in 1852, probably in Berlin. In 1879, Wilhelm Steinitz compared it to an evergreen branch in Anderssen's crown. It has been called the Evergreen ever since.",
+        "fr": "Anderssen encore, contre son élève Jean Dufresne, en 1852, sans doute à Berlin. En 1879, Wilhelm Steinitz la compare à une branche toujours verte dans la couronne d'Anderssen. En anglais, on l'appelle depuis l'Evergreen.",
+        "es": "Otra vez Anderssen, contra su alumno Jean Dufresne, en 1852, probablemente en Berlín. En 1879, Wilhelm Steinitz la compara con una rama siempre verde en la corona de Anderssen. En inglés se la llama desde entonces la Evergreen.",
+        "pt": "Anderssen de novo, contra o seu aluno Jean Dufresne, em 1852, provavelmente em Berlim. Em 1879, Wilhelm Steinitz a compara a um ramo sempre verde na coroa de Anderssen. Em inglês, ela é chamada desde então de Evergreen.",
+        "de": "Wieder Anderssen, gegen seinen Schüler Jean Dufresne, 1852, wohl in Berlin. 1879 vergleicht Wilhelm Steinitz sie mit einem immergrünen Zweig im Lorbeerkranz Anderssens. Auf Englisch heißt sie seitdem Evergreen.",
+        "ru": "Снова Андерсен, против своего ученика Жана Дюфрена, в 1852 году, вероятно, в Берлине. В 1879 году Вильгельм Стейниц сравнивает её с вечнозелёной ветвью в венке Андерсена. По-английски её с тех пор называют Evergreen.",
+        "it": "Ancora Anderssen, contro il suo allievo Jean Dufresne, nel 1852, probabilmente a Berlino. Nel 1879 Wilhelm Steinitz la paragona a un ramo sempreverde nella corona di Anderssen. In inglese da allora la si chiama Evergreen.",
+        "tr": "Yine Anderssen, öğrencisi Jean Dufresne'e karşı, 1852'de, büyük olasılıkla Berlin'de. 1879'da Wilhelm Steinitz onu Anderssen'in tacındaki her dem yeşil bir dala benzetiyor. İngilizcede o günden beri Evergreen diye anılıyor.",
+        "pl": "Znowu Anderssen, przeciw swojemu uczniowi Jeanowi Dufresne'owi, w 1852 roku, zapewne w Berlinie. W 1879 roku Wilhelm Steinitz porównuje ją do wiecznie zielonej gałązki w wieńcu Anderssena. Po angielsku od tamtej pory nazywa się Evergreen.",
+        "id": "Anderssen lagi, melawan muridnya Jean Dufresne, pada 1852, kemungkinan di Berlin. Pada 1879, Wilhelm Steinitz membandingkannya dengan ranting yang selalu hijau di mahkota Anderssen. Dalam bahasa Inggris, partai ini sejak itu disebut Evergreen."
+      },
+      "exos": [
+        {
+          "fen": "1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/3RR1K1 b - - 2 19",
+          "avant": "h5f3",
+          "sol": [
+            "e1e7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black queen takes your knight and threatens your king. Do not take it back: take the knight on e7 with check.",
+            "fr": "La dame noire prend ton cavalier et menace ton roi. Ne la reprends pas : prends le cavalier e7 avec échec.",
+            "es": "La dama negra captura tu caballo y amenaza a tu rey. No la recaptures: captura el caballo de e7 con jaque.",
+            "pt": "A dama preta captura o seu cavalo e ameaça o seu rei. Não a retome: capture o cavalo de e7 com xeque.",
+            "de": "Die schwarze Dame schlägt deinen Springer und bedroht deinen König. Schlag sie nicht: Schlag den Springer auf e7 mit Schach.",
+            "ru": "Чёрный ферзь берёт твоего коня и угрожает твоему королю. Не забирай его: возьми коня на e7 с шахом.",
+            "it": "La donna nera prende il tuo cavallo e minaccia il tuo re. Non riprenderla: prendi il cavallo in e7 con scacco.",
+            "tr": "Siyah vezir atını alıyor ve şahını tehdit ediyor. Onu geri alma: e7'deki atı şah çekerek al.",
+            "pl": "Czarny hetman bije twojego skoczka i grozi twojemu królowi. Nie odbijaj go: zbij skoczka na e7 z szachem.",
+            "id": "Menteri hitam memakan kudamu dan mengancam rajamu. Jangan makan balik: makan kuda di e7 dengan skak."
+          },
+          "faux": {
+            "*": {
+              "en": "Your rook on e1 takes on e7 with check. Black has no time to take on g2.",
+              "fr": "Ta tour e1 prend en e7 avec échec. Les Noirs n'ont pas le temps de prendre en g2.",
+              "es": "Tu torre de e1 captura en e7 con jaque. Las negras no tienen tiempo de capturar en g2.",
+              "pt": "A sua torre de e1 captura em e7 com xeque. As pretas não têm tempo de capturar em g2.",
+              "de": "Dein Turm auf e1 schlägt auf e7 mit Schach. Schwarz hat keine Zeit, auf g2 zu schlagen.",
+              "ru": "Ладья с e1 берёт на e7 с шахом. У чёрных нет времени взять на g2.",
+              "it": "La tua torre in e1 prende in e7 con scacco. Il Nero non ha il tempo di prendere in g2.",
+              "tr": "e1'deki kalen e7'de şah çekerek alıyor. Siyahın g2'de almaya zamanı yok.",
+              "pl": "Twoja wieża z e1 bije na e7 z szachem. Czarne nie mają czasu zbić na g2.",
+              "id": "Bentengmu di e1 memakan di e7 dengan skak. Hitam tidak sempat memakan di g2."
+            }
+          },
+          "apres": {
+            "en": "The knight on c6 must take back your rook. Your queen now has a check on d7.",
+            "fr": "Le cavalier c6 doit reprendre ta tour. Ta dame a maintenant un échec en d7.",
+            "es": "El caballo de c6 tiene que recapturar tu torre. Tu dama tiene ahora un jaque en d7.",
+            "pt": "O cavalo de c6 precisa retomar a sua torre. A sua dama agora tem um xeque em d7.",
+            "de": "Der Springer auf c6 muss deinen Turm zurückschlagen. Deine Dame hat jetzt ein Schach auf d7.",
+            "ru": "Конь с c6 должен забрать твою ладью. Теперь у ферзя есть шах на d7.",
+            "it": "Il cavallo in c6 deve riprendere la tua torre. La tua donna ha ora uno scacco in d7.",
+            "tr": "c6'daki at kaleni geri almak zorunda. Vezirinin artık d7'de bir şahı var.",
+            "pl": "Skoczek z c6 musi odbić twoją wieżę. Twój hetman ma teraz szacha na d7.",
+            "id": "Kuda di c6 harus memakan balik bentengmu. Menterimu sekarang punya skak di d7."
+          }
+        },
+        {
+          "fen": "1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",
+          "avant": "c6e7",
+          "sol": [
+            "a4d7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your queen gives itself up on d7, with check. The king will have to take it, and your two bishops will do the rest.",
+            "fr": "Ta dame se donne en d7, avec échec. Le roi devra la prendre, et tes deux fous feront le reste.",
+            "es": "Tu dama se entrega en d7, con jaque. El rey tendrá que capturarla, y tus dos alfiles harán el resto.",
+            "pt": "A sua dama se entrega em d7, com xeque. O rei terá de capturá-la, e os seus dois bispos farão o resto.",
+            "de": "Deine Dame opfert sich auf d7, mit Schach. Der König muss sie schlagen, und deine beiden Läufer erledigen den Rest.",
+            "ru": "Ферзь отдаёт себя на d7 с шахом. Король должен будет его взять, а два слона доделают остальное.",
+            "it": "La tua donna si sacrifica in d7, con scacco. Il re dovrà prenderla, e i tuoi due alfieri faranno il resto.",
+            "tr": "Vezirin d7'de şah çekerek kendini feda ediyor. Şah onu almak zorunda kalacak, ve iki filin gerisini halledecek.",
+            "pl": "Twój hetman poświęca się na d7, z szachem. Król będzie musiał go zbić, a twoje dwa gońce zrobią resztę.",
+            "id": "Menterimu berkorban di d7, dengan skak. Raja harus memakannya, dan kedua gajahmu menyelesaikan sisanya."
+          },
+          "faux": {
+            "*": {
+              "en": "Your queen can take on d7 with check. The king takes it, then your bishops do the rest.",
+              "fr": "Ta dame peut prendre en d7 avec échec. Le roi la prend, puis tes fous font le reste.",
+              "es": "Tu dama puede capturar en d7 con jaque. El rey la captura, y luego tus alfiles hacen el resto.",
+              "pt": "A sua dama pode capturar em d7 com xeque. O rei a captura, depois os seus bispos fazem o resto.",
+              "de": "Deine Dame kann auf d7 mit Schach schlagen. Der König schlägt sie, dann erledigen deine Läufer den Rest.",
+              "ru": "Ферзь может взять на d7 с шахом. Король его берёт, а дальше слоны делают остальное.",
+              "it": "La tua donna può prendere in d7 con scacco. Il re la prende, poi i tuoi alfieri fanno il resto.",
+              "tr": "Vezirin d7'de şah çekerek alabilir. Şah onu alır, sonra fillerin gerisini halleder.",
+              "pl": "Twój hetman może zbić na d7 z szachem. Król go bije, a potem gońce robią resztę.",
+              "id": "Menterimu bisa memakan di d7 dengan skak. Raja memakannya, lalu gajah-gajahmu menyelesaikan sisanya."
+            }
+          },
+          "apres": {
+            "en": "The king takes the queen, then your bishops give check in turn, with the help of the rook on d1. Checkmate on e7.",
+            "fr": "Le roi prend la dame, puis tes fous font échec à tour de rôle, avec l'aide de la tour d1. Mat en e7.",
+            "es": "El rey captura la dama, y luego tus alfiles dan jaque por turnos, con la ayuda de la torre de d1. Mate en e7.",
+            "pt": "O rei captura a dama, depois os seus bispos dão xeque um de cada vez, com a ajuda da torre de d1. Mate em e7.",
+            "de": "Der König schlägt die Dame, dann geben deine Läufer abwechselnd Schach, mit Hilfe des Turms auf d1. Matt auf e7.",
+            "ru": "Король берёт ферзя, затем слоны по очереди объявляют шах с помощью ладьи на d1. Мат на e7.",
+            "it": "Il re prende la donna, poi i tuoi alfieri danno scacco a turno, con l'aiuto della torre in d1. Matto in e7.",
+            "tr": "Şah veziri alıyor, sonra fillerin d1'deki kalenin yardımıyla sırayla şah çekiyor. e7'de mat.",
+            "pl": "Król bije hetmana, potem twoje gońce na zmianę dają szacha, z pomocą wieży z d1. Mat na e7.",
+            "id": "Raja memakan menteri, lalu gajah-gajahmu bergantian memberi skak, dibantu benteng di d1. Mat di e7."
+          },
+          "suite": [
+            "e8d7",
+            "d3f5",
+            "d7e8",
+            "f5d7",
+            "e8f8",
+            "a3e7"
+          ],
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The king hunt, 1912",
+        "fr": "La chasse au roi, 1912",
+        "es": "La caza del rey, 1912",
+        "pt": "A caça ao rei, 1912",
+        "de": "Die Königsjagd, 1912",
+        "ru": "Охота на короля, 1912",
+        "it": "La caccia al re, 1912",
+        "tr": "Şah avı, 1912",
+        "pl": "Polowanie na króla, 1912",
+        "id": "Perburuan raja, 1912"
+      },
+      "intro": {
+        "en": "In London, on 29 October 1912, Edward Lasker plays a friendly game against George Thomas. He gives up his queen, and the black king crosses the whole board, from g8 all the way to g1, where it gets checkmated. Edward Lasker is not Emanuel Lasker, the world champion.",
+        "fr": "À Londres, le 29 octobre 1912, Edward Lasker joue une partie amicale contre George Thomas. Il donne sa dame, et le roi noir traverse tout l'échiquier, de g8 jusqu'à g1, où il reçoit le mat. Edward Lasker n'est pas Emanuel Lasker, le champion du monde.",
+        "es": "En Londres, el 29 de octubre de 1912, Edward Lasker juega una partida amistosa contra George Thomas. Entrega su dama, y el rey negro cruza todo el tablero, de g8 hasta g1, donde recibe el mate. Edward Lasker no es Emanuel Lasker, el campeón del mundo.",
+        "pt": "Em Londres, em 29 de outubro de 1912, Edward Lasker joga uma partida amistosa contra George Thomas. Ele entrega a dama, e o rei preto atravessa o tabuleiro inteiro, de g8 até g1, onde leva mate. Edward Lasker não é Emanuel Lasker, o campeão mundial.",
+        "de": "In London, am 29. Oktober 1912, spielt Edward Lasker eine freie Partie gegen George Thomas. Er opfert seine Dame, und der schwarze König wandert über das ganze Brett, von g8 bis g1, wo er mattgesetzt wird. Edward Lasker ist nicht Emanuel Lasker, der Weltmeister.",
+        "ru": "В Лондоне, 29 октября 1912 года, Эдвард Ласкер играет товарищескую партию с Джорджем Томасом. Он отдаёт ферзя, и чёрный король пересекает всю доску, с g8 до g1, где получает мат. Эдвард Ласкер — не Эмануил Ласкер, чемпион мира.",
+        "it": "A Londra, il 29 ottobre 1912, Edward Lasker gioca una partita amichevole contro George Thomas. Sacrifica la donna, e il re nero attraversa tutta la scacchiera, da g8 fino a g1, dove riceve il matto. Edward Lasker non è Emanuel Lasker, il campione del mondo.",
+        "tr": "Londra'da, 29 Ekim 1912'de, Edward Lasker, George Thomas'a karşı bir dostluk oyunu oynuyor. Vezirini feda ediyor, ve siyah şah bütün tahtayı g8'den g1'e kadar geçip orada mat oluyor. Edward Lasker, dünya şampiyonu Emanuel Lasker değildir.",
+        "pl": "W Londynie, 29 października 1912 roku, Edward Lasker gra towarzyską partię z George'em Thomasem. Oddaje hetmana, a czarny król przechodzi przez całą szachownicę, od g8 aż do g1, gdzie dostaje mata. Edward Lasker to nie Emanuel Lasker, mistrz świata.",
+        "id": "Di London, pada 29 Oktober 1912, Edward Lasker memainkan partai persahabatan melawan George Thomas. Ia mengorbankan menterinya, dan raja hitam menyeberangi seluruh papan, dari g8 sampai g1, tempat ia terkena mat. Edward Lasker bukan Emanuel Lasker, sang juara dunia."
+      },
+      "exos": [
+        {
+          "fen": "rn1q1rk1/pbpp2pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R b KQ - 5 10",
+          "avant": "d8e7",
+          "sol": [
+            "h5h7"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "Your queen gives itself up on h7, with check. The black king must take it, and your knights will chase it.",
+            "fr": "Ta dame se donne en h7, avec échec. Le roi noir doit la prendre, et tes cavaliers vont le chasser.",
+            "es": "Tu dama se entrega en h7, con jaque. El rey negro tiene que capturarla, y tus caballos van a perseguirlo.",
+            "pt": "A sua dama se entrega em h7, com xeque. O rei preto precisa capturá-la, e os seus cavalos vão caçá-lo.",
+            "de": "Deine Dame opfert sich auf h7, mit Schach. Der schwarze König muss sie schlagen, und deine Springer werden ihn jagen.",
+            "ru": "Ферзь отдаёт себя на h7 с шахом. Чёрный король должен его взять, а твои кони погонят его дальше.",
+            "it": "La tua donna si sacrifica in h7, con scacco. Il re nero deve prenderla, e i tuoi cavalli gli daranno la caccia.",
+            "tr": "Vezirin h7'de şah çekerek kendini feda ediyor. Siyah şah onu almak zorunda, ve atların onu kovalayacak.",
+            "pl": "Twój hetman poświęca się na h7, z szachem. Czarny król musi go zbić, a twoje skoczki ruszą w pogoń.",
+            "id": "Menterimu berkorban di h7, dengan skak. Raja hitam harus memakannya, dan kuda-kudamu akan memburunya."
+          },
+          "faux": {
+            "*": {
+              "en": "Your queen can take the h7 pawn with check. The king must take it.",
+              "fr": "Ta dame peut prendre le pion h7 avec échec. Le roi doit la prendre.",
+              "es": "Tu dama puede capturar el peón h7 con jaque. El rey tiene que capturarla.",
+              "pt": "A sua dama pode capturar o peão h7 com xeque. O rei precisa capturá-la.",
+              "de": "Deine Dame kann den Bauern h7 mit Schach schlagen. Der König muss sie schlagen.",
+              "ru": "Ферзь может взять пешку h7 с шахом. Король должен его взять.",
+              "it": "La tua donna può prendere il pedone h7 con scacco. Il re deve prenderla.",
+              "tr": "Vezirin h7 piyonunu şah çekerek alabilir. Şah onu almak zorunda.",
+              "pl": "Twój hetman może zbić piona h7 z szachem. Król musi go zbić.",
+              "id": "Menterimu bisa memakan pion h7 dengan skak. Raja harus memakannya."
+            }
+          },
+          "apres": {
+            "en": "The king takes the queen. It will not stop before the first rank.",
+            "fr": "Le roi prend la dame. Il ne s'arrêtera plus avant la première rangée.",
+            "es": "El rey captura la dama. Ya no se detendrá antes de la primera fila.",
+            "pt": "O rei captura a dama. Ele não vai parar antes da primeira fileira.",
+            "de": "Der König schlägt die Dame. Er hält erst auf der ersten Reihe an.",
+            "ru": "Король берёт ферзя. Он не остановится до первой горизонтали.",
+            "it": "Il re prende la donna. Non si fermerà prima della prima traversa.",
+            "tr": "Şah veziri alıyor. Birinci yataya kadar durmayacak.",
+            "pl": "Król bije hetmana. Nie zatrzyma się przed pierwszym rzędem.",
+            "id": "Raja memakan menteri. Ia tidak akan berhenti sebelum baris pertama."
+          }
+        },
+        {
+          "fen": "rn3r2/pbppq1pk/1p2pN2/4N3/3P4/3B4/PPP2PPP/R3K2R b KQ - 0 12",
+          "avant": "h7h6",
+          "sol": [
+            "e5g4"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black king is on h6. One of your knights gives check on g4: which one?",
+            "fr": "Le roi noir est en h6. Un de tes cavaliers fait échec en g4 : lequel ?",
+            "es": "El rey negro está en h6. Uno de tus caballos da jaque en g4: ¿cuál?",
+            "pt": "O rei preto está em h6. Um dos seus cavalos dá xeque em g4: qual?",
+            "de": "Der schwarze König steht auf h6. Einer deiner Springer gibt auf g4 Schach: welcher?",
+            "ru": "Чёрный король на h6. Один из твоих коней объявляет шах с g4: какой?",
+            "it": "Il re nero è in h6. Uno dei tuoi cavalli dà scacco in g4: quale?",
+            "tr": "Siyah şah h6'da. Atlarından biri g4'ten şah çekiyor: hangisi?",
+            "pl": "Czarny król stoi na h6. Jeden z twoich skoczków daje szacha z g4: który?",
+            "id": "Raja hitam ada di h6. Salah satu kudamu memberi skak di g4: yang mana?"
+          },
+          "faux": {
+            "f6g4": {
+              "en": "The knight on f6 also gives check, but the black king finds the h5 square, and there is no more mate.",
+              "fr": "Le cavalier f6 fait échec aussi, mais le roi noir trouve la case h5, et il n'y a plus de mat.",
+              "es": "El caballo de f6 también da jaque, pero el rey negro encuentra la casilla h5, y ya no hay mate.",
+              "pt": "O cavalo de f6 também dá xeque, mas o rei preto encontra a casa h5, e não há mais mate.",
+              "de": "Der Springer auf f6 gibt auch Schach, aber der schwarze König findet das Feld h5, und es gibt kein Matt mehr.",
+              "ru": "Конь с f6 тоже объявляет шах, но чёрный король находит поле h5, и мата больше нет.",
+              "it": "Anche il cavallo in f6 dà scacco, ma il re nero trova la casa h5, e il matto non c'è più.",
+              "tr": "f6'daki at da şah çeker, ama siyah şah h5 karesini bulur, ve artık mat yoktur.",
+              "pl": "Skoczek z f6 też daje szacha, ale czarny król znajduje pole h5, i mata już nie ma.",
+              "id": "Kuda dari f6 juga memberi skak, tapi raja hitam menemukan petak h5, dan tidak ada mat lagi."
+            },
+            "*": {
+              "en": "Give check on g4 with the knight on e5.",
+              "fr": "Fais échec en g4 avec le cavalier e5.",
+              "es": "Da jaque en g4 con el caballo de e5.",
+              "pt": "Dê xeque em g4 com o cavalo de e5.",
+              "de": "Gib auf g4 Schach mit dem Springer von e5.",
+              "ru": "Объяви шах с g4 конём с e5.",
+              "it": "Dai scacco in g4 con il cavallo in e5.",
+              "tr": "e5'teki atla g4'ten şah çek.",
+              "pl": "Daj szacha z g4 skoczkiem z e5.",
+              "id": "Beri skak di g4 dengan kuda dari e5."
+            }
+          },
+          "apres": {
+            "en": "The knight on e5 gives check, and the one on f6 guards the squares behind. The king must move forward to g5.",
+            "fr": "Le cavalier e5 fait échec, et celui de f6 garde les cases de retour. Le roi doit avancer en g5.",
+            "es": "El caballo de e5 da jaque, y el de f6 cubre las casillas de vuelta. El rey tiene que avanzar a g5.",
+            "pt": "O cavalo de e5 dá xeque, e o de f6 controla as casas de volta. O rei precisa avançar para g5.",
+            "de": "Der Springer von e5 gibt Schach, und der auf f6 deckt die Felder zurück. Der König muss nach g5 vorrücken.",
+            "ru": "Конь с e5 объявляет шах, а конь на f6 держит поля для отступления. Король должен идти вперёд на g5.",
+            "it": "Il cavallo in e5 dà scacco, e quello in f6 controlla le case all'indietro. Il re deve avanzare in g5.",
+            "tr": "e5'teki at şah çekiyor, ve f6'daki geri dönüş karelerini koruyor. Şah g5'e ilerlemek zorunda.",
+            "pl": "Skoczek z e5 daje szacha, a ten na f6 pilnuje pól odwrotu. Król musi iść naprzód na g5.",
+            "id": "Kuda dari e5 memberi skak, dan kuda di f6 menjaga petak untuk mundur. Raja harus maju ke g5."
+          }
+        },
+        {
+          "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BPkR/R3K3 b Q - 4 17",
+          "avant": "g2g1",
+          "sol": [
+            "e1d2",
+            "e1c1"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "The black king has reached g1. Checkmate. Lasker did it with his king.",
+            "fr": "Le roi noir est arrivé en g1. Fais mat. Lasker l'a fait avec son roi.",
+            "es": "El rey negro ha llegado a g1. Da mate. Lasker lo hizo con su rey.",
+            "pt": "O rei preto chegou a g1. Dê mate. Lasker fez isso com o rei.",
+            "de": "Der schwarze König ist auf g1 angekommen. Setz matt. Lasker hat es mit seinem König getan.",
+            "ru": "Чёрный король дошёл до g1. Поставь мат. Ласкер сделал это своим королём.",
+            "it": "Il re nero è arrivato in g1. Dai matto. Lasker l'ha fatto con il suo re.",
+            "tr": "Siyah şah g1'e vardı. Mat et. Lasker bunu kendi şahıyla yaptı.",
+            "pl": "Czarny król dotarł na g1. Daj mata. Lasker zrobił to swoim królem.",
+            "id": "Raja hitam sudah tiba di g1. Beri mat. Lasker melakukannya dengan rajanya."
+          },
+          "faux": {
+            "*": {
+              "en": "Your king can step off the first rank: the rook on a1 then sees all the way to g1.",
+              "fr": "Ton roi peut s'écarter de la première rangée : la tour a1 voit alors jusqu'en g1.",
+              "es": "Tu rey puede apartarse de la primera fila: la torre de a1 ve entonces hasta g1.",
+              "pt": "O seu rei pode sair da primeira fileira: a torre de a1 passa então a ver até g1.",
+              "de": "Dein König kann die erste Reihe verlassen: Dann sieht der Turm auf a1 bis nach g1.",
+              "ru": "Твой король может уйти с первой горизонтали: тогда ладья с a1 видит до самого g1.",
+              "it": "Il tuo re può lasciare la prima traversa: la torre in a1 vede allora fino a g1.",
+              "tr": "Şahın birinci yataydan çekilebilir: o zaman a1'deki kale g1'e kadar görür.",
+              "pl": "Twój król może zejść z pierwszego rzędu: wtedy wieża z a1 widzi aż do g1.",
+              "id": "Rajamu bisa meninggalkan baris pertama: benteng di a1 lalu bisa melihat sampai g1."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. The white king steps aside and the rook on a1 gives check. Queenside castling also gave checkmate.",
+            "fr": "Mat. Le roi blanc s'écarte et la tour a1 fait échec. Le grand roque faisait mat aussi.",
+            "es": "Mate. El rey blanco se aparta y la torre de a1 da jaque. El enroque largo también daba mate.",
+            "pt": "Mate. O rei branco sai da frente e a torre de a1 dá xeque. O roque grande também dava mate.",
+            "de": "Matt. Der weiße König geht zur Seite, und der Turm auf a1 gibt Schach. Die lange Rochade setzte auch matt.",
+            "ru": "Мат. Белый король отходит в сторону, и ладья с a1 объявляет шах. Длинная рокировка тоже давала мат.",
+            "it": "Matto. Il re bianco si sposta e la torre in a1 dà scacco. Anche l'arrocco lungo dava matto.",
+            "tr": "Mat. Beyaz şah kenara çekiliyor ve a1'deki kale şah çekiyor. Uzun rok da mat ediyordu.",
+            "pl": "Mat. Biały król usuwa się na bok, a wieża z a1 daje szacha. Długa roszada też dawała mata.",
+            "id": "Mat. Raja putih menyingkir dan benteng di a1 memberi skak. Rokade panjang juga memberi mat."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10",
+    "niveau": 2,
+    "titre": {
+      "en": "The boss: in Morphy's place",
+      "fr": "Le boss : à la place de Morphy",
+      "es": "El jefe: en lugar de Morphy",
+      "pt": "O chefão: no lugar de Morphy",
+      "de": "Der Boss: an Morphys Stelle",
+      "ru": "Босс: на месте Морфи",
+      "it": "Il boss: al posto di Morphy",
+      "tr": "Boss: Morphy'nin yerinde",
+      "pl": "Boss: na miejscu Morphy'ego",
+      "id": "Bos: menggantikan Morphy"
+    },
+    "intro": {
+      "en": "The Opera Game, at the moment the black pawn comes to b5. You have White, in Morphy's place. The computer plays Black at level 2: your turn to win.",
+      "fr": "La partie de l'Opéra, au moment où le pion noir vient en b5. Tu as les Blancs, à la place de Morphy. L'ordinateur joue les Noirs au niveau 2 : à toi de gagner.",
+      "es": "La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 2: te toca ganar.",
+      "pt": "A partida da Ópera, no momento em que o peão preto chega a b5. Você está de brancas, no lugar de Morphy. O computador joga de pretas no nível 2: a sua vez de ganhar.",
+      "de": "Die Opernpartie, in dem Moment, in dem der schwarze Bauer nach b5 kommt. Du hast Weiß, an Morphys Stelle. Der Computer spielt Schwarz auf Stufe 2: Jetzt bist du dran, gewinne.",
+      "ru": "Партия в опере, в момент, когда чёрная пешка приходит на b5. У тебя белые, на месте Морфи. Компьютер играет чёрными на уровне 2: твоя очередь побеждать.",
+      "it": "La partita dell'Opera, nel momento in cui il pedone nero arriva in b5. Hai il Bianco, al posto di Morphy. Il computer gioca il Nero al livello 2: tocca a te vincere.",
+      "tr": "Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 2. seviyede oynuyor: kazanma sırası sende.",
+      "pl": "Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 2: twoja kolej, by wygrać.",
+      "id": "Partai Opera, saat pion hitam tiba di b5. Kamu memegang Putih, menggantikan Morphy. Komputer memegang Hitam di level 2: giliranmu untuk menang."
+    },
+    "gagne": {
+      "en": "You won, like Morphy in 1858!",
+      "fr": "Gagné, comme Morphy en 1858 !",
+      "es": "¡Ganada, como Morphy en 1858!",
+      "pt": "Vitória, como Morphy em 1858!",
+      "de": "Gewonnen, wie Morphy 1858!",
+      "ru": "Победа, как у Морфи в 1858 году!",
+      "it": "Vinto, come Morphy nel 1858!",
+      "tr": "Kazandın, 1858'deki Morphy gibi!",
+      "pl": "Wygrana, jak Morphy w 1858 roku!",
+      "id": "Menang, seperti Morphy pada 1858!"
+    }
+  }
+}

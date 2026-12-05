@@ -1,0 +1,193 @@
+Akhir permainan lanjutan
+Akhir permainan yang paling sering kamu temui, dan yang jarang terlihat: benteng, pion bebas, menteri lawan pion, skakmat langka.
+Akhir permainan benteng
+Akhir permainan yang paling sering: bentengmu di belakang pionmu, raja lawan terpotong, dan bertahan dari belakang.
+Bentengmu di belakang pionmu
+Pion bebas paling baik maju dengan benteng di belakangnya: makin jauh ia maju, makin luas ruang bentengmu untuk membelanya.
+Pionmu di c6 adalah pion bebas, dan benteng hitam menunggunya di c8. Taruh bentengmu di belakangnya.
+Dari c2, bentengmu membela pionmu di seluruh kolom: di c6, lalu di c7 jika ia maju.
+Kamu tidak akan menang lagi.
+Ide yang sama di sisi lain: pionmu di f6 adalah pion bebas. Taruh bentengmu di belakangnya.
+Dari f2, bentengmu membela pionmu di seluruh kolom: di f6, lalu di f7 jika ia maju.
+Memotong raja
+Raja lawan ingin berdiri di depan pionmu. Taruh bentengmu di kolom antara raja itu dan pionmu: ia tak bisa lewat lagi.
+Raja hitam ingin kembali ke depan pionmu di c5. Potong jalannya dengan bentengmu.
+Bentengmu memegang kolom d: raja hitam tak bisa lagi menyeberang ke sisi pionmu.
+Ide pelajaran ini: bentengmu ke d1, di antara raja hitam dan pionmu.
+Cari kolom di antara raja hitam dan pionmu.
+Raja hitam ingin kembali ke depan pionmu di d5. Potong jalannya.
+Bentengmu memegang kolom e: raja hitam tak bisa lagi menyeberang ke sisi pionmu.
+Ide pelajaran ini: bentengmu ke e1, di antara raja hitam dan pionmu.
+Raja tetap dekat pionnya
+Pionmu tinggal satu langkah lagi jadi menteri, dan benteng lawan memberi skak. Rajamu harus menghindar, tapi tetap di samping pionnya: kalau tidak, raja lawan datang memakannya.
+Benteng hitam memberi skak. Ke mana rajamu pergi?
+Rajamu membela pionmu di c7: raja hitam tak akan bisa memakannya.
+Ide pelajaran ini: rajamu tetap di samping pionmu.
+Jaga rajamu tetap di samping pionmu.
+Benteng hitam akan memakan bentengmu.
+Rajamu akan menjauh dari pionnya: kamu tidak akan menang lagi.
+Skak lagi. Ke mana rajamu pergi kali ini?
+Rajamu membela pionmu di g7: raja hitam tak akan bisa memakannya.
+Jebakan baris ketujuh
+Pionmu ada di baris ketujuh, bentengmu di depannya, benteng lawan di belakangnya. Jika raja lawan juga ada di baris ketujuh, minggirkan bentengmu: jika benteng lawan memakan pionmu, sebuah skak memenangkannya.
+Raja hitam ada di d7, di baris ketujuh. Siapkan jebakan dengan bentengmu.
+Jika benteng hitam memakan pionmu, bentengmu memberi skak di h7, dan memakan benteng hitam pada langkah berikutnya.
+Ide pelajaran ini: bentengmu meninggalkan kolom a, jauh dari raja hitam, di baris kedelapan.
+Jaga bentengmu di baris kedelapan, jauh dari raja hitam.
+Jebakan yang sama, di sisi lain: raja hitam ada di e7.
+Jika benteng hitam memakan pionmu, bentengmu memberi skak di a7, dan memakan benteng hitam pada langkah berikutnya.
+Ide pelajaran ini: bentengmu meninggalkan kolom h, jauh dari raja hitam, di baris kedelapan.
+Skak dari belakang
+Kamu bertahan melawan raja dan pion. Saat pion maju, ia tak lagi melindungi rajanya: kirim bentengmu jauh ke belakang, untuk memberi skak.
+Pion hitam baru saja maju ke e3. Kirim bentengmu jauh ke belakang raja hitam.
+Dari b8, bentengmu bisa memberi skak di f8, dari belakang: pion e3 tidak melindungi raja hitam.
+Ide pelajaran ini: bentengmu jauh di belakang raja hitam, di kolom b.
+Naikkan bentengmu lebih jauh di kolom b.
+Kamu akan kalah.
+Pion hitam baru saja maju ke d3. Giliranmu: pertahanan yang sama.
+Dari f8, bentengmu bisa memberi skak di c8, dari belakang: pion d3 tidak melindungi raja hitam.
+Ide pelajaran ini: bentengmu jauh di belakang raja hitam, di kolom f.
+Naikkan bentengmu lebih jauh di kolom f.
+Bos: dua pion lebih
+Komputer bermain di tingkat 3, dengan raja dan benteng. Kamu punya dua pion lebih. Jaga bentengmu tetap aktif, majukan rajamu, dan buat menteri. Kamu boleh membatalkan langkah.
+Bos dikalahkan. Akhir permainan benteng tak lagi membuatmu takut.
+Pion bebas
+Membuka jalan bagi pion, memenangkan balapan menjadi menteri, mengalahkan benteng dengan dua pion, dan mengambil oposisi jarak jauh.
+Terobosan
+Tiga pion berhadapan dengan tiga pion, dan raja lawan jauh: majukan pion yang di tengah. Apa pun yang dimakan Hitam, salah satu pionmu lolos.
+Pionmu di f5, g5, dan h5 berhadapan dengan pion hitam, dan raja hitam jauh. Buka jalannya.
+Jika h7 memakan di g6, majukan f6: setelah dimakan, pion h milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya.
+Ide yang sama di sayap lain. Raja hitam jauh: buka jalannya.
+Jika a7 memakan di b6, majukan c6: setelah dimakan, pion a milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya.
+Kali ini di tengah. Pion mana yang kamu majukan?
+Jika c7 memakan di d6, majukan e6: setelah dimakan, pion c milikmu jadi menteri. Raja hitam terlalu jauh untuk menghentikannya.
+Maju atau lari
+Pionmu dan pion lawan berlomba jadi menteri. Hitung langkahnya sebelum bermain: majukan pionmu, atau lari dengan rajamu?
+Raja hitam jauh dari pionmu di h4, dan rajamu dekat pion c4. Apa yang kamu lakukan?
+Raja hitam tak akan mengejar pion h milikmu. Dan jika pion c4 maju, rajamu menghentikannya.
+Kali ini, pion hitam di g4 lebih cepat dari pionmu di a4. Lari dulu untuk menghentikannya dengan rajamu.
+Rajamu akan menghentikan pion g4. Sementara raja hitam terlalu jauh untuk menghentikan pionmu di a4.
+Ide pelajaran ini: rajamu langsung berangkat ke pion g4.
+Hentikan dulu pion hitam dengan rajamu.
+Jadi menteri dengan skak
+Dalam balapan, kedua pihak akan membuat menteri. Jika menterimu datang dengan skak, lawan kehilangan satu langkah: sering kali ia tak sempat lagi membuat menterinya.
+Kedua pion akan jadi menteri. Buat menterimu lebih dulu, dengan skak.
+Skak: raja hitam harus bergerak, dan menterimu sempat menghentikan pion b2.
+Ide pelajaran ini: menteri di g8, dengan skak.
+Cari menteri yang memberi skak.
+Pionmu di b7 dan pion hitam di g2 akan jadi menteri. Buat menterimu dengan skak.
+Skak di diagonal: raja hitam harus bergerak, dan menterimu sempat menghentikan pion g2.
+Dua pion lawan benteng
+Dua pion bersebelahan, dekat sekali dengan petak promosi, bisa mengalahkan benteng. Majukan pion yang dibela pion satunya, dan yang mengancam jadi menteri.
+Pionmu di f6 dan g6 tinggal dua langkah lagi jadi menteri. Mana yang kamu majukan?
+Pionmu di f7 dibela oleh g6, dan mengancam jadi menteri di f8: benteng hitam tak bisa menghentikan semuanya.
+Benteng hitam akan memberi skakmat di h2.
+Ide yang sama di sisi lain. Mana yang kamu majukan?
+Pionmu di c7 dibela oleh b6, dan mengancam jadi menteri di c8: benteng hitam tak bisa menghentikan semuanya.
+Benteng hitam akan memberi skakmat di a2.
+Oposisi jarak jauh
+Di bab 8, kedua raja berhadapan dengan satu petak di antaranya. Dari lebih jauh, dengan tiga petak di antaranya, sama saja: yang harus melangkah wajib memberi jalan.
+Pionmu di c3 jauh di belakang. Taruh rajamu berhadapan dengan raja hitam, dari jauh.
+Rajamu di e4 berhadapan dengan raja hitam di e8, dengan tiga petak di antaranya: raja hitam harus minggir, dan rajamu akan lewat.
+Permainan akan berakhir remis.
+Ide yang sama dengan pionmu di f3. Ke mana rajamu pergi?
+Rajamu di d4 berhadapan dengan raja hitam di d8, dengan tiga petak di antaranya: raja hitam harus minggir, dan rajamu akan lewat.
+Bos: tiga pion lawan dua
+Komputer bermain di tingkat 3. Di pihakmu, tiga pion lawan dua: buat pion bebas, majukan pada saat yang tepat, buat menteri, lalu skakmat. Kamu boleh membatalkan langkah.
+Bos dikalahkan. Pion bebasmu sampai ke ujung.
+Menteri lawan pion
+Menghentikan pion dengan menterimu: menjaga petaknya, memberi skak, mendekatkan rajamu, dan tahu kapan hasilnya remis.
+Menjaga petak promosi
+Menteri menghentikan pion dengan dua cara: menjaga petak tempat pion itu jadi menteri, atau melakukan pin padanya terhadap rajanya.
+Pion b2 akan jadi menteri di b1. Jaga petak itu dengan menterimu.
+Dari h7, menterimu menjaga b1: jika pion ke sana, kamu memakannya.
+Ide pelajaran ini: menterimu di h7, menjaga b1.
+Cari petak tempat menterimu bisa menjaga b1.
+Pion e2 akan jadi menteri. Kali ini, lakukan pin padanya terhadap rajanya.
+Dari a2, menterimu menyerang e2, dengan raja hitam tepat di belakangnya: pion tak bisa maju lagi.
+Ide pelajaran ini: menterimu di a2, melakukan pin pada pion.
+Cari petak tempat menterimu melakukan pin pada pion terhadap raja hitam.
+Pion d2 akan jadi menteri, dan menterimu jauh. Lakukan pin padanya terhadap rajanya.
+Dari h2, menterimu menyerang d2, dengan raja hitam tepat di belakangnya: pion tak bisa maju lagi.
+Ide pelajaran ini: menterimu di h2, melakukan pin pada pion.
+Skak yang menghemat waktu
+Menterimu jauh dari pion? Beri skak: raja lawan harus bergerak, bukannya membuat menteri, dan menterimu makin dekat.
+Pion e2 akan jadi menteri. Beri skak yang mendekatkan menterimu.
+Skak: raja hitam harus bergerak sebelum membuat menteri, dan menterimu akan sempat menjaga e1.
+Ide pelajaran ini: skak di f4, di kolom raja hitam.
+Cari skak yang mendekatkan menterimu ke pion.
+Ide yang sama dengan pion d2. Beri skak yang mendekatkan menterimu.
+Skak: raja hitam harus bergerak sebelum membuat menteri, dan menterimu akan sempat menjaga d1.
+Ide pelajaran ini: skak di c4, di kolom raja hitam.
+Raja di depan pionnya
+Dengan skak, paksa raja lawan berdiri di depan pionnya. Selama ia di sana, pion tak bisa maju, dan rajamu mendekat satu langkah.
+Beri skak yang memaksa raja hitam berdiri di depan pionnya.
+Raja hitam harus ke d1, di depan pionnya, atau kamu memakan pion itu: rajamu sempat melangkah satu kali.
+Ide pelajaran ini: skak di c3, untuk mendorong raja hitam ke d1.
+Cari skak yang mendorong raja hitam ke depan pionnya.
+Ide yang sama di sisi lain. Beri skak yang tepat.
+Raja hitam harus ke e1, di depan pionnya, atau kamu memakan pion itu: rajamu sempat melangkah satu kali.
+Ide pelajaran ini: skak di f3, untuk mendorong raja hitam ke e1.
+Pion gajah
+Melawan pion gajah, raja lawan bersembunyi di sudut: jika kamu memakan pionnya, terjadi pat. Tapi jika rajamu dekat sekali, ada yang lebih baik: skakmat.
+Memakan pion c2 akan membuat pat. Dekatkan rajamu: skakmat segera datang.
+Rajamu dekat sekali: apa pun langkah Hitam, kamu memberi skakmat paling lama dalam dua langkah.
+Ide pelajaran ini: rajamu ke c3, dekat sekali dengan sudut.
+Dekatkan rajamu ke sudut, tanpa memakan pion.
+Itu pat: raja hitam tak bisa bergerak lagi, dan permainan berakhir remis.
+Hal yang sama dengan pion f2. Jangan buat pat: temukan skakmatnya.
+Ide pelajaran ini: rajamu ke f3, dekat sekali dengan sudut.
+Pion benteng
+Dengan pion benteng, raja yang bertahan bersembunyi di sudut, dan pat sering menyelamatkannya. Saat menyerang, cari skakmat tanpa membuat pat. Saat bertahan, tetaplah di sudut.
+Rajamu dekat sekali. Beri skakmat, tanpa membuat pat.
+Skakmat: raja hitam terkurung di sudut oleh pionnya sendiri.
+Kali ini, kamulah yang punya pion benteng, dan menteri hitam memberi skak. Ke mana rajamu pergi?
+Rajamu tetap di samping pionmu, dekat sudut: menteri hitam tak bisa menang, permainan berakhir remis.
+Rajamu akan meninggalkan sudut: menteri hitam akan menang.
+Bos: menteri lawan pion
+Komputer bermain di tingkat 3, dengan pion yang tinggal satu langkah lagi jadi menteri. Hentikan dengan skak, dekatkan rajamu, lalu skakmat. Setelah pion dimakan, kamu punya 50 langkah untuk skakmat. Kamu boleh membatalkan langkah.
+Bos dikalahkan. Tak ada pion yang lolos dari menterimu.
+Skakmat langka
+Skakmat dengan dua gajah, dengan pion, dengan promosi yang dipilih dengan baik, dengan kuda di sudut.
+Dua gajah bersebelahan
+Dua gajah yang bersebelahan membentuk tembok: raja lawan tak bisa melewatinya. Dekatkan tembok itu agar ruangnya makin sempit.
+Taruh gajahmu di samping gajah yang lain, untuk membuat tembok.
+Gajahmu di g4 dan h4 membentuk tembok: raja hitam kini hanya bisa ke 9 petak.
+Ide pelajaran ini: gajahmu ke g4, di samping yang lain.
+Taruh kedua gajahmu bersebelahan, dekat raja hitam.
+Raja hitam akan memakan gajahmu.
+Satu tembok lagi untuk dibangun. Gajah mana yang kamu gerakkan?
+Gajahmu di f4 dan g4 membentuk tembok: raja hitam kini hanya bisa ke 10 petak.
+Ide pelajaran ini: gajahmu ke f4, di samping yang lain.
+Kedua gajah saling berjauhan. Buat tembok yang mengurung raja hitam.
+Gajahmu di a3 dan b3 membentuk tembok: raja hitam kini hanya bisa ke 12 petak.
+Ide pelajaran ini: gajahmu ke b3, di samping yang lain.
+Skakmat dua gajah
+Untuk skakmat dengan dua gajah, dorong raja lawan ke sudut. Rajamu menjaga petak di sekitarnya, satu gajah memberi skak, gajah lainnya menjaga petak terakhir.
+Skakmat dalam satu langkah.
+Skakmat. Gajahmu di e5 memberi skak, gajahmu di b3 menjaga g8, dan rajamu menjaga g7 dan h7.
+Skakmat dalam dua langkah. Mulailah dengan skak yang mendorong raja hitam ke sudut.
+Skakmat. Gajahmu di e6 menjaga g8, dan rajamu menjaga g7 dan h7.
+Raja hitam ada di sudut. Skakmat.
+Pion yang memberi skakmat
+Pion juga bisa memberi skakmat, saat raja lawan terhalang oleh pionnya sendiri dan oleh rajamu.
+Skakmat. Pionmu di g7 memberi skak, rajamu membelanya dan menjaga g8, dan pion h7 menghalangi rajanya sendiri.
+Ide yang sama di sudut lain. Skakmat dalam satu langkah.
+Skakmat. Pionmu di b7 memberi skak, rajamu membelanya dan menjaga b8, dan pion a7 menghalangi rajanya sendiri.
+Promosi yang tepat
+Pion yang sampai ke ujung tidak selalu jadi menteri. Kadang menteri membuat pat, sedangkan benteng atau kuda memberi skakmat.
+Skakmat dalam dua langkah. Pionmu di f7 sampai ke ujung: buah apa yang kamu pilih?
+Skakmat. Dengan menteri di f8, terjadi pat: raja hitam tak punya langkah lagi.
+Raja hitam hanya punya satu petak. Skakmat.
+Skakmat dalam satu langkah. Pionmu di g7 sampai ke ujung: buah apa yang kamu pilih?
+Skakmat. Kudamu di g8 memberi skak, rajamu menjaga g5, g6, dan g7, dan pion h5 dan h7 menghalangi raja mereka.
+Menterimu tidak memberi skak: itu bukan skakmat.
+Kuda di sudut
+Raja dan kuda tak pernah bisa memberi skakmat pada raja sendirian. Tapi jika raja lawan terjepit oleh pionnya sendiri, kuda sudah cukup.
+Skakmat. Kudamu di b3 memberi skak, rajamu menjaga b1 dan b2, dan pion a2 menghalangi rajanya sendiri.
+Skakmat dalam dua langkah. Kurung dulu raja hitam di sudut: pionnya harus maju.
+Skakmat. Kudamu di b3 memberi skak, dan pion a2 menghalangi rajanya sendiri.
+Pion hitam kini menghalangi rajanya. Skakmat.
+Bos: dua gajah lawan raja
+Komputer hanya punya rajanya. Buat tembok dengan gajahmu, dorong raja hitam ke sudut, lalu skakmat. Kamu punya 50 langkah. Kamu boleh membatalkan langkah.
+Bos dikalahkan. Bahkan skakmat langka pun bisa kamu lakukan.

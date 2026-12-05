@@ -1,0 +1,220 @@
+Medio juego
+Ataca al rey, elige tus mejores piezas, apunta a los puntos débiles y estorba los planes del rival.
+Atacar al rey
+El rey rival se ha enrocado: acerca tus piezas a él, lanza tus peones y echa a sus defensores.
+Una pieza más hacia el rey
+Para atacar a un rey enrocado, necesitas más piezas cerca de él que defensores. ¿Nada que capturar? Trae una pieza más que apunte a las casillas que rodean a su rey.
+El peón negro de g7 ha avanzado a g6, y las negras ya no tienen alfil en las casillas oscuras. Pon tu alfil en la gran diagonal que lleva a g7.
+Tu alfil apunta a g7. Si las negras no hacen nada, tu dama viene a h6 y luego da mate en g7.
+La idea de la lección: el alfil en d4, en la diagonal de g7.
+Busca la casilla de la gran diagonal, la que va de a1 a h8, desde la que tu alfil apunta a g7.
+El peón de e4 ataca a tu dama. Retírala, pero hacia el rey negro.
+Tu dama está muy cerca del rey negro, y ataca el peón de h7.
+La idea de la lección: la dama en h5, cerca del rey.
+Busca la casilla más cercana al rey negro donde tu dama no puede ser capturada.
+El rey negro ya no tiene peón en g7. Lleva tu alfil a la gran diagonal, a una casilla que tu peón defiende.
+Tu alfil apunta a g7 y f6, junto al rey, y tu peón de d4 lo defiende.
+La idea de la lección: el alfil en e5, en la diagonal de g7.
+Busca la casilla de la gran diagonal que defiende tu peón de d4.
+La torre pasa por delante
+Una torre detrás de sus peones no ve al rey rival. Súbela a una fila libre: desde ahí puede deslizarse hacia el rey.
+Tu torre de e1 está lejos del rey negro. Súbela a la cuarta fila, atacando a la dama negra.
+Tu torre ataca a la dama. Después, puede deslizarse a g4 y dar jaque al rey negro.
+La idea de la lección: la torre en e4, en la cuarta fila.
+Busca la casilla de la columna e desde la que tu torre ataca a la dama de h4.
+Tu torre de d4 está en una fila libre. Deslízala hacia el rey negro, atacando a la dama.
+Tu torre echa a la dama negra, y apunta a h7, junto al rey.
+La idea de la lección: la torre se desliza a h4.
+Tu torre puede ir hasta el borde del tablero por su fila.
+Los peones al asalto
+Cuando los reyes se han enrocado en lados opuestos, tus peones pueden avanzar sin descubrir a tu rey. Empuja el que ataca a un peón delante de su rey: se abrirá una columna.
+Tu rey está en c1, el rey negro en g8. Empuja el peón que ataca g6, con tu torre detrás de él.
+Tu peón ataca g6, y tu torre de h1 ya está detrás de él, lista para usar la columna h.
+La idea de la lección: h5, para abrir la columna h.
+Busca el peón que puede atacar el peón de g6.
+Los reyes se han enrocado en lados opuestos, y tus dos torres están en las columnas g y h. Lanza el peón que ataca g6.
+Tu peón ataca g6, y tus torres esperan detrás a que se abran las columnas.
+La idea de la lección: h5, contra el peón de g6.
+Echar al defensor
+El caballo de f6 suele ser el mejor defensor del rey: protege h7 y bloquea tus piezas. Avanza un peón que lo ataque: tiene que irse, y su rey queda peor protegido.
+El caballo de f6 protege al rey negro. Avanza un peón que lo ataque.
+El caballo está atacado por un peón. Si se va, ya no protege h7. Tu peón de e5 está defendido por d4.
+La idea de la lección: e5, para echar al caballo de f6.
+Busca el peón que ataca al caballo de f6, en una casilla defendida por otro peón.
+Los reyes se han enrocado en lados opuestos. El caballo de f6 protege al rey negro: échalo con un peón.
+Tu peón ataca al caballo de f6 y al peón de h6. Si h6 lo captura, tu torre de h1 encuentra una columna abierta.
+La idea de la lección: g5, para echar al caballo de f6.
+Busca el peón que ataca al caballo de f6.
+La casilla junto al rey
+Cuando un peón delante del rey ha desaparecido o avanzado, deja casillas que ningún peón protege ya. Instala una pieza en una de ellas, muy cerca del rey.
+El rey negro ya no tiene peón g. Pon tu dama muy cerca de él, en una casilla que ningún peón negro pueda atacar.
+Tu dama está en h6, y ningún peón negro podrá echarla. Tu alfil de g5 puede venir a f6.
+La idea de la lección: la dama en h6.
+Busca la casilla de la columna h, muy cerca del rey, donde tu dama está a salvo.
+Los peones de f6 y h6 han avanzado: ningún peón negro protege ya g6. Pon tu dama en esa casilla.
+Tu dama está muy cerca del rey negro, y ningún peón podrá echarla. Con tu caballo, apunta a g7.
+La idea de la lección: la dama en g6.
+Busca la casilla delante del rey que ningún peón negro protege.
+El jefe: al asalto
+El ordenador juega en el nivel 4, pero empieza sin su caballo de g8: su rey tendrá un defensor menos. Enroca, trae tus piezas y ataca.
+Jefe derrotado. Supiste atacar a un rey peor defendido.
+Piezas buenas y malas
+Una pieza es buena cuando tiene espacio y ningún peón puede echarla. Instala las tuyas y encierra las del rival.
+La casilla de la que ningún peón te echa
+Un caballo es muy fuerte en una casilla que ningún peón rival puede atacar, ni ahora ni más tarde. Encuentra esa casilla e instálalo.
+Las negras ya no tienen peón c, y su peón e ya está en e5. Tu caballo de c3 tiene una casilla en el centro que ningún peón negro podrá atacar. Encuéntrala.
+Tu caballo está en d5, y ningún peón negro podrá echarlo. Además, ataca a la dama de f6.
+La idea de la lección: el caballo en d5.
+Busca la casilla justo delante del peón negro de d6.
+Las negras ya no tienen peón b, y su peón d está en d5. Instala tu caballo de b3 en la casilla que defiende tu peón de d4.
+En c5, tu caballo está defendido por tu peón de d4, y ningún peón negro puede echarlo. Ataca a la dama de a6.
+La idea de la lección: el caballo en c5.
+Busca la casilla donde tu peón de d4 defiende a tu caballo.
+Las negras ya no tienen peón f. Instala tu caballo en la casilla que defiende tu peón de d4 y que ningún peón negro puede atacar.
+En e5, tu caballo está defendido por d4, y ningún peón negro podrá echarlo. Ataca el peón de c6.
+La idea de la lección: el caballo en e5.
+Busca la casilla delante del peón negro de e6 que defiende tu peón de d4.
+El alfil estorbado por sus peones
+Un alfil cuyos peones están en casillas de su color tiene poco espacio: es un alfil malo. Pon tus peones en el otro color para abrirle líneas.
+Tu alfil de e2 va por las casillas claras, como tus peones de c4, d5 y e4: le cierran el paso. Empuja uno de esos peones a una casilla oscura.
+Tu peón de c5 ataca d6, y la casilla c4 está libre: tu alfil puede salir por ahí.
+La idea de la lección: c5, para liberar a tu alfil.
+Busca el peón que, al avanzar, deja libre una casilla para tu alfil.
+Tus peones de c4, d5 y e4 están en casillas claras, como tu alfil de e2. Avanza un peón para darle espacio a tu alfil.
+Tu peón de c5 ataca d6. Tu torre de c2 lo apoya, y tu alfil puede salir por c4.
+El alfil sale de su cadena
+Si tu alfil está atascado detrás de sus peones, hazlo pasar delante de ellos, a una diagonal libre.
+Tu alfil de c1 va por las casillas oscuras, como tus peones de c3, d4 y e5. Hazlo pasar delante de sus peones, a una casilla donde tenga espacio.
+En g5, tu alfil está delante de sus peones, y ve hasta d8.
+La idea de la lección: el alfil en g5, delante de sus peones.
+Busca la casilla más avanzada de la diagonal c1-h6 donde tu alfil no puede ser capturado.
+Tu alfil de e1 está detrás de tus peones de c3, d4 y e5, en casillas oscuras como él. Ponlo en la diagonal libre que lleva a h6.
+En d2, tu alfil ve la diagonal hasta h6.
+La idea de la lección: el alfil en la diagonal c1-h6.
+Busca la casilla desde la que tu alfil ve hasta h6.
+Encerrar una pieza rival
+Una pieza sin ninguna casilla libre está en peligro. Ciérrale la última salida, a menudo con un peón.
+El alfil negro de h2 ha venido muy cerca de tu rey. Avanza un peón para cerrarle la salida.
+El alfil de h2 ya no puede salir: tu rey protege g1, y tu peón de f2 defiende g3. Tu rey vendrá a capturarlo.
+La idea de la lección: g3, para encerrar al alfil.
+Busca el peón que cierra la diagonal del alfil de h2.
+El alfil negro de h4 está casi encerrado: su única casilla libre, g3, está protegida por tus peones. Atácalo con un peón.
+Tu peón de g3 ataca al alfil, que no puede ir a ninguna parte. Si captura tu peón, lo recapturas.
+La idea de la lección: g3, contra el alfil encerrado.
+Busca el peón que puede atacar al alfil de h4.
+El rey se vuelve una buena pieza
+Cuando las damas han salido del tablero, tu rey ya no teme gran cosa. Avánzalo hacia el centro: se convierte en una pieza más.
+Solo queda un alfil por bando. Tu rey ya no teme los jaques: acércalo al centro.
+Tu rey sale hacia el centro. Desde ahí podrá ayudar a tus peones y a tu alfil.
+La idea de la lección: el rey hacia el centro.
+Busca la jugada de rey que lo acerca al centro.
+Solo queda un caballo por bando. Antes de mover tu caballo, acerca tu rey al centro.
+Tu rey sale hacia el centro, donde será más útil que en su rincón.
+El jefe: las piezas buenas
+Una partida ya empezada, contra el ordenador en el nivel 2. Pon tus piezas en casillas donde ningún peón las eche, echa las suyas y gana.
+Jefe derrotado. Tus piezas valían más que las suyas.
+Las debilidades
+Un peón que ningún otro peón puede defender es un blanco. Apúntale, bloquéalo y crea debilidades en el campo rival.
+El peón solitario
+Un peón sin vecinos en las columnas de al lado se llama peón aislado. Ningún peón puede defenderlo: atácalo con una pieza más.
+El peón de d5 no tiene vecinos en las columnas c y e: ningún peón podrá defenderlo. Atácalo con tu torre.
+Tu torre ataca d5. Para conservarlo, las negras tendrán que defenderlo con una pieza.
+La idea de la lección: la torre contra el peón aislado.
+Pon tu torre en la columna del peón aislado.
+Tu caballo ataca el peón aislado de d5, y la torre de f5 lo defiende. Añade una pieza contra él.
+Dos de tus piezas atacan d5, y una sola lo defiende.
+La idea de la lección: una pieza más contra d5.
+Busca la pieza que puede apuntar a d5 en una jugada.
+Tu torre ataca el peón aislado de d5, y la torre de d6 lo defiende. Trae tu alfil contra él.
+Tu torre y tu alfil atacan d5, y una sola pieza lo defiende.
+Busca la casilla desde la que tu alfil apunta a d5.
+Bloquear el peón aislado
+Justo delante de un peón aislado hay una casilla que ningún peón rival protege. Pon ahí una pieza: el peón ya no puede avanzar.
+Justo delante del peón aislado de d5, la casilla d4 es tuya: ningún peón negro puede atacarla. Pon ahí tu caballo.
+Tu caballo bloquea el peón de d5, y tu peón de e3 lo defiende.
+La idea de la lección: una pieza en d4, delante del peón aislado.
+Busca la casilla justo delante del peón de d5.
+Pon tu alfil en la casilla justo delante del peón aislado de d5.
+Tu alfil bloquea d5. Ningún peón negro podrá echarlo, y tu peón de e3 lo defiende.
+Los peones doblados
+Dos peones uno detrás del otro en la misma columna se defienden mal. Apunta al de delante.
+Las negras tienen dos peones en la columna c, uno detrás del otro. El de atrás no puede defender al de delante. Ataca c6 con tu torre.
+Tu torre ataca c6, y el peón de c7 no puede defenderlo.
+La idea de la lección: la torre contra el peón de c6.
+Pon tu torre en la columna de los peones doblados.
+Los peones de c6 y c7 están uno detrás del otro. Pon tu caballo en una casilla desde la que ataque c6 y donde tu peón de d4 lo defienda.
+Tu caballo ataca c6 y f7, y tu peón de d4 lo defiende.
+La idea de la lección: el caballo contra el peón de c6.
+Busca la casilla que defiende tu peón de d4, desde la que el caballo ataca c6.
+El peón retrasado
+Un peón que sus vecinos han dejado atrás ya no puede ser defendido por ellos. Atácalo con tus piezas.
+El peón de e5 se ha ido adelante, y el peón de d6 se ha quedado atrás: ya ningún peón puede defenderlo. Atácalo con tu caballo.
+Tu caballo ataca d6, y ningún peón negro puede defenderlo.
+La idea de la lección: el caballo contra el peón de d6.
+Busca la casilla desde la que tu caballo ataca d6.
+El peón de d6 se ha quedado detrás del peón de e5. Atácalo con tu caballo.
+Crear una debilidad
+¿Ninguna debilidad en el campo rival? Avanza un peón contra los suyos para crear una.
+Los peones negros se sostienen bien. Empuja tu peón de b4 contra el peón de c6.
+Tu peón ataca c6. Si c6 lo captura, el peón de d5 se quedará sin vecino: estará aislado.
+La idea de la lección: b5, contra el peón de c6.
+Busca el peón que puede atacar el peón de c6.
+Avanza un peón contra el peón de c6, para romper la cadena de peones negros.
+Tu peón ataca c6. Si c6 lo captura, el peón de d5 quedará aislado.
+El jefe: los puntos débiles
+Una partida ya empezada, contra el ordenador en el nivel 3. Sus peones de f7 y f5 están doblados, y sus peones de d6 y h5 no tienen vecino: apúntales y gana.
+Jefe derrotado. Supiste apuntar a sus puntos débiles.
+Estorbar sus planes
+Antes de jugar, pregúntate qué quiere hacer el rival, e impídelo. A veces es él quien ya no tiene ninguna jugada buena.
+¿Qué quiere jugar?
+Antes de jugar, imagina que le toca al rival. ¿Qué jugada haría? Si esa jugada es peligrosa, impídela primero.
+Si les tocara a las negras, su caballo saltaría a g4, y su dama daría mate en h2. Impide ese salto con tu dama.
+Tu dama protege g4: el caballo ya no puede ir ahí. También ataca al caballo de f6 y el peón de d5.
+La idea de la lección: la dama en f3, que protege g4.
+Busca la casilla desde la que tu dama protege g4 y además ataca al caballo de f6.
+Si les tocara a las negras, su caballo de f7 vendría a d6, justo delante de tu peón de d5. Pon tu torre en una casilla desde la que proteja d6.
+Tu torre protege d6: si el caballo viene ahí, lo capturas. También ataca los peones de b6 y g6.
+La idea de la lección: la torre en e6, que protege d6.
+Busca la casilla de la columna e desde la que tu torre protege d6.
+Si les tocara a las negras, su torre vendría a d6, en la columna abierta. Toma esa columna antes que ella.
+Tu torre domina la columna d: si la torre negra viene a d6, la capturas.
+La idea de la lección: la torre en d4, en la columna abierta.
+Busca la casilla de la columna d a la que tu torre llega en una jugada.
+Frenar el avance
+¿Un peón rival quiere avanzar para echar a tu pieza? Impídelo: bloquéalo con un peón, o protege la casilla adonde quiere ir.
+Si les tocara a las negras, su peón de h5 avanzaría a h4 para echar a tu caballo de g3. Bloquéalo.
+Tu peón de h4 bloquea el peón de h5, y ataca el peón de g5.
+La idea de la lección: h4, delante del peón de h5.
+Busca el peón que puede ponerse justo delante del peón de h5.
+Si les tocara a las negras, su peón de f7 avanzaría a f6 para echar a tu torre de g5. Protege la casilla f6 con tu caballo.
+Tu caballo protege f6: si el peón de f7 viene ahí, tu caballo puede capturarlo.
+La idea de la lección: el caballo protege f6.
+Busca la casilla desde la que tu caballo protege f6, sin que un peón pueda capturarlo.
+Proteger la casilla de entrada
+¿Una torre rival quiere entrar en tu campo por una columna abierta? Protege la casilla por donde entraría, antes de que llegue.
+Si les tocara a las negras, su torre bajaría a d2, a tu segunda fila, para atacar tus peones. Protege la casilla d2 con tu caballo.
+Tu caballo protege d2: si la torre viene ahí, la capturas.
+La idea de la lección: el caballo protege d2.
+Busca la casilla desde la que tu caballo protege d2.
+La torre negra quiere entrar en d2 por la columna abierta. Protege esa casilla con tu caballo.
+El zugzwang
+A veces el rival querría pasar su turno: cada una de sus jugadas estropea su posición. Eso se llama zugzwang. Juega una jugada que lo deje en ese apuro.
+El rey negro está atrapado en a8, junto a su caballo. Avanza tu rey para que ni el rey negro ni el caballo tengan una casilla segura.
+Zugzwang: las negras tienen que jugar, y cada jugada de caballo lo pierde.
+La idea de la lección: el rey en b6.
+Busca la casilla de tu rey que protege a7, b7, a6 y c6.
+El rey negro está en el rincón a1. Pon tu rey en la casilla que le quita a2 y b2: su caballo tendrá que moverse.
+Zugzwang: las negras solo tienen jugadas de caballo, y cada una lo pierde.
+La idea de la lección: el rey en b3.
+Busca la casilla de tu rey que protege a2, b2, a3 y c3.
+La jugada de espera
+Cuando el rival está bloqueado, no cambies nada: juega una jugada pequeña que no estropee nada, y es él quien tiene que ceder.
+El caballo de b8 no tiene ninguna casilla segura, y el rey negro no puede moverse. Juega una jugada que no cambie nada de eso.
+Las negras tienen que jugar, y cada jugada de caballo lo pierde.
+La idea de la lección: una jugada de espera.
+Tu rey y tu peón de e6 sujetan al caballo. Busca una jugada con tu otro peón.
+Tu rey y tu peón de d6 encierran al rey negro y a su caballo. Juega una jugada que deje todo en su sitio.
+Tu rey y tu peón de d6 sujetan al caballo. Busca una jugada con tu otro peón.
+El jefe: una jugada de ventaja
+Una partida ya empezada, contra el ordenador en el nivel 3. Antes de cada jugada, pregúntate qué quiere jugar. Impide sus planes y gana.
+Jefe derrotado. Siempre ibas una jugada por delante.

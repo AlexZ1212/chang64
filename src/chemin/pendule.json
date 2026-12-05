@@ -1,0 +1,472 @@
+{
+  "id": "pendule",
+  "libre": true,
+  "titre": {
+    "en": "The clock and your first tournament",
+    "fr": "La pendule et ton premier tournoi",
+    "es": "El reloj y tu primer torneo",
+    "pt": "O relógio e o seu primeiro torneio",
+    "de": "Die Uhr und dein erstes Turnier",
+    "ru": "Часы и твой первый турнир",
+    "it": "L'orologio e il tuo primo torneo",
+    "tr": "Saat ve ilk turnuvan",
+    "pl": "Zegar i twój pierwszy turniej",
+    "id": "Jam dan turnamen pertamamu"
+  },
+  "desc": {
+    "en": "Playing with a clock, not wasting time on easy moves, and knowing how a weekend tournament works.",
+    "fr": "Jouer avec une pendule, ne pas perdre de temps sur les coups faciles, et savoir comment se passe un tournoi du week-end.",
+    "es": "Jugar con reloj, no perder tiempo en las jugadas fáciles y saber cómo es un torneo de fin de semana.",
+    "pt": "Jogar com relógio, não perder tempo nos lances fáceis e saber como é um torneio de fim de semana.",
+    "de": "Mit Uhr spielen, bei leichten Zügen keine Zeit verlieren und wissen, wie ein Wochenendturnier abläuft.",
+    "ru": "Играть с часами, не тратить время на лёгкие ходы и знать, как проходит турнир выходного дня.",
+    "it": "Giocare con l'orologio, non perdere tempo sulle mosse facili e sapere come si svolge un torneo del fine settimana.",
+    "tr": "Saatle oynamak, kolay hamlelerde zaman kaybetmemek ve bir hafta sonu turnuvasının nasıl geçtiğini bilmek.",
+    "pl": "Gra z zegarem, bez tracenia czasu na łatwe ruchy, i wiedza, jak przebiega weekendowy turniej.",
+    "id": "Bermain dengan jam, tidak membuang waktu untuk langkah mudah, dan tahu jalannya turnamen akhir pekan."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The first move",
+        "fr": "Le premier coup",
+        "es": "La primera jugada",
+        "pt": "O primeiro lance",
+        "de": "Der erste Zug",
+        "ru": "Первый ход",
+        "it": "La prima mossa",
+        "tr": "İlk hamle",
+        "pl": "Pierwszy ruch",
+        "id": "Langkah pertama"
+      },
+      "intro": {
+        "en": "In a tournament on the site, each player has 30 seconds to make their first move. Otherwise, the game is lost. Have your first move ready before you start: a pawn in the center, or a knight.",
+        "fr": "Dans un tournoi du site, chacun a 30 secondes pour jouer son premier coup. Sinon, la partie est perdue. Aie ton premier coup prêt avant de commencer : un pion au centre, ou un cavalier.",
+        "es": "En un torneo del sitio, cada jugador tiene 30 segundos para hacer su primera jugada. Si no, pierde la partida. Ten lista tu primera jugada antes de empezar: un peón al centro, o un caballo.",
+        "pt": "Em um torneio do site, cada jogador tem 30 segundos para fazer o primeiro lance. Senão, a partida está perdida. Tenha o seu primeiro lance pronto antes de começar: um peão no centro, ou um cavalo.",
+        "de": "In einem Turnier der Seite hat jeder 30 Sekunden für seinen ersten Zug. Sonst ist die Partie verloren. Halte deinen ersten Zug bereit, bevor es losgeht: einen Bauern ins Zentrum oder einen Springer.",
+        "ru": "В турнире на сайте у каждого 30 секунд на первый ход. Иначе партия проиграна. Держи первый ход наготове до начала: пешку в центр или коня.",
+        "it": "In un torneo del sito, ognuno ha 30 secondi per fare la prima mossa. Altrimenti la partita è persa. Tieni pronta la tua prima mossa prima di cominciare: un pedone al centro, o un cavallo.",
+        "tr": "Sitedeki bir turnuvada herkesin ilk hamlesi için 30 saniyesi var. Yoksa oyun kaybedilir. Başlamadan önce ilk hamleni hazır tut: merkeze bir piyon ya da bir at.",
+        "pl": "W turnieju na stronie każdy ma 30 sekund na pierwszy ruch. Inaczej partia jest przegrana. Miej pierwszy ruch gotowy przed startem: piona do centrum albo skoczka.",
+        "id": "Di turnamen situs ini, tiap pemain punya 30 detik untuk langkah pertamanya. Jika tidak, partai dianggap kalah. Siapkan langkah pertamamu sebelum mulai: pion ke tengah, atau kuda."
+      },
+      "exos": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "sol": [
+            "e2e4",
+            "d2d4",
+            "g1f3",
+            "c2c4"
+          ],
+          "aussi": [],
+          "fautes": [],
+          "controle": "bon",
+          "consigne": {
+            "en": "The game starts and you have White. Play your first move without waiting: a pawn in the center, or a knight.",
+            "fr": "La partie commence et tu as les Blancs. Joue ton premier coup sans attendre : un pion au centre, ou un cavalier.",
+            "es": "Empieza la partida y llevas las blancas. Haz tu primera jugada sin esperar: un peón al centro, o un caballo.",
+            "pt": "A partida começa e você está de brancas. Jogue o seu primeiro lance sem esperar: um peão no centro, ou um cavalo.",
+            "de": "Die Partie beginnt und du hast Weiß. Spiel deinen ersten Zug ohne zu warten: einen Bauern ins Zentrum oder einen Springer.",
+            "ru": "Партия начинается, у тебя белые. Сделай первый ход не раздумывая: пешку в центр или коня.",
+            "it": "La partita comincia e hai il Bianco. Gioca la tua prima mossa senza aspettare: un pedone al centro, o un cavallo.",
+            "tr": "Oyun başlıyor ve beyazlarla oynuyorsun. İlk hamleni beklemeden oyna: merkeze bir piyon ya da bir at.",
+            "pl": "Partia się zaczyna, grasz białymi. Zagraj pierwszy ruch bez czekania: pion do centrum albo skoczek.",
+            "id": "Partai dimulai dan kamu memegang Putih. Mainkan langkah pertamamu tanpa menunggu: pion ke tengah, atau kuda."
+          },
+          "mieux": {
+            "en": "This move can be played, but a center pawn or a knight is easier to prepare.",
+            "fr": "Ce coup se joue, mais un pion au centre ou un cavalier se prépare plus facilement.",
+            "es": "Esta jugada vale, pero un peón central o un caballo se preparan más fácilmente.",
+            "pt": "Esse lance é possível, mas um peão central ou um cavalo é mais fácil de preparar.",
+            "de": "Dieser Zug geht, aber ein Zentrumsbauer oder ein Springer lässt sich leichter vorbereiten.",
+            "ru": "Так можно играть, но центральную пешку или коня подготовить проще.",
+            "it": "Questa mossa si può giocare, ma un pedone centrale o un cavallo si preparano più facilmente.",
+            "tr": "Bu hamle oynanabilir, ama merkez piyonu ya da at daha kolay hazırlanır.",
+            "pl": "Ten ruch można zagrać, ale centralny pion albo skoczek łatwiej przygotować.",
+            "id": "Langkah ini boleh, tapi pion tengah atau kuda lebih mudah disiapkan."
+          },
+          "apres": {
+            "en": "Good start, played in a few seconds. Your clock has hardly moved.",
+            "fr": "Bon début, joué en quelques secondes. Ta pendule n'a presque pas bougé.",
+            "es": "Buen comienzo, jugado en unos segundos. Tu reloj casi no se ha movido.",
+            "pt": "Bom começo, jogado em poucos segundos. O seu relógio quase não andou.",
+            "de": "Guter Anfang, in ein paar Sekunden gespielt. Deine Uhr hat sich kaum bewegt.",
+            "ru": "Хорошее начало, сыгранное за несколько секунд. Твои часы почти не сдвинулись.",
+            "it": "Buon inizio, giocato in pochi secondi. Il tuo orologio si è mosso appena.",
+            "tr": "İyi başlangıç, birkaç saniyede oynandı. Saatin neredeyse hiç ilerlemedi.",
+            "pl": "Dobry początek, zagrany w kilka sekund. Twój zegar prawie nie drgnął.",
+            "id": "Awal yang bagus, dimainkan dalam beberapa detik. Jammu hampir tidak bergerak."
+          }
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "avant": "e7e5",
+          "sol": [
+            "g1f3",
+            "b1c3",
+            "f1c4",
+            "d2d4"
+          ],
+          "aussi": [],
+          "fautes": [
+            "b2b4",
+            "e1e2",
+            "f1a6",
+            "g2g4"
+          ],
+          "controle": "bon",
+          "consigne": {
+            "en": "Black answers e5. Your second move comes just as fast: bring out a piece, or attack the center.",
+            "fr": "Les Noirs répondent e5. Ton deuxième coup vient aussi vite : sors une pièce, ou attaque le centre.",
+            "es": "Las negras responden e5. Tu segunda jugada llega igual de rápido: saca una pieza, o ataca el centro.",
+            "pt": "As pretas respondem e5. O seu segundo lance vem tão rápido quanto: desenvolva uma peça, ou ataque o centro.",
+            "de": "Schwarz antwortet e5. Dein zweiter Zug kommt genauso schnell: entwickle eine Figur oder greif das Zentrum an.",
+            "ru": "Чёрные отвечают e5. Второй ход так же быстро: выведи фигуру или атакуй центр.",
+            "it": "Il Nero risponde e5. La tua seconda mossa arriva altrettanto veloce: sviluppa un pezzo, o attacca il centro.",
+            "tr": "Siyah e5 ile cevap veriyor. İkinci hamlen de aynı hızla gelir: bir taş çıkar ya da merkeze saldır.",
+            "pl": "Czarne odpowiadają e5. Drugi ruch przychodzi równie szybko: wyprowadź figurę albo zaatakuj centrum.",
+            "id": "Hitam menjawab e5. Langkah keduamu datang sama cepatnya: keluarkan buah, atau serang tengah."
+          },
+          "mieux": {
+            "en": "This move can be played, but bringing out a piece or attacking the center is simpler.",
+            "fr": "Ce coup se joue, mais sortir une pièce ou attaquer le centre est plus simple.",
+            "es": "Esta jugada vale, pero sacar una pieza o atacar el centro es más sencillo.",
+            "pt": "Esse lance é possível, mas desenvolver uma peça ou atacar o centro é mais simples.",
+            "de": "Dieser Zug geht, aber eine Figur entwickeln oder das Zentrum angreifen ist einfacher.",
+            "ru": "Так можно играть, но вывести фигуру или атаковать центр проще.",
+            "it": "Questa mossa si può giocare, ma sviluppare un pezzo o attaccare il centro è più semplice.",
+            "tr": "Bu hamle oynanabilir, ama bir taş çıkarmak ya da merkeze saldırmak daha basit.",
+            "pl": "Ten ruch można zagrać, ale wyprowadzenie figury albo atak na centrum jest prostszy.",
+            "id": "Langkah ini boleh, tapi mengeluarkan buah atau menyerang tengah lebih sederhana."
+          },
+          "apres": {
+            "en": "Two moves, and you still have almost all your time. Keep it for the middle of the game, when you will need to think.",
+            "fr": "Deux coups, et tu as encore presque tout ton temps. Tu le gardes pour le milieu de la partie, quand il faudra chercher.",
+            "es": "Dos jugadas, y aún tienes casi todo tu tiempo. Guárdalo para el medio juego, cuando haya que pensar.",
+            "pt": "Dois lances, e você ainda tem quase todo o seu tempo. Guarde-o para o meio-jogo, quando for preciso pensar.",
+            "de": "Zwei Züge, und du hast noch fast deine ganze Zeit. Heb sie dir für das Mittelspiel auf, wenn du nachdenken musst.",
+            "ru": "Два хода, а у тебя ещё почти всё время. Береги его для середины партии, когда придётся думать.",
+            "it": "Due mosse, e hai ancora quasi tutto il tuo tempo. Tienilo per il mediogioco, quando bisognerà pensare.",
+            "tr": "İki hamle, ve hâlâ neredeyse bütün zamanın duruyor. Onu düşünmen gereken oyun ortası için sakla.",
+            "pl": "Dwa ruchy, a masz jeszcze prawie cały czas. Zachowaj go na środek partii, gdy trzeba będzie pomyśleć.",
+            "id": "Dua langkah, dan waktumu masih hampir utuh. Simpan untuk babak tengah, saat kamu perlu berpikir."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Take back without waiting",
+        "fr": "Reprendre sans attendre",
+        "es": "Recapturar sin esperar",
+        "pt": "Retomar sem esperar",
+        "de": "Ohne Zögern zurückschlagen",
+        "ru": "Забирай без раздумий",
+        "it": "Riprendere senza aspettare",
+        "tr": "Beklemeden geri almak",
+        "pl": "Odbijaj bez czekania",
+        "id": "Makan balik tanpa menunggu"
+      },
+      "intro": {
+        "en": "When your opponent takes a piece and only one of yours can take back, do not think for long: take back. Your time is for the positions where you really need to search.",
+        "fr": "Quand l'adversaire prend une pièce et qu'une seule des tiennes peut la reprendre, ne réfléchis pas longtemps : reprends. Ton temps sert aux positions où il faut vraiment chercher.",
+        "es": "Cuando el rival captura una pieza y solo una de las tuyas puede recapturar, no lo pienses mucho: recaptura. Tu tiempo es para las posiciones en las que de verdad hay que buscar.",
+        "pt": "Quando o adversário captura uma peça e só uma das suas pode retomar, não pense muito: retome. O seu tempo serve para as posições em que é preciso procurar de verdade.",
+        "de": "Wenn der Gegner eine Figur schlägt und nur eine deiner Figuren zurückschlagen kann, denk nicht lange nach: schlag zurück. Deine Zeit ist für die Stellungen, in denen du wirklich suchen musst.",
+        "ru": "Когда соперник берёт фигуру и только одна твоя может взять в ответ, не думай долго: забирай. Твоё время нужно для позиций, где действительно надо искать.",
+        "it": "Quando l'avversario prende un pezzo e solo uno dei tuoi può riprenderlo, non pensarci a lungo: riprendi. Il tuo tempo serve per le posizioni in cui bisogna davvero cercare.",
+        "tr": "Rakip bir taş aldığında ve onu yalnızca bir taşın geri alabiliyorsa, uzun düşünme: geri al. Zamanın, gerçekten araman gereken konumlar için.",
+        "pl": "Gdy przeciwnik bije figurę, a odbić może tylko jedna twoja, nie myśl długo: odbij. Twój czas jest na pozycje, w których naprawdę trzeba szukać.",
+        "id": "Saat lawan memakan buah dan hanya satu buahmu yang bisa memakan balik, jangan berpikir lama: makan balik. Waktumu untuk posisi yang benar-benar perlu dicari."
+      },
+      "exos": [
+        {
+          "fen": "r1bq1rk1/ppp2ppp/1b1p1n2/8/3NP3/2N5/PPP2PPP/R1BQ1RK1 b - - 0 1",
+          "avant": "b6d4",
+          "sol": [
+            "d1d4"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black bishop takes your knight on d4. Only one piece can take it back: take back right away.",
+            "fr": "Le fou noir prend ton cavalier en d4. Une seule pièce peut le reprendre : reprends tout de suite.",
+            "es": "El alfil negro captura tu caballo en d4. Solo una pieza puede recapturarlo: recaptura enseguida.",
+            "pt": "O bispo preto captura o seu cavalo em d4. Só uma peça pode retomá-lo: retome agora mesmo.",
+            "de": "Der schwarze Läufer schlägt deinen Springer auf d4. Nur eine Figur kann ihn zurückschlagen: schlag sofort zurück.",
+            "ru": "Чёрный слон берёт твоего коня на d4. Забрать его может только одна фигура: забирай сразу.",
+            "it": "L'alfiere nero prende il tuo cavallo in d4. Solo un pezzo può riprenderlo: riprendi subito.",
+            "tr": "Siyah fil d4'teki atını alıyor. Onu yalnızca bir taş geri alabilir: hemen geri al.",
+            "pl": "Czarny goniec bije twojego skoczka na d4. Odbić go może tylko jedna figura: odbij od razu.",
+            "id": "Gajah hitam memakan kudamu di d4. Hanya satu buah yang bisa memakannya balik: makan balik sekarang."
+          },
+          "faux": {
+            "*": {
+              "en": "The black bishop stays on d4, and you are a piece down. Take it back with your queen.",
+              "fr": "Le fou noir reste en d4, et tu as une pièce de moins. Reprends-le avec ta dame.",
+              "es": "El alfil negro sigue en d4, y tienes una pieza menos. Recaptúralo con tu dama.",
+              "pt": "O bispo preto continua em d4, e você tem uma peça a menos. Retome-o com a dama.",
+              "de": "Der schwarze Läufer bleibt auf d4, und du hast eine Figur weniger. Schlag ihn mit deiner Dame zurück.",
+              "ru": "Чёрный слон остаётся на d4, и у тебя на фигуру меньше. Забери его ферзём.",
+              "it": "L'alfiere nero resta in d4, e hai un pezzo in meno. Riprendilo con la donna.",
+              "tr": "Siyah fil d4'te kalıyor, ve bir taş eksiğin var. Onu vezirinle geri al.",
+              "pl": "Czarny goniec zostaje na d4, a ty masz figurę mniej. Odbij go hetmanem.",
+              "id": "Gajah hitam tetap di d4, dan buahmu kurang satu. Makan balik dengan menterimu."
+            }
+          },
+          "apres": {
+            "en": "Your queen takes back the bishop. Material is even, and you have hardly touched your clock.",
+            "fr": "Ta dame reprend le fou. Le matériel est égal, et tu n'as presque pas touché à ta pendule.",
+            "es": "Tu dama recaptura el alfil. El material está igualado, y casi no has tocado tu reloj.",
+            "pt": "A sua dama retoma o bispo. O material está igual, e você quase não mexeu no relógio.",
+            "de": "Deine Dame schlägt den Läufer zurück. Das Material ist ausgeglichen, und deine Uhr hast du kaum angerührt.",
+            "ru": "Ферзь забирает слона. Материал равный, а часы ты почти не тронул.",
+            "it": "La tua donna riprende l'alfiere. Il materiale è pari, e non hai quasi toccato l'orologio.",
+            "tr": "Vezirin fili geri alıyor. Malzeme eşit, ve saatine neredeyse hiç dokunmadın.",
+            "pl": "Twój hetman odbija gońca. Materiał jest równy, a zegara prawie nie ruszyłeś.",
+            "id": "Menterimu memakan balik gajah. Materi seimbang, dan jammu hampir tidak tersentuh."
+          }
+        },
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1b2P3/2NP1N2/PPP2PPP/R1BQKB1R b KQkq - 0 1",
+          "avant": "b4c3",
+          "sol": [
+            "b2c3"
+          ],
+          "controle": "meilleur",
+          "consigne": {
+            "en": "The black bishop takes your knight on c3, with check. Take it back with the only pawn that can.",
+            "fr": "Le fou noir prend ton cavalier en c3, avec échec. Reprends-le du seul pion qui le peut.",
+            "es": "El alfil negro captura tu caballo en c3, con jaque. Recaptúralo con el único peón que puede.",
+            "pt": "O bispo preto captura o seu cavalo em c3, com xeque. Retome-o com o único peão que pode.",
+            "de": "Der schwarze Läufer schlägt deinen Springer auf c3, mit Schach. Schlag ihn mit dem einzigen Bauern zurück, der das kann.",
+            "ru": "Чёрный слон берёт твоего коня на c3, с шахом. Забери его единственной пешкой, которая может.",
+            "it": "L'alfiere nero prende il tuo cavallo in c3, con scacco. Riprendilo con l'unico pedone che può.",
+            "tr": "Siyah fil c3'teki atını şah çekerek alıyor. Onu, bunu yapabilen tek piyonla geri al.",
+            "pl": "Czarny goniec bije twojego skoczka na c3, z szachem. Odbij go jedynym pionem, który może.",
+            "id": "Gajah hitam memakan kudamu di c3, dengan skak. Makan balik dengan satu-satunya pion yang bisa."
+          },
+          "faux": {
+            "*": {
+              "en": "The black bishop stays on c3. Take it back with the b-pawn.",
+              "fr": "Le fou noir reste en c3. Reprends-le avec le pion b.",
+              "es": "El alfil negro sigue en c3. Recaptúralo con el peón b.",
+              "pt": "O bispo preto continua em c3. Retome-o com o peão b.",
+              "de": "Der schwarze Läufer bleibt auf c3. Schlag ihn mit dem b-Bauern zurück.",
+              "ru": "Чёрный слон остаётся на c3. Забери его пешкой b.",
+              "it": "L'alfiere nero resta in c3. Riprendilo con il pedone b.",
+              "tr": "Siyah fil c3'te kalıyor. Onu b piyonuyla geri al.",
+              "pl": "Czarny goniec zostaje na c3. Odbij go pionem b.",
+              "id": "Gajah hitam tetap di c3. Makan balik dengan pion b."
+            }
+          },
+          "apres": {
+            "en": "Your pawn takes back the bishop. The check is blocked and material is even.",
+            "fr": "Ton pion reprend le fou. L'échec est paré et le matériel est égal.",
+            "es": "Tu peón recaptura el alfil. El jaque está parado y el material está igualado.",
+            "pt": "O seu peão retoma o bispo. O xeque está defendido e o material está igual.",
+            "de": "Dein Bauer schlägt den Läufer zurück. Das Schach ist abgewehrt und das Material ist ausgeglichen.",
+            "ru": "Пешка забирает слона. Шах отражён, материал равный.",
+            "it": "Il tuo pedone riprende l'alfiere. Lo scacco è parato e il materiale è pari.",
+            "tr": "Piyonun fili geri alıyor. Şah karşılandı ve malzeme eşit.",
+            "pl": "Twój pion odbija gońca. Szach jest odparty, a materiał równy.",
+            "id": "Pionmu memakan balik gajah. Skak tertangkis dan materi seimbang."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "A lone king does not win",
+        "fr": "Un roi seul ne gagne pas",
+        "es": "Un rey solo no gana",
+        "pt": "Um rei sozinho não ganha",
+        "de": "Ein einzelner König gewinnt nicht",
+        "ru": "Одинокий король не выигрывает",
+        "it": "Un re da solo non vince",
+        "tr": "Tek başına şah kazanamaz",
+        "pl": "Sam król nie wygrywa",
+        "id": "Raja sendirian tidak menang"
+      },
+      "intro": {
+        "en": "If your clock runs out, you lose the game. Unless your opponent has only their king left: a lone king cannot checkmate, so it is a draw. When time is short, take their last pawn: you can no longer lose.",
+        "fr": "Si ta pendule tombe à zéro, tu perds la partie. Sauf si l'adversaire n'a plus que son roi : un roi seul ne peut pas faire mat, alors c'est nulle. Quand le temps presse, prends son dernier pion : tu ne pourras plus perdre.",
+        "es": "Si tu reloj llega a cero, pierdes la partida. Salvo si el rival solo tiene su rey: un rey solo no puede dar mate, así que son tablas. Cuando el tiempo apremia, captura su último peón: ya no podrás perder.",
+        "pt": "Se o seu relógio chegar a zero, você perde a partida. A não ser que o adversário só tenha o rei: um rei sozinho não pode dar mate, então é empate. Quando o tempo aperta, capture o último peão dele: você não poderá mais perder.",
+        "de": "Wenn deine Uhr abläuft, verlierst du die Partie. Außer der Gegner hat nur noch seinen König: Ein einzelner König kann nicht mattsetzen, also ist es remis. Wenn die Zeit drängt, schlag seinen letzten Bauern: Dann kannst du nicht mehr verlieren.",
+        "ru": "Если твои часы дойдут до нуля, ты проигрываешь партию. Кроме случая, когда у соперника остался только король: одинокий король не может поставить мат, значит, ничья. Когда время поджимает, возьми его последнюю пешку: проиграть ты уже не сможешь.",
+        "it": "Se il tuo orologio arriva a zero, perdi la partita. Tranne se l'avversario ha soltanto il re: un re da solo non può dare matto, quindi è patta. Quando il tempo stringe, prendi il suo ultimo pedone: non potrai più perdere.",
+        "tr": "Saatin sıfıra inerse oyunu kaybedersin. Rakibin yalnızca şahı kaldıysa hariç: tek başına bir şah mat edemez, bu yüzden oyun berabere biter. Zaman daraldığında son piyonunu al: artık kaybedemezsin.",
+        "pl": "Jeśli twój zegar dojdzie do zera, przegrywasz partię. Chyba że przeciwnikowi został tylko król: sam król nie może dać mata, więc jest remis. Gdy czas nagli, zbij jego ostatniego piona: wtedy już nie możesz przegrać.",
+        "id": "Jika jammu habis, kamu kalah. Kecuali lawan hanya punya rajanya: raja sendirian tidak bisa memberi mat, jadi hasilnya remis. Saat waktu mendesak, makan pion terakhirnya: kamu tidak bisa kalah lagi."
+      },
+      "exos": [
+        {
+          "fen": "7Q/8/8/7P/K7/8/1p6/6k1 w - - 0 1",
+          "sol": [
+            "h8b2"
+          ],
+          "aussi": [],
+          "fautes": [
+            "a4a3",
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "h5h6",
+            "h8a8",
+            "h8c3",
+            "h8c8",
+            "h8d8",
+            "h8e5",
+            "h8f8"
+          ],
+          "controle": "premier",
+          "nonDefendues": [
+            "b2"
+          ],
+          "consigne": {
+            "en": "You have a few seconds left, and the black pawn is about to become a queen. Take it.",
+            "fr": "Il te reste quelques secondes, et le pion noir va devenir une dame. Prends-le.",
+            "es": "Te quedan unos segundos, y el peón negro va a convertirse en dama. Captúralo.",
+            "pt": "Faltam poucos segundos, e o peão preto vai virar dama. Capture-o.",
+            "de": "Du hast noch ein paar Sekunden, und der schwarze Bauer wird gleich zur Dame. Schlag ihn.",
+            "ru": "У тебя осталось несколько секунд, а чёрная пешка вот-вот станет ферзём. Возьми её.",
+            "it": "Ti restano pochi secondi, e il pedone nero sta per diventare donna. Prendilo.",
+            "tr": "Birkaç saniyen kaldı, ve siyah piyon vezire çıkmak üzere. Onu al.",
+            "pl": "Zostało ci kilka sekund, a czarny pion zaraz zostanie hetmanem. Zbij go.",
+            "id": "Sisa waktumu beberapa detik, dan pion hitam akan menjadi menteri. Makan pion itu."
+          },
+          "faux": {
+            "*": {
+              "en": "Your queen can take the pawn on b2, along the long diagonal.",
+              "fr": "Ta dame peut prendre le pion en b2, sur la grande diagonale.",
+              "es": "Tu dama puede capturar el peón en b2, por la gran diagonal.",
+              "pt": "A sua dama pode capturar o peão em b2, pela grande diagonal.",
+              "de": "Deine Dame kann den Bauern auf b2 schlagen, über die lange Diagonale.",
+              "ru": "Ферзь может взять пешку на b2 по большой диагонали.",
+              "it": "La tua donna può prendere il pedone in b2, lungo la grande diagonale.",
+              "tr": "Vezirin b2'deki piyonu büyük çapraz üzerinden alabilir.",
+              "pl": "Twój hetman może zbić piona na b2, po długiej przekątnej.",
+              "id": "Menterimu bisa memakan pion di b2, lewat diagonal panjang."
+            }
+          },
+          "mieux": {
+            "en": "This move can be played, but the safest is to take the pawn: Black would have only the king left.",
+            "fr": "Ce coup se joue, mais le plus sûr est de prendre le pion : les Noirs n'auraient plus que leur roi.",
+            "es": "Esta jugada vale, pero lo más seguro es capturar el peón: las negras solo tendrían su rey.",
+            "pt": "Esse lance é possível, mas o mais seguro é capturar o peão: as pretas ficariam só com o rei.",
+            "de": "Dieser Zug geht, aber am sichersten ist es, den Bauern zu schlagen: Schwarz hätte nur noch seinen König.",
+            "ru": "Так можно играть, но надёжнее всего взять пешку: у чёрных останется только король.",
+            "it": "Questa mossa si può giocare, ma la cosa più sicura è prendere il pedone: il Nero resterebbe con il solo re.",
+            "tr": "Bu hamle oynanabilir, ama en güvenlisi piyonu almak: siyahın yalnızca şahı kalırdı.",
+            "pl": "Ten ruch można zagrać, ale najpewniej jest zbić piona: czarnym zostałby tylko król.",
+            "id": "Langkah ini boleh, tapi yang paling aman adalah memakan pion: Hitam hanya akan punya raja."
+          },
+          "apres": {
+            "en": "Black has only the king left. You can win, and even if your clock runs out, you do not lose: it is a draw.",
+            "fr": "Les Noirs n'ont plus que leur roi. Tu peux gagner, et même si ta pendule tombe, tu ne perds pas : c'est nulle.",
+            "es": "Las negras solo tienen su rey. Puedes ganar, y aunque tu reloj llegue a cero, no pierdes: son tablas.",
+            "pt": "As pretas só têm o rei. Você pode ganhar, e mesmo se o relógio chegar a zero, não perde: é empate.",
+            "de": "Schwarz hat nur noch seinen König. Du kannst gewinnen, und selbst wenn deine Uhr abläuft, verlierst du nicht: Es ist remis.",
+            "ru": "У чёрных остался только король. Ты можешь выиграть, и даже если часы дойдут до нуля, ты не проиграешь: ничья.",
+            "it": "Il Nero ha soltanto il re. Puoi vincere, e anche se il tuo orologio arriva a zero, non perdi: è patta.",
+            "tr": "Siyahın yalnızca şahı kaldı. Kazanabilirsin, ve saatin sıfıra inse bile kaybetmezsin: berabere.",
+            "pl": "Czarnym został tylko król. Możesz wygrać, a nawet jeśli zegar dojdzie do zera, nie przegrywasz: jest remis.",
+            "id": "Hitam hanya punya raja. Kamu bisa menang, dan meski jammu habis, kamu tidak kalah: remis."
+          }
+        },
+        {
+          "fen": "8/8/8/8/8/k7/2p4R/6K1 w - - 0 1",
+          "sol": [
+            "h2c2"
+          ],
+          "controle": "meilleur",
+          "nonDefendues": [
+            "c2"
+          ],
+          "consigne": {
+            "en": "The black pawn is about to become a queen on c1, and your king blocks the first rank. Take the pawn.",
+            "fr": "Le pion noir va devenir une dame en c1, et ton roi bouche la première rangée. Prends le pion.",
+            "es": "El peón negro va a convertirse en dama en c1, y tu rey tapa la primera fila. Captura el peón.",
+            "pt": "O peão preto vai virar dama em c1, e o seu rei tapa a primeira fileira. Capture o peão.",
+            "de": "Der schwarze Bauer wird gleich auf c1 zur Dame, und dein König versperrt die erste Reihe. Schlag den Bauern.",
+            "ru": "Чёрная пешка вот-вот станет ферзём на c1, а твой король загораживает первую горизонталь. Возьми пешку.",
+            "it": "Il pedone nero sta per diventare donna in c1, e il tuo re chiude la prima traversa. Prendi il pedone.",
+            "tr": "Siyah piyon c1'de vezire çıkmak üzere, ve şahın birinci yatayı kapatıyor. Piyonu al.",
+            "pl": "Czarny pion zaraz zostanie hetmanem na c1, a twój król zasłania pierwszy rząd. Zbij piona.",
+            "id": "Pion hitam akan menjadi menteri di c1, dan rajamu menutup baris pertama. Makan pion itu."
+          },
+          "faux": {
+            "*": {
+              "en": "The pawn becomes a queen. Your rook takes it on c2, along the second rank.",
+              "fr": "Le pion devient une dame. Ta tour le prend en c2, en longeant la deuxième rangée.",
+              "es": "El peón se convierte en dama. Tu torre lo captura en c2, por la segunda fila.",
+              "pt": "O peão vira dama. A sua torre o captura em c2, pela segunda fileira.",
+              "de": "Der Bauer wird zur Dame. Dein Turm schlägt ihn auf c2, entlang der zweiten Reihe.",
+              "ru": "Пешка становится ферзём. Ладья берёт её на c2, вдоль второй горизонтали.",
+              "it": "Il pedone diventa donna. La tua torre lo prende in c2, lungo la seconda traversa.",
+              "tr": "Piyon vezire çıkıyor. Kalen onu ikinci yatay boyunca giderek c2'de alıyor.",
+              "pl": "Pion zostaje hetmanem. Twoja wieża bije go na c2, wzdłuż drugiego rzędu.",
+              "id": "Pion menjadi menteri. Bentengmu memakannya di c2, menyusuri baris kedua."
+            }
+          },
+          "apres": {
+            "en": "Only your king and rook are left against a lone king. You can checkmate, and your clock can no longer make you lose.",
+            "fr": "Il ne reste que ton roi et ta tour contre un roi seul. Tu peux faire mat, et ta pendule ne peut plus te faire perdre.",
+            "es": "Solo quedan tu rey y tu torre contra un rey solo. Puedes dar mate, y tu reloj ya no puede hacerte perder.",
+            "pt": "Só restam o seu rei e a sua torre contra um rei sozinho. Você pode dar mate, e o relógio não pode mais fazer você perder.",
+            "de": "Nur dein König und dein Turm bleiben gegen einen einzelnen König. Du kannst mattsetzen, und deine Uhr kann dich nicht mehr verlieren lassen.",
+            "ru": "Остались только твои король и ладья против одинокого короля. Ты можешь поставить мат, и часы уже не заставят тебя проиграть.",
+            "it": "Restano solo il tuo re e la tua torre contro un re da solo. Puoi dare matto, e l'orologio non può più farti perdere.",
+            "tr": "Tek başına bir şaha karşı yalnızca şahın ve kalen kaldı. Mat edebilirsin, ve saatin artık seni kaybettiremez.",
+            "pl": "Zostały tylko twój król i wieża przeciw samotnemu królowi. Możesz dać mata, a zegar już nie może sprawić, że przegrasz.",
+            "id": "Tinggal raja dan bentengmu melawan raja sendirian. Kamu bisa memberi mat, dan jammu tidak bisa lagi membuatmu kalah."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 2,
+    "pendule": "5+3",
+    "titre": {
+      "en": "The boss: a game with the clock",
+      "fr": "Le boss : une partie à la pendule",
+      "es": "El jefe: una partida con reloj",
+      "pt": "O chefão: uma partida com relógio",
+      "de": "Der Boss: eine Partie mit Uhr",
+      "ru": "Босс: партия с часами",
+      "it": "Il boss: una partita con l'orologio",
+      "tr": "Boss: saatli bir oyun",
+      "pl": "Boss: partia z zegarem",
+      "id": "Bos: partai dengan jam"
+    },
+    "intro": {
+      "en": "A Blitz 5+3 game, like in a tournament: 5 minutes each, and 3 seconds added after every move. Play the easy moves fast, and keep time for the others.",
+      "fr": "Une partie de Blitz 5+3, comme au tournoi : 5 minutes chacun, et 3 secondes ajoutées après chaque coup. Joue vite les coups faciles, et garde du temps pour les autres.",
+      "es": "Una partida Blitz 5+3, como en el torneo: 5 minutos para cada uno, y 3 segundos más después de cada jugada. Juega rápido las jugadas fáciles, y guarda tiempo para las demás.",
+      "pt": "Uma partida de Blitz 5+3, como no torneio: 5 minutos para cada um, e 3 segundos a mais depois de cada lance. Jogue rápido os lances fáceis, e guarde tempo para os outros.",
+      "de": "Eine Blitzpartie 5+3, wie im Turnier: 5 Minuten für jeden und 3 Sekunden dazu nach jedem Zug. Spiel die leichten Züge schnell und heb dir Zeit für die anderen auf.",
+      "ru": "Блиц-партия 5+3, как в турнире: по 5 минут каждому и 3 секунды прибавки после каждого хода. Играй лёгкие ходы быстро и береги время для остальных.",
+      "it": "Una partita Blitz 5+3, come al torneo: 5 minuti a testa, e 3 secondi aggiunti dopo ogni mossa. Gioca veloce le mosse facili, e tieni tempo per le altre.",
+      "tr": "Turnuvadaki gibi bir Blitz 5+3 oyunu: her oyuncuya 5 dakika, ve her hamleden sonra 3 saniye ekleniyor. Kolay hamleleri hızlı oyna, ve diğerleri için zaman sakla.",
+      "pl": "Partia blitz 5+3, jak w turnieju: po 5 minut dla każdego i 3 sekundy dodane po każdym ruchu. Łatwe ruchy graj szybko, a czas zachowaj na pozostałe.",
+      "id": "Partai Blitz 5+3, seperti di turnamen: 5 menit untuk tiap pemain, dan tambahan 3 detik setelah tiap langkah. Mainkan langkah mudah dengan cepat, dan simpan waktu untuk yang lain."
+    },
+    "gagne": {
+      "en": "You won, with the clock running! On Saturdays and Sundays at 5 pm, Paris time, the site opens a 30-minute Blitz 5+3 tournament. You play game after game: a win is worth 2 points, a draw 1. You need a free account and a public profile.",
+      "fr": "Gagné, avec la pendule en marche ! Le samedi et le dimanche à 17 h, heure de Paris, le site ouvre un tournoi Blitz 5+3 de 30 minutes. Tu enchaînes les parties : une victoire vaut 2 points, une nulle 1. Il te faut un compte gratuit, et la fiche publique.",
+      "es": "¡Ganada, con el reloj en marcha! Los sábados y domingos a las 17:00, hora de París, el sitio abre un torneo Blitz 5+3 de 30 minutos. Juegas una partida tras otra: una victoria vale 2 puntos, unas tablas 1. Necesitas una cuenta gratuita y la ficha pública.",
+      "pt": "Vitória, com o relógio andando! Aos sábados e domingos às 17h, horário de Paris, o site abre um torneio de Blitz 5+3 de 30 minutos. Você joga uma partida atrás da outra: uma vitória vale 2 pontos, um empate 1. É preciso uma conta gratuita e o perfil público.",
+      "de": "Gewonnen, mit laufender Uhr! Samstags und sonntags um 17 Uhr, Pariser Zeit, eröffnet die Seite ein Blitzturnier 5+3 über 30 Minuten. Du spielst eine Partie nach der anderen: Ein Sieg zählt 2 Punkte, ein Remis 1. Du brauchst ein kostenloses Konto und das öffentliche Profil.",
+      "ru": "Победа, с идущими часами! По субботам и воскресеньям в 17:00 по парижскому времени сайт открывает блиц-турнир 5+3 на 30 минут. Ты играешь партию за партией: победа даёт 2 очка, ничья 1. Нужна бесплатная учётная запись и открытый профиль.",
+      "it": "Vinto, con l'orologio in marcia! Il sabato e la domenica alle 17, ora di Parigi, il sito apre un torneo Blitz 5+3 di 30 minuti. Giochi una partita dopo l'altra: una vittoria vale 2 punti, una patta 1. Ti servono un account gratuito e il profilo pubblico.",
+      "tr": "Kazandın, saat işlerken! Cumartesi ve pazar günleri Paris saatiyle 17:00'de site 30 dakikalık bir Blitz 5+3 turnuvası açıyor. Oyun üstüne oyun oynarsın: galibiyet 2 puan, beraberlik 1 puan. Ücretsiz bir hesap ve herkese açık profil gerekir.",
+      "pl": "Wygrana, z chodzącym zegarem! W soboty i niedziele o 17:00 czasu paryskiego strona otwiera 30-minutowy turniej blitz 5+3. Grasz partię za partią: wygrana daje 2 punkty, remis 1. Potrzebujesz darmowego konta i publicznego profilu.",
+      "id": "Menang, dengan jam berjalan! Setiap Sabtu dan Minggu pukul 17.00 waktu Paris, situs ini membuka turnamen Blitz 5+3 selama 30 menit. Kamu bermain partai demi partai: menang bernilai 2 poin, remis 1. Kamu perlu akun gratis dan profil publik."
+    }
+  }
+}

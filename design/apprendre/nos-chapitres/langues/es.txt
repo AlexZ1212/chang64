@@ -1,0 +1,130 @@
+Alrededor del tablero
+El reloj y los torneos, el ajedrez tailandés y las grandes partidas de la historia.
+El reloj y tu primer torneo
+Jugar con reloj, no perder tiempo en las jugadas fáciles y saber cómo es un torneo de fin de semana.
+La primera jugada
+En un torneo del sitio, cada jugador tiene 30 segundos para hacer su primera jugada. Si no, pierde la partida. Ten lista tu primera jugada antes de empezar: un peón al centro, o un caballo.
+Empieza la partida y llevas las blancas. Haz tu primera jugada sin esperar: un peón al centro, o un caballo.
+Buen comienzo, jugado en unos segundos. Tu reloj casi no se ha movido.
+Esta jugada vale, pero un peón central o un caballo se preparan más fácilmente.
+Las negras responden e5. Tu segunda jugada llega igual de rápido: saca una pieza, o ataca el centro.
+Dos jugadas, y aún tienes casi todo tu tiempo. Guárdalo para el medio juego, cuando haya que pensar.
+Esta jugada vale, pero sacar una pieza o atacar el centro es más sencillo.
+Recapturar sin esperar
+Cuando el rival captura una pieza y solo una de las tuyas puede recapturar, no lo pienses mucho: recaptura. Tu tiempo es para las posiciones en las que de verdad hay que buscar.
+El alfil negro captura tu caballo en d4. Solo una pieza puede recapturarlo: recaptura enseguida.
+Tu dama recaptura el alfil. El material está igualado, y casi no has tocado tu reloj.
+El alfil negro sigue en d4, y tienes una pieza menos. Recaptúralo con tu dama.
+El alfil negro captura tu caballo en c3, con jaque. Recaptúralo con el único peón que puede.
+Tu peón recaptura el alfil. El jaque está parado y el material está igualado.
+El alfil negro sigue en c3. Recaptúralo con el peón b.
+Un rey solo no gana
+Si tu reloj llega a cero, pierdes la partida. Salvo si el rival solo tiene su rey: un rey solo no puede dar mate, así que son tablas. Cuando el tiempo apremia, captura su último peón: ya no podrás perder.
+Te quedan unos segundos, y el peón negro va a convertirse en dama. Captúralo.
+Las negras solo tienen su rey. Puedes ganar, y aunque tu reloj llegue a cero, no pierdes: son tablas.
+Esta jugada vale, pero lo más seguro es capturar el peón: las negras solo tendrían su rey.
+Tu dama puede capturar el peón en b2, por la gran diagonal.
+El peón negro va a convertirse en dama en c1, y tu rey tapa la primera fila. Captura el peón.
+Solo quedan tu rey y tu torre contra un rey solo. Puedes dar mate, y tu reloj ya no puede hacerte perder.
+El peón se convierte en dama. Tu torre lo captura en c2, por la segunda fila.
+El jefe: una partida con reloj
+Una partida Blitz 5+3, como en el torneo: 5 minutos para cada uno, y 3 segundos más después de cada jugada. Juega rápido las jugadas fáciles, y guarda tiempo para las demás.
+¡Ganada, con el reloj en marcha! Los sábados y domingos a las 17:00, hora de París, el sitio abre un torneo Blitz 5+3 de 30 minutos. Juegas una partida tras otra: una victoria vale 2 puntos, unas tablas 1. Necesitas una cuenta gratuita y la ficha pública.
+El makruk, el ajedrez tailandés
+El ajedrez de Tailandia, primo del nuestro: de dónde viene el elefante de chang64, sus piezas y su cuenta atrás.
+El met, una casilla en diagonal
+En tailandés, chang quiere decir elefante: es el nombre del sitio. El makruk es el ajedrez de Tailandia. Como nuestro ajedrez, viene de un juego indio muy antiguo, el chaturanga. El khun se mueve como nuestro rey. En lugar de la dama, el met solo avanza un paso, en diagonal.
+Da mate con tu met. Avanza una casilla en diagonal, y tu khun lo protege.
+Mate. El met da jaque en diagonal, y tu khun cubre h7 y el met.
+El met solo va a una casilla, en diagonal. Busca la casilla desde la que toca el khun negro, junto a tu khun.
+El rua negro ataca tu met. Sálvalo capturando una pieza: solo captura en diagonal.
+Tu met captura el ma, y ya no está en la columna del rua.
+Tu met puede capturar el ma en d5, de un paso en diagonal.
+El khon, en lugar del alfil
+El khon está donde ponemos el alfil. Da un paso en diagonal, en las cuatro direcciones, o un paso recto hacia delante. Nunca recto hacia un lado ni recto hacia atrás.
+El rua negro ataca tu khon. Tu khon puede capturar una de las dos piezas negras. ¿Cuál?
+El khon captura el rua recto hacia delante. No podía capturar el ma, que está a su lado.
+El khon también avanza un paso recto hacia delante. El rua está justo delante de él.
+Captura una pieza con tu khon. Retrocede en diagonal, pero nunca recto.
+El khon captura el rua en diagonal, hacia atrás. El ma, justo detrás de él, estaba fuera de su alcance.
+El khon puede retroceder un paso en diagonal: el rua está en d3.
+El bia, y el bia ngai
+El bia es el peón. Sale de la tercera fila, avanza una casilla, nunca dos, y captura en diagonal hacia delante. En la sexta fila se da la vuelta: se convierte en bia ngai, que se mueve como el met.
+Tu bia no puede avanzar: el bia negro lo bloquea. Mejor captura algo.
+El bia captura el ma en diagonal. Recto hacia delante, nunca captura.
+Tu bia captura en diagonal hacia delante: el ma está en d5.
+Avanza tu bia a la sexta fila.
+Se da la vuelta y se convierte en bia ngai. Como el met, ataca d7 y f7 en diagonal: el rua y el ma.
+Avanza el bia a e6: en la sexta fila, cambia de pieza.
+Dar mate en el makruk
+El ma se mueve como nuestro caballo y el rua como nuestra torre. Como en el ajedrez, el mate gana la partida. No hay enroque, y el ahogado es tablas.
+El khun negro está encerrado por sus propias piezas. Da mate con tu ma.
+Mate. Ninguna pieza negra puede capturar el ma en f7, y el khun no tiene casilla libre.
+Tu ma puede dar jaque en f7. Ninguna pieza negra puede capturarlo allí.
+Da mate con tu khon, protegido por tu khun.
+Mate. El khon da jaque y además cubre la casilla junto al khun negro.
+Avanza tu khon recto hacia delante, o en diagonal, junto al khun negro.
+La cuenta atrás
+En el makruk, quien va ganando tiene que darse prisa. Cuando un bando solo tiene su khun, el otro solo dispone de un número de jugadas para dar mate: 16 con un rua, 8 con dos, menos el número de piezas en el tablero. Si no, son tablas. Esta cuenta se llama el conteo.
+Khun y rua contra khun solo: hay 3 piezas, así que 16 menos 3, 13 jugadas para dar mate. No las desperdicies: da mate enseguida.
+Mate, en la primera jugada del conteo.
+Tu rua puede dar mate en la última fila. Tu khun ya cubre a7 y b7.
+Con dos rua, solo tienes 8 jugadas menos 4 piezas: 4 jugadas. Da mate en una.
+Mate. El rua de a7 cierra la séptima fila, el rua de h8 da jaque.
+El rua de a7 ya controla la séptima fila. El otro rua da mate en la octava.
+El jefe: una partida de makruk de verdad
+Una partida completa, desde el principio, contra el ordenador del makruk en el nivel Fácil. Llevas las blancas. El bia nunca avanza dos casillas, y se convierte en bia ngai en la sexta fila.
+¡Tu primer makruk ganado! El ordenador también tiene un nivel Medio y uno Difícil, y puedes jugar entre dos en el mismo dispositivo.
+Las grandes partidas de la historia
+Cinco partidas famosas, de 1851 a 1912. Te toca encontrar las jugadas que las hicieron famosas.
+Réti contra Tartakower, 1910
+Una partida de once jugadas, jugada en Viena en 1910 entre Richard Réti y Savielly Tartakower, dos grandes jugadores de la época. El rey negro se quedó en el centro, y la columna d está abierta delante de tu torre.
+El rey negro acaba de capturar tu dama en d8. Da mate en dos jugadas, empezando con un jaque doble.
+El rey va a c7. Da mate.
+Mate. En la partida publicada en 1910, Tartakower abandona tras el alfil a g5. Si el rey va a e8, la torre da mate en d8.
+El caballo negro captura en e4. Réti encuentra una jugada increíble: entrega su dama, con jaque.
+El rey tiene que capturar la dama. Luego el alfil da jaque doble con la torre, y llega el mate.
+Mira la casilla d8, delante del rey negro. Tu dama va allí con jaque; el rey la captura, y luego tu alfil de d2 abre la columna a tu torre.
+La partida de la Ópera, 1858
+En París, en 1858, durante una velada en la ópera, el estadounidense Paul Morphy, de 21 años, juega contra dos aficionados que eligen juntos las jugadas negras: el duque de Brunswick y el conde Isouard. Morphy saca sus piezas rápido, y las negras se quedan atrasadas.
+El peón negro avanza a b5 y ataca tu alfil. Morphy no retrocede: entrega su caballo para abrir el camino hacia el rey negro.
+Si las negras recapturan, tu alfil captura en b5 con jaque, y el rey negro se queda en el medio, sin haber enrocado.
+No retrocedas tu alfil. Tu caballo puede capturar el peón b5.
+La torre negra llega a d8. El caballo de d7 está clavado delante de su rey. Captúralo con tu torre.
+La torre negra recaptura, y luego tu segunda torre llega a d1. Las negras tienen más piezas, pero no pueden moverse.
+Esta jugada vale, pero Morphy encontró algo más fuerte: capturar el caballo clavado.
+El caballo de d7 no puede moverse: protege a su rey del alfil de b5. Tu torre de d1 lo captura.
+Morphy termina en dos jugadas. Entrega tu dama con jaque, y luego da mate.
+El caballo captura tu dama. Da mate.
+Mate, con la torre, protegida por el alfil de g5. Morphy entregó casi todas sus piezas, y ganó.
+La Inmortal, 1851
+En Londres, en 1851, durante una pausa del primer gran torneo internacional, Adolf Anderssen juega una partida amistosa contra Lionel Kieseritzky. Entrega un alfil, sus dos torres y su dama. En 1855, Ernst Falkbeer la llama «la Inmortal».
+Las negras han capturado tus dos torres. Te quedan tu dama, un alfil y dos caballos. Empieza con un jaque de caballo.
+El rey negro tiene que huir a d8. Tu dama, tu alfil y tus caballos ya lo rodean.
+Tu caballo de f5 puede capturar en g7 con jaque.
+Da mate en dos jugadas. La primera entrega tu dama, con jaque.
+El caballo captura tu dama. Da mate con una pieza menor.
+Mate, con el alfil. Los dos caballos cubren las últimas casillas del rey negro.
+La Siempreviva, 1852
+Otra vez Anderssen, contra su alumno Jean Dufresne, en 1852, probablemente en Berlín. En 1879, Wilhelm Steinitz la compara con una rama siempre verde en la corona de Anderssen. En inglés se la llama desde entonces la Evergreen.
+La dama negra captura tu caballo y amenaza a tu rey. No la recaptures: captura el caballo de e7 con jaque.
+El caballo de c6 tiene que recapturar tu torre. Tu dama tiene ahora un jaque en d7.
+Tu torre de e1 captura en e7 con jaque. Las negras no tienen tiempo de capturar en g2.
+Tu dama se entrega en d7, con jaque. El rey tendrá que capturarla, y tus dos alfiles harán el resto.
+El rey captura la dama, y luego tus alfiles dan jaque por turnos, con la ayuda de la torre de d1. Mate en e7.
+Tu dama puede capturar en d7 con jaque. El rey la captura, y luego tus alfiles hacen el resto.
+La caza del rey, 1912
+En Londres, el 29 de octubre de 1912, Edward Lasker juega una partida amistosa contra George Thomas. Entrega su dama, y el rey negro cruza todo el tablero, de g8 hasta g1, donde recibe el mate. Edward Lasker no es Emanuel Lasker, el campeón del mundo.
+Tu dama se entrega en h7, con jaque. El rey negro tiene que capturarla, y tus caballos van a perseguirlo.
+El rey captura la dama. Ya no se detendrá antes de la primera fila.
+Tu dama puede capturar el peón h7 con jaque. El rey tiene que capturarla.
+El rey negro está en h6. Uno de tus caballos da jaque en g4: ¿cuál?
+El caballo de e5 da jaque, y el de f6 cubre las casillas de vuelta. El rey tiene que avanzar a g5.
+El caballo de f6 también da jaque, pero el rey negro encuentra la casilla h5, y ya no hay mate.
+Da jaque en g4 con el caballo de e5.
+El rey negro ha llegado a g1. Da mate. Lasker lo hizo con su rey.
+Mate. El rey blanco se aparta y la torre de a1 da jaque. El enroque largo también daba mate.
+Tu rey puede apartarse de la primera fila: la torre de a1 ve entonces hasta g1.
+El jefe: en lugar de Morphy
+La partida de la Ópera, en el momento en que el peón negro llega a b5. Llevas las blancas, en lugar de Morphy. El ordenador juega con las negras en el nivel 2: te toca ganar.
+¡Ganada, como Morphy en 1858!

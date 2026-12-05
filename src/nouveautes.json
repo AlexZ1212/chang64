@@ -1,6 +1,221 @@
 [
  {
-  "d": "2026-12-01",
+  "d": "2026-12-05",
+  "en": [
+   "The Around the board section in Learn",
+   "Three new chapters: the clock and your first tournament; makruk, the chess game of Thailand; five great games of history, from 1851 to 1912. The chapter 39 boss is a Blitz 5+3 game. The three chapters open as soon as The basics are done. Four new badges to win."
+  ],
+  "fr": [
+   "La section Autour de l’échiquier dans Apprendre",
+   "Trois nouveaux chapitres : la pendule et ton premier tournoi ; le makruk, le jeu d’échecs de la Thaïlande ; cinq grandes parties de l’histoire, de 1851 à 1912. Le boss du chapitre 39 se joue en Blitz 5+3. Les trois chapitres s’ouvrent dès que Les bases sont finies. Quatre badges à gagner."
+  ],
+  "es": [
+   "La sección Alrededor del tablero en Aprender",
+   "Tres capítulos nuevos: el reloj y tu primer torneo; el makruk, el ajedrez de Tailandia; cinco grandes partidas de la historia, de 1851 a 1912. El jefe del capítulo 39 se juega en Blitz 5+3. Los tres capítulos se abren en cuanto terminas Lo básico. Cuatro insignias por ganar."
+  ],
+  "pt": [
+   "A seção Ao redor do tabuleiro em Aprender",
+   "Três capítulos novos: o relógio e o seu primeiro torneio; o makruk, o xadrez da Tailândia; cinco grandes partidas da história, de 1851 a 1912. O chefão do capítulo 39 se joga em Blitz 5+3. Os três capítulos se abrem assim que O básico estiver concluído. Quatro medalhas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Rund ums Brett in Lernen",
+   "Drei neue Kapitel: die Uhr und dein erstes Turnier; Makruk, das Schach aus Thailand; fünf große Partien der Geschichte, von 1851 bis 1912. Der Boss von Kapitel 39 wird als Blitz 5+3 gespielt. Die drei Kapitel öffnen sich, sobald Die Grundlagen geschafft sind. Vier Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Вокруг доски» во вкладке «Учиться»",
+   "Три новые главы: часы и твой первый турнир; макрук, шахматы Таиланда; пять великих партий истории, с 1851 по 1912 год. Босс главы 39 играется в блиц 5+3. Все три главы открываются, как только пройдены «Основы». Четыре новых значка."
+  ],
+  "it": [
+   "La sezione Intorno alla scacchiera in Impara",
+   "Tre nuovi capitoli: l’orologio e il tuo primo torneo; il makruk, gli scacchi della Thailandia; cinque grandi partite della storia, dal 1851 al 1912. Il boss del capitolo 39 si gioca in Blitz 5+3. I tre capitoli si aprono appena finisci Le basi. Quattro medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde Tahtanın çevresinde bölümü",
+   "Üç yeni bölüm: saat ve ilk turnuvan; makruk, Tayland satrancı; 1851'den 1912'ye tarihin beş büyük oyunu. 39. bölümün bossu Blitz 5+3 olarak oynanır. Üç bölüm de Temeller biter bitmez açılır. Kazanılacak dört rozet var."
+  ],
+  "pl": [
+   "Część Wokół szachownicy w zakładce Ucz się",
+   "Trzy nowe rozdziały: zegar i twój pierwszy turniej; makruk, szachy z Tajlandii; pięć wielkich partii historii, od 1851 do 1912 roku. Z bossem rozdziału 39 grasz w blitza 5+3. Wszystkie trzy rozdziały otwierają się po ukończeniu Podstaw. Do zdobycia są cztery odznaki."
+  ],
+  "id": [
+   "Bagian Di sekitar papan di Belajar",
+   "Tiga bab baru: jam dan turnamen pertamamu; makruk, catur dari Thailand; lima partai besar dalam sejarah, dari 1851 sampai 1912. Bos bab 39 dimainkan dalam Blitz 5+3. Ketiga bab terbuka begitu Dasar-dasar selesai. Ada empat lencana baru."
+  ]
+ },
+ {
+  "d": "2026-12-05",
+  "en": [
+   "The Combinations section in Learn",
+   "Three new chapters, the hardest on the path: giving up a piece to lure or cut off, making a knight instead of a queen, the windmill, and mates in three, four and five moves. You play every move of the combination to the end. The section opens once chapter 35 is done. Four new badges to win."
+  ],
+  "fr": [
+   "La section Combinaisons dans Apprendre",
+   "Trois nouveaux chapitres, les plus difficiles du chemin : donner une pièce pour attirer ou couper, faire un cavalier au lieu d’une dame, le moulin, et des mats en trois, quatre et cinq coups. Tu joues chaque coup de la combinaison jusqu’au bout. La section s’ouvre une fois le chapitre 35 fini. Quatre badges à gagner."
+  ],
+  "es": [
+   "La sección Combinaciones en Aprender",
+   "Tres capítulos nuevos, los más difíciles del camino: entregar una pieza para atraer o cortar, hacer un caballo en lugar de una dama, el molino, y mates en tres, cuatro y cinco jugadas. Juegas cada jugada de la combinación hasta el final. La sección se abre una vez terminado el capítulo 35. Cuatro insignias por ganar."
+  ],
+  "pt": [
+   "A seção Combinações em Aprender",
+   "Três capítulos novos, os mais difíceis do caminho: entregar uma peça para atrair ou cortar, fazer um cavalo em vez de uma dama, o moinho, e mates em três, quatro e cinco lances. Você joga cada lance da combinação até o fim. A seção se abre quando o capítulo 35 estiver concluído. Quatro medalhas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Kombinationen in Lernen",
+   "Drei neue Kapitel, die schwersten auf dem Weg: eine Figur opfern, um anzulocken oder abzuschneiden, einen Springer statt einer Dame nehmen, die Windmühle und Matts in drei, vier und fünf Zügen. Du spielst jeden Zug der Kombination bis zum Ende. Der Abschnitt öffnet sich, sobald Kapitel 35 geschafft ist. Vier Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Комбинации» во вкладке «Учиться»",
+   "Три новые главы, самые трудные на пути: отдать фигуру, чтобы завлечь или перекрыть, сделать коня вместо ферзя, мельница и маты в три, четыре и пять ходов. Ты сам делаешь каждый ход комбинации до конца. Раздел открывается, когда пройдена глава 35. Четыре новых значка."
+  ],
+  "it": [
+   "La sezione Combinazioni in Impara",
+   "Tre nuovi capitoli, i più difficili del percorso: dare un pezzo per attirare o tagliare, fare un cavallo invece di una donna, il mulino, e matti in tre, quattro e cinque mosse. Giochi ogni mossa della combinazione fino in fondo. La sezione si apre una volta finito il capitolo 35. Quattro medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde Kombinasyonlar bölümü",
+   "Yolun en zor üç yeni bölümü: çekmek ya da kesmek için bir taş vermek, vezir yerine at çıkarmak, değirmen ve üç, dört, beş hamlede matlar. Kombinasyonun her hamlesini sonuna kadar sen oynarsın. Bu kısım 35. bölüm bitince açılır. Kazanılacak dört rozet var."
+  ],
+  "pl": [
+   "Część Kombinacje w zakładce Ucz się",
+   "Trzy nowe rozdziały, najtrudniejsze na ścieżce: oddać bierkę, żeby zwabić albo odciąć, skoczek zamiast hetmana, wiatrak i maty w trzech, czterech i pięciu ruchach. Sam grasz każdy ruch kombinacji do końca. Część otwiera się po ukończeniu rozdziału 35. Do zdobycia są cztery odznaki."
+  ],
+  "id": [
+   "Bagian Kombinasi di Belajar",
+   "Tiga bab baru, yang paling sulit di jalur ini: mengorbankan bidak untuk memancing atau memotong, membuat kuda alih-alih menteri, kincir angin, dan skakmat dalam tiga, empat, dan lima langkah. Kamu memainkan setiap langkah kombinasi sampai tuntas. Bagian ini terbuka setelah bab 35 selesai. Ada empat lencana baru."
+  ]
+ },
+ {
+  "d": "2026-12-05",
+  "en": [
+   "The Advanced endgames section in Learn",
+   "Four new chapters: rook endgames, the passed pawn, queen against a pawn, and rare mates with two bishops, a pawn, a promotion or a knight. Against each boss, a draw counts as a loss. The section opens once chapter 31 is done. Five new badges to win."
+  ],
+  "fr": [
+   "La section Finales avancées dans Apprendre",
+   "Quatre nouveaux chapitres : les finales de tours, le pion passé, la dame contre un pion, et les mats rares avec deux fous, un pion, une promotion ou un cavalier. Contre chaque boss, une nulle compte comme une défaite. La section s’ouvre une fois le chapitre 31 fini. Cinq badges à gagner."
+  ],
+  "es": [
+   "La sección Finales avanzados en Aprender",
+   "Cuatro capítulos nuevos: los finales de torres, el peón pasado, la dama contra un peón, y los mates raros con dos alfiles, un peón, una coronación o un caballo. Contra cada jefe, unas tablas cuentan como una derrota. La sección se abre una vez terminado el capítulo 31. Cinco insignias nuevas por ganar."
+  ],
+  "pt": [
+   "A seção Finais avançados em Aprender",
+   "Quatro capítulos novos: os finais de torres, o peão passado, a dama contra um peão, e os mates raros com dois bispos, um peão, uma promoção ou um cavalo. Contra cada chefão, um empate conta como derrota. A seção abre depois do capítulo 31. Cinco medalhas novas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Fortgeschrittene Endspiele in Lernen",
+   "Vier neue Kapitel: Turmendspiele, der Freibauer, Dame gegen einen Bauern, und seltene Matts mit zwei Läufern, einem Bauern, einer Umwandlung oder einem Springer. Gegen jeden Boss zählt ein Remis als Niederlage. Der Abschnitt öffnet sich nach Kapitel 31. Fünf neue Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Сложные эндшпили» во вкладке «Учиться»",
+   "Четыре новые главы: ладейные эндшпили, проходная пешка, ферзь против пешки и редкие маты двумя слонами, пешкой, превращением или конём. В битве с каждым боссом ничья считается поражением. Раздел открывается после главы 31. Пять новых значков."
+  ],
+  "it": [
+   "La sezione Finali avanzati in Impara",
+   "Quattro nuovi capitoli: i finali di torre, il pedone passato, la donna contro un pedone, e i matti rari con due alfieri, un pedone, una promozione o un cavallo. Contro ogni boss, la patta conta come sconfitta. La sezione si apre dopo il capitolo 31. Cinque nuove medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde İleri oyun sonları bölümü",
+   "Dört yeni bölüm: kale oyun sonları, geçer piyon, piyona karşı vezir, ve iki fil, bir piyon, bir terfi ya da bir atla nadir matlar. Her bossa karşı beraberlik yenilgi sayılır. Bu kısım 31. bölüm bitince açılır. Kazanılacak beş yeni rozet var."
+  ],
+  "pl": [
+   "Część Końcówki dla zaawansowanych w zakładce Ucz się",
+   "Cztery nowe rozdziały: końcówki wieżowe, wolny pion, hetman przeciw pionowi oraz rzadkie maty dwoma gońcami, pionem, promocją lub skoczkiem. Z każdym bossem remis liczy się jak porażka. Część otwiera się po rozdziale 31. Pięć nowych odznak do zdobycia."
+  ],
+  "id": [
+   "Bagian Akhir permainan lanjutan di Belajar",
+   "Empat bab baru: akhir permainan benteng, pion bebas, menteri lawan pion, dan skakmat langka dengan dua gajah, pion, promosi, atau kuda. Melawan setiap bos, remis dihitung sebagai kekalahan. Bagian ini terbuka setelah bab 31 selesai. Ada lima lencana baru."
+  ]
+ },
+ {
+  "d": "2026-12-05",
+  "en": [
+   "The Middlegame section in Learn",
+   "Four new chapters: attacking the king, good and bad pieces, weaknesses, and spoiling your opponent's plans, up to zugzwang. Against bosses 29 to 31, you pick up a game already under way. Five new badges to win."
+  ],
+  "fr": [
+   "La section Milieu de partie dans Apprendre",
+   "Quatre nouveaux chapitres : attaquer le roi, les bonnes et les mauvaises pièces, les faiblesses, et gêner les plans de l’adversaire, jusqu’au zugzwang. Contre les boss 29 à 31, tu reprends une partie déjà commencée. Cinq badges à gagner."
+  ],
+  "es": [
+   "La sección Medio juego en Aprender",
+   "Cuatro capítulos nuevos: atacar al rey, las piezas buenas y malas, las debilidades, y estorbar los planes del rival, hasta el zugzwang. Contra los jefes 29 a 31, retomas una partida ya empezada. Cinco insignias que ganar."
+  ],
+  "pt": [
+   "A seção Meio-jogo em Aprender",
+   "Quatro capítulos novos: atacar o rei, as peças boas e ruins, as fraquezas, e atrapalhar os planos do adversário, até o zugzwang. Contra os chefões 29 a 31, você retoma uma partida já começada. Cinco medalhas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Mittelspiel in Lernen",
+   "Vier neue Kapitel: den König angreifen, gute und schlechte Figuren, die Schwächen, und die Pläne des Gegners stören, bis zum Zugzwang. Gegen die Bosse 29 bis 31 übernimmst du eine schon begonnene Partie. Fünf Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Миттельшпиль» во вкладке «Учиться»",
+   "Четыре новые главы: атака на короля, хорошие и плохие фигуры, слабости и как мешать планам соперника, вплоть до цугцванга. С боссами 29–31 ты продолжаешь уже начатую партию. Пять значков, которые можно получить."
+  ],
+  "it": [
+   "La sezione Mediogioco in Impara",
+   "Quattro nuovi capitoli: attaccare il re, i pezzi buoni e cattivi, le debolezze, e ostacolare i piani dell'avversario, fino allo zugzwang. Contro i boss da 29 a 31, riprendi una partita già iniziata. Cinque medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde Oyun ortası bölümü",
+   "Dört yeni konu: şaha saldırmak, iyi ve kötü taşlar, zayıflıklar ve rakibin planlarını bozmak, zugzwang'a kadar. 29 ile 31 arasındaki bosslara karşı zaten başlamış bir oyunu devralıyorsun. Kazanılacak beş rozet."
+  ],
+  "pl": [
+   "Część Gra środkowa w zakładce Ucz się",
+   "Cztery nowe rozdziały: atak na króla, dobre i złe figury, słabości oraz psucie planów przeciwnika, aż do zugzwangu. Z bossami od 29 do 31 przejmujesz partię już rozpoczętą. Pięć odznak do zdobycia."
+  ],
+  "id": [
+   "Bagian Permainan tengah di Belajar",
+   "Empat bab baru: menyerang raja, buah yang baik dan buruk, kelemahan, dan mengganggu rencana lawan, sampai zugzwang. Melawan bos 29 sampai 31, kamu melanjutkan partai yang sudah berjalan. Lima lencana untuk dimenangkan."
+  ]
+ },
+ {
+  "d": "2026-12-05",
+  "en": [
+   "The Think before you move section in Learn",
+   "Three new chapters: looking at checks, captures and threats before every move, calculating two or three moves ahead, and winning a game that is already won. In most of the exercises, the opponent moves first and you reply. The section opens once chapter 24 is done. Four new badges to win."
+  ],
+  "fr": [
+   "La section Penser avant de jouer dans Apprendre",
+   "Trois nouveaux chapitres : regarder les échecs, les prises et les menaces avant chaque coup, calculer deux ou trois coups plus loin, et gagner une partie déjà gagnée. Dans la plupart des exercices, l’adversaire joue d’abord et tu réponds. La section s’ouvre une fois le chapitre 24 fini. Quatre badges à gagner."
+  ],
+  "es": [
+   "La sección Pensar antes de jugar en Aprender",
+   "Tres capítulos nuevos: mirar los jaques, las capturas y las amenazas antes de cada jugada, calcular dos o tres jugadas más allá y ganar una partida ya ganada. En la mayoría de los ejercicios, el rival juega primero y tú respondes. La sección se abre una vez terminado el capítulo 24. Cuatro insignias por ganar."
+  ],
+  "pt": [
+   "A seção Pensar antes de jogar em Aprender",
+   "Três capítulos novos: olhar os xeques, as capturas e as ameaças antes de cada lance, calcular dois ou três lances à frente e ganhar uma partida já ganha. Na maioria dos exercícios, o adversário joga primeiro e você responde. A seção se abre quando o capítulo 24 estiver concluído. Quatro medalhas para ganhar."
+  ],
+  "de": [
+   "Der Abschnitt Denken vor dem Zug in Lernen",
+   "Drei neue Kapitel: vor jedem Zug auf Schachs, Schlagzüge und Drohungen schauen, zwei oder drei Züge im Voraus rechnen und eine gewonnene Partie auch gewinnen. In den meisten Aufgaben zieht zuerst der Gegner, und du antwortest. Der Abschnitt öffnet sich, sobald Kapitel 24 geschafft ist. Vier Abzeichen zu gewinnen."
+  ],
+  "ru": [
+   "Раздел «Думай, прежде чем ходить» во вкладке «Учиться»",
+   "Три новые главы: смотреть на шахи, взятия и угрозы перед каждым ходом, считать на два-три хода вперёд и выигрывать уже выигранную партию. В большинстве заданий первым ходит соперник, а ты отвечаешь. Раздел открывается, когда пройдена глава 24. Четыре новых значка."
+  ],
+  "it": [
+   "La sezione Pensare prima di muovere in Impara",
+   "Tre nuovi capitoli: guardare scacchi, catture e minacce prima di ogni mossa, calcolare due o tre mosse più avanti e vincere una partita già vinta. Nella maggior parte degli esercizi l’avversario muove per primo e tu rispondi. La sezione si apre una volta finito il capitolo 24. Quattro medaglie da vincere."
+  ],
+  "tr": [
+   "Öğren sekmesinde Oynamadan önce düşün bölümü",
+   "Üç yeni bölüm: her hamleden önce şahlara, almalara ve tehditlere bakmak, iki üç hamle ileriyi hesaplamak ve kazanılmış bir oyunu kazanmak. Alıştırmaların çoğunda önce rakip oynar, sen karşılık verirsin. Bu kısım 24. bölüm bitince açılır. Kazanılacak dört rozet var."
+  ],
+  "pl": [
+   "Część Pomyśl, zanim zagrasz w zakładce Ucz się",
+   "Trzy nowe rozdziały: patrzenie na szachy, bicia i groźby przed każdym ruchem, liczenie dwa albo trzy ruchy do przodu i wygrywanie wygranej partii. W większości zadań najpierw rusza przeciwnik, a ty odpowiadasz. Część otwiera się po ukończeniu rozdziału 24. Do zdobycia są cztery odznaki."
+  ],
+  "id": [
+   "Bagian Berpikir sebelum melangkah di Belajar",
+   "Tiga bab baru: melihat skak, langkah makan, dan ancaman sebelum setiap langkah, menghitung dua atau tiga langkah ke depan, dan memenangkan partai yang sudah menang. Di sebagian besar latihan, lawan melangkah dulu dan kamu menjawab. Bagian ini terbuka setelah bab 24 selesai. Ada empat lencana baru."
+  ]
+ },
+ {
+  "d": "2026-12-05",
   "attend": "tournois",
   "en": [
    "Class tournaments",

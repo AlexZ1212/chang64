@@ -1,0 +1,46 @@
+[
+ {
+  "t": "31.3",
+  "fen": "2n3k1/pp3ppp/4p3/8/8/N3P3/PP2rPPP/1R4K1 w - - 0 1",
+  "sol": "b1d1",
+  "cp": 160,
+  "gap": 126,
+  "deux": "g1f1:34",
+  "bons": 1,
+  "note": "menace e2d2 1/130",
+  "pieces": 4
+ },
+ {
+  "t": "31.3",
+  "fen": "5bk1/pp3ppp/4p3/4B3/8/4P3/PP2rPPP/2R3K1 w - - 0 1",
+  "sol": "e5c3",
+  "cp": 474,
+  "gap": 262,
+  "deux": "g1f1:212",
+  "bons": 1,
+  "note": "menace e2d2 35/442",
+  "pieces": 4
+ },
+ {
+  "t": "31.3",
+  "fen": "6k1/pp3ppp/4p3/3r4/8/4P3/PPN2PPP/1R1n2K1 w - - 0 1",
+  "sol": "c2d4",
+  "cp": 147,
+  "gap": 201,
+  "deux": "c2e1:123",
+  "bons": 2,
+  "note": "menace d5d2 -141/106",
+  "pieces": 4
+ },
+ {
+  "t": "31.3",
+  "fen": "6k1/pp3ppp/4p3/5n2/2N5/4P3/PP2rPPP/1R4K1 w - - 0 1",
+  "sol": "b1c1",
+  "cp": 448,
+  "gap": 69,
+  "deux": "b1d1:379",
+  "bons": 1,
+  "note": "menace e2c2 -49/359",
+  "pieces": 4
+ }
+]

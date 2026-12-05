@@ -34,7 +34,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
   let $ = id => w.document.getElementById(id), ev = s => w.eval(s);
   T("accueil : « Je debute »", net($("heroDebut").textContent) === "Je débute" && !$("heroDebut").classList.contains("hide"), $("heroDebut").textContent);
   T("rien n'est commence, le chapitre 1 est le chapitre a suivre", ev("cheminCourant()") === 0 && ev("cheminCommence()") === false);
-  T("le plan pose dans le script : les chapitres du fichier, cinq lecons chacun apres le premier", ev("CHEMIN_PLAN.map(c=>c.id).join()") === CHAPITRES.join() && CHAPITRES.slice(1).every((c, i) => ev("CHEMIN_PLAN[" + (i + 1) + "].n") === 5), ev("CHEMIN_PLAN.map(c=>c.id+':'+c.n).join()"));
+  T("le plan pose dans le script : les chapitres du fichier, cinq lecons chacun apres le premier (trois pour la pendule)", ev("CHEMIN_PLAN.map(c=>c.id).join()") === CHAPITRES.join() && CHAPITRES.slice(1).every((c, i) => ev("CHEMIN_PLAN[" + (i + 1) + "].n") === require("../chemin/" + c + ".json").etapes.length && require("../chemin/" + c + ".json").etapes.length === (c === "pendule" ? 3 : 5)), ev("CHEMIN_PLAN.map(c=>c.id+':'+c.n).join()"));
   w.close();
 
   console.log("--- Une ancienne progression « Je debute » est gardee ---");

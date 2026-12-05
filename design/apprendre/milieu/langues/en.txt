@@ -1,0 +1,220 @@
+Middlegame
+Attack the king, choose your best pieces, aim at weak points, and spoil your opponent's plans.
+Attacking the king
+Your opponent's king has castled: bring your pieces close to it, push your pawns, and chase away its defenders.
+One more piece near the king
+To attack a castled king, you need more pieces near it than it has defenders. Nothing to take? Bring one more piece that aims at the squares around the king.
+The black pawn on g7 has moved to g6, and Black has no bishop left on the dark squares. Put your bishop on the long diagonal that leads to g7.
+Your bishop aims at g7. If Black does nothing, your queen comes to h6 and then mates on g7.
+The idea of the lesson: the bishop on d4, on the diagonal of g7.
+Look for the square on the long diagonal, the one from a1 to h8, where your bishop aims at g7.
+The pawn on e4 attacks your queen. Move her back, but toward the black king.
+Your queen is right next to the black king, and she attacks the pawn on h7.
+The idea of the lesson: the queen on h5, near the king.
+Look for the square closest to the black king where your queen can't be taken.
+The black king has no pawn left on g7. Bring your bishop to the long diagonal, on a square your pawn defends.
+Your bishop aims at g7 and f6, right next to the king, and your pawn on d4 defends it.
+The idea of the lesson: the bishop on e5, on the diagonal of g7.
+Look for the square on the long diagonal that your pawn on d4 defends.
+The rook comes out in front
+A rook behind its pawns can't see the enemy king. Bring it up to an open rank: from there, it can slide toward the king.
+Your rook on e1 is far from the black king. Bring it up to the 4th rank, attacking the black queen.
+Your rook attacks the queen. Next, it can slide to g4 and check the black king.
+The idea of the lesson: the rook on e4, on the 4th rank.
+Look for the square on the e-file where your rook attacks the queen on h4.
+Your rook on d4 is on an open rank. Slide it toward the black king, attacking the queen.
+Your rook chases the black queen away, and it aims at h7, next to the king.
+The idea of the lesson: the rook slides to h4.
+Your rook can go all the way to the edge of the board along its rank.
+Pawns on the attack
+When the kings have castled on opposite sides, your pawns can move forward without exposing your king. Push the one that attacks a pawn in front of the enemy king: a file will open.
+Your king is on c1, the black king on g8. Push the pawn that attacks g6, with your rook behind it.
+Your pawn attacks g6, and your rook on h1 is already behind it, ready to use the h-file.
+The idea of the lesson: h5, to open the h-file.
+Look for the pawn that can attack the pawn on g6.
+The kings have castled on opposite sides, and your two rooks are on the g-file and the h-file. Push the pawn that attacks g6.
+Your pawn attacks g6, and your rooks wait behind for the files to open.
+The idea of the lesson: h5, against the pawn on g6.
+Chase away the defender
+The knight on f6 is often the king's best defender: it guards h7, and it blocks your pieces. Push a pawn that attacks it: it has to leave, and the king is less well guarded.
+The knight on f6 guards the black king. Push a pawn that attacks it.
+The knight is attacked by a pawn. If it leaves, it no longer guards h7. Your pawn on e5 is defended by d4.
+The idea of the lesson: e5, to chase away the knight on f6.
+Look for the pawn that attacks the knight on f6, on a square defended by another pawn.
+The kings have castled on opposite sides. The knight on f6 guards the black king: chase it away with a pawn.
+Your pawn attacks the knight on f6 and the pawn on h6. If h6 takes it, your rook on h1 gets an open file.
+The idea of the lesson: g5, to chase away the knight on f6.
+Look for the pawn that attacks the knight on f6.
+The square near the king
+When a pawn in front of the king is gone or has moved up, it leaves squares that no pawn guards anymore. Put a piece on one of them, right next to the king.
+The black king has no g-pawn left. Put your queen right next to it, on a square no black pawn can attack.
+Your queen is on h6, and no black pawn will be able to chase her away. Your bishop on g5 can come to f6.
+The idea of the lesson: the queen on h6.
+Look for the square on the h-file, right next to the king, where your queen is safe.
+The pawns on f6 and h6 have moved up: no black pawn guards g6 anymore. Put your queen on that square.
+Your queen is right next to the black king, and no pawn will be able to chase her away. With your knight, she aims at g7.
+The idea of the lesson: the queen on g6.
+Look for the square in front of the king that no black pawn guards.
+The boss: on the attack
+The computer plays at level 4, but it starts without its knight on g8: its king will have one defender fewer. Castle, bring your pieces, and attack.
+Boss beaten. You knew how to attack a poorly defended king.
+Good and bad pieces
+A piece is good when it has room and no pawn can chase it away. Settle yours, and shut in your opponent's.
+The square no pawn can chase you from
+A knight is very strong on a square that no enemy pawn can attack, now or later. Find that square, and settle it there.
+Black has no c-pawn left, and their e-pawn is already on e5. Your knight on c3 has a central square that no black pawn will ever attack. Find it.
+Your knight is on d5, and no black pawn will be able to chase it away. On top of that, it attacks the queen on f6.
+The idea of the lesson: the knight on d5.
+Look for the square right in front of the black pawn on d6.
+Black has no b-pawn left, and their d-pawn is on d5. Settle your knight from b3 on the square your pawn on d4 defends.
+On c5, your knight is defended by your pawn on d4, and no black pawn can chase it away. It attacks the queen on a6.
+The idea of the lesson: the knight on c5.
+Look for the square where your pawn on d4 defends your knight.
+Black has no f-pawn left. Settle your knight on the square your pawn on d4 defends, and that no black pawn can attack.
+On e5, your knight is defended by d4, and no black pawn will be able to chase it away. It attacks the pawn on c6.
+The idea of the lesson: the knight on e5.
+Look for the square in front of the black pawn on e6 that your pawn on d4 defends.
+A bishop blocked by its own pawns
+A bishop whose pawns stand on squares of its own color has little room: it's a bad bishop. Put your pawns on the other color, to open lines for it.
+Your bishop on e2 moves on the light squares, like your pawns on c4, d5 and e4: they block its way. Push one of those pawns onto a dark square.
+Your pawn on c5 attacks d6, and the c4 square is free: your bishop can get out that way.
+The idea of the lesson: c5, to free your bishop.
+Look for the pawn that frees a square for your bishop when it moves forward.
+Your pawns on c4, d5 and e4 stand on light squares, like your bishop on e2. Push a pawn to give your bishop some room.
+Your pawn on c5 attacks d6. Your rook on c2 supports it, and your bishop can get out through c4.
+The bishop gets out of its chain
+If your bishop is stuck behind its pawns, bring it out in front of them, onto an open diagonal.
+Your bishop on c1 moves on the dark squares, like your pawns on c3, d4 and e5. Bring it out in front of its pawns, to a square where it has room.
+On g5, your bishop is in front of its pawns, and it sees all the way to d8.
+The idea of the lesson: the bishop on g5, in front of its pawns.
+Look for the most advanced square on the c1-h6 diagonal where your bishop can't be taken.
+Your bishop on e1 is behind your pawns on c3, d4 and e5, on dark squares just like it. Put it on the open diagonal that leads to h6.
+On d2, your bishop sees the diagonal all the way to h6.
+The idea of the lesson: the bishop on the c1-h6 diagonal.
+Look for the square from which your bishop sees all the way to h6.
+Trap an enemy piece
+A piece with no free square left is in danger. Close its last way out, often with a pawn.
+The black bishop on h2 has come right up to your king. Push a pawn to close its way out.
+The bishop on h2 can't get out anymore: your king guards g1, and your pawn on f2 defends g3. Your king will come and take it.
+The idea of the lesson: g3, to trap the bishop.
+Look for the pawn that closes the diagonal of the bishop on h2.
+The black bishop on h4 is almost trapped: its only free square, g3, is guarded by your pawns. Attack it with a pawn.
+Your pawn on g3 attacks the bishop, which can't go anywhere. If it takes your pawn, you take back.
+The idea of the lesson: g3, against the trapped bishop.
+Look for the pawn that can attack the bishop on h4.
+The king becomes a good piece
+Once the queens have left the board, your king has little to fear. Walk it toward the center: it becomes one more piece.
+There's only one bishop left on each side. Your king no longer fears checks: bring it closer to the center.
+Your king heads for the center. From there, it can help your pawns and your bishop.
+The idea of the lesson: the king toward the center.
+Look for the king move that brings it closer to the center.
+There's only one knight left on each side. Before moving your knight, bring your king closer to the center.
+Your king heads for the center, where it will be more useful than in its corner.
+The boss: good pieces
+A game already under way, against the computer at level 2. Put your pieces on squares where no pawn can chase them, chase away its pieces, and win.
+Boss beaten. Your pieces were better than its pieces.
+Weaknesses
+A pawn that no other pawn can defend is a target. Aim at it, block it, and create weaknesses in your opponent's camp.
+The lonely pawn
+A pawn with no neighbor on the files next to it is called an isolated pawn. No pawn can defend it: attack it with one more piece.
+The pawn on d5 has no neighbor on the c-file or the e-file: no pawn will ever defend it. Attack it with your rook.
+Your rook attacks d5. To keep it, Black will have to defend it with a piece.
+The idea of the lesson: the rook against the isolated pawn.
+Put your rook on the file of the isolated pawn.
+Your knight attacks the isolated pawn on d5, and the rook on f5 defends it. Add one more piece against it.
+Two of your pieces attack d5, and only one defends it.
+The idea of the lesson: one more piece against d5.
+Look for the piece that can aim at d5 in one move.
+Your rook attacks the isolated pawn on d5, and the rook on d6 defends it. Bring your bishop against it.
+Your rook and your bishop attack d5, and only one piece defends it.
+Look for the square from which your bishop aims at d5.
+Block the isolated pawn
+Right in front of an isolated pawn, there's a square that no enemy pawn guards. Put a piece there: the pawn can't move forward anymore.
+Right in front of the isolated pawn on d5, the d4 square is yours: no black pawn can attack it. Put your knight there.
+Your knight blocks the pawn on d5, and your pawn on e3 defends it.
+The idea of the lesson: a piece on d4, in front of the isolated pawn.
+Look for the square right in front of the pawn on d5.
+Put your bishop on the square right in front of the isolated pawn on d5.
+Your bishop blocks d5. No black pawn will be able to chase it away, and your pawn on e3 defends it.
+Doubled pawns
+Two pawns one behind the other on the same file defend each other badly. Aim at the front one.
+Black has two pawns on the c-file, one behind the other. The back one can't defend the front one. Attack c6 with your rook.
+Your rook attacks c6, and the pawn on c7 can't defend it.
+The idea of the lesson: the rook against the pawn on c6.
+Put your rook on the file of the doubled pawns.
+The pawns on c6 and c7 are one behind the other. Put your knight on a square from which it attacks c6, and where your pawn on d4 defends it.
+Your knight attacks c6 and f7, and your pawn on d4 defends it.
+The idea of the lesson: the knight against the pawn on c6.
+Look for the square your pawn on d4 defends, from which the knight attacks c6.
+The pawn left behind
+A pawn that its neighbors have left behind can't be defended by them anymore. Attack it with your pieces.
+The pawn on e5 has moved ahead, and the pawn on d6 has stayed behind: no pawn can defend it anymore. Attack it with your knight.
+Your knight attacks d6, and no black pawn can defend it.
+The idea of the lesson: the knight against the pawn on d6.
+Look for the square from which your knight attacks d6.
+The pawn on d6 has stayed behind the pawn on e5. Attack it with your knight.
+Create a weakness
+No weakness in your opponent's camp? Push a pawn against theirs to create one.
+The black pawns hold together well. Push your pawn from b4 against the pawn on c6.
+Your pawn attacks c6. If c6 takes it, the pawn on d5 will have no neighbor left: it will be isolated.
+The idea of the lesson: b5, against the pawn on c6.
+Look for the pawn that can attack the pawn on c6.
+Push a pawn against the pawn on c6, to break the chain of black pawns.
+Your pawn attacks c6. If c6 takes it, the pawn on d5 will be isolated.
+The boss: weak points
+A game already under way, against the computer at level 3. Its pawns on f7 and f5 are doubled, and its pawns on d6 and h5 have no neighbor: aim at them, and win.
+Boss beaten. You knew how to aim at its weak points.
+Spoil their plans
+Before you move, ask yourself what your opponent wants to do, and stop it. Sometimes, they're the one left without a single good move.
+What does your opponent want to play?
+Before you move, imagine it's your opponent's turn. What move would they play? If that move is dangerous, stop it first.
+If it were Black's turn, their knight would jump to g4, and their queen would mate on h2. Stop that jump with your queen.
+Your queen guards g4: the knight can't go there anymore. She also attacks the knight on f6 and the pawn on d5.
+The idea of the lesson: the queen on f3, guarding g4.
+Look for the square from which your queen guards g4 and also attacks the knight on f6.
+If it were Black's turn, their knight on f7 would come to d6, right in front of your pawn on d5. Put your rook on a square from which it guards d6.
+Your rook guards d6: if the knight comes there, you take it. It also attacks the pawns on b6 and g6.
+The idea of the lesson: the rook on e6, guarding d6.
+Look for the square on the e-file from which your rook guards d6.
+If it were Black's turn, their rook would come to d6, on the open file. Take that file before it does.
+Your rook holds the d-file: if the black rook comes to d6, you take it.
+The idea of the lesson: the rook on d4, on the open file.
+Look for the square on the d-file your rook can reach in one move.
+Stop the pawn push
+An enemy pawn wants to move up to chase your piece away? Stop it: block it with a pawn, or guard the square it wants to reach.
+If it were Black's turn, their pawn on h5 would move to h4 to chase away your knight on g3. Block it.
+Your pawn on h4 blocks the pawn on h5, and it attacks the pawn on g5.
+The idea of the lesson: h4, in front of the pawn on h5.
+Look for the pawn that can stand right in front of the pawn on h5.
+If it were Black's turn, their pawn on f7 would move to f6 to chase away your rook on g5. Guard the f6 square with your knight.
+Your knight guards f6: if the pawn on f7 comes there, your knight can take it.
+The idea of the lesson: the knight guards f6.
+Look for the square from which your knight guards f6, where no pawn can take it.
+Guard the entry square
+An enemy rook wants to break into your camp along an open file? Guard the square where it would come in, before it gets there.
+If it were Black's turn, their rook would come down to d2, on your second rank, to attack your pawns. Guard the d2 square with your knight.
+Your knight guards d2: if the rook comes there, you take it.
+The idea of the lesson: the knight guards d2.
+Look for the square from which your knight guards d2.
+The black rook wants to come in on d2 along the open file. Guard that square with your knight.
+Zugzwang
+Sometimes your opponent would like to skip their turn: every move they have damages their position. That's called zugzwang. Play a move that leaves them in that bind.
+The black king is stuck on a8, next to its knight. Bring your king up so that neither the black king nor the knight has a safe square.
+Zugzwang: Black has to move, and every knight move loses it.
+The idea of the lesson: the king on b6.
+Look for the square where your king guards a7, b7, a6 and c6.
+The black king is in the a1 corner. Put your king on the square that takes a2 and b2 away from it: its knight will have to move.
+Zugzwang: Black only has knight moves, and every one of them loses it.
+The idea of the lesson: the king on b3.
+Look for the square where your king guards a2, b2, a3 and c3.
+The waiting move
+When your opponent is stuck, change nothing: play a small move that spoils nothing, and they're the one who has to give way.
+The knight on b8 has no safe square, and the black king can't move. Play a move that changes nothing about that.
+Black has to move, and every knight move loses it.
+The idea of the lesson: a waiting move.
+Your king and your pawn on e6 hold the knight. Look for a move with your other pawn.
+Your king and your pawn on d6 shut in the black king and its knight. Play a move that leaves everything in place.
+Your king and your pawn on d6 hold the knight. Look for a move with your other pawn.
+The boss: one move ahead
+A game already under way, against the computer at level 3. Before each move, ask yourself what it wants to play. Stop its plans, and win.
+Boss beaten. You were always one move ahead.

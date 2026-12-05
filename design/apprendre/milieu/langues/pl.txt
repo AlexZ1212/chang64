@@ -1,0 +1,220 @@
+Gra środkowa
+Atakuj króla, wybieraj najlepsze figury, celuj w słabe punkty i psuj plany przeciwnika.
+Atak na króla
+Król przeciwnika zrobił roszadę: przyprowadź do niego figury, puść pionki do przodu i przegoń jego obrońców.
+Jeszcze jedna figura przy królu
+Żeby zaatakować króla po roszadzie, potrzebujesz przy nim więcej figur, niż ma obrońców. Nie ma nic do zbicia? Przyprowadź jeszcze jedną figurę, która celuje w pola wokół jego króla.
+Czarny pion z g7 przesunął się na g6, a czarne nie mają już gońca na ciemnych polach. Postaw gońca na długiej przekątnej, która prowadzi do g7.
+Twój goniec celuje w g7. Jeśli czarne nic nie zrobią, twój hetman przyjdzie na h6, a potem da mata na g7.
+Pomysł lekcji: goniec na d4, na przekątnej g7.
+Szukaj pola na długiej przekątnej, tej od a1 do h8, z którego twój goniec celuje w g7.
+Pion e4 atakuje twojego hetmana. Cofnij go, ale w stronę czarnego króla.
+Twój hetman jest tuż przy czarnym królu i atakuje piona h7.
+Pomysł lekcji: hetman na h5, blisko króla.
+Szukaj pola najbliżej czarnego króla, na którym nie da się zbić twojego hetmana.
+Czarny król nie ma już piona na g7. Przyprowadź gońca na długą przekątną, na pole, którego broni twój pion.
+Twój goniec celuje w g7 i f6, tuż obok króla, a twój pion d4 go broni.
+Pomysł lekcji: goniec na e5, na przekątnej g7.
+Szukaj pola na długiej przekątnej, którego broni twój pion d4.
+Wieża wychodzi do przodu
+Wieża za swoimi pionami nie widzi króla przeciwnika. Wyprowadź ją na wolną linię poziomą: stamtąd może przesunąć się w stronę króla.
+Twoja wieża e1 jest daleko od czarnego króla. Wyprowadź ją na czwartą linię, atakując czarnego hetmana.
+Twoja wieża atakuje hetmana. Potem może przesunąć się na g4 i dać szacha czarnemu królowi.
+Pomysł lekcji: wieża na e4, na czwartej linii.
+Szukaj pola na kolumnie e, z którego twoja wieża atakuje hetmana na h4.
+Twoja wieża d4 stoi na wolnej linii. Przesuń ją w stronę czarnego króla, atakując hetmana.
+Twoja wieża przegania czarnego hetmana i celuje w h7, obok króla.
+Pomysł lekcji: wieża przesuwa się na h4.
+Twoja wieża może dojść po swojej linii aż do brzegu szachownicy.
+Pionki do ataku
+Gdy króle zrobiły roszady na różne strony, twoje pionki mogą iść do przodu, nie odsłaniając twojego króla. Pchnij ten, który atakuje piona przed królem przeciwnika: otworzy się kolumna.
+Twój król stoi na c1, czarny król na g8. Pchnij piona, który atakuje g6, z wieżą za nim.
+Twój pion atakuje g6, a twoja wieża h1 stoi już za nim, gotowa wykorzystać kolumnę h.
+Pomysł lekcji: h5, żeby otworzyć kolumnę h.
+Szukaj piona, który może zaatakować piona g6.
+Króle zrobiły roszady na różne strony, a twoje dwie wieże stoją na kolumnach g i h. Pchnij piona, który atakuje g6.
+Twój pion atakuje g6, a twoje wieże czekają z tyłu, aż otworzą się kolumny.
+Pomysł lekcji: h5, przeciw pionowi g6.
+Przegonić obrońcę
+Skoczek f6 to często najlepszy obrońca króla: broni h7 i blokuje twoje figury. Pchnij piona, który go atakuje: musi odejść, a król jest gorzej broniony.
+Skoczek f6 broni czarnego króla. Pchnij piona, który go atakuje.
+Skoczka atakuje pion. Jeśli odejdzie, nie będzie już bronił h7. Twojego piona e5 broni d4.
+Pomysł lekcji: e5, żeby przegonić skoczka f6.
+Szukaj piona, który atakuje skoczka f6 z pola bronionego przez innego piona.
+Króle zrobiły roszady na różne strony. Skoczek f6 broni czarnego króla: przegoń go pionem.
+Twój pion atakuje skoczka f6 i piona h6. Jeśli h6 go zbije, twoja wieża h1 dostanie otwartą kolumnę.
+Pomysł lekcji: g5, żeby przegonić skoczka f6.
+Szukaj piona, który atakuje skoczka f6.
+Pole przy królu
+Gdy pion przed królem zniknie albo pójdzie do przodu, zostawia pola, których żaden pion już nie broni. Postaw figurę na jednym z nich, tuż przy królu.
+Czarny król nie ma już piona g. Postaw hetmana tuż przy nim, na polu, którego nie może zaatakować żaden czarny pion.
+Twój hetman stoi na h6 i żaden czarny pion nie zdoła go przegonić. Twój goniec g5 może przyjść na f6.
+Pomysł lekcji: hetman na h6.
+Szukaj pola na kolumnie h, tuż przy królu, na którym twój hetman jest bezpieczny.
+Piony f6 i h6 poszły do przodu: żaden czarny pion nie broni już g6. Postaw hetmana na tym polu.
+Twój hetman jest tuż przy czarnym królu i żaden pion nie zdoła go przegonić. Razem ze skoczkiem celuje w g7.
+Pomysł lekcji: hetman na g6.
+Szukaj pola przed królem, którego nie broni żaden czarny pion.
+Boss: do ataku
+Komputer gra na poziomie 4, ale zaczyna bez skoczka g8: jego król będzie miał o jednego obrońcę mniej. Zrób roszadę, przyprowadź figury i atakuj.
+Boss pokonany. Umiesz zaatakować słabo bronionego króla.
+Dobre i złe figury
+Figura jest dobra, gdy ma miejsce i żaden pion nie może jej przegonić. Ustaw swoje figury, a figury przeciwnika zamknij.
+Pole, z którego żaden pion nie przegoni
+Skoczek jest bardzo silny na polu, którego żaden pion przeciwnika nie może zaatakować, ani teraz, ani później. Znajdź to pole i postaw tam skoczka.
+Czarne nie mają już piona c, a ich pion e stoi już na e5. Twój skoczek c3 ma pole w centrum, którego żaden czarny pion nigdy nie zaatakuje. Znajdź je.
+Twój skoczek stoi na d5 i żaden czarny pion nie zdoła go przegonić. Do tego atakuje hetmana na f6.
+Pomysł lekcji: skoczek na d5.
+Szukaj pola tuż przed czarnym pionem d6.
+Czarne nie mają już piona b, a ich pion d stoi na d5. Postaw skoczka b3 na polu, którego broni twój pion d4.
+Na c5 twojego skoczka broni pion d4 i żaden czarny pion nie może go przegonić. Atakuje hetmana na a6.
+Pomysł lekcji: skoczek na c5.
+Szukaj pola, na którym twój pion d4 broni skoczka.
+Czarne nie mają już piona f. Postaw skoczka na polu, którego broni twój pion d4 i którego nie może zaatakować żaden czarny pion.
+Na e5 twojego skoczka broni d4 i żaden czarny pion nie zdoła go przegonić. Atakuje piona c6.
+Pomysł lekcji: skoczek na e5.
+Szukaj pola przed czarnym pionem e6, którego broni twój pion d4.
+Goniec, któremu przeszkadzają piony
+Goniec, którego piony stoją na polach jego koloru, ma mało miejsca: to zły goniec. Stawiaj piony na drugim kolorze, żeby otworzyć mu linie.
+Twój goniec e2 chodzi po jasnych polach, tak jak twoje piony c4, d5 i e4: zamykają mu drogę. Pchnij jednego z tych pionów na ciemne pole.
+Twój pion c5 atakuje d6, a pole c4 jest wolne: twój goniec może tamtędy wyjść.
+Pomysł lekcji: c5, żeby uwolnić gońca.
+Szukaj piona, który, idąc do przodu, zwalnia pole dla twojego gońca.
+Twoje piony c4, d5 i e4 stoją na jasnych polach, tak jak twój goniec e2. Pchnij piona, żeby dać gońcowi miejsce.
+Twój pion c5 atakuje d6. Wspiera go twoja wieża c2, a twój goniec może wyjść przez c4.
+Goniec wychodzi z łańcucha
+Jeśli twój goniec utknął za swoimi pionami, wyprowadź go przed nie, na wolną przekątną.
+Twój goniec c1 chodzi po ciemnych polach, tak jak twoje piony c3, d4 i e5. Wyprowadź go przed piony, na pole, gdzie ma miejsce.
+Na g5 twój goniec stoi przed swoimi pionami i widzi aż do d8.
+Pomysł lekcji: goniec na g5, przed swoimi pionami.
+Szukaj najdalszego pola na przekątnej c1-h6, na którym nie da się zbić twojego gońca.
+Twój goniec e1 stoi za twoimi pionami c3, d4 i e5, na ciemnych polach tak jak on. Postaw go na wolnej przekątnej, która prowadzi do h6.
+Na d2 twój goniec widzi przekątną aż do h6.
+Pomysł lekcji: goniec na przekątnej c1-h6.
+Szukaj pola, z którego twój goniec widzi aż do h6.
+Zamknąć figurę przeciwnika
+Figura, która nie ma już żadnego wolnego pola, jest w niebezpieczeństwie. Zamknij jej ostatnie wyjście, często pionem.
+Czarny goniec h2 podszedł tuż pod twojego króla. Pchnij piona, żeby zamknąć mu wyjście.
+Goniec h2 nie może już wyjść: twój król broni g1, a twój pion f2 broni g3. Twój król przyjdzie go zbić.
+Pomysł lekcji: g3, żeby zamknąć gońca.
+Szukaj piona, który zamyka przekątną gońca h2.
+Czarny goniec h4 jest prawie zamknięty: jego jedyne wolne pole, g3, jest bronione przez twoje piony. Zaatakuj go pionem.
+Twój pion g3 atakuje gońca, który nie może nigdzie pójść. Jeśli zbije twojego piona, odbijasz.
+Pomysł lekcji: g3, przeciw zamkniętemu gońcowi.
+Szukaj piona, który może zaatakować gońca h4.
+Król staje się dobrą figurą
+Gdy hetmany zeszły z szachownicy, twój król nie ma się już czego bać. Prowadź go do centrum: staje się jeszcze jedną figurą.
+Po każdej stronie został tylko jeden goniec. Twój król nie boi się już szachów: zbliż go do centrum.
+Twój król rusza do centrum. Stamtąd będzie mógł pomóc pionom i gońcowi.
+Pomysł lekcji: król do centrum.
+Szukaj ruchu królem, który zbliża go do centrum.
+Po każdej stronie został tylko jeden skoczek. Zanim ruszysz skoczkiem, zbliż króla do centrum.
+Twój król rusza do centrum, gdzie będzie bardziej przydatny niż w swoim rogu.
+Boss: dobre figury
+Partia już rozpoczęta, przeciw komputerowi na poziomie 2. Stawiaj figury na polach, z których żaden pion ich nie przegoni, przeganiaj jego figury i wygraj.
+Boss pokonany. Twoje figury były lepsze od jego figur.
+Słabości
+Pion, którego nie może bronić żaden inny pion, to cel. Celuj w niego, blokuj go i twórz słabości u przeciwnika.
+Samotny pion
+Pion bez sąsiadów na kolumnach obok nazywa się pionem izolowanym. Żaden pion nie może go bronić: atakuj go jeszcze jedną figurą.
+Pion d5 nie ma sąsiadów na kolumnach c i e: żaden pion nigdy go nie obroni. Zaatakuj go wieżą.
+Twoja wieża atakuje d5. Żeby go utrzymać, czarne będą musiały bronić go figurą.
+Pomysł lekcji: wieża przeciw izolowanemu pionowi.
+Postaw wieżę na kolumnie izolowanego piona.
+Twój skoczek atakuje izolowanego piona d5, a wieża f5 go broni. Dodaj przeciw niemu jeszcze jedną figurę.
+Dwie twoje figury atakują d5, a broni go tylko jedna.
+Pomysł lekcji: jeszcze jedna figura przeciw d5.
+Szukaj figury, która w jednym ruchu może wycelować w d5.
+Twoja wieża atakuje izolowanego piona d5, a wieża d6 go broni. Skieruj przeciw niemu gońca.
+Twoja wieża i goniec atakują d5, a broni go tylko jedna figura.
+Szukaj pola, z którego twój goniec celuje w d5.
+Zablokować izolowanego piona
+Tuż przed izolowanym pionem jest pole, którego nie broni żaden pion przeciwnika. Postaw tam figurę: pion nie może już iść do przodu.
+Tuż przed izolowanym pionem d5 pole d4 jest twoje: żaden czarny pion nie może go zaatakować. Postaw tam skoczka.
+Twój skoczek blokuje piona d5, a twój pion e3 go broni.
+Pomysł lekcji: figura na d4, przed izolowanym pionem.
+Szukaj pola tuż przed pionem d5.
+Postaw gońca na polu tuż przed izolowanym pionem d5.
+Twój goniec blokuje d5. Żaden czarny pion nie zdoła go przegonić, a twój pion e3 go broni.
+Zdwojone piony
+Dwa piony jeden za drugim na tej samej kolumnie słabo się bronią. Celuj w przedni.
+Czarne mają dwa piony na kolumnie c, jeden za drugim. Tylny nie może bronić przedniego. Zaatakuj c6 wieżą.
+Twoja wieża atakuje c6, a pion c7 nie może go bronić.
+Pomysł lekcji: wieża przeciw pionowi c6.
+Postaw wieżę na kolumnie zdwojonych pionów.
+Piony c6 i c7 stoją jeden za drugim. Postaw skoczka na polu, z którego atakuje c6 i na którym broni go twój pion d4.
+Twój skoczek atakuje c6 i f7, a twój pion d4 go broni.
+Pomysł lekcji: skoczek przeciw pionowi c6.
+Szukaj pola, którego broni twój pion d4 i z którego skoczek atakuje c6.
+Pion, który został z tyłu
+Piona, którego sąsiedzi zostawili z tyłu, oni już nie obronią. Atakuj go figurami.
+Pion e5 poszedł do przodu, a pion d6 został z tyłu: żaden pion nie może go już bronić. Zaatakuj go skoczkiem.
+Twój skoczek atakuje d6 i żaden czarny pion nie może go bronić.
+Pomysł lekcji: skoczek przeciw pionowi d6.
+Szukaj pola, z którego twój skoczek atakuje d6.
+Pion d6 został za pionem e5. Zaatakuj go skoczkiem.
+Stworzyć słabość
+U przeciwnika nie ma słabości? Pchnij piona przeciw jego pionom, żeby ją stworzyć.
+Czarne piony dobrze się trzymają. Pchnij swojego piona b4 przeciw pionowi c6.
+Twój pion atakuje c6. Jeśli c6 go zbije, pion d5 zostanie bez sąsiada: będzie izolowany.
+Pomysł lekcji: b5, przeciw pionowi c6.
+Szukaj piona, który może zaatakować piona c6.
+Pchnij piona przeciw pionowi c6, żeby rozbić łańcuch czarnych pionów.
+Twój pion atakuje c6. Jeśli c6 go zbije, pion d5 będzie izolowany.
+Boss: słabe punkty
+Partia już rozpoczęta, przeciw komputerowi na poziomie 3. Jego piony f7 i f5 są zdwojone, a piony d6 i h5 nie mają sąsiadów: celuj w nie i wygraj.
+Boss pokonany. Umiesz celować w jego słabe punkty.
+Psuć jego plany
+Zanim zagrasz, zapytaj się, co chce zrobić przeciwnik, i przeszkodź mu. Czasem to on nie ma już żadnego dobrego ruchu.
+Co on chce zagrać?
+Zanim zagrasz, wyobraź sobie, że ruch ma przeciwnik. Jaki ruch by zrobił? Jeśli ten ruch jest groźny, najpierw mu przeszkodź.
+Gdyby ruch miały czarne, ich skoczek skoczyłby na g4, a hetman dałby mata na h2. Przeszkodź temu skokowi hetmanem.
+Twój hetman broni g4: skoczek nie może już tam pójść. Atakuje też skoczka f6 i piona d5.
+Pomysł lekcji: hetman na f3, który broni g4.
+Szukaj pola, z którego twój hetman broni g4 i do tego atakuje skoczka f6.
+Gdyby ruch miały czarne, ich skoczek f7 przyszedłby na d6, tuż przed twojego piona d5. Postaw wieżę na polu, z którego broni d6.
+Twoja wieża broni d6: jeśli skoczek tam przyjdzie, zbijesz go. Atakuje też piony b6 i g6.
+Pomysł lekcji: wieża na e6, która broni d6.
+Szukaj pola na kolumnie e, z którego twoja wieża broni d6.
+Gdyby ruch miały czarne, ich wieża przyszłaby na d6, na otwartą kolumnę. Zajmij tę kolumnę przed nią.
+Twoja wieża trzyma kolumnę d: jeśli czarna wieża przyjdzie na d6, zbijesz ją.
+Pomysł lekcji: wieża na d4, na otwartej kolumnie.
+Szukaj pola na kolumnie d, do którego twoja wieża dochodzi w jednym ruchu.
+Zatrzymać marsz piona
+Pion przeciwnika chce iść do przodu, żeby przegonić twoją figurę? Przeszkodź mu: zablokuj go pionem albo broń pola, na które chce pójść.
+Gdyby ruch miały czarne, ich pion h5 poszedłby na h4, żeby przegonić twojego skoczka g3. Zablokuj go.
+Twój pion h4 blokuje piona h5 i atakuje piona g5.
+Pomysł lekcji: h4, przed pionem h5.
+Szukaj piona, który może stanąć tuż przed pionem h5.
+Gdyby ruch miały czarne, ich pion f7 poszedłby na f6, żeby przegonić twoją wieżę g5. Broń pola f6 skoczkiem.
+Twój skoczek broni f6: jeśli pion f7 tam przyjdzie, twój skoczek może go zbić.
+Pomysł lekcji: skoczek broni f6.
+Szukaj pola, z którego twój skoczek broni f6 i na którym żaden pion nie może go zbić.
+Bronić pola wejścia
+Wieża przeciwnika chce wejść do twojego obozu po otwartej kolumnie? Broń pola, na które by weszła, zanim tam dotrze.
+Gdyby ruch miały czarne, ich wieża zeszłaby na d2, na twoją drugą linię, żeby atakować twoje piony. Broń pola d2 skoczkiem.
+Twój skoczek broni d2: jeśli wieża tam przyjdzie, zbijesz ją.
+Pomysł lekcji: skoczek broni d2.
+Szukaj pola, z którego twój skoczek broni d2.
+Czarna wieża chce wejść na d2 po otwartej kolumnie. Broń tego pola skoczkiem.
+Zugzwang
+Czasem przeciwnik wolałby oddać ruch: każdy jego ruch psuje mu pozycję. To się nazywa zugzwang. Zagraj ruch, który zostawi go w tym kłopocie.
+Czarny król utknął na a8, obok swojego skoczka. Podejdź swoim królem tak, żeby ani czarny król, ani skoczek nie miały bezpiecznego pola.
+Zugzwang: czarne muszą się ruszyć, a każdy ruch skoczkiem go traci.
+Pomysł lekcji: król na b6.
+Szukaj pola dla swojego króla, które broni a7, b7, a6 i c6.
+Czarny król stoi w rogu a1. Postaw swojego króla na polu, które odbiera mu a2 i b2: jego skoczek będzie musiał się ruszyć.
+Zugzwang: czarne mają tylko ruchy skoczkiem, a każdy z nich go traci.
+Pomysł lekcji: król na b3.
+Szukaj pola dla swojego króla, które broni a2, b2, a3 i c3.
+Ruch wyczekujący
+Gdy przeciwnik jest unieruchomiony, nic nie zmieniaj: zrób mały ruch, który niczego nie psuje, a to on będzie musiał ustąpić.
+Skoczek b8 nie ma żadnego bezpiecznego pola, a czarny król nie może się ruszyć. Zrób ruch, który nic w tym nie zmienia.
+Czarne muszą się ruszyć, a każdy ruch skoczkiem go traci.
+Pomysł lekcji: ruch wyczekujący.
+Twój król i twój pion e6 trzymają skoczka. Szukaj ruchu drugim pionem.
+Twój król i twój pion d6 zamykają czarnego króla i jego skoczka. Zrób ruch, który zostawia wszystko na miejscu.
+Twój król i twój pion d6 trzymają skoczka. Szukaj ruchu drugim pionem.
+Boss: o ruch przed nim
+Partia już rozpoczęta, przeciw komputerowi na poziomie 3. Przed każdym ruchem zapytaj się, co on chce zagrać. Psuj jego plany i wygraj.
+Boss pokonany. Zawsze jesteś o ruch przed nim.

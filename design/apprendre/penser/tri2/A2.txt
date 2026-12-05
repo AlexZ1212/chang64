@@ -1,0 +1,36 @@
+## EPA 12 pieces, materiel 2 | 1r3k1r/2Q5/8/1q6/5P1P/6P1/1B1P4/2KR4 w - - 1 32 | avant e7f8
+   Qd6+:#7 Qg7+:1318 Qc3:369 Qe5:135 Qc2:53 Qxb8+:23 | ecart 17982 | echecs Qd6+:19300 Qg7+:1318 Qxb8+:23 Ba3+:7 Bg7+:-23 Qd8+:-558 Qc8+:-656 Qe7+:-743 Qc5+:-759 Qf7+:-1150
+   bon : Qd6+ Kg8 Qg6+ Kf8 Qf6+ Ke8 Re1+
+   tentant Bxh8 (-19900) : Bxh8 Qb1#
+## MXA 12 pieces, materiel 0 | 1r6/1P4R1/3p3k/2r1p3/p7/5R2/1P1K3P/8 w - - 6 38 | avant h5h6
+   Rg8:485 Rg1:204 Rg2:197 Rg4:169 Rff7:42 Rfg3:8 | ecart 281 | echecs Rh7+:-495 Rg6+:-503 Rf6+:-530 Rh3+:-534
+   bon : Rg8 Rxg8 Rh3+ Kg6 Rg3+ Kh7 Rxg8
+   tentant Rg1 (204) : Rg1 e4 Rh3+ Rh5 Rxh5+
+## EA 12 pieces, materiel 0 | 6k1/2R5/5p2/1r2pP1p/8/3r2P1/2R4P/6K1 w - - 0 42 | avant a3d3
+   Rc8+:#9 Ra7:25 Re7:18 Ra2:16 Kg2:8 Kf1:5 | ecart 19075 | echecs Rc8+:19100 Rg7+:-541
+   bon : Rc8+ Rd8 Rxd8+ Kg7 Rc7+ Kh6 Rg8
+   tentant Re7 (18) : Re7 Rd8 Kg2 e4 Rcc7
+## EA 13 pieces, materiel -1 | 8/pp5R/8/nP1p2r1/P2k4/7P/1P2KP2/8 w - - 0 32 | avant g6g5
+   Rh4+:223 f4:-216 h4:-219 Kf3:-234 b4:-251 b6:-265 | ecart 439 | echecs Rh4+:223
+   bon : Rh4+ Kc5 b4+ Kb6 Rh6+ Nc6 bxc6
+   tentant f4 (-216) : f4 Rg3 f5 Rg5 b4
+## MA 15 pieces, materiel 1 | 4q1k1/4Pp1p/6pb/8/p7/1p4P1/1B1N3P/4Q1K1 w - - 0 38 | avant a5a4
+   Qe5:1284 Nc4:474 Nxb3:460 Ne4:351 Kf2:303 Bf6:297 | ecart 810 | echecs 
+   bon : Qe5 Be3+ Qxe3 a3 Bxa3 h5 Bb2
+   tentant Nc4 (474) : Nc4 a3 Bxa3 Bg5 Qe5
+## EFA 15 pieces, materiel 3 | 8/5p2/P5kp/4Q1p1/2P5/4Pp1P/r4q2/1R3B1K w - - 1 49 | avant d2a2
+   Qe4+:#7 Bd3+:662 Qb8:287 c5:258 Ra1:238 Rd1:208 | ecart 18638 | echecs Qe4+:19300 Bd3+:662 Qd6+:98 Rb6+:0 Qf5+:-19300 Qe6+:-19500 Qf6+:-19500 Qxg5+:-19500 Qg7+:-19700
+   bon : Qe4+ Kh5 Qg4+ Kg6 Bd3+ Kg7 Qd4+
+   tentant Qe4+ (19300) : Qe4+ Kh5 Qg4+ Kg6 Bd3+
+## EFAG0 16 pieces, materiel 4 | 4rk2/p6p/1pQ5/7P/4ppP1/5q2/P4P1R/4R1K1 w - - 3 31 | avant g7f8
+   Qf6+:1007 h6:498 a3:491 Rg2:490 a4:483 g5:482 | ecart 509 | echecs Qf6+:1007 Qh6+:463 Qd6+:445 Qxe8+:-72 Qc5+:-529
+   bon : Qf6+ Kg8 h6 Qc3 Qxc3 Re7 Rd1
+   tentant Rxe4 (0) : Rxe4 Qd1+ Kg2 Qxg4+ Kf1
+## MXAG0 16 pieces, materiel 4 | 4r1k1/p6p/1p3Q2/7P/4ppP1/5q2/P4P1R/4R1K1 w - - 5 32 | avant f8g8
+   h6:1510 Rh3:560 Rg2:520 Qg5+:517 Rf1:509 Qc6:473 | ecart 950 | echecs Qg5+:517 Qg6+:-570 Qg7+:-572 Qe6+:-587 Qf7+:-592 Qf8+:-598 Qh8+:-613
+   bon : h6 Qc3 Qxc3 Re7 Qf6 Rb7 Qg5+
+   tentant Rxe4 (0) : Rxe4 Qd1+ Kg2 Qxg4+ Kh1
+## MXA 17 pieces, materiel -1 | 6rk/1pq4p/p1p5/3p1R2/4r3/6RP/PP3QPK/8 w - - 10 34 | avant e8g8
+   Rg5:594 Rf8:0 Rf7:-21 Rf3:-36 Rf6:-87 b3:-155 | ecart 594 | echecs Qd4+:-936
+   bon : Rg5 Qxg3+ Rxg3 Rxg3 Qxg3 Re7 Qd6
+   tentant Rf8 (0) : Rf8 Qxg3+ Qxg3 Rxf8 Qc7

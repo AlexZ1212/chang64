@@ -1,0 +1,31 @@
+39.1.1 sf18 : e2e4 0.4, d2d4 0.4, g1f3 0.3, g2g3 0.3
+39.1.2 sf18 : g1f3 0.3, b1c3 0.2, g1e2 0.1, d2d4 0.0
+39.2.1 sf18 : d1d4 0.5, c3a4 -3.5, c3d5 -3.7, c3e2 -3.7
+39.2.2 sf18 : b2c3 -0.3, c1d2 -4.5, f3d2 -4.6, e1e2 -4.8
+39.3.1 sf18 : h8b2 M5, h8g7 M7, h8d4 M7, h8b8 M8
+39.3.2 sf18 : h2c2 8.1, h2h3 0.0, h2h4 -2.2, h2h5 -2.2
+40.1.1 makruk, mats : f6g7
+40.1.2 makruk : e4d5 -320, e4f5 -620, e4d3 -620
+40.2.1 makruk : d4d5 -30, d4c3 -530, d4c5 -800
+40.2.2 makruk : e4d3 -30, e4e5 -530, a1b2 -530
+40.3.1 makruk : e4d5 0, h1g2 -400, h1h2 -400
+40.3.2 makruk : e5e6 -620, h1g2 -800, h1h2 -800
+40.4.1 makruk, mats : g5f7
+40.4.2 makruk, mats : g6g7 g6h7
+40.5.1 makruk, mats : h1h8
+40.5.2 makruk, mats : h1h8
+41.1.1 mat en deux : d2g5 | reponses noires possibles : d8e8 d8c7
+41.1.2 sf18 : d3d8 M2, d1e1 0.7, g1f3 -1.6, d3e2 -2.8
+41.2.1 sf18 : c3b5 2.8, g5f6 0.8, c4e2 0.1, c4b5 0.0
+41.2.2 sf18 : d1d7 5.3, d1d5 4.0, d1d3 3.8, b5a4 3.4
+41.2.3 mat en deux : b3b8 | reponses noires possibles : d7b8
+41.3.1 sf18 : f5g7 M2, h5h6 10.5, d3d4 7.0, f3f4 6.6
+41.3.2 mat en deux : f3f6 | reponses noires possibles : g8e7 g8f6
+41.4.1 sf18 : e1e7 3.2, d3e4 -4.5, d3g6 -6.3, a4e4 -10.2
+41.4.2 sf18 : a4d7 M3, a4c6 M-3, a4e4 M-3, a4g4 M-3
+41.5.1 sf18 : h5h7 M6, e1g1 0.5, e4f6 0.3, e1c1 0.3
+41.5.2 sf18 : e5g4 M4, f6g4 0.9, f6e8 -3.9, f6h7 -3.9
+41.5.2 faux f6g4 : reponses noires h6g5 h6h5
+boss 39 sf16 : 0.1 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+boss 41 sf16 : 2.9 rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 10
+128 points, 0 echec(s)

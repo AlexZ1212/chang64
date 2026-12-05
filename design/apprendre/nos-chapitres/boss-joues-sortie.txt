@@ -1,0 +1,6 @@
+40 joueur 0 partie 10 : n en 162 demi-coups, 1 s | {"g":2,"n":2,"p":2,"arret":4}
+40 joueur 1 partie 10 : g en 87 demi-coups, 4 s | {"g":8,"n":1,"p":0,"arret":1}
+39 joueur 1 partie 6 : p en 88 demi-coups, 34 s | {"g":0,"n":0,"p":6,"arret":0}
+39 joueur 2 partie 6 : g en 99 demi-coups, 57 s | {"g":2,"n":1,"p":3,"arret":0}
+41 joueur 1 partie 6 : p en 70 demi-coups, 15 s | {"g":0,"n":2,"p":4,"arret":0}
+41 joueur 2 partie 6 : p en 62 demi-coups, 22 s | {"g":3,"n":1,"p":2,"arret":0}

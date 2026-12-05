@@ -1,0 +1,723 @@
+{
+  "id": "attirer",
+  "titre": {
+    "en": "Lure and cut off",
+    "fr": "Attirer et couper",
+    "es": "Atraer y cortar",
+    "pt": "Atrair e cortar",
+    "de": "Anlocken und abschneiden",
+    "ru": "Завлечь и перекрыть",
+    "it": "Attirare e tagliare",
+    "tr": "Çekmek ve kesmek",
+    "pl": "Zwabić i odciąć",
+    "id": "Memancing dan memotong"
+  },
+  "desc": {
+    "en": "A piece you give up lures the king or the queen onto the wrong square, or cuts the line that guards a square.",
+    "fr": "Une pièce donnée attire le roi ou la dame sur la mauvaise case, ou coupe la ligne qui garde une case.",
+    "es": "Una pieza entregada atrae al rey o a la dama a la casilla equivocada, o corta la línea que defiende una casilla.",
+    "pt": "Uma peça entregue atrai o rei ou a dama para a casa errada, ou corta a linha que protege uma casa.",
+    "de": "Eine geopferte Figur lockt den König oder die Dame auf das falsche Feld, oder sie schneidet die Linie ab, die ein Feld deckt.",
+    "ru": "Отданная фигура завлекает короля или ферзя на плохое поле или перекрывает линию, которая защищает поле.",
+    "it": "Un pezzo dato attira il re o la donna sulla casa sbagliata, o taglia la linea che difende una casa.",
+    "tr": "Verilen bir taş, şahı ya da veziri yanlış kareye çeker veya bir kareyi koruyan hattı keser.",
+    "pl": "Oddana bierka zwabia króla albo hetmana na złe pole albo przecina linię, która broni pola.",
+    "id": "Bidak yang dikorbankan memancing raja atau menteri ke petak yang salah, atau memotong jalur yang menjaga sebuah petak."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "Lure the king",
+        "fr": "Attirer le roi",
+        "es": "Atraer al rey",
+        "pt": "Atrair o rei",
+        "de": "Den König anlocken",
+        "ru": "Завлечь короля",
+        "it": "Attirare il re",
+        "tr": "Şahı çekmek",
+        "pl": "Zwabić króla",
+        "id": "Memancing raja"
+      },
+      "intro": {
+        "en": "Your knight could attack the king and the queen at the same time, but the king is not on the right square. Give up your rook with check: the king must take it, and it lands right where your knight is waiting.",
+        "fr": "Ton cavalier pourrait attaquer le roi et la dame en même temps, mais le roi n'est pas sur la bonne case. Donne ta tour avec échec : le roi doit la prendre, et il arrive là où ton cavalier l'attend.",
+        "es": "Tu caballo podría atacar al rey y a la dama a la vez, pero el rey no está en la casilla buena. Entrega tu torre con jaque: el rey tiene que tomarla y llega justo adonde tu caballo lo espera.",
+        "pt": "Seu cavalo poderia atacar o rei e a dama ao mesmo tempo, mas o rei não está na casa certa. Entregue sua torre com xeque: o rei tem de capturá-la e chega justamente onde seu cavalo o espera.",
+        "de": "Dein Springer könnte König und Dame gleichzeitig angreifen, aber der König steht nicht auf dem richtigen Feld. Opfere deinen Turm mit Schach: Der König muss ihn schlagen und landet genau dort, wo dein Springer wartet.",
+        "ru": "Твой конь мог бы напасть на короля и ферзя сразу, но король стоит не на том поле. Отдай ладью с шахом: король обязан её взять и попадает туда, где его ждёт твой конь.",
+        "it": "Il tuo cavallo potrebbe attaccare il re e la donna insieme, ma il re non è sulla casa giusta. Dai la tua torre con scacco: il re deve prenderla, e arriva proprio dove il tuo cavallo lo aspetta.",
+        "tr": "Atın şaha ve vezire aynı anda saldırabilirdi ama şah doğru karede değil. Kaleni şah çekerek ver: şah onu almak zorunda ve tam atının beklediği yere gelir.",
+        "pl": "Twój skoczek mógłby zaatakować króla i hetmana naraz, ale król nie stoi na właściwym polu. Oddaj wieżę z szachem: król musi ją zbić i trafia dokładnie tam, gdzie czeka twój skoczek.",
+        "id": "Kudamu bisa menyerang raja dan menteri sekaligus, tetapi raja tidak berada di petak yang tepat. Korbankan bentengmu dengan skak: raja harus memakannya, dan ia tiba tepat di tempat kudamu menunggu."
+      },
+      "exos": [
+        {
+          "fen": "6k1/pp4pp/8/6N1/3q4/8/PP4PP/5R1K w - - 0 1",
+          "sol": [
+            "f1f8"
+          ],
+          "consigne": {
+            "en": "Your knight can go to e6, but the black king is not on f8. Give up your rook to bring it there.",
+            "fr": "Ton cavalier peut aller en e6, mais le roi noir n'est pas en f8. Donne ta tour pour l'y amener.",
+            "es": "Tu caballo puede ir a e6, pero el rey negro no está en f8. Entrega tu torre para llevarlo allí.",
+            "pt": "Seu cavalo pode ir para e6, mas o rei preto não está em f8. Entregue sua torre para levá-lo até lá.",
+            "de": "Dein Springer kann nach e6, aber der schwarze König steht nicht auf f8. Opfere deinen Turm, um ihn dorthin zu locken.",
+            "ru": "Твой конь может пойти на e6, но чёрный король стоит не на f8. Отдай ладью, чтобы привести его туда.",
+            "it": "Il tuo cavallo può andare in e6, ma il re nero non è in f8. Dai la tua torre per portarlo lì.",
+            "tr": "Atın e6'ya gidebilir ama siyah şah f8'de değil. Onu oraya getirmek için kaleni ver.",
+            "pl": "Twój skoczek może pójść na e6, ale czarny król nie stoi na f8. Oddaj wieżę, żeby go tam sprowadzić.",
+            "id": "Kudamu bisa ke e6, tetapi raja hitam tidak di f8. Korbankan bentengmu untuk membawanya ke sana."
+          },
+          "faux": {
+            "g5e6": {
+              "en": "Your knight attacks the queen, but without check: it gets away. First bring the king to f8.",
+              "fr": "Ton cavalier attaque la dame, mais sans échec : elle s'en va. Amène d'abord le roi en f8.",
+              "es": "Tu caballo ataca la dama, pero sin jaque: se escapa. Primero lleva al rey a f8.",
+              "pt": "Seu cavalo ataca a dama, mas sem xeque: ela foge. Primeiro leve o rei para f8.",
+              "de": "Dein Springer greift die Dame an, aber ohne Schach: Sie entkommt. Lock zuerst den König nach f8.",
+              "ru": "Твой конь нападает на ферзя, но без шаха: ферзь уходит. Сначала приведи короля на f8.",
+              "it": "Il tuo cavallo attacca la donna, ma senza scacco: lei scappa. Prima porta il re in f8.",
+              "tr": "Atın vezire saldırıyor ama şah çekmeden: vezir kaçar. Önce şahı f8'e getir.",
+              "pl": "Twój skoczek atakuje hetmana, ale bez szacha: hetman ucieka. Najpierw sprowadź króla na f8.",
+              "id": "Kudamu menyerang menteri, tetapi tanpa skak: menteri lolos. Bawa dulu raja ke f8."
+            }
+          },
+          "apres": {
+            "en": "The king had to take your rook on f8. Your knight checks from e6 and attacks the queen on d4: you take it.",
+            "fr": "Le roi a dû prendre ta tour en f8. Ton cavalier donne échec en e6 et attaque la dame d4 : tu la prends.",
+            "es": "El rey tuvo que tomar tu torre en f8. Tu caballo da jaque en e6 y ataca la dama de d4: la tomas.",
+            "pt": "O rei teve de capturar sua torre em f8. Seu cavalo dá xeque em e6 e ataca a dama de d4: você a captura.",
+            "de": "Der König musste deinen Turm auf f8 schlagen. Dein Springer gibt auf e6 Schach und greift die Dame auf d4 an: Du schlägst sie.",
+            "ru": "Королю пришлось взять ладью на f8. Твой конь даёт шах с e6 и нападает на ферзя d4: ты его берёшь.",
+            "it": "Il re ha dovuto prendere la tua torre in f8. Il tuo cavallo dà scacco in e6 e attacca la donna in d4: la prendi.",
+            "tr": "Şah kaleni f8'de almak zorunda kaldı. Atın e6'dan şah çekiyor ve d4'teki vezire saldırıyor: onu alırsın.",
+            "pl": "Król musiał zbić twoją wieżę na f8. Twój skoczek daje szacha z e6 i atakuje hetmana na d4: zbijasz go.",
+            "id": "Raja terpaksa memakan bentengmu di f8. Kudamu memberi skak dari e6 dan menyerang menteri di d4: kamu memakannya."
+          },
+          "suite": [
+            "g8f8",
+            "g5e6",
+            "f8e7",
+            "e6d4"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "5k2/p4ppp/qp6/3N4/8/2P5/PP3PPP/4R1K1 w - - 0 1",
+          "sol": [
+            "e1e8"
+          ],
+          "consigne": {
+            "en": "From c7, your knight would attack the e8 square and the queen on a6. Give up your rook to bring the king to e8.",
+            "fr": "En c7, ton cavalier attaquerait la case e8 et la dame a6. Donne ta tour pour amener le roi en e8.",
+            "es": "En c7, tu caballo atacaría la casilla e8 y la dama de a6. Entrega tu torre para llevar al rey a e8.",
+            "pt": "Em c7, seu cavalo atacaria a casa e8 e a dama de a6. Entregue sua torre para levar o rei para e8.",
+            "de": "Auf c7 würde dein Springer das Feld e8 und die Dame auf a6 angreifen. Opfere deinen Turm, um den König nach e8 zu locken.",
+            "ru": "С c7 твой конь нападал бы на поле e8 и на ферзя a6. Отдай ладью, чтобы привести короля на e8.",
+            "it": "In c7, il tuo cavallo attaccherebbe la casa e8 e la donna in a6. Dai la tua torre per portare il re in e8.",
+            "tr": "Atın c7'den e8 karesine ve a6'daki vezire saldırırdı. Şahı e8'e getirmek için kaleni ver.",
+            "pl": "Z c7 twój skoczek atakowałby pole e8 i hetmana na a6. Oddaj wieżę, żeby sprowadzić króla na e8.",
+            "id": "Dari c7, kudamu akan menyerang petak e8 dan menteri di a6. Korbankan bentengmu untuk membawa raja ke e8."
+          },
+          "faux": {
+            "d5c7": {
+              "en": "Your knight attacks the queen, but without check: it gets away. First bring the king to e8.",
+              "fr": "Ton cavalier attaque la dame, mais sans échec : elle s'en va. Amène d'abord le roi en e8.",
+              "es": "Tu caballo ataca la dama, pero sin jaque: se escapa. Primero lleva al rey a e8.",
+              "pt": "Seu cavalo ataca a dama, mas sem xeque: ela foge. Primeiro leve o rei para e8.",
+              "de": "Dein Springer greift die Dame an, aber ohne Schach: Sie entkommt. Lock zuerst den König nach e8.",
+              "ru": "Твой конь нападает на ферзя, но без шаха: ферзь уходит. Сначала приведи короля на e8.",
+              "it": "Il tuo cavallo attacca la donna, ma senza scacco: lei scappa. Prima porta il re in e8.",
+              "tr": "Atın vezire saldırıyor ama şah çekmeden: vezir kaçar. Önce şahı e8'e getir.",
+              "pl": "Twój skoczek atakuje hetmana, ale bez szacha: hetman ucieka. Najpierw sprowadź króla na e8.",
+              "id": "Kudamu menyerang menteri, tetapi tanpa skak: menteri lolos. Bawa dulu raja ke e8."
+            }
+          },
+          "apres": {
+            "en": "The king took your rook on e8. Your knight checks from c7 and attacks the queen on a6: you take it.",
+            "fr": "Le roi a pris ta tour en e8. Ton cavalier donne échec en c7 et attaque la dame a6 : tu la prends.",
+            "es": "El rey tomó tu torre en e8. Tu caballo da jaque en c7 y ataca la dama de a6: la tomas.",
+            "pt": "O rei capturou sua torre em e8. Seu cavalo dá xeque em c7 e ataca a dama de a6: você a captura.",
+            "de": "Der König hat deinen Turm auf e8 geschlagen. Dein Springer gibt auf c7 Schach und greift die Dame auf a6 an: Du schlägst sie.",
+            "ru": "Король взял ладью на e8. Твой конь даёт шах с c7 и нападает на ферзя a6: ты его берёшь.",
+            "it": "Il re ha preso la tua torre in e8. Il tuo cavallo dà scacco in c7 e attacca la donna in a6: la prendi.",
+            "tr": "Şah kaleni e8'de aldı. Atın c7'den şah çekiyor ve a6'daki vezire saldırıyor: onu alırsın.",
+            "pl": "Król zbił twoją wieżę na e8. Twój skoczek daje szacha z c7 i atakuje hetmana na a6: zbijasz go.",
+            "id": "Raja memakan bentengmu di e8. Kudamu memberi skak dari c7 dan menyerang menteri di a6: kamu memakannya."
+          },
+          "suite": [
+            "f8e8",
+            "d5c7",
+            "e8e7",
+            "c7a6"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "3q2k1/pp3pp1/8/2b3N1/4P3/6P1/PPP2P2/1K5R w - - 0 1",
+          "sol": [
+            "h1h8"
+          ],
+          "consigne": {
+            "en": "This time, the right square for the king is h8. Give up your rook: then your knight takes a pawn with check.",
+            "fr": "Cette fois, la bonne case pour le roi est h8. Donne ta tour : ensuite, ton cavalier prend un pion avec échec.",
+            "es": "Esta vez, la casilla buena para el rey es h8. Entrega tu torre: después, tu caballo toma un peón con jaque.",
+            "pt": "Desta vez, a casa certa para o rei é h8. Entregue sua torre: depois, seu cavalo captura um peão com xeque.",
+            "de": "Diesmal ist h8 das richtige Feld für den König. Opfere deinen Turm: Danach schlägt dein Springer einen Bauern mit Schach.",
+            "ru": "На этот раз нужное поле для короля h8. Отдай ладью: потом твой конь возьмёт пешку с шахом.",
+            "it": "Questa volta la casa giusta per il re è h8. Dai la tua torre: poi il tuo cavallo prende un pedone con scacco.",
+            "tr": "Bu kez şah için doğru kare h8. Kaleni ver: sonra atın şah çekerek bir piyon alır.",
+            "pl": "Tym razem właściwe pole dla króla to h8. Oddaj wieżę: potem twój skoczek bije piona z szachem.",
+            "id": "Kali ini, petak yang tepat untuk raja adalah h8. Korbankan bentengmu: setelah itu, kudamu memakan pion dengan skak."
+          },
+          "faux": {
+            "g5f7": {
+              "en": "The king takes your knight back. First bring the king to h8.",
+              "fr": "Le roi reprend ton cavalier. Amène d'abord le roi en h8.",
+              "es": "El rey recupera tu caballo. Primero lleva al rey a h8.",
+              "pt": "O rei recaptura seu cavalo. Primeiro leve o rei para h8.",
+              "de": "Der König schlägt deinen Springer zurück. Lock zuerst den König nach h8.",
+              "ru": "Король забирает твоего коня. Сначала приведи короля на h8.",
+              "it": "Il re riprende il tuo cavallo. Prima porta il re in h8.",
+              "tr": "Şah atını geri alır. Önce şahı h8'e getir.",
+              "pl": "Król odbija twojego skoczka. Najpierw sprowadź króla na h8.",
+              "id": "Raja memakan balik kudamu. Bawa dulu raja ke h8."
+            }
+          },
+          "apres": {
+            "en": "The king took your rook on h8. Your knight takes on f7 with check and attacks the queen on d8: you take it.",
+            "fr": "Le roi a pris ta tour en h8. Ton cavalier prend f7 avec échec et attaque la dame d8 : tu la prends.",
+            "es": "El rey tomó tu torre en h8. Tu caballo toma en f7 con jaque y ataca la dama de d8: la tomas.",
+            "pt": "O rei capturou sua torre em h8. Seu cavalo captura em f7 com xeque e ataca a dama de d8: você a captura.",
+            "de": "Der König hat deinen Turm auf h8 geschlagen. Dein Springer schlägt auf f7 mit Schach und greift die Dame auf d8 an: Du schlägst sie.",
+            "ru": "Король взял ладью на h8. Твой конь берёт на f7 с шахом и нападает на ферзя d8: ты его берёшь.",
+            "it": "Il re ha preso la tua torre in h8. Il tuo cavallo prende in f7 con scacco e attacca la donna in d8: la prendi.",
+            "tr": "Şah kaleni h8'de aldı. Atın şah çekerek f7'yi alıyor ve d8'deki vezire saldırıyor: onu alırsın.",
+            "pl": "Król zbił twoją wieżę na h8. Twój skoczek bije na f7 z szachem i atakuje hetmana na d8: zbijasz go.",
+            "id": "Raja memakan bentengmu di h8. Kudamu memakan di f7 dengan skak dan menyerang menteri di d8: kamu memakannya."
+          },
+          "suite": [
+            "g8h8",
+            "g5f7",
+            "h8h7",
+            "f7d8"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Lure the queen",
+        "fr": "Attirer la dame",
+        "es": "Atraer a la dama",
+        "pt": "Atrair a dama",
+        "de": "Die Dame anlocken",
+        "ru": "Завлечь ферзя",
+        "it": "Attirare la donna",
+        "tr": "Veziri çekmek",
+        "pl": "Zwabić hetmana",
+        "id": "Memancing menteri"
+      },
+      "intro": {
+        "en": "Same idea with the queen. Your rook gives check on the back rank, the black queen is the only piece that can take it, and your knight wins it with a fork.",
+        "fr": "Même idée avec la dame. Ta tour donne échec sur la dernière rangée, la dame noire est la seule à pouvoir la prendre, et ton cavalier la gagne par une fourchette.",
+        "es": "La misma idea con la dama. Tu torre da jaque en la última fila, la dama negra es la única que puede tomarla, y tu caballo la gana con una horquilla.",
+        "pt": "A mesma ideia com a dama. Sua torre dá xeque na última fileira, a dama preta é a única que pode capturá-la, e seu cavalo a ganha com um garfo.",
+        "de": "Dieselbe Idee mit der Dame. Dein Turm gibt Schach auf der Grundreihe, nur die schwarze Dame kann ihn schlagen, und dein Springer gewinnt sie mit einer Gabel.",
+        "ru": "Та же идея с ферзём. Твоя ладья даёт шах по последней горизонтали, взять её может только чёрный ферзь, и твой конь выигрывает его вилкой.",
+        "it": "Stessa idea con la donna. La tua torre dà scacco sull'ultima traversa, la donna nera è l'unica che può prenderla, e il tuo cavallo la vince con una forchetta.",
+        "tr": "Aynı fikir, bu kez vezirle. Kalen son sırada şah çekiyor, onu yalnızca siyah vezir alabilir ve atın bir çatalla veziri kazanır.",
+        "pl": "Ten sam pomysł z hetmanem. Twoja wieża daje szacha na ostatniej linii, tylko czarny hetman może ją zbić, a twój skoczek wygrywa go widełkami.",
+        "id": "Ide yang sama dengan menteri. Bentengmu memberi skak di baris terakhir, hanya menteri hitam yang bisa memakannya, dan kudamu merebutnya dengan garpu."
+      },
+      "exos": [
+        {
+          "fen": "7k/pp2q1pp/8/6N1/2n5/8/PP3PPP/2BR2K1 w - - 0 1",
+          "sol": [
+            "d1d8"
+          ],
+          "consigne": {
+            "en": "From f7, your knight would attack the king on h8 and the d8 square. Give up your rook on d8: only the queen can take it.",
+            "fr": "En f7, ton cavalier attaquerait le roi h8 et la case d8. Donne ta tour en d8 : seule la dame peut la prendre.",
+            "es": "En f7, tu caballo atacaría al rey de h8 y la casilla d8. Entrega tu torre en d8: solo la dama puede tomarla.",
+            "pt": "Em f7, seu cavalo atacaria o rei de h8 e a casa d8. Entregue sua torre em d8: só a dama pode capturá-la.",
+            "de": "Auf f7 würde dein Springer den König auf h8 und das Feld d8 angreifen. Opfere deinen Turm auf d8: Nur die Dame kann ihn schlagen.",
+            "ru": "С f7 твой конь нападал бы на короля h8 и на поле d8. Отдай ладью на d8: взять её может только ферзь.",
+            "it": "In f7, il tuo cavallo attaccherebbe il re in h8 e la casa d8. Dai la tua torre in d8: solo la donna può prenderla.",
+            "tr": "Atın f7'den h8'deki şaha ve d8 karesine saldırırdı. Kaleni d8'de ver: onu yalnızca vezir alabilir.",
+            "pl": "Z f7 twój skoczek atakowałby króla na h8 i pole d8. Oddaj wieżę na d8: tylko hetman może ją zbić.",
+            "id": "Dari f7, kudamu akan menyerang raja di h8 dan petak d8. Korbankan bentengmu di d8: hanya menteri yang bisa memakannya."
+          },
+          "faux": {
+            "g5f7": {
+              "en": "The queen takes your knight. First lure it to d8.",
+              "fr": "La dame prend ton cavalier. Attire-la d'abord en d8.",
+              "es": "La dama toma tu caballo. Primero atráela a d8.",
+              "pt": "A dama captura seu cavalo. Primeiro atraia a dama para d8.",
+              "de": "Die Dame schlägt deinen Springer. Lock sie zuerst nach d8.",
+              "ru": "Ферзь берёт твоего коня. Сначала завлеки его на d8.",
+              "it": "La donna prende il tuo cavallo. Prima attirala in d8.",
+              "tr": "Vezir atını alır. Önce onu d8'e çek.",
+              "pl": "Hetman bije twojego skoczka. Najpierw zwab go na d8.",
+              "id": "Menteri memakan kudamu. Pancing dulu menteri ke d8."
+            }
+          },
+          "apres": {
+            "en": "The queen took your rook on d8. Your knight checks from f7 and attacks the queen: you take it.",
+            "fr": "La dame a pris ta tour en d8. Ton cavalier donne échec en f7 et attaque la dame : tu la prends.",
+            "es": "La dama tomó tu torre en d8. Tu caballo da jaque en f7 y ataca la dama: la tomas.",
+            "pt": "A dama capturou sua torre em d8. Seu cavalo dá xeque em f7 e ataca a dama: você a captura.",
+            "de": "Die Dame hat deinen Turm auf d8 geschlagen. Dein Springer gibt auf f7 Schach und greift die Dame an: Du schlägst sie.",
+            "ru": "Ферзь взял ладью на d8. Твой конь даёт шах с f7 и нападает на ферзя: ты его берёшь.",
+            "it": "La donna ha preso la tua torre in d8. Il tuo cavallo dà scacco in f7 e attacca la donna: la prendi.",
+            "tr": "Vezir kaleni d8'de aldı. Atın f7'den şah çekiyor ve vezire saldırıyor: onu alırsın.",
+            "pl": "Hetman zbił twoją wieżę na d8. Twój skoczek daje szacha z f7 i atakuje hetmana: zbijasz go.",
+            "id": "Menteri memakan bentengmu di d8. Kudamu memberi skak dari f7 dan menyerang menteri: kamu memakannya."
+          },
+          "suite": [
+            "e7d8",
+            "g5f7",
+            "h8g8",
+            "f7d8"
+          ],
+          "controleSuite": true
+        },
+        {
+          "fen": "7k/2q3pp/p7/1p4N1/1P6/P6P/3R2P1/5K2 w - - 0 1",
+          "sol": [
+            "d2d8"
+          ],
+          "consigne": {
+            "en": "Same idea, with the black queen on c7. Find the square where your rook lures it.",
+            "fr": "Même idée, avec la dame noire en c7. Trouve la case où ta tour l'attire.",
+            "es": "La misma idea, con la dama negra en c7. Encuentra la casilla adonde tu torre la atrae.",
+            "pt": "A mesma ideia, com a dama preta em c7. Encontre a casa para onde sua torre a atrai.",
+            "de": "Dieselbe Idee, mit der schwarzen Dame auf c7. Finde das Feld, auf das dein Turm sie lockt.",
+            "ru": "Та же идея, чёрный ферзь стоит на c7. Найди поле, куда твоя ладья его завлечёт.",
+            "it": "Stessa idea, con la donna nera in c7. Trova la casa dove la tua torre la attira.",
+            "tr": "Aynı fikir, siyah vezir c7'de. Kalenin onu çektiği kareyi bul.",
+            "pl": "Ten sam pomysł, czarny hetman stoi na c7. Znajdź pole, na które wieża go zwabi.",
+            "id": "Ide yang sama, dengan menteri hitam di c7. Cari petak tempat bentengmu memancingnya."
+          },
+          "faux": {
+            "g5f7": {
+              "en": "The queen takes your knight. First lure it to d8.",
+              "fr": "La dame prend ton cavalier. Attire-la d'abord en d8.",
+              "es": "La dama toma tu caballo. Primero atráela a d8.",
+              "pt": "A dama captura seu cavalo. Primeiro atraia a dama para d8.",
+              "de": "Die Dame schlägt deinen Springer. Lock sie zuerst nach d8.",
+              "ru": "Ферзь берёт твоего коня. Сначала завлеки его на d8.",
+              "it": "La donna prende il tuo cavallo. Prima attirala in d8.",
+              "tr": "Vezir atını alır. Önce onu d8'e çek.",
+              "pl": "Hetman bije twojego skoczka. Najpierw zwab go na d8.",
+              "id": "Menteri memakan kudamu. Pancing dulu menteri ke d8."
+            }
+          },
+          "apres": {
+            "en": "The queen took your rook on d8. Your knight checks from f7 and attacks the queen: you take it.",
+            "fr": "La dame a pris ta tour en d8. Ton cavalier donne échec en f7 et attaque la dame : tu la prends.",
+            "es": "La dama tomó tu torre en d8. Tu caballo da jaque en f7 y ataca la dama: la tomas.",
+            "pt": "A dama capturou sua torre em d8. Seu cavalo dá xeque em f7 e ataca a dama: você a captura.",
+            "de": "Die Dame hat deinen Turm auf d8 geschlagen. Dein Springer gibt auf f7 Schach und greift die Dame an: Du schlägst sie.",
+            "ru": "Ферзь взял ладью на d8. Твой конь даёт шах с f7 и нападает на ферзя: ты его берёшь.",
+            "it": "La donna ha preso la tua torre in d8. Il tuo cavallo dà scacco in f7 e attacca la donna: la prendi.",
+            "tr": "Vezir kaleni d8'de aldı. Atın f7'den şah çekiyor ve vezire saldırıyor: onu alırsın.",
+            "pl": "Hetman zbił twoją wieżę na d8. Twój skoczek daje szacha z f7 i atakuje hetmana: zbijasz go.",
+            "id": "Menteri memakan bentengmu di d8. Kudamu memberi skak dari f7 dan menyerang menteri: kamu memakannya."
+          },
+          "suite": [
+            "c7d8",
+            "g5f7",
+            "h8g8",
+            "f7d8"
+          ],
+          "controleSuite": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Lure the king toward mate",
+        "fr": "Attirer le roi vers le mat",
+        "es": "Atraer al rey hacia el mate",
+        "pt": "Atrair o rei para o mate",
+        "de": "Den König ins Matt locken",
+        "ru": "Завлечь короля под мат",
+        "it": "Attirare il re verso il matto",
+        "tr": "Şahı mata çekmek",
+        "pl": "Zwabić króla do mata",
+        "id": "Memancing raja ke skakmat"
+      },
+      "intro": {
+        "en": "Your rook gives itself up on the h-file. The king takes it, and now it is in the corner. Your queen comes to the h-file with check, and mate follows on h7.",
+        "fr": "Ta tour se donne sur la colonne h. Le roi la prend, et le voilà dans le coin. Ta dame arrive sur la colonne h avec échec, et le mat suit en h7.",
+        "es": "Tu torre se entrega en la columna h. El rey la toma, y queda en la esquina. Tu dama llega a la columna h con jaque, y el mate sigue en h7.",
+        "pt": "Sua torre se entrega na coluna h. O rei a captura e fica no canto. Sua dama chega à coluna h com xeque, e o mate vem em h7.",
+        "de": "Dein Turm opfert sich auf der h-Linie. Der König schlägt ihn und steht in der Ecke. Deine Dame kommt mit Schach auf die h-Linie, und das Matt folgt auf h7.",
+        "ru": "Твоя ладья жертвуется на вертикали h. Король её берёт и оказывается в углу. Твой ферзь с шахом выходит на вертикаль h, и следует мат на h7.",
+        "it": "La tua torre si sacrifica sulla colonna h. Il re la prende, ed eccolo nell'angolo. La tua donna arriva sulla colonna h con scacco, e il matto segue in h7.",
+        "tr": "Kalen h sütununda kendini veriyor. Şah onu alır ve köşeye düşer. Vezirin şah çekerek h sütununa gelir ve mat h7'de gelir.",
+        "pl": "Twoja wieża oddaje się na kolumnie h. Król ją bije i ląduje w rogu. Twój hetman wchodzi z szachem na kolumnę h, a mat przychodzi na h7.",
+        "id": "Bentengmu mengorbankan diri di kolom h. Raja memakannya, dan kini ia terjebak di sudut. Menterimu datang ke kolom h dengan skak, lalu skakmat menyusul di h7."
+      },
+      "exos": [
+        {
+          "fen": "5rk1/pp3pp1/8/2q3N1/8/8/PPP4R/1K1Q4 w - - 0 1",
+          "sol": [
+            "h2h8"
+          ],
+          "consigne": {
+            "en": "Your knight guards h7. Give up your rook on h8, then bring your queen to the h-file.",
+            "fr": "Ton cavalier garde h7. Donne ta tour en h8, puis amène ta dame sur la colonne h.",
+            "es": "Tu caballo defiende h7. Entrega tu torre en h8 y luego lleva tu dama a la columna h.",
+            "pt": "Seu cavalo protege h7. Entregue sua torre em h8 e depois leve sua dama para a coluna h.",
+            "de": "Dein Springer deckt h7. Opfere deinen Turm auf h8, dann bring deine Dame auf die h-Linie.",
+            "ru": "Твой конь защищает h7. Отдай ладью на h8, потом выведи ферзя на вертикаль h.",
+            "it": "Il tuo cavallo difende h7. Dai la tua torre in h8, poi porta la tua donna sulla colonna h.",
+            "tr": "Atın h7'yi koruyor. Kaleni h8'de ver, sonra vezirini h sütununa getir.",
+            "pl": "Twój skoczek broni h7. Oddaj wieżę na h8, a potem przeprowadź hetmana na kolumnę h.",
+            "id": "Kudamu menjaga h7. Korbankan bentengmu di h8, lalu bawa menterimu ke kolom h."
+          },
+          "apres": {
+            "en": "The king took your rook. Your queen checks from h1, the king goes back to g8, and your queen mates on h7, guarded by the knight.",
+            "fr": "Le roi a pris ta tour. Ta dame donne échec en h1, le roi revient en g8, et ta dame fait mat en h7, gardée par le cavalier.",
+            "es": "El rey tomó tu torre. Tu dama da jaque en h1, el rey vuelve a g8, y tu dama da mate en h7, defendida por el caballo.",
+            "pt": "O rei capturou sua torre. Sua dama dá xeque em h1, o rei volta para g8, e sua dama dá mate em h7, protegida pelo cavalo.",
+            "de": "Der König hat deinen Turm geschlagen. Deine Dame gibt auf h1 Schach, der König geht zurück nach g8, und deine Dame setzt auf h7 matt, gedeckt vom Springer.",
+            "ru": "Король взял ладью. Твой ферзь даёт шах с h1, король возвращается на g8, и ферзь ставит мат на h7 под защитой коня.",
+            "it": "Il re ha preso la tua torre. La tua donna dà scacco in h1, il re torna in g8, e la tua donna dà matto in h7, difesa dal cavallo.",
+            "tr": "Şah kaleni aldı. Vezirin h1'den şah çekiyor, şah g8'e dönüyor ve vezirin, atın koruduğu h7'de mat ediyor.",
+            "pl": "Król zbił twoją wieżę. Twój hetman daje szacha z h1, król wraca na g8, a hetman matuje na h7, broniony przez skoczka.",
+            "id": "Raja memakan bentengmu. Menterimu memberi skak dari h1, raja kembali ke g8, dan menterimu memberi skakmat di h7, dijaga oleh kuda."
+          },
+          "suite": [
+            "g8h8",
+            "d1h1",
+            "h8g8",
+            "h1h7"
+          ],
+          "controleSuite": true,
+          "suiteMat": true,
+          "suiteAussi": {
+            "1": [
+              "d1h5"
+            ]
+          }
+        },
+        {
+          "fen": "5rk1/pp3pp1/8/q7/8/3B3R/PPP1Q3/2K5 w - - 0 1",
+          "sol": [
+            "h3h8"
+          ],
+          "consigne": {
+            "en": "Here, your bishop guards h7. Give up your rook on h8, then your queen comes to the h-file.",
+            "fr": "Ici, c'est ton fou qui garde h7. Donne ta tour en h8, puis ta dame vient sur la colonne h.",
+            "es": "Aquí es tu alfil el que defiende h7. Entrega tu torre en h8 y luego tu dama llega a la columna h.",
+            "pt": "Aqui é o seu bispo que protege h7. Entregue sua torre em h8, e depois sua dama vem para a coluna h.",
+            "de": "Hier deckt dein Läufer h7. Opfere deinen Turm auf h8, dann kommt deine Dame auf die h-Linie.",
+            "ru": "Здесь h7 защищает твой слон. Отдай ладью на h8, потом ферзь выходит на вертикаль h.",
+            "it": "Qui è il tuo alfiere che difende h7. Dai la tua torre in h8, poi la tua donna arriva sulla colonna h.",
+            "tr": "Burada h7'yi filin koruyor. Kaleni h8'de ver, sonra vezirin h sütununa gelir.",
+            "pl": "Tutaj h7 broni twój goniec. Oddaj wieżę na h8, potem hetman wchodzi na kolumnę h.",
+            "id": "Di sini, gajahmu yang menjaga h7. Korbankan bentengmu di h8, lalu menterimu datang ke kolom h."
+          },
+          "apres": {
+            "en": "The black queen steps in front of yours on h5. You take it with check, and your queen mates on h7, guarded by the bishop.",
+            "fr": "La dame noire se met devant la tienne en h5. Tu la prends avec échec, et ta dame fait mat en h7, gardée par le fou.",
+            "es": "La dama negra se interpone delante de la tuya en h5. La tomas con jaque, y tu dama da mate en h7, defendida por el alfil.",
+            "pt": "A dama preta se coloca na frente da sua em h5. Você a captura com xeque, e sua dama dá mate em h7, protegida pelo bispo.",
+            "de": "Die schwarze Dame stellt sich auf h5 vor deine. Du schlägst sie mit Schach, und deine Dame setzt auf h7 matt, gedeckt vom Läufer.",
+            "ru": "Чёрный ферзь закрывается на h5 от твоего. Ты берёшь его с шахом, и твой ферзь ставит мат на h7 под защитой слона.",
+            "it": "La donna nera si mette davanti alla tua in h5. La prendi con scacco, e la tua donna dà matto in h7, difesa dall'alfiere.",
+            "tr": "Siyah vezir h5'te seninkinin önüne giriyor. Onu şah çekerek alırsın ve vezirin, filin koruduğu h7'de mat eder.",
+            "pl": "Czarny hetman zasłania się na h5 przed twoim. Zbijasz go z szachem, a twój hetman matuje na h7, broniony przez gońca.",
+            "id": "Menteri hitam menghadang di depan menterimu di h5. Kamu memakannya dengan skak, dan menterimu memberi skakmat di h7, dijaga oleh gajah."
+          },
+          "suite": [
+            "g8h8",
+            "e2h2",
+            "a5h5",
+            "h2h5",
+            "h8g8",
+            "h5h7"
+          ],
+          "controleSuite": true,
+          "suiteMat": true
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Cut off the guard",
+        "fr": "Couper la route du pion",
+        "es": "Cortar el camino",
+        "pt": "Cortar o caminho",
+        "de": "Den Weg abschneiden",
+        "ru": "Перекрыть путь",
+        "it": "Tagliare la strada",
+        "tr": "Yolu kesmek",
+        "pl": "Odciąć drogę",
+        "id": "Memotong jalan"
+      },
+      "intro": {
+        "en": "Your pawn is about to promote, but a black rook guards the square from far away, along the back rank. Put a piece between them. If the rook takes it, your pawn takes the rook in turn and becomes a queen.",
+        "fr": "Ton pion va à dame, mais une tour noire garde la case, de loin, sur la dernière rangée. Mets une pièce entre les deux. Si la tour la prend, ton pion la prend à son tour en faisant dame.",
+        "es": "Tu peón va a coronar, pero una torre negra defiende la casilla desde lejos, por la última fila. Pon una pieza entre las dos. Si la torre la toma, tu peón toma la torre a su vez y corona.",
+        "pt": "Seu peão vai promover, mas uma torre preta protege a casa de longe, pela última fileira. Coloque uma peça entre as duas. Se a torre capturá-la, seu peão captura a torre e vira dama.",
+        "de": "Dein Bauer will sich umwandeln, aber ein schwarzer Turm deckt das Feld von weitem, über die Grundreihe. Stell eine Figur zwischen die beiden. Schlägt der Turm sie, schlägt dein Bauer den Turm und wird zur Dame.",
+        "ru": "Твоя пешка идёт в ферзи, но чёрная ладья издалека защищает поле по последней горизонтали. Поставь фигуру между ними. Если ладья её возьмёт, твоя пешка в ответ возьмёт ладью и станет ферзём.",
+        "it": "Il tuo pedone sta per promuovere, ma una torre nera difende la casa da lontano, sull'ultima traversa. Metti un pezzo fra le due. Se la torre lo prende, il tuo pedone prende la torre a sua volta e diventa donna.",
+        "tr": "Piyonun vezire çıkmak üzere ama siyah bir kale son sıra boyunca o kareyi uzaktan koruyor. İkisinin arasına bir taş koy. Kale onu alırsa, piyonun da kaleyi alır ve vezire çıkar.",
+        "pl": "Twój pion zaraz się promuje, ale czarna wieża z daleka broni tego pola wzdłuż ostatniej linii. Postaw bierkę między nimi. Jeśli wieża ją zbije, twój pion zbije wieżę i zostanie hetmanem.",
+        "id": "Pionmu hampir promosi, tetapi benteng hitam menjaga petak itu dari jauh, sepanjang baris terakhir. Taruh sebuah bidak di antara keduanya. Jika benteng memakannya, pionmu ganti memakan benteng dan menjadi menteri."
+      },
+      "exos": [
+        {
+          "fen": "r7/4P2p/8/p7/1p6/1kp3P1/6KP/3R4 w - - 0 1",
+          "sol": [
+            "d1d8"
+          ],
+          "consigne": {
+            "en": "The rook on a8 guards e8. Cut off its path with your rook on d1.",
+            "fr": "La tour a8 garde e8. Coupe sa route avec ta tour d1.",
+            "es": "La torre de a8 defiende e8. Corta su camino con tu torre de d1.",
+            "pt": "A torre de a8 protege e8. Corte o caminho dela com sua torre de d1.",
+            "de": "Der Turm auf a8 deckt e8. Schneide ihm mit deinem Turm von d1 den Weg ab.",
+            "ru": "Ладья a8 защищает e8. Перекрой ей путь ладьёй d1.",
+            "it": "La torre in a8 difende e8. Tagliale la strada con la tua torre in d1.",
+            "tr": "Kale a8'den e8'i koruyor. Kalenle d1'den onun yolunu kes.",
+            "pl": "Wieża a8 broni e8. Odetnij jej drogę wieżą z d1.",
+            "id": "Benteng a8 menjaga e8. Potong jalannya dengan bentengmu dari d1."
+          },
+          "faux": {
+            "e7e8q": {
+              "en": "The rook on a8 takes your new queen. First cut off its path.",
+              "fr": "La tour a8 prend ta nouvelle dame. Coupe d'abord sa route.",
+              "es": "La torre de a8 toma tu nueva dama. Primero corta su camino.",
+              "pt": "A torre de a8 captura sua nova dama. Primeiro corte o caminho dela.",
+              "de": "Der Turm auf a8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.",
+              "ru": "Ладья a8 берёт твоего нового ферзя. Сначала перекрой ей путь.",
+              "it": "La torre in a8 prende la tua nuova donna. Prima tagliale la strada.",
+              "tr": "Kale a8'den yeni vezirini alıyor. Önce onun yolunu kes.",
+              "pl": "Wieża a8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.",
+              "id": "Benteng a8 memakan menteri barumu. Potong dulu jalannya."
+            }
+          },
+          "apres": {
+            "en": "Your rook cuts off the rook on a8. If it takes, your pawn on e7 takes it and becomes a queen.",
+            "fr": "Ta tour coupe la route de la tour a8. Si elle la prend, ton pion e7 la prend et fait dame.",
+            "es": "Tu torre corta el camino de la torre de a8. Si la toma, tu peón de e7 la toma y corona.",
+            "pt": "Sua torre corta o caminho da torre de a8. Se ela capturar, seu peão de e7 a captura e vira dama.",
+            "de": "Dein Turm schneidet dem Turm auf a8 den Weg ab. Schlägt er, schlägt dein Bauer von e7 zurück und wird zur Dame.",
+            "ru": "Твоя ладья перекрывает путь ладье a8. Если та возьмёт, твоя пешка e7 возьмёт её и станет ферзём.",
+            "it": "La tua torre taglia la strada alla torre in a8. Se la prende, il tuo pedone in e7 la prende e diventa donna.",
+            "tr": "Kalen a8'deki kalenin yolunu kesiyor. O alırsa, e7'deki piyonun onu alır ve vezire çıkar.",
+            "pl": "Twoja wieża odcina drogę wieży a8. Jeśli ta zbije, twój pion e7 zbije ją i zostanie hetmanem.",
+            "id": "Bentengmu memotong jalan benteng a8. Jika benteng itu memakan, pion e7 memakannya dan menjadi menteri."
+          }
+        },
+        {
+          "fen": "7r/p1P4p/8/6pk/8/6P1/PK5P/3R4 w - - 0 1",
+          "sol": [
+            "d1d8"
+          ],
+          "consigne": {
+            "en": "The rook on h8 guards c8. Cut off its path.",
+            "fr": "La tour h8 garde c8. Coupe sa route.",
+            "es": "La torre de h8 defiende c8. Corta su camino.",
+            "pt": "A torre de h8 protege c8. Corte o caminho dela.",
+            "de": "Der Turm auf h8 deckt c8. Schneide ihm den Weg ab.",
+            "ru": "Ладья h8 защищает c8. Перекрой ей путь.",
+            "it": "La torre in h8 difende c8. Tagliale la strada.",
+            "tr": "Kale h8'den c8'i koruyor. Onun yolunu kes.",
+            "pl": "Wieża h8 broni c8. Odetnij jej drogę.",
+            "id": "Benteng h8 menjaga c8. Potong jalannya."
+          },
+          "faux": {
+            "c7c8q": {
+              "en": "The rook on h8 takes your new queen. First cut off its path.",
+              "fr": "La tour h8 prend ta nouvelle dame. Coupe d'abord sa route.",
+              "es": "La torre de h8 toma tu nueva dama. Primero corta su camino.",
+              "pt": "A torre de h8 captura sua nova dama. Primeiro corte o caminho dela.",
+              "de": "Der Turm auf h8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.",
+              "ru": "Ладья h8 берёт твоего нового ферзя. Сначала перекрой ей путь.",
+              "it": "La torre in h8 prende la tua nuova donna. Prima tagliale la strada.",
+              "tr": "Kale h8'den yeni vezirini alıyor. Önce onun yolunu kes.",
+              "pl": "Wieża h8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.",
+              "id": "Benteng h8 memakan menteri barumu. Potong dulu jalannya."
+            }
+          },
+          "apres": {
+            "en": "Your rook cuts off the rook on h8. If it takes, your pawn on c7 takes it and becomes a queen.",
+            "fr": "Ta tour coupe la route de la tour h8. Si elle la prend, ton pion c7 la prend et fait dame.",
+            "es": "Tu torre corta el camino de la torre de h8. Si la toma, tu peón de c7 la toma y corona.",
+            "pt": "Sua torre corta o caminho da torre de h8. Se ela capturar, seu peão de c7 a captura e vira dama.",
+            "de": "Dein Turm schneidet dem Turm auf h8 den Weg ab. Schlägt er, schlägt dein Bauer von c7 zurück und wird zur Dame.",
+            "ru": "Твоя ладья перекрывает путь ладье h8. Если та возьмёт, твоя пешка c7 возьмёт её и станет ферзём.",
+            "it": "La tua torre taglia la strada alla torre in h8. Se la prende, il tuo pedone in c7 la prende e diventa donna.",
+            "tr": "Kalen h8'deki kalenin yolunu kesiyor. O alırsa, c7'deki piyonun onu alır ve vezire çıkar.",
+            "pl": "Twoja wieża odcina drogę wieży h8. Jeśli ta zbije, twój pion c7 zbije ją i zostanie hetmanem.",
+            "id": "Bentengmu memotong jalan benteng h8. Jika benteng itu memakan, pion c7 memakannya dan menjadi menteri."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The bishop that cuts off",
+        "fr": "Le fou qui coupe",
+        "es": "El alfil que corta",
+        "pt": "O bispo que corta",
+        "de": "Der Läufer, der abschneidet",
+        "ru": "Слон перекрывает путь",
+        "it": "L'alfiere che taglia",
+        "tr": "Yolu kesen fil",
+        "pl": "Goniec, który odcina",
+        "id": "Gajah yang memotong"
+      },
+      "intro": {
+        "en": "Same idea with your bishop. It goes to the back rank, right next to the promotion square: the rook can no longer get through.",
+        "fr": "Même idée avec ton fou. Il se pose sur la dernière rangée, juste à côté de la case de promotion : la tour ne passe plus.",
+        "es": "La misma idea con tu alfil. Se coloca en la última fila, justo al lado de la casilla de coronación: la torre ya no pasa.",
+        "pt": "A mesma ideia com seu bispo. Ele se coloca na última fileira, bem ao lado da casa de promoção: a torre não passa mais.",
+        "de": "Dieselbe Idee mit deinem Läufer. Er stellt sich auf die Grundreihe, direkt neben das Umwandlungsfeld: Der Turm kommt nicht mehr durch.",
+        "ru": "Та же идея со слоном. Он встаёт на последнюю горизонталь, прямо рядом с полем превращения: ладья больше не проходит.",
+        "it": "Stessa idea con il tuo alfiere. Si mette sull'ultima traversa, proprio accanto alla casa di promozione: la torre non passa più.",
+        "tr": "Aynı fikir, bu kez filinle. Fil son sıraya, terfi karesinin hemen yanına gelir: kale artık geçemez.",
+        "pl": "Ten sam pomysł z gońcem. Staje na ostatniej linii, tuż obok pola promocji: wieża już nie przejdzie.",
+        "id": "Ide yang sama dengan gajahmu. Ia berdiri di baris terakhir, tepat di samping petak promosi: benteng tak bisa lewat lagi."
+      },
+      "exos": [
+        {
+          "fen": "1r6/5P2/8/pB4p1/2p5/P6P/1k4K1/8 w - - 0 1",
+          "sol": [
+            "b5e8"
+          ],
+          "consigne": {
+            "en": "The rook on b8 guards f8. Put your bishop in its path.",
+            "fr": "La tour b8 garde f8. Pose ton fou sur sa route.",
+            "es": "La torre de b8 defiende f8. Pon tu alfil en su camino.",
+            "pt": "A torre de b8 protege f8. Coloque seu bispo no caminho dela.",
+            "de": "Der Turm auf b8 deckt f8. Stell deinen Läufer in seinen Weg.",
+            "ru": "Ладья b8 защищает f8. Поставь слона у неё на пути.",
+            "it": "La torre in b8 difende f8. Metti il tuo alfiere sulla sua strada.",
+            "tr": "Kale b8'den f8'i koruyor. Filini onun yoluna koy.",
+            "pl": "Wieża b8 broni f8. Postaw gońca na jej drodze.",
+            "id": "Benteng b8 menjaga f8. Taruh gajahmu di jalannya."
+          },
+          "faux": {
+            "f7f8q": {
+              "en": "The rook on b8 takes your new queen. First cut off its path.",
+              "fr": "La tour b8 prend ta nouvelle dame. Coupe d'abord sa route.",
+              "es": "La torre de b8 toma tu nueva dama. Primero corta su camino.",
+              "pt": "A torre de b8 captura sua nova dama. Primeiro corte o caminho dela.",
+              "de": "Der Turm auf b8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.",
+              "ru": "Ладья b8 берёт твоего нового ферзя. Сначала перекрой ей путь.",
+              "it": "La torre in b8 prende la tua nuova donna. Prima tagliale la strada.",
+              "tr": "Kale b8'den yeni vezirini alıyor. Önce onun yolunu kes.",
+              "pl": "Wieża b8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.",
+              "id": "Benteng b8 memakan menteri barumu. Potong dulu jalannya."
+            }
+          },
+          "apres": {
+            "en": "Your bishop cuts off the rook. If the rook takes it, your pawn on f7 takes the rook and becomes a queen.",
+            "fr": "Ton fou coupe la route de la tour. Si elle le prend, ton pion f7 la prend et fait dame.",
+            "es": "Tu alfil corta el camino de la torre. Si lo toma, tu peón de f7 toma la torre y corona.",
+            "pt": "Seu bispo corta o caminho da torre. Se ela o capturar, seu peão de f7 captura a torre e vira dama.",
+            "de": "Dein Läufer schneidet dem Turm den Weg ab. Schlägt der Turm ihn, schlägt dein Bauer von f7 zurück und wird zur Dame.",
+            "ru": "Твой слон перекрывает путь ладье. Если она его возьмёт, твоя пешка f7 возьмёт ладью и станет ферзём.",
+            "it": "Il tuo alfiere taglia la strada alla torre. Se lo prende, il tuo pedone in f7 prende la torre e diventa donna.",
+            "tr": "Filin kalenin yolunu kesiyor. Kale onu alırsa, f7'deki piyonun kaleyi alır ve vezire çıkar.",
+            "pl": "Twój goniec odcina drogę wieży. Jeśli wieża go zbije, twój pion f7 zbije ją i zostanie hetmanem.",
+            "id": "Gajahmu memotong jalan benteng. Jika benteng memakannya, pion f7 memakan benteng dan menjadi menteri."
+          }
+        },
+        {
+          "fen": "6r1/2P5/8/p5B1/1p6/k6P/6PK/8 w - - 0 1",
+          "sol": [
+            "g5d8"
+          ],
+          "consigne": {
+            "en": "The rook on g8 guards c8, and it attacks your bishop. Put your bishop in its path.",
+            "fr": "La tour g8 garde c8, et elle attaque ton fou. Pose ton fou sur sa route.",
+            "es": "La torre de g8 defiende c8 y ataca tu alfil. Pon tu alfil en su camino.",
+            "pt": "A torre de g8 protege c8 e ataca seu bispo. Coloque seu bispo no caminho dela.",
+            "de": "Der Turm auf g8 deckt c8 und greift deinen Läufer an. Stell deinen Läufer in seinen Weg.",
+            "ru": "Ладья g8 защищает c8 и нападает на твоего слона. Поставь слона у неё на пути.",
+            "it": "La torre in g8 difende c8 e attacca il tuo alfiere. Metti il tuo alfiere sulla sua strada.",
+            "tr": "Kale g8'den c8'i koruyor ve filine saldırıyor. Filini onun yoluna koy.",
+            "pl": "Wieża g8 broni c8 i atakuje twojego gońca. Postaw gońca na jej drodze.",
+            "id": "Benteng g8 menjaga c8, dan ia menyerang gajahmu. Taruh gajahmu di jalannya."
+          },
+          "faux": {
+            "c7c8q": {
+              "en": "The rook on g8 takes your new queen. First cut off its path.",
+              "fr": "La tour g8 prend ta nouvelle dame. Coupe d'abord sa route.",
+              "es": "La torre de g8 toma tu nueva dama. Primero corta su camino.",
+              "pt": "A torre de g8 captura sua nova dama. Primeiro corte o caminho dela.",
+              "de": "Der Turm auf g8 schlägt deine neue Dame. Schneide ihm zuerst den Weg ab.",
+              "ru": "Ладья g8 берёт твоего нового ферзя. Сначала перекрой ей путь.",
+              "it": "La torre in g8 prende la tua nuova donna. Prima tagliale la strada.",
+              "tr": "Kale g8'den yeni vezirini alıyor. Önce onun yolunu kes.",
+              "pl": "Wieża g8 bije twojego nowego hetmana. Najpierw odetnij jej drogę.",
+              "id": "Benteng g8 memakan menteri barumu. Potong dulu jalannya."
+            }
+          },
+          "apres": {
+            "en": "Your bishop cuts off the rook. If the rook takes it, your pawn on c7 takes the rook and becomes a queen.",
+            "fr": "Ton fou coupe la route de la tour. Si elle le prend, ton pion c7 la prend et fait dame.",
+            "es": "Tu alfil corta el camino de la torre. Si lo toma, tu peón de c7 toma la torre y corona.",
+            "pt": "Seu bispo corta o caminho da torre. Se ela o capturar, seu peão de c7 captura a torre e vira dama.",
+            "de": "Dein Läufer schneidet dem Turm den Weg ab. Schlägt der Turm ihn, schlägt dein Bauer von c7 zurück und wird zur Dame.",
+            "ru": "Твой слон перекрывает путь ладье. Если она его возьмёт, твоя пешка c7 возьмёт ладью и станет ферзём.",
+            "it": "Il tuo alfiere taglia la strada alla torre. Se lo prende, il tuo pedone in c7 prende la torre e diventa donna.",
+            "tr": "Filin kalenin yolunu kesiyor. Kale onu alırsa, c7'deki piyonun kaleyi alır ve vezire çıkar.",
+            "pl": "Twój goniec odcina drogę wieży. Jeśli wieża go zbije, twój pion c7 zbije ją i zostanie hetmanem.",
+            "id": "Gajahmu memotong jalan benteng. Jika benteng memakannya, pion c7 memakan benteng dan menjadi menteri."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "fen": "rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "niveau": 4,
+    "titre": {
+      "en": "The boss: a poisoned gift",
+      "fr": "Le boss : un cadeau empoisonné",
+      "es": "El jefe: un regalo envenenado",
+      "pt": "O chefão: um presente envenenado",
+      "de": "Der Boss: ein vergiftetes Geschenk",
+      "ru": "Босс: отравленный подарок",
+      "it": "Il boss: un regalo avvelenato",
+      "tr": "Boss: zehirli hediye",
+      "pl": "Boss: zatruty prezent",
+      "id": "Bos: hadiah beracun"
+    },
+    "intro": {
+      "en": "The computer plays at level 4, but it is missing a knight. Look for squares where a piece you give up lures its king or its queen. No clock, and you can take back a move.",
+      "fr": "L'ordinateur joue au niveau 4, mais il lui manque un cavalier. Cherche les cases où une pièce donnée attire son roi ou sa dame. Pas de pendule, et tu peux reprendre un coup.",
+      "es": "El ordenador juega en el nivel 4, pero le falta un caballo. Busca las casillas adonde una pieza entregada atrae a su rey o a su dama. Sin reloj, y puedes deshacer una jugada.",
+      "pt": "O computador joga no nível 4, mas falta um cavalo para ele. Procure as casas para onde uma peça entregue atrai o rei ou a dama dele. Sem relógio, e você pode voltar um lance.",
+      "de": "Der Computer spielt auf Stufe 4, aber ihm fehlt ein Springer. Such die Felder, auf die eine geopferte Figur seinen König oder seine Dame lockt. Keine Uhr, und du darfst einen Zug zurücknehmen.",
+      "ru": "Компьютер играет на уровне 4, но у него не хватает коня. Ищи поля, куда отданная фигура завлекает его короля или ферзя. Без часов, и ход можно взять назад.",
+      "it": "Il computer gioca al livello 4, ma gli manca un cavallo. Cerca le case dove un pezzo dato attira il suo re o la sua donna. Niente orologio, e puoi ritirare una mossa.",
+      "tr": "Bilgisayar 4. seviyede oynuyor ama bir atı eksik. Verilen bir taşın şahını ya da vezirini çektiği kareleri ara. Saat yok ve hamleni geri alabilirsin.",
+      "pl": "Komputer gra na poziomie 4, ale brakuje mu skoczka. Szukaj pól, na które oddana bierka zwabia jego króla albo hetmana. Bez zegara, a ruch można cofnąć.",
+      "id": "Komputer bermain di tingkat 4, tetapi kurang satu kuda. Cari petak tempat bidak yang dikorbankan memancing raja atau menterinya. Tanpa jam, dan kamu boleh membatalkan langkah."
+    },
+    "gagne": {
+      "en": "Boss beaten. You know how to lure and cut off.",
+      "fr": "Boss battu. Tu sais attirer et couper.",
+      "es": "Jefe derrotado. Sabes atraer y cortar.",
+      "pt": "Chefão derrotado. Você sabe atrair e cortar.",
+      "de": "Boss besiegt. Du kannst anlocken und abschneiden.",
+      "ru": "Босс побеждён. Ты умеешь завлекать и перекрывать.",
+      "it": "Boss battuto. Sai attirare e tagliare.",
+      "tr": "Boss yenildi. Çekmeyi ve kesmeyi biliyorsun.",
+      "pl": "Boss pokonany. Umiesz zwabiać i odcinać.",
+      "id": "Bos dikalahkan. Kamu tahu cara memancing dan memotong."
+    }
+  }
+}

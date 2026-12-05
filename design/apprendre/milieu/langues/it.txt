@@ -1,0 +1,220 @@
+Mediogioco
+Attaccare il re, scegliere i tuoi pezzi migliori, mirare ai punti deboli e ostacolare i piani dell'avversario.
+Attaccare il re
+Il re avversario ha arroccato: avvicina i tuoi pezzi, lancia i pedoni e scaccia i suoi difensori.
+Un pezzo in più verso il re
+Per attaccare un re arroccato, ti servono più pezzi vicino a lui che difensori. Niente da prendere? Porta un pezzo in più che miri alle case intorno al suo re.
+Il pedone nero g7 è avanzato in g6, e il Nero non ha più l'alfiere delle case scure. Metti il tuo alfiere sulla grande diagonale che porta a g7.
+Il tuo alfiere mira a g7. Se il Nero non fa niente, la tua donna arriva in h6, poi dà matto in g7.
+L'idea della lezione: l'alfiere in d4, sulla diagonale di g7.
+Cerca la casa della grande diagonale, quella da a1 a h8, da cui il tuo alfiere mira a g7.
+Il pedone e4 attacca la tua donna. Ritirala, ma verso il re nero.
+La tua donna è vicinissima al re nero, e attacca il pedone h7.
+L'idea della lezione: la donna in h5, vicino al re.
+Cerca la casa più vicina al re nero dove la tua donna non può essere presa.
+Il re nero non ha più il pedone in g7. Porta il tuo alfiere sulla grande diagonale, su una casa difesa dal tuo pedone.
+Il tuo alfiere mira a g7 e f6, accanto al re, e il tuo pedone d4 lo difende.
+L'idea della lezione: l'alfiere in e5, sulla diagonale di g7.
+Cerca la casa della grande diagonale difesa dal tuo pedone d4.
+La torre passa davanti
+Una torre dietro i suoi pedoni non vede il re avversario. Portala su una traversa libera: da lì può scivolare verso il re.
+La tua torre e1 è lontana dal re nero. Portala sulla quarta traversa, attaccando la donna nera.
+La tua torre attacca la donna. Poi può scivolare in g4 e dare scacco al re nero.
+L'idea della lezione: la torre in e4, sulla quarta traversa.
+Cerca la casa della colonna e da cui la tua torre attacca la donna in h4.
+La tua torre d4 è su una traversa libera. Falla scivolare verso il re nero, attaccando la donna.
+La tua torre scaccia la donna nera, e mira a h7, accanto al re.
+L'idea della lezione: la torre scivola in h4.
+La tua torre può arrivare fino al bordo della scacchiera lungo la sua traversa.
+I pedoni all'assalto
+Quando i re hanno arroccato su lati opposti, i tuoi pedoni possono avanzare senza scoprire il tuo re. Spingi quello che attacca un pedone davanti al suo re: si aprirà una colonna.
+Il tuo re è in c1, il re nero in g8. Spingi il pedone che attacca g6, con la tua torre dietro.
+Il tuo pedone attacca g6, e la tua torre h1 è già dietro di lui, pronta a usare la colonna h.
+L'idea della lezione: h5, per aprire la colonna h.
+Cerca il pedone che può attaccare il pedone g6.
+I re hanno arroccato su lati opposti, e le tue due torri sono sulle colonne g e h. Lancia il pedone che attacca g6.
+Il tuo pedone attacca g6, e le tue torri aspettano dietro che le colonne si aprano.
+L'idea della lezione: h5, contro il pedone g6.
+Scacciare il difensore
+Il cavallo f6 è spesso il miglior difensore del re: protegge h7 e blocca i tuoi pezzi. Avanza un pedone che lo attacchi: deve andarsene, e il re è difeso peggio.
+Il cavallo f6 protegge il re nero. Avanza un pedone che lo attacchi.
+Il cavallo è attaccato da un pedone. Se se ne va, non protegge più h7. Il tuo pedone e5 è difeso da d4.
+L'idea della lezione: e5, per scacciare il cavallo f6.
+Cerca il pedone che attacca il cavallo f6, su una casa difesa da un altro pedone.
+I re hanno arroccato su lati opposti. Il cavallo f6 protegge il re nero: scaccialo con un pedone.
+Il tuo pedone attacca il cavallo f6 e il pedone h6. Se h6 lo prende, la tua torre h1 trova una colonna aperta.
+L'idea della lezione: g5, per scacciare il cavallo f6.
+Cerca il pedone che attacca il cavallo f6.
+La casa vicino al re
+Quando un pedone davanti al re è sparito o avanzato, lascia case che nessun pedone protegge più. Piazza un pezzo su una di esse, vicinissimo al re.
+Il re nero non ha più il pedone g. Metti la tua donna vicinissima a lui, su una casa che nessun pedone nero può attaccare.
+La tua donna è in h6, e nessun pedone nero potrà scacciarla. Il tuo alfiere g5 può venire in f6.
+L'idea della lezione: la donna in h6.
+Cerca la casa della colonna h, vicinissima al re, dove la tua donna è al sicuro.
+I pedoni f6 e h6 sono avanzati: nessun pedone nero protegge più g6. Metti la tua donna su quella casa.
+La tua donna è vicinissima al re nero, e nessun pedone potrà scacciarla. Con il tuo cavallo, mira a g7.
+L'idea della lezione: la donna in g6.
+Cerca la casa davanti al re che nessun pedone nero protegge.
+Il boss: all'assalto
+Il computer gioca al livello 4, ma comincia senza il cavallo g8: il suo re avrà un difensore in meno. Arrocca, porta i tuoi pezzi e attacca.
+Boss battuto. Sai attaccare un re difeso male.
+Pezzi buoni e pezzi cattivi
+Un pezzo è buono quando ha spazio e nessun pedone può scacciarlo. Piazza bene i tuoi e chiudi quelli dell'avversario.
+La casa da cui nessun pedone ti scaccia
+Un cavallo è fortissimo su una casa che nessun pedone avversario può attaccare, né ora né dopo. Trova quella casa e piazzalo lì.
+Il Nero non ha più il pedone c, e il suo pedone e è già in e5. Il tuo cavallo c3 ha una casa al centro che nessun pedone nero potrà mai attaccare. Trovala.
+Il tuo cavallo è in d5, e nessun pedone nero potrà scacciarlo. In più, attacca la donna in f6.
+L'idea della lezione: il cavallo in d5.
+Cerca la casa proprio davanti al pedone nero d6.
+Il Nero non ha più il pedone b, e il suo pedone d è in d5. Piazza il tuo cavallo b3 sulla casa difesa dal tuo pedone d4.
+In c5, il tuo cavallo è difeso dal tuo pedone d4, e nessun pedone nero può scacciarlo. Attacca la donna in a6.
+L'idea della lezione: il cavallo in c5.
+Cerca la casa dove il tuo pedone d4 difende il tuo cavallo.
+Il Nero non ha più il pedone f. Piazza il tuo cavallo sulla casa difesa dal tuo pedone d4, che nessun pedone nero può attaccare.
+In e5, il tuo cavallo è difeso da d4, e nessun pedone nero potrà scacciarlo. Attacca il pedone c6.
+L'idea della lezione: il cavallo in e5.
+Cerca la casa davanti al pedone nero e6 difesa dal tuo pedone d4.
+L'alfiere ostacolato dai suoi pedoni
+Un alfiere i cui pedoni stanno su case del suo colore ha poco spazio: è un alfiere cattivo. Metti i tuoi pedoni sull'altro colore, per aprirgli delle linee.
+Il tuo alfiere e2 va sulle case chiare, come i tuoi pedoni c4, d5 ed e4: gli chiudono la strada. Spingi uno di questi pedoni su una casa scura.
+Il tuo pedone c5 attacca d6, e la casa c4 è libera: il tuo alfiere può uscire da lì.
+L'idea della lezione: c5, per liberare il tuo alfiere.
+Cerca il pedone che, avanzando, libera una casa per il tuo alfiere.
+I tuoi pedoni c4, d5 ed e4 stanno su case chiare, come il tuo alfiere e2. Avanza un pedone per dare spazio al tuo alfiere.
+Il tuo pedone c5 attacca d6. La tua torre c2 lo sostiene, e il tuo alfiere può uscire da c4.
+L'alfiere esce dalla catena
+Se il tuo alfiere è bloccato dietro i suoi pedoni, fallo passare davanti a loro, su una diagonale libera.
+Il tuo alfiere c1 va sulle case scure, come i tuoi pedoni c3, d4 ed e5. Fallo passare davanti ai suoi pedoni, su una casa dove ha spazio.
+In g5, il tuo alfiere è davanti ai suoi pedoni, e vede fino a d8.
+L'idea della lezione: l'alfiere in g5, davanti ai suoi pedoni.
+Cerca la casa più avanzata della diagonale c1-h6 dove il tuo alfiere non può essere preso.
+Il tuo alfiere e1 è dietro i tuoi pedoni c3, d4 ed e5, su case scure come lui. Mettilo sulla diagonale libera che porta a h6.
+In d2, il tuo alfiere vede la diagonale fino a h6.
+L'idea della lezione: l'alfiere sulla diagonale c1-h6.
+Cerca la casa da cui il tuo alfiere vede fino a h6.
+Chiudere un pezzo avversario
+Un pezzo che non ha più nessuna casa libera è in pericolo. Chiudigli l'ultima uscita, spesso con un pedone.
+L'alfiere nero h2 è arrivato vicinissimo al tuo re. Avanza un pedone per chiudergli l'uscita.
+L'alfiere h2 non può più uscire: il tuo re protegge g1, e il tuo pedone f2 difende g3. Il tuo re verrà a prenderlo.
+L'idea della lezione: g3, per chiudere l'alfiere.
+Cerca il pedone che chiude la diagonale dell'alfiere h2.
+L'alfiere nero h4 è quasi chiuso: la sua unica casa libera, g3, è protetta dai tuoi pedoni. Attaccalo con un pedone.
+Il tuo pedone g3 attacca l'alfiere, che non può andare da nessuna parte. Se prende il tuo pedone, riprendi.
+L'idea della lezione: g3, contro l'alfiere chiuso.
+Cerca il pedone che può attaccare l'alfiere h4.
+Il re diventa un buon pezzo
+Quando le donne hanno lasciato la scacchiera, il tuo re non ha più molto da temere. Portalo verso il centro: diventa un pezzo in più.
+Resta solo un alfiere per parte. Il tuo re non teme più gli scacchi: avvicinalo al centro.
+Il tuo re parte verso il centro. Da lì potrà aiutare i tuoi pedoni e il tuo alfiere.
+L'idea della lezione: il re verso il centro.
+Cerca la mossa di re che lo avvicina al centro.
+Resta solo un cavallo per parte. Prima di muovere il tuo cavallo, avvicina il tuo re al centro.
+Il tuo re parte verso il centro, dove sarà più utile che nel suo angolo.
+Il boss: i pezzi buoni
+Una partita già iniziata, contro il computer al livello 2. Metti i tuoi pezzi su case da cui nessun pedone li scacci, scaccia i suoi e vinci.
+Boss battuto. I tuoi pezzi valevano più dei suoi.
+Le debolezze
+Un pedone che nessun altro pedone può difendere è un bersaglio. Miralo, bloccalo e crea debolezze nel campo avversario.
+Il pedone solitario
+Un pedone senza vicini sulle colonne accanto si chiama pedone isolato. Nessun pedone può difenderlo: attaccalo con un pezzo in più.
+Il pedone d5 non ha vicini sulle colonne c ed e: nessun pedone potrà mai difenderlo. Attaccalo con la tua torre.
+La tua torre attacca d5. Per tenerlo, il Nero dovrà difenderlo con un pezzo.
+L'idea della lezione: la torre contro il pedone isolato.
+Metti la tua torre sulla colonna del pedone isolato.
+Il tuo cavallo attacca il pedone isolato d5, e la torre f5 lo difende. Aggiungi un pezzo contro di lui.
+Due dei tuoi pezzi attaccano d5, uno solo lo difende.
+L'idea della lezione: un pezzo in più contro d5.
+Cerca il pezzo che può mirare a d5 in una mossa.
+La tua torre attacca il pedone isolato d5, e la torre d6 lo difende. Porta il tuo alfiere contro di lui.
+La tua torre e il tuo alfiere attaccano d5, un solo pezzo lo difende.
+Cerca la casa da cui il tuo alfiere mira a d5.
+Bloccare il pedone isolato
+Proprio davanti a un pedone isolato c'è una casa che nessun pedone avversario protegge. Mettici un pezzo: il pedone non può più avanzare.
+Proprio davanti al pedone isolato d5, la casa d4 è tua: nessun pedone nero può attaccarla. Mettici il tuo cavallo.
+Il tuo cavallo blocca il pedone d5, e il tuo pedone e3 lo difende.
+L'idea della lezione: un pezzo in d4, davanti al pedone isolato.
+Cerca la casa proprio davanti al pedone d5.
+Metti il tuo alfiere sulla casa proprio davanti al pedone isolato d5.
+Il tuo alfiere blocca d5. Nessun pedone nero potrà scacciarlo, e il tuo pedone e3 lo difende.
+I pedoni doppiati
+Due pedoni uno dietro l'altro sulla stessa colonna si difendono male. Mira a quello davanti.
+Il Nero ha due pedoni sulla colonna c, uno dietro l'altro. Quello dietro non può difendere quello davanti. Attacca c6 con la tua torre.
+La tua torre attacca c6, e il pedone c7 non può difenderlo.
+L'idea della lezione: la torre contro il pedone c6.
+Metti la tua torre sulla colonna dei pedoni doppiati.
+I pedoni c6 e c7 sono uno dietro l'altro. Metti il tuo cavallo su una casa da cui attacca c6, e dove il tuo pedone d4 lo difende.
+Il tuo cavallo attacca c6 e f7, e il tuo pedone d4 lo difende.
+L'idea della lezione: il cavallo contro il pedone c6.
+Cerca la casa difesa dal tuo pedone d4, da cui il cavallo attacca c6.
+Il pedone rimasto indietro
+Un pedone che i suoi vicini hanno lasciato indietro non può più essere difeso da loro. Attaccalo con i tuoi pezzi.
+Il pedone e5 è andato avanti, e il pedone d6 è rimasto indietro: nessun pedone può più difenderlo. Attaccalo con il tuo cavallo.
+Il tuo cavallo attacca d6, e nessun pedone nero può difenderlo.
+L'idea della lezione: il cavallo contro il pedone d6.
+Cerca la casa da cui il tuo cavallo attacca d6.
+Il pedone d6 è rimasto dietro il pedone e5. Attaccalo con il tuo cavallo.
+Creare una debolezza
+Nessuna debolezza nel campo avversario? Avanza un pedone contro i suoi per crearne una.
+I pedoni neri si tengono bene. Spingi il tuo pedone b4 contro il pedone c6.
+Il tuo pedone attacca c6. Se c6 lo prende, il pedone d5 resterà senza vicini: sarà isolato.
+L'idea della lezione: b5, contro il pedone c6.
+Cerca il pedone che può attaccare il pedone c6.
+Avanza un pedone contro il pedone c6, per rompere la catena dei pedoni neri.
+Il tuo pedone attacca c6. Se c6 lo prende, il pedone d5 sarà isolato.
+Il boss: i punti deboli
+Una partita già iniziata, contro il computer al livello 3. I suoi pedoni f7 e f5 sono doppiati, e i suoi pedoni d6 e h5 non hanno vicini: mirali e vinci.
+Boss battuto. Sai mirare ai suoi punti deboli.
+Ostacolare i suoi piani
+Prima di giocare, chiediti che cosa vuole fare l'avversario, e impediscilo. A volte è lui a non avere più nessuna buona mossa.
+Che cosa vuole giocare?
+Prima di giocare, immagina che tocchi all'avversario. Che mossa farebbe? Se quella mossa è pericolosa, impediscila prima.
+Se toccasse al Nero, il suo cavallo salterebbe in g4, e la sua donna darebbe matto in h2. Impedisci quel salto con la tua donna.
+La tua donna protegge g4: il cavallo non può più andarci. Attacca anche il cavallo f6 e il pedone d5.
+L'idea della lezione: la donna in f3, che protegge g4.
+Cerca la casa da cui la tua donna protegge g4 e attacca anche il cavallo f6.
+Se toccasse al Nero, il suo cavallo f7 verrebbe in d6, proprio davanti al tuo pedone d5. Metti la tua torre su una casa da cui protegge d6.
+La tua torre protegge d6: se il cavallo ci viene, lo prendi. Attacca anche i pedoni b6 e g6.
+L'idea della lezione: la torre in e6, che protegge d6.
+Cerca la casa della colonna e da cui la tua torre protegge d6.
+Se toccasse al Nero, la sua torre verrebbe in d6, sulla colonna aperta. Prendi questa colonna prima di lei.
+La tua torre tiene la colonna d: se la torre nera viene in d6, la prendi.
+L'idea della lezione: la torre in d4, sulla colonna aperta.
+Cerca la casa della colonna d che la tua torre raggiunge in una mossa.
+Fermare la spinta
+Un pedone avversario vuole avanzare per scacciare il tuo pezzo? Impediscilo: bloccalo con un pedone, o proteggi la casa dove vuole andare.
+Se toccasse al Nero, il suo pedone h5 avanzerebbe in h4 per scacciare il tuo cavallo g3. Bloccalo.
+Il tuo pedone h4 blocca il pedone h5, e attacca il pedone g5.
+L'idea della lezione: h4, davanti al pedone h5.
+Cerca il pedone che può mettersi proprio davanti al pedone h5.
+Se toccasse al Nero, il suo pedone f7 avanzerebbe in f6 per scacciare la tua torre g5. Proteggi la casa f6 con il tuo cavallo.
+Il tuo cavallo protegge f6: se il pedone f7 ci viene, il tuo cavallo può prenderlo.
+L'idea della lezione: il cavallo protegge f6.
+Cerca la casa da cui il tuo cavallo protegge f6, senza poter essere preso da un pedone.
+Proteggere la casa d'ingresso
+Una torre avversaria vuole entrare nel tuo campo da una colonna aperta? Proteggi la casa dove entrerebbe, prima che ci arrivi.
+Se toccasse al Nero, la sua torre scenderebbe in d2, sulla tua seconda traversa, per attaccare i tuoi pedoni. Proteggi la casa d2 con il tuo cavallo.
+Il tuo cavallo protegge d2: se la torre ci viene, la prendi.
+L'idea della lezione: il cavallo protegge d2.
+Cerca la casa da cui il tuo cavallo protegge d2.
+La torre nera vuole entrare in d2 dalla colonna aperta. Proteggi questa casa con il tuo cavallo.
+Lo zugzwang
+A volte l'avversario vorrebbe passare il turno: ogni sua mossa rovina la sua posizione. Si chiama zugzwang. Gioca una mossa che lo lasci in questo imbarazzo.
+Il re nero è bloccato in a8, accanto al suo cavallo. Avanza il tuo re in modo che né il re nero né il cavallo abbiano una casa sicura.
+Zugzwang: il Nero deve muovere, e ogni mossa di cavallo lo perde.
+L'idea della lezione: il re in b6.
+Cerca la casa del tuo re che protegge a7, b7, a6 e c6.
+Il re nero è nell'angolo a1. Metti il tuo re sulla casa che gli toglie a2 e b2: il suo cavallo dovrà muoversi.
+Zugzwang: il Nero ha solo mosse di cavallo, e ognuna lo perde.
+L'idea della lezione: il re in b3.
+Cerca la casa del tuo re che protegge a2, b2, a3 e c3.
+La mossa d'attesa
+Quando l'avversario è bloccato, non cambiare niente: gioca una piccola mossa che non rovina niente, ed è lui a dover cedere.
+Il cavallo b8 non ha nessuna casa sicura, e il re nero non può muoversi. Gioca una mossa che non cambi niente di tutto questo.
+Il Nero deve muovere, e ogni mossa di cavallo lo perde.
+L'idea della lezione: una mossa d'attesa.
+Il tuo re e il tuo pedone e6 tengono il cavallo. Cerca una mossa con l'altro pedone.
+Il tuo re e il tuo pedone d6 chiudono il re nero e il suo cavallo. Gioca una mossa che lasci tutto al suo posto.
+Il tuo re e il tuo pedone d6 tengono il cavallo. Cerca una mossa con l'altro pedone.
+Il boss: una mossa d'anticipo
+Una partita già iniziata, contro il computer al livello 3. Prima di ogni mossa, chiediti che cosa vuole giocare. Impedisci i suoi piani e vinci.
+Boss battuto. Avevi sempre una mossa d'anticipo.

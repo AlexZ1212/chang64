@@ -1,0 +1,134 @@
+[
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2p1p/3p1Rp1/3Pp3/2P1Pb2/8/PP2BPPP/1n4K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 343,
+  "gap": 101,
+  "deux": "f6f4:242",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "bq4k1/ppp2p1p/3p2p1/3Pp3/2P1P3/Q7/PP2BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 181,
+  "gap": 103,
+  "deux": "b2b4:78",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2p1p/r2p2pR/n2Pp3/2P1P3/8/PP2BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 271,
+  "gap": 84,
+  "deux": "b2b4:187",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "5nk1/ppp2p1p/3p1Rp1/3Pp3/2P1P3/8/PP2BPPP/4b1K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 331,
+  "gap": 119,
+  "deux": "e2g4:212",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "r4nk1/ppp2p1p/3p2p1/3Pp3/2P1P3/2R5/PP2BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 86,
+  "gap": 67,
+  "deux": "e2g4:19",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2p1p/r2p2p1/n2Pp3/2P1P3/8/PP2BPPP/1R4K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 367,
+  "gap": 72,
+  "deux": "b2b4:295",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2p1p/r2p2pR/n2Pp3/2P1P3/8/PP2BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 263,
+  "gap": 100,
+  "deux": "b2b4:163",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2p1p/1n1p2p1/3Pp1b1/2P1P3/8/PPR1BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 380,
+  "gap": 66,
+  "deux": "b2b4:314",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "r2n2k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PPR1BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 61,
+  "gap": 68,
+  "deux": "f2f3:-7",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "6k1/ppp2pbp/3p2pn/3Pp3/2P1P3/8/PP2BPPP/3R2K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 416,
+  "gap": 76,
+  "deux": "a2a4:340",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "1r4kn/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PPR1BPPP/6K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 107,
+  "gap": 60,
+  "deux": "b2b4:47",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ },
+ {
+  "t": "29.2",
+  "fen": "b1q3k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP2BPPP/2Q3K1 w - - 0 1",
+  "sol": "c4c5",
+  "cp": 171,
+  "gap": 65,
+  "deux": "b2b4:106",
+  "bons": 1,
+  "note": "",
+  "pieces": 4
+ }
+]

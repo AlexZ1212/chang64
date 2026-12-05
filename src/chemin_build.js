@@ -75,8 +75,10 @@ function controlerExo(ex, ou) {
     for (const u of ex.aussi.concat(ex.fautes || [])) if (!coup(g, u)) erreur("coup illegal dans aussi ou fautes " + u);
     for (const u of ex.aussi) if (ex.sol.includes(u)) erreur("le coup " + u + " est a la fois l'idee et « aussi »");
     for (const u of ex.fautes || []) if (ex.sol.includes(u) || ex.aussi.includes(u)) erreur("le coup " + u + " est a la fois accepte et une faute");
-    for (const u of Object.keys(ex.faux || {})) if (!(ex.fautes || []).includes(u)) erreur("le coup " + u + " a sa raison dans faux sans etre une faute");
-    if (!ex.idee || !ex.mieux) erreur("un exercice de strategie a ses textes idee et mieux");
+    for (const u of Object.keys(ex.faux || {})) if (u !== "*" && !(ex.fautes || []).includes(u)) erreur("le coup " + u + " a sa raison dans faux sans etre une faute");
+    /* aussi vide (chapitres 39 et 41, 2026-12-05) : plusieurs solutions, pas
+       de coup « aussi », donc pas d'idee a redire ; faux "*" pour les fautes. */
+    if (!ex.mieux || (ex.aussi.length && !ex.idee)) erreur("un exercice de strategie a ses textes idee et mieux");
     if (ex.mat || ex.reponse || ex.sansPat) erreur("un exercice de strategie n'est ni un mat ni un pat");
   } else if (ex.fautes || ex.mieux) erreur("fautes et mieux vont avec aussi");
   /* Mat en deux (chapitre 9) : les solutions sont exactement les premiers
@@ -107,7 +109,12 @@ function controlerExo(ex, ou) {
   }
   if (ex.suite) {
     const s = coup(g, ex.sol[0]); g.makeMove(s);
-    for (const u of ex.suite) { const m = coup(g, u); if (!m) erreur("suite illegale " + u); g.makeMove(m); }
+    /* suiteAussi (Combinaisons, 2026-12-05) : d'autres coups du joueur, acceptes au milieu de la suite. */
+    for (const k in ex.suiteAussi || {}) if (!(k % 2) || k >= ex.suite.length || !Array.isArray(ex.suiteAussi[k]) || !ex.suiteAussi[k].length) erreur("suiteAussi : l'indice " + k + " n'est pas un coup du joueur dans la suite");
+    ex.suite.forEach((u, k) => {
+      for (const v of (ex.suiteAussi || {})[k] || []) if (v === u || !coup(g, v)) erreur("suiteAussi : " + v + " n'est pas un autre coup legal a l'indice " + k);
+      const m = coup(g, u); if (!m) erreur("suite illegale " + u); g.makeMove(m);
+    });
     /* La suite finit par un pat (chapitre 23, 2026-12-03). */
     if (ex.suitePat && (g.moves().length || g.inCheck(g.turn))) erreur("la suite annonce un pat, il n'y en a pas");
   }
@@ -115,16 +122,18 @@ function controlerExo(ex, ou) {
 function controler(D) {
   for (const c of D.chapitres) {
     if (c.integre) continue;
-    for (const et of c.etapes || []) for (const ex of et.exos || []) if ((new Game(ex.fen).turn === 1) !== (!!c.noir !== !!ex.avant)) throw new Error("Chemin, chapitre " + c.id + " : un exercice n'est pas au trait du joueur (champ noir)");
+    for (const et of c.etapes || []) for (const ex of et.exos || []) if (!c.makruk && (new Game(ex.fen).turn === 1) !== (!!c.noir !== !!ex.avant)) throw new Error("Chemin, chapitre " + c.id + " : un exercice n'est pas au trait du joueur (champ noir)");
     for (const l of c.liens || []) if (!l.famille || !l.titre) throw new Error("Chemin, chapitre " + c.id + " : un lien a sa famille d'ouvertures et son titre");
     if (!Array.isArray(c.etapes) || !c.etapes.length) throw new Error("Chemin, chapitre " + c.id + " : aucune lecon");
     c.etapes.forEach((et, i) => {
       if (!Array.isArray(et.exos) || !et.exos.length) throw new Error("Chemin, chapitre " + c.id + ", lecon " + (i + 1) + " : aucun exercice");
-      et.exos.forEach((ex, j) => controlerExo(ex, "chapitre " + c.id + ", lecon " + (i + 1) + ", exercice " + (j + 1)));
+      et.exos.forEach((ex, j) => (c.makruk ? controlerMakruk : controlerExo)(ex, "chapitre " + c.id + ", lecon " + (i + 1) + ", exercice " + (j + 1)));
     });
     if (c.finale && !FINALES_EXPLORER.includes(c.finale)) throw new Error("Chemin, chapitre " + c.id + " : finale inconnue dans Explorer (" + c.finale + ")");
     if (c.theme && c.finale) throw new Error("Chemin, chapitre " + c.id + " : theme ou finale, pas les deux");
-    if (c.boss) { try { new Game(c.boss.fen); } catch (e) { throw new Error("Chemin, chapitre " + c.id + " : position du boss illisible"); } }
+    if (c.boss && c.boss.makruk && !c.makruk) throw new Error("Chemin, chapitre " + c.id + " : boss de makruk hors du chapitre de makruk");
+    if (c.boss && c.boss.pendule && !/^\d+\+\d+$/.test(c.boss.pendule)) throw new Error("Chemin, chapitre " + c.id + " : pendule du boss illisible");
+    if (c.boss && !c.boss.makruk) { try { new Game(c.boss.fen); } catch (e) { throw new Error("Chemin, chapitre " + c.id + " : position du boss illisible"); } }
   }
   const ids = D.chapitres.map(c => c.id);
   /* Les sections du chemin (2026-12-01, « Les bases », « Tactique »...) :
@@ -145,6 +154,26 @@ function controler(D) {
   });
 }
 
+/* Chapitre de makruk (chapitre 40, 2026-12-05) : les positions se jouent sur
+   le plateau de makruk.js, avec ses regles. Coups legaux, liste exacte des
+   mats, camp qui n'a pas le trait jamais en echec. */
+function controlerMakruk(ex, ou) {
+  const MK = require("./makruk.js"), erreur = m => { throw new Error("Chemin, " + ou + " : " + m); };
+  let P;
+  try { P = new MK.Partie(ex.fen); } catch (e) { erreur("position de makruk illisible (" + ex.fen + ")"); }
+  if (P.trait !== 1) erreur("les Blancs ont le trait");
+  if (P.enEchec(-P.trait)) erreur("le camp qui n'a pas le trait est en echec");
+  const L = P.coups(), u = L.map(MK.uci);
+  if (!Array.isArray(ex.sol) || !ex.sol.length) erreur("aucune solution");
+  for (const s of ex.sol) if (!u.includes(s)) erreur("solution illegale " + s);
+  for (const f of Object.keys(ex.faux || {})) if (f !== "*" && !u.includes(f)) erreur("coup faux illegal " + f);
+  for (const k of ["avant", "suite", "reponse", "aussi"]) if (ex[k] !== undefined) erreur("champ " + k + " pas encore permis au makruk");
+  if (ex.mat) {
+    const mats = L.filter(m => { P.jouer(m); const x = !P.coups().length && P.enEchec(P.trait); P.annuler(); return x; }).map(MK.uci);
+    if (mats.slice().sort().join() !== ex.sol.slice().sort().join()) erreur("les mats possibles (" + mats.join(" ") + ") ne sont pas les solutions");
+  }
+}
+
 /* ---------- Ce que le script sait sans rien charger ---------- */
 function plan() {
   const D = charger();
@@ -154,10 +183,14 @@ function plan() {
      ne peut pas le faire sauter, et qui a tout trouve y entre.
      d : le boss est une finale, ou la nulle compte comme une defaite (2026-12-02).
      k : le joueur a les Noirs, lecons et boss (2026-12-03).
-     v : contre ce boss, la nulle compte comme une victoire (chapitre 23, 2026-12-03). */
+     v : contre ce boss, la nulle compte comme une victoire (chapitre 23, 2026-12-03).
+     l : chapitre libre, ouvert des que « Les bases » sont finies, sans attendre
+         le chapitre d'avant (chapitres 39 a 41, 2026-12-05).
+     m : chapitre de makruk, lecons et boss sur le plateau de makruk.js (40). */
   const sec = sectionDe(D), couvert = Math.max(-1, ...D.placement.positions.map(p => D.chapitres.findIndex(c => c.id === p.chapitre)));
   return JSON.stringify(D.chapitres.map((c, i) => Object.assign(c.integre ? { id: c.id } : { id: c.id, n: c.etapes.length, boss: c.boss ? 1 : 0 },
-    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {}, c.noir ? { k: 1 } : {}, c.boss && c.boss.nulle ? { v: 1 } : {})));
+    D.plan.sections.length ? { s: sec[i] } : {}, i > couvert ? { h: 1 } : {}, c.boss && c.boss.finale ? { d: 1 } : {}, c.noir ? { k: 1 } : {}, c.boss && c.boss.nulle ? { v: 1 } : {},
+    c.libre ? { l: 1 } : {}, c.makruk ? { m: 1 } : {})));
 }
 /* Le rang de la section de chaque chapitre. */
 function sectionDe(D) {
@@ -190,7 +223,8 @@ function ecrire(OUT, ponct) {
     };
     const exo = ex => {
       const o = { fen: ex.fen, sol: ex.sol, consigne: tx(ex.consigne) };
-      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes"]) if (ex[k] !== undefined) o[k] = ex[k];
+      /* suiteAussi : Combinaisons, 2026-12-05 (chemin_aussi.js). */
+      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes", "suiteAussi"]) if (ex[k] !== undefined) o[k] = ex[k];
       if (ex.ensuite) o.ensuite = tx(ex.ensuite);
       if (ex.apres) o.apres = tx(ex.apres);
       for (const c of ["idee", "mieux"]) if (ex[c]) o[c] = tx(ex[c]);
@@ -201,12 +235,14 @@ function ecrire(OUT, ponct) {
       chapitres: D.chapitres.map(c => {
         const o = { id: c.id, titre: tx(c.titre), desc: tx(c.desc) };
         if (c.integre) return o;
+        if (c.makruk) o.makruk = 1;
         if (c.theme) o.theme = c.theme;
         if (c.finale) o.finale = c.finale;
         if (c.liens) o.liens = c.liens.map(l => ({ famille: l.famille, titre: tx(l.titre) }));
         o.etapes = c.etapes.map(et => ({ titre: tx(et.titre), intro: tx(et.intro), exos: et.exos.map(exo) }));
         if (c.boss) o.etapes.push({ titre: tx(c.boss.titre), intro: tx(c.boss.intro), fen: c.boss.fen,
-          boss: Object.assign({ fen: c.boss.fen, niveau: c.boss.niveau || 1, gagne: tx(c.boss.gagne) }, c.noir ? { noir: 1 } : {}), exos: [] });
+          boss: Object.assign({ fen: c.boss.fen, niveau: c.boss.niveau || 1, gagne: tx(c.boss.gagne) }, c.noir ? { noir: 1 } : {},
+            c.boss.pendule ? { pendule: c.boss.pendule } : {}, c.boss.makruk ? { makruk: 1 } : {}), exos: [] });
         return o;
       }),
       aVenir: tx(D.plan.aVenir) || "",

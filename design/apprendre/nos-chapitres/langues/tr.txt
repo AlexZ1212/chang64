@@ -1,0 +1,130 @@
+Tahtanın çevresinde
+Saat ve turnuvalar, Tay satrancı ve tarihin büyük oyunları.
+Saat ve ilk turnuvan
+Saatle oynamak, kolay hamlelerde zaman kaybetmemek ve bir hafta sonu turnuvasının nasıl geçtiğini bilmek.
+İlk hamle
+Sitedeki bir turnuvada herkesin ilk hamlesi için 30 saniyesi var. Yoksa oyun kaybedilir. Başlamadan önce ilk hamleni hazır tut: merkeze bir piyon ya da bir at.
+Oyun başlıyor ve beyazlarla oynuyorsun. İlk hamleni beklemeden oyna: merkeze bir piyon ya da bir at.
+İyi başlangıç, birkaç saniyede oynandı. Saatin neredeyse hiç ilerlemedi.
+Bu hamle oynanabilir, ama merkez piyonu ya da at daha kolay hazırlanır.
+Siyah e5 ile cevap veriyor. İkinci hamlen de aynı hızla gelir: bir taş çıkar ya da merkeze saldır.
+İki hamle, ve hâlâ neredeyse bütün zamanın duruyor. Onu düşünmen gereken oyun ortası için sakla.
+Bu hamle oynanabilir, ama bir taş çıkarmak ya da merkeze saldırmak daha basit.
+Beklemeden geri almak
+Rakip bir taş aldığında ve onu yalnızca bir taşın geri alabiliyorsa, uzun düşünme: geri al. Zamanın, gerçekten araman gereken konumlar için.
+Siyah fil d4'teki atını alıyor. Onu yalnızca bir taş geri alabilir: hemen geri al.
+Vezirin fili geri alıyor. Malzeme eşit, ve saatine neredeyse hiç dokunmadın.
+Siyah fil d4'te kalıyor, ve bir taş eksiğin var. Onu vezirinle geri al.
+Siyah fil c3'teki atını şah çekerek alıyor. Onu, bunu yapabilen tek piyonla geri al.
+Piyonun fili geri alıyor. Şah karşılandı ve malzeme eşit.
+Siyah fil c3'te kalıyor. Onu b piyonuyla geri al.
+Tek başına şah kazanamaz
+Saatin sıfıra inerse oyunu kaybedersin. Rakibin yalnızca şahı kaldıysa hariç: tek başına bir şah mat edemez, bu yüzden oyun berabere biter. Zaman daraldığında son piyonunu al: artık kaybedemezsin.
+Birkaç saniyen kaldı, ve siyah piyon vezire çıkmak üzere. Onu al.
+Siyahın yalnızca şahı kaldı. Kazanabilirsin, ve saatin sıfıra inse bile kaybetmezsin: berabere.
+Bu hamle oynanabilir, ama en güvenlisi piyonu almak: siyahın yalnızca şahı kalırdı.
+Vezirin b2'deki piyonu büyük çapraz üzerinden alabilir.
+Siyah piyon c1'de vezire çıkmak üzere, ve şahın birinci yatayı kapatıyor. Piyonu al.
+Tek başına bir şaha karşı yalnızca şahın ve kalen kaldı. Mat edebilirsin, ve saatin artık seni kaybettiremez.
+Piyon vezire çıkıyor. Kalen onu ikinci yatay boyunca giderek c2'de alıyor.
+Boss: saatli bir oyun
+Turnuvadaki gibi bir Blitz 5+3 oyunu: her oyuncuya 5 dakika, ve her hamleden sonra 3 saniye ekleniyor. Kolay hamleleri hızlı oyna, ve diğerleri için zaman sakla.
+Kazandın, saat işlerken! Cumartesi ve pazar günleri Paris saatiyle 17:00'de site 30 dakikalık bir Blitz 5+3 turnuvası açıyor. Oyun üstüne oyun oynarsın: galibiyet 2 puan, beraberlik 1 puan. Ücretsiz bir hesap ve herkese açık profil gerekir.
+Makruk, Tay satrancı
+Tayland'ın satrancı, bizimkinin kuzeni: chang64'ün filinin nereden geldiği, taşları ve geri sayımı.
+Met, çaprazda bir kare
+Tay dilinde chang fil demek: sitenin adı bu. Makruk Tayland'ın satrancıdır. Bizim satrancımız gibi, çok eski bir Hint oyunu olan çaturangadan gelir. Khun bizim şahımız gibi oynar. Vezirin yerine met yalnızca bir adım atar, çaprazda.
+Metinle mat et. Çaprazda bir kare ilerler, ve khunun onu korur.
+Mat. Met çaprazdan şah çekiyor, ve khunun h7'yi ve meti koruyor.
+Met yalnızca bir kare gider, çaprazda. Khununun yanında, siyah khuna dokunduğu kareyi bul.
+Siyah rua metine saldırıyor. Bir taş alarak onu kurtar: yalnızca çaprazda alır.
+Metin ma'yı alıyor, ve artık ruanın dikeyinde değil.
+Metin d5'teki ma'yı çaprazda bir adımla alabilir.
+Khon, filin yerinde
+Khon, bizim fili koyduğumuz yerde durur. Dört yöne çaprazda bir adım ya da dümdüz ileri bir adım atar. Asla dümdüz yana ya da dümdüz geri gitmez.
+Siyah rua khonuna saldırıyor. Khonun iki siyah taştan birini alabilir. Hangisini?
+Khon ruayı dümdüz önünde alıyor. Yanındaki ma'yı alamazdı.
+Khon dümdüz ileri de bir adım atar. Rua tam önünde.
+Khonunla bir taş al. Çaprazda geri gider, ama asla dümdüz geri gitmez.
+Khon ruayı çaprazda, geriye doğru alıyor. Tam arkasındaki ma ulaşamayacağı yerdeydi.
+Khon çaprazda bir adım geri gidebilir: rua d3'te.
+Bia ve bia ngai
+Bia piyondur. Üçüncü yataydan başlar, bir kare ilerler, asla iki kare değil, ve çaprazda ileri doğru alır. Altıncı yatayda ters döner: met gibi oynayan bir bia ngai olur.
+Bian ilerleyemiyor: siyah bia onu durduruyor. Bunun yerine bir şey al.
+Bia ma'yı çaprazda alıyor. Dümdüz ileri asla almaz.
+Bian çaprazda ileri doğru alır: ma d5'te.
+Bianı altıncı yataya ilerlet.
+Ters dönüp bia ngai oluyor. Met gibi d7'ye ve f7'ye çaprazdan saldırıyor: ruaya ve ma'ya.
+Biayı e6'ya ilerlet: altıncı yatayda taş değiştirir.
+Makrukta mat etmek
+Ma bizim atımız gibi, rua da kalemiz gibi oynar. Satrançta olduğu gibi mat oyunu kazandırır. Rok yoktur, ve pat beraberliktir.
+Siyah khun kendi taşları arasında sıkışmış. Ma'nla mat et.
+Mat. Hiçbir siyah taş f7'deki ma'yı alamaz, ve khunun boş karesi yok.
+Ma'n f7'den şah çekebilir. Hiçbir siyah taş onu orada alamaz.
+Khununla korunan khonunla mat et.
+Mat. Khon şah çekiyor ve siyah khunun yanındaki kareyi de koruyor.
+Khonunu dümdüz ileri ya da çaprazda, siyah khunun yanına ilerlet.
+Geri sayım
+Makrukta kazanan taraf acele etmeli. Bir tarafın yalnızca khunu kaldığında, diğer tarafın mat etmek için sınırlı sayıda hamlesi olur: bir ruayla 16, iki ruayla 8, eksi tahtadaki taş sayısı. Yoksa berabere biter. Bu sayıma sayım denir.
+Tek khuna karşı khun ve rua: 3 taş var, yani 16 eksi 3, mat etmek için 13 hamle. Onları harcama: hemen mat et.
+Mat, sayımın ilk hamlesinde.
+Ruan son yatayda mat edebilir. Khunun a7'yi ve b7'yi zaten koruyor.
+İki ruayla yalnızca 8 hamle eksi 4 taşın var: 4 hamle. Tek hamlede mat et.
+Mat. a7'deki rua yedinci yatayı kapatıyor, h8'deki rua şah çekiyor.
+a7'deki rua yedinci yatayı zaten tutuyor. Diğer rua sekizinci yatayda mat ediyor.
+Boss: gerçek bir makruk oyunu
+Baştan sona tam bir oyun, Kolay seviyedeki makruk bilgisayarına karşı. Beyazlarla oynuyorsun. Bia asla iki kare gitmez, ve altıncı yatayda bia ngai olur.
+İlk makruk galibiyetin! Bilgisayarın Orta ve Zor seviyeleri de var, ve aynı cihazda iki kişi oynayabilirsiniz.
+Tarihin büyük oyunları
+1851'den 1912'ye beş ünlü oyun. Onları ünlü yapan hamleleri bulma sırası sende.
+Réti - Tartakower, 1910
+1910'da Viyana'da, dönemin iki büyük oyuncusu Richard Réti ile Savielly Tartakower arasında oynanan on bir hamlelik bir oyun. Siyah şah merkezde kalmış, ve d dikeyi kalenin önünde açık.
+Siyah şah az önce d8'de vezirini aldı. Çifte şahla başlayarak iki hamlede mat et.
+Şah c7'ye gidiyor. Mat et.
+Mat. 1910'da yayımlanan oyunda Tartakower, fil g5'e gelince terk ediyor. Şah e8'e giderse kale d8'de mat eder.
+Siyah at e4'te alıyor. Réti inanılmaz bir hamle buluyor: vezirini şah çekerek feda ediyor.
+Şah veziri almak zorunda. Sonra fil kaleyle birlikte çifte şah çekiyor, ve mat geliyor.
+Siyah şahın önündeki d8 karesine bak. Vezirin oraya şah çekerek gider; şah onu alır, sonra d2'deki filin dikeyi kalene açar.
+Opera Oyunu, 1858
+Paris'te, 1858'de, operadaki bir akşam, 21 yaşındaki Amerikalı Paul Morphy, siyahın hamlelerini birlikte seçen iki amatöre karşı oynuyor: Brunswick Dükü ve Kont Isouard. Morphy taşlarını hızla çıkarıyor, ve siyah geride kalıyor.
+Siyah piyon b5'e ilerleyip filine saldırıyor. Morphy geri çekilmiyor: siyah şaha giden yolu açmak için atını feda ediyor.
+Siyah geri alırsa filin b5'te şah çekerek alır, ve siyah şah rok yapmadan ortada kalır.
+Filini geri çekme. Atın b5 piyonunu alabilir.
+Siyah kale d8'e geliyor. d7'deki at şahının önünde açmazda. Onu kalenle al.
+Siyah kale geri alıyor, sonra ikinci kalen d1'e geliyor. Siyahın daha çok taşı var, ama kımıldayamıyorlar.
+Bu hamle oynanabilir, ama Morphy daha güçlüsünü buldu: açmazdaki atı almak.
+d7'deki at kımıldayamaz: şahını b5'teki filden koruyor. d1'deki kalen onu alır.
+Morphy iki hamlede bitiriyor. Vezirini şah çekerek feda et, sonra mat et.
+At vezirini alıyor. Mat et.
+Mat, g5'teki filin koruduğu kaleyle. Morphy neredeyse bütün taşlarını verdi, ve kazandı.
+Ölümsüz Oyun, 1851
+Londra'da, 1851'de, ilk büyük uluslararası turnuvanın bir arasında Adolf Anderssen, Lionel Kieseritzky'ye karşı bir dostluk oyunu oynuyor. Bir fil, iki kalesini ve vezirini feda ediyor. 1855'te Ernst Falkbeer ona "Ölümsüz Oyun" diyor.
+Siyah iki kaleni de aldı. Vezirin, bir filin ve iki atın kaldı. Bir at şahıyla başla.
+Siyah şah d8'e kaçmak zorunda. Vezirin, filin ve atların onu zaten sarıyor.
+f5'teki atın g7'de şah çekerek alabilir.
+İki hamlede mat et. İlki vezirini şah çekerek feda eder.
+At vezirini alıyor. Hafif bir taşla mat et.
+Mat, filin ile. İki at siyah şahın son karelerini koruyor.
+Her Dem Taze Oyun, 1852
+Yine Anderssen, öğrencisi Jean Dufresne'e karşı, 1852'de, büyük olasılıkla Berlin'de. 1879'da Wilhelm Steinitz onu Anderssen'in tacındaki her dem yeşil bir dala benzetiyor. İngilizcede o günden beri Evergreen diye anılıyor.
+Siyah vezir atını alıyor ve şahını tehdit ediyor. Onu geri alma: e7'deki atı şah çekerek al.
+c6'daki at kaleni geri almak zorunda. Vezirinin artık d7'de bir şahı var.
+e1'deki kalen e7'de şah çekerek alıyor. Siyahın g2'de almaya zamanı yok.
+Vezirin d7'de şah çekerek kendini feda ediyor. Şah onu almak zorunda kalacak, ve iki filin gerisini halledecek.
+Şah veziri alıyor, sonra fillerin d1'deki kalenin yardımıyla sırayla şah çekiyor. e7'de mat.
+Vezirin d7'de şah çekerek alabilir. Şah onu alır, sonra fillerin gerisini halleder.
+Şah avı, 1912
+Londra'da, 29 Ekim 1912'de, Edward Lasker, George Thomas'a karşı bir dostluk oyunu oynuyor. Vezirini feda ediyor, ve siyah şah bütün tahtayı g8'den g1'e kadar geçip orada mat oluyor. Edward Lasker, dünya şampiyonu Emanuel Lasker değildir.
+Vezirin h7'de şah çekerek kendini feda ediyor. Siyah şah onu almak zorunda, ve atların onu kovalayacak.
+Şah veziri alıyor. Birinci yataya kadar durmayacak.
+Vezirin h7 piyonunu şah çekerek alabilir. Şah onu almak zorunda.
+Siyah şah h6'da. Atlarından biri g4'ten şah çekiyor: hangisi?
+e5'teki at şah çekiyor, ve f6'daki geri dönüş karelerini koruyor. Şah g5'e ilerlemek zorunda.
+f6'daki at da şah çeker, ama siyah şah h5 karesini bulur, ve artık mat yoktur.
+e5'teki atla g4'ten şah çek.
+Siyah şah g1'e vardı. Mat et. Lasker bunu kendi şahıyla yaptı.
+Mat. Beyaz şah kenara çekiliyor ve a1'deki kale şah çekiyor. Uzun rok da mat ediyordu.
+Şahın birinci yataydan çekilebilir: o zaman a1'deki kale g1'e kadar görür.
+Boss: Morphy'nin yerinde
+Opera Oyunu, siyah piyonun b5'e geldiği anda. Beyazlarla, Morphy'nin yerinde oynuyorsun. Bilgisayar siyahları 2. seviyede oynuyor: kazanma sırası sende.
+Kazandın, 1858'deki Morphy gibi!

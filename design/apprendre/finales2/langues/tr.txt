@@ -1,0 +1,193 @@
+İleri oyun sonları
+En sık karşılaşılan oyun sonları ve nadiren görülenler: kaleler, geçer piyonlar, piyona karşı vezir, nadir matlar.
+Kale oyun sonları
+En sık görülen oyun sonu: kalen piyonunun arkasında, rakip şah kesilmiş, ve arkadan savunma.
+Kalen piyonunun arkasında
+Geçer piyon, arkasında bir kale varken en iyi ilerler: piyon ilerledikçe kalenin onu savunmak için yeri artar.
+c6 piyonun geçer piyon ve siyah kale onu c8'de bekliyor. Kaleni onun arkasına koy.
+Kalen c2'den piyonunu bütün sütun boyunca savunur: c6'da, ilerlerse sonra c7'de.
+Artık kazanamazdın.
+Öbür tarafta aynı fikir: f6 piyonun geçer piyon. Kaleni onun arkasına koy.
+Kalen f2'den piyonunu bütün sütun boyunca savunur: f6'da, ilerlerse sonra f7'de.
+Şahı kesmek
+Rakip şah piyonunun önüne geçmek istiyor. Kaleni onunla piyonun arasındaki bir sütuna koy: artık geçemez.
+Siyah şah c5 piyonunun önüne dönmek istiyor. Kalenle yolunu kes.
+Kalen d sütununu tutuyor: siyah şah artık piyonunun tarafına geçemez.
+Dersin fikri: kalen d1'e, siyah şahla piyonunun arasına.
+Siyah şahla piyonunun arasında bir sütun ara.
+Siyah şah d5 piyonunun önüne dönmek istiyor. Yolunu kes.
+Kalen e sütununu tutuyor: siyah şah artık piyonunun tarafına geçemez.
+Dersin fikri: kalen e1'e, siyah şahla piyonunun arasına.
+Şah piyonunun yanında kalır
+Piyonunun vezire bir adımı kaldı ve rakip kale şah çekiyor. Şahın kaçmalı ama piyonunun yanında kalarak: yoksa rakip şah gelip onu alır.
+Siyah kale şah çekiyor. Şahın nereye gider?
+Şahın c7 piyonunu savunuyor: siyah şah onu alamayacak.
+Dersin fikri: şahın piyonunun yanında kalır.
+Şahını piyonunun yanında tut.
+Siyah kale kaleni alırdı.
+Şahın piyonundan uzaklaşırdı: artık kazanamazdın.
+Bir şah daha. Şahın bu kez nereye gider?
+Şahın g7 piyonunu savunuyor: siyah şah onu alamayacak.
+Yedinci sıra tuzağı
+Piyonun yedinci sırada, kalen onun önünde, rakip kale arkasında. Rakip şah da yedinci sıradaysa kaleni kenara çek: rakip kale piyonunu alırsa, bir şah onu kazanır.
+Siyah şah d7'de, yedinci sırada. Kalenle tuzağı kur.
+Siyah kale piyonunu alırsa, kalen h7'de şah çeker ve bir sonraki hamlede siyah kaleyi alır.
+Dersin fikri: kalen a sütunundan çıkar, siyah şahtan uzağa, sekizinci sırada.
+Kaleni sekizinci sırada, siyah şahtan uzakta tut.
+Öbür tarafta aynı tuzak: siyah şah e7'de.
+Siyah kale piyonunu alırsa, kalen a7'de şah çeker ve bir sonraki hamlede siyah kaleyi alır.
+Dersin fikri: kalen h sütunundan çıkar, siyah şahtan uzağa, sekizinci sırada.
+Arkadan şahlar
+Bir şaha ve bir piyona karşı savunuyorsun. Piyon ilerleyince artık şahını korumaz: şah çekmek için kaleni çok arkaya gönder.
+Siyah piyon az önce e3'e ilerledi. Kaleni siyah şahın çok arkasına gönder.
+Kalen b8'den arkadan f8'de şah çekebilir: e3 piyonu siyah şahı korumuyor.
+Dersin fikri: kalen siyah şahın çok arkasında, b sütununda.
+Kaleni b sütununda daha ileriye çıkar.
+Kaybederdin.
+Siyah piyon az önce d3'e ilerledi. Sıra sende: aynı savunma.
+Kalen f8'den arkadan c8'de şah çekebilir: d3 piyonu siyah şahı korumuyor.
+Dersin fikri: kalen siyah şahın çok arkasında, f sütununda.
+Kaleni f sütununda daha ileriye çıkar.
+Boss: iki piyon fazla
+Bilgisayar 3. seviyede, bir şah ve bir kaleyle oynuyor. İki piyonun fazla. Kaleni aktif tut, şahınla ilerle ve vezir çık. Hamleni geri alabilirsin.
+Boss yenildi. Kale oyun sonları artık seni korkutmuyor.
+Geçer piyon
+Bir piyona yol açmak, vezir yarışını kazanmak, iki piyonla bir kaleyi yenmek ve uzaktan opozisyonu almak.
+Yarma
+Üç piyona karşı üç piyon ve rakip şah uzakta: ortadakini sür. Siyah hangisini alırsa alsın, piyonlarından biri geçer.
+f5, g5 ve h5 piyonların siyah piyonların karşısında ve siyah şah uzakta. Yolu aç.
+h7 g6'da alırsa f6'yı sür: alıştan sonra h piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.
+Öbür kanatta aynı fikir. Siyah şah uzakta: yolu aç.
+a7 b6'da alırsa c6'yı sür: alıştan sonra a piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.
+Bu kez merkezde. Hangi piyonu sürersin?
+c7 d6'da alırsa e6'yı sür: alıştan sonra c piyonun vezir olur. Siyah şah onu durdurmak için fazla uzakta.
+Sürmek mi, koşmak mı
+Senin piyonun ve rakibinki vezir olmak için yarışıyor. Oynamadan önce hamleleri say: piyonunu mu sürmelisin, yoksa şahınla mı koşmalısın?
+Siyah şah h4 piyonundan uzakta, senin şahın da c4 piyonuna yakın. Ne yaparsın?
+Siyah şah h piyonuna yetişemez. c4 piyonu ilerlerse de şahın onu durdurur.
+Bu kez siyah g4 piyonu, senin a4 piyonundan hızlı. Önce şahınla koşup onu durdur.
+Şahın g4 piyonunu durduracak. Siyah şah ise a4 piyonunu durduramayacak kadar uzakta.
+Dersin fikri: şahın hemen g4 piyonuna doğru yola çıkar.
+Önce siyah piyonu şahınla durdur.
+Şah çekerek vezir çıkmak
+Bir yarışta iki taraf da vezir çıkacak. Vezirin şah çekerek gelirse rakip bir hamle kaybeder: çoğu zaman kendi vezirini çıkarmaya vakti kalmaz.
+İki piyon da vezir olmak üzere. Önce sen vezir çık, şah çekerek.
+Şah: siyah şah hamle yapmak zorunda ve vezirin b2 piyonunu durdurmaya vakit bulur.
+Dersin fikri: g8'de şah çeken bir vezir.
+Şah çeken veziri ara.
+b7 piyonun ve siyah g2 piyonu vezir olmak üzere. Şah çekerek vezir çık.
+Çaprazdan şah: siyah şah hamle yapmak zorunda ve vezirin g2 piyonunu durdurmaya vakit bulur.
+Kaleye karşı iki piyon
+Yan yana, vezire çok yakın iki piyon bir kaleyi yenebilir. Ötekinin savunduğu ve vezir olmakla tehdit eden piyonu sür.
+f6 ve g6 piyonlarının vezire iki adımı kaldı. Hangisini sürersin?
+f7 piyonunu g6 savunuyor ve f8'de vezir olmakla tehdit ediyor: siyah kale her şeyi durduramaz.
+Siyah kale h2'de mat ederdi.
+Öbür tarafta aynı fikir. Hangisini sürersin?
+c7 piyonunu b6 savunuyor ve c8'de vezir olmakla tehdit ediyor: siyah kale her şeyi durduramaz.
+Siyah kale a2'de mat ederdi.
+Uzak opozisyon
+8. bölümde şahlar aralarında tek bir kareyle karşı karşıyaydı. Daha uzaktan, aralarında üç kareyle de aynısı geçerli: hamle sırası kimdeyse yol verir.
+c3 piyonun çok geride. Şahını siyah şahın karşısına, uzaktan koy.
+e4'teki şahın, e8'deki siyah şahla karşı karşıya ve aralarında üç kare var: siyah şah kenara çekilmek zorunda kalacak, şahın da geçecek.
+Oyun berabere biterdi.
+f3 piyonunla aynı fikir. Şahın nereye gider?
+d4'teki şahın, d8'deki siyah şahla karşı karşıya ve aralarında üç kare var: siyah şah kenara çekilmek zorunda kalacak, şahın da geçecek.
+Boss: ikiye karşı üç piyon
+Bilgisayar 3. seviyede oynuyor. Senin tarafında ikiye karşı üç piyon var: bir geçer piyon yap, onu doğru anda sür, vezir çık, sonra mat et. Hamleni geri alabilirsin.
+Boss yenildi. Geçer piyonun sona kadar ulaştı.
+Piyona karşı vezir
+Bir piyonu vezirinle durdurmak: karesini tutmak, şah çekmek, şahını getirmek ve ne zaman berabere olduğunu görmek.
+Vezir çıkma karesini tutmak
+Bir vezir bir piyonu iki şekilde durdurur: piyonun vezir olacağı kareyi tutar ya da onu şahına karşı açmaza alır.
+b2 piyonu b1'de vezir olmak üzere. O kareyi vezirinle tut.
+Vezirin h7'den b1'i tutuyor: piyon oraya giderse onu alırsın.
+Dersin fikri: vezirin h7'de, b1'i tutuyor.
+Vezirinin b1'i tutacağı bir kare ara.
+e2 piyonu vezir olmak üzere. Bu kez onu şahına karşı açmaza al.
+Vezirin a2'den e2'ye saldırıyor ve siyah şah hemen arkasında: piyon artık ilerleyemez.
+Dersin fikri: vezirin a2'de, piyonu açmaza alıyor.
+Vezirinin piyonu siyah şaha karşı açmaza alacağı kareyi ara.
+d2 piyonu vezir olmak üzere ve vezirin uzakta. Onu şahına karşı açmaza al.
+Vezirin h2'den d2'ye saldırıyor ve siyah şah hemen arkasında: piyon artık ilerleyemez.
+Dersin fikri: vezirin h2'de, piyonu açmaza alıyor.
+Zaman kazandıran şah
+Vezirin piyondan uzak mı? Şah çek: rakip şah vezir çıkmak yerine hamle yapmak zorunda kalır ve vezirin yaklaşır.
+e2 piyonu vezir olmak üzere. Vezirini yaklaştıran şahı çek.
+Şah: siyah şah vezir çıkmadan önce hamle yapmak zorunda ve vezirin e1'i tutmaya vakit bulacak.
+Dersin fikri: f4'te şah, siyah şahın sütununda.
+Vezirini piyona yaklaştıran bir şah ara.
+d2 piyonuyla aynı fikir. Vezirini yaklaştıran şahı çek.
+Şah: siyah şah vezir çıkmadan önce hamle yapmak zorunda ve vezirin d1'i tutmaya vakit bulacak.
+Dersin fikri: c4'te şah, siyah şahın sütununda.
+Piyonunun önündeki şah
+Şah çekerek rakip şahı kendi piyonunun önüne geçmeye zorla. O orada durdukça piyon ilerleyemez ve senin şahın bir adım yaklaşır.
+Siyah şahı kendi piyonunun önüne geçmeye zorlayan şahı çek.
+Siyah şah kendi piyonunun önüne, d1'e gitmek zorunda, yoksa piyonu alırsın: şahının bir adım atmaya vakti olur.
+Dersin fikri: siyah şahı d1'e itmek için c3'te şah.
+Siyah şahı kendi piyonunun önüne iten şahı ara.
+Öbür tarafta aynı fikir. Doğru şahı çek.
+Siyah şah kendi piyonunun önüne, e1'e gitmek zorunda, yoksa piyonu alırsın: şahının bir adım atmaya vakti olur.
+Dersin fikri: siyah şahı e1'e itmek için f3'te şah.
+Fil piyonu
+Bir fil piyonuna karşı rakip şah köşeye saklanır: piyonu alırsan pat olur. Ama şahın çok yakındaysa daha iyisi var: mat.
+c2 piyonunu almak pat olurdu. Şahını yaklaştır: mat geliyor.
+Şahın çok yakında: Siyah ne oynarsa oynasın, en fazla iki hamlede mat edersin.
+Dersin fikri: şahın c3'e, köşeye çok yakın.
+Piyonu almadan şahını köşeye yaklaştır.
+Pat oldu: siyah şah artık hareket edemiyor ve oyun berabere.
+f2 piyonuyla aynı şey. Pat yapma: matı bul.
+Dersin fikri: şahın f3'e, köşeye çok yakın.
+Kale piyonu
+Kale piyonuyla savunan şah köşeye saklanır ve onu çoğu zaman pat kurtarır. Saldırırken pat yapmadan matı ara. Savunurken köşede kal.
+Şahın çok yakında. Pat yapmadan mat et.
+Mat: siyah şah kendi piyonu yüzünden köşede kapalı kaldı.
+Bu kez kale piyonu sende ve siyah vezir şah çekiyor. Şahın nereye gider?
+Şahın piyonunun yanında, köşeye yakın kalıyor: siyah vezir kazanamaz, oyun berabere.
+Şahın köşeden çıkardı: siyah vezir kazanırdı.
+Boss: piyona karşı vezir
+Bilgisayar 3. seviyede, vezire bir adımı kalmış bir piyonla oynuyor. Onu şah çekerek durdur, şahını getir, sonra mat et. Piyon alındıktan sonra mat etmek için 50 hamlen var. Hamleni geri alabilirsin.
+Boss yenildi. Hiçbir piyon vezirinin önünden geçemez.
+Nadir matlar
+İki fille, bir piyonla, iyi seçilmiş bir terfiyle, köşede bir atla mat etmek.
+Yan yana iki fil
+Yan yana konan iki fil bir duvar örer: rakip şah onu aşamaz. Ona daha az yer bırakmak için bu duvarı yaklaştır.
+Bir duvar örmek için filini ötekinin yanına koy.
+g4 ve h4'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 9 kareye gidebilir.
+Dersin fikri: filin g4'e, ötekinin yanına.
+İki filini yan yana, siyah şaha yakın koy.
+Siyah şah filini alırdı.
+Kurulacak bir duvar daha. Hangi fili oynatırsın?
+f4 ve g4'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 10 kareye gidebilir.
+Dersin fikri: filin f4'e, ötekinin yanına.
+Filler birbirinden uzak. Siyah şahı kapatan duvarı ör.
+a3 ve b3'teki fillerin bir duvar örüyor: siyah şah artık yalnızca 12 kareye gidebilir.
+Dersin fikri: filin b3'e, ötekinin yanına.
+İki filli mat
+İki fille mat etmek için rakip şahı bir köşeye it. Şahın çevredeki kareleri tutar, bir fil şah çeker, öteki son kareyi tutar.
+Tek hamlede mat et.
+Mat. e5'teki filin şah çekiyor, b3'teki filin g8'i tutuyor, şahın da g7 ile h7'yi tutuyor.
+İki hamlede mat et. Siyah şahı köşeye iten bir şahla başla.
+Mat. e6'daki filin g8'i tutuyor, şahın da g7 ile h7'yi tutuyor.
+Siyah şah köşede. Mat et.
+Mat eden piyon
+Rakip şah kendi piyonları ve senin şahın tarafından engellendiğinde bir piyon da mat edebilir.
+Mat. g7 piyonun şah çekiyor, şahın onu savunuyor ve g8'i tutuyor, h7 piyonu da kendi şahının yolunu kesiyor.
+Öbür köşede aynı fikir. Tek hamlede mat et.
+Mat. b7 piyonun şah çekiyor, şahın onu savunuyor ve b8'i tutuyor, a7 piyonu da kendi şahının yolunu kesiyor.
+Doğru terfi
+Sona ulaşan bir piyon her zaman vezir olmaz. Bazen vezir pat yapar, oysa bir kale ya da at mat eder.
+İki hamlede mat et. f7 piyonun sona ulaşıyor: hangi taşı seçersin?
+Mat. f8'de vezirle pat olurdu: siyah şahın hiç hamlesi kalmamıştı.
+Siyah şahın tek bir karesi vardı. Mat et.
+Tek hamlede mat et. g7 piyonun sona ulaşıyor: hangi taşı seçersin?
+Mat. g8'deki atın şah çekiyor, şahın g5, g6 ve g7'yi tutuyor, h5 ve h7 piyonları da kendi şahlarının yolunu kesiyor.
+Vezirin şah çekmiyor: bu mat değil.
+Köşedeki at
+Bir şah ve bir at, yalnız bir şahı asla mat edemez. Ama rakip şah kendi piyonu yüzünden sıkışmışsa at yeter.
+Mat. b3'teki atın şah çekiyor, şahın b1 ile b2'yi tutuyor, a2 piyonu da kendi şahının yolunu kesiyor.
+İki hamlede mat et. Önce siyah şahı köşeye kapat: piyonu ilerlemek zorunda kalacak.
+Mat. b3'teki atın şah çekiyor, a2 piyonu da kendi şahının yolunu kesiyor.
+Siyah piyon artık kendi şahının yolunu kesiyor. Mat et.
+Boss: şaha karşı iki fil
+Bilgisayarın yalnızca şahı kaldı. Fillerinle bir duvar ör, siyah şahı bir köşeye it, sonra mat et. 50 hamlen var. Hamleni geri alabilirsin.
+Boss yenildi. Nadir matları bile yapabiliyorsun.

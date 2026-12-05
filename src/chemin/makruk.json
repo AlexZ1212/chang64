@@ -1,0 +1,657 @@
+{
+  "id": "makruk",
+  "libre": true,
+  "makruk": true,
+  "titre": {
+    "en": "Makruk, Thai chess",
+    "fr": "Le makruk, les échecs thaïs",
+    "es": "El makruk, el ajedrez tailandés",
+    "pt": "O makruk, o xadrez tailandês",
+    "de": "Makruk, das thailändische Schach",
+    "ru": "Макрук, тайские шахматы",
+    "it": "Il makruk, gli scacchi thailandesi",
+    "tr": "Makruk, Tay satrancı",
+    "pl": "Makruk, szachy tajskie",
+    "id": "Makruk, catur Thailand"
+  },
+  "desc": {
+    "en": "The chess game of Thailand, a cousin of ours: where the chang64 elephant comes from, its pieces, and its countdown.",
+    "fr": "Le jeu d'échecs de la Thaïlande, cousin du nôtre : d'où vient l'éléphant de chang64, ses pièces, et son compte à rebours.",
+    "es": "El ajedrez de Tailandia, primo del nuestro: de dónde viene el elefante de chang64, sus piezas y su cuenta atrás.",
+    "pt": "O xadrez da Tailândia, primo do nosso: de onde vem o elefante do chang64, as suas peças e a sua contagem regressiva.",
+    "de": "Das Schach Thailands, ein Verwandter des unseren: woher der Elefant von chang64 kommt, seine Figuren und sein Countdown.",
+    "ru": "Шахматы Таиланда, родственник наших: откуда взялся слон chang64, его фигуры и его обратный отсчёт.",
+    "it": "Gli scacchi della Thailandia, cugini dei nostri: da dove viene l'elefante di chang64, i suoi pezzi e il suo conto alla rovescia.",
+    "tr": "Tayland'ın satrancı, bizimkinin kuzeni: chang64'ün filinin nereden geldiği, taşları ve geri sayımı.",
+    "pl": "Szachy Tajlandii, kuzyn naszych: skąd pochodzi słoń chang64, jego figury i jego odliczanie.",
+    "id": "Catur dari Thailand, sepupu catur kita: asal gajah chang64, buah-buahnya, dan hitung mundurnya."
+  },
+  "etapes": [
+    {
+      "titre": {
+        "en": "The met, one square diagonally",
+        "fr": "Le met, une case en diagonale",
+        "es": "El met, una casilla en diagonal",
+        "pt": "O met, uma casa na diagonal",
+        "de": "Der Met, ein Feld diagonal",
+        "ru": "Мет, одно поле по диагонали",
+        "it": "Il met, una casa in diagonale",
+        "tr": "Met, çaprazda bir kare",
+        "pl": "Met, jedno pole po przekątnej",
+        "id": "Met, satu petak diagonal"
+      },
+      "intro": {
+        "en": "In Thai, chang means elephant: that is the name of the site. Makruk is the chess game of Thailand. Like our chess, it comes from a very old Indian game, chaturanga. The khun moves like our king. Instead of the queen, the met moves only one step, diagonally.",
+        "fr": "En thaï, chang veut dire éléphant : c'est le nom du site. Le makruk est le jeu d'échecs de la Thaïlande. Comme nos échecs, il descend d'un jeu indien très ancien, le chaturanga. Le khun joue comme notre roi. À la place de la dame, le met ne fait qu'un pas, en diagonale.",
+        "es": "En tailandés, chang quiere decir elefante: es el nombre del sitio. El makruk es el ajedrez de Tailandia. Como nuestro ajedrez, viene de un juego indio muy antiguo, el chaturanga. El khun se mueve como nuestro rey. En lugar de la dama, el met solo avanza un paso, en diagonal.",
+        "pt": "Em tailandês, chang quer dizer elefante: é o nome do site. O makruk é o xadrez da Tailândia. Como o nosso xadrez, ele vem de um jogo indiano muito antigo, o chaturanga. O khun se move como o nosso rei. No lugar da dama, o met só anda um passo, na diagonal.",
+        "de": "Auf Thai heißt chang Elefant: Das ist der Name der Seite. Makruk ist das Schach Thailands. Wie unser Schach stammt es von einem sehr alten indischen Spiel ab, dem Chaturanga. Der Khun zieht wie unser König. Statt der Dame macht der Met nur einen Schritt, diagonal.",
+        "ru": "По-тайски chang значит «слон»: так называется сайт. Макрук — это шахматы Таиланда. Как и наши шахматы, он происходит от очень древней индийской игры, чатуранги. Кхун ходит как наш король. Вместо ферзя мет делает лишь один шаг по диагонали.",
+        "it": "In thailandese, chang vuol dire elefante: è il nome del sito. Il makruk è il gioco degli scacchi della Thailandia. Come i nostri scacchi, discende da un gioco indiano molto antico, il chaturanga. Il khun muove come il nostro re. Al posto della donna, il met fa un solo passo, in diagonale.",
+        "tr": "Tay dilinde chang fil demek: sitenin adı bu. Makruk Tayland'ın satrancıdır. Bizim satrancımız gibi, çok eski bir Hint oyunu olan çaturangadan gelir. Khun bizim şahımız gibi oynar. Vezirin yerine met yalnızca bir adım atar, çaprazda.",
+        "pl": "Po tajsku chang znaczy słoń: tak nazywa się strona. Makruk to szachy Tajlandii. Jak nasze szachy, pochodzi od bardzo starej indyjskiej gry, czaturangi. Khun chodzi jak nasz król. Zamiast hetmana met robi tylko jeden krok, po przekątnej.",
+        "id": "Dalam bahasa Thai, chang berarti gajah: itulah nama situs ini. Makruk adalah catur Thailand. Seperti catur kita, makruk berasal dari permainan India yang sangat tua, chaturanga. Khun bergerak seperti raja kita. Sebagai ganti menteri, met hanya melangkah satu petak, secara diagonal."
+      },
+      "exos": [
+        {
+          "fen": "6fk/8/5M1K/8/8/8/8/8 w",
+          "sol": [
+            "f6g7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate with your met. It moves one square diagonally, and your khun protects it.",
+            "fr": "Fais mat avec ton met. Il avance d'une case en diagonale, et ton khun le protège.",
+            "es": "Da mate con tu met. Avanza una casilla en diagonal, y tu khun lo protege.",
+            "pt": "Dê mate com o seu met. Ele anda uma casa na diagonal, e o seu khun o protege.",
+            "de": "Setz mit deinem Met matt. Er zieht ein Feld diagonal, und dein Khun schützt ihn.",
+            "ru": "Поставь мат метом. Он ходит на одно поле по диагонали, а твой кхун его защищает.",
+            "it": "Dai matto con il tuo met. Avanza di una casa in diagonale, e il tuo khun lo protegge.",
+            "tr": "Metinle mat et. Çaprazda bir kare ilerler, ve khunun onu korur.",
+            "pl": "Daj mata metem. Idzie o jedno pole po przekątnej, a twój khun go broni.",
+            "id": "Beri mat dengan met-mu. Met maju satu petak secara diagonal, dan khun-mu melindunginya."
+          },
+          "faux": {
+            "*": {
+              "en": "The met moves only one square, diagonally. Find the square where it touches the black khun, next to your khun.",
+              "fr": "Le met ne va qu'à une case, en diagonale. Cherche la case d'où il touche le khun noir, près de ton khun.",
+              "es": "El met solo va a una casilla, en diagonal. Busca la casilla desde la que toca el khun negro, junto a tu khun.",
+              "pt": "O met só vai a uma casa, na diagonal. Procure a casa de onde ele toca o khun preto, perto do seu khun.",
+              "de": "Der Met geht nur ein Feld weit, diagonal. Such das Feld, von dem aus er den schwarzen Khun berührt, neben deinem Khun.",
+              "ru": "Мет ходит только на одно поле, по диагонали. Найди поле, откуда он касается чёрного кхуна, рядом с твоим кхуном.",
+              "it": "Il met va solo a una casa, in diagonale. Cerca la casa da cui tocca il khun nero, vicino al tuo khun.",
+              "tr": "Met yalnızca bir kare gider, çaprazda. Khununun yanında, siyah khuna dokunduğu kareyi bul.",
+              "pl": "Met idzie tylko o jedno pole, po przekątnej. Znajdź pole, z którego dotyka czarnego khuna, obok twojego khuna.",
+              "id": "Met hanya pergi satu petak, secara diagonal. Cari petak tempat met menyentuh khun hitam, di dekat khun-mu."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. The met gives check diagonally, and your khun guards h7 and the met.",
+            "fr": "Mat. Le met fait échec en diagonale, et ton khun garde h7 et le met.",
+            "es": "Mate. El met da jaque en diagonal, y tu khun cubre h7 y el met.",
+            "pt": "Mate. O met dá xeque na diagonal, e o seu khun controla h7 e o met.",
+            "de": "Matt. Der Met gibt diagonal Schach, und dein Khun deckt h7 und den Met.",
+            "ru": "Мат. Мет объявляет шах по диагонали, а твой кхун держит h7 и защищает мета.",
+            "it": "Matto. Il met dà scacco in diagonale, e il tuo khun controlla h7 e il met.",
+            "tr": "Mat. Met çaprazdan şah çekiyor, ve khunun h7'yi ve meti koruyor.",
+            "pl": "Mat. Met daje szacha po przekątnej, a twój khun pilnuje h7 i broni meta.",
+            "id": "Mat. Met memberi skak secara diagonal, dan khun-mu menjaga h7 dan met."
+          }
+        },
+        {
+          "fen": "7k/8/4r3/3n4/4M3/8/8/K7 w",
+          "sol": [
+            "e4d5"
+          ],
+          "consigne": {
+            "en": "The black rua attacks your met. Save it by taking a piece: it only takes diagonally.",
+            "fr": "Le rua noir attaque ton met. Sauve-le en prenant une pièce : il ne prend qu'en diagonale.",
+            "es": "El rua negro ataca tu met. Sálvalo capturando una pieza: solo captura en diagonal.",
+            "pt": "O rua preto ataca o seu met. Salve-o capturando uma peça: ele só captura na diagonal.",
+            "de": "Der schwarze Rua greift deinen Met an. Rette ihn, indem du eine Figur schlägst: Er schlägt nur diagonal.",
+            "ru": "Чёрная руа нападает на твоего мета. Спаси его, взяв фигуру: он бьёт только по диагонали.",
+            "it": "Il rua nero attacca il tuo met. Salvalo prendendo un pezzo: prende solo in diagonale.",
+            "tr": "Siyah rua metine saldırıyor. Bir taş alarak onu kurtar: yalnızca çaprazda alır.",
+            "pl": "Czarna rua atakuje twojego meta. Uratuj go, bijąc figurę: bije tylko po przekątnej.",
+            "id": "Rua hitam menyerang met-mu. Selamatkan dengan memakan sebuah buah: met hanya memakan secara diagonal."
+          },
+          "faux": {
+            "*": {
+              "en": "Your met can take the ma on d5, one step diagonally.",
+              "fr": "Ton met peut prendre le ma en d5, d'un pas en diagonale.",
+              "es": "Tu met puede capturar el ma en d5, de un paso en diagonal.",
+              "pt": "O seu met pode capturar o ma em d5, com um passo na diagonal.",
+              "de": "Dein Met kann den Ma auf d5 schlagen, mit einem Schritt diagonal.",
+              "ru": "Мет может взять ма на d5 одним шагом по диагонали.",
+              "it": "Il tuo met può prendere il ma in d5, con un passo in diagonale.",
+              "tr": "Metin d5'teki ma'yı çaprazda bir adımla alabilir.",
+              "pl": "Twój met może zbić ma na d5, jednym krokiem po przekątnej.",
+              "id": "Met-mu bisa memakan ma di d5, satu langkah diagonal."
+            }
+          },
+          "apres": {
+            "en": "Your met takes the ma, and it is no longer on the rua's file.",
+            "fr": "Ton met prend le ma, et il n'est plus sur la colonne du rua.",
+            "es": "Tu met captura el ma, y ya no está en la columna del rua.",
+            "pt": "O seu met captura o ma, e não está mais na coluna do rua.",
+            "de": "Dein Met schlägt den Ma und steht nicht mehr auf der Linie des Rua.",
+            "ru": "Мет берёт ма и уходит с вертикали руа.",
+            "it": "Il tuo met prende il ma, e non è più sulla colonna del rua.",
+            "tr": "Metin ma'yı alıyor, ve artık ruanın dikeyinde değil.",
+            "pl": "Twój met bije ma i nie stoi już na linii rua.",
+            "id": "Met-mu memakan ma, dan tidak lagi berada di lajur rua."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The khon, instead of the bishop",
+        "fr": "Le khon, à la place du fou",
+        "es": "El khon, en lugar del alfil",
+        "pt": "O khon, no lugar do bispo",
+        "de": "Der Khon, statt des Läufers",
+        "ru": "Кхон, вместо слона",
+        "it": "Il khon, al posto dell'alfiere",
+        "tr": "Khon, filin yerinde",
+        "pl": "Khon, zamiast gońca",
+        "id": "Khon, pengganti gajah"
+      },
+      "intro": {
+        "en": "The khon stands where we put the bishop. It moves one step diagonally, in all four directions, or one step straight ahead. Never straight sideways or straight back.",
+        "fr": "Le khon se tient où nous mettons le fou. Il fait un pas en diagonale, dans les quatre sens, ou un pas droit devant lui. Jamais droit sur le côté ni droit en arrière.",
+        "es": "El khon está donde ponemos el alfil. Da un paso en diagonal, en las cuatro direcciones, o un paso recto hacia delante. Nunca recto hacia un lado ni recto hacia atrás.",
+        "pt": "O khon fica onde colocamos o bispo. Ele dá um passo na diagonal, nas quatro direções, ou um passo reto para a frente. Nunca reto para o lado nem reto para trás.",
+        "de": "Der Khon steht dort, wo wir den Läufer hinstellen. Er macht einen Schritt diagonal, in alle vier Richtungen, oder einen Schritt gerade nach vorn. Nie gerade zur Seite und nie gerade zurück.",
+        "ru": "Кхон стоит там, где у нас слон. Он делает шаг по диагонали в любую из четырёх сторон или шаг прямо вперёд. Никогда прямо вбок и никогда прямо назад.",
+        "it": "Il khon sta dove noi mettiamo l'alfiere. Fa un passo in diagonale, nelle quattro direzioni, o un passo dritto in avanti. Mai dritto di lato né dritto all'indietro.",
+        "tr": "Khon, bizim fili koyduğumuz yerde durur. Dört yöne çaprazda bir adım ya da dümdüz ileri bir adım atar. Asla dümdüz yana ya da dümdüz geri gitmez.",
+        "pl": "Khon stoi tam, gdzie my stawiamy gońca. Robi krok po przekątnej, w czterech kierunkach, albo krok prosto do przodu. Nigdy prosto w bok ani prosto do tyłu.",
+        "id": "Khon berdiri di tempat kita menaruh gajah. Khon melangkah satu petak diagonal ke empat arah, atau satu petak lurus ke depan. Tidak pernah lurus ke samping atau lurus ke belakang."
+      },
+      "exos": [
+        {
+          "fen": "7k/8/8/3r4/2nS4/8/8/K7 w",
+          "sol": [
+            "d4d5"
+          ],
+          "consigne": {
+            "en": "The black rua attacks your khon. Your khon can take one of the two black pieces. Which one?",
+            "fr": "Le rua noir attaque ton khon. Ton khon peut prendre une des deux pièces noires. Laquelle ?",
+            "es": "El rua negro ataca tu khon. Tu khon puede capturar una de las dos piezas negras. ¿Cuál?",
+            "pt": "O rua preto ataca o seu khon. O seu khon pode capturar uma das duas peças pretas. Qual?",
+            "de": "Der schwarze Rua greift deinen Khon an. Dein Khon kann eine der beiden schwarzen Figuren schlagen. Welche?",
+            "ru": "Чёрная руа нападает на твоего кхона. Кхон может взять одну из двух чёрных фигур. Какую?",
+            "it": "Il rua nero attacca il tuo khon. Il tuo khon può prendere uno dei due pezzi neri. Quale?",
+            "tr": "Siyah rua khonuna saldırıyor. Khonun iki siyah taştan birini alabilir. Hangisini?",
+            "pl": "Czarna rua atakuje twojego khona. Twój khon może zbić jedną z dwóch czarnych figur. Którą?",
+            "id": "Rua hitam menyerang khon-mu. Khon-mu bisa memakan salah satu dari dua buah hitam. Yang mana?"
+          },
+          "faux": {
+            "*": {
+              "en": "The khon also moves one step straight ahead. The rua is right in front of it.",
+              "fr": "Le khon avance aussi d'un pas droit devant. Le rua est juste devant lui.",
+              "es": "El khon también avanza un paso recto hacia delante. El rua está justo delante de él.",
+              "pt": "O khon também anda um passo reto para a frente. O rua está bem na frente dele.",
+              "de": "Der Khon zieht auch einen Schritt gerade nach vorn. Der Rua steht direkt vor ihm.",
+              "ru": "Кхон ходит ещё и на шаг прямо вперёд. Руа стоит прямо перед ним.",
+              "it": "Il khon avanza anche di un passo dritto in avanti. Il rua è proprio davanti a lui.",
+              "tr": "Khon dümdüz ileri de bir adım atar. Rua tam önünde.",
+              "pl": "Khon idzie też o krok prosto do przodu. Rua stoi tuż przed nim.",
+              "id": "Khon juga bisa maju satu petak lurus ke depan. Rua tepat di depannya."
+            }
+          },
+          "apres": {
+            "en": "The khon takes the rua straight ahead. It could not take the ma to its side.",
+            "fr": "Le khon prend le rua droit devant lui. Il ne pouvait pas prendre le ma sur le côté.",
+            "es": "El khon captura el rua recto hacia delante. No podía capturar el ma, que está a su lado.",
+            "pt": "O khon captura o rua reto para a frente. Ele não podia capturar o ma ao seu lado.",
+            "de": "Der Khon schlägt den Rua gerade nach vorn. Den Ma neben sich konnte er nicht schlagen.",
+            "ru": "Кхон берёт руа прямо вперёд. Ма сбоку от него он взять не мог.",
+            "it": "Il khon prende il rua dritto davanti a sé. Non poteva prendere il ma al suo fianco.",
+            "tr": "Khon ruayı dümdüz önünde alıyor. Yanındaki ma'yı alamazdı.",
+            "pl": "Khon bije ruę prosto przed sobą. Ma obok niego nie mógł zbić.",
+            "id": "Khon memakan rua lurus di depannya. Ma di sampingnya tidak bisa dimakan."
+          }
+        },
+        {
+          "fen": "k7/8/8/8/4S3/3rn3/8/K7 w",
+          "sol": [
+            "e4d3"
+          ],
+          "consigne": {
+            "en": "Take a piece with your khon. It moves back diagonally, but never straight back.",
+            "fr": "Prends une pièce avec ton khon. Il recule en diagonale, mais jamais tout droit.",
+            "es": "Captura una pieza con tu khon. Retrocede en diagonal, pero nunca recto.",
+            "pt": "Capture uma peça com o seu khon. Ele recua na diagonal, mas nunca reto.",
+            "de": "Schlag eine Figur mit deinem Khon. Er geht diagonal zurück, aber nie gerade.",
+            "ru": "Возьми фигуру кхоном. Он отступает по диагонали, но никогда прямо назад.",
+            "it": "Prendi un pezzo con il tuo khon. Indietreggia in diagonale, ma mai dritto.",
+            "tr": "Khonunla bir taş al. Çaprazda geri gider, ama asla dümdüz geri gitmez.",
+            "pl": "Zbij figurę khonem. Cofa się po przekątnej, ale nigdy prosto.",
+            "id": "Makan sebuah buah dengan khon-mu. Khon mundur secara diagonal, tapi tidak pernah lurus."
+          },
+          "faux": {
+            "*": {
+              "en": "The khon can move one step back diagonally: the rua is on d3.",
+              "fr": "Le khon peut reculer d'un pas en diagonale : le rua est en d3.",
+              "es": "El khon puede retroceder un paso en diagonal: el rua está en d3.",
+              "pt": "O khon pode recuar um passo na diagonal: o rua está em d3.",
+              "de": "Der Khon kann einen Schritt diagonal zurückgehen: Der Rua steht auf d3.",
+              "ru": "Кхон может отступить на шаг по диагонали: руа стоит на d3.",
+              "it": "Il khon può indietreggiare di un passo in diagonale: il rua è in d3.",
+              "tr": "Khon çaprazda bir adım geri gidebilir: rua d3'te.",
+              "pl": "Khon może cofnąć się o krok po przekątnej: rua stoi na d3.",
+              "id": "Khon bisa mundur satu langkah secara diagonal: rua ada di d3."
+            }
+          },
+          "apres": {
+            "en": "The khon takes the rua diagonally, backwards. The ma, right behind it, was out of reach.",
+            "fr": "Le khon prend le rua en diagonale, vers l'arrière. Le ma, juste derrière lui, était hors de portée.",
+            "es": "El khon captura el rua en diagonal, hacia atrás. El ma, justo detrás de él, estaba fuera de su alcance.",
+            "pt": "O khon captura o rua na diagonal, para trás. O ma, logo atrás dele, estava fora de alcance.",
+            "de": "Der Khon schlägt den Rua diagonal, nach hinten. Der Ma direkt hinter ihm war außer Reichweite.",
+            "ru": "Кхон берёт руа по диагонали назад. Ма прямо за ним был вне досягаемости.",
+            "it": "Il khon prende il rua in diagonale, all'indietro. Il ma, proprio dietro di lui, era fuori portata.",
+            "tr": "Khon ruayı çaprazda, geriye doğru alıyor. Tam arkasındaki ma ulaşamayacağı yerdeydi.",
+            "pl": "Khon bije ruę po przekątnej, do tyłu. Ma tuż za nim był poza zasięgiem.",
+            "id": "Khon memakan rua secara diagonal, ke belakang. Ma yang tepat di belakangnya berada di luar jangkauan."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The bia, and the bia ngai",
+        "fr": "Le bia, et le bia ngai",
+        "es": "El bia, y el bia ngai",
+        "pt": "O bia, e o bia ngai",
+        "de": "Der Bia und der Bia ngai",
+        "ru": "Бия и бия нгай",
+        "it": "Il bia, e il bia ngai",
+        "tr": "Bia ve bia ngai",
+        "pl": "Bia i bia ngai",
+        "id": "Bia, dan bia ngai"
+      },
+      "intro": {
+        "en": "The bia is the pawn. It starts on the third rank, moves one square, never two, and takes diagonally forward. On the sixth rank, it turns over: it becomes a bia ngai, which moves like the met.",
+        "fr": "Le bia est le pion. Il part de la troisième rangée, avance d'une case, jamais de deux, et prend en diagonale vers l'avant. Sur la sixième rangée, il se retourne : il devient un bia ngai, qui joue comme le met.",
+        "es": "El bia es el peón. Sale de la tercera fila, avanza una casilla, nunca dos, y captura en diagonal hacia delante. En la sexta fila se da la vuelta: se convierte en bia ngai, que se mueve como el met.",
+        "pt": "O bia é o peão. Ele começa na terceira fileira, anda uma casa, nunca duas, e captura na diagonal para a frente. Na sexta fileira, ele se vira: vira um bia ngai, que se move como o met.",
+        "de": "Der Bia ist der Bauer. Er startet auf der dritten Reihe, zieht ein Feld, nie zwei, und schlägt diagonal nach vorn. Auf der sechsten Reihe wird er umgedreht: Er wird zum Bia ngai, der wie der Met zieht.",
+        "ru": "Бия — это пешка. Она начинает с третьей горизонтали, ходит на одно поле, никогда на два, и бьёт по диагонали вперёд. На шестой горизонтали она переворачивается и становится бия нгай, которая ходит как мет.",
+        "it": "Il bia è il pedone. Parte dalla terza traversa, avanza di una casa, mai due, e prende in diagonale in avanti. Sulla sesta traversa si gira: diventa un bia ngai, che muove come il met.",
+        "tr": "Bia piyondur. Üçüncü yataydan başlar, bir kare ilerler, asla iki kare değil, ve çaprazda ileri doğru alır. Altıncı yatayda ters döner: met gibi oynayan bir bia ngai olur.",
+        "pl": "Bia to pion. Startuje z trzeciego rzędu, idzie o jedno pole, nigdy o dwa, i bije po przekątnej do przodu. Na szóstym rzędzie się odwraca: zostaje bia ngai, który chodzi jak met.",
+        "id": "Bia adalah pion. Bia berangkat dari baris ketiga, maju satu petak, tidak pernah dua, dan memakan secara diagonal ke depan. Di baris keenam, bia berbalik: menjadi bia ngai, yang bergerak seperti met."
+      },
+      "exos": [
+        {
+          "fen": "k7/8/8/3np3/4P3/8/8/7K w",
+          "sol": [
+            "e4d5"
+          ],
+          "consigne": {
+            "en": "Your bia cannot move forward: the black bia blocks it. Take something instead.",
+            "fr": "Ton bia ne peut pas avancer : le bia noir le bloque. Prends plutôt quelque chose.",
+            "es": "Tu bia no puede avanzar: el bia negro lo bloquea. Mejor captura algo.",
+            "pt": "O seu bia não pode avançar: o bia preto o bloqueia. Capture alguma coisa.",
+            "de": "Dein Bia kann nicht vorrücken: Der schwarze Bia blockiert ihn. Schlag lieber etwas.",
+            "ru": "Твоя бия не может пойти вперёд: её блокирует чёрная бия. Лучше возьми что-нибудь.",
+            "it": "Il tuo bia non può avanzare: il bia nero lo blocca. Prendi piuttosto qualcosa.",
+            "tr": "Bian ilerleyemiyor: siyah bia onu durduruyor. Bunun yerine bir şey al.",
+            "pl": "Twój bia nie może iść naprzód: blokuje go czarny bia. Zbij lepiej coś.",
+            "id": "Bia-mu tidak bisa maju: bia hitam menghalanginya. Lebih baik makan sesuatu."
+          },
+          "faux": {
+            "*": {
+              "en": "Your bia takes diagonally forward: the ma is on d5.",
+              "fr": "Ton bia prend en diagonale vers l'avant : le ma est en d5.",
+              "es": "Tu bia captura en diagonal hacia delante: el ma está en d5.",
+              "pt": "O seu bia captura na diagonal para a frente: o ma está em d5.",
+              "de": "Dein Bia schlägt diagonal nach vorn: Der Ma steht auf d5.",
+              "ru": "Бия бьёт по диагонали вперёд: ма стоит на d5.",
+              "it": "Il tuo bia prende in diagonale in avanti: il ma è in d5.",
+              "tr": "Bian çaprazda ileri doğru alır: ma d5'te.",
+              "pl": "Twój bia bije po przekątnej do przodu: ma stoi na d5.",
+              "id": "Bia-mu memakan secara diagonal ke depan: ma ada di d5."
+            }
+          },
+          "apres": {
+            "en": "The bia takes the ma diagonally. Straight ahead, it never takes.",
+            "fr": "Le bia prend le ma en diagonale. Droit devant, il ne prend jamais.",
+            "es": "El bia captura el ma en diagonal. Recto hacia delante, nunca captura.",
+            "pt": "O bia captura o ma na diagonal. Reto para a frente, ele nunca captura.",
+            "de": "Der Bia schlägt den Ma diagonal. Gerade nach vorn schlägt er nie.",
+            "ru": "Бия берёт ма по диагонали. Прямо вперёд она никогда не бьёт.",
+            "it": "Il bia prende il ma in diagonale. Dritto in avanti, non prende mai.",
+            "tr": "Bia ma'yı çaprazda alıyor. Dümdüz ileri asla almaz.",
+            "pl": "Bia bije ma po przekątnej. Prosto do przodu nigdy nie bije.",
+            "id": "Bia memakan ma secara diagonal. Lurus ke depan, bia tidak pernah memakan."
+          }
+        },
+        {
+          "fen": "k7/3r1n2/8/4P3/8/8/8/7K w",
+          "sol": [
+            "e5e6"
+          ],
+          "consigne": {
+            "en": "Move your bia to the sixth rank.",
+            "fr": "Avance ton bia sur la sixième rangée.",
+            "es": "Avanza tu bia a la sexta fila.",
+            "pt": "Avance o seu bia até a sexta fileira.",
+            "de": "Zieh deinen Bia auf die sechste Reihe.",
+            "ru": "Продвинь бию на шестую горизонталь.",
+            "it": "Porta il tuo bia sulla sesta traversa.",
+            "tr": "Bianı altıncı yataya ilerlet.",
+            "pl": "Przesuń swojego bia na szósty rząd.",
+            "id": "Majukan bia-mu ke baris keenam."
+          },
+          "faux": {
+            "*": {
+              "en": "Move the bia to e6: on the sixth rank, it changes into another piece.",
+              "fr": "Avance le bia en e6 : sur la sixième rangée, il change de pièce.",
+              "es": "Avanza el bia a e6: en la sexta fila, cambia de pieza.",
+              "pt": "Avance o bia para e6: na sexta fileira, ele muda de peça.",
+              "de": "Zieh den Bia nach e6: Auf der sechsten Reihe wird er zu einer anderen Figur.",
+              "ru": "Продвинь бию на e6: на шестой горизонтали она становится другой фигурой.",
+              "it": "Porta il bia in e6: sulla sesta traversa, cambia pezzo.",
+              "tr": "Biayı e6'ya ilerlet: altıncı yatayda taş değiştirir.",
+              "pl": "Przesuń bia na e6: na szóstym rzędzie zmienia się w inną figurę.",
+              "id": "Majukan bia ke e6: di baris keenam, bia berganti buah."
+            }
+          },
+          "apres": {
+            "en": "It turns over and becomes a bia ngai. Like the met, it attacks d7 and f7 diagonally: the rua and the ma.",
+            "fr": "Il se retourne et devient un bia ngai. Comme le met, il attaque d7 et f7 en diagonale : le rua et le ma.",
+            "es": "Se da la vuelta y se convierte en bia ngai. Como el met, ataca d7 y f7 en diagonal: el rua y el ma.",
+            "pt": "Ele se vira e vira um bia ngai. Como o met, ataca d7 e f7 na diagonal: o rua e o ma.",
+            "de": "Er wird umgedreht und zum Bia ngai. Wie der Met greift er d7 und f7 diagonal an: den Rua und den Ma.",
+            "ru": "Она переворачивается и становится бия нгай. Как мет, она нападает по диагонали на d7 и f7: на руа и на ма.",
+            "it": "Si gira e diventa un bia ngai. Come il met, attacca d7 e f7 in diagonale: il rua e il ma.",
+            "tr": "Ters dönüp bia ngai oluyor. Met gibi d7'ye ve f7'ye çaprazdan saldırıyor: ruaya ve ma'ya.",
+            "pl": "Odwraca się i zostaje bia ngai. Jak met atakuje po przekątnej d7 i f7: ruę i ma.",
+            "id": "Bia berbalik dan menjadi bia ngai. Seperti met, bia ngai menyerang d7 dan f7 secara diagonal: rua dan ma."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "Checkmate in makruk",
+        "fr": "Mater au makruk",
+        "es": "Dar mate en el makruk",
+        "pt": "Dar mate no makruk",
+        "de": "Mattsetzen im Makruk",
+        "ru": "Мат в макруке",
+        "it": "Dare matto al makruk",
+        "tr": "Makrukta mat etmek",
+        "pl": "Mat w makruku",
+        "id": "Memberi mat di makruk"
+      },
+      "intro": {
+        "en": "The ma moves like our knight and the rua like our rook. As in chess, checkmate wins the game. There is no castling, and stalemate is a draw.",
+        "fr": "Le ma joue comme notre cavalier et le rua comme notre tour. Comme aux échecs, le mat gagne la partie. Il n'y a pas de roque, et le pat est nul.",
+        "es": "El ma se mueve como nuestro caballo y el rua como nuestra torre. Como en el ajedrez, el mate gana la partida. No hay enroque, y el ahogado es tablas.",
+        "pt": "O ma se move como o nosso cavalo e o rua como a nossa torre. Como no xadrez, o mate ganha a partida. Não há roque, e o afogamento é empate.",
+        "de": "Der Ma zieht wie unser Springer und der Rua wie unser Turm. Wie im Schach gewinnt das Matt die Partie. Es gibt keine Rochade, und Patt ist remis.",
+        "ru": "Ма ходит как наш конь, а руа как наша ладья. Как и в шахматах, мат выигрывает партию. Рокировки нет, а пат — ничья.",
+        "it": "Il ma muove come il nostro cavallo e il rua come la nostra torre. Come negli scacchi, il matto vince la partita. Non c'è arrocco, e lo stallo è patta.",
+        "tr": "Ma bizim atımız gibi, rua da kalemiz gibi oynar. Satrançta olduğu gibi mat oyunu kazandırır. Rok yoktur, ve pat beraberliktir.",
+        "pl": "Ma chodzi jak nasz skoczek, a rua jak nasza wieża. Jak w szachach mat wygrywa partię. Nie ma roszady, a pat to remis.",
+        "id": "Ma bergerak seperti kuda kita dan rua seperti benteng kita. Seperti di catur, mat memenangkan partai. Tidak ada rokade, dan pat berarti remis."
+      },
+      "exos": [
+        {
+          "fen": "6rk/6sf/8/6N1/8/8/8/K7 w",
+          "sol": [
+            "g5f7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "The black khun is shut in by its own pieces. Checkmate with your ma.",
+            "fr": "Le khun noir est enfermé par ses propres pièces. Fais mat avec ton ma.",
+            "es": "El khun negro está encerrado por sus propias piezas. Da mate con tu ma.",
+            "pt": "O khun preto está preso pelas próprias peças. Dê mate com o seu ma.",
+            "de": "Der schwarze Khun ist von seinen eigenen Figuren eingesperrt. Setz mit deinem Ma matt.",
+            "ru": "Чёрный кхун заперт своими же фигурами. Поставь мат ма.",
+            "it": "Il khun nero è chiuso dai suoi stessi pezzi. Dai matto con il tuo ma.",
+            "tr": "Siyah khun kendi taşları arasında sıkışmış. Ma'nla mat et.",
+            "pl": "Czarny khun jest zamknięty przez własne figury. Daj mata swoim ma.",
+            "id": "Khun hitam terkurung oleh buahnya sendiri. Beri mat dengan ma-mu."
+          },
+          "faux": {
+            "*": {
+              "en": "Your ma can give check on f7. No black piece can take it there.",
+              "fr": "Ton ma peut faire échec en f7. Aucune pièce noire ne peut l'y prendre.",
+              "es": "Tu ma puede dar jaque en f7. Ninguna pieza negra puede capturarlo allí.",
+              "pt": "O seu ma pode dar xeque em f7. Nenhuma peça preta pode capturá-lo ali.",
+              "de": "Dein Ma kann auf f7 Schach geben. Keine schwarze Figur kann ihn dort schlagen.",
+              "ru": "Твой ма может объявить шах с f7. Ни одна чёрная фигура не может его там взять.",
+              "it": "Il tuo ma può dare scacco in f7. Nessun pezzo nero può prenderlo lì.",
+              "tr": "Ma'n f7'den şah çekebilir. Hiçbir siyah taş onu orada alamaz.",
+              "pl": "Twój ma może dać szacha z f7. Żadna czarna figura nie może go tam zbić.",
+              "id": "Ma-mu bisa memberi skak dari f7. Tidak ada buah hitam yang bisa memakannya di sana."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. No black piece can take the ma on f7, and the khun has no free square.",
+            "fr": "Mat. Aucune pièce noire ne peut prendre le ma en f7, et le khun n'a pas de case libre.",
+            "es": "Mate. Ninguna pieza negra puede capturar el ma en f7, y el khun no tiene casilla libre.",
+            "pt": "Mate. Nenhuma peça preta pode capturar o ma em f7, e o khun não tem casa livre.",
+            "de": "Matt. Keine schwarze Figur kann den Ma auf f7 schlagen, und der Khun hat kein freies Feld.",
+            "ru": "Мат. Ни одна чёрная фигура не может взять ма на f7, а у кхуна нет свободного поля.",
+            "it": "Matto. Nessun pezzo nero può prendere il ma in f7, e il khun non ha case libere.",
+            "tr": "Mat. Hiçbir siyah taş f7'deki ma'yı alamaz, ve khunun boş karesi yok.",
+            "pl": "Mat. Żadna czarna figura nie może zbić ma na f7, a khun nie ma wolnego pola.",
+            "id": "Mat. Tidak ada buah hitam yang bisa memakan ma di f7, dan khun tidak punya petak kosong."
+          }
+        },
+        {
+          "fen": "7k/8/6SK/8/8/8/8/8 w",
+          "sol": [
+            "g6g7",
+            "g6h7"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Checkmate with your khon, protected by your khun.",
+            "fr": "Fais mat avec ton khon, protégé par ton khun.",
+            "es": "Da mate con tu khon, protegido por tu khun.",
+            "pt": "Dê mate com o seu khon, protegido pelo seu khun.",
+            "de": "Setz mit deinem Khon matt, gedeckt von deinem Khun.",
+            "ru": "Поставь мат кхоном под защитой кхуна.",
+            "it": "Dai matto con il tuo khon, protetto dal tuo khun.",
+            "tr": "Khununla korunan khonunla mat et.",
+            "pl": "Daj mata khonem, bronionym przez twojego khuna.",
+            "id": "Beri mat dengan khon-mu, yang dilindungi khun-mu."
+          },
+          "faux": {
+            "*": {
+              "en": "Move your khon straight ahead, or diagonally, next to the black khun.",
+              "fr": "Avance ton khon droit devant, ou en diagonale, à côté du khun noir.",
+              "es": "Avanza tu khon recto hacia delante, o en diagonal, junto al khun negro.",
+              "pt": "Avance o seu khon reto para a frente, ou na diagonal, ao lado do khun preto.",
+              "de": "Zieh deinen Khon gerade nach vorn oder diagonal, neben den schwarzen Khun.",
+              "ru": "Продвинь кхона прямо вперёд или по диагонали, рядом с чёрным кхуном.",
+              "it": "Avanza il tuo khon dritto in avanti, o in diagonale, accanto al khun nero.",
+              "tr": "Khonunu dümdüz ileri ya da çaprazda, siyah khunun yanına ilerlet.",
+              "pl": "Przesuń khona prosto do przodu albo po przekątnej, obok czarnego khuna.",
+              "id": "Majukan khon-mu lurus ke depan, atau secara diagonal, ke samping khun hitam."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. The khon gives check and also guards the square next to the black khun.",
+            "fr": "Mat. Le khon fait échec et garde aussi la case à côté du khun noir.",
+            "es": "Mate. El khon da jaque y además cubre la casilla junto al khun negro.",
+            "pt": "Mate. O khon dá xeque e também controla a casa ao lado do khun preto.",
+            "de": "Matt. Der Khon gibt Schach und deckt auch das Feld neben dem schwarzen Khun.",
+            "ru": "Мат. Кхон объявляет шах и ещё держит поле рядом с чёрным кхуном.",
+            "it": "Matto. Il khon dà scacco e controlla anche la casa accanto al khun nero.",
+            "tr": "Mat. Khon şah çekiyor ve siyah khunun yanındaki kareyi de koruyor.",
+            "pl": "Mat. Khon daje szacha i pilnuje też pola obok czarnego khuna.",
+            "id": "Mat. Khon memberi skak dan juga menjaga petak di samping khun hitam."
+          }
+        }
+      ]
+    },
+    {
+      "titre": {
+        "en": "The countdown",
+        "fr": "Le compte à rebours",
+        "es": "La cuenta atrás",
+        "pt": "A contagem regressiva",
+        "de": "Der Countdown",
+        "ru": "Обратный отсчёт",
+        "it": "Il conto alla rovescia",
+        "tr": "Geri sayım",
+        "pl": "Odliczanie",
+        "id": "Hitung mundur"
+      },
+      "intro": {
+        "en": "In makruk, the player who is winning has to hurry. When one side has only the khun left, the other has a limited number of moves to checkmate: 16 with one rua, 8 with two, minus the number of pieces on the board. Otherwise, it is a draw. This count is called counting.",
+        "fr": "Au makruk, celui qui gagne doit se dépêcher. Quand un camp n'a plus que son khun, l'autre n'a qu'un nombre de coups pour faire mat : 16 avec un rua, 8 avec deux, moins le nombre de pièces sur l'échiquier. Sinon, c'est nulle. Ce compte s'appelle le comptage.",
+        "es": "En el makruk, quien va ganando tiene que darse prisa. Cuando un bando solo tiene su khun, el otro solo dispone de un número de jugadas para dar mate: 16 con un rua, 8 con dos, menos el número de piezas en el tablero. Si no, son tablas. Esta cuenta se llama el conteo.",
+        "pt": "No makruk, quem está ganhando precisa se apressar. Quando um lado só tem o khun, o outro tem um número limitado de lances para dar mate: 16 com um rua, 8 com dois, menos o número de peças no tabuleiro. Senão, é empate. Essa conta se chama contagem.",
+        "de": "Im Makruk muss sich beeilen, wer gewinnt. Hat eine Seite nur noch ihren Khun, hat die andere nur eine bestimmte Zahl von Zügen zum Mattsetzen: 16 mit einem Rua, 8 mit zwei, minus die Zahl der Figuren auf dem Brett. Sonst ist es remis. Diese Zählung heißt Countdown.",
+        "ru": "В макруке тот, кто выигрывает, должен спешить. Когда у одной стороны остался только кхун, у другой есть лишь определённое число ходов, чтобы поставить мат: 16 с одной руа, 8 с двумя, минус число фигур на доске. Иначе ничья. Этот счёт называется отсчётом.",
+        "it": "Al makruk, chi sta vincendo deve sbrigarsi. Quando un lato ha soltanto il khun, l'altro ha un numero limitato di mosse per dare matto: 16 con un rua, 8 con due, meno il numero di pezzi sulla scacchiera. Altrimenti è patta. Questo conto si chiama conteggio.",
+        "tr": "Makrukta kazanan taraf acele etmeli. Bir tarafın yalnızca khunu kaldığında, diğer tarafın mat etmek için sınırlı sayıda hamlesi olur: bir ruayla 16, iki ruayla 8, eksi tahtadaki taş sayısı. Yoksa berabere biter. Bu sayıma sayım denir.",
+        "pl": "W makruku ten, kto wygrywa, musi się spieszyć. Gdy jednej stronie został tylko khun, druga ma ograniczoną liczbę ruchów na mata: 16 z jedną rua, 8 z dwiema, minus liczba figur na szachownicy. Inaczej jest remis. To liczenie nazywa się odliczaniem.",
+        "id": "Di makruk, pihak yang menang harus bergegas. Saat satu pihak hanya punya khun, pihak lain hanya punya sejumlah langkah untuk memberi mat: 16 dengan satu rua, 8 dengan dua, dikurangi jumlah buah di papan. Jika tidak, hasilnya remis. Hitungan ini disebut hitung mundur."
+      },
+      "exos": [
+        {
+          "fen": "k7/8/K7/8/8/8/8/7R w",
+          "sol": [
+            "h1h8"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "Khun and rua against a lone khun: there are 3 pieces, so 16 minus 3, 13 moves to checkmate. Do not waste them: checkmate right away.",
+            "fr": "Khun et rua contre khun seul : il y a 3 pièces, donc 16 moins 3, 13 coups pour mater. Ne les gaspille pas : mate tout de suite.",
+            "es": "Khun y rua contra khun solo: hay 3 piezas, así que 16 menos 3, 13 jugadas para dar mate. No las desperdicies: da mate enseguida.",
+            "pt": "Khun e rua contra khun sozinho: há 3 peças, então 16 menos 3, 13 lances para dar mate. Não desperdice: dê mate agora mesmo.",
+            "de": "Khun und Rua gegen einen einzelnen Khun: Es sind 3 Figuren, also 16 minus 3, 13 Züge zum Mattsetzen. Verschwende sie nicht: Setz sofort matt.",
+            "ru": "Кхун и руа против одинокого кхуна: на доске 3 фигуры, значит, 16 минус 3, 13 ходов на мат. Не трать их: ставь мат сразу.",
+            "it": "Khun e rua contro khun da solo: ci sono 3 pezzi, quindi 16 meno 3, 13 mosse per dare matto. Non sprecarle: dai matto subito.",
+            "tr": "Tek khuna karşı khun ve rua: 3 taş var, yani 16 eksi 3, mat etmek için 13 hamle. Onları harcama: hemen mat et.",
+            "pl": "Khun i rua przeciw samotnemu khunowi: są 3 figury, więc 16 minus 3, 13 ruchów na mata. Nie marnuj ich: daj mata od razu.",
+            "id": "Khun dan rua melawan khun sendirian: ada 3 buah, jadi 16 dikurangi 3, 13 langkah untuk memberi mat. Jangan disia-siakan: beri mat sekarang."
+          },
+          "faux": {
+            "*": {
+              "en": "Your rua can checkmate on the last rank. Your khun already guards a7 and b7.",
+              "fr": "Ton rua peut faire mat sur la dernière rangée. Ton khun garde déjà a7 et b7.",
+              "es": "Tu rua puede dar mate en la última fila. Tu khun ya cubre a7 y b7.",
+              "pt": "O seu rua pode dar mate na última fileira. O seu khun já controla a7 e b7.",
+              "de": "Dein Rua kann auf der letzten Reihe mattsetzen. Dein Khun deckt schon a7 und b7.",
+              "ru": "Руа может поставить мат на последней горизонтали. Твой кхун уже держит a7 и b7.",
+              "it": "Il tuo rua può dare matto sull'ultima traversa. Il tuo khun controlla già a7 e b7.",
+              "tr": "Ruan son yatayda mat edebilir. Khunun a7'yi ve b7'yi zaten koruyor.",
+              "pl": "Twoja rua może dać mata na ostatnim rzędzie. Twój khun już pilnuje a7 i b7.",
+              "id": "Rua-mu bisa memberi mat di baris terakhir. Khun-mu sudah menjaga a7 dan b7."
+            }
+          },
+          "apres": {
+            "en": "Checkmate, on the first move of the count.",
+            "fr": "Mat, au premier coup du comptage.",
+            "es": "Mate, en la primera jugada del conteo.",
+            "pt": "Mate, no primeiro lance da contagem.",
+            "de": "Matt, im ersten Zug der Zählung.",
+            "ru": "Мат, на первом ходу отсчёта.",
+            "it": "Matto, alla prima mossa del conteggio.",
+            "tr": "Mat, sayımın ilk hamlesinde.",
+            "pl": "Mat, w pierwszym ruchu odliczania.",
+            "id": "Mat, pada langkah pertama hitungan."
+          }
+        },
+        {
+          "fen": "4k3/R7/8/8/8/8/8/4K2R w",
+          "sol": [
+            "h1h8"
+          ],
+          "mat": true,
+          "consigne": {
+            "en": "With two rua, you only have 8 moves minus 4 pieces: 4 moves. Checkmate in one.",
+            "fr": "Avec deux rua, tu n'as que 8 coups moins 4 pièces : 4 coups. Mate en un.",
+            "es": "Con dos rua, solo tienes 8 jugadas menos 4 piezas: 4 jugadas. Da mate en una.",
+            "pt": "Com dois rua, você só tem 8 lances menos 4 peças: 4 lances. Dê mate em um.",
+            "de": "Mit zwei Rua hast du nur 8 Züge minus 4 Figuren: 4 Züge. Setz in einem Zug matt.",
+            "ru": "С двумя руа у тебя лишь 8 ходов минус 4 фигуры: 4 хода. Поставь мат в один ход.",
+            "it": "Con due rua, hai solo 8 mosse meno 4 pezzi: 4 mosse. Matto in una.",
+            "tr": "İki ruayla yalnızca 8 hamle eksi 4 taşın var: 4 hamle. Tek hamlede mat et.",
+            "pl": "Z dwiema rua masz tylko 8 ruchów minus 4 figury: 4 ruchy. Daj mata w jednym.",
+            "id": "Dengan dua rua, kamu hanya punya 8 langkah dikurangi 4 buah: 4 langkah. Beri mat dalam satu langkah."
+          },
+          "faux": {
+            "*": {
+              "en": "The rua on a7 already holds the seventh rank. The other rua checkmates on the eighth.",
+              "fr": "Le rua a7 tient déjà la septième rangée. L'autre rua mate sur la huitième.",
+              "es": "El rua de a7 ya controla la séptima fila. El otro rua da mate en la octava.",
+              "pt": "O rua de a7 já segura a sétima fileira. O outro rua dá mate na oitava.",
+              "de": "Der Rua auf a7 hält schon die siebte Reihe. Der andere Rua setzt auf der achten matt.",
+              "ru": "Руа на a7 уже держит седьмую горизонталь. Другая руа ставит мат на восьмой.",
+              "it": "Il rua in a7 tiene già la settima traversa. L'altro rua dà matto sull'ottava.",
+              "tr": "a7'deki rua yedinci yatayı zaten tutuyor. Diğer rua sekizinci yatayda mat ediyor.",
+              "pl": "Rua na a7 już trzyma siódmy rząd. Druga rua daje mata na ósmym.",
+              "id": "Rua di a7 sudah menguasai baris ketujuh. Rua yang lain memberi mat di baris kedelapan."
+            }
+          },
+          "apres": {
+            "en": "Checkmate. The rua on a7 closes the seventh rank, the rua on h8 gives check.",
+            "fr": "Mat. Le rua a7 ferme la septième rangée, le rua h8 donne l'échec.",
+            "es": "Mate. El rua de a7 cierra la séptima fila, el rua de h8 da jaque.",
+            "pt": "Mate. O rua de a7 fecha a sétima fileira, o rua de h8 dá xeque.",
+            "de": "Matt. Der Rua auf a7 sperrt die siebte Reihe, der Rua auf h8 gibt Schach.",
+            "ru": "Мат. Руа на a7 закрывает седьмую горизонталь, руа на h8 объявляет шах.",
+            "it": "Matto. Il rua in a7 chiude la settima traversa, il rua in h8 dà scacco.",
+            "tr": "Mat. a7'deki rua yedinci yatayı kapatıyor, h8'deki rua şah çekiyor.",
+            "pl": "Mat. Rua na a7 zamyka siódmy rząd, rua na h8 daje szacha.",
+            "id": "Mat. Rua di a7 menutup baris ketujuh, rua di h8 memberi skak."
+          }
+        }
+      ]
+    }
+  ],
+  "boss": {
+    "makruk": true,
+    "niveau": 1,
+    "titre": {
+      "en": "The boss: a real game of makruk",
+      "fr": "Le boss : une vraie partie de makruk",
+      "es": "El jefe: una partida de makruk de verdad",
+      "pt": "O chefão: uma partida de makruk de verdade",
+      "de": "Der Boss: eine echte Makruk-Partie",
+      "ru": "Босс: настоящая партия в макрук",
+      "it": "Il boss: una vera partita di makruk",
+      "tr": "Boss: gerçek bir makruk oyunu",
+      "pl": "Boss: prawdziwa partia makruka",
+      "id": "Bos: partai makruk sungguhan"
+    },
+    "intro": {
+      "en": "A full game, from the start, against the makruk computer on the Easy level. You have White. The bia never moves two squares, and it becomes a bia ngai on the sixth rank.",
+      "fr": "Une partie complète, depuis le début, contre l'ordinateur du makruk au niveau Facile. Tu as les Blancs. Le bia ne fait jamais deux pas, et il devient bia ngai sur la sixième rangée.",
+      "es": "Una partida completa, desde el principio, contra el ordenador del makruk en el nivel Fácil. Llevas las blancas. El bia nunca avanza dos casillas, y se convierte en bia ngai en la sexta fila.",
+      "pt": "Uma partida completa, desde o início, contra o computador do makruk no nível Fácil. Você está de brancas. O bia nunca anda duas casas, e vira bia ngai na sexta fileira.",
+      "de": "Eine ganze Partie, von Anfang an, gegen den Makruk-Computer auf der Stufe Leicht. Du hast Weiß. Der Bia zieht nie zwei Felder, und auf der sechsten Reihe wird er zum Bia ngai.",
+      "ru": "Целая партия с самого начала против компьютера макрука на лёгком уровне. У тебя белые. Бия никогда не ходит на два поля и на шестой горизонтали становится бия нгай.",
+      "it": "Una partita completa, dall'inizio, contro il computer del makruk al livello Facile. Hai il Bianco. Il bia non fa mai due passi, e diventa bia ngai sulla sesta traversa.",
+      "tr": "Baştan sona tam bir oyun, Kolay seviyedeki makruk bilgisayarına karşı. Beyazlarla oynuyorsun. Bia asla iki kare gitmez, ve altıncı yatayda bia ngai olur.",
+      "pl": "Cała partia od początku przeciw komputerowi makruka na poziomie Łatwy. Grasz białymi. Bia nigdy nie idzie o dwa pola, a na szóstym rzędzie zostaje bia ngai.",
+      "id": "Satu partai penuh, dari awal, melawan komputer makruk di tingkat Mudah. Kamu memegang Putih. Bia tidak pernah maju dua petak, dan menjadi bia ngai di baris keenam."
+    },
+    "gagne": {
+      "en": "Your first makruk win! The computer also has a Medium and a Hard level, and you can play with two players on the same device.",
+      "fr": "Ton premier makruk gagné ! L'ordinateur a aussi un niveau Moyen et un niveau Difficile, et tu peux jouer à deux sur le même appareil.",
+      "es": "¡Tu primer makruk ganado! El ordenador también tiene un nivel Medio y uno Difícil, y puedes jugar entre dos en el mismo dispositivo.",
+      "pt": "O seu primeiro makruk ganho! O computador também tem um nível Médio e um Difícil, e dá para jogar a dois no mesmo aparelho.",
+      "de": "Dein erstes gewonnenes Makruk! Der Computer hat auch die Stufen Mittel und Schwer, und ihr könnt zu zweit auf demselben Gerät spielen.",
+      "ru": "Твой первый выигранный макрук! У компьютера есть ещё средний и сложный уровни, а играть можно и вдвоём на одном устройстве.",
+      "it": "Il tuo primo makruk vinto! Il computer ha anche un livello Medio e uno Difficile, e puoi giocare in due sullo stesso dispositivo.",
+      "tr": "İlk makruk galibiyetin! Bilgisayarın Orta ve Zor seviyeleri de var, ve aynı cihazda iki kişi oynayabilirsiniz.",
+      "pl": "Twój pierwszy wygrany makruk! Komputer ma też poziom Średni i Trudny, a na jednym urządzeniu można grać we dwoje.",
+      "id": "Makruk pertamamu menang! Komputer juga punya tingkat Sedang dan Sulit, dan kamu bisa bermain berdua di perangkat yang sama."
+    }
+  }
+}

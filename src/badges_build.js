@@ -90,6 +90,8 @@ function morceaux() {
       .replace("__CHEMIN_TEST__", String(require("./chemin_build.js").positionsTest()))],
     /* Les sections du chemin (2026-12-01) : titres, repli des sections finies. */
     ["chemin_sections", fs.readFileSync(path.join(__dirname, "chemin_sections.js"), "utf8")],
+    /* Les autres coups releves au milieu d'une suite (Combinaisons, 2026-12-05). */
+    ["chemin_aussi", fs.readFileSync(path.join(__dirname, "chemin_aussi.js"), "utf8")],
     /* « Tes parties » dans Analyser, et le raccourci de Jouer (2026-11-29). */
     ["parties", fs.readFileSync(path.join(__dirname, "parties.js"), "utf8")],
     /* « Tes erreurs a revoir » dans Analyser (2026-12-02). */

@@ -1,0 +1,130 @@
+Wokół szachownicy
+Zegar i turnieje, szachy tajskie i wielkie partie historii.
+Zegar i twój pierwszy turniej
+Gra z zegarem, bez tracenia czasu na łatwe ruchy, i wiedza, jak przebiega weekendowy turniej.
+Pierwszy ruch
+W turnieju na stronie każdy ma 30 sekund na pierwszy ruch. Inaczej partia jest przegrana. Miej pierwszy ruch gotowy przed startem: piona do centrum albo skoczka.
+Partia się zaczyna, grasz białymi. Zagraj pierwszy ruch bez czekania: pion do centrum albo skoczek.
+Dobry początek, zagrany w kilka sekund. Twój zegar prawie nie drgnął.
+Ten ruch można zagrać, ale centralny pion albo skoczek łatwiej przygotować.
+Czarne odpowiadają e5. Drugi ruch przychodzi równie szybko: wyprowadź figurę albo zaatakuj centrum.
+Dwa ruchy, a masz jeszcze prawie cały czas. Zachowaj go na środek partii, gdy trzeba będzie pomyśleć.
+Ten ruch można zagrać, ale wyprowadzenie figury albo atak na centrum jest prostszy.
+Odbijaj bez czekania
+Gdy przeciwnik bije figurę, a odbić może tylko jedna twoja, nie myśl długo: odbij. Twój czas jest na pozycje, w których naprawdę trzeba szukać.
+Czarny goniec bije twojego skoczka na d4. Odbić go może tylko jedna figura: odbij od razu.
+Twój hetman odbija gońca. Materiał jest równy, a zegara prawie nie ruszyłeś.
+Czarny goniec zostaje na d4, a ty masz figurę mniej. Odbij go hetmanem.
+Czarny goniec bije twojego skoczka na c3, z szachem. Odbij go jedynym pionem, który może.
+Twój pion odbija gońca. Szach jest odparty, a materiał równy.
+Czarny goniec zostaje na c3. Odbij go pionem b.
+Sam król nie wygrywa
+Jeśli twój zegar dojdzie do zera, przegrywasz partię. Chyba że przeciwnikowi został tylko król: sam król nie może dać mata, więc jest remis. Gdy czas nagli, zbij jego ostatniego piona: wtedy już nie możesz przegrać.
+Zostało ci kilka sekund, a czarny pion zaraz zostanie hetmanem. Zbij go.
+Czarnym został tylko król. Możesz wygrać, a nawet jeśli zegar dojdzie do zera, nie przegrywasz: jest remis.
+Ten ruch można zagrać, ale najpewniej jest zbić piona: czarnym zostałby tylko król.
+Twój hetman może zbić piona na b2, po długiej przekątnej.
+Czarny pion zaraz zostanie hetmanem na c1, a twój król zasłania pierwszy rząd. Zbij piona.
+Zostały tylko twój król i wieża przeciw samotnemu królowi. Możesz dać mata, a zegar już nie może sprawić, że przegrasz.
+Pion zostaje hetmanem. Twoja wieża bije go na c2, wzdłuż drugiego rzędu.
+Boss: partia z zegarem
+Partia blitz 5+3, jak w turnieju: po 5 minut dla każdego i 3 sekundy dodane po każdym ruchu. Łatwe ruchy graj szybko, a czas zachowaj na pozostałe.
+Wygrana, z chodzącym zegarem! W soboty i niedziele o 17:00 czasu paryskiego strona otwiera 30-minutowy turniej blitz 5+3. Grasz partię za partią: wygrana daje 2 punkty, remis 1. Potrzebujesz darmowego konta i publicznego profilu.
+Makruk, szachy tajskie
+Szachy Tajlandii, kuzyn naszych: skąd pochodzi słoń chang64, jego figury i jego odliczanie.
+Met, jedno pole po przekątnej
+Po tajsku chang znaczy słoń: tak nazywa się strona. Makruk to szachy Tajlandii. Jak nasze szachy, pochodzi od bardzo starej indyjskiej gry, czaturangi. Khun chodzi jak nasz król. Zamiast hetmana met robi tylko jeden krok, po przekątnej.
+Daj mata metem. Idzie o jedno pole po przekątnej, a twój khun go broni.
+Mat. Met daje szacha po przekątnej, a twój khun pilnuje h7 i broni meta.
+Met idzie tylko o jedno pole, po przekątnej. Znajdź pole, z którego dotyka czarnego khuna, obok twojego khuna.
+Czarna rua atakuje twojego meta. Uratuj go, bijąc figurę: bije tylko po przekątnej.
+Twój met bije ma i nie stoi już na linii rua.
+Twój met może zbić ma na d5, jednym krokiem po przekątnej.
+Khon, zamiast gońca
+Khon stoi tam, gdzie my stawiamy gońca. Robi krok po przekątnej, w czterech kierunkach, albo krok prosto do przodu. Nigdy prosto w bok ani prosto do tyłu.
+Czarna rua atakuje twojego khona. Twój khon może zbić jedną z dwóch czarnych figur. Którą?
+Khon bije ruę prosto przed sobą. Ma obok niego nie mógł zbić.
+Khon idzie też o krok prosto do przodu. Rua stoi tuż przed nim.
+Zbij figurę khonem. Cofa się po przekątnej, ale nigdy prosto.
+Khon bije ruę po przekątnej, do tyłu. Ma tuż za nim był poza zasięgiem.
+Khon może cofnąć się o krok po przekątnej: rua stoi na d3.
+Bia i bia ngai
+Bia to pion. Startuje z trzeciego rzędu, idzie o jedno pole, nigdy o dwa, i bije po przekątnej do przodu. Na szóstym rzędzie się odwraca: zostaje bia ngai, który chodzi jak met.
+Twój bia nie może iść naprzód: blokuje go czarny bia. Zbij lepiej coś.
+Bia bije ma po przekątnej. Prosto do przodu nigdy nie bije.
+Twój bia bije po przekątnej do przodu: ma stoi na d5.
+Przesuń swojego bia na szósty rząd.
+Odwraca się i zostaje bia ngai. Jak met atakuje po przekątnej d7 i f7: ruę i ma.
+Przesuń bia na e6: na szóstym rzędzie zmienia się w inną figurę.
+Mat w makruku
+Ma chodzi jak nasz skoczek, a rua jak nasza wieża. Jak w szachach mat wygrywa partię. Nie ma roszady, a pat to remis.
+Czarny khun jest zamknięty przez własne figury. Daj mata swoim ma.
+Mat. Żadna czarna figura nie może zbić ma na f7, a khun nie ma wolnego pola.
+Twój ma może dać szacha z f7. Żadna czarna figura nie może go tam zbić.
+Daj mata khonem, bronionym przez twojego khuna.
+Mat. Khon daje szacha i pilnuje też pola obok czarnego khuna.
+Przesuń khona prosto do przodu albo po przekątnej, obok czarnego khuna.
+Odliczanie
+W makruku ten, kto wygrywa, musi się spieszyć. Gdy jednej stronie został tylko khun, druga ma ograniczoną liczbę ruchów na mata: 16 z jedną rua, 8 z dwiema, minus liczba figur na szachownicy. Inaczej jest remis. To liczenie nazywa się odliczaniem.
+Khun i rua przeciw samotnemu khunowi: są 3 figury, więc 16 minus 3, 13 ruchów na mata. Nie marnuj ich: daj mata od razu.
+Mat, w pierwszym ruchu odliczania.
+Twoja rua może dać mata na ostatnim rzędzie. Twój khun już pilnuje a7 i b7.
+Z dwiema rua masz tylko 8 ruchów minus 4 figury: 4 ruchy. Daj mata w jednym.
+Mat. Rua na a7 zamyka siódmy rząd, rua na h8 daje szacha.
+Rua na a7 już trzyma siódmy rząd. Druga rua daje mata na ósmym.
+Boss: prawdziwa partia makruka
+Cała partia od początku przeciw komputerowi makruka na poziomie Łatwy. Grasz białymi. Bia nigdy nie idzie o dwa pola, a na szóstym rzędzie zostaje bia ngai.
+Twój pierwszy wygrany makruk! Komputer ma też poziom Średni i Trudny, a na jednym urządzeniu można grać we dwoje.
+Wielkie partie historii
+Pięć słynnych partii, od 1851 do 1912 roku. Twoja kolej, by znaleźć ruchy, które je rozsławiły.
+Réti przeciw Tartakowerowi, 1910
+Partia jedenastu ruchów, rozegrana w Wiedniu w 1910 roku między Richardem Rétim a Ksawerym Tartakowerem, dwoma wielkimi graczami tamtych czasów. Czarny król został w centrum, a linia d jest otwarta przed twoją wieżą.
+Czarny król właśnie zbił twojego hetmana na d8. Daj mata w dwóch ruchach, zaczynając od podwójnego szacha.
+Król idzie na c7. Daj mata.
+Mat. W partii opublikowanej w 1910 roku Tartakower poddaje się po ruchu gońcem na g5. Jeśli król pójdzie na e8, wieża matuje na d8.
+Czarny skoczek bije na e4. Réti znajduje niesamowity ruch: oddaje hetmana, z szachem.
+Król musi zbić hetmana. Potem goniec daje podwójnego szacha razem z wieżą, i nadchodzi mat.
+Spójrz na pole d8, przed czarnym królem. Twój hetman idzie tam z szachem; król go bije, a potem twój goniec z d2 otwiera linię twojej wieży.
+Partia w operze, 1858
+W Paryżu, w 1858 roku, podczas wieczoru w operze, 21-letni Amerykanin Paul Morphy gra przeciw dwóm amatorom, którzy razem wybierają ruchy czarnych: księciu Brunszwiku i hrabiemu Isouardowi. Morphy szybko wyprowadza figury, a czarne zostają w tyle.
+Czarny pion idzie na b5 i atakuje twojego gońca. Morphy się nie cofa: oddaje skoczka, by otworzyć drogę do czarnego króla.
+Jeśli czarne odbiją, twój goniec bije na b5 z szachem, a czarny król zostaje w środku, bez roszady.
+Nie cofaj gońca. Twój skoczek może zbić piona b5.
+Czarna wieża przychodzi na d8. Skoczek na d7 jest związany przed swoim królem. Zbij go wieżą.
+Czarna wieża odbija, a potem twoja druga wieża przychodzi na d1. Czarne mają więcej figur, ale nie mogą się ruszyć.
+Ten ruch można zagrać, ale Morphy znalazł coś mocniejszego: zbić związanego skoczka.
+Skoczek na d7 nie może się ruszyć: osłania swojego króla przed gońcem z b5. Twoja wieża z d1 go bije.
+Morphy kończy w dwóch ruchach. Oddaj hetmana z szachem, potem daj mata.
+Skoczek bije twojego hetmana. Daj mata.
+Mat wieżą, bronioną przez gońca z g5. Morphy oddał prawie wszystkie figury, i wygrał.
+Nieśmiertelna, 1851
+W Londynie, w 1851 roku, podczas przerwy w pierwszym wielkim turnieju międzynarodowym, Adolf Anderssen gra towarzyską partię z Lionelem Kieseritzkym. Oddaje gońca, obie wieże i hetmana. W 1855 roku Ernst Falkbeer nazywa ją „Nieśmiertelną”.
+Czarne zbiły obie twoje wieże. Zostały ci hetman, goniec i dwa skoczki. Zacznij od szacha skoczkiem.
+Czarny król musi uciekać na d8. Twój hetman, goniec i skoczki już go otaczają.
+Twój skoczek z f5 może zbić na g7 z szachem.
+Daj mata w dwóch ruchach. Pierwszy oddaje hetmana, z szachem.
+Skoczek bije twojego hetmana. Daj mata lekką figurą.
+Mat gońcem. Dwa skoczki pilnują ostatnich pól czarnego króla.
+Wiecznie zielona, 1852
+Znowu Anderssen, przeciw swojemu uczniowi Jeanowi Dufresne'owi, w 1852 roku, zapewne w Berlinie. W 1879 roku Wilhelm Steinitz porównuje ją do wiecznie zielonej gałązki w wieńcu Anderssena. Po angielsku od tamtej pory nazywa się Evergreen.
+Czarny hetman bije twojego skoczka i grozi twojemu królowi. Nie odbijaj go: zbij skoczka na e7 z szachem.
+Skoczek z c6 musi odbić twoją wieżę. Twój hetman ma teraz szacha na d7.
+Twoja wieża z e1 bije na e7 z szachem. Czarne nie mają czasu zbić na g2.
+Twój hetman poświęca się na d7, z szachem. Król będzie musiał go zbić, a twoje dwa gońce zrobią resztę.
+Król bije hetmana, potem twoje gońce na zmianę dają szacha, z pomocą wieży z d1. Mat na e7.
+Twój hetman może zbić na d7 z szachem. Król go bije, a potem gońce robią resztę.
+Polowanie na króla, 1912
+W Londynie, 29 października 1912 roku, Edward Lasker gra towarzyską partię z George'em Thomasem. Oddaje hetmana, a czarny król przechodzi przez całą szachownicę, od g8 aż do g1, gdzie dostaje mata. Edward Lasker to nie Emanuel Lasker, mistrz świata.
+Twój hetman poświęca się na h7, z szachem. Czarny król musi go zbić, a twoje skoczki ruszą w pogoń.
+Król bije hetmana. Nie zatrzyma się przed pierwszym rzędem.
+Twój hetman może zbić piona h7 z szachem. Król musi go zbić.
+Czarny król stoi na h6. Jeden z twoich skoczków daje szacha z g4: który?
+Skoczek z e5 daje szacha, a ten na f6 pilnuje pól odwrotu. Król musi iść naprzód na g5.
+Skoczek z f6 też daje szacha, ale czarny król znajduje pole h5, i mata już nie ma.
+Daj szacha z g4 skoczkiem z e5.
+Czarny król dotarł na g1. Daj mata. Lasker zrobił to swoim królem.
+Mat. Biały król usuwa się na bok, a wieża z a1 daje szacha. Długa roszada też dawała mata.
+Twój król może zejść z pierwszego rzędu: wtedy wieża z a1 widzi aż do g1.
+Boss: na miejscu Morphy'ego
+Partia w operze, w chwili gdy czarny pion przychodzi na b5. Grasz białymi, na miejscu Morphy'ego. Komputer gra czarnymi na poziomie 2: twoja kolej, by wygrać.
+Wygrana, jak Morphy w 1858 roku!

@@ -1,0 +1,8 @@
+b25 boss 3 joueur 3 partie 1 : g en 97 demi-coups, 58 s | {"g":1,"n":0,"p":0,"arret":0}
+b25 boss 3 joueur 3 partie 2 : g en 115 demi-coups, 61 s | {"g":2,"n":0,"p":0,"arret":0}
+b25 boss 3 joueur 3 partie 3 : arret en 113 demi-coups, 67 s | {"g":2,"n":0,"p":0,"arret":1}
+b25 boss 3 joueur 3 partie 4 : g en 97 demi-coups, 64 s | {"g":3,"n":0,"p":0,"arret":1}
+b25 boss 3 joueur 3 partie 5 : g en 119 demi-coups, 62 s | {"g":4,"n":0,"p":0,"arret":1}
+b25 boss 3 joueur 3 partie 6 : g en 113 demi-coups, 63 s | {"g":5,"n":0,"p":0,"arret":1}
+b25 boss 3 joueur 3 partie 7 : g en 117 demi-coups, 63 s | {"g":6,"n":0,"p":0,"arret":1}
+b25 boss 3 joueur 3 partie 8 : g en 163 demi-coups, 89 s | {"g":7,"n":0,"p":0,"arret":1}

@@ -1,0 +1,4 @@
+## A 5 pieces, materiel 3 | 1B6/8/5p2/5k2/1K3P2/8/8/8 w - - 0 1 | avant f7f6
+   Kc3:1070 Bd6:947 Kb3:943 Ka3:942 Kc5:939 Kb5:938 | ecart 123 | echecs 
+   bon : Kc3 Ke4 Kc4 f5 Kc5 Kd3 Kd5
+   tentant Kc5 (939) : Kc5 Kg4 Kc4 f5 Kd5

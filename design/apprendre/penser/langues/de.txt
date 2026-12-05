@@ -1,0 +1,209 @@
+Denken vor dem Zug
+Schachs, Schlagzüge und Drohungen durchgehen, richtig rechnen und gewonnene Partien auch gewinnen.
+Schachs, Schlagzüge, Drohungen
+Schau vor jedem Zug auf deine Schachs, deine Schlagzüge und deine Drohungen, dann auf die deines Gegners.
+Alle deine Schachs
+Geh vor jedem Zug alles durch, in dieser Reihenfolge: deine Schachs, deine Schlagzüge, deine Drohungen. Fang mit den Schachs an, auch mit denen, die eine Figur zu verschenken scheinen. Zähl bei jedem die Antworten deines Gegners: Hat er nur eine oder zwei, schau, ob sie verlieren.
+Der schwarze Springer greift deine Dame an. Bevor du sie rettest, schau dir alle deine Schachs an: Eines davon gewinnt die schwarze Dame.
+Die schwarze Dame muss deinen Turm schlagen, und deine Dame schlägt mit Schach zurück. Geht der König nach h7, schlägt dein Turm die Dame.
+Die Idee der Lektion: der Turm nach e8, das Schach, das die Dame gewinnt.
+Schau dir auch die Schachs deines Turms an: Eines davon lässt Schwarz nur zwei Antworten.
+Der König schlägt deine Dame: Dieses Schach gewinnt nichts.
+Der schwarze König kommt nach e7, um deinen Bauern auf c7 aufzuhalten. Schau dir alle deine Schachs an: Eines davon lässt ihm nur zwei Felder, und beide verlieren.
+Geht der König nach e8, setzt dein Turm auf d8 matt. Geht er nach e6, kommt dein Turm nach d8 und deckt das Feld c8 für deinen Bauern.
+Die Idee der Lektion: der Läufer nach b4, das Schach, das dem König nur zwei Felder lässt.
+Schau dir das Schach deines Läufers an und zähl die Felder, die dem König bleiben.
+Der König geht nach d7, direkt neben c8, und hält deinen Bauern auf.
+Der Bauer auf e4 lässt sich schlagen, aber schau dir zuerst alle deine Schachs an. Eines davon lässt dem schwarzen König nur ein Feld, und dein Bauer auf h5 erledigt den Rest.
+Der König hat nur g8. Danach kommt dein Bauer nach h6, und deine Dame droht Matt auf g7.
+Die Idee der Lektion: die Dame nach f6, das Schach, das dem König nur ein Feld lässt.
+Such das Damenschach, das dem König nur ein Feld lässt.
+Die schwarze Dame gibt Schach auf d1, und ihre Schachs hören nicht mehr auf.
+Deine Drohungen
+Eine Drohung ist ein Zug, der etwas angreift: eine ungedeckte Figur, oder den König, um ihn mattzusetzen. Such nach deinen Schachs und deinen Schlagzügen deine Drohungen. Die beste zwingt den Gegner, alles liegen zu lassen, um zu antworten.
+Hier hast du kein Schach. Such eine Drohung: Deine Dame und dein Läufer auf b2 können auf dasselbe Feld zielen, direkt neben dem schwarzen König.
+Deine Dame und dein Läufer zielen auf h8: Du drohst Matt auf h8.
+Die Idee der Lektion: die Dame nach e5, die Matt auf h8 droht.
+Such das Feld, auf dem deine Dame mit Hilfe des Läufers auf b2 Matt droht.
+Hier hast du kein Schach. Such eine Drohung: Eine schwarze Figur ist durch nichts gedeckt.
+Dein Turm greift den Springer auf e7 an, den nichts deckt. Zieht er nicht weg, schlägst du ihn mit Schach.
+Die Idee der Lektion: der Turm nach d7, der den ungedeckten Springer bedroht.
+Such eine schwarze Figur, die nichts deckt, und bedroh sie.
+Der Turm auf b7 schlägt deinen Läufer zurück.
+Ein Schach für nichts
+Ein Schach ist nicht immer gut. Bevor du es gibst, schau, was dein Gegner antworten kann: Schlägt er deine Figur, oder bringt sich sein König in Sicherheit, war dein Schach umsonst. Such dann lieber einen ruhigen Zug.
+Der schwarze Turm greift deine Dame an. Du hast acht Schachs, und keines ist gut. Rette deine Dame auf ein Feld, auf dem sie deinen Turm auf e5 deckt.
+Deine Dame ist in Sicherheit und deckt deinen Turm auf e5, den die schwarze Dame angreift.
+Die Idee der Lektion: die Dame nach e4, ein ruhiger Zug statt eines Schachs.
+Hier kein Schach. Such ein Feld, auf dem deine Dame den Turm auf e5 deckt.
+Die schwarze Dame schlägt auf h6 zurück: Du hast deine Dame für einen Turm gegeben.
+Der Springer schlägt deinen Turm.
+Die schwarze Dame greift deinen Läufer auf e2 an. Du hast vier Schachs, aber schau, was Schwarz antwortet. Deck lieber deinen Läufer.
+Dein Turm deckt deinen Läufer. Jedes deiner vier Schachs ließ sich schlagen.
+Die Idee der Lektion: der Turm nach d2, um deinen Läufer zu decken.
+Such den Turmzug, der deinen Läufer auf e2 deckt.
+Der Turm auf a8 schlägt deinen Turm.
+Die schwarze Dame schlägt deinen Läufer mit Schach.
+Ein Schlagzug, der verliert
+Eine Figur, die man schlagen kann, ist verlockend. Bevor du schlägst, schau auf die Antwort deines Gegners: ein Schach, eine Gabel, eine deiner Figuren, die fällt. Verliert dein Schlagzug mehr, als er gewinnt, spiel etwas anderes.
+Dein Läufer kann den Bauern auf h7 schlagen. Schau vorher, wohin der schwarze Springer springen kann. Deck lieber deinen Läufer auf e4, den der Turm auf d4 angreift.
+Dein Läufer ist gedeckt. Hättest du auf h7 geschlagen, gab der Springer Schach auf c4: Dein Turm auf c7 schlug ihn, und der Turm auf d4 schlug zurück.
+Die Idee der Lektion: der Turm nach f4, der deinen Läufer deckt, statt zu schlagen.
+Such den Turmzug, der deinen Läufer auf e4 deckt.
+Der Springer gibt Schach auf c4: Dein Turm auf c7 schlägt ihn, und der Turm auf d4 schlägt zurück.
+Deine Dame kann den Bauern auf a4 schlagen. Schau vorher, wohin der Springer auf d5 springen kann. Such lieber einen Zug, der zwei schwarze Figuren angreift.
+Dein Springer greift die Dame und den Turm auf g6 an. Hätte deine Dame auf a4 geschlagen, gab der Springer Schach auf c3 und griff deine Dame an.
+Die Idee der Lektion: der Springer nach e5, der Dame und Turm angreift.
+Such den Springersprung, der zwei schwarze Figuren angreift.
+Der Springer gibt Schach auf c3 und greift deine Dame an: Du verlierst sie.
+Der Turm auf g6 schlägt deine Dame zurück.
+Seine Schachs, seine Schlagzüge, seine Drohungen
+Schau nach deinen Zügen auf die deines Gegners, in derselben Reihenfolge: seine Schachs, seine Schlagzüge, seine Drohungen. Sein letzter Zug versteckt oft einen Angriff. Finde ihn, bevor du ziehst.
+Der schwarze Springer hat gerade gezogen. Schau, was der Läufer auf a6 jetzt sieht. Rette deinen Turm auf ein Feld, von dem aus er angreift.
+Der Läufer auf a6 griff deinen Turm auf f1 an. Dein Turm geht nach e1 und greift den Springer auf e5 an.
+Die Idee der Lektion: der Turm nach e1, in Sicherheit und im Angriff.
+Dein Turm wird angegriffen: Such das Feld, auf dem er seinerseits angreift.
+Der Läufer auf a6 schlägt deinen Turm auf f1.
+Der schwarze Springer kommt nach d7. Was macht er? Rette deine Dame und halte deinen Bauern auf c4 gedeckt.
+Deine Dame steht sicher auf b5 und deckt deinen Bauern auf c4. Dein Turm greift weiter den Läufer auf e6 an.
+Die Idee der Lektion: die Dame nach b5, in Sicherheit, und sie deckt deinen Bauern auf c4.
+Such ein sicheres Feld für deine Dame, von dem aus sie auch deinen Bauern auf c4 deckt.
+Der Springer schlägt deine Dame auf b6.
+Der Boss: Dir entgeht nichts
+Der Computer spielt auf Stufe 3, ohne einen Läufer. Schau vor jedem Zug auf die Schachs, die Schlagzüge und die Drohungen, deine und seine. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du schaust dir alles an, bevor du ziehst.
+Rechnen
+Die Stellung zwei oder drei Züge im Voraus sehen, ohne die Figuren zu berühren. Erzwungene Züge zuerst.
+Die erzwungene Antwort
+Rechnen heißt sehen, was kommt, ohne die Figuren zu berühren. Fang mit erzwungenen Zügen an: einem Schach, das deinem Gegner nur eine Antwort lässt. Dann weißt du, was er spielen wird, und kannst einen Zug weiter sehen.
+Such das Schach, das dem schwarzen König nur eine Antwort lässt, und schau dann, was dein Turm schlagen kann.
+Der König hat nur e7, weil dein Läufer auf h3 d7 deckt. Danach schlägt dein Turm den Turm auf h8.
+Die Idee der Lektion: der Turm nach c8. Der König hat nur eine Antwort, und der Turm auf h8 fällt.
+Such das Schach, das dem König nur ein Feld lässt.
+Der Bauer auf g7 schlägt deinen Turm zurück.
+Such das Schach, das dem schwarzen König nur ein Feld lässt. Schau dir dann das nächste Schach deiner Dame an: Worauf zielt es?
+Der König hat nur f6. Deine Dame gibt wieder Schach auf h4 und schlägt danach den Turm auf e1.
+Die Idee der Lektion: die Dame nach h5. Der König hat nur f6, dann gibt deine Dame wieder Schach und zielt dabei auf den Turm.
+Der König schlägt deine Dame.
+Der Läufer schlägt deine Dame.
+Such das Schach, das Schwarz nur eine Antwort lässt. Schau dir dann deinen nächsten Zug an: Auch er lässt nur eine Antwort.
+Schwarz muss seinen Turm nach d7 stellen. Deine Dame schlägt ihn mit Schach, und dem König bleibt nur b8.
+Die Idee der Lektion: der Läufer nach e6. Der schwarze Turm muss dazwischenziehen, und deine Dame schlägt ihn.
+Such das Schach, das Schwarz nur eine Antwort lässt.
+Der Turm auf h5 schlägt deine Dame zurück.
+Zwei Züge weiter
+Ein guter Zug gewinnt nicht immer sofort. Schau, was dein Gegner antworten kann, dann auf deinen nächsten Zug. Lässt dir jede Antwort einen Gewinnzug, ist dein erster Zug gut.
+Der schwarze Springer steht am Rand, auf h4. Ein Bauernzug sorgt dafür, dass dein Turm ihn angreift. Schau zwei Züge weiter: Was passiert, wenn er deinen Bauern schlägt?
+Dein Bauer öffnet die Reihe: Dein Turm greift den Springer an. Schlägt er auf f5, gibt dein Turm Schach auf g4 und greift den Läufer auf g2 an.
+Die Idee der Lektion: der Bauer nach f5. Dein Turm greift den Springer an, und schlägt er auf f5, fällt der Läufer auf g2.
+Zieh einen Bauern, damit dein Turm den Springer angreift, und schau dann zwei Züge weiter.
+Die beiden schwarzen Läufer stehen auf der d-Linie. Greif den vorderen an und schau dann, was passiert, wenn er wegzieht.
+Der Läufer auf d5 wird angegriffen. Zieht er weg, schlägt dein Turm den Läufer auf d6, den nichts deckt.
+Die Idee der Lektion: der Turm nach d1. Zieht der Läufer auf d5 weg, fällt der Läufer auf d6.
+Stell deinen Turm auf die Linie der beiden Läufer und schau einen Zug weiter.
+Bis zum Ende zählen
+Wenn Figuren nacheinander geschlagen werden, zähl bis zum letzten Schlagzug. Was zählt, ist, was am Ende übrig bleibt, nicht der erste Zug.
+Die schwarze Dame kommt nach h6, um zu tauschen. Such vorher das Schach, das nur eine Antwort lässt, und zähl bis zum Ende, was übrig bleibt.
+Der schwarze Turm muss nach f8. Du schlägst die Dame, der Bauer schlägt zurück, du schlägst den Turm, der König schlägt zurück: Es bleiben fünf Bauern gegen zwei.
+Die Idee der Lektion: der Turm nach a8. Schwarz hat nur eine Antwort, und alles wird bis auf fünf Bauern gegen zwei getauscht.
+Vergleich den sofortigen Damentausch mit dem Turmschach zuerst.
+Die Damen gehen vom Brett, aber der schwarze Turm auf f2 bleibt im Spiel: Du gewinnst viel weniger als mit dem Schach zuerst.
+Dein Turm kann sich mit Schach opfern. Zähl bis zum Ende: Wer schlägt was, und was wird aus deinem Bauern auf f6?
+Der König muss deinen Turm schlagen, und dein Läufer schlägt den Turm auf d7. Die Türme sind weg, dein Läufer bleibt, und deinem Bauern auf f6 fehlen nur noch zwei Felder bis zur Dame.
+Die Idee der Lektion: der Turm nach e4. Der König muss ihn schlagen, dein Läufer schlägt den Turm auf d7, und dein Bauer läuft.
+Eines deiner Schachs opfert deinen Turm, aber der König hat keine Wahl. Zähl, was folgt.
+Alle seine Antworten
+Ein Zug ist gut, wenn jede Antwort deines Gegners verliert, nicht nur die, die du erwartest. Mach nach deinem Zug die Liste seiner Antworten, eine nach der anderen, und finde auf jede deine Antwort.
+Dein Springer auf d5 verdeckt deine Dame. Such den Sprung, der Schach gibt, und schau dir dann alle Antworten von Schwarz an.
+Dein Springer gibt Schach, und deine Dame greift die Dame auf d7 an. Was Schwarz auch antwortet, du schlägst seine Dame.
+Die Idee der Lektion: der Springer nach f6, Schach und Angriff deiner Dame zugleich.
+Spring mit deinem Springer mit Schach: Deine Dame auf d3 greift dann d7 an.
+Der Springer auf c3 lässt sich schlagen, aber schau dir zuerst deine Schachs an. Zähl bei einem davon alle Antworten von Schwarz: Keine rettet ihn.
+Zieht der König, schlägt dein Turm die Dame auf a8. Schlägt die Dame deinen Turm, schlägt dein Bauer zurück und wird mit Schach zur Dame.
+Die Idee der Lektion: der Turm nach d8. Jede Antwort kostet Schwarz die Dame.
+Zähl alle Antworten auf deine Schachs: Eines davon gewinnt die schwarze Dame.
+Die schwarze Dame gibt Schach auf a1, und wieder, und wieder: Die Partie endet remis.
+Zwischen zwei Zügen wählen
+Oft sehen zwei Züge gut aus. Rechne beide ein Stück weiter und vergleich, was übrig bleibt. Ein Schlagzug ist nicht immer die beste Wahl.
+Dein Läufer auf g7 wird vom Turm auf g8 angegriffen, dein Turm auf d7 vom Turm auf b7. Vergleich zwei Züge: den Turm auf b7 schlagen, oder mit dem Läufer Schach geben.
+Dein Läufer rettet sich mit Schach. Mit dem Schlagzug auf b7 ließt du deinen Läufer auf g7 vom Turm auf g8 angegriffen.
+Die Idee der Lektion: der Läufer nach e5, der sich mit Schach rettet.
+Vergleich den Tausch auf b7 mit dem Schach deines Läufers.
+Der König schlägt auf b7 zurück, und dein Läufer auf g7 wird weiter angegriffen.
+Der Springer auf d4 lässt sich schlagen. Vergleich das mit einem Schach deiner Dame, und schau, was dein Läufer auf b2 danach tun kann.
+Stellt sich die schwarze Dame auf d8 dazwischen, schlägt deine Dame sie. Geht der König nach e7, oder stellt sich der Springer auf e8 dazwischen, gibt dein Läufer Schach auf a3: Die schwarze Dame muss dazwischenziehen, und dein Läufer schlägt sie. Flieht der König nach g8, schlägt deine Dame den Springer auf e8 und setzt matt.
+Die Idee der Lektion: die Dame nach c8, dann das Läuferschach auf a3.
+Vergleich den Schlagzug auf d4 mit dem Schach deiner Dame, zwei Züge weiter.
+Du gewinnst einen Springer, aber das Schach auf c8 gewann viel mehr.
+Der Boss: einen Zug voraus
+Der Computer spielt auf Stufe 4, ohne einen Springer. Zähl vor einem Tausch oder einem Angriff bis zum Ende. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du rechnest, bevor du ziehst.
+Eine gewonnene Partie gewinnen
+Du stehst besser: Lass deinem Gegner nichts mehr, keine endlosen Schachs, keinen Zug auf deine Grundreihe, keine hängende Figur.
+Nicht zu schnell schlagen
+Du stehst besser. Reizt dich ein Schlagzug? Schau zuerst, was er deinem Gegner zurückgibt: ein Schach, eine Figur, einen Bauern, der durchkommt. Ein ruhiger Zug hält deinen Vorteil oft besser als ein Schlagzug.
+Dein Turm kann den Bauern auf c2 schlagen, aber welche schwarze Figur deckt ihn? Deck lieber deinen Turm auf c1, den der Turm auf b1 angreift.
+Dein Läufer deckt deinen Turm auf c1. Hätte er den Bauern auf c2 geschlagen, schlug der Läufer auf h7 ihn zurück.
+Die Idee der Lektion: der Läufer nach g5, der deinen Turm deckt.
+Such einen Läuferzug, der deinen Turm auf c1 deckt.
+Der Läufer auf h7 schlägt deinen Turm zurück.
+Dein Turm kann den Bauern auf a6 schlagen. Schau vorher, wo die schwarze Dame Schach geben könnte. Such lieber einen Angriff auf die Dame.
+Dein Turm greift die Dame an, und dein Läufer deckt ihn. Mit dem Schlagzug auf a6 ließt du die Dame Schach auf e5 geben und dabei deinen Turm auf h8 angreifen.
+Die Idee der Lektion: der Turm nach f7, der die Dame angreift, ohne etwas herzugeben.
+Such den Turmzug, der die Dame angreift, gedeckt von deinem Läufer.
+Die Dame gibt Schach auf e5 und greift deinen Turm auf h8 an.
+Der schwarze Turm opfert sich auf f1. Schlägt dein König ihn, was macht dann der Bauer auf h2? Such lieber ein Schach mit einem deiner Türme.
+Der schwarze König kann nur nach f4 oder f5. Dein Turm auf d8 gibt dann Schach auf f8 und schlägt danach den Turm auf f1.
+Die Idee der Lektion: der Turm nach e2, ein Schach statt des Schlagzugs.
+Schlag den Turm auf f1 nicht mit deinem König: Such ein Schach deiner Türme.
+Der Bauer auf h2 wird mit Schach zur Dame.
+Sein letzter Bauer
+Wenn du gewinnst, hat dein Gegner oft noch einen Bauern kurz vor der Umwandlung. Das ist seine letzte Chance: Schau vor jedem Zug auf ihn und halte ihn zuerst auf.
+Der schwarze Bauer auf g2 wird gleich zur Dame. Der Bauer auf b5 lässt sich schlagen, aber halte zuerst den Bauern auf g2 auf.
+Dein König deckt g1. Wird der Bauer zur Dame, schlägt dein König sie.
+Die Idee der Lektion: der König nach f2, der den Bauern aufhält.
+Bring deinen König nah an das Feld, auf dem der Bauer zur Dame wird.
+Der Bauer wird mit Schach zur Dame.
+Der Bauer auf e2 ist einen Schritt von der Dame entfernt. Diesen Bauern zu schlagen reizt dich, aber zähl, wer ihn deckt. Halte ihn lieber auf seinem Feld auf.
+Dein Turm stellt sich vor den Bauern: Er kann nicht mehr vorrücken.
+Die Idee der Lektion: der Turm nach e1, vor den Bauern.
+Stell einen Turm vor den Bauern auf e2.
+Der Turm auf e7 schlägt zurück: Du hast deinen Turm für einen Bauern gegeben.
+Ein verstecktes Matt
+Auch wenn du gewinnst, kann dein König mattgesetzt werden. Schau vor einem verlockenden Zug auf die Schachs deines Gegners: Ist eines davon matt, lass es nicht zu.
+Der Bauer auf c6 lässt sich schlagen. Schau vorher auf die Schachs von Schwarz: Eines davon wäre matt. Such einen Zug, der dieses Matt nicht zulässt.
+Deine Dame gibt Schach auf b7 und behält den Bauern auf c6 im Blick. Sofort auf c6 zu schlagen ließ den Turm auf d4 auf d1 mattsetzen.
+Die Idee der Lektion: die Dame nach b7, ein Schach, bevor du auf c6 schlägst.
+Bevor du auf c6 schlägst, schau auf das Schach des Turms auf d4 auf deiner Grundreihe.
+Der Turm auf d4 setzt auf d1 matt.
+Der schwarze Turm auf g8 greift deine Dame an. Der Bauer auf h4 lässt sich schlagen, aber schau, worauf die Dame auf d5 dahinter zielt.
+Deine Dame stellt sich zwischen die schwarze Dame und g2 und bietet den Tausch an. Das Matt auf g2 ist nicht mehr möglich.
+Die Idee der Lektion: die Dame nach e4, zwischen die schwarze Dame und g2.
+Rette deine Dame auf ein Feld, das der schwarzen Dame den Weg nach g2 versperrt.
+Die schwarze Dame setzt auf g2 matt.
+Seine eigenen Schachs
+Die Schachs deines Gegners sind seine letzte Waffe: ein Schach, das eine Figur gewinnt, oder endlose Schachs. Schau vor jedem Zug, wo seine Dame und seine Türme Schach geben können, und lass ihnen nichts.
+Der Bauer auf b2 wird gleich zur Dame, und der Bauer auf h7 lässt sich schlagen. Schau zuerst, wo die schwarze Dame Schach geben kann. Such ein eigenes Schach, das alles regelt.
+Der schwarze König muss ziehen, und deine Dame schlägt den Bauern auf b2. Mit dem Schlagzug auf h7 ließt du die schwarze Dame Schach auf f4 geben und dabei deinen Springer angreifen.
+Die Idee der Lektion: die Dame nach h8, ein Schach, das auch auf b2 zielt.
+Such das Damenschach, das auch auf den Bauern auf b2 zielt.
+Die schwarze Dame gibt Schach auf f4 und greift deinen Springer auf d2 an.
+Der Bauer auf g6 lässt sich schlagen. Schau vorher auf die Schachs, die der Turm auf d2 deinem König geben kann. Such lieber ein eigenes Schach.
+Dein Bauer gibt Schach. Schlägt der König ihn, setzt deine Dame auf e5 matt. Mit dem Schlagzug auf g6 ließt du den schwarzen Turm seine Schachs auf d3 beginnen.
+Die Idee der Lektion: der Bauer nach f6, ein Schach, das Schwarz nichts lässt.
+Schlag nicht auf g6: Such ein Schach mit deinem Bauern.
+Der schwarze Turm gibt Schach auf d3, und seine Schachs hören nicht mehr auf.
+Alles gedeckt halten
+Prüf vor deinem Zug, dass jede deiner Figuren gedeckt oder außer Reichweite bleibt. Eine allein gelassene Figur ist die Chance, auf die dein Gegner wartet.
+Der Bauer auf a5 lässt sich schlagen. Aber schau auf deine Figuren: Welche greift der schwarze Turm an? Deck sie.
+Dein Turm deckt deinen Läufer auf d3. Hättest du auf a5 geschlagen, schlug der schwarze Turm deinen Läufer.
+Die Idee der Lektion: der Turm nach d5, der deinen Läufer deckt.
+Such das Feld, auf dem dein Turm den Läufer auf d3 deckt.
+Der schwarze Turm schlägt deinen Läufer auf d3.
+Die schwarze Dame kommt, um deinen Läufer auf g4 anzugreifen, den nichts deckt. Der Bauer auf d5 reizt dich: Deck zuerst deinen Läufer.
+Deine Dame deckt den Läufer. Mit dem Schlagzug auf d5 ließt du die schwarze Dame deinen Läufer mit Schach schlagen.
+Die Idee der Lektion: die Dame nach c8, die deinen Läufer deckt.
+Such ein Feld, von dem aus deine Dame den Läufer auf g4 deckt.
+Der Boss: ruhige Hände
+Der Computer spielt auf Stufe 3, ohne einen Turm. Deine Partie ist von Anfang an gewonnen: Es liegt an dir, nichts zurückzugeben. Keine Uhr, und du darfst einen Zug zurücknehmen.
+Boss besiegt. Du weißt, wie man eine gewonnene Partie gewinnt.

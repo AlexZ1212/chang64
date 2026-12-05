@@ -1,0 +1,17 @@
+fen Q7/4k3/B1p3p1/2N1P3/P2r4/8/6rP/1K6 w - - 0 1
+avant d8e7 depuis Q2k4/8/B1p3p1/2N1P3/P2r4/8/6rP/1K6 b - - 0 1
+8 Q . . . . . . .
+7 . . . . k . . .
+6 B . p . . . p .
+5 . . N . P . . .
+4 P . . r . . . .
+3 . . . . . . . .
+2 . . . . . . r P
+1 . K . . . . . .
+  a b c d e f g h
+Qb7+:891 Qa7+:786 Bd3:669 Nd3:666 Kc1:652 Be2:605 Nb3:519 Qf8+:122
+echecs : Qb7+:891 Qa7+:786 Qf8+:122 Qe8+:-494 Qd8+:-505
+prises : Qxc6:-19900
+  Qb7+ Ke8 Qxc6+ Kf7 Qxg2 Rb4+ Kc2 Rb6 Qd5+
+  Qa7+ Ke8 Qa8+ Kf7 Qb7+ Kg8 Qb3+ Kh8 Qh3+
+  Qxc6 -> Qxc6 Rd1#

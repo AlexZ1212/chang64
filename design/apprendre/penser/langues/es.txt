@@ -1,0 +1,209 @@
+Pensar antes de jugar
+Revisar los jaques, las capturas y las amenazas, calcular bien y ganar las partidas ganadas.
+Jaques, capturas, amenazas
+Antes de cada jugada, mira tus jaques, tus capturas y tus amenazas, y luego los del rival.
+Todos tus jaques
+Antes de cada jugada, revísalo todo, en este orden: tus jaques, tus capturas, tus amenazas. Empieza por los jaques, incluso los que parecen regalar una pieza. Para cada uno, cuenta las respuestas del rival: si solo tiene una o dos, mira si pierden.
+El caballo negro ataca tu dama. Antes de salvarla, mira todos tus jaques: uno de ellos gana la dama negra.
+La dama negra tiene que capturar tu torre, y tu dama la recaptura con jaque. Si el rey va a h7, tu torre captura la dama.
+La idea de la lección: la torre a e8, el jaque que gana la dama.
+Mira también los jaques de tu torre: uno de ellos deja a las negras solo dos respuestas.
+El rey captura tu dama: este jaque no gana nada.
+El rey negro llega a e7 para frenar tu peón de c7. Mira todos tus jaques: uno de ellos le deja solo dos casillas, y las dos pierden.
+Si el rey va a e8, tu torre da mate en d8. Si va a e6, tu torre llega a d8 y defiende la casilla c8 de tu peón.
+La idea de la lección: el alfil a b4, el jaque que deja al rey solo dos casillas.
+Mira el jaque de tu alfil y cuenta las casillas que le quedan al rey.
+El rey va a d7, justo al lado de c8, y frena tu peón.
+El peón de e4 se puede capturar, pero mira primero todos tus jaques. Uno de ellos deja al rey negro una sola casilla, y tu peón de h5 hace el resto.
+El rey solo tiene g8. Luego tu peón llega a h6, y tu dama amenaza mate en g7.
+La idea de la lección: la dama a f6, el jaque que deja al rey una sola casilla.
+Busca el jaque de tu dama que deja al rey una sola casilla.
+La dama negra da jaque en d1, y sus jaques ya no se acaban.
+Tus amenazas
+Una amenaza es una jugada que ataca algo: una pieza sin defensa, o el rey para darle mate. Después de tus jaques y tus capturas, busca tus amenazas. La mejor obliga al rival a dejarlo todo para responder.
+Aquí no tienes ningún jaque. Busca una amenaza: tu dama y tu alfil de b2 pueden apuntar a la misma casilla, junto al rey negro.
+Tu dama y tu alfil apuntan a h8: amenazas mate en h8.
+La idea de la lección: la dama a e5, que amenaza mate en h8.
+Busca la casilla donde tu dama, ayudada por el alfil de b2, amenaza mate.
+Aquí no tienes ningún jaque. Busca una amenaza: una pieza negra no está defendida por nada.
+Tu torre ataca el caballo de e7, que nada defiende. Si no se mueve, lo capturas con jaque.
+La idea de la lección: la torre a d7, que amenaza al caballo sin defensa.
+Busca una pieza negra que nada defienda, y amenázala.
+La torre de b7 recaptura tu alfil.
+Un jaque para nada
+Un jaque no siempre es bueno. Antes de darlo, mira lo que puede responder el rival: si captura tu pieza, o si su rey se pone a salvo, tu jaque no ha servido de nada. Entonces busca mejor una jugada tranquila.
+La torre negra ataca tu dama. Tienes ocho jaques, y ninguno es bueno. Salva tu dama en una casilla donde defienda tu torre de e5.
+Tu dama está a salvo, y defiende tu torre de e5, que la dama negra ataca.
+La idea de la lección: la dama a e4, una jugada tranquila en vez de un jaque.
+Aquí no hay jaque. Busca una casilla donde tu dama defienda la torre de e5.
+La dama negra recaptura en h6: has dado tu dama por una torre.
+El caballo captura tu torre.
+La dama negra ataca tu alfil de e2. Tienes cuatro jaques, pero mira lo que responden las negras. Defiende mejor tu alfil.
+Tu torre defiende tu alfil. Cada uno de tus cuatro jaques se podía capturar.
+La idea de la lección: la torre a d2, para defender tu alfil.
+Busca la jugada de torre que defiende tu alfil de e2.
+La torre de a8 captura tu torre.
+La dama negra captura tu alfil con jaque.
+Una captura que pierde
+Una pieza que se puede capturar es tentadora. Antes de capturar, mira la respuesta del rival: un jaque, una horquilla, una de tus piezas que cae. Si tu captura pierde más de lo que gana, juega otra cosa.
+Tu alfil puede capturar el peón de h7. Antes, mira adónde puede saltar el caballo negro. Defiende mejor tu alfil de e4, atacado por la torre de d4.
+Tu alfil está defendido. Si capturabas en h7, el caballo daba jaque en c4: tu torre de c7 lo capturaba, y la torre de d4 la recapturaba.
+La idea de la lección: la torre a f4, que defiende tu alfil en vez de capturar.
+Busca la jugada de torre que defiende tu alfil de e4.
+El caballo da jaque en c4: tu torre de c7 lo captura, y la torre de d4 la recaptura.
+Tu dama puede capturar el peón de a4. Antes, mira adónde puede saltar el caballo de d5. Busca mejor una jugada que ataque dos piezas negras.
+Tu caballo ataca la dama y la torre de g6. Si tu dama hubiera capturado en a4, el caballo daba jaque en c3 atacando tu dama.
+La idea de la lección: el caballo a e5, que ataca la dama y la torre.
+Busca el salto de caballo que ataca dos piezas negras.
+El caballo da jaque en c3 y ataca tu dama: la pierdes.
+La torre de g6 recaptura tu dama.
+Sus jaques, sus capturas, sus amenazas
+Después de tus jugadas, mira las del rival, en el mismo orden: sus jaques, sus capturas, sus amenazas. Su última jugada a menudo esconde un ataque. Encuéntralo antes de jugar.
+El caballo negro acaba de moverse. Mira lo que ve ahora el alfil de a6. Salva tu torre en una casilla desde la que ataque.
+El alfil de a6 atacaba tu torre de f1. Tu torre se va a e1, y ataca el caballo de e5.
+La idea de la lección: la torre a e1, a salvo y atacando.
+Tu torre está atacada: busca la casilla donde ataca a su vez.
+El alfil de a6 captura tu torre de f1.
+El caballo negro llega a d7. ¿Qué hace? Salva tu dama sin dejar de defender tu peón de c4.
+Tu dama está a salvo en b5, y defiende tu peón de c4. Tu torre sigue atacando el alfil de e6.
+La idea de la lección: la dama a b5, a salvo, y que defiende tu peón de c4.
+Busca una casilla segura para tu dama, desde la que también defienda tu peón de c4.
+El caballo captura tu dama en b6.
+El jefe: nada se te escapa
+El ordenador juega en el nivel 3, sin un alfil. Antes de cada jugada, mira los jaques, las capturas y las amenazas, los tuyos y los suyos. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Lo miras todo antes de jugar.
+Calcular
+Ver la posición dos o tres jugadas más adelante, sin tocar las piezas. Primero las jugadas forzadas.
+La respuesta forzada
+Calcular es ver lo que viene sin tocar las piezas. Empieza por las jugadas forzadas: un jaque que deja al rival una sola respuesta. Así sabes lo que va a jugar, y puedes ver una jugada más allá.
+Busca el jaque que deja al rey negro una sola respuesta, y luego mira lo que puede capturar tu torre.
+El rey solo tiene e7, porque tu alfil de h3 defiende d7. Luego tu torre captura la torre de h8.
+La idea de la lección: la torre a c8. El rey tiene una sola respuesta, y la torre de h8 cae.
+Busca el jaque que deja al rey una sola casilla.
+El peón de g7 recaptura tu torre.
+Busca el jaque que deja al rey negro una sola casilla. Luego mira el siguiente jaque de tu dama: ¿a qué apunta?
+El rey solo tiene f6. Tu dama vuelve a dar jaque en h4, y luego captura la torre de e1.
+La idea de la lección: la dama a h5. El rey solo tiene f6, y luego tu dama vuelve a dar jaque apuntando a la torre.
+El rey captura tu dama.
+El alfil captura tu dama.
+Busca el jaque que deja a las negras una sola respuesta. Luego mira tu siguiente jugada: otra vez les deja una sola respuesta.
+Las negras tienen que poner su torre en d7. Tu dama la captura con jaque, y al rey solo le queda b8.
+La idea de la lección: el alfil a e6. La torre negra tiene que interponerse, y tu dama la captura.
+Busca el jaque que deja a las negras una sola respuesta.
+La torre de h5 recaptura tu dama.
+Dos jugadas más allá
+Una buena jugada no siempre gana enseguida. Mira lo que puede responder el rival, y luego tu jugada siguiente. Si cada respuesta te deja una jugada ganadora, tu primera jugada es buena.
+El caballo negro está en el borde, en h4. Una jugada de peón hace que tu torre lo ataque. Mira dos jugadas más allá: ¿qué pasa si captura tu peón?
+Tu peón abre la fila: tu torre ataca el caballo. Si captura en f5, tu torre da jaque en g4 y ataca el alfil de g2.
+La idea de la lección: el peón a f5. Tu torre ataca el caballo, y si captura en f5, el alfil de g2 cae.
+Avanza un peón para que tu torre ataque el caballo, y luego mira dos jugadas más allá.
+Los dos alfiles negros están en la columna d. Ataca el de delante, y luego mira qué pasa si se va.
+El alfil de d5 está atacado. Si se va, tu torre captura el alfil de d6, que nada defiende.
+La idea de la lección: la torre a d1. Si el alfil de d5 se va, el alfil de d6 cae.
+Pon tu torre en la columna de los dos alfiles, y mira una jugada más allá.
+Contar hasta el final
+Cuando las piezas se capturan una tras otra, cuenta hasta la última captura. Lo que cuenta es lo que queda al final, no la primera jugada.
+La dama negra llega a h6 para cambiar. Antes, busca el jaque que deja una sola respuesta, y cuenta hasta el final lo que queda.
+La torre negra tiene que ir a f8. Capturas la dama, el peón recaptura, capturas la torre, el rey recaptura: quedan cinco peones contra dos.
+La idea de la lección: la torre a a8. Las negras tienen una sola respuesta, y todo se cambia hasta cinco peones contra dos.
+Compara cambiar las damas ahora mismo con dar primero el jaque de tu torre.
+Las damas se van, pero la torre negra de f2 sigue en juego: ganas mucho menos que con el jaque primero.
+Tu torre puede entregarse con jaque. Cuenta hasta el final: quién captura qué, y qué pasa con tu peón de f6.
+El rey tiene que capturar tu torre, y tu alfil captura la torre de d7. Las torres se han ido, tu alfil se queda, y a tu peón de f6 solo le faltan dos casillas para convertirse en dama.
+La idea de la lección: la torre a e4. El rey tiene que capturarla, tu alfil captura la torre de d7, y tu peón corre.
+Uno de tus jaques entrega tu torre, pero el rey no tiene elección. Cuenta lo que sigue.
+Todas sus respuestas
+Una jugada es buena si todas las respuestas del rival pierden, no solo la que esperas. Después de tu jugada, haz la lista de sus respuestas, una por una, y encuentra tu respuesta a cada una.
+Tu caballo de d5 tapa tu dama. Busca el salto que da jaque, y luego mira todas las respuestas de las negras.
+Tu caballo da jaque, y tu dama ataca la dama de d7. Respondan lo que respondan las negras, capturas su dama.
+La idea de la lección: el caballo a f6, jaque y ataque de tu dama a la vez.
+Salta con tu caballo dando jaque: tu dama de d3 ataca entonces d7.
+El caballo de c3 se puede capturar, pero mira primero tus jaques. Para uno de ellos, cuenta todas las respuestas de las negras: ninguna las salva.
+Si el rey se mueve, tu torre captura la dama de a8. Si la dama captura tu torre, tu peón la recaptura y se convierte en dama con jaque.
+La idea de la lección: la torre a d8. Cada respuesta de las negras les cuesta la dama.
+Cuenta todas las respuestas a tus jaques: uno de ellos gana la dama negra.
+La dama negra da jaque en a1, y otra vez, y otra: la partida termina en tablas.
+Elegir entre dos jugadas
+A menudo, dos jugadas parecen buenas. Calcula las dos un poco más allá, y compara lo que queda. Una captura no siempre es la mejor elección.
+Tu alfil de g7 está atacado por la torre de g8, y tu torre de d7 por la torre de b7. Compara dos jugadas: capturar la torre de b7, o dar jaque con el alfil.
+Tu alfil se salva dando jaque. Al capturar la torre de b7, dejabas tu alfil de g7 atacado por la torre de g8.
+La idea de la lección: el alfil a e5, que se salva con jaque.
+Compara el cambio en b7 con el jaque de tu alfil.
+El rey recaptura en b7, y tu alfil de g7 sigue atacado.
+El caballo de d4 se puede capturar. Compáralo con un jaque de tu dama, y mira lo que puede hacer después tu alfil de b2.
+Si la dama negra se interpone en d8, tu dama la captura. Si el rey va a e7, o si el caballo se interpone en e8, tu alfil da jaque en a3: la dama negra tiene que interponerse, y tu alfil la captura. Si el rey huye a g8, tu dama captura el caballo de e8 y da mate.
+La idea de la lección: la dama a c8, y luego el jaque del alfil en a3.
+Compara la captura en d4 con el jaque de tu dama, dos jugadas más allá.
+Ganas un caballo, pero el jaque en c8 ganaba mucho más.
+El jefe: una jugada de ventaja
+El ordenador juega en el nivel 4, sin un caballo. Antes de un cambio o de un ataque, cuenta hasta el final. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Calculas antes de jugar.
+Ganar una partida ganada
+Vas por delante: no le dejes nada más al rival, ni jaques sin fin, ni una jugada en tu última fila, ni una pieza colgada.
+No captures demasiado rápido
+Vas por delante. ¿Una captura te tienta? Mira primero lo que le devuelve al rival: un jaque, una pieza, un peón que pasa. Una jugada tranquila suele conservar tu ventaja mejor que una captura.
+Tu torre puede capturar el peón de c2, pero ¿qué pieza negra lo defiende? Defiende mejor tu torre de c1, atacada por la torre de b1.
+Tu alfil defiende tu torre de c1. Si hubiera capturado el peón de c2, el alfil de h7 la recapturaba.
+La idea de la lección: el alfil a g5, que defiende tu torre.
+Busca una jugada de alfil que defienda tu torre de c1.
+El alfil de h7 recaptura tu torre.
+Tu torre puede capturar el peón de a6. Antes, mira dónde podría dar jaque la dama negra. Busca mejor atacar la dama.
+Tu torre ataca la dama, y tu alfil la defiende. Al capturar en a6, dejabas que la dama diera jaque en e5 atacando tu torre de h8.
+La idea de la lección: la torre a f7, que ataca la dama sin soltar nada.
+Busca la jugada de torre que ataca la dama, defendida por tu alfil.
+La dama da jaque en e5 y ataca tu torre de h8.
+La torre negra se entrega en f1. Si tu rey la captura, ¿qué hace el peón de h2? Busca mejor un jaque con una de tus torres.
+El rey negro solo puede ir a f4 o a f5. Tu torre de d8 dará jaque en f8, y luego capturará la torre de f1.
+La idea de la lección: la torre a e2, un jaque en vez de la captura.
+No captures la torre de f1 con tu rey: busca un jaque de tus torres.
+El peón de h2 se convierte en dama con jaque.
+Su último peón
+Cuando ganas, al rival a menudo le queda un peón muy cerca de convertirse en dama. Es su última oportunidad: míralo antes de cada jugada, y frénalo primero.
+El peón negro de g2 va a convertirse en dama. El peón de b5 se puede capturar, pero frena primero el peón de g2.
+Tu rey defiende g1. Si el peón se convierte en dama, tu rey la captura.
+La idea de la lección: el rey a f2, que frena el peón.
+Acerca tu rey a la casilla donde el peón se convierte en dama.
+El peón se convierte en dama con jaque.
+El peón de e2 está a un paso de convertirse en dama. Capturar ese peón te tienta, pero cuenta quién lo defiende. Mejor frénalo en su casilla.
+Tu torre se pone delante del peón: ya no puede avanzar.
+La idea de la lección: la torre a e1, delante del peón.
+Pon una torre delante del peón de e2.
+La torre de e7 recaptura: has dado tu torre por un peón.
+Un mate escondido
+Incluso cuando ganas, a tu rey le pueden dar mate. Antes de una jugada tentadora, mira los jaques del rival: si uno de ellos es mate, no se lo permitas.
+El peón de c6 se puede capturar. Antes, mira los jaques de las negras: uno de ellos sería mate. Busca una jugada que no le deje ese mate.
+Tu dama da jaque en b7, y no pierde de vista el peón de c6. Capturar en c6 ahora mismo dejaba a la torre de d4 dar mate en d1.
+La idea de la lección: la dama a b7, un jaque antes de capturar en c6.
+Antes de capturar en c6, mira el jaque de la torre de d4 en tu primera fila.
+La torre de d4 da mate en d1.
+La torre negra de g8 ataca tu dama. El peón de h4 se puede capturar, pero mira a qué apunta la dama de d5 por detrás.
+Tu dama se pone entre la dama negra y g2, y ofrece el cambio. El mate en g2 ya no es posible.
+La idea de la lección: la dama a e4, entre la dama negra y g2.
+Salva tu dama en una casilla que corte el camino de la dama negra hacia g2.
+La dama negra da mate en g2.
+Sus propios jaques
+Los jaques del rival son su última arma: un jaque que gana una pieza, o jaques sin fin. Antes de cada jugada, mira dónde pueden dar jaque su dama y sus torres, y no les dejes nada.
+El peón de b2 va a convertirse en dama, y el peón de h7 se puede capturar. Mira primero dónde puede dar jaque la dama negra. Busca un jaque tuyo que lo resuelva todo.
+El rey negro tiene que moverse, y tu dama captura el peón de b2. Al capturar en h7, dejabas que la dama negra diera jaque en f4 atacando tu caballo.
+La idea de la lección: la dama a h8, un jaque que también apunta a b2.
+Busca el jaque de tu dama que también apunta al peón de b2.
+La dama negra da jaque en f4 y ataca tu caballo de d2.
+El peón de g6 se puede capturar. Antes, mira los jaques que la torre de d2 puede dar a tu rey. Busca mejor un jaque tuyo.
+Tu peón da jaque. Si el rey lo captura, tu dama da mate en e5. Al capturar en g6, dejabas que la torre negra empezara sus jaques en d3.
+La idea de la lección: el peón a f6, un jaque que no les deja nada a las negras.
+No captures en g6: busca un jaque con tu peón.
+La torre negra da jaque en d3, y sus jaques ya no se acaban.
+Defenderlo todo
+Antes de jugar, comprueba que cada una de tus piezas sigue defendida o fuera de alcance. Una pieza dejada sola es la oportunidad que espera el rival.
+El peón de a5 se puede capturar. Pero mira tus piezas: ¿cuál ataca la torre negra? Defiéndela.
+Tu torre defiende tu alfil de d3. Si hubieras capturado en a5, la torre negra capturaba tu alfil.
+La idea de la lección: la torre a d5, que defiende tu alfil.
+Busca la casilla donde tu torre defiende el alfil de d3.
+La torre negra captura tu alfil de d3.
+La dama negra viene a atacar tu alfil de g4, que nada defiende. El peón de d5 te tienta: defiende primero tu alfil.
+Tu dama defiende el alfil. Al capturar en d5, dejabas que la dama negra capturara tu alfil con jaque.
+La idea de la lección: la dama a c8, que defiende tu alfil.
+Busca una casilla desde la que tu dama defienda el alfil de g4.
+El jefe: sin temblar
+El ordenador juega en el nivel 3, sin una torre. Tu partida está ganada desde el principio: te toca no devolverle nada. Sin reloj, y puedes deshacer una jugada.
+Jefe derrotado. Sabes ganar una partida ganada.

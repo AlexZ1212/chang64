@@ -1,0 +1,220 @@
+Meio-jogo
+Ataque o rei, escolha suas melhores peças, mire nos pontos fracos e atrapalhe os planos do adversário.
+Atacar o rei
+O rei adversário rocou: leve suas peças para perto dele, lance seus peões e expulse os defensores.
+Uma peça a mais perto do rei
+Para atacar um rei que rocou, você precisa de mais peças perto dele do que defensores. Nada para capturar? Traga mais uma peça que mire nas casas em volta do rei.
+O peão preto de g7 avançou para g6, e as pretas não têm mais bispo nas casas escuras. Coloque seu bispo na grande diagonal que leva a g7.
+Seu bispo mira em g7. Se as pretas não fizerem nada, sua dama vem para h6 e depois dá mate em g7.
+A ideia da lição: o bispo em d4, na diagonal de g7.
+Procure a casa da grande diagonal, a que vai de a1 a h8, de onde seu bispo mira em g7.
+O peão de e4 ataca sua dama. Recue a dama, mas na direção do rei preto.
+Sua dama está bem perto do rei preto, e ataca o peão de h7.
+A ideia da lição: a dama em h5, perto do rei.
+Procure a casa mais próxima do rei preto onde sua dama não pode ser capturada.
+O rei preto não tem mais peão em g7. Leve seu bispo para a grande diagonal, numa casa que seu peão defende.
+Seu bispo mira em g7 e f6, bem ao lado do rei, e seu peão de d4 o defende.
+A ideia da lição: o bispo em e5, na diagonal de g7.
+Procure a casa da grande diagonal que seu peão de d4 defende.
+A torre passa pela frente
+Uma torre atrás dos seus peões não vê o rei adversário. Suba com ela para uma fileira livre: de lá, ela pode deslizar até o rei.
+Sua torre de e1 está longe do rei preto. Suba com ela para a quarta fileira, atacando a dama preta.
+Sua torre ataca a dama. Depois, ela pode deslizar para g4 e dar xeque no rei preto.
+A ideia da lição: a torre em e4, na quarta fileira.
+Procure a casa da coluna e de onde sua torre ataca a dama de h4.
+Sua torre de d4 está numa fileira livre. Deslize-a até o rei preto, atacando a dama.
+Sua torre expulsa a dama preta, e mira em h7, ao lado do rei.
+A ideia da lição: a torre desliza para h4.
+Sua torre pode ir até a borda do tabuleiro pela fileira dela.
+Os peões ao ataque
+Quando os reis rocaram em lados opostos, seus peões podem avançar sem expor seu rei. Empurre aquele que ataca um peão na frente do rei: uma coluna vai se abrir.
+Seu rei está em c1, o rei preto em g8. Empurre o peão que ataca g6, com sua torre atrás dele.
+Seu peão ataca g6, e sua torre de h1 já está atrás dele, pronta para usar a coluna h.
+A ideia da lição: h5, para abrir a coluna h.
+Procure o peão que pode atacar o peão de g6.
+Os reis rocaram em lados opostos, e suas duas torres estão nas colunas g e h. Lance o peão que ataca g6.
+Seu peão ataca g6, e suas torres esperam atrás que as colunas se abram.
+A ideia da lição: h5, contra o peão de g6.
+Expulsar o defensor
+O cavalo de f6 costuma ser o melhor defensor do rei: ele protege h7 e bloqueia suas peças. Avance um peão que o ataque: ele precisa sair, e o rei fica menos protegido.
+O cavalo de f6 protege o rei preto. Avance um peão que o ataque.
+O cavalo está atacado por um peão. Se ele sair, não protege mais h7. Seu peão de e5 está defendido por d4.
+A ideia da lição: e5, para expulsar o cavalo de f6.
+Procure o peão que ataca o cavalo de f6, numa casa defendida por outro peão.
+Os reis rocaram em lados opostos. O cavalo de f6 protege o rei preto: expulse-o com um peão.
+Seu peão ataca o cavalo de f6 e o peão de h6. Se h6 capturar, sua torre de h1 ganha uma coluna aberta.
+A ideia da lição: g5, para expulsar o cavalo de f6.
+Procure o peão que ataca o cavalo de f6.
+A casa perto do rei
+Quando um peão na frente do rei sumiu ou avançou, ele deixa casas que nenhum peão protege mais. Instale uma peça numa delas, bem perto do rei.
+O rei preto não tem mais o peão g. Coloque sua dama bem perto dele, numa casa que nenhum peão preto pode atacar.
+Sua dama está em h6, e nenhum peão preto vai poder expulsá-la. Seu bispo de g5 pode vir para f6.
+A ideia da lição: a dama em h6.
+Procure a casa da coluna h, bem perto do rei, onde sua dama está a salvo.
+Os peões de f6 e h6 avançaram: nenhum peão preto protege mais g6. Coloque sua dama nessa casa.
+Sua dama está bem perto do rei preto, e nenhum peão vai poder expulsá-la. Com seu cavalo, ela mira em g7.
+A ideia da lição: a dama em g6.
+Procure a casa na frente do rei que nenhum peão preto protege.
+O chefão: ao ataque
+O computador joga no nível 4, mas começa sem o cavalo de g8: o rei dele terá um defensor a menos. Roque, traga suas peças e ataque.
+Chefão derrotado. Você soube atacar um rei mal defendido.
+Peças boas e peças ruins
+Uma peça é boa quando tem espaço e nenhum peão pode expulsá-la. Instale as suas e prenda as do adversário.
+A casa de onde nenhum peão expulsa
+Um cavalo é muito forte numa casa que nenhum peão adversário pode atacar, nem agora nem depois. Encontre essa casa e instale-o nela.
+As pretas não têm mais o peão c, e o peão e delas já está em e5. Seu cavalo de c3 tem uma casa no centro que nenhum peão preto vai poder atacar. Encontre-a.
+Seu cavalo está em d5, e nenhum peão preto vai poder expulsá-lo. Além disso, ele ataca a dama de f6.
+A ideia da lição: o cavalo em d5.
+Procure a casa logo na frente do peão preto de d6.
+As pretas não têm mais o peão b, e o peão d delas está em d5. Instale seu cavalo de b3 na casa que seu peão de d4 defende.
+Em c5, seu cavalo está defendido pelo seu peão de d4, e nenhum peão preto pode expulsá-lo. Ele ataca a dama de a6.
+A ideia da lição: o cavalo em c5.
+Procure a casa onde seu peão de d4 defende seu cavalo.
+As pretas não têm mais o peão f. Instale seu cavalo na casa que seu peão de d4 defende e que nenhum peão preto pode atacar.
+Em e5, seu cavalo está defendido por d4, e nenhum peão preto vai poder expulsá-lo. Ele ataca o peão de c6.
+A ideia da lição: o cavalo em e5.
+Procure a casa na frente do peão preto de e6 que seu peão de d4 defende.
+O bispo atrapalhado pelos peões
+Um bispo cujos peões estão em casas da cor dele tem pouco espaço: é um bispo ruim. Coloque seus peões na outra cor, para abrir linhas para ele.
+Seu bispo de e2 anda nas casas claras, como seus peões de c4, d5 e e4: eles fecham o caminho dele. Empurre um desses peões para uma casa escura.
+Seu peão de c5 ataca d6, e a casa c4 está livre: seu bispo pode sair por ali.
+A ideia da lição: c5, para liberar seu bispo.
+Procure o peão que, ao avançar, libera uma casa para seu bispo.
+Seus peões de c4, d5 e e4 estão em casas claras, como seu bispo de e2. Avance um peão para dar espaço ao seu bispo.
+Seu peão de c5 ataca d6. Sua torre de c2 o apoia, e seu bispo pode sair por c4.
+O bispo sai da corrente
+Se seu bispo está preso atrás dos peões, faça-o passar na frente deles, para uma diagonal livre.
+Seu bispo de c1 anda nas casas escuras, como seus peões de c3, d4 e e5. Faça-o passar na frente dos peões, para uma casa onde ele tenha espaço.
+Em g5, seu bispo está na frente dos peões, e enxerga até d8.
+A ideia da lição: o bispo em g5, na frente dos peões.
+Procure a casa mais avançada da diagonal c1-h6 onde seu bispo não pode ser capturado.
+Seu bispo de e1 está atrás dos seus peões de c3, d4 e e5, em casas escuras como ele. Coloque-o na diagonal livre que leva a h6.
+Em d2, seu bispo enxerga a diagonal até h6.
+A ideia da lição: o bispo na diagonal c1-h6.
+Procure a casa de onde seu bispo enxerga até h6.
+Prender uma peça adversária
+Uma peça que não tem mais nenhuma casa livre está em perigo. Feche a última saída dela, muitas vezes com um peão.
+O bispo preto de h2 veio bem perto do seu rei. Avance um peão para fechar a saída dele.
+O bispo de h2 não pode mais sair: seu rei protege g1, e seu peão de f2 defende g3. Seu rei vai vir capturá-lo.
+A ideia da lição: g3, para prender o bispo.
+Procure o peão que fecha a diagonal do bispo de h2.
+O bispo preto de h4 está quase preso: a única casa livre dele, g3, é protegida pelos seus peões. Ataque-o com um peão.
+Seu peão de g3 ataca o bispo, que não pode ir a lugar nenhum. Se ele capturar seu peão, você recaptura.
+A ideia da lição: g3, contra o bispo preso.
+Procure o peão que pode atacar o bispo de h4.
+O rei vira uma boa peça
+Quando as damas saíram do tabuleiro, seu rei não tem muito a temer. Avance-o para o centro: ele vira uma peça a mais.
+Resta só um bispo de cada lado. Seu rei não teme mais os xeques: aproxime-o do centro.
+Seu rei parte para o centro. De lá, ele vai poder ajudar seus peões e seu bispo.
+A ideia da lição: o rei para o centro.
+Procure o lance de rei que o aproxima do centro.
+Resta só um cavalo de cada lado. Antes de mexer seu cavalo, aproxime seu rei do centro.
+Seu rei parte para o centro, onde vai ser mais útil do que no canto.
+O chefão: as peças boas
+Uma partida já começada, contra o computador no nível 2. Coloque suas peças em casas de onde nenhum peão as expulse, expulse as dele e vença.
+Chefão derrotado. Suas peças valiam mais que as dele.
+As fraquezas
+Um peão que nenhum outro peão pode defender é um alvo. Mire nele, bloqueie-o e crie fraquezas no campo adversário.
+O peão sozinho
+Um peão sem vizinho nas colunas do lado se chama peão isolado. Nenhum peão pode defendê-lo: ataque-o com uma peça a mais.
+O peão de d5 não tem vizinho nas colunas c e e: nenhum peão vai poder defendê-lo. Ataque-o com sua torre.
+Sua torre ataca d5. Para mantê-lo, as pretas vão ter que defendê-lo com uma peça.
+A ideia da lição: a torre contra o peão isolado.
+Coloque sua torre na coluna do peão isolado.
+Seu cavalo ataca o peão isolado de d5, e a torre de f5 o defende. Acrescente uma peça contra ele.
+Duas peças suas atacam d5, e só uma o defende.
+A ideia da lição: uma peça a mais contra d5.
+Procure a peça que pode mirar em d5 num lance.
+Sua torre ataca o peão isolado de d5, e a torre de d6 o defende. Traga seu bispo contra ele.
+Sua torre e seu bispo atacam d5, e só uma peça o defende.
+Procure a casa de onde seu bispo mira em d5.
+Bloquear o peão isolado
+Logo na frente de um peão isolado, há uma casa que nenhum peão adversário protege. Coloque uma peça ali: o peão não pode mais avançar.
+Logo na frente do peão isolado de d5, a casa d4 é sua: nenhum peão preto pode atacá-la. Coloque seu cavalo ali.
+Seu cavalo bloqueia o peão de d5, e seu peão de e3 o defende.
+A ideia da lição: uma peça em d4, na frente do peão isolado.
+Procure a casa logo na frente do peão de d5.
+Coloque seu bispo na casa logo na frente do peão isolado de d5.
+Seu bispo bloqueia d5. Nenhum peão preto vai poder expulsá-lo, e seu peão de e3 o defende.
+Os peões dobrados
+Dois peões um atrás do outro na mesma coluna se defendem mal. Mire no da frente.
+As pretas têm dois peões na coluna c, um atrás do outro. O de trás não pode defender o da frente. Ataque c6 com sua torre.
+Sua torre ataca c6, e o peão de c7 não pode defendê-lo.
+A ideia da lição: a torre contra o peão de c6.
+Coloque sua torre na coluna dos peões dobrados.
+Os peões de c6 e c7 estão um atrás do outro. Coloque seu cavalo numa casa de onde ele ataque c6 e onde seu peão de d4 o defenda.
+Seu cavalo ataca c6 e f7, e seu peão de d4 o defende.
+A ideia da lição: o cavalo contra o peão de c6.
+Procure a casa que seu peão de d4 defende, de onde o cavalo ataca c6.
+O peão atrasado
+Um peão que os vizinhos deixaram para trás não pode mais ser defendido por eles. Ataque-o com suas peças.
+O peão de e5 foi para a frente, e o peão de d6 ficou para trás: nenhum peão pode mais defendê-lo. Ataque-o com seu cavalo.
+Seu cavalo ataca d6, e nenhum peão preto pode defendê-lo.
+A ideia da lição: o cavalo contra o peão de d6.
+Procure a casa de onde seu cavalo ataca d6.
+O peão de d6 ficou atrás do peão de e5. Ataque-o com seu cavalo.
+Criar uma fraqueza
+Nenhuma fraqueza no campo adversário? Avance um peão contra os dele para criar uma.
+Os peões pretos se seguram bem. Empurre seu peão de b4 contra o peão de c6.
+Seu peão ataca c6. Se c6 capturar, o peão de d5 vai ficar sem vizinho: vai ficar isolado.
+A ideia da lição: b5, contra o peão de c6.
+Procure o peão que pode atacar o peão de c6.
+Avance um peão contra o peão de c6, para quebrar a corrente de peões pretos.
+Seu peão ataca c6. Se c6 capturar, o peão de d5 vai ficar isolado.
+O chefão: os pontos fracos
+Uma partida já começada, contra o computador no nível 3. Os peões de f7 e f5 dele estão dobrados, e os peões de d6 e h5 não têm vizinho: mire neles e vença.
+Chefão derrotado. Você soube mirar nos pontos fracos dele.
+Atrapalhar os planos
+Antes de jogar, pergunte-se o que o adversário quer fazer, e impeça. Às vezes, é ele que fica sem nenhum lance bom.
+O que ele quer jogar?
+Antes de jogar, imagine que a vez é do adversário. Que lance ele faria? Se esse lance é perigoso, impeça-o primeiro.
+Se fosse a vez das pretas, o cavalo delas pularia para g4, e a dama daria mate em h2. Impeça esse pulo com sua dama.
+Sua dama protege g4: o cavalo não pode mais ir para lá. Ela também ataca o cavalo de f6 e o peão de d5.
+A ideia da lição: a dama em f3, que protege g4.
+Procure a casa de onde sua dama protege g4 e também ataca o cavalo de f6.
+Se fosse a vez das pretas, o cavalo de f7 viria para d6, logo na frente do seu peão de d5. Coloque sua torre numa casa de onde ela proteja d6.
+Sua torre protege d6: se o cavalo vier para lá, você o captura. Ela também ataca os peões de b6 e g6.
+A ideia da lição: a torre em e6, que protege d6.
+Procure a casa da coluna e de onde sua torre protege d6.
+Se fosse a vez das pretas, a torre delas viria para d6, na coluna aberta. Pegue essa coluna antes dela.
+Sua torre domina a coluna d: se a torre preta vier para d6, você a captura.
+A ideia da lição: a torre em d4, na coluna aberta.
+Procure a casa da coluna d aonde sua torre chega num lance.
+Parar o avanço
+Um peão adversário quer avançar para expulsar sua peça? Impeça: bloqueie-o com um peão, ou proteja a casa para onde ele quer ir.
+Se fosse a vez das pretas, o peão de h5 avançaria para h4 para expulsar seu cavalo de g3. Bloqueie-o.
+Seu peão de h4 bloqueia o peão de h5, e ataca o peão de g5.
+A ideia da lição: h4, na frente do peão de h5.
+Procure o peão que pode se colocar logo na frente do peão de h5.
+Se fosse a vez das pretas, o peão de f7 avançaria para f6 para expulsar sua torre de g5. Proteja a casa f6 com seu cavalo.
+Seu cavalo protege f6: se o peão de f7 vier para lá, seu cavalo pode capturá-lo.
+A ideia da lição: o cavalo protege f6.
+Procure a casa de onde seu cavalo protege f6, sem que um peão possa capturá-lo.
+Proteger a casa de entrada
+Uma torre adversária quer entrar no seu campo por uma coluna aberta? Proteja a casa por onde ela entraria, antes que ela chegue.
+Se fosse a vez das pretas, a torre delas desceria para d2, na sua segunda fileira, para atacar seus peões. Proteja a casa d2 com seu cavalo.
+Seu cavalo protege d2: se a torre vier para lá, você a captura.
+A ideia da lição: o cavalo protege d2.
+Procure a casa de onde seu cavalo protege d2.
+A torre preta quer entrar em d2 pela coluna aberta. Proteja essa casa com seu cavalo.
+O zugzwang
+Às vezes, o adversário gostaria de passar a vez: cada lance dele estraga a posição. Isso se chama zugzwang. Jogue um lance que o deixe nesse aperto.
+O rei preto está preso em a8, ao lado do cavalo. Avance seu rei para que nem o rei preto nem o cavalo tenham uma casa segura.
+Zugzwang: as pretas precisam jogar, e cada lance de cavalo o perde.
+A ideia da lição: o rei em b6.
+Procure a casa do seu rei que protege a7, b7, a6 e c6.
+O rei preto está no canto a1. Coloque seu rei na casa que tira dele a2 e b2: o cavalo vai ter que se mexer.
+Zugzwang: as pretas só têm lances de cavalo, e cada um o perde.
+A ideia da lição: o rei em b3.
+Procure a casa do seu rei que protege a2, b2, a3 e c3.
+O lance de espera
+Quando o adversário está travado, não mude nada: jogue um lance pequeno que não estrague nada, e é ele que precisa ceder.
+O cavalo de b8 não tem nenhuma casa segura, e o rei preto não pode se mexer. Jogue um lance que não mude nada disso.
+As pretas precisam jogar, e cada lance de cavalo o perde.
+A ideia da lição: um lance de espera.
+Seu rei e seu peão de e6 seguram o cavalo. Procure um lance com seu outro peão.
+Seu rei e seu peão de d6 prendem o rei preto e o cavalo dele. Jogue um lance que deixe tudo no lugar.
+Seu rei e seu peão de d6 seguram o cavalo. Procure um lance com seu outro peão.
+O chefão: um lance à frente
+Uma partida já começada, contra o computador no nível 3. Antes de cada lance, pergunte-se o que ele quer jogar. Impeça os planos dele e vença.
+Chefão derrotado. Você estava sempre um lance à frente.

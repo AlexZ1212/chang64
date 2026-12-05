@@ -1,0 +1,12 @@
+## X 5 pieces, materiel 1 | 8/1K3P2/8/1R6/3r2k1/8/8/8 w - - 0 63 | avant c4d4
+   f8=Q:666 Kc8:450 f8=R:356 Rd5:238 Rf5:224 Rg5+:223 | ecart 216 | echecs Rg5+:223
+   bon : f8=Q Ra4 Qf5+ Kh4 Qg5+ Kh3 Rb3+
+   tentant f8=Q (666) : f8=Q Rf4 Qg7+ Kf3 Rb3+
+## X 5 pieces, materiel -1 | 8/8/2p5/8/4R3/2k1K3/r7/8 w - - 4 55 | avant c4c3
+   Re5:-18 Re8:-296 Rf4:-311 Re6:-321 Re7:-321 Kf4:-327 | ecart 278 | echecs Rc4+:-983
+   bon : Re5 Kc4 Re4+ Kb3 Kd3 Ra7 Kd2
+   tentant Re5 (-18) : Re5 Kc4 Re4+ Kb3 Kd3
+## X 5 pieces, materiel 1 | 8/2P4R/1K3k2/8/8/6r1/8/8 w - - 9 65 | avant g5g3
+   c8=Q:973 Rh6+:483 Rh5:478 Rh8:469 Rh4:454 Kb7:451 | ecart 490 | echecs Rh6+:483 Rf7+:234
+   bon : c8=Q Rb3+ Ka5 Rb1 Qc3+ Kg5 Qe5+
+   tentant c8=Q (973) : c8=Q Rb3+ Ka5 Rb6 Qc3+

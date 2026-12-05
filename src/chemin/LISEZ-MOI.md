@@ -16,6 +16,9 @@ on construit le site.
 | `mattour.json`, `roipions.json`, `contrepion.json` | Chapitres 17 à 19, section « Finales » (2026-12-02). Écrits par `design/apprendre/finales/fabrique.js`. |
 | `blancs.json`, `noirs.json` | Chapitres 20 et 21, section « Ouvertures » (2026-12-03). Écrits par `design/apprendre/ouvertures/fabrique.js`. |
 | `parer.json`, `sauver.json`, `intermediaire.json` | Chapitres 22 à 24, section « Défendre et sauver » (2026-12-03). Écrits par `design/apprendre/defendre/fabrique.js`. |
+| `revue.json`, `calculer.json`, `conclure.json` | Chapitres 25 à 27, section « Penser avant de jouer » (2026-12-05). Écrits par `design/apprendre/penser/fabrique.js`. |
+| `attaque.json`, `bonnespieces.json`, `faiblesses.json`, `prophylaxie.json` | Chapitres 28 à 31, section « Milieu de partie » (2026-12-05). Écrits par `design/apprendre/milieu/fabrique.js`. Les boss 29 à 31 partent d'une partie déjà commencée (`BOSS_MILIEU` dans `check_chemin_positions.js`). |
+| `tours.json`, `pionpasse.json`, `damepion.json`, `matsrares.json` | Chapitres 32 à 35, section « Finales avancées » (2026-12-05). Écrits par `design/apprendre/finales2/fabrique.js`. |
 | `placement.json` | Les dix positions du test de placement. |
 
 Tout texte est un objet aux dix langues : `{ "en": "…", "fr": "…", "es": "…",
@@ -84,6 +87,10 @@ les badges des bases (décision d'Alexandre du 01/12).
   cavalier (22), niveau 2 avec deux pions de moins chez les Blancs (23), niveau 4
   avec deux pions de moins (24). Avec `"nulle": true` (chapitre 23 seulement), une
   nulle bat le boss.
+  Section Penser avant de jouer (`BOSS_TACTIQUE`, QCM du 05/12) : niveau 3 sans un
+  fou (25), niveau 4 sans un cavalier (26), niveau 3 sans une tour (27).
+  Section Finales avancées (`BOSS_FINALE`, QCM du 05/12) : quatre finales
+  gagnantes, niveau 3 (32 à 35) ; une nulle compte comme une défaite.
 
 Ne jamais retirer ni déplacer une leçon d'un chapitre déjà publié : la
 progression des joueurs est notée par numéro de leçon. On peut en ajouter à la
@@ -159,6 +166,14 @@ autres ; sinon, changer la position.
 Section Finales, chapitre 17 (roi et tour contre roi) : mêmes champs, mais tout
 coup ou presque gagne. `sol` est le mat le plus court, `fautes` les coups qui ne
 gagnent plus (tour perdue ou pat), et c'est `table` qui vérifie, pas Stockfish.
+
+Section Finales avancées (chapitres 32 à 35, 2026-12-05) : deux champs lus
+seulement par le contrôle, jamais par la page. `gagneTout` (`true`) : finale où
+presque tout gagne ; un coup accepté garde le gain, une faute ne gagne plus, tout
+autre coup gagne encore (un doute est rejugé à la profondeur 17). `mur` (`true`) :
+deux fous contre roi seul ; le contrôle calcule exactement le mur le plus serré et
+les coups qui perdent un fou ou font pat (`tests/outils/finales_fous.js`).
+`CHEMIN_SEUL=tours,damepion` ne contrôle que les chapitres cités.
 
 ## Le test de placement
 

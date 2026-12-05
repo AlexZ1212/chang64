@@ -1,0 +1,15 @@
+{
+ "28.1.1": {
+  "fen": "r1b2rk1/1p3p1p/p3p1p1/q2n4/2B5/2P1BP2/P1PQ2PP/2KRR3 w - - 0 1",
+  "idee": "e3d4",
+  "top": 173,
+  "bons": [
+   "e3d4"
+  ],
+  "ideeOk": true,
+  "prisesBonnes": [],
+  "refus": "c4d5:116",
+  "vide": 57,
+  "tete": "Bd4:160/173 Bxd5:124/116 Kb2:28/45 Bh6:-87/0 Bb3:6/-2 Qd4:-53/-21 Qd3:-123/-135"
+ }
+}

@@ -36,9 +36,9 @@ const CHAPITRES = PLAN.slice(1), BOSS = CHAPITRES.filter(id => CH[id].boss);
    boss » et « Sommet » restent les leurs, « Tacticien » couvre les chapitres
    de tactique. */
 const FIN_BASES = SECTIONS.length > 1 ? PLAN.indexOf(SECTIONS[1].de) : PLAN.length;
-const BASES = PLAN.slice(1, FIN_BASES), FIN_TACTIQUE = SECTIONS.length > 2 ? PLAN.indexOf(SECTIONS[2].de) : PLAN.length, TACTIQUE = PLAN.slice(FIN_BASES, FIN_TACTIQUE), FIN_STRATEGIE = SECTIONS.length > 3 ? PLAN.indexOf(SECTIONS[3].de) : PLAN.length, STRATEGIE = PLAN.slice(FIN_TACTIQUE, FIN_STRATEGIE), FIN_FINALES = SECTIONS.length > 4 ? PLAN.indexOf(SECTIONS[4].de) : PLAN.length, FINALES = PLAN.slice(FIN_STRATEGIE, FIN_FINALES), FIN_OUVERTURES = SECTIONS.length > 5 ? PLAN.indexOf(SECTIONS[5].de) : PLAN.length, OUVERTURES = PLAN.slice(FIN_FINALES, FIN_OUVERTURES), FIN_DEFENDRE = SECTIONS.length > 6 ? PLAN.indexOf(SECTIONS[6].de) : PLAN.length, DEFENDRE = PLAN.slice(FIN_OUVERTURES, FIN_DEFENDRE), FINALES2 = PLAN.slice(FIN_DEFENDRE), BOSS_BASES = BASES.filter(id => CH[id].boss);
+const BASES = PLAN.slice(1, FIN_BASES), FIN_TACTIQUE = SECTIONS.length > 2 ? PLAN.indexOf(SECTIONS[2].de) : PLAN.length, TACTIQUE = PLAN.slice(FIN_BASES, FIN_TACTIQUE), FIN_STRATEGIE = SECTIONS.length > 3 ? PLAN.indexOf(SECTIONS[3].de) : PLAN.length, STRATEGIE = PLAN.slice(FIN_TACTIQUE, FIN_STRATEGIE), FIN_FINALES = SECTIONS.length > 4 ? PLAN.indexOf(SECTIONS[4].de) : PLAN.length, FINALES = PLAN.slice(FIN_STRATEGIE, FIN_FINALES), FIN_OUVERTURES = SECTIONS.length > 5 ? PLAN.indexOf(SECTIONS[5].de) : PLAN.length, OUVERTURES = PLAN.slice(FIN_FINALES, FIN_OUVERTURES), FIN_DEFENDRE = SECTIONS.length > 6 ? PLAN.indexOf(SECTIONS[6].de) : PLAN.length, DEFENDRE = PLAN.slice(FIN_OUVERTURES, FIN_DEFENDRE), FIN_PENSER = SECTIONS.length > 7 ? PLAN.indexOf(SECTIONS[7].de) : PLAN.length, PENSER = PLAN.slice(FIN_DEFENDRE, FIN_PENSER), FIN_MILIEU = SECTIONS.length > 8 ? PLAN.indexOf(SECTIONS[8].de) : PLAN.length, MILIEU = PLAN.slice(FIN_PENSER, FIN_MILIEU), FINALES2 = PLAN.slice(FIN_MILIEU), BOSS_BASES = BASES.filter(id => CH[id].boss);
 const DE_CHAPITRE = CHAPITRES.map(id => "ch_" + id);
-const AUTRES = ["boss_1", "boss_net", "boss_tous", "chemin_fini", "tactique_fini", "strategie_fini", "finales_fini", "ouvertures_fini", "defendre_fini", "finales5_fini", "test_fait", "test_parfait"];
+const AUTRES = ["boss_1", "boss_net", "boss_tous", "chemin_fini", "tactique_fini", "strategie_fini", "finales_fini", "ouvertures_fini", "defendre_fini", "penser_fini", "milieu_fini", "finales5_fini", "test_fait", "test_parfait"];
 const NOUVEAUX = DE_CHAPITRE.concat(AUTRES);
 const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.setItem(k, typeof o[k] === "string" ? o[k] : JSON.stringify(o[k])); } });
 /* Progressions toutes faites. Un chapitre fini : ses lecons 0 a n-1 ; son boss battu : l'indice n en plus. */
@@ -51,8 +51,8 @@ const AVANT = ["debut_1", "debut_2", "debut_3", "debut_4", "debut_5", "debut_6",
 const PROG = (debutFait, plus) => { const b = (debutFait ? AVANT : []).concat(plus || []); return { solved: 0, rating: 800, badges: b, badgeDates: Object.fromEntries(b.map((id, i) => [id, i + 1])), bx: { f: {}, j: { [AUJ]: 1 }, c: {} } }; };
 const fini = (id, boss, perdues) => { const n = CH[id].etapes.length, s = { e: n, x: 0, f: Array.from({ length: n }, (_, i) => i).concat(boss ? [n] : []) }; if (perdues) s.b = perdues; return s; };
 const chemin = (c, p) => Object.assign({ v: 2, c: c, o: [] }, p ? { p: p } : {});
-const du = w => w.eval("prog.badges.filter(id=>/^(ch_|boss_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|finales5_fini|test_)/.test(id)).sort().join()");
-const faits = w => w.eval("Object.keys(bxEtat().f).filter(id=>/^(ch_|boss_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|finales5_fini|test_)/.test(id)).sort().join()");
+const du = w => w.eval("prog.badges.filter(id=>/^(ch_|boss_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|penser_fini|milieu_fini|finales5_fini|test_)/.test(id)).sort().join()");
+const faits = w => w.eval("Object.keys(bxEtat().f).filter(id=>/^(ch_|boss_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|penser_fini|milieu_fini|finales5_fini|test_)/.test(id)).sort().join()");
 const bravoOuvert = w => !w.document.getElementById("bravo").hidden;
 const bravoNoms = w => w.eval("(bxPages||[]).map(b=>b.id).sort().join()");
 /* Joue l'exercice a l'ecran par sa premiere solution, comme le ferait un doigt. */
@@ -95,9 +95,11 @@ async function passerTest(w, reponses) {
   T("la section Finales a 3 chapitres : « Finaliste » dit vrai", FINALES.length === 3, FINALES.join());
   T("la section Ouvertures a 2 chapitres : « Grand ouvert » dit vrai", OUVERTURES.length === 2, OUVERTURES.join());
   T("la section Defendre et sauver a 3 chapitres : « Dur a cuire » dit vrai", DEFENDRE.length === 3, DEFENDRE.join());
+  T("la section Penser avant de jouer a 3 chapitres : « Tete froide » dit vrai", PENSER.length === 3, PENSER.join());
+  T("la section Milieu de partie a 4 chapitres : « Bâtisseur » dit vrai", MILIEU.length === 4, MILIEU.join());
   T("la section Finales avancees a 4 chapitres : « Fin connaisseur » dit vrai", FINALES2.length === 4, FINALES2.join());
   T("« Sommet » et « Tombeur de boss » : la condition finit par « des bases », le texte parle des bases", ["chemin_fini", "boss_tous"].every(id => { const b = CATALOGUE.find(x => x[0] === id); return / des bases$/.test(b[2]) && /bases/.test(b[5]); }));
-  T("39 badges dans la famille « apprendre », tous au catalogue", NOUVEAUX.length === 39 && NOUVEAUX.every(id => CATALOGUE.some(b => b[0] === id && b[1] === "apprendre")), NOUVEAUX.filter(id => !CATALOGUE.some(b => b[0] === id)).join());
+  T("48 badges dans la famille « apprendre », tous au catalogue", NOUVEAUX.length === 48 && NOUVEAUX.every(id => CATALOGUE.some(b => b[0] === id && b[1] === "apprendre")), NOUVEAUX.filter(id => !CATALOGUE.some(b => b[0] === id)).join());
   T("chaque chapitre apres « Je debute » a son badge, et aucun badge de chapitre n'est orphelin", dit(CATALOGUE.filter(b => /^ch_/.test(b[0])).map(b => b[0])) === dit(DE_CHAPITRE), CATALOGUE.filter(b => /^ch_/.test(b[0])).map(b => b[0]).join());
   T("la famille ne contient rien d'autre", CATALOGUE.filter(b => b[1] === "apprendre").length === NOUVEAUX.length);
   T("aucun identifiant en double dans le catalogue", new Set(CATALOGUE.map(b => b[0])).size === CATALOGUE.length);
@@ -114,14 +116,16 @@ async function passerTest(w, reponses) {
   T("aucun dessin ne reprend tel quel une medaille existante", NOUVEAUX.every(id => Object.keys(M).every(k => k === id || M[k][1] !== M[id][1])), NOUVEAUX.filter(id => Object.keys(M).some(k => k !== id && M[k][1] === M[id][1])).join(","));
   {
     /* Les pieces gardent leurs contours (regle d'Alexandre, 22/11) : six medailles de chapitre portent une piece. */
-    const pieces = ["ch_securite", "ch_mats", "ch_menaces", "ch_clouer", "ch_ouverture", "ch_finales", "ch_decouverte", "ch_detourner", "ch_surcharge", "ch_motifs", "ch_actives", "ch_echanges", "ch_planifier", "ch_mattour", "ch_roipions", "ch_contrepion", "finales_fini", "ch_blancs", "ch_noirs", "ch_parer", "ch_sauver", "ch_intermediaire", "ch_tours", "ch_pionpasse", "ch_damepion", "ch_matsrares", "finales5_fini"];
+    const pieces = ["ch_securite", "ch_mats", "ch_menaces", "ch_clouer", "ch_ouverture", "ch_finales", "ch_decouverte", "ch_detourner", "ch_surcharge", "ch_motifs", "ch_actives", "ch_echanges", "ch_planifier", "ch_mattour", "ch_roipions", "ch_contrepion", "finales_fini", "ch_blancs", "ch_noirs", "ch_parer", "ch_sauver", "ch_intermediaire", "ch_revue", "ch_calculer", "ch_conclure", "ch_tours", "ch_pionpasse", "ch_damepion", "ch_matsrares", "finales5_fini"];
     T("les pieces des medailles de chapitre (et de « Finaliste ») ont leurs contours", pieces.every(id => /stroke="var\(--oeil\)"[^>]*paint-order="stroke"/.test(M[id][1])), pieces.filter(id => !/paint-order="stroke"/.test(M[id][1])).join());
-    T("le metal monte avec le chemin : bronze (2 a 4), argent (5 a 7), or (8 et 9), puis argent (10 et 11), or (12 et 13), puis argent (14 et 15), or (16), puis argent (17 et 18), or (19), puis argent (20), or (21), puis argent (22 et 23), or (24), puis argent (32 et 33), or (34 et 35)", DE_CHAPITRE.map(id => M[id][0]).join() === "bronze,bronze,bronze,argent,argent,argent,or,or,argent,argent,or,or,argent,argent,or,argent,argent,or,argent,or,argent,argent,or,argent,argent,or,or", DE_CHAPITRE.map(id => M[id][0]).join());
+    T("le metal monte avec le chemin : bronze (2 a 4), argent (5 a 7), or (8 et 9), puis argent (10 et 11), or (12 et 13), puis argent (14 et 15), or (16), puis argent (17 et 18), or (19), puis argent (20), or (21), puis argent (22 et 23), or (24), puis argent (25 et 26), or (27), puis argent (28 a 30), or (31), puis argent (32 et 33), or (34 et 35)", DE_CHAPITRE.map(id => M[id][0]).join() === "bronze,bronze,bronze,argent,argent,argent,or,or,argent,argent,or,or,argent,argent,or,argent,argent,or,argent,or,argent,argent,or,argent,argent,or,argent,argent,argent,or,argent,argent,or,or", DE_CHAPITRE.map(id => M[id][0]).join());
     T("« Tacticien » est en or", M.tactique_fini && M.tactique_fini[0] === "or");
     T("« Stratege » est en or", M.strategie_fini && M.strategie_fini[0] === "or");
     T("« Finaliste » est en or", M.finales_fini && M.finales_fini[0] === "or");
     T("« Grand ouvert » est en or", M.ouvertures_fini && M.ouvertures_fini[0] === "or");
     T("« Dur a cuire » est en or", M.defendre_fini && M.defendre_fini[0] === "or");
+    T("« Tete froide » est en or", M.penser_fini && M.penser_fini[0] === "or");
+    T("« Bâtisseur » est en or", M.milieu_fini && M.milieu_fini[0] === "or");
     T("« Fin connaisseur » est en or", M.finales5_fini && M.finales5_fini[0] === "or");
   }
   const textes = {};
@@ -167,7 +171,7 @@ async function passerTest(w, reponses) {
     /* Les 4 badges des tournois du week-end (30/11) sont caches comme ceux des
        ligues tant qu'aucun tournoi n'a ete annonce (bxVisible). */
     const visibles = CATALOGUE.filter(b => b[1] !== "ligues" && b[1] !== "tournois").length;
-    T("le total visible : tout le catalogue moins les 4 badges de ligue et les 4 des tournois", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 315, ev("BADGES.filter(bxVisible).length") + " / " + visibles);   /* 287 depuis le badge Tout doux (28/11), 295 avec la section Tactique (01/12), 299 avec la section Strategie (02/12), 303 avec la section Finales, 306 avec la section Ouvertures (03/12), 310 avec Defendre et sauver, 315 avec les Finales avancees (05/12) */
+    T("le total visible : tout le catalogue moins les 4 badges de ligue et les 4 des tournois", ev("BADGES.filter(bxVisible).length") === visibles && visibles === 324, ev("BADGES.filter(bxVisible).length") + " / " + visibles);   /* 287 depuis le badge Tout doux (28/11), 295 avec la section Tactique (01/12), 299 avec la section Strategie (02/12), 303 avec la section Finales, 306 avec la section Ouvertures, 310 avec Defendre et sauver (03/12), 314 avec Penser avant de jouer, 319 avec le Milieu de partie, 324 avec les Finales avancees (05/12) */
     ev("menuOuvrir();menuVue('stats')"); await pause(400);
     const tuiles = [...w.document.querySelectorAll("#menuStats .menu-tuile")].map(x => net(x.textContent));
     T("Statistiques : la tuile Badges dit 0/" + visibles, tuiles.some(x => x.replace(/\s/g, "").includes("0/" + visibles)), tuiles.filter(x => /Badges/.test(x)).join(" | "));
@@ -285,6 +289,36 @@ async function passerTest(w, reponses) {
     w = await ouvrir("fr", Object.assign(avec({ "chang64:progress": PROG(false, ["debut_1", "debut_2"]), "chang64:debut": { e: 2, x: 0, f: [0, 1] }, "chang64:chemin": Object.assign(chemin(c), { o: PLAN.slice() }) }), { attente: 3200 }));
     await pause(4600);
     T("huit chapitres finis mais pas « Je debute » : pas de « Sommet »", !/chemin_fini/.test(du(w)) && /boss_tous/.test(du(w)) && BASES.every(id => du(w).includes("ch_" + id)), du(w));
+    w.close();
+  }
+
+  console.log("--- La section Penser avant de jouer : un badge par chapitre et « Tête froide » ---");
+  {
+    /* Les bases, la tactique, la strategie, les finales, les ouvertures, la defense et deux chapitres de Penser finis : son badge, pas « Tête froide ». */
+    const c = {}, DER = PENSER[2];
+    for (const id of BASES.concat(TACTIQUE, STRATEGIE, FINALES, OUVERTURES, DEFENDRE, PENSER.slice(0, 2))) c[id] = fini(id, true);
+    c[DER] = { e: 4, x: 0, f: [0, 1, 2, 3] };
+    w = await ouvrir("fr", Object.assign(avec({ "chang64:progress": PROG(true), "chang64:debut": DEBUT_FINI, "chang64:chemin": Object.assign(chemin(c), { o: PLAN.slice() }) }), { attente: 3200 }));
+    $ = id => w.document.getElementById(id); ev = s => w.eval(s);
+    await pause(4600);
+    T("deux chapitres de Penser finis : son badge, pas encore « Tête froide »", PENSER.slice(0, 2).every(id => du(w).includes("ch_" + id)) && !du(w).includes("ch_" + DER) && !/penser_fini/.test(du(w)) && /defendre_fini/.test(du(w)), du(w));
+    ev("bravoFermer();bravoFile=[]");
+    ev("cheminOuvrirChapitre(" + PLAN.indexOf(DER) + ",'apprendre')"); await pause(600);
+    ev("lecon.e=4;lecon.x=0;debutCharger()"); await pause(200);
+    const n = ev("leconEtapes()[4].exos.length");
+    for (let j = 0; j < n; j++) { await jouerExo(w); if (j < n - 1) { T("pas de « Tête froide » avant le dernier exercice (" + (j + 1) + " sur " + n + ")", !/penser_fini/.test(du(w))); $("btnDebutSuite").click(); await pause(150); } }
+    T("la derniere lecon de Penser finie : le badge du chapitre et « Tête froide »", du(w).includes("ch_" + DER) && /penser_fini/.test(du(w)), du(w));
+    await pause(1500);
+    T("la fenetre Bravo : « Tête froide » et « Sans trembler »", bravoOuvert(w) && bravoNoms(w) === ["ch_" + DER, "penser_fini"].sort().join() && ["Tête froide", "Sans trembler"].includes(net($("bravoNoms").textContent)), bravoNoms(w) + " / " + net($("bravoNoms").textContent));
+    ev("bravoFermer()");
+    w.close();
+    /* « Tête froide » ne demande pas les boss de Penser. */
+    const d = {};
+    for (const id of BASES.concat(TACTIQUE, STRATEGIE, FINALES, OUVERTURES, DEFENDRE)) d[id] = fini(id, true);
+    for (const id of PENSER) d[id] = fini(id, false);
+    w = await ouvrir("fr", Object.assign(avec({ "chang64:progress": PROG(true), "chang64:debut": DEBUT_FINI, "chang64:chemin": Object.assign(chemin(d), { o: PLAN.slice() }) }), { attente: 3200 }));
+    await pause(4600);
+    T("les lecons de Penser finies sans battre leurs boss : « Tête froide » quand meme", /penser_fini/.test(du(w)), du(w));
     w.close();
   }
 
@@ -453,7 +487,7 @@ async function passerTest(w, reponses) {
   T("« Point de depart » et « Sans faute » sont gagnes", du(w) === "test_fait,test_parfait", du(w));
   T("le test fini, la fenetre peut s'ouvrir par-dessus le resultat", ev("bravoOccupe()") === false);
   T("le nombre de positions est garde avec le resultat", JSON.parse(w.localStorage.getItem("chang64:chemin")).p.q === POSITIONS && JSON.parse(w.localStorage.getItem("chang64:chemin")).p.n === POSITIONS);
-  T("le test fait sauter tous les chapitres des bases (entree au chapitre " + (FIN_BASES + 1) + "), mais ne donne aucun badge de chapitre", ev("chemin.p.e") === PLAN[FIN_BASES] && !/ch_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|finales5_fini|boss_/.test(du(w)), du(w));
+  T("le test fait sauter tous les chapitres des bases (entree au chapitre " + (FIN_BASES + 1) + "), mais ne donne aucun badge de chapitre", ev("chemin.p.e") === PLAN[FIN_BASES] && !/ch_|chemin_fini|tactique_fini|strategie_fini|finales_fini|ouvertures_fini|defendre_fini|penser_fini|milieu_fini|finales5_fini|boss_/.test(du(w)), du(w));
   await pause(1500);
   T("la fenetre Bravo : « Sans faute » (or) puis « Point de depart » (bronze)", bravoOuvert(w) && bravoNoms(w) === "test_fait,test_parfait" && net($("bravoNoms").textContent) === "Sans faute", net($("bravoNoms").textContent));
   ev("bravoFermer()");

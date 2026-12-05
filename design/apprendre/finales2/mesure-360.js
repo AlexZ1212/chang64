@@ -28,7 +28,8 @@ const prog = { "chang64:prefs": { anim: false, son: false }, "chang64:debut": { 
     };
     await b.js("document.getElementById('tab-apprendre').click();1"); await attendre(700); await controle("chemin");
     if (DOS) await b.capture(path.join(DOS, "chemin-" + l + ".png"));
-    for (const id of ["tours", "pionpasse", "damepion", "matsrares"]) {
+    /* CHAPITRES=revue,calculer : d'autres chapitres (2026-12-05, reunion avec 25 a 31). */
+    for (const id of (process.env.CHAPITRES ? process.env.CHAPITRES.split(",") : ["tours", "pionpasse", "damepion", "matsrares"])) {
       const chap = require(path.join(SRC, "chemin", id + ".json"));
       await b.js("cheminOuvrirChapitre(" + plan.indexOf(id) + ",'apprendre');1"); await attendre(700);
       const jouer = u => b.js("(function(){const ex=leconEtapes()[lecon.e].exos[lecon.x];const m=legalCache.find(x=>game.uci(x)===" + JSON.stringify(u) + ");debutEssai(m,ex);return 1;})()");

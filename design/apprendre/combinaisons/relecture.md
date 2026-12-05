@@ -137,7 +137,7 @@ Même moulin, mais cette fois ta tour prend une pièce chaque fois qu'elle repar
 **4.2** `5rk1/3b1p2/8/p7/8/1P4R1/PB5P/7K` bon coup : g3g7, puis g8h8, g7f7, h8g8, f7g7, g8h8, g7d7 (Stockfish 20 : 17,99 ; premier coup refusé : g3g5, 1,15)
 - Consigne : Le moulin tourne deux fois : ta tour prend f7, revient en g7, puis va chercher le fou.
 - Réussi : Ta tour prend f7, revient en g7 avec échec, puis prend le fou d7, toujours avec l'échec de ton fou b2.
-- Dans la suite, à la place de g7d7, g7e7, g7f7 font aussi bien d'après Stockfish, sans être des mats : à trancher, conseil d'accepter aussi
+- Dans la suite, à la place de g7d7, g7e7, g7f7 font aussi bien d'après Stockfish, sans être des mats (accepté aussi, décision d'Alexandre du 05/12)
 
 ## Leçon 5 : Un échec, puis la dame
 Ton pion est presque au bout, mais une pièce noire le surveille. Un échec d'abord : il gagne le temps qu'il faut, ou il fait partir la pièce qui gêne.

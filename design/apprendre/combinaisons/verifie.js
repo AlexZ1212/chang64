@@ -153,7 +153,7 @@ const SAN = (f, u) => { const g = new Game(f); return g.san(coup(g, u)); };
         md.push("**" + (i + 1) + "." + (j + 1) + "** `" + F.split(" ")[0] + "` bon coup : " + ex.sol[0] + (ex.suite ? ", puis " + ex.suite.join(", ") : "") + " (Stockfish 20 : " + (Math.abs(top) >= 10000 ? "mat en " + (201 - Math.abs(top) / 100) + " coups" : (top / 100).toFixed(2).replace(".", ",")) + " ; premier coup refusé : " + refus[0].u + ", " + (Math.abs(refus[0].cp) >= 10000 ? "mat en " + (201 - Math.abs(refus[0].cp) / 100) + " coups" : (refus[0].cp / 100).toFixed(2).replace(".", ",")) + ")",
           "- Consigne : " + ex.consigne, "- Réussi : " + ex.apres);
         for (const u in ex.faux || {}) md.push("- Raté avec " + u + " : " + ex.faux[u]);
-        for (const k in AU[ex.ref] || {}) md.push("- Dans la suite, à la place de " + ex.suite[k] + ", " + AU[ex.ref][k].join(", ") + (AU[ex.ref][k].length > 1 ? " font" : " fait") + (ex.suiteMat ? " aussi bien (accepté aussi, réponse au QCM 3)" : " aussi bien d'après Stockfish, sans être des mats : à trancher, conseil d'accepter aussi"));
+        for (const k in AU[ex.ref] || {}) md.push("- Dans la suite, à la place de " + ex.suite[k] + ", " + AU[ex.ref][k].join(", ") + (AU[ex.ref][k].length > 1 ? " font" : " fait") + (ex.suiteMat ? " aussi bien (accepté aussi, réponse au QCM 3)" : " aussi bien d'après Stockfish, sans être des mats (accepté aussi, décision d'Alexandre du 05/12)"));
         md.push("");
       }
     }

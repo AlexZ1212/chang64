@@ -57,7 +57,7 @@ Partout où il y a une suite, le joueur joue chaque coup de la ligne, l'ordinate
 - Ce contrôle a fait changer quatre positions : 38.2.2 (trois mats en trois coups au lieu d'un, puis une défense plus tenace), 36.5.1 (le bon coup n'avait que 0,5 pion d'avance), 36.4.1 et 37.5.2 (à la profondeur 12, le site ne voyait pas le bon coup comme le seul).
 - 37.5.2 est passée par trois positions : dans la première, la défense de l'ordinateur n'était pas la plus tenace ; dans la deuxième, le site aurait préféré un autre coup.
 - Contrôle complet avec le moteur : 787 points, aucun échec (`verifie.js`, qui écrit `relecture.md`).
-- À trancher (05/12) : en 37.4.2, pour le dernier coup, Stockfish (profondeur 16) trouve que continuer le moulin (Te7 ou Tf7, avec échec du fou) vaut autant que prendre le fou d7. Ce ne sont pas des mats : la réponse au QCM 3 ne les couvre pas. Mon conseil : les accepter aussi, avec le même ajout au site (ils sont déjà dans `suite-aussi.json`).
+- En 37.4.2, pour le dernier coup, Stockfish (profondeur 16) trouve que continuer le moulin (Te7 ou Tf7, avec échec du fou) vaut autant que prendre le fou d7. Ce ne sont pas des mats. Décision d'Alexandre (05/12) : acceptés aussi, avec le même ajout au site.
 
 ## Les boss
 Parties jouées par l'ordinateur du site contre lui-même (`boss-joues.js`), le boss au niveau 4, quatre parties par essai :
@@ -92,7 +92,7 @@ Dans la maquette, les chapitres portent les numéros 25 à 27, et la section le 
 Les médailles : `design/badges/apprendre/planche-combinaisons-360.png`. Dessins faits avec des pièces et des pictos déjà au catalogue, dans des paires qui n'existent nulle part (rien téléchargé).
 
 ## Réponses d'Alexandre (05/12)
-A pour 1, 2, 4, 7 et 8. QCM 3 : A (les autres mats relevés par Stockfish sont acceptés ; petit ajout au site, rien de visuel, code à part si possible, sans envelopper de fonction). QCM 5 : boss 38 au niveau 3, avec un pion de moins. QCM 6 : la promotion en tour reste aux Finales avancées (leçon 35.4) ; la leçon 37.2 est remplacée par « Le moulin qui mange », placée après le premier moulin. Titre gardé : « Promouvoir et tourner ». Ensuite : relecture du français chapitre par chapitre (36, puis 37, puis 38), sans traduire avant son accord.
+A pour 1, 2, 4, 7 et 8. QCM 3 : A (les autres mats relevés par Stockfish sont acceptés ; petit ajout au site, rien de visuel, code à part si possible, sans envelopper de fonction). QCM 5 : boss 38 au niveau 3, avec un pion de moins. QCM 6 : la promotion en tour reste aux Finales avancées (leçon 35.4) ; la leçon 37.2 est remplacée par « Le moulin qui mange », placée après le premier moulin. Titre gardé : « Promouvoir et tourner ». Ensuite : relecture du français chapitre par chapitre (36, puis 37, puis 38), sans traduire avant son accord. Chapitre 36 validé le 05/12, et les coups qui continuent le moulin en 37.4.2 acceptés aussi.
 
 ## QCM (conseil en premier)
 

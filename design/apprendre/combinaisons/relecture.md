@@ -2,7 +2,7 @@
 
 Chaque position est vérifiée : Stockfish, profondeur 20, tous les coups. Aucune solution n'est une prise.
 Le bon coup est écrit « de, vers » : f1f8 veut dire que la pièce va de f1 à f8. Une lettre de plus dit la pièce choisie au bout : e7e8n fait un cavalier, c7c8r une tour.
-« Puis » : la suite, coup après coup. Le joueur joue ses coups, l'ordinateur joue les réponses. Un seul coup est accepté à chaque fois, sauf le dernier d'une suite finie par un mat : tout mat est bon.
+« Puis » : la suite, coup après coup. Le joueur joue ses coups, l'ordinateur joue les réponses. Un seul coup est accepté à chaque fois, sauf le dernier d'une suite finie par un mat (tout mat est bon) et les autres mats aussi rapides relevés par Stockfish (réponse au QCM 3).
 
 ## Section : Combinaisons
 Donner une pièce pour attirer ou couper, choisir la bonne promotion, et calculer jusqu'au mat.
@@ -44,12 +44,12 @@ Même idée avec la dame. Ta tour donne échec sur la dernière rangée, la dame
 ## Leçon 3 : Attirer le roi vers le mat
 Ta tour se donne sur la colonne h. Le roi la prend, et le voilà dans le coin. Ta dame arrive sur la colonne h avec échec, et le mat suit en h7.
 
-**3.1** `5rk1/pp3pp1/8/2q3N1/8/8/PPP4R/1K1Q4` bon coup : h2h8, puis g8h8, d1h1, h8g8, h1h7 (Stockfish 20 : mat en 2 ; premier coup refusé : d1h1, 9,06)
+**3.1** `5rk1/pp3pp1/8/2q3N1/8/8/PPP4R/1K1Q4` bon coup : h2h8, puis g8h8, d1h1, h8g8, h1h7 (Stockfish 20 : mat en 3 coups ; premier coup refusé : d1h1, 9,06)
 - Consigne : Ton cavalier garde h7. Donne ta tour en h8, puis amène ta dame sur la colonne h.
 - Réussi : Le roi a pris ta tour. Ta dame donne échec en h1, le roi revient en g8, et ta dame fait mat en h7, gardée par le cavalier.
-- Dans la suite, à la place de d1h1, d1h5 fait aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de d1h1, d1h5 fait aussi bien (accepté aussi, réponse au QCM 3)
 
-**3.2** `5rk1/pp3pp1/8/q7/8/3B3R/PPP1Q3/2K5` bon coup : h3h8, puis g8h8, e2h2, a5h5, h2h5, h8g8, h5h7 (Stockfish 20 : mat en 3 ; premier coup refusé : d3h7, mat en 9)
+**3.2** `5rk1/pp3pp1/8/q7/8/3B3R/PPP1Q3/2K5` bon coup : h3h8, puis g8h8, e2h2, a5h5, h2h5, h8g8, h5h7 (Stockfish 20 : mat en 4 coups ; premier coup refusé : d3h7, mat en 10 coups)
 - Consigne : Ici, c'est ton fou qui garde h7. Donne ta tour en h8, puis ta dame vient sur la colonne h.
 - Réussi : La dame noire se met devant la tienne en h5. Tu la prends avec échec, et ta dame fait mat en h7, gardée par le fou.
 
@@ -87,7 +87,7 @@ L'ordinateur joue au niveau 4, mais il lui manque un cavalier. Cherche les cases
 Gagné : Boss battu. Tu sais attirer et couper.
 
 # Chapitre 37 : Promouvoir et tourner
-Faire un cavalier ou une tour au lieu d'une dame, mater avec la dame neuve, et le moulin.
+Faire un cavalier au lieu d'une dame, mater avec la dame neuve, et le moulin.
 
 ## Leçon 1 : Le cavalier qui fait dame
 Ton pion arrive au bout. Une dame ne sert à rien ici : un cavalier, lui, donne échec et attaque la dame en même temps.
@@ -102,43 +102,42 @@ Ton pion arrive au bout. Une dame ne sert à rien ici : un cavalier, lui, donne 
 - Réussi : Ton cavalier donne échec en c8 et attaque la dame e7 : tu la prends.
 - Raté avec c7c8q : Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier.
 
-## Leçon 2 : La tour plutôt que la dame
-Les pions noirs sont bloqués, et le roi noir n'a presque plus de cases. Une dame lui prendrait la dernière : il n'aurait plus aucun coup sans être en échec. C'est pat, et nulle. Une tour lui laisse une case, et le mat suit.
-
-**2.1** `8/k1P5/2K5/7p/7P/1p6/1P6/8` bon coup : c7c8r, puis a7a6, c8a8 (Stockfish 20 : mat en 1 ; premier coup refusé : c6d7, mat en 6)
-- Consigne : Fais une nouvelle pièce en c8, mais pas une dame : avec elle, c'est pat.
-- Réussi : Avec une tour, le roi noir a encore la case a6. Il y va, et ta tour fait mat en a8.
-- Raté avec c7c8q : Pat : le roi noir n'a plus aucun coup, et il n'est pas en échec. C'est nulle. Prends une tour.
-
-**2.2** `8/5P1k/5K2/p7/P1p5/2P5/8/8` bon coup : f7f8r, puis h7h6, f8h8 (Stockfish 20 : mat en 1 ; premier coup refusé : f6g5, 72,26)
-- Consigne : Même piège dans l'autre coin. Choisis bien ta nouvelle pièce.
-- Réussi : Avec une tour, le roi noir a encore la case h6. Il y va, et ta tour fait mat en h8.
-- Raté avec f7f8q : Pat : le roi noir n'a plus aucun coup, et il n'est pas en échec. C'est nulle. Prends une tour.
-
-## Leçon 3 : La dame neuve fait mat
+## Leçon 2 : La dame neuve fait mat
 Ton pion fait dame avec échec. Ne t'arrête pas là : avec ta nouvelle dame et tes autres pièces, continue les échecs jusqu'au mat.
 
-**3.1** `7k/2P4p/1b6/p3r3/P6P/7R/6P1/5R1K` bon coup : c7c8q, puis b6d8, c8d8, e5e8, f1f8, e8f8, d8f8 (Stockfish 20 : mat en 3 ; premier coup refusé : c7c8r, mat en 5)
+**2.1** `7k/2P4p/1b6/p3r3/P6P/7R/6P1/5R1K` bon coup : c7c8q, puis b6d8, c8d8, e5e8, f1f8, e8f8, d8f8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : c7c8r, mat en 6 coups)
 - Consigne : Fais dame avec échec, puis cherche le mat sur la dernière rangée. Une tour se donne en chemin.
 - Réussi : Ta dame prend le fou d8. La tour noire se met devant, ta tour se donne en f8, et quand la tour noire la prend, ta dame fait mat en f8.
-- Dans la suite, à la place de f1f8, d8f6 fait aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de f1f8, d8f6 fait aussi bien (accepté aussi, réponse au QCM 3)
 
-**3.2** `8/5Pk1/r6p/p2p4/3N2n1/R3P3/4P1B1/5R1K` bon coup : f7f8q, puis g7h7, f8e7, h7g6, e7f7, g6g5, d4f3 (Stockfish 20 : mat en 3 ; premier coup refusé : d4e6, mat en 6)
+**2.2** `8/5Pk1/r6p/p2p4/3N2n1/R3P3/4P1B1/5R1K` bon coup : f7f8q, puis g7h7, f8e7, h7g6, e7f7, g6g5, d4f3 (Stockfish 20 : mat en 4 coups ; premier coup refusé : d4e6, mat en 7 coups)
 - Consigne : Fais dame avec échec, puis pousse le roi noir avec ta dame. Ton cavalier donne le dernier coup.
 - Réussi : Ta dame chasse le roi de h7 à g5, et ton cavalier fait mat en f3.
 
-## Leçon 4 : Le moulin
+## Leçon 3 : Le moulin
 Ta tour donne échec en se mettant devant ton fou, sur la diagonale du roi. Dès qu'elle repart, c'est ton fou qui donne échec : ta tour peut aller où elle veut. C'est l'idée du moulin.
 
-**4.1** `5rk1/qpR4p/8/8/8/1P6/PB4PP/7K` bon coup : c7g7, puis g8h8, g7g5, a7d4, b2d4, f8f6, d4f6 (Stockfish 20 : mat en 3 ; premier coup refusé : c7c1, -6,26)
+**3.1** `5rk1/qpR4p/8/8/8/1P6/PB4PP/7K` bon coup : c7g7, puis g8h8, g7g5, a7d4, b2d4, f8f6, d4f6 (Stockfish 20 : mat en 4 coups ; premier coup refusé : c7c1, -6,26)
 - Consigne : Mets ta tour devant ton fou, avec échec. Puis fais-la repartir : ton fou donnera échec.
 - Réussi : Le roi va en h8. Ta tour repart, ton fou donne échec. La dame noire se met devant, ton fou la prend, la tour noire se met devant à son tour, et ton fou fait mat en f6.
-- Dans la suite, à la place de g7g5, g7g6, g7g4, g7g3 font aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de g7g5, g7g6, g7g4, g7g3 font aussi bien (accepté aussi, réponse au QCM 3)
 
-**4.2** `q4rk1/1pR4p/8/8/3B4/8/PP4PP/6K1` bon coup : c7g7, puis g8h8, g7g4, f8f6, d4f6 (Stockfish 20 : mat en 2 ; premier coup refusé : h2h3, -5,37)
+**3.2** `q4rk1/1pR4p/8/8/3B4/8/PP4PP/6K1` bon coup : c7g7, puis g8h8, g7g4, f8f6, d4f6 (Stockfish 20 : mat en 3 coups ; premier coup refusé : h2h3, -5,37)
 - Consigne : Même idée, avec ton fou en d4.
 - Réussi : Le roi va en h8. Ta tour repart, ton fou donne échec, la tour noire se met devant, et ton fou fait mat en f6.
-- Dans la suite, à la place de g7g4, g7g6, g7g5, g7g3 font aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de g7g4, g7g6, g7g5, g7g3 font aussi bien (accepté aussi, réponse au QCM 3)
+
+## Leçon 4 : Le moulin qui mange
+Même moulin, mais cette fois ta tour prend une pièce chaque fois qu'elle repart. À chaque départ, ton fou donne échec : les Noirs doivent s'occuper de leur roi, et ta tour mange ce qu'elle veut.
+
+**4.1** `5rk1/pp1n1p2/8/8/8/1P4R1/PB5P/7K` bon coup : g3g7, puis g8h8, g7f7 (Stockfish 20 : 7,73 ; premier coup refusé : b2g7, 1,26)
+- Consigne : Mets ta tour en g7 avec échec, puis prends le pion f7 : ton fou donnera échec.
+- Réussi : Le roi va en h8. Ta tour prend f7, et ton fou donne échec. Ta tour attaque aussi la tour f8, et les Noirs doivent d'abord parer l'échec.
+
+**4.2** `5rk1/3b1p2/8/p7/8/1P4R1/PB5P/7K` bon coup : g3g7, puis g8h8, g7f7, h8g8, f7g7, g8h8, g7d7 (Stockfish 20 : 17,99 ; premier coup refusé : g3g5, 1,15)
+- Consigne : Le moulin tourne deux fois : ta tour prend f7, revient en g7, puis va chercher le fou.
+- Réussi : Ta tour prend f7, revient en g7 avec échec, puis prend le fou d7, toujours avec l'échec de ton fou b2.
+- Dans la suite, à la place de g7d7, g7e7, g7f7 font aussi bien d'après Stockfish, sans être des mats : à trancher, conseil d'accepter aussi
 
 ## Leçon 5 : Un échec, puis la dame
 Ton pion est presque au bout, mais une pièce noire le surveille. Un échec d'abord : il gagne le temps qu'il faut, ou il fait partir la pièce qui gêne.
@@ -148,10 +147,10 @@ Ton pion est presque au bout, mais une pièce noire le surveille. Un échec d'ab
 - Réussi : Le roi s'écarte, et tu prends la tour d8. Si le roi reprend en d8, il est trop loin pour arrêter ton pion a6.
 - Raté avec a6a7 : La tour d8 revient en a8, et ton pion est arrêté. Échange d'abord les tours.
 
-**5.2** `5k2/2R5/4P1Pp/2p2K2/r3PP2/8/8/8` bon coup : e6e7, puis f8e8, g6g7, e8f7, e7e8q, f7e8, g7g8q (Stockfish 20 : mat en 3 ; premier coup refusé : g6g7, mat en 5)
+**5.2** `5k2/2R5/4P1Pp/2p2K2/r3PP2/8/8/8` bon coup : e6e7, puis f8e8, g6g7, e8f7, e7e8q, f7e8, g7g8q (Stockfish 20 : mat en 4 coups ; premier coup refusé : g6g7, mat en 6 coups)
 - Consigne : Un échec de ton pion e6 d'abord. Ensuite, tes deux pions vont à dame.
 - Réussi : Ton pion donne échec en e7, l'autre avance en g7. Une dame neuve se donne en e8, le roi la prend, et l'autre fait mat en g8.
-- Dans la suite, à la place de e7e8q, e7e8r, e7e8n, g7g8q, g7g8r font aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de e7e8q, e7e8r, e7e8n, g7g8q, g7g8r font aussi bien (accepté aussi, réponse au QCM 3)
 
 ## Le boss : le moulin
 `rn1qkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR` niveau 4, tu as les Blancs
@@ -166,66 +165,66 @@ Trois, quatre, cinq coups de suite, tous forcés, jusqu'au mat : tu les vois ava
 ## Leçon 1 : Trois échecs, un mat
 Chaque coup est un échec, et le roi noir n'a qu'une ou deux réponses. Avant de jouer, suis la ligne dans ta tête jusqu'au mat.
 
-**1.1** `5Q2/8/np1p2k1/p1p1P3/2P2P2/PK2N3/1P6/8` bon coup : f8g8, puis g6h6, e3f5, h6h5, g8g5 (Stockfish 20 : mat en 2 ; premier coup refusé : f8f6, mat en 3)
+**1.1** `5Q2/8/np1p2k1/p1p1P3/2P2P2/PK2N3/1P6/8` bon coup : f8g8, puis g6h6, e3f5, h6h5, g8g5 (Stockfish 20 : mat en 3 coups ; premier coup refusé : f8f6, mat en 4 coups)
 - Consigne : Mat en trois coups, tous avec échec. Ta dame commence.
 - Réussi : Ta dame chasse le roi en h6, ton cavalier le pousse en h5, et ta dame fait mat en g5.
-- Dans la suite, à la place de e3f5, e3g4 fait aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de e3f5, e3g4 fait aussi bien (accepté aussi, réponse au QCM 3)
 
-**1.2** `6k1/pp6/2p2p2/3b1Q2/P6p/1P6/6PP/4R2K` bon coup : f5g6, puis g8h8, e1e8, d5g8, g6g8 (Stockfish 20 : mat en 2 ; premier coup refusé : e1e7, mat en 3)
+**1.2** `6k1/pp6/2p2p2/3b1Q2/P6p/1P6/6PP/4R2K` bon coup : f5g6, puis g8h8, e1e8, d5g8, g6g8 (Stockfish 20 : mat en 3 coups ; premier coup refusé : e1e7, mat en 4 coups)
 - Consigne : Mat en trois coups. Ta dame et ta tour travaillent ensemble.
 - Réussi : Ta dame pousse le roi en h8, ta tour donne échec en e8, le fou se met devant, et tu fais mat en g8.
 
 ## Leçon 2 : La dame et le fou
 Ta dame et ton fou chassent le roi ensemble. Quatre coups, tous avec échec.
 
-**2.1** `8/p5kp/2P5/5pPQ/3P3P/2N5/PP5q/R3KBN1` bon coup : h5h6, puis g7f7, f1c4, f7e8, h6e6, e8f8, e6f7 (Stockfish 20 : mat en 3 ; premier coup refusé : c3e4, mat en 6)
+**2.1** `8/p5kp/2P5/5pPQ/3P3P/2N5/PP5q/R3KBN1` bon coup : h5h6, puis g7f7, f1c4, f7e8, h6e6, e8f8, e6f7 (Stockfish 20 : mat en 4 coups ; premier coup refusé : c3e4, mat en 7 coups)
 - Consigne : Mat en quatre coups. Ta dame commence, ton fou suit.
 - Réussi : Dame en h6, fou en c4, dame en e6, et le mat en f7.
 
-**2.2** `3r2kr/pp6/8/2p5/3B4/P1N3Pp/1P1Qb2P/1B1R2K1` bon coup : d2g5, puis g8f7, g5g6, f7e7, d4f6, e7f8, d1d8 (Stockfish 20 : mat en 3 ; premier coup refusé : d2e2, mat en 5)
+**2.2** `3r2kr/pp6/8/2p5/3B4/P1N3Pp/1P1Qb2P/1B1R2K1` bon coup : d2g5, puis g8f7, g5g6, f7e7, d4f6, e7f8, d1d8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : d2e2, mat en 6 coups)
 - Consigne : Mat en quatre coups. Ta dame donne deux échecs, puis ton fou. Ta tour finit.
 - Réussi : Dame en g5 puis en g6, ton fou donne échec en f6, et ta tour prend la tour d8 : mat.
 
 ## Leçon 3 : Le roi chassé
 Le roi noir croit s'échapper vers le bord. Chaque échec lui prend une case, jusqu'à ce qu'il n'en reste plus.
 
-**3.1** `4k1r1/1p5R/pn4p1/8/2b1PQBq/1P6/P4P1P/6K1` bon coup : f4e5, puis e8f8, e5b8, b6c8, b8c8, h4d8, c8d8 (Stockfish 20 : mat en 3 ; premier coup refusé : f4b8, mat en 6)
+**3.1** `4k1r1/1p5R/pn4p1/8/2b1PQBq/1P6/P4P1P/6K1` bon coup : f4e5, puis e8f8, e5b8, b6c8, b8c8, h4d8, c8d8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : f4b8, mat en 7 coups)
 - Consigne : Mat en quatre coups avec ta dame. Ta tour h7 garde la septième rangée.
 - Réussi : Ta dame donne échec en e5 puis en b8, prend le cavalier c8, puis la dame d8 : mat.
 
-**3.2** `6R1/p2k4/8/1p3p1p/1N1P4/rB6/P4P1P/2R2K2` bon coup : g8g7, puis d7d8, b4c6, d8e8, c1e1, e8f8, g7g8 (Stockfish 20 : mat en 3 ; premier coup refusé : b3d5, mat en 4)
+**3.2** `6R1/p2k4/8/1p3p1p/1N1P4/rB6/P4P1P/2R2K2` bon coup : g8g7, puis d7d8, b4c6, d8e8, c1e1, e8f8, g7g8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : b3d5, mat en 5 coups)
 - Consigne : Mat en quatre coups. Tes deux tours et ton cavalier donnent chacun un échec.
 - Réussi : Tour en g7, cavalier en c6, l'autre tour en e1, et la tour g7 fait mat en g8.
-- Dans la suite, à la place de b4c6, b3e6, c1c7 font aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de b4c6, b3e6, c1c7 font aussi bien (accepté aussi, réponse au QCM 3)
 
 ## Leçon 4 : Prendre en chemin
 Au milieu de la ligne, un coup prend une pièce, avec échec. Une prise ne veut pas dire que c'est fini : compte bien jusqu'au mat.
 
-**4.1** `3r1k2/qpnr4/8/3p2R1/Pp3p2/1P3P2/2P5/1K5Q` bon coup : h1h6, puis d7g7, h6g7, f8e8, g5e5, c7e6, e5e6 (Stockfish 20 : mat en 3 ; premier coup refusé : h1h8, 7,80)
+**4.1** `3r1k2/qpnr4/8/3p2R1/Pp3p2/1P3P2/2P5/1K5Q` bon coup : h1h6, puis d7g7, h6g7, f8e8, g5e5, c7e6, e5e6 (Stockfish 20 : mat en 4 coups ; premier coup refusé : h1h8, 7,80)
 - Consigne : Mat en quatre coups. Ta dame commence par un échec en h6.
 - Réussi : La tour noire se met devant en g7, ta dame la prend avec échec. Ta tour donne échec en e5, le cavalier se met devant, et ta tour le prend : mat.
 
-**4.2** `r3kr2/p1n5/1p2p3/6B1/q6P/P2Q3N/1PP2P2/2KRR3` bon coup : d3g6, puis f8f7, g6g8, f7f8, e1e6, c7e6, g8e6 (Stockfish 20 : mat en 3 ; premier coup refusé : d3h7, mat en 4)
+**4.2** `r3kr2/p1n5/1p2p3/6B1/q6P/P2Q3N/1PP2P2/2KRR3` bon coup : d3g6, puis f8f7, g6g8, f7f8, e1e6, c7e6, g8e6 (Stockfish 20 : mat en 4 coups ; premier coup refusé : d3h7, mat en 5 coups)
 - Consigne : Mat en quatre coups. Ta dame donne deux échecs, puis ta tour se donne en e6.
 - Réussi : La tour noire se met deux fois devant ta dame. Ta tour prend e6, le cavalier la reprend, et ta dame fait mat en e6.
 
 ## Leçon 5 : Jusqu'au mat
 Les plus longues : quatre et cinq coups. Si un coup ne fait pas échec, l'adversaire a le temps de se défendre. Cherche toujours l'échec d'abord.
 
-**5.1** `5R2/8/4N2k/pr4p1/3p4/P1nPb2P/6P1/5R1K` bon coup : f1f6, puis h6h7, f8f7, h7h8, f6h6, h8g8, f7f8 (Stockfish 20 : mat en 3 ; premier coup refusé : f8h8, mat en 6)
+**5.1** `5R2/8/4N2k/pr4p1/3p4/P1nPb2P/6P1/5R1K` bon coup : f1f6, puis h6h7, f8f7, h7h8, f6h6, h8g8, f7f8 (Stockfish 20 : mat en 4 coups ; premier coup refusé : f8h8, mat en 7 coups)
 - Consigne : Mat en quatre coups avec tes deux tours. Ton cavalier e6 garde des cases autour du roi.
 - Réussi : Tes tours donnent échec l'une après l'autre, en f6, f7 et h6, puis la tour f7 fait mat en f8.
 
-**5.2** `1k2b3/8/1p2r3/2p2p1p/P2Q1P2/1P1K3p/7P/6R1` bon coup : d4d8, puis b8a7, g1g7, e6e7, g7e7, e8d7, e7d7, a7a6, d8a8 (Stockfish 20 : mat en 4 ; premier coup refusé : d4d5, 10,73)
+**5.2** `1k2b3/8/1p2r3/2p2p1p/P2Q1P2/1P1K3p/7P/6R1` bon coup : d4d8, puis b8a7, g1g7, e6e7, g7e7, e8d7, e7d7, a7a6, d8a8 (Stockfish 20 : mat en 5 coups ; premier coup refusé : d4d5, 10,73)
 - Consigne : Mat en cinq coups. Ta dame commence, ta tour la rejoint sur la septième rangée.
 - Réussi : Dame en d8, tour en g7, puis ta tour prend tout ce qui se met devant, et ta dame fait mat en a8.
-- Dans la suite, à la place de g7e7, d8e7 fait aussi bien (refusé par le site aujourd'hui, QCM 3)
-- Dans la suite, à la place de e7d7, d8d7 fait aussi bien (refusé par le site aujourd'hui, QCM 3)
+- Dans la suite, à la place de g7e7, d8e7 fait aussi bien (accepté aussi, réponse au QCM 3)
+- Dans la suite, à la place de e7d7, d8d7 fait aussi bien (accepté aussi, réponse au QCM 3)
 
 ## Le boss : jusqu'au bout
-`rnbqkbnr/ppppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR` niveau 4, tu as les Blancs
+`rnbqkbnr/ppppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR` niveau 3, tu as les Blancs
 
-L'ordinateur joue au niveau 4, avec un pion de moins. Avant chaque échec, regarde où le roi peut aller. Pas de pendule, et tu peux reprendre un coup.
+L'ordinateur joue au niveau 3, avec un pion de moins. Avant chaque échec, regarde où le roi peut aller. Pas de pendule, et tu peux reprendre un coup.
 
 Gagné : Boss battu. Tu calcules jusqu'au bout.
 

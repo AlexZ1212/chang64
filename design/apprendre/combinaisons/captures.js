@@ -18,7 +18,7 @@ const maquette = "window.__DEF=" + JSON.stringify(D) + ";" + fs.readFileSync(pat
 const CAS = [
   ["1-chemin", "chemin"], ["2-lecon", "lecon", "attirer", 0, 0], ["3-reussi", "lecon", "attirer", 0, 0, "f1f8 g5e6 e6d4"], ["4-faute", "lecon", "attirer", 0, 0, "g5e6"],
   ["5-couper", "lecon", "attirer", 3, 0], ["6-couper-reussi", "lecon", "attirer", 3, 0, "d1d8"], ["7-cavalier-reussi", "lecon", "tourner", 0, 0, "e7e8n e8d6"],
-  ["8-pat", "lecon", "tourner", 1, 0, "c7c8q"], ["9-tour-reussi", "lecon", "tourner", 1, 0, "c7c8r c8a8"], ["10-moulin", "lecon", "tourner", 3, 0, "c7g7 g7g5"],
+  ["8-moulin-qui-mange", "lecon", "tourner", 3, 1], ["9-moulin-qui-mange-reussi", "lecon", "tourner", 3, 1, "g3g7 g7f7 f7g7 g7d7"], ["10-moulin", "lecon", "tourner", 2, 0, "c7g7 g7g5"],
   ["11-mat-en-cinq", "lecon", "bout", 4, 1], ["12-mat-en-cinq-reussi", "lecon", "bout", 4, 1, "d4d8 g1g7 g7e7 e7d7 d8a8"],
   ["13-boss-36", "boss", "attirer", 5, 0], ["14-boss-37", "boss", "tourner", 5, 0], ["15-boss-38", "boss", "bout", 5, 0]
 ];

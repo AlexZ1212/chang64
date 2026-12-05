@@ -80,7 +80,7 @@ const chapitres = [
   },
   {
     id: "tourner", num: 37, titre: "Promouvoir et tourner",
-    desc: "Faire un cavalier ou une tour au lieu d'une dame, mater avec la dame neuve, et le moulin.",
+    desc: "Faire un cavalier au lieu d'une dame, mater avec la dame neuve, et le moulin.",
     etapes: [
       { titre: "Le cavalier qui fait dame",
         intro: "Ton pion arrive au bout. Une dame ne sert à rien ici : un cavalier, lui, donne échec et attaque la dame en même temps.",
@@ -94,37 +94,35 @@ const chapitres = [
             apres: "Ton cavalier donne échec en c8 et attaque la dame e7 : tu la prends.",
             faux: { "c7c8q": "Ta dame ne donne pas échec, et la dame noire commence ses échecs. Prends un cavalier." } }
         ] },
-      { titre: "La tour plutôt que la dame",
-        intro: "Les pions noirs sont bloqués, et le roi noir n'a presque plus de cases. Une dame lui prendrait la dernière : il n'aurait plus aucun coup sans être en échec. C'est pat, et nulle. Une tour lui laisse une case, et le mat suit.",
-        exos: [
-          { ref: "37.2.1", origine: "main", fen: "8/k1P5/2K5/7p/7P/1p6/1P6/8 w - - 0 1", sol: ["c7c8r"], suite: ["a7a6", "c8a8"], suiteMat: true, pat: ["c7c8q"],
-            consigne: "Fais une nouvelle pièce en c8, mais pas une dame : avec elle, c'est pat.",
-            apres: "Avec une tour, le roi noir a encore la case a6. Il y va, et ta tour fait mat en a8.",
-            faux: { "c7c8q": "Pat : le roi noir n'a plus aucun coup, et il n'est pas en échec. C'est nulle. Prends une tour." } },
-          { ref: "37.2.2", origine: "main", fen: "8/5P1k/5K2/p7/P1p5/2P5/8/8 w - - 0 1", sol: ["f7f8r"], suite: ["h7h6", "f8h8"], suiteMat: true, pat: ["f7f8q"],
-            consigne: "Même piège dans l'autre coin. Choisis bien ta nouvelle pièce.",
-            apres: "Avec une tour, le roi noir a encore la case h6. Il y va, et ta tour fait mat en h8.",
-            faux: { "f7f8q": "Pat : le roi noir n'a plus aucun coup, et il n'est pas en échec. C'est nulle. Prends une tour." } }
-        ] },
       { titre: "La dame neuve fait mat",
         intro: "Ton pion fait dame avec échec. Ne t'arrête pas là : avec ta nouvelle dame et tes autres pièces, continue les échecs jusqu'au mat.",
         exos: [
-          { ref: "37.3.1", origine: "partie", fen: "7k/2P4p/1b6/p3r3/P6P/7R/6P1/5R1K w - - 0 1", sol: ["c7c8q"], suite: ["b6d8", "c8d8", "e5e8", "f1f8", "e8f8", "d8f8"], suiteMat: true,
+          { ref: "37.2.1", origine: "partie", fen: "7k/2P4p/1b6/p3r3/P6P/7R/6P1/5R1K w - - 0 1", sol: ["c7c8q"], suite: ["b6d8", "c8d8", "e5e8", "f1f8", "e8f8", "d8f8"], suiteMat: true,
             consigne: "Fais dame avec échec, puis cherche le mat sur la dernière rangée. Une tour se donne en chemin.",
             apres: "Ta dame prend le fou d8. La tour noire se met devant, ta tour se donne en f8, et quand la tour noire la prend, ta dame fait mat en f8." },
-          { ref: "37.3.2", origine: "partie", fen: "8/5Pk1/r6p/p2p4/3N2n1/R3P3/4P1B1/5R1K w - - 0 1", sol: ["f7f8q"], suite: ["g7h7", "f8e7", "h7g6", "e7f7", "g6g5", "d4f3"], suiteMat: true,
+          { ref: "37.2.2", origine: "partie", fen: "8/5Pk1/r6p/p2p4/3N2n1/R3P3/4P1B1/5R1K w - - 0 1", sol: ["f7f8q"], suite: ["g7h7", "f8e7", "h7g6", "e7f7", "g6g5", "d4f3"], suiteMat: true,
             consigne: "Fais dame avec échec, puis pousse le roi noir avec ta dame. Ton cavalier donne le dernier coup.",
             apres: "Ta dame chasse le roi de h7 à g5, et ton cavalier fait mat en f3." }
         ] },
       { titre: "Le moulin",
         intro: "Ta tour donne échec en se mettant devant ton fou, sur la diagonale du roi. Dès qu'elle repart, c'est ton fou qui donne échec : ta tour peut aller où elle veut. C'est l'idée du moulin.",
         exos: [
-          { ref: "37.4.1", origine: "main", fen: "5rk1/qpR4p/8/8/8/1P6/PB4PP/7K w - - 0 1", sol: ["c7g7"], suite: ["g8h8", "g7g5", "a7d4", "b2d4", "f8f6", "d4f6"], suiteMat: true,
+          { ref: "37.3.1", origine: "main", fen: "5rk1/qpR4p/8/8/8/1P6/PB4PP/7K w - - 0 1", sol: ["c7g7"], suite: ["g8h8", "g7g5", "a7d4", "b2d4", "f8f6", "d4f6"], suiteMat: true,
             consigne: "Mets ta tour devant ton fou, avec échec. Puis fais-la repartir : ton fou donnera échec.",
             apres: "Le roi va en h8. Ta tour repart, ton fou donne échec. La dame noire se met devant, ton fou la prend, la tour noire se met devant à son tour, et ton fou fait mat en f6." },
-          { ref: "37.4.2", origine: "main", fen: "q4rk1/1pR4p/8/8/3B4/8/PP4PP/6K1 w - - 0 1", sol: ["c7g7"], suite: ["g8h8", "g7g4", "f8f6", "d4f6"], suiteMat: true,
+          { ref: "37.3.2", origine: "main", fen: "q4rk1/1pR4p/8/8/3B4/8/PP4PP/6K1 w - - 0 1", sol: ["c7g7"], suite: ["g8h8", "g7g4", "f8f6", "d4f6"], suiteMat: true,
             consigne: "Même idée, avec ton fou en d4.",
             apres: "Le roi va en h8. Ta tour repart, ton fou donne échec, la tour noire se met devant, et ton fou fait mat en f6." }
+        ] },
+      { titre: "Le moulin qui mange",
+        intro: "Même moulin, mais cette fois ta tour prend une pièce chaque fois qu'elle repart. À chaque départ, ton fou donne échec : les Noirs doivent s'occuper de leur roi, et ta tour mange ce qu'elle veut.",
+        exos: [
+          { ref: "37.4.1", origine: "main", fen: "5rk1/pp1n1p2/8/8/8/1P4R1/PB5P/7K w - - 0 1", sol: ["g3g7"], suite: ["g8h8", "g7f7"],
+            consigne: "Mets ta tour en g7 avec échec, puis prends le pion f7 : ton fou donnera échec.",
+            apres: "Le roi va en h8. Ta tour prend f7, et ton fou donne échec. Ta tour attaque aussi la tour f8, et les Noirs doivent d'abord parer l'échec." },
+          { ref: "37.4.2", origine: "main", fen: "5rk1/3b1p2/8/p7/8/1P4R1/PB5P/7K w - - 0 1", sol: ["g3g7"], suite: ["g8h8", "g7f7", "h8g8", "f7g7", "g8h8", "g7d7"],
+            consigne: "Le moulin tourne deux fois : ta tour prend f7, revient en g7, puis va chercher le fou.",
+            apres: "Ta tour prend f7, revient en g7 avec échec, puis prend le fou d7, toujours avec l'échec de ton fou b2." }
         ] },
       { titre: "Un échec, puis la dame",
         intro: "Ton pion est presque au bout, mais une pièce noire le surveille. Un échec d'abord : il gagne le temps qu'il faut, ou il fait partir la pièce qui gêne.",
@@ -197,8 +195,8 @@ const chapitres = [
             apres: "Dame en d8, tour en g7, puis ta tour prend tout ce qui se met devant, et ta dame fait mat en a8." }
         ] }
     ],
-    boss: { fen: "rnbqkbnr/ppppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", niveau: 4, titre: "Le boss : jusqu'au bout",
-      intro: "L'ordinateur joue au niveau 4, avec un pion de moins. Avant chaque échec, regarde où le roi peut aller. Pas de pendule, et tu peux reprendre un coup.",
+    boss: { fen: "rnbqkbnr/ppppppp1/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", niveau: 3, titre: "Le boss : jusqu'au bout",
+      intro: "L'ordinateur joue au niveau 3, avec un pion de moins. Avant chaque échec, regarde où le roi peut aller. Pas de pendule, et tu peux reprendre un coup.",
       gagne: "Boss battu. Tu calcules jusqu'au bout." }
   }
 ];

@@ -24,7 +24,7 @@ function medaille(sym, metal) {
 const B = [
  ["ch_attirer", "Cadeau empoisonné", "Finir les leçons du chapitre 36 : Attirer et couper", "une tour et un cadeau",
   "Tu donnes une pièce pour attirer le roi ou la dame sur la mauvaise case, ou pour couper une ligne."],
- ["ch_tourner", "Moulin à vent", "Finir les leçons du chapitre 37 : Tourner et promouvoir", "une tour et des pales",
+ ["ch_tourner", "Moulin à vent", "Finir les leçons du chapitre 37 : Promouvoir et tourner", "une tour et des pales",
   "Ta tour tourne devant ton fou, et ton pion devient la pièce qu'il faut, même un cavalier."],
  ["ch_bout", "Longue vue", "Finir les leçons du chapitre 38 : Calculer jusqu'au bout", "un fou et des jumelles",
   "Tu vois la combinaison jusqu'au mat, coup après coup, avant de jouer le premier."],

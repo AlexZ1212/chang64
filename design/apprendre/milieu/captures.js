@@ -28,7 +28,9 @@ const CAS = [
   ["1-chemin", "chemin"], ["2-lecon", "lecon", "attaque", 0, 0], ["3-reussi", "lecon", "attaque", 0, 0, "e3d4"], ["4-il-y-a-mieux", "lecon", "attaque", 0, 0, "c1b2"],
   ["5-faute", "lecon", "attaque", 0, 0, "d2d3"], ["6-tour", "lecon", "attaque", 1, 0], ["7-tour-reussi", "lecon", "attaque", 1, 0, "e1e4"],
   ["8-pions-reussi", "lecon", "attaque", 2, 0, "h4h5"], ["9-chasser-reussi", "lecon", "attaque", 3, 0, "e4e5"], ["10-case-reussi", "lecon", "attaque", 4, 1, "g4g6"],
-  ["11-boss-28", "boss", "attaque", 5, 0]
+  ["11-boss-28", "boss", "attaque", 5, 0],
+  ["12-fou-29", "lecon", "bonnespieces", 1, 0], ["13-fou-29-reussi", "lecon", "bonnespieces", 1, 0, "c4c5"], ["14-isole-30-reussi", "lecon", "faiblesses", 0, 0, "a1d1"],
+  ["15-doubles-30", "lecon", "faiblesses", 2, 0], ["16-zugzwang-31-reussi", "lecon", "prophylaxie", 3, 0, "c6b6"], ["17-entree-31-reussi", "lecon", "prophylaxie", 2, 0, "a1b3"]
 ];
 /* seul=9 : seulement les cas dont le nom contient ce texte. */
 const SEUL = (process.argv.find(a => a.startsWith("seul=")) || "").slice(5);

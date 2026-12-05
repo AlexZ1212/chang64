@@ -106,15 +106,36 @@ Un cavalier est très fort sur une case qu'aucun pion adverse ne peut attaquer, 
 - Réussi : En c5, ton cavalier est défendu par ton pion d4, et aucun pion noir ne peut le chasser. Il attaque la dame a6.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case où ton pion d4 défend ton cavalier.
 
+**1.3** `5nk1/pp4pp/2p1p3/3p4/3P2N1/2P5/PP3PPP/6K1` bon coup : g4e5 (Stockfish 20 : 0,95 ; premier coup refusé : f2f3, 0,05)
+- Consigne : Les Noirs n'ont plus de pion f. Installe ton cavalier sur la case que ton pion d4 défend, et qu'aucun pion noir ne peut attaquer.
+- Réussi : En e5, ton cavalier est défendu par d4, et aucun pion noir ne pourra l'en chasser. Il attaque le pion c6.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case devant le pion noir e6 que ton pion d4 défend.
+
 ## Leçon 2 : Le fou gêné par ses pions
 Un fou dont les pions sont sur des cases de sa couleur a peu de place : c'est un mauvais fou. Mets tes pions sur l'autre couleur, pour lui ouvrir des lignes.
 
-*Exercices à composer après tes réponses.*
+**2.1** `r4nk1/ppp2p1p/3p2p1/3Pp3/2P1P3/2R5/PP2BPPP/6K1` bon coup : c4c5 (Stockfish 20 : 0,93 ; premier coup refusé : h2h4, 0,15)
+- Consigne : Ton fou e2 va sur les cases blanches, comme tes pions c4, d5 et e4 : ils lui bouchent la route. Pousse un de ces pions sur une case noire.
+- Réussi : Ton pion c5 attaque d6, et la case c4 est libre : ton fou peut sortir par là.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui, en avançant, libère une case pour ton fou.
+
+**2.2** `1r4kn/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PPR1BPPP/6K1` bon coup : c4c5 (Stockfish 20 : 1,59 ; premier coup refusé : e2d3, 0,68)
+- Consigne : Tes pions c4, d5 et e4 sont sur des cases blanches, comme ton fou e2. Avance un pion pour donner de la place à ton fou.
+- Réussi : Ton pion c5 attaque d6. Ta tour c2 le soutient, et ton fou peut sortir par c4.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui, en avançant, libère une case pour ton fou.
 
 ## Leçon 3 : Le fou sort de sa chaîne
 Si ton fou est coincé derrière ses pions, fais-le passer devant eux, sur une diagonale libre.
 
-*Exercices à composer après tes réponses.*
+**3.1** `6k1/pppb1ppp/4p3/3pPn2/3P4/2P5/PP3PPP/2B2NK1` bon coup : c1g5 (Stockfish 20 : 0,33 ; premier coup refusé : b2b3, 0,00)
+- Consigne : Ton fou c1 va sur les cases noires, comme tes pions c3, d4 et e5. Fais-le passer devant ses pions, sur une case où il a de la place.
+- Réussi : En g5, ton fou est devant ses pions, et il voit jusqu'en d8.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de la diagonale c1-h6 la plus avancée, où ton fou ne peut pas être pris.
+
+**3.2** `2r3k1/ppp2ppp/4p3/3pP2n/3P4/2P5/PP2RPPP/4B1K1` bon coup : e1d2 (Stockfish 20 : 0,52 ; premier coup refusé : g2g3, 0,18)
+- Consigne : Ton fou e1 est derrière tes pions c3, d4 et e5, sur des cases noires comme lui. Mets-le sur la diagonale libre qui mène à h6.
+- Réussi : En d2, ton fou voit la diagonale jusqu'en h6.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton fou voit jusqu'en h6.
 
 ## Leçon 4 : Enfermer une pièce adverse
 Une pièce qui n'a plus aucune case libre est en danger. Ferme sa dernière sortie, souvent avec un pion.
@@ -124,13 +145,30 @@ Une pièce qui n'a plus aucune case libre est en danger. Ferme sa dernière sort
 - Réussi : Le fou h2 ne peut plus sortir : ton roi garde g1, et ton pion f2 défend g3. Ton roi va venir le prendre.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui ferme la diagonale du fou h2.
 
+**4.2** `4B1k1/ppp2ppp/8/6r1/7b/8/PPP1RPPP/6K1` bon coup : g2g3 (Stockfish 20 : 3,45 ; premier coup refusé : c2c3, 0,66)
+- Consigne : Le fou noir h4 est presque enfermé : sa seule case libre, g3, est gardée par tes pions. Attaque-le avec un pion.
+- Réussi : Ton pion g3 attaque le fou, qui ne peut aller nulle part. S'il prend ton pion, tu le reprends.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui peut attaquer le fou h4.
+
 ## Leçon 5 : Le roi devient une bonne pièce
 Quand les dames ont quitté l'échiquier, ton roi ne craint plus grand-chose. Avance-le vers le centre : il devient une pièce de plus.
 
-*Exercices à composer après tes réponses.*
+**5.1** `6k1/p3bppp/1p6/8/3B4/1P6/P4PPP/6K1` bon coup : g1f1 (Stockfish 20 : 0,65 ; premier coup refusé : f2f4, 0,14)
+- Consigne : Il ne reste qu'un fou de chaque côté. Ton roi ne craint plus les échecs : rapproche-le du centre.
+- Réussi : Ton roi part vers le centre. De là, il pourra aider tes pions et ton fou.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le coup de roi qui le rapproche du centre.
 
-## Le boss
-*À régler après tes réponses (QCM 4).*
+**5.2** `n5k1/p4ppp/1p6/8/8/1PN5/P4PPP/6K1` bon coup : g1f1 (Stockfish 20 : 1,14 ; premier coup refusé : b3b4, 0,20)
+- Consigne : Il ne reste qu'un cavalier de chaque côté. Avant de bouger ton cavalier, rapproche ton roi du centre.
+- Réussi : Ton roi part vers le centre, où il sera plus utile que dans son coin.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le coup de roi qui le rapproche du centre.
+
+## Le boss : les bonnes pièces
+`r1b1k2r/2q2pbp/1pp3p1/p1p1p3/P1N1PPn1/3PB3/1PPN2PP/R2Q1RK1` niveau 2, tu as les Blancs
+
+Une partie déjà commencée, contre l'ordinateur au niveau 2. Mets tes pièces sur des cases où aucun pion ne les chasse, chasse les siennes, et gagne.
+
+Gagné : Gagné. Tes pièces valaient mieux que les siennes.
 
 # Chapitre 30 : Les faiblesses
 Un pion qu'aucun autre pion ne peut défendre est une cible. Vise-le, bloque-le, et crée des faiblesses chez l'adversaire.
@@ -138,30 +176,79 @@ Un pion qu'aucun autre pion ne peut défendre est une cible. Vise-le, bloque-le,
 ## Leçon 1 : Le pion tout seul
 Un pion sans voisin sur les colonnes d'à côté s'appelle un pion isolé. Aucun pion ne peut le défendre : attaque-le avec une pièce de plus.
 
-*Exercices à composer après tes réponses.*
+**1.1** `6k1/pp2rppp/8/2Np2n1/8/4P3/PP3PPP/R5K1` bon coup : a1d1 (Stockfish 20 : 1,80 ; premier coup refusé : h2h4, 0,27)
+- Consigne : Le pion d5 n'a aucun voisin sur les colonnes c et e : aucun pion ne pourra le défendre. Attaque-le avec ta tour.
+- Réussi : Ta tour attaque d5. Pour le garder, les Noirs devront le défendre avec une pièce.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Mets ta tour sur la colonne du pion isolé.
+
+**1.2** `5nk1/pp3ppp/8/3p1r2/5N2/4P3/PP2RPPP/6K1` bon coup : e2d2 (Stockfish 20 : 1,89 ; premier coup refusé : g2g4, 1,27)
+- Consigne : Ton cavalier attaque le pion isolé d5, et la tour f5 le défend. Ajoute une pièce contre lui.
+- Réussi : Deux de tes pièces attaquent d5, une seule le défend.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la pièce qui peut viser d5 en un coup.
+
+**1.3** `6k1/pp3ppp/3r4/2np3B/8/4P3/PP1R1PPP/6K1` bon coup : h5f3 (Stockfish 20 : 1,80 ; premier coup refusé : g1f1, 0,22)
+- Consigne : Ta tour attaque le pion isolé d5, et la tour d6 le défend. Amène ton fou contre lui.
+- Réussi : Ta tour et ton fou attaquent d5, une seule pièce le défend.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton fou vise d5.
 
 ## Leçon 2 : Bloquer le pion isolé
 Juste devant un pion isolé, il y a une case qu'aucun pion adverse ne garde. Mets-y une pièce : le pion ne peut plus avancer.
 
-*Exercices à composer après tes réponses.*
+**2.1** `6k1/pp3ppp/n7/3p4/6r1/4PN2/PP3PPP/1R4K1` bon coup : f3d4 (Stockfish 20 : 1,53 ; premier coup refusé : b2b3, 0,46)
+- Consigne : Juste devant le pion isolé d5, la case d4 est à toi : aucun pion noir ne peut l'attaquer. Mets-y ton cavalier.
+- Réussi : Ton cavalier bloque le pion d5, et ton pion e3 le défend.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case juste devant le pion d5.
+
+**2.2** `6k1/pp1n1ppp/8/3p4/N6b/2B1P3/PP3PPP/6K1` bon coup : c3d4 (Stockfish 20 : 1,15 ; premier coup refusé : c3b4, 0,20)
+- Consigne : Mets ton fou sur la case juste devant le pion isolé d5.
+- Réussi : Ton fou bloque d5. Aucun pion noir ne pourra le chasser, et ton pion e3 le défend.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case juste devant le pion d5.
 
 ## Leçon 3 : Les pions doublés
 Deux pions l'un derrière l'autre sur la même colonne se défendent mal. Vise celui de devant.
 
-*Exercices à composer après tes réponses.*
+**3.1** `r5k1/p1p2ppp/2p1p3/1n4B1/3P4/4P3/PP3PPP/4R1K1` bon coup : e1c1 (Stockfish 20 : 2,07 ; premier coup refusé : g2g4, 0,88)
+- Consigne : Les Noirs ont deux pions sur la colonne c, l'un derrière l'autre. Celui de derrière ne peut pas défendre celui de devant. Attaque c6 avec ta tour.
+- Réussi : Ta tour attaque c6, et le pion c7 ne peut pas le défendre.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Mets ta tour sur la colonne des pions doublés.
+
+**3.2** `2n3k1/p1p2ppp/2p1p3/7r/3P2N1/4PR2/PP3PPP/6K1` bon coup : g4e5 (Stockfish 20 : 0,32 ; premier coup refusé : e3e4, -0,04)
+- Consigne : Les pions c6 et c7 sont l'un derrière l'autre. Mets ton cavalier sur une case d'où il attaque c6, et où ton pion d4 le défend.
+- Réussi : Ton cavalier attaque c6 et f7, et ton pion d4 le défend.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case que ton pion d4 défend, d'où le cavalier attaque c6.
 
 ## Leçon 4 : Le pion resté en arrière
-Un pion que ses voisins ont laissé derrière ne peut plus être défendu par eux. Mets une pièce sur la case devant lui, puis attaque-le.
+Un pion que ses voisins ont laissé derrière ne peut plus être défendu par eux. Attaque-le avec tes pièces.
 
-*Exercices à composer après tes réponses.*
+**4.1** `5nk1/pp3ppp/3p4/4p3/4P2N/8/PPP2PPP/6K1` bon coup : h4f5 (Stockfish 20 : 1,81 ; premier coup refusé : f2f3, 0,22)
+- Consigne : Le pion e5 est parti devant, et le pion d6 est resté en arrière : plus aucun pion ne peut le défendre. Attaque-le avec ton cavalier.
+- Réussi : Ton cavalier attaque d6, et aucun pion noir ne peut le défendre.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton cavalier attaque d6.
+
+**4.2** `6k1/pp3ppp/3p4/4p3/4P1n1/8/PPPN1PPP/6K1` bon coup : d2c4 (Stockfish 20 : 2,03 ; premier coup refusé : c2c3, 0,42)
+- Consigne : Le pion d6 est resté derrière le pion e5. Attaque-le avec ton cavalier.
+- Réussi : Ton cavalier attaque d6, et aucun pion noir ne peut le défendre.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton cavalier attaque d6.
 
 ## Leçon 5 : Créer une faiblesse
 Pas de faiblesse chez l'adversaire ? Avance un pion contre les siens pour en créer une.
 
-*Exercices à composer après tes réponses.*
+**5.1** `5rk1/pp3ppp/2p4n/3p4/1P1P4/1B2P3/PR3PPP/6K1` bon coup : b4b5 (Stockfish 20 : 1,85 ; premier coup refusé : h2h3, 0,26)
+- Consigne : Les pions noirs se tiennent bien. Pousse ton pion b4 contre le pion c6.
+- Réussi : Ton pion attaque c6. Si c6 le prend, le pion d5 n'aura plus de voisin : il sera isolé.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui peut attaquer le pion c6.
 
-## Le boss
-*À régler après tes réponses (QCM 4).*
+**5.2** `3r2k1/pp3ppp/2p5/3p4/BP1P4/1R2P3/P1n2PPP/6K1` bon coup : b4b5 (Stockfish 20 : 2,72 ; premier coup refusé : a2a3, 0,98)
+- Consigne : Avance un pion contre le pion c6, pour casser la chaîne des pions noirs.
+- Réussi : Ton pion attaque c6. Si c6 le prend, le pion d5 sera isolé.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui peut attaquer le pion c6.
+
+## Le boss : les points faibles
+`4rr2/5pbk/p2p1q2/1p1P1p1p/5Q1P/P1P2P2/1P6/1K1R1BR1` niveau 3, tu as les Blancs
+
+Une partie déjà commencée, contre l'ordinateur au niveau 3. Ses pions f7 et f5 sont doublés, et ses pions d6 et h5 n'ont pas de voisin : vise-les, et gagne.
+
+Gagné : Gagné. Tu as su viser ses points faibles.
 
 # Chapitre 31 : Gêner ses plans
 Avant de jouer, demande-toi ce que l'adversaire veut faire, et empêche-le. Parfois, c'est lui qui n'a plus aucun bon coup.
@@ -179,31 +266,69 @@ Avant de jouer, imagine que c'est à l'adversaire. Quel coup ferait-il ? Si ce c
 - Réussi : Ta tour garde d6 : si le cavalier y vient, tu le prends. Elle attaque aussi les pions b6 et g6.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de la colonne e d'où ta tour garde d6.
 
+**1.3** `6k1/pp2nppp/2p4r/8/5R2/2P2N2/PP3PPP/6K1` bon coup : f4d4 (Stockfish 20 : 2,34 ; premier coup refusé : a2a4, 0,09)
+- Consigne : Si c'était aux Noirs, leur tour viendrait en d6, sur la colonne ouverte. Prends cette colonne avant elle.
+- Réussi : Ta tour tient la colonne d : si la tour noire vient en d6, tu la prends.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de la colonne d où ta tour arrive en un coup.
+
 ## Leçon 2 : Arrêter la poussée
-Un pion adverse veut avancer pour chasser ta pièce ? Mets un pion juste devant lui : il ne peut plus avancer.
+Un pion adverse veut avancer pour chasser ta pièce ? Empêche-le : bloque-le avec un pion, ou garde la case où il veut aller.
 
 **2.1** `r1bq1rk1/pp2b3/n1pp1n2/3P1ppp/2P1p3/1PN1P1N1/P4PPP/R1BQKB1R` bon coup : h2h4 (Stockfish 20 : 0,75 ; premier coup refusé : d5c6, 0,40)
 - Consigne : Si c'était aux Noirs, leur pion h5 avancerait en h4 pour chasser ton cavalier g3. Bloque-le.
 - Réussi : Ton pion h4 bloque le pion h5, et il attaque le pion g5.
 - Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche le pion qui peut se mettre juste devant le pion h5.
 
+**2.2** `6k1/pp1r1ppp/2p5/3p2R1/b2P4/2P3NP/PP3PP1/6K1` bon coup : g3h5 (Stockfish 20 : 2,24 ; premier coup refusé : g5e5, 0,23)
+- Consigne : Si c'était aux Noirs, leur pion f7 avancerait en f6 pour chasser ta tour g5. Garde la case f6 avec ton cavalier.
+- Réussi : Ton cavalier garde f6 : si le pion f7 y vient, ton cavalier peut le prendre.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton cavalier garde f6, sans pouvoir être pris par un pion.
+
 ## Leçon 3 : Garder la case d'entrée
 Une tour adverse veut entrer chez toi par une colonne ouverte ? Garde la case où elle entrerait, avant qu'elle y arrive.
 
-*Exercices à composer après tes réponses.*
+**3.1** `3r2k1/pp3ppp/4p3/8/6B1/4P3/PP3PPP/N5K1` bon coup : a1b3 (Stockfish 20 : 1,47 ; premier coup refusé : g1f1, -1,35)
+- Consigne : Si c'était aux Noirs, leur tour descendrait en d2, sur ta deuxième rangée, pour attaquer tes pions. Garde la case d2 avec ton cavalier.
+- Réussi : Ton cavalier garde d2 : si la tour y vient, tu la prends.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton cavalier garde d2.
+
+**3.2** `3r2k1/pp3ppp/4p3/8/7N/4P3/PPB2PPP/6K1` bon coup : h4f3 (Stockfish 20 : 1,84 ; premier coup refusé : c2b3, -0,24)
+- Consigne : La tour noire veut entrer en d2 par la colonne ouverte. Garde cette case avec ton cavalier.
+- Réussi : Ton cavalier garde d2 : si la tour y vient, tu la prends.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case d'où ton cavalier garde d2.
 
 ## Leçon 4 : Le zugzwang
 Parfois, l'adversaire voudrait passer son tour : chacun de ses coups abîme sa position. Ça s'appelle le zugzwang. Joue un coup qui le laisse dans cet embarras.
 
-*Exercices à composer après tes réponses.*
+**4.1** `kn2B3/8/2K5/6p1/6P1/8/8/8` bon coup : c6b6 (Stockfish 20 : 52,98 ; premier coup refusé : c6d6, 0,40)
+- Consigne : Le roi noir est coincé en a8, à côté de son cavalier. Avance ton roi pour que ni le roi noir ni le cavalier n'aient une case sûre.
+- Réussi : Zugzwang : les Noirs doivent jouer, et chaque coup de cavalier le perd.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de ton roi qui garde a7, b7, a6 et c6.
+
+**4.2** `8/8/8/6p1/6P1/2K5/8/kn2B3` bon coup : c3b3 (Stockfish 20 : 13,37 ; premier coup refusé : c3d3, 6,69)
+- Consigne : Le roi noir est dans le coin a1. Mets ton roi sur la case qui lui enlève a2 et b2 : son cavalier devra bouger.
+- Réussi : Zugzwang : les Noirs n'ont que des coups de cavalier, et chacun le perd.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Cherche la case de ton roi qui garde a2, b2, a3 et c3.
 
 ## Leçon 5 : Le coup d'attente
 Quand l'adversaire est bloqué, ne change rien : joue un petit coup qui ne gâche rien, et c'est lui qui doit céder.
 
-*Exercices à composer après tes réponses.*
+**5.1** `kn6/4p3/1K2P3/8/8/6P1/8/8` bon coup : g3g4 (Stockfish 20 : 22,01 ; premier coup refusé : b6c7, 0,37)
+- Consigne : Le cavalier b8 n'a aucune case sûre, et le roi noir ne peut pas bouger. Joue un coup qui ne change rien à cela.
+- Réussi : Les Noirs doivent jouer, et chaque coup de cavalier le perd.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Ton roi et ton pion e6 tiennent le cavalier. Cherche un coup avec ton autre pion.
 
-## Le boss
-*À régler après tes réponses (QCM 4).*
+**5.2** `6nk/3p4/3P2K1/8/8/1P6/8/8` bon coup : b3b4 (Stockfish 20 : 19,97 ; premier coup refusé : g6f7, 0,32)
+- Consigne : Ton roi et ton pion d6 enferment le roi noir et son cavalier. Joue un coup qui laisse tout en place.
+- Réussi : Les Noirs doivent jouer, et chaque coup de cavalier le perd.
+- Coup plus faible : Ce coup se joue, mais il y a mieux. Ton roi et ton pion d6 tiennent le cavalier. Cherche un coup avec ton autre pion.
+
+## Le boss : un coup d'avance
+`r3kb1r/1p1qn1p1/2b1p2p/3pPp2/2P5/P4N1P/Q2BBPP1/2R2RK1` niveau 3, tu as les Blancs
+
+Une partie déjà commencée, contre l'ordinateur au niveau 3. Avant chaque coup, demande-toi ce qu'il veut jouer. Empêche ses plans, et gagne.
+
+Gagné : Gagné. Tu avais toujours un coup d'avance.
 
 # Badges proposés
 - **À l'assaut** : Finir les leçons du chapitre 28 (médaille argent : un roi et une cible)

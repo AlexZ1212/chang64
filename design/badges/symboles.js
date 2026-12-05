@@ -371,6 +371,12 @@ const S = {
   ch_sauver: [P("k", G) + A("lifebuoy"), "argent"],
   ch_intermediaire: [P("q", G) + A("pause-circle"), "or"],
   defendre_fini: [F("cooking-pot"), "or"],
+  /* Section Milieu de partie (05/12, a valider sur planche) : chapitres 28 a 31, et la section. */
+  ch_attaque: [P("k", G) + A("target"), "argent"],
+  ch_bonnespieces: [P("b", G) + A("wrench"), "argent"],
+  ch_faiblesses: [P("p", G) + A("bandaids"), "argent"],
+  ch_prophylaxie: [P("n", G) + A("prohibit"), "or"],
+  milieu_fini: [F("hammer"), "or"],
   /* Makruk : ses pieces thaies */
   mk_partie: [F("hand-waving"), "bronze"],
   mk_facile: [MK("k"), "argent"],

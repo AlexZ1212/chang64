@@ -1,0 +1,30 @@
+/* Piste B, « Editoriale » (refonte UI, etape 4, 2026-12-06).
+   Le site se lit comme un beau livre d'echecs : grands titres en Source Serif,
+   filets fins plutot que cadres, onglets soulignes, chiffres en JetBrains
+   Mono. Meme palette. Injectee dans le Chrome du banc (--style). */
+.panel{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:18px 2px!important}
+.panel + .panel{margin-top:6px!important}
+.panel h2{font-size:28px!important;letter-spacing:-.015em!important}
+h1,.hero h1,.page h1{font-family:'Source Serif 4',Georgia,serif!important;letter-spacing:-.02em!important}
+.status{background:none!important;border:0!important;border-radius:0!important;padding:0!important;min-height:0!important;font-family:'Source Serif 4',Georgia,serif!important;font-size:16px!important;font-style:italic}
+.tabs{background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:0!important}
+.tabs button{border-radius:0!important}
+.tabs button[aria-current="page"]{background:none!important;color:var(--chalk)!important;box-shadow:inset 0 -2px 0 var(--brass)!important}
+.eyebrow{color:var(--brass)!important;font-size:11px!important;letter-spacing:.14em!important}
+.card{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important}
+.btn{border-radius:6px!important}
+/* Onglets soulignes : la marque qui glisse devient un trait. */
+.tabs-marque{background:none!important;border-radius:0!important;box-shadow:inset 0 -2px 0 var(--brass)!important}
+.tabs.glisse button[aria-current="page"]{color:var(--chalk)!important}
+/* Jouer : une liste a filets, grands titres, pictos sans carre. */
+.jouer-cartes{gap:0!important}
+.jouer-carte{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:22px 2px!important}
+.jouer-carte b{font-size:25px!important;letter-spacing:-.02em!important}
+.jouer-desc{font-family:'Source Serif 4',Georgia,serif!important;font-weight:400!important;font-size:15px!important;color:var(--chalk)!important;opacity:.8}
+.jouer-carte .picto.grand{background:none!important;border:0!important;box-shadow:none!important}
+/* Page d'ouverture : tout en filets, les coups en marge. */
+.diagram{background:none!important;border:0!important;padding:0!important}
+.moves{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:10px 0!important;font-size:15px!important}
+.eco{border:0!important;padding:0!important;margin-right:12px!important}
+.lede{font-family:'Source Serif 4',Georgia,serif!important;font-size:18px!important}
+.cta{border-radius:6px!important}

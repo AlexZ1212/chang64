@@ -1,0 +1,3004 @@
+[
+ {
+  "id": "solved_1",
+  "nom": "Premier coup",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.9,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.9,
+   "taille": 0.33,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "solved_25",
+  "nom": "Zugzwang",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.3,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.3,
+   "taille": 0.39,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "solved_250",
+  "nom": "Pièces de Lewis",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.5,
+    "chevauche": 0,
+    "taille": 0.55,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.5,
+   "taille": 0.55,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "solved_500",
+  "nom": "Gambit",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.6,
+    "chevauche": 0,
+    "taille": 0.54,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.6,
+   "taille": 0.54,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "solved_1000",
+  "nom": "Tour du cavalier",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 17.3,
+    "taille": 0.05,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.05,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent",
+   "petit dessin minuscule (5 % du grand)"
+  ]
+ },
+ {
+  "id": "solved_5000",
+  "nom": "Dame enragée",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.4,
+    "chevauche": 0,
+    "taille": 0.18,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.4,
+   "taille": 0.18,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "days_14",
+  "nom": "Roque",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 5.5,
+    "chevauche": 0,
+    "taille": 0.55,
+    "dehors": 0
+   },
+   {
+    "ecart": 5.2,
+    "chevauche": 0,
+    "taille": 0.16,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.2,
+   "taille": 0.16,
+   "dehors": 0
+  },
+  "motifs": [
+   "petit dessin minuscule (16 % du grand)",
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "days_30",
+  "nom": "Opposition",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "days_60",
+  "nom": "En passant",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 7.5,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 5.2,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.2,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "total_200",
+  "nom": "Six sauts",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.9,
+    "chevauche": 0,
+    "taille": 0.23,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 2.9,
+   "taille": 0.23,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "rating_1000",
+  "nom": "Chaturanga",
+  "metal": "bronze",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 11.9,
+    "chevauche": 0,
+    "taille": 0.57,
+    "dehors": 0
+   },
+   {
+    "ecart": 8.3,
+    "chevauche": 0,
+    "taille": 0.81,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 8.3,
+   "taille": 0.57,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "rating_1100",
+  "nom": "Ferz",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 1.5,
+    "chevauche": 0,
+    "taille": 0.11,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 1.5,
+   "taille": 0.11,
+   "dehors": 0
+  },
+  "motifs": [
+   "petit dessin minuscule (11 % du grand)"
+  ]
+ },
+ {
+  "id": "theme_winning_capture",
+  "nom": "Pique-assiette",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 10.9,
+    "chevauche": 0,
+    "taille": 0.51,
+    "dehors": 0.11
+   }
+  ],
+  "pires": {
+   "ecart": 10.9,
+   "taille": 0.51,
+   "dehors": 0.11
+  },
+  "motifs": [
+   "sort du cercle interieur (11 %)"
+  ]
+ },
+ {
+  "id": "theme_double_attack",
+  "nom": "Coup double",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 0.6,
+    "taille": 0.11,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.11,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent",
+   "petit dessin minuscule (11 % du grand)"
+  ]
+ },
+ {
+  "id": "theme_skewer_10",
+  "nom": "Brochette",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 2.2,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "theme_skewer",
+  "nom": "Grande brochette",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 1.8,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 11.5,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent",
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "theme_mate_in_two",
+  "nom": "En deux temps",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.38,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.38,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_knight_fork",
+  "nom": "Fourchette royale",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.2,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.2,
+   "taille": 0.36,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_mate_in_one",
+  "nom": "Clac !",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.4,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.4,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_back_rank_mate_10",
+  "nom": "Couloir",
+  "metal": "bronze",
+  "dessins": 4,
+  "autres": [
+   {
+    "ecart": 6.8,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0
+   },
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0
+   },
+   {
+    "ecart": 6.9,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.33,
+   "dehors": 0
+  },
+  "motifs": [
+   "4 dessins"
+  ]
+ },
+ {
+  "id": "theme_back_rank_mate",
+  "nom": "Porte fermée",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.38,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.5,
+   "taille": 0.38,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_pin",
+  "nom": "Clouage absolu",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.3,
+    "chevauche": 0,
+    "taille": 0.29,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.3,
+   "taille": 0.29,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_pawn_fork_10",
+  "nom": "Petit mais costaud",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.7,
+    "chevauche": 0,
+    "taille": 0.52,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.7,
+   "taille": 0.52,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_pawn_fork",
+  "nom": "Fourche",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 7.7,
+    "chevauche": 0,
+    "taille": 0.19,
+    "dehors": 0
+   },
+   {
+    "ecart": 7.8,
+    "chevauche": 0,
+    "taille": 0.19,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 7.7,
+   "taille": 0.19,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "theme_pawn_fork_100",
+  "nom": "Pion royal",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.3,
+    "chevauche": 0,
+    "taille": 0.65,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 9.3,
+   "taille": 0.65,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_deflection",
+  "nom": "Surcharge",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 0.9,
+    "taille": 0.09,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.09,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent",
+   "petit dessin minuscule (9 % du grand)"
+  ]
+ },
+ {
+  "id": "theme_quiet_move",
+  "nom": "Zen",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 7.2,
+    "chevauche": 0,
+    "taille": 0.5,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 7.2,
+   "taille": 0.5,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "theme_mate_in_three",
+  "nom": "Mat de Légal",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.39,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_kq",
+  "nom": "Escorte royale",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.42,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.42,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_kr",
+  "nom": "La cage",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.5,
+    "chevauche": 0,
+    "taille": 0.6,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.5,
+   "taille": 0.6,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_krr",
+  "nom": "L'échelle",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_kbn",
+  "nom": "Casse-tête",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3,
+    "chevauche": 0,
+    "taille": 0.79,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3,
+   "taille": 0.79,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_kp",
+  "nom": "Couron­nement",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.3,
+    "chevauche": 0,
+    "taille": 0.65,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 9.3,
+   "taille": 0.65,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "eg_pat",
+  "nom": "Oups, pat",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.2,
+    "chevauche": 0,
+    "taille": 0.27,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.2,
+   "taille": 0.27,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "jeu_niv6",
+  "nom": "Bébé robot",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.5,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.5,
+   "taille": 0.33,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "jeu_niv2",
+  "nom": "Robot du dimanche",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.1,
+    "chevauche": 0,
+    "taille": 0.46,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.1,
+   "taille": 0.46,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "jeu_niv3",
+  "nom": "Robot costaud",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.4,
+    "chevauche": 0,
+    "taille": 0.35,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.4,
+   "taille": 0.35,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "jeu_niv4",
+  "nom": "Robot coriace",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.9,
+    "chevauche": 0,
+    "taille": 0.5,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 4.9,
+   "taille": 0.5,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "jeu_noirs",
+  "nom": "Les Noirs répliquent",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.5,
+    "chevauche": 0,
+    "taille": 0.27,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.5,
+   "taille": 0.27,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_italienne",
+  "nom": "Partie italienne",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 11.4,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0.23
+   }
+  ],
+  "pires": {
+   "ecart": 11.4,
+   "taille": 0.36,
+   "dehors": 0.23
+  },
+  "motifs": [
+   "sort du cercle interieur (23 %)"
+  ]
+ },
+ {
+  "id": "ouv_espagnole",
+  "nom": "Partie espagnole",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.4,
+    "chevauche": 0,
+    "taille": 0.38,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.4,
+   "taille": 0.38,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_sicilienne",
+  "nom": "Sicilienne",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.3,
+    "chevauche": 0,
+    "taille": 0.54,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.3,
+   "taille": 0.54,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_francaise",
+  "nom": "Défense française",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 7.1,
+    "chevauche": 0,
+    "taille": 0.56,
+    "dehors": 0.03
+   }
+  ],
+  "pires": {
+   "ecart": 7.1,
+   "taille": 0.56,
+   "dehors": 0.03
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_carokann",
+  "nom": "Caro-Kann",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.3,
+    "chevauche": 0,
+    "taille": 0.68,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.3,
+   "taille": 0.68,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_gambit_dame",
+  "nom": "Gambit dame",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 10.4,
+    "taille": 0.21,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.21,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "ouv_scandinave",
+  "nom": "Scandinave",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 4.4,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "ouv_anglaise",
+  "nom": "Partie anglaise",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.3,
+    "chevauche": 0,
+    "taille": 0.55,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 9.3,
+   "taille": 0.55,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_gambit_roi",
+  "nom": "Gambit du roi",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.1,
+    "chevauche": 0,
+    "taille": 0.23,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.1,
+   "taille": 0.23,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_londres",
+  "nom": "Système de Londres",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.46,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.46,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_fegatello",
+  "nom": "Fegatello",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.5,
+    "chevauche": 0,
+    "taille": 0.34,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.5,
+   "taille": 0.34,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_traxler",
+  "nom": "Traxler",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.9,
+    "chevauche": 0,
+    "taille": 0.26,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 4.9,
+   "taille": 0.26,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_legal",
+  "nom": "Mat de Légal",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0.3,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0.3,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 0.3)"
+  ]
+ },
+ {
+  "id": "ouv_shilling",
+  "nom": "Piège du shilling",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.36,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "ouv_englund",
+  "nom": "Piège Englund",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0.9,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0.9,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 0.9)"
+  ]
+ },
+ {
+  "id": "ouv_damiano",
+  "nom": "Damiano puni",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6,
+    "chevauche": 0,
+    "taille": 0.83,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 6,
+   "taille": 0.83,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "debut_3",
+  "nom": "Fin de partie",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.41,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 2.5,
+   "taille": 0.41,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_regles",
+  "nom": "Arbitre",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 0.1,
+    "taille": 0.18,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.18,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "ch_securite",
+  "nom": "Rien en prise",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.9,
+    "chevauche": 0,
+    "taille": 0.51,
+    "dehors": 0.1
+   }
+  ],
+  "pires": {
+   "ecart": 8.9,
+   "taille": 0.51,
+   "dehors": 0.1
+  },
+  "motifs": [
+   "sort du cercle interieur (10 %)"
+  ]
+ },
+ {
+  "id": "ch_mats",
+  "nom": "Baiser de la dame",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2,
+    "chevauche": 0,
+    "taille": 0.37,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2,
+   "taille": 0.37,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_menaces",
+  "nom": "D'une pierre deux coups",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.4,
+    "chevauche": 0,
+    "taille": 0.18,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.4,
+   "taille": 0.18,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_clouer",
+  "nom": "Cloué sur place",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.8,
+    "chevauche": 0,
+    "taille": 0.4,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.8,
+   "taille": 0.4,
+   "dehors": 0.0008385241974125539
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_ouverture",
+  "nom": "Bon départ",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8,
+    "chevauche": 0,
+    "taille": 0.51,
+    "dehors": 0.05
+   }
+  ],
+  "pires": {
+   "ecart": 8,
+   "taille": 0.51,
+   "dehors": 0.05
+  },
+  "motifs": [
+   "sort du cercle interieur (5 %)"
+  ]
+ },
+ {
+  "id": "ch_finales",
+  "nom": "Dernière ligne droite",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 1.8,
+    "chevauche": 0,
+    "taille": 0.24,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 1.8,
+   "taille": 0.24,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "boss_1",
+  "nom": "Premier boss",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 3.8,
+    "taille": 0.18,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.18,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "boss_net",
+  "nom": "Du premier coup",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.2,
+    "chevauche": 0,
+    "taille": 0.2,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.2,
+   "taille": 0.2,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "boss_tous",
+  "nom": "Tombeur de boss",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0.9,
+    "chevauche": 0,
+    "taille": 0.28,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0.9,
+   "taille": 0.28,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 0.9)"
+  ]
+ },
+ {
+  "id": "chemin_fini",
+  "nom": "Sommet",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 30.7,
+    "taille": 0.22,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.22,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "mk_difficile",
+  "nom": "Rua",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.57,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.57,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "mk_promotion",
+  "nom": "Coquillage",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 16.9,
+    "chevauche": 0,
+    "taille": 0.52,
+    "dehors": 0.33
+   }
+  ],
+  "pires": {
+   "ecart": 16.9,
+   "taille": 0.52,
+   "dehors": 0.33
+  },
+  "motifs": [
+   "sort du cercle interieur (33 %)"
+  ]
+ },
+ {
+  "id": "fete_0511",
+  "nom": "Machine contre champion",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.3,
+    "chevauche": 0,
+    "taille": 0.42,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 3.3,
+   "taille": 0.42,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "fete_0723",
+  "nom": "Judit",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.1,
+    "chevauche": 0,
+    "taille": 0.24,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.1,
+   "taille": 0.24,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "fete_0907",
+  "nom": "Âme des pions",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.1,
+    "chevauche": 0,
+    "taille": 0.35,
+    "dehors": 0.11
+   }
+  ],
+  "pires": {
+   "ecart": 9.1,
+   "taille": 0.35,
+   "dehors": 0.11
+  },
+  "motifs": [
+   "sort du cercle interieur (11 %)"
+  ]
+ },
+ {
+  "id": "fete_0106",
+  "nom": "Jour des Rois",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "fete_0308",
+  "nom": "Reine du jeu",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 1,
+    "chevauche": 0,
+    "taille": 0.19,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 1,
+   "taille": 0.19,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 1)"
+  ]
+ },
+ {
+  "id": "fete_0429",
+  "nom": "Danse du cavalier",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.6,
+    "chevauche": 0,
+    "taille": 0.19,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.6,
+   "taille": 0.19,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "fete_0717",
+  "nom": "♟",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.7,
+    "chevauche": 0,
+    "taille": 0.75,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 8.7,
+   "taille": 0.75,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "saison_fetes",
+  "nom": "Trêve des confiseurs",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.9,
+    "chevauche": 0,
+    "taille": 0.31,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.9,
+   "taille": 0.31,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "saison_valentin",
+  "nom": "Coup de foudre",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 36.4,
+    "taille": 0.94,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.94,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "saison_mondial",
+  "nom": "Gens una sumus",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.7,
+    "chevauche": 0,
+    "taille": 0.57,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 8.7,
+   "taille": 0.57,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "saison_turc",
+  "nom": "Automate",
+  "metal": "jade",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.3,
+    "chevauche": 0,
+    "taille": 0.43,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.3,
+   "taille": 0.43,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "lec_premiere",
+  "nom": "Même les champions",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.1,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0.05
+   }
+  ],
+  "pires": {
+   "ecart": 6.1,
+   "taille": 0.39,
+   "dehors": 0.05
+  },
+  "motifs": [
+   "sort du cercle interieur (5 %)"
+  ]
+ },
+ {
+  "id": "lec_analyse",
+  "nom": "Leçon retenue",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.6,
+    "chevauche": 0,
+    "taille": 0.24,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.6,
+   "taille": 0.24,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "lec_sot",
+  "nom": "Mat du sot",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.38,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.38,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "lec_tondu",
+  "nom": "Tondu",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 13.8,
+    "taille": 0.19,
+    "dehors": 0.07
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.19,
+   "dehors": 0.07
+  },
+  "motifs": [
+   "les dessins se touchent",
+   "sort du cercle interieur (7 %)"
+  ]
+ },
+ {
+  "id": "defi_parfait",
+  "nom": "Semaine parfaite",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 5.4,
+    "chevauche": 0,
+    "taille": 0.73,
+    "dehors": 0
+   },
+   {
+    "ecart": 5.5,
+    "chevauche": 0,
+    "taille": 0.73,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.4,
+   "taille": 0.73,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "defi_mois",
+  "nom": "Mois parfait",
+  "metal": "or",
+  "dessins": 4,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 7.7,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 16,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": [
+   "4 dessins"
+  ]
+ },
+ {
+  "id": "eo_900",
+  "nom": "El Ajedrecista",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.7,
+    "chevauche": 0,
+    "taille": 0.46,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.7,
+   "taille": 0.46,
+   "dehors": 0.00023926306974518484
+  },
+  "motifs": []
+ },
+ {
+  "id": "pre_coup",
+  "nom": "Un coup d'avance",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.2,
+    "chevauche": 0,
+    "taille": 0.51,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 8.2,
+   "taille": 0.51,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "lec_membre",
+  "nom": "Bien joué quand même",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.5,
+   "taille": 0.36,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "lec_membre_temps",
+  "nom": "La pendule a gagné",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.5,
+    "chevauche": 0,
+    "taille": 0.29,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.5,
+   "taille": 0.29,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "mb_ami_partie",
+  "nom": "Partie amicale",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0.6,
+    "chevauche": 0,
+    "taille": 0.31,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0.6,
+   "taille": 0.31,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 0.6)"
+  ]
+ },
+ {
+  "id": "mb_defi_gagne",
+  "nom": "Duel remporté",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.9,
+    "chevauche": 0,
+    "taille": 0.26,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.9,
+   "taille": 0.26,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "mb_amis5",
+  "nom": "Tablée",
+  "metal": "argent",
+  "dessins": 5,
+  "autres": [
+   {
+    "ecart": 17.3,
+    "chevauche": 0,
+    "taille": 0.99,
+    "dehors": 0
+   },
+   {
+    "ecart": 19.9,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 10.3,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 4.9,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.9,
+   "taille": 0.99,
+   "dehors": 0
+  },
+  "motifs": [
+   "5 dessins"
+  ]
+ },
+ {
+  "id": "mp_1",
+  "nom": "Pièce touchée",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.8,
+    "chevauche": 0,
+    "taille": 0.55,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 9.8,
+   "taille": 0.55,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "mp_50",
+  "nom": "Londres 1851",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.34,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.34,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "mp_david",
+  "nom": "David contre Goliath",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.6,
+    "chevauche": 0,
+    "taille": 0.28,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.6,
+   "taille": 0.28,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "mp_revanche",
+  "nom": "Match retour",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 3.5,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 4,
+    "chevauche": 0,
+    "taille": 0.18,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.5,
+   "taille": 0.18,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "cad_simul",
+  "nom": "Simultanée",
+  "metal": "argent",
+  "dessins": 3,
+  "autres": [
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.72,
+    "dehors": 0
+   },
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.72,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.5,
+   "taille": 0.72,
+   "dehors": 0
+  },
+  "motifs": [
+   "3 dessins"
+  ]
+ },
+ {
+  "id": "cad_toutes",
+  "nom": "Les quatre pendules",
+  "metal": "or",
+  "dessins": 4,
+  "autres": [
+   {
+    "ecart": 7.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 18.2,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   },
+   {
+    "ecart": 7.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 7.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": [
+   "4 dessins"
+  ]
+ },
+ {
+  "id": "ligue_monte",
+  "nom": "Promotion",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.5,
+    "chevauche": 0,
+    "taille": 0.46,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 9.5,
+   "taille": 0.46,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ligue_dame",
+  "nom": "Vingt-sept cases",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 1.3,
+    "chevauche": 0,
+    "taille": 0.29,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 1.3,
+   "taille": 0.29,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "tn_1",
+  "nom": "Premier tournoi",
+  "metal": "bronze",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 10.1,
+    "chevauche": 0,
+    "taille": 0.64,
+    "dehors": 0.06
+   }
+  ],
+  "pires": {
+   "ecart": 10.1,
+   "taille": 0.64,
+   "dehors": 0.06
+  },
+  "motifs": [
+   "sort du cercle interieur (6 %)"
+  ]
+ },
+ {
+  "id": "tn_podium",
+  "nom": "Sur le podium",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 9.3,
+    "taille": 0.23,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.23,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "tn_vainqueur",
+  "nom": "Vainqueur",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 7.9,
+    "chevauche": 0,
+    "taille": 0.02,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 7.9,
+   "taille": 0.02,
+   "dehors": 0
+  },
+  "motifs": [
+   "petit dessin minuscule (2 % du grand)"
+  ]
+ },
+ {
+  "id": "err_10",
+  "nom": "Dix revanches",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 7.5,
+    "chevauche": 0,
+    "taille": 0.19,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 7.5,
+   "taille": 0.19,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "err_50",
+  "nom": "Mémoire d'éléphant",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 9.6,
+    "chevauche": 0,
+    "taille": 0.24,
+    "dehors": 0.04
+   }
+  ],
+  "pires": {
+   "ecart": 9.6,
+   "taille": 0.24,
+   "dehors": 0.04
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_decouverte",
+  "nom": "Coup de théâtre",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.4,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.4,
+   "taille": 0.39,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_detourner",
+  "nom": "Fausse route",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 13.6,
+    "chevauche": 0,
+    "taille": 0.18,
+    "dehors": 0.38
+   }
+  ],
+  "pires": {
+   "ecart": 13.6,
+   "taille": 0.18,
+   "dehors": 0.38
+  },
+  "motifs": [
+   "sort du cercle interieur (38 %)"
+  ]
+ },
+ {
+  "id": "ch_surcharge",
+  "nom": "Trop de travail",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0,
+    "chevauche": 0.1,
+    "taille": 0.25,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0,
+   "taille": 0.25,
+   "dehors": 0
+  },
+  "motifs": [
+   "les dessins se touchent"
+  ]
+ },
+ {
+  "id": "ch_motifs",
+  "nom": "Galerie des mats",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.1,
+    "chevauche": 0,
+    "taille": 0.4,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.1,
+   "taille": 0.4,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_actives",
+  "nom": "Tout le monde au travail",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.4,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0.03
+   }
+  ],
+  "pires": {
+   "ecart": 5.4,
+   "taille": 0.39,
+   "dehors": 0.03
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_echanges",
+  "nom": "Donnant, donnant",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.4,
+    "chevauche": 0,
+    "taille": 0.27,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 5.4,
+   "taille": 0.27,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_planifier",
+  "nom": "Plan de route",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.2,
+    "chevauche": 0,
+    "taille": 0.27,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.2,
+   "taille": 0.27,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_mattour",
+  "nom": "La bonne distance",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.36,
+   "dehors": 0.003235082674335011
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_roipions",
+  "nom": "Pion d'avenir",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.8,
+    "chevauche": 0,
+    "taille": 0.48,
+    "dehors": 0.12
+   }
+  ],
+  "pires": {
+   "ecart": 8.8,
+   "taille": 0.48,
+   "dehors": 0.12
+  },
+  "motifs": [
+   "sort du cercle interieur (12 %)"
+  ]
+ },
+ {
+  "id": "ch_contrepion",
+  "nom": "Fin de course",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 8.1,
+    "chevauche": 0,
+    "taille": 0.44,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 8.1,
+   "taille": 0.44,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "finales_fini",
+  "nom": "Finaliste",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.8,
+    "chevauche": 0,
+    "taille": 0.31,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.8,
+   "taille": 0.31,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_blancs",
+  "nom": "Coup d'envoi",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 7.6,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 7.6,
+   "taille": 0.36,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_noirs",
+  "nom": "Du tac au tac",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.8,
+    "chevauche": 0,
+    "taille": 0.38,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.8,
+   "taille": 0.38,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_parer",
+  "nom": "Bon réflexe",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.2,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.2,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_sauver",
+  "nom": "Sain et sauf",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.3,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.3,
+   "taille": 0.3,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_intermediaire",
+  "nom": "Pas si vite",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 0.8,
+    "chevauche": 0,
+    "taille": 0.37,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 0.8,
+   "taille": 0.37,
+   "dehors": 0
+  },
+  "motifs": [
+   "dessins colles (ecart 0.8)"
+  ]
+ },
+ {
+  "id": "ch_revue",
+  "nom": "Rien ne m'échappe",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.4,
+    "chevauche": 0,
+    "taille": 0.55,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 5.4,
+   "taille": 0.55,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_calculer",
+  "nom": "Tout calculé",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.7,
+    "chevauche": 0,
+    "taille": 0.16,
+    "dehors": 0.04
+   }
+  ],
+  "pires": {
+   "ecart": 4.7,
+   "taille": 0.16,
+   "dehors": 0.04
+  },
+  "motifs": [
+   "petit dessin minuscule (16 % du grand)"
+  ]
+ },
+ {
+  "id": "ch_conclure",
+  "nom": "Sans trembler",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 1.8,
+    "chevauche": 0,
+    "taille": 0.12,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 1.8,
+   "taille": 0.12,
+   "dehors": 0
+  },
+  "motifs": [
+   "petit dessin minuscule (12 % du grand)"
+  ]
+ },
+ {
+  "id": "ch_attaque",
+  "nom": "À l'assaut",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.7,
+    "chevauche": 0,
+    "taille": 0.23,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.7,
+   "taille": 0.23,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_bonnespieces",
+  "nom": "Bien outillé",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.8,
+    "chevauche": 0,
+    "taille": 0.31,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.8,
+   "taille": 0.31,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_faiblesses",
+  "nom": "Point faible",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.9,
+    "chevauche": 0,
+    "taille": 0.53,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.9,
+   "taille": 0.53,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_prophylaxie",
+  "nom": "Pas par là",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.7,
+    "chevauche": 0,
+    "taille": 0.36,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 4.7,
+   "taille": 0.36,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_tours",
+  "nom": "Tour de force",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.8,
+    "chevauche": 0,
+    "taille": 0.3,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.8,
+   "taille": 0.3,
+   "dehors": 0.003235082674335011
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_pionpasse",
+  "nom": "Passe-muraille",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.3,
+    "chevauche": 0,
+    "taille": 0.79,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 6.3,
+   "taille": 0.79,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_damepion",
+  "nom": "Halte-là",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 4.4,
+    "chevauche": 0,
+    "taille": 0.28,
+    "dehors": 0.02
+   }
+  ],
+  "pires": {
+   "ecart": 4.4,
+   "taille": 0.28,
+   "dehors": 0.02
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_matsrares",
+  "nom": "Oiseau rare",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 13.9,
+    "chevauche": 0,
+    "taille": 0.33,
+    "dehors": 0.21
+   }
+  ],
+  "pires": {
+   "ecart": 13.9,
+   "taille": 0.33,
+   "dehors": 0.21
+  },
+  "motifs": [
+   "sort du cercle interieur (21 %)"
+  ]
+ },
+ {
+  "id": "finales5_fini",
+  "nom": "Fin connaisseur",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.8,
+    "chevauche": 0,
+    "taille": 1,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.8,
+   "taille": 1,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_attirer",
+  "nom": "Cadeau empoisonné",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3,
+    "chevauche": 0,
+    "taille": 0.44,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3,
+   "taille": 0.44,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_tourner",
+  "nom": "Moulin à vent",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 2.5,
+    "chevauche": 0,
+    "taille": 0.39,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 2.5,
+   "taille": 0.39,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_bout",
+  "nom": "Longue vue",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.7,
+    "chevauche": 0,
+    "taille": 0.34,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.7,
+   "taille": 0.34,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "combinaisons_fini",
+  "nom": "Magicien",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 3.9,
+    "chevauche": 0,
+    "taille": 0.24,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 3.9,
+   "taille": 0.24,
+   "dehors": 0
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_pendule",
+  "nom": "Ticket d'entrée",
+  "metal": "argent",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 6.2,
+    "chevauche": 0,
+    "taille": 0.68,
+    "dehors": 0.01
+   }
+  ],
+  "pires": {
+   "ecart": 6.2,
+   "taille": 0.68,
+   "dehors": 0.01
+  },
+  "motifs": []
+ },
+ {
+  "id": "ch_histoire",
+  "nom": "Remonter le temps",
+  "metal": "or",
+  "dessins": 2,
+  "autres": [
+   {
+    "ecart": 5.4,
+    "chevauche": 0,
+    "taille": 0.14,
+    "dehors": 0
+   }
+  ],
+  "pires": {
+   "ecart": 5.4,
+   "taille": 0.14,
+   "dehors": 0
+  },
+  "motifs": [
+   "petit dessin minuscule (14 % du grand)"
+  ]
+ }
+]

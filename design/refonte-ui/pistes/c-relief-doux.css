@@ -1,0 +1,25 @@
+/* Piste C, « Relief doux » (refonte UI, etape 4, 2026-12-06).
+   Plus « appli » : des surfaces pleines qui flottent un peu, sans bordure,
+   grands rayons, boutons en pilule, pictos sur une pastille cuivre, barre
+   d'onglets posee comme un objet. Meme palette, rien de transparent.
+   Injectee dans le Chrome du banc (--style), le site n'est pas touche. */
+:root{--r-l:24px;--r:16px;--r-s:12px}
+body{background-color:#0B1010!important}
+.panel{background-color:var(--slate)!important;border:0!important;box-shadow:0 14px 28px -18px #000!important;padding:18px!important}
+.panel + .panel{margin-top:16px!important}
+.status{border-left:0!important;border-radius:var(--r)!important;background-color:var(--raise)!important;padding:12px 16px!important}
+.tabs{background-color:var(--raise)!important;border:0!important;box-shadow:0 10px 22px -12px #000!important;padding:5px!important}
+.btn{border-radius:999px!important}
+.btn:not(.primary){background-color:var(--raise)!important;border-color:var(--raise)!important}
+.jouer-carte{background-color:var(--raise)!important;border:0!important;border-radius:24px!important;box-shadow:0 14px 26px -18px #000!important;padding:18px!important}
+.jouer-carte .picto.grand{background-color:var(--brass)!important;border:0!important;border-radius:18px!important}
+.jouer-carte .picto.grand svg{color:var(--ink)!important;fill:var(--ink)!important}
+.jouer-carte .picto.grand svg *{fill:var(--ink)!important;stroke:var(--ink)!important}
+.jouer-go{display:inline-block!important;background-color:var(--ink)!important;padding:8px 14px!important;border-radius:999px!important}
+.clock{border:0!important;border-radius:20px!important;background-color:var(--raise)!important}
+/* Page d'ouverture : cartes pleines et pilules. */
+.diagram{border:0!important;border-radius:24px!important;background-color:var(--raise)!important;padding:12px!important}
+.moves{border:0!important;border-radius:16px!important;background-color:var(--raise)!important}
+.eco{border:0!important;border-radius:999px!important;background-color:var(--raise)!important}
+.cta{border-radius:999px!important}
+.cta.ghost{background-color:var(--raise)!important;border:0!important}

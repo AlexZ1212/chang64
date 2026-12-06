@@ -2,6 +2,49 @@
  {
   "d": "2026-12-06",
   "en": [
+   "Clearer medals",
+   "Medals with two drawings have been redrawn: the piece at the bottom left, the small drawing at the top right, with real space between them. The cards that use these drawings change with them."
+  ],
+  "fr": [
+   "Des médailles plus nettes",
+   "Les médailles à deux dessins sont redessinées : la pièce en bas à gauche, le petit dessin en haut à droite, avec un vrai vide entre les deux. Les cartes qui reprennent ces dessins changent avec elles."
+  ],
+  "es": [
+   "Medallas más nítidas",
+   "Las medallas con dos dibujos se han redibujado: la pieza abajo a la izquierda, el dibujo pequeño arriba a la derecha, con un espacio real entre los dos. Las tarjetas que usan esos dibujos cambian con ellas."
+  ],
+  "pt": [
+   "Medalhas mais nítidas",
+   "As medalhas com dois desenhos foram redesenhadas: a peça no canto inferior esquerdo, o desenho pequeno no canto superior direito, com um espaço real entre os dois. Os cartões que usam esses desenhos mudam com elas."
+  ],
+  "de": [
+   "Klarere Medaillen",
+   "Die Medaillen mit zwei Zeichnungen sind neu gezeichnet: die Figur unten links, die kleine Zeichnung oben rechts, mit echtem Abstand dazwischen. Die Karten, die diese Zeichnungen zeigen, ändern sich mit."
+  ],
+  "ru": [
+   "Медали стали чётче",
+   "Медали с двумя рисунками перерисованы: фигура внизу слева, маленький рисунок вверху справа, между ними настоящий просвет. Карточки с этими рисунками изменились вместе с ними."
+  ],
+  "it": [
+   "Medaglie più nitide",
+   "Le medaglie con due disegni sono state ridisegnate: il pezzo in basso a sinistra, il disegno piccolo in alto a destra, con un vero spazio tra i due. Le schede che usano questi disegni cambiano con loro."
+  ],
+  "tr": [
+   "Daha net madalyalar",
+   "İki çizimli madalyalar yeniden çizildi: taş sol altta, küçük çizim sağ üstte, ikisinin arasında gerçek bir boşluk var. Bu çizimleri kullanan kartlar da onlarla birlikte değişti."
+  ],
+  "pl": [
+   "Wyraźniejsze medale",
+   "Medale z dwoma rysunkami zostały narysowane na nowo: figura w lewym dolnym rogu, mały rysunek w prawym górnym, z prawdziwym odstępem między nimi. Karty z tymi rysunkami zmieniają się razem z nimi."
+  ],
+  "id": [
+   "Medali yang lebih jelas",
+   "Medali dengan dua gambar digambar ulang: buah catur di kiri bawah, gambar kecil di kanan atas, dengan jarak yang nyata di antara keduanya. Kartu yang memakai gambar itu ikut berubah."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "A new icon for duels",
    "Two knights facing each other replace the crossed swords: in the menu, on the “Puzzle duel” card and on the “Touché!” medal."
   ],

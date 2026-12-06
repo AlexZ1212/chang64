@@ -58,11 +58,15 @@ const SITE = path.join(__dirname, "..", "site");
   {
     /* Un dessin Phosphor remplit sa boite (jusqu'a 21 unites du centre) : pose
        trop pres du coin, il sortait de la boite de 48 et etait rogne. */
-    const dedans = nom => {
+    /* Depuis le lot 3 de la refonte (2026-12-06), le petit dessin est place par
+       la regle des medailles : il n'est plus exactement sur la diagonale, les
+       deux axes sont donc verifies. rayon : jusqu'ou va le dessin dans sa
+       boite Phosphor (la puce a 21 unites du centre, le globe a 19,5). */
+    const dedans = (nom, rayon) => {
       const m = /scale\(1\.06\)[\s\S]*translate\(([\d.]+) -([\d.]+)\) scale\(([\d.]+)\)"><g transform="scale\(\.1875\)/.exec(PICTOS[nom]);
-      return !!m && m[1] === m[2] && (+m[1] + 21 * +m[3]) * 1.06 <= 24;
+      return !!m && (Math.max(+m[1], +m[2]) + rayon * +m[3]) * 1.06 <= 24;
     };
-    T("la puce et le globe tiennent entiers dans le cadre de la carte", dedans("ordinateur") && dedans("enligne"), PICTOS.ordinateur.slice(-420, -300));
+    T("la puce et le globe tiennent entiers dans le cadre de la carte", dedans("ordinateur", 21) && dedans("enligne", 19.5), PICTOS.ordinateur.slice(-420, -300));
   }
 
   console.log("--- Analyser : le retournement en bas a droite ---");

@@ -1,0 +1,3 @@
+# Pages de montage des planches : chemins locaux, se refont avec planche.js et planche_cas.js
+planches/*.html
+apres.json

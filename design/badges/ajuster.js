@@ -3,10 +3,12 @@
    ses pixels pleins, puis on le recentre et on l'agrandit pour que son point
    le plus eloigne du centre atteigne RAYON : tous remplissent la face pareil.
    Un symbole n'est jamais reduit (les pictos simples restent tels quels).
+   Les medailles a petit dessin sont composees par diagonale.js (voir la boucle).
    Usage : node design/badges/ajuster.js  (apres symboles.js, avant verif et planche) */
 const fs = require("fs"), path = require("path");
 const sharp = require(path.join(__dirname, "..", "..", "src", "node_modules", "sharp"));
 const { sansContours } = require("./contours.js");
+const { composer } = require("./diagonale.js");
 const F = path.join(__dirname, "symboles.json");
 const S = JSON.parse(fs.readFileSync(F, "utf8"));
 const PX = 4, T = 48 * PX, RAYON = 23.5, MAXI = 1.5, RMAX = 42.3 / 1.45;
@@ -16,30 +18,6 @@ async function masque(m) {
   const pts = [];
   for (let i = 0; i < T * T; i++) if (data[i * 4 + 3] > 60) pts.push([i % T, (i / T) | 0]);
   return pts;
-}
-/* Ecart minimal (en unites) entre deux nuages de points, l'un decale de (dx, dy). */
-function ecart(a, b, dx, dy) {
-  const g = new Map(), C = 8;
-  for (const [x, y] of a) { const k = ((x / C) | 0) + "," + ((y / C) | 0); (g.get(k) || g.set(k, []).get(k)).push([x, y]); }
-  let min = Infinity;
-  for (const [x0, y0] of b) {
-    const x = x0 + dx * PX, y = y0 + dy * PX, cx = (x / C) | 0, cy = (y / C) | 0;
-    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
-      const l = g.get((cx + i) + "," + (cy + j)); if (!l) continue;
-      for (const [u, v] of l) { const d = Math.hypot(u - x, v - y); if (d < min) min = d; }
-    }
-  }
-  return min / PX;
-}
-/* L'accent (en haut a droite) glisse vers le sujet le long de la diagonale
-   tant que l'ecart reste au-dessus de 1,8 unite (la regle en exige 1,5). */
-async function rapprocher(s) {
-  const m = s.match(/<g data-accent="1">([\s\S]*?<\/g>)<\/g>/);
-  if (!m) return s;
-  const reste = s.replace(m[0], ""), A = await masque(m[1]), B = await masque(reste);
-  let lo = 0, hi = 12;
-  for (let k = 0; k < 9; k++) { const t = (lo + hi) / 2; if (ecart(B, A, -t, t) >= 1.8) lo = t; else hi = t; }
-  return reste + `<g data-accent="1" transform="translate(${(-lo).toFixed(2)} ${lo.toFixed(2)})">${m[1]}</g>`;
 }
 /* Rayon atteint dans la medaille (unites -60..60), blanc sur noir comme le
    masque de bxMedaille : les contours noirs des pieces ne comptent pas. */
@@ -55,7 +33,11 @@ async function rayonFin(m) {
   let n = 0;
   for (const [id, v] of Object.entries(S)) {
     let s = v.s.replace(/^<g data-cale="1"[^>]*>([\s\S]*)<\/g>$/, "$1");   // idempotent
-    s = await rapprocher(s);
+    /* Une medaille a petit dessin (data-accent) suit la regle « en diagonale, avec
+       un vrai vide » (diagonale.js, refonte UI du 6/12) : la regle place les deux
+       dessins et cale le tout elle-meme. Avant, le petit dessin glissait vers la
+       piece jusqu'a 1,8 unite d'elle et se logeait dans ses creux. */
+    if (/<g data-accent="1"/.test(s)) { const c = await composer(v.s); if (c.s !== v.s) n++; v.s = c.s; continue; }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="-24 -24 48 48" style="color:#000">${sansContours(s).replace(/var\(--oeil\)/g, "#000")}</svg>`;
     const { data } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     let x0 = T, y0 = T, x1 = -1, y1 = -1;

@@ -319,6 +319,7 @@ BADGES_BUILD.ecrire(OUT);
 /* Livre d'ouvertures servi a part : 94 Ko retires de index.html, charges
    seulement quand une partie commence (voir loadOpeningBook dans ui2.js). */
 fs.writeFileSync(OUT + "/openings-book.json", fs.readFileSync(path.join(__dirname, "openings.json"), "utf8"));
+const LIVRE_OUVERTURES = JSON.parse(fs.readFileSync(path.join(__dirname, "openings.json"), "utf8"));
 fs.writeFileSync(OUT + "/makruk.js", makruk);
 /* Meme principe applique a la banque d'exercices, a bien plus grande
    echelle (voir loadLevel/loadPuzzleById/loadRushPool/loadThemeCounts dans
@@ -2637,6 +2638,30 @@ function pageApplication(lang) {
   fs.writeFileSync(path.join(OUT, "data", "legaux-" + lang + ".json"), legaux);
   const dictPage = Object.assign({}, dict); delete dictPage["@legal"]; delete dictPage["@privacy"];
   const donnees = { lang, html: L_.html, intl: L_.intl, dirs: L_.dirs, ouvertures, finales: FINALES_ADRESSES[lang], legaux: "/data/legaux-" + lang + ".json?v=" + PROG.empreinte(legaux), dict: dictPage };
+  /* Nom de l'ouverture en cours de partie et dans « Tes parties », dans la
+     langue de la page (2026-12-06, vu sur une partie en francais :
+     « B40 | Sicilian Defense: French Variation »). Le livre
+     (openings-book.json) reste en anglais : les medailles d'ouvertures
+     (badges.js) reconnaissent les noms anglais. Ce fichier ne porte que les
+     traductions : familles dans l'ordre du livre, variantes par leur nom
+     anglais. Une famille ou une variante sans traduction garde l'anglais,
+     comme sur les pages d'ouvertures. */
+  if (lang !== "en") {
+    const nomFamille = {};
+    for (const p of pages) nomFamille[p.family] = p.noms[lang];
+    const vu = new Set(), v = {};
+    for (const ligne of LIVRE_OUVERTURES.o.split("\n")) {
+      const c = ligne.split("\t");
+      if (c.length < 4 || !c[2] || vu.has(c[2])) continue;
+      vu.add(c[2]);
+      const t = nomVariante(lang, c[2]);
+      if (t !== c[2]) v[c[2]] = t;
+    }
+    const f = LIVRE_OUVERTURES.f.map(fa => nomFamille[fa] || (lang === "fr" ? FAMILY_FR[fa] : TRAD.table(lang, "familles", fa)) || fa);
+    const noms = JSON.stringify({ f, v });
+    fs.writeFileSync(path.join(OUT, "data", "noms-ouvertures-" + lang + ".json"), noms);
+    donnees.nomsOuvertures = "/data/noms-ouvertures-" + lang + ".json?v=" + PROG.empreinte(noms);
+  }
   const ton = Object.fromEntries(Object.entries(TON_EN).filter(([k]) => dict[k] === undefined));
   if (Object.keys(ton).length) donnees.ton = ton;
   const bloc = JSON.stringify(donnees)

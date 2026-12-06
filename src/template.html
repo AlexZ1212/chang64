@@ -4886,6 +4886,14 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <h3 id="accessibilite" tabindex="-1" style="margin:18px 0 4px">Accessibility</h3>
       <p class="sub" id="prefsA11yIntro" style="margin-top:0"></p>
 
+      <!-- Jouer sans voir l'echiquier (2026-12-06, sansvoir.js) : le champ
+           « Ton coup » sous l'echiquier, et tout est dit a voix haute. -->
+      <div class="field">
+        <div class="eyebrow" id="prefsSansVoirLabel">Play without seeing the board</div>
+        <p class="note" id="prefsSansVoirNote" style="margin-top:0;margin-bottom:8px"></p>
+        <div class="seg" id="segSansVoir" role="radiogroup" aria-labelledby="prefsSansVoirLabel"></div>
+      </div>
+
       <div class="field">
         <div class="eyebrow" id="prefsA11yLabel">Screen reader announcements</div>
         <p class="note" id="prefsA11yNote" style="margin-top:0;margin-bottom:8px"></p>

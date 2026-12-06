@@ -105,7 +105,9 @@ function morceaux() {
     /* Bouton Retour du navigateur et repere de la partie en cours (2026-11-21). */
     ["navigation", fs.readFileSync(path.join(__dirname, "navigation.js"), "utf8")],
     /* Reglages rapides pendant une partie (2026-11-21). */
-    ["reglages_rapides", fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8")]
+    ["reglages_rapides", fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8")],
+    /* Jouer sans voir l'echiquier, au clavier et au lecteur d'ecran (2026-12-06). */
+    ["sansvoir", fs.readFileSync(path.join(__dirname, "sansvoir.js"), "utf8")]
   ];
 }
 function code() { return morceaux().map(m => m[1]).join("\n"); }

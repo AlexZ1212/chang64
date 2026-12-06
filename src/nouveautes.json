@@ -1,5 +1,177 @@
 [
  {
+  "d": "2026-12-06",
+  "en": [
+   "A reminder for the puzzle of the day",
+   "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
+  ],
+  "fr": [
+   "Un rappel pour l’exercice du jour",
+   "Les membres peuvent maintenant recevoir un rappel le soir : un seul avis à 19 h, seulement si l’exercice du jour n’est pas encore fait. L’interrupteur est sous le calendrier de l’exercice du jour."
+  ],
+  "es": [
+   "Un recordatorio del ejercicio del día",
+   "Los miembros ya pueden recibir un recordatorio por la tarde: un solo aviso a las 19 h, solo si el ejercicio del día aún no está hecho. El interruptor está bajo el calendario del ejercicio del día."
+  ],
+  "pt": [
+   "Um lembrete do exercício do dia",
+   "Os membros agora podem receber um lembrete à noite: um único aviso às 19h, só se o exercício do dia ainda não estiver feito. O interruptor fica abaixo do calendário do exercício do dia."
+  ],
+  "de": [
+   "Eine Erinnerung an die Aufgabe des Tages",
+   "Mitglieder können sich jetzt abends erinnern lassen: eine einzige Nachricht um 19 Uhr, nur wenn die Aufgabe des Tages noch nicht gelöst ist. Der Schalter steht unter dem Kalender der Aufgabe des Tages."
+  ],
+  "ru": [
+   "Напоминание о задаче дня",
+   "Участники теперь могут получать напоминание вечером: одно уведомление в 19:00, только если задача дня ещё не решена. Переключатель находится под календарём задачи дня."
+  ],
+  "it": [
+   "Un promemoria per l’esercizio del giorno",
+   "I membri ora possono ricevere un promemoria la sera: un solo avviso alle 19, solo se l’esercizio del giorno non è ancora fatto. L’interruttore è sotto il calendario dell’esercizio del giorno."
+  ],
+  "tr": [
+   "Günün bulmacası için hatırlatma",
+   "Üyeler artık akşam bir hatırlatma alabilir: saat 19.00'da tek bir bildirim, yalnızca günün bulmacası henüz çözülmediyse. Düğme, günün bulmacası takviminin altında."
+  ],
+  "pl": [
+   "Przypomnienie o zadaniu dnia",
+   "Członkowie mogą teraz dostawać przypomnienie wieczorem: jedno powiadomienie o 19, tylko jeśli zadanie dnia nie jest jeszcze rozwiązane. Przełącznik jest pod kalendarzem zadania dnia."
+  ],
+  "id": [
+   "Pengingat teka-teki hari ini",
+   "Anggota kini bisa menerima pengingat di malam hari: satu notifikasi pukul 19.00, hanya jika teka-teki hari ini belum selesai. Tombolnya ada di bawah kalender teka-teki hari ini."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "Opening trainer",
+   "Learn the first moves of six openings by heart: the Italian, the Scotch and the London System with White; e5 against e4, the Scandinavian and d5 against d4 with Black. You play the line, an arrow shows each new move with its idea, and the site corrects you as soon as you leave it. Each line comes back after 1, 3, 7 and 21 days. It is in Solve, Openings."
+  ],
+  "fr": [
+   "L’entraîneur d’ouvertures",
+   "Apprends par cœur les premiers coups de six ouvertures : l’italienne, l’écossaise et le système de Londres avec les Blancs ; e5 contre e4, la scandinave et d5 contre d4 avec les Noirs. Tu joues la ligne, une flèche montre chaque nouveau coup avec son idée, et le site te reprend dès que tu en sors. Chaque ligne revient après 1, 3, 7 et 21 jours. C’est dans Résoudre, Ouvertures."
+  ],
+  "es": [
+   "El entrenador de aperturas",
+   "Apréndete de memoria los primeros movimientos de seis aperturas: la italiana, la escocesa y el sistema Londres con blancas; e5 contra e4, la escandinava y d5 contra d4 con negras. Juegas la línea, una flecha muestra cada movimiento nuevo con su idea, y el sitio te corrige en cuanto te sales de ella. Cada línea vuelve al cabo de 1, 3, 7 y 21 días. Está en Resolver, Aperturas."
+  ],
+  "pt": [
+   "O treinador de aberturas",
+   "Decore os primeiros lances de seis aberturas: a Italiana, a Escocesa e o Sistema Londres de brancas; e5 contra e4, a Escandinava e d5 contra d4 de pretas. Você joga a linha, uma seta mostra cada lance novo com sua ideia, e o site corrige você assim que sai dela. Cada linha volta depois de 1, 3, 7 e 21 dias. Fica em Resolver, Aberturas."
+  ],
+  "de": [
+   "Der Eröffnungstrainer",
+   "Lerne die ersten Züge von sechs Eröffnungen auswendig: Italienisch, Schottisch und das Londoner System mit Weiß; e5 gegen e4, Skandinavisch und d5 gegen d4 mit Schwarz. Du spielst die Variante, ein Pfeil zeigt jeden neuen Zug mit seiner Idee, und die Seite korrigiert dich, sobald du sie verlässt. Jede Variante kommt nach 1, 3, 7 und 21 Tagen wieder. Du findest ihn unter Lösen, Eröffnungen."
+  ],
+  "ru": [
+   "Тренажёр дебютов",
+   "Выучи наизусть первые ходы шести дебютов: итальянскую партию, шотландскую партию и Лондонскую систему за белых; e5 против e4, скандинавскую защиту и d5 против d4 за чёрных. Ты играешь вариант, стрелка показывает каждый новый ход и его идею, а сайт поправляет тебя, как только ты из него выходишь. Каждый вариант возвращается через 1, 3, 7 и 21 день. Это в разделе «Решать», «Дебюты»."
+  ],
+  "it": [
+   "L’allenatore di aperture",
+   "Impara a memoria le prime mosse di sei aperture: l’italiana, la scozzese e il sistema Londra con il Bianco; e5 contro e4, la scandinava e d5 contro d4 con il Nero. Giochi la linea, una freccia mostra ogni mossa nuova con la sua idea, e il sito ti corregge appena ne esci. Ogni linea torna dopo 1, 3, 7 e 21 giorni. Lo trovi in Risolvi, Aperture."
+  ],
+  "tr": [
+   "Açılış antrenörü",
+   "Altı açılışın ilk hamlelerini ezberle: beyazla İtalyan oyunu, İskoç oyunu ve Londra sistemi; siyahla e4'e karşı e5, İskandinav savunması ve d4'e karşı d5. Varyantı sen oynarsın, bir ok her yeni hamleyi fikriyle gösterir ve varyanttan çıktığın anda site seni düzeltir. Her varyant 1, 3, 7 ve 21 gün sonra geri gelir. Çöz, Açılışlar bölümünde."
+  ],
+  "pl": [
+   "Trener debiutów",
+   "Naucz się na pamięć pierwszych ruchów sześciu debiutów: partii włoskiej, partii szkockiej i systemu londyńskiego białymi; e5 przeciw e4, obrony skandynawskiej i d5 przeciw d4 czarnymi. Grasz wariant, strzałka pokazuje każdy nowy ruch z jego ideą, a strona poprawia cię, gdy tylko z niego zejdziesz. Każdy wariant wraca po 1, 3, 7 i 21 dniach. Znajdziesz go w Rozwiąż, Debiuty."
+  ],
+  "id": [
+   "Pelatih pembukaan",
+   "Hafalkan langkah-langkah pertama enam pembukaan: Italia, Skotlandia, dan Sistem London dengan Putih; e5 melawan e4, Skandinavia, dan d5 melawan d4 dengan Hitam. Kamu memainkan variasinya, sebuah panah menunjukkan setiap langkah baru beserta idenya, dan situs ini mengoreksimu begitu kamu keluar darinya. Setiap variasi kembali setelah 1, 3, 7, dan 21 hari. Ada di Pecahkan, Pembukaan."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "Endgames to play to the end",
+   "In Solve, Endgames: 10 new positions to play against the computer until the very end. Same material, two goals: win, or hold the draw. King and pawn, bishop and rook pawn, rook against pawn, queen against pawn, rook and pawn against rook. A medal awaits you once all 10 are completed."
+  ],
+  "fr": [
+   "Des finales à jouer jusqu’au bout",
+   "Dans Résoudre, Finales : 10 nouvelles positions à jouer contre l’ordinateur jusqu’au bout. Même matériel, deux buts : gagner, ou tenir la nulle. Roi et pion, fou et pion de la tour, tour contre pion, dame contre pion, tour et pion contre tour. Une médaille t’attend quand les 10 sont réussies."
+  ],
+  "es": [
+   "Finales para jugar hasta el final",
+   "En Resolver, Finales: 10 posiciones nuevas para jugar contra el ordenador hasta el final. Mismo material, dos objetivos: ganar o aguantar las tablas. Rey y peón, alfil y peón de torre, torre contra peón, dama contra peón, torre y peón contra torre. Te espera una medalla cuando superes las 10."
+  ],
+  "pt": [
+   "Finais para jogar até o fim",
+   "Em Resolver, Finais: 10 posições novas para jogar contra o computador até o fim. Mesmo material, dois objetivos: vencer ou segurar o empate. Rei e peão, bispo e peão da torre, torre contra peão, dama contra peão, torre e peão contra torre. Uma medalha espera por você quando concluir as 10."
+  ],
+  "de": [
+   "Endspiele bis zum Schluss",
+   "In Lösen, Endspiele: 10 neue Stellungen, die du gegen den Computer bis zum Schluss spielst. Gleiches Material, zwei Ziele: gewinnen oder das Remis halten. König und Bauer, Läufer und Randbauer, Turm gegen Bauer, Dame gegen Bauer, Turm und Bauer gegen Turm. Hast du alle 10 geschafft, wartet eine Medaille auf dich."
+  ],
+  "ru": [
+   "Эндшпили до конца",
+   "В разделе «Решать», «Эндшпили»: 10 новых позиций, которые нужно доиграть с компьютером до конца. Одинаковый материал, две цели: выиграть или удержать ничью. Король и пешка, слон и крайняя пешка, ладья против пешки, ферзь против пешки, ладья и пешка против ладьи. Пройди все 10, и тебя ждёт медаль."
+  ],
+  "it": [
+   "Finali da giocare fino in fondo",
+   "In Risolvi, Finali: 10 nuove posizioni da giocare contro il computer fino in fondo. Stesso materiale, due obiettivi: vincere o tenere la patta. Re e pedone, alfiere e pedone di torre, torre contro pedone, donna contro pedone, torre e pedone contro torre. Una medaglia ti aspetta quando le avrai superate tutte e 10."
+  ],
+  "tr": [
+   "Sonuna kadar oynanan oyun sonları",
+   "Çöz, Oyun sonları bölümünde: bilgisayara karşı sonuna kadar oynanacak 10 yeni pozisyon. Aynı taşlar, iki hedef: kazanmak ya da beraberliği korumak. Şah ve piyon, fil ve kenar piyonu, kale piyona karşı, vezir piyona karşı, kale ve piyon kaleye karşı. 10'unu da başardığında seni bir madalya bekliyor."
+  ],
+  "pl": [
+   "Końcówki do rozegrania do końca",
+   "W Rozwiąż, Końcówki: 10 nowych pozycji do rozegrania z komputerem do samego końca. Ten sam materiał, dwa cele: wygrać albo utrzymać remis. Król i pion, goniec i pion skrajny, wieża przeciw pionowi, hetman przeciw pionowi, wieża i pion przeciw wieży. Gdy zaliczysz wszystkie 10, czeka na ciebie medal."
+  ],
+  "id": [
+   "Akhir permainan sampai tuntas",
+   "Di Pecahkan, Akhir permainan: 10 posisi baru untuk dimainkan melawan komputer sampai tuntas. Bahan sama, dua tujuan: menang, atau bertahan remis. Raja dan pion, gajah dan pion benteng, benteng lawan pion, menteri lawan pion, benteng dan pion lawan benteng. Sebuah medali menantimu setelah ke-10 posisi berhasil."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "Play without seeing the board",
+   "For screen reader users (NVDA, JAWS, VoiceOver): type your moves in a field under the board (e4, Nf3, O-O), and every move is read aloud in full words. Type p to hear where the pieces are, t for the clock, l for the last move. Turn it on in Preferences, Accessibility. Works in every game and in puzzles."
+  ],
+  "fr": [
+   "Jouer sans voir l’échiquier",
+   "Pour qui joue avec un lecteur d’écran (NVDA, JAWS, VoiceOver) : tu tapes tes coups dans un champ sous l’échiquier (e4, Cf3, O-O), et chaque coup est lu en toutes lettres. Tape p pour savoir où sont les pièces, t pour la pendule, d pour le dernier coup. À allumer dans Préférences, Accessibilité. Ça marche dans toutes les parties et dans les exercices."
+  ],
+  "es": [
+   "Jugar sin ver el tablero",
+   "Para quien juega con un lector de pantalla (NVDA, JAWS, VoiceOver): escribes tus jugadas en un campo bajo el tablero (e4, Cf3, O-O) y cada jugada se lee con todas sus letras. Escribe p para saber dónde están las piezas, t para el reloj, u para la última jugada. Se activa en Preferencias, Accesibilidad. Funciona en todas las partidas y en los ejercicios."
+  ],
+  "pt": [
+   "Jogar sem ver o tabuleiro",
+   "Para quem joga com um leitor de tela (NVDA, JAWS, VoiceOver): você digita seus lances num campo abaixo do tabuleiro (e4, Cf3, O-O), e cada lance é lido por extenso. Digite p para saber onde estão as peças, t para o relógio, u para o último lance. Ative em Preferências, Acessibilidade. Funciona em todas as partidas e nos exercícios."
+  ],
+  "de": [
+   "Spielen, ohne das Brett zu sehen",
+   "Für alle, die mit einem Screenreader spielen (NVDA, JAWS, VoiceOver): Du gibst deine Züge in ein Feld unter dem Brett ein (e4, Sf3, O-O), und jeder Zug wird in ganzen Wörtern vorgelesen. Gib f ein, um zu hören, wo die Figuren stehen, z für die Uhr, l für den letzten Zug. Einschalten unter Einstellungen, Barrierefreiheit. Funktioniert in allen Partien und bei den Aufgaben."
+  ],
+  "ru": [
+   "Играть, не видя доски",
+   "Для тех, кто играет с программой экранного доступа (NVDA, JAWS, VoiceOver): вводи ходы в поле под доской (e4, Кf3, O-O), и каждый ход читается словами. Введи ф, чтобы узнать, где стоят фигуры, ч для часов, п для последнего хода. Включается в Настройках, раздел Доступность. Работает во всех партиях и в задачах."
+  ],
+  "it": [
+   "Giocare senza vedere la scacchiera",
+   "Per chi gioca con un lettore di schermo (NVDA, JAWS, VoiceOver): scrivi le tue mosse in un campo sotto la scacchiera (e4, Cf3, O-O) e ogni mossa viene letta per esteso. Scrivi p per sapere dove sono i pezzi, t per l’orologio, u per l’ultima mossa. Si attiva in Preferenze, Accessibilità. Funziona in tutte le partite e negli esercizi."
+  ],
+  "tr": [
+   "Tahtayı görmeden oyna",
+   "Ekran okuyucuyla oynayanlar için (NVDA, JAWS, VoiceOver): hamlelerini tahtanın altındaki bir alana yazarsın (e4, Af3, O-O) ve her hamle kelimelerle okunur. Taşların nerede olduğunu duymak için t, saat için s, son hamle için n yaz. Tercihler, Erişilebilirlik bölümünden açılır. Tüm oyunlarda ve bulmacalarda çalışır."
+  ],
+  "pl": [
+   "Graj bez patrzenia na szachownicę",
+   "Dla grających z czytnikiem ekranu (NVDA, JAWS, VoiceOver): wpisujesz ruchy w polu pod szachownicą (e4, Sf3, O-O), a każdy ruch jest czytany pełnymi słowami. Wpisz b, by usłyszeć, gdzie stoją bierki, z dla zegara, o dla ostatniego ruchu. Włączasz to w Preferencjach, w części Dostępność. Działa we wszystkich partiach i w zadaniach."
+  ],
+  "id": [
+   "Bermain tanpa melihat papan",
+   "Untuk yang bermain dengan pembaca layar (NVDA, JAWS, VoiceOver): ketik langkahmu di kolom di bawah papan (e4, Kf3, O-O), dan setiap langkah dibacakan dengan kata-kata. Ketik b untuk mendengar letak bidak, j untuk jam, t untuk langkah terakhir. Aktifkan di Preferensi, Aksesibilitas. Berlaku di semua permainan dan teka-teki."
+  ]
+ },
+ {
   "d": "2026-12-05",
   "attend": "tournois",
   "en": [

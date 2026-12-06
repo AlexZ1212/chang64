@@ -55,6 +55,7 @@ module.exports = {
   "Glossary": "Glosarium",
   "Play": "Main",
   "All openings": "Semua pembukaan",
+  "Train on this opening": "Latih pembukaan ini",
   "Play this opening": "Mainkan pembukaan ini",
   "Named lines": "Variasi bernama",
   "Variation": "Variasi",

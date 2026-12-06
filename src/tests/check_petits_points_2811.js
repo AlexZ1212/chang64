@@ -85,7 +85,7 @@ const bravoOuvert = w => !w.document.getElementById("bravo").hidden;
     T("collection : « Chemin d'apprentissage » en premier, « Makruk » en dernier", titres[0] === "Chemin d'apprentissage" && titres[titres.length - 1] === "Makruk", titres.join(" | "));
     const cartes = [...w.document.querySelectorAll("#grilleTest .bx-carte")].map(x => x.dataset.bx);
     T("collection : Bébé robot juste avant Robot apprenti", cartes.indexOf("jeu_niv6") + 1 === cartes.indexOf("jeu_niv1") && cartes.indexOf("jeu_niv6") > 0);
-    T("le total visible suit : 332 (287, puis 3 medailles des erreurs a revoir et 5 badges de la section Tactique le 01/12, 4 de la section Strategie le 02/12, 4 de la section Finales 3 de la section Ouvertures et 4 de la section Defendre et sauver le 03/12, 4 de la section Penser avant de jouer, 5 de la section Milieu de partie et 5 de la section Finales avancees et 4 de la section Combinaisons et 4 d'Autour de l'echiquier le 05/12)", ev("BADGES.filter(bxVisible).length") === 332, ev("BADGES.filter(bxVisible).length"));
+    T("le total visible suit : 336 (287, puis 3 medailles des erreurs a revoir et 5 badges de la section Tactique le 01/12, 4 de la section Strategie le 02/12, 4 de la section Finales 3 de la section Ouvertures et 4 de la section Defendre et sauver le 03/12, 4 de la section Penser avant de jouer, 5 de la section Milieu de partie et 5 de la section Finales avancees et 4 de la section Combinaisons et 4 d'Autour de l'echiquier le 05/12, 3 de l'entraineur d'ouvertures et 1 des finales a jouer le 06/12)", ev("BADGES.filter(bxVisible).length") === 336, ev("BADGES.filter(bxVisible).length"));
   }
   T("rien au chargement", !ev("prog.badges.includes('jeu_niv6')") && !bravoOuvert(w));
   ev("setMode('play')"); await pause(200);

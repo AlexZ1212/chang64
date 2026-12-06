@@ -19,7 +19,7 @@ function pictoHtml(nom, taille) {
 }
 /* Le picto de chaque carte de Resoudre et de chaque rubrique d'Explorer. */
 const PICTOS_RESOUDRE = { cardSolvePuzzles: "exercices", cardSolveDaily: "jour", cardSolveDuel: "defi", cardSolveMistakes: "erreurs",
-  cardSolveSprint: "sprint", cardSolveCoord: "coord", cardSolveEndgames: "finales", cardSolveMotifs: "motif" };
+  cardSolveSprint: "sprint", cardSolveCoord: "coord", cardSolveOuvertures: "ouvertures", cardSolveEndgames: "finales", cardSolveMotifs: "motif" };
 const PICTOS_EXPLORER = { openings: "ouvertures", learn: "regles", glossary: "lexique", endgames: "finales", traps: "pieges", puzzles: "biblio" };
 
 /* Une partie contre l'ordinateur est-elle en cours ? Alors « Jouer » y ramene

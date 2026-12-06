@@ -131,6 +131,7 @@
     if (typeof bravoFermer === "function" && $i("bravo") && !$i("bravo").hidden && $i("bravo").contains(a)) bravoFermer();
     if (a.dataset.finale) applyDeepLink({ kind: "train", id: a.dataset.finale });
     else if (a.dataset.finales) setMode("puzzles", { screen: "endgames" });
+    else if (a.dataset.ouvertures && typeof ouvOuvrir === "function") ouvOuvrir(a.dataset.ouvertures);
     else if (a.dataset.chap && typeof cheminOuvrirChapitre === "function") cheminOuvrirChapitre(+a.dataset.chap);
     if (typeof goTop === "function") goTop();
   });
@@ -336,7 +337,7 @@
     if (m && MOTIF_BADGE[m[1]]) return motifHtml(MOTIF_BADGE[m[1]]);
     m = /^eg_(kq|kr|krr|kbn|kp)$/.exec(id);
     if (m) return lienHtml(t("Practise this endgame"), 'data-finale="' + m[1] + '"');
-    if (id === "eg_toutes" || id === "eg_pat") return lienHtml(t("Endgames"), 'data-finales="1"');
+    if (id === "eg_toutes" || id === "eg_pat" || id === "fj_toutes") return lienHtml(t("Endgames"), 'data-finales="1"');
     m = /^ch_([a-z0-9]+)$/.exec(id);
     if (m) { const c = chapitre(m[1]); return c ? lienHtml(t("Open the chapter"), 'data-chap="' + c.i + '"') : ""; }
     if (/^rating_\d+$/.test(id)) return voletHtml("g:elo-rating");
@@ -370,6 +371,10 @@
       if (id === "regles" && dirs.learn) v = '<p class="lecons-lien"><a href="/' + ech(dirs.learn) + '/">' + ech(t("All the rule sheets →")) + "</a></p>";
       else if (id === "ouverture") v = voletHtml("opening-principles") + (dirs.traps ? '<p class="lecons-lien"><a href="/' + ech(dirs.traps) + '/">' + ech(t("Opening traps")) + " →</a></p>" : "");
       else if (id === "finales") v = lienHtml(t("Endgames"), 'data-finales="1"');
+      /* Entraineur d'ouvertures (2026-12-06) : l'italienne (chapitre 20),
+         e5 contre e4 et d5 contre d4 (chapitre 21). */
+      else if (id === "blancs" && typeof ouvOuvrir === "function") v = lienHtml(t("Train on this opening"), 'data-ouvertures="italienne"');
+      else if (id === "noirs" && typeof ouvOuvrir === "function") v = lienHtml(t("Train on these openings"), 'data-ouvertures="e5"');
       /* Les pages des ouvertures du chapitre (champ liens, 2026-12-03, trois au plus). */
       const c = typeof cheminCh === "function" ? cheminCh(id) : null;
       if (c && c.liens && typeof openingHref === "function") for (const l of c.liens) {

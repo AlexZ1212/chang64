@@ -189,6 +189,8 @@ function renderEgStatus(){
 }
 function renderEndgame(){
   if(!eg)return;
+  /* Finales a jouer jusqu'au bout (finales_jouables.js, 2026-12-06) : la liste sous les mats, et leur propre ecran. */
+  if(typeof fjRendre==="function"&&fjRendre())return;
   $("egName").textContent=t(eg.scen.name);
   $("egBrief").textContent=t(eg.scen.brief);
   /* L'article de la finale, dans la langue de la page (adresses posees par la
@@ -236,6 +238,7 @@ function handleEndgameClick(sq){
   render();
 }
 function playEndgame(m){
+  if(eg&&eg.scen&&eg.scen.fj&&typeof fjJouer==="function"){fjJouer(m);return;}
   game.makeMove(m);lastMove=m;selected=-1;marks={};
   eg.moves++;
   legalCache=game.moves();
@@ -443,6 +446,7 @@ function modeClick(sq){
   else if(mode==="puzzles")handlePuzzleClick(sq);
   else if(mode==="train")handleTrainClick(sq);
   else if(mode==="debut")handleDebutClick(sq);
+  else if(mode==="ouvertures"){if(typeof ouvClic==="function")ouvClic(sq);}
 }
 boardEl.addEventListener("pointerdown",e=>{
   if(busy||pendingPromo||coord)return;
@@ -1093,8 +1097,10 @@ function applyBoardTheme(){
 /* ---------- annonces ---------- */
 let lastAnnounce="";
 function announce(msg,level){
-  if(prefAnnounce==="off")return;
-  if(level==="status"&&prefAnnounce!=="full")return;
+  /* Jouer sans voir l'echiquier (sansvoir.js, 2026-12-06) : tout est dit. */
+  const niveau=typeof sansVoirActif==="function"&&sansVoirActif()?"full":prefAnnounce;
+  if(niveau==="off")return;
+  if(level==="status"&&niveau!=="full")return;
   const el=$("srAnnounce");
   if(!el||!msg)return;
   /* un texte identique au precedent n'est pas relu : on force le changement */
@@ -1247,7 +1253,8 @@ if(typeof playUser==="function"){
     basePlayUser3(m);
     try{
       const san=sanList&&sanList.length?sanList[sanList.length-1]:"";
-      if(san)announce(t("You: {move}",{move:san}),"move");
+      /* En toutes lettres (2026-12-06) : « Cavalier prend e5, echec ». */
+      if(san)announce(t("You: {move}",{move:sanEnMots(san)}),"move");
     }catch(e){}
   };
 }
@@ -1259,10 +1266,10 @@ if(typeof botMove==="function"){
     try{
       if(sanList&&sanList.length>before){
         const san=sanList[sanList.length-1];
-        announce(t("Opponent: {move}",{move:san}),"move");
-        const g=viewGame();
-        if(g.isCheckmate())announce(t("Checkmate"),"status");
-        else if(g.inCheck())announce(t("Check"),"status");
+        /* L'echec et le mat sont dits avec le coup, en toutes lettres
+           (2026-12-06) : une seconde annonce juste derriere remplacait la
+           premiere avant qu'elle soit lue. */
+        announce(t("Opponent: {move}",{move:sanEnMots(san)}),"move");
       }
     }catch(e){}
   };

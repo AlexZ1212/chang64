@@ -36,7 +36,7 @@ function provisionListe(lvl) {
   const l = typeof LANG === "string" ? LANG : "en";
   const liste = ["/data/theme-counts.json", "/data/theme-levels.json", "/data/jour.json"];
   for (const n of [lvl, lvl + 1, lvl - 1]) if (n >= 1 && n <= max) liste.push("/data/level-" + n + ".json", "/data/level-" + n + "-0.json");
-  for (const f of ["chemin", "lecons", "fiches"]) liste.push("/data/" + f + "-" + l + ".json");
+  for (const f of ["chemin", "lecons", "fiches", "finales"]) liste.push("/data/" + f + "-" + l + ".json");
   return liste;
 }
 /* Un fichier a la fois, pour ne pas gener ce que le joueur demande. */

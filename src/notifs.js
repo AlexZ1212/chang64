@@ -30,6 +30,10 @@
  * serveur sait, par appareil, si les avis de la correspondance sont voulus
  * (corr). rt : cet appareil s'est abonne pour le rappel. Eteindre l'un ne
  * retire l'abonnement que si l'autre n'en a plus besoin.
+ *
+ * Rappel de l'exercice du jour (2026-12-06, rappel_jour.js) : toujours le meme
+ * abonnement. ej : le rappel est voulu sur cet appareil ; le serveur le sait
+ * par appareil (jour), redit avec chaque abonnement.
  */
 const NOTIFS_GARDE = "chang64:notifs";
 let notifsServeur = "";       /* la cle publique du site ; vide = pas de notifications */
@@ -104,7 +108,7 @@ async function notifsEnvoyer(sub, corr) {
   const j = sub.toJSON ? sub.toJSON() : {};
   if (!j.endpoint || !j.keys) return false;
   if (corr === undefined) corr = notifsChoix().v === "oui" ? 1 : 0;
-  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau(), corr: corr } });
+  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau(), corr: corr, jour: notifsChoix().ej ? 1 : 0 } });
   return !!(r && r.ok);
 }
 /* Le membre le demande : c'est ici, et seulement ici, que le navigateur pose
@@ -135,8 +139,8 @@ async function notifsCouper() {
   notifsOccupe = true; notifsMessage = "";
   try {
     const sub = await notifsAbonnement(false);
-    /* L'appareil sert encore au rappel des tournois : il reste abonne, sans les avis de la correspondance. */
-    if (sub && notifsChoix().rt) await notifsEnvoyer(sub, 0);
+    /* L'appareil sert encore au rappel des tournois ou a celui de l'exercice du jour : il reste abonne, sans les avis de la correspondance. */
+    if (sub && (notifsChoix().rt || notifsChoix().ej)) await notifsEnvoyer(sub, 0);
     else if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
   } catch (e) {}
   const o = notifsChoix();
@@ -152,7 +156,7 @@ async function notifsCouper() {
    la page ne peut pas le savoir, elle redit donc l'abonnement une fois par
    chargement). Le serveur n'ecrit que si quelque chose a change. */
 async function notifsSuivre() {
-  if (notifsSuivi || notifsOccupe || !(notifsAllumees() || notifsRappelAllume())) return;
+  if (notifsSuivi || notifsOccupe || !(notifsAllumees() || notifsRappelAllume() || (typeof rjAllume === "function" && rjAllume()))) return;
   notifsSuivi = true;
   try {
     const sub = await notifsAbonnement(true);
@@ -187,7 +191,7 @@ async function notifsRappelAppareil(oui) {
       }
     } else {
       const o = notifsChoix(); o.rt = 0; notifsGarder(o);
-      if (o.v !== "oui") {
+      if (o.v !== "oui" && !o.ej) {
         const sub = await notifsAbonnement(false);
         if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
       }
@@ -220,6 +224,8 @@ function notifsRendre() {
     }
   }
   notifsCarte();
+  /* Le rappel de l'exercice du jour suit les memes cas (rappel_jour.js). */
+  if (typeof rjRendre === "function") rjRendre();
 }
 /* Notifications refusees : la marche a suivre pour cet appareil, repliee
    sous « Comment faire » (chemins relus le 29/11 dans l'aide d'Apple et de
@@ -293,6 +299,8 @@ function notifsToucher(d) {
   if (!d || d.c64 !== "notif") return;
   /* Le rappel des tournois : l'arene (tournoi.js). */
   if (d.g === "tournoi") { if (typeof tnAllerAuTournoi === "function") tnAllerAuTournoi(); return; }
+  /* Le rappel de l'exercice du jour : l'exercice du jour. */
+  if (d.g === "jour") { try { setMode("puzzles", { daily: true }); if (typeof goTop === "function") goTop(); } catch (x) {} return; }
   try {
     if (typeof corrEnPartie === "function" && corrEnPartie()) { if (typeof corrActualiser === "function") corrActualiser(); return; }
     if (typeof d.id === "string" && /^[a-z2-9]{12}$/.test(d.id) && d.g !== "invite" && typeof corrOuvrir === "function") corrOuvrir(d.id);

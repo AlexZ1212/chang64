@@ -16,13 +16,13 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612060638-5556f9deec";
+const CACHE="chang64-202612061002-9242f4dd0c";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux
    morceaux. Les textes ont leur cache au nom fixe, rafraichi fichier par
    fichier en reseau d'abord : il survit a toutes les publications. */
-const BANQUE_CACHE="chang64-banque-93b5c0cdfff2";
+const BANQUE_CACHE="chang64-banque-6c5ad80a6320";
 const TEXTES_CACHE="chang64-textes";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
@@ -79,7 +79,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.7f24c31a9a.js","/prog/app-fonctions-ecrans.06f8abbadc.js","/prog/app-fonctions-membres.f8563ba2dc.js","/prog/app-demarrage.ff45c5bfad.js","/prog/lecons.6eeb4beb0e.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.570ee12b6b.js","/prog/lot-tournoi.d8bd9a11ad.js"];
+const PROG=["/prog/app-fonctions-socle.8800239816.js","/prog/app-fonctions-ecrans.1ae27b9494.js","/prog/app-fonctions-membres.d16d181741.js","/prog/app-demarrage.92fc8f769a.js","/prog/lecons.e586c34069.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.570ee12b6b.js","/prog/lot-tournoi.d8bd9a11ad.js","/prog/lot-ouvertures.5fa48acd6d.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -146,7 +146,7 @@ self.addEventListener("fetch",e=>{
      d'abord, comme les pages (2026-12-02). La page est neuve des la premiere
      visite apres une publication ; ses textes, eux, sortaient encore du cache
      (vu le 02/12 : les chapitres 14 a 16 s'appelaient « … »). */
-  const texte=/^\/data\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges|jour)[-.]/.test(url.pathname);
+  const texte=/^\/data\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges|jour|entraineur)[-.]/.test(url.pathname);
   /* Toujours revalide aupres du serveur : le cache HTTP (dix minutes) rendait
      l'ancien fichier, range ensuite comme neuf jusqu'a la publication suivante. */
   const neuf=()=>fetch(r,{cache:"no-cache"});
@@ -234,7 +234,7 @@ self.addEventListener("push",e=>{
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const l=LANGUES_APP.includes(d.l)?d.l:"en";
   e.waitUntil(self.registration.showNotification(typeof d.t==="string"&&d.t?d.t.slice(0,80):"chang64",{
-    body:typeof d.c==="string"?d.c.slice(0,200):"",icon:"/icon-192.png",tag:"c64-"+(id||"parties"),renotify:true,lang:l,
+    body:typeof d.c==="string"?d.c.slice(0,200):"",icon:"/icon-192.png",tag:"c64-"+(id||(d.g==="jour"?"jour":"parties")),renotify:true,lang:l,
     data:{id,g:typeof d.g==="string"?d.g.slice(0,12):"",l}
   }));
 });
@@ -247,7 +247,8 @@ self.addEventListener("notificationclick",e=>{
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
   /* Rappel des tournois (2026-12-01) : l'arene. */
-  const url=base+(d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Rappel de l'exercice du jour (2026-12-06) : l'exercice du jour. */
+  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

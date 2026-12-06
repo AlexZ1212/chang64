@@ -276,6 +276,8 @@ const S = {
   eg_kp: [P("p", G) + A("crown-simple"), "argent"],
   eg_toutes: [F("crown"), "or"],
   eg_pat: [P("k", G) + A("moon-stars"), "bronze"],
+  /* Finales a jouer jusqu'au bout (06/12) : deux rois face a face, comme les deux fous de finales5_fini. */
+  fj_toutes: [P("k", "translate(-10.5 2) scale(.7)") + P("k", "translate(10.5 2) scale(.7)"), "or"],
   /* Ordinateur */
   jeu_victoire: [F("flag"), "bronze"],
   jeu_niv6: [F("robot", "translate(-6 6) scale(.7)") + PERSO.tetine, "bronze"],
@@ -317,6 +319,10 @@ const S = {
   ouv_5: [F("notebook"), "bronze"],
   ouv_15: [F("archive"), "argent"],
   ouv_30: [F("bank"), "or"],
+  /* Entraineur d'ouvertures (06/12) : dessins faits par apprendre/symboles-entraineur.js. */
+  rep_1: [P("p", G) + A("brain"), "bronze"],
+  rep_3: [P("n", G) + A("books"), "argent"],
+  rep_6: [P("q", G) + A("graduation-cap"), "or"],
   /* Sprint */
   sprint_10: [F("clock-countdown"), "bronze"],
   sprint_15: [F("sneaker"), "bronze"],

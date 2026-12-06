@@ -57,6 +57,8 @@ function morceaux() {
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
     ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
+    /* Finales a jouer jusqu'au bout (2026-12-06) : Resoudre > Finales, textes dans data/finales-<langue>.json. */
+    ["finales_jouables", fs.readFileSync(path.join(__dirname, "finales_jouables.js"), "utf8").replace("__FJ_TOTAL__", String(require("./finales_jouables_build.js").total()))],
     /* Provision hors ligne (2026-12-05) : exercices et textes d'Apprendre ranges d'avance. */
     ["provision", fs.readFileSync(path.join(__dirname, "provision.js"), "utf8")],
     /* Resultats d'exercices envoyes en un lot a la sortie (2026-11-29, lot 5A). */
@@ -73,6 +75,7 @@ function morceaux() {
     ["corr", fs.readFileSync(path.join(__dirname, "corr.js"), "utf8")],
     /* Notifications de la correspondance (2026-11-28) : l'interrupteur et la carte. */
     ["notifs", fs.readFileSync(path.join(__dirname, "notifs.js"), "utf8")],
+    ["rappel_jour", fs.readFileSync(path.join(__dirname, "rappel_jour.js"), "utf8")],
     /* Le rythme des invitations (2026-11-29, lot 5A) : apres direct_ecran et corr. */
     ["guet", fs.readFileSync(path.join(__dirname, "guet.js"), "utf8")],
     /* Coups prepares a l'avance et fleches au clic droit (2026-11-21). */
@@ -98,12 +101,16 @@ function morceaux() {
     ["parties", fs.readFileSync(path.join(__dirname, "parties.js"), "utf8")],
     /* « Tes erreurs a revoir » dans Analyser (2026-12-02). */
     ["analyser_erreurs", fs.readFileSync(path.join(__dirname, "analyser_erreurs.js"), "utf8")],
+    /* Entraineur d'ouvertures (2026-12-06) : la porte d'entree ; l'ecran est le lot « ouvertures ». */
+    ["ouvertures", fs.readFileSync(path.join(__dirname, "ouvertures.js"), "utf8").replace("__OUV_LIGNES__", require("./entraineur_build.js").compte())],
     /* Signaler un exercice une fois fini (2026-11-24). */
     ["signaler", fs.readFileSync(path.join(__dirname, "signaler.js"), "utf8")],
     /* Bouton Retour du navigateur et repere de la partie en cours (2026-11-21). */
     ["navigation", fs.readFileSync(path.join(__dirname, "navigation.js"), "utf8")],
     /* Reglages rapides pendant une partie (2026-11-21). */
-    ["reglages_rapides", fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8")]
+    ["reglages_rapides", fs.readFileSync(path.join(__dirname, "reglages_rapides.js"), "utf8")],
+    /* Jouer sans voir l'echiquier, au clavier et au lecteur d'ecran (2026-12-06). */
+    ["sansvoir", fs.readFileSync(path.join(__dirname, "sansvoir.js"), "utf8")]
   ];
 }
 function code() { return morceaux().map(m => m[1]).join("\n"); }
@@ -175,6 +182,10 @@ function ecrire(OUT) {
   /* Chemin d'apprentissage : data/chemin-<langue>.json (chemin_build.js),
      avec la meme ponctuation francaise que les badges. */
   require("./chemin_build.js").ecrire(OUT, (c, x) => ponct(c, x));
+  /* Finales a jouer jusqu'au bout (2026-12-06) : data/finales-<langue>.json, meme ponctuation. */
+  require("./finales_jouables_build.js").ecrire(OUT, (c, x) => ponct(c, x));
+  /* Entraineur d'ouvertures : data/entraineur-<langue>.json (entraineur_build.js). */
+  require("./entraineur_build.js").ecrire(OUT, (c, x) => ponct(c, x));
   const en = textes("en"), manques = [];
   for (const c of CODES) {
     const t = c === "en" ? en : textes(c), sortie = { _ui: Object.assign({}, en._ui || {}, t._ui || {}) };

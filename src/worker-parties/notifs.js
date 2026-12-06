@@ -270,6 +270,17 @@ async function tablePresente(env, now) {
   try { await env.DB.prepare("SELECT 1 AS x FROM abonnements LIMIT 1").first(); tableVue = true; } catch (e) {}
   return tableVue;
 }
+/* Rappel de l'exercice du jour (2026-12-06, jour.js) : la colonne
+   abonnements.jour existe-t-elle ? Meme prudence que pour la table : elle est
+   ajoutee a la main, et sans elle tout marche comme avant. */
+let jourVu = false, jourRegarde = 0;
+export async function jourPresent(env, now) {
+  if (jourVu) return true;
+  if (now - jourRegarde < 600e3) return false;
+  jourRegarde = now;
+  try { await env.DB.prepare("SELECT jour FROM abonnements LIMIT 1").first(); jourVu = true; } catch (e) {}
+  return jourVu;
+}
 /* La cle publique a donner a la page, ou null tant que tout n'est pas en place. */
 export async function cleSiPret(env, now) {
   try { return pret(env) && await tablePresente(env, now) ? propre(env.VAPID_PUBLIQUE) : null; } catch (e) { return null; }
@@ -380,6 +391,8 @@ export async function rattraper(env, dernier, now) {
 /* POST { abonner: { endpoint, p256dh, auth, langue, fuseau, corr } }  cet appareil veut etre prevenu
         (corr : 1 = aussi des parties par correspondance, 0 = seulement du
         rappel des tournois ; 1 si absent, comme avant le 01/12)
+        (jour : 1 = le rappel de l'exercice du jour sur cet appareil, 0 = non ;
+        absent, il reste comme il etait)
    POST { retirer: endpoint }                                    il ne le veut plus
    POST { rappel: 0 a 3 }   le rappel des tournois du compte (1 samedi,
         2 dimanche, 3 les deux, 0 aucun). Une ligne par membre, aucun texte.
@@ -410,13 +423,19 @@ export async function notifsEcrire(env, s, d, now) {
     const langue = LANGUES.includes(a.langue) ? a.langue : "en";
     const fuseau = Number.isInteger(a.fuseau) && a.fuseau >= -720 && a.fuseau <= 840 ? a.fuseau : 0;
     const corr = a.corr === 0 ? 0 : 1;
+    /* Le rappel de l'exercice du jour (2026-12-06) : voulu sur cet appareil
+       (1) ou non (0). Sans la colonne, on ne peut pas le promettre. */
+    const avecJour = await jourPresent(env, now);
+    if (a.jour === 1 && !avecJour) return { erreur: "indisponible", statut: 503 };
     /* Rien n'a change depuis la derniere visite : aucune ecriture. */
-    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau, corr FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
-    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau && deja.corr === corr) return { ok: true };
+    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau, corr" + (avecJour ? ", jour" : "") + " FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
+    /* Une page d'avant le 06/12 ne dit rien du rappel : il reste comme il etait. */
+    const jour = a.jour === 1 ? 1 : a.jour === 0 ? 0 : deja && deja.compte_id === s.id && deja.jour === 1 ? 1 : 0;
+    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau && deja.corr === corr && (!avecJour || deja.jour === jour)) return { ok: true };
     await env.DB.prepare(
-      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree, corr) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) " +
-      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8, corr = ?9"
-    ).bind(a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now, corr).run();
+      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree, corr" + (avecJour ? ", jour" : "") + ") VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9" + (avecJour ? ", ?10" : "") + ") " +
+      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8, corr = ?9" + (avecJour ? ", jour = ?10" : "")
+    ).bind(...[a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now, corr].concat(avecJour ? [jour] : [])).run();
     /* Cinq appareils au plus par membre : les plus anciens laissent la place. */
     if (!deja || deja.compte_id !== s.id) {
       await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1 AND endpoint NOT IN (SELECT endpoint FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC LIMIT ?2)").bind(s.id, APPAREILS_MAX).run();
@@ -461,5 +480,5 @@ export async function rappelEnvoyer(env, a, t, now) {
 }
 
 /* Pour les tests : repartir d'un serveur qui n'a encore rien vu. */
-export function _oublier() { tableVue = false; tableRegardee = 0; jetons.clear(); }
+export function _oublier() { tableVue = false; tableRegardee = 0; jourVu = false; jourRegarde = 0; jetons.clear(); }
 export const _essai = { TEXTES, DELAIS, APPAREILS_MAX, ENVOIS_PAR_BALAYAGE, minutes };

@@ -153,6 +153,8 @@ function bxAcquis(id){
   if((r=id.match(/^jour_(\d+)$/)))return Object.keys(p.dailyLog||{}).length>=+r[1];
   if(id==="jour_semaine")return bxSemaineDuJour();
   if(id==="eg_toutes")return BX_EG.every(e=>b.f["eg_"+e]||(p.endgames||{})[e]!==undefined);
+  /* Les 10 finales a jouer jusqu'au bout (finales_jouables.js, 2026-12-06). */
+  if(id==="fj_toutes")return typeof fjToutesReussies==="function"&&fjToutesReussies();
   if((r=id.match(/^eg_(kq|kr|krr|kbn|kp)$/)))return (p.endgames||{})[r[1]]!==undefined;
   if(id==="sem_toute")return BX_JOURS.every(j=>b.f["sem_"+j]);
   if(id==="jeu_10")return (b.c.vic||0)>=10;
@@ -160,6 +162,8 @@ function bxAcquis(id){
   /* Erreurs a revoir (chantier 20, 01/12) : exercices rates sus par coeur,
      compte par bxErreurSue a la 5e reussite espacee. */
   if((r=id.match(/^err_(\d+)$/)))return (b.c.errSues||0)>=+r[1];
+  /* Entraineur d'ouvertures (2026-12-06) : ouvertures sues sur cet appareil (ouvertures.js). */
+  if((r=id.match(/^rep_(\d+)$/)))return typeof ouvBilan==="function"&&ouvBilan().ouvSues>=+r[1];
   /* Defis de la semaine (defis.js). */
   if(id==="defi_1")return (b.c.defisFaits||0)>=1;
   if(id==="defi_10")return (b.c.defisFaits||0)>=10;

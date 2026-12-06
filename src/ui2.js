@@ -258,6 +258,9 @@ function vueActuelle(){reviewPly=null;reviewGame=null;reviewLast=null;}
 /* Le coup affiche est lu par le lecteur d'ecran : « Coup 12, Cavalier f3 ».
    La piece est dite en toutes lettres, la lettre anglaise seule ne dit rien. */
 function sanEnMots(san){
+  /* En toutes lettres, prises, roques, promotions et echecs compris
+     (coupEnMots, sansvoir.js, 2026-12-06). */
+  if(typeof coupEnMots==="function")return coupEnMots(san);
   const m=/^([NBRQK])(.*)$/.exec(san||"");
   if(!m)return san||"";
   let mot="";

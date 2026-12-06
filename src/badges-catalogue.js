@@ -200,6 +200,9 @@ const BADGES_CATALOGUE = [
    "Capablanca conseillait de commencer l'étude des échecs par les finales. Te voilà en avance sur bien des joueurs."],
   ["eg_pat","finales","Un pat par mégarde en finale","Oups, pat","un roi qui bâille",
    "Pat : le roi n'est pas en échec mais ne peut plus bouger. La partie est nulle, même avec une dame d'avance. Ça arrive aux meilleurs."],
+  /* Finales a jouer jusqu'au bout (2026-12-06, QCM d'Alexandre : une medaille quand les 10 sont reussies). */
+  ["fj_toutes","finales","Les 10 finales à jouer réussies","Jusqu'au bout","deux rois face à face",
+   "Au XVIIIᵉ siècle, Philidor a montré comment tenir la nulle avec une tour contre tour et pion. Sa défense porte encore son nom."],
 
   /* ---------- 7. Parties contre l'ordinateur (15) ---------- */
   ["jeu_victoire","ordinateur","Première victoire","Victoire !","un drapeau planté",
@@ -301,6 +304,14 @@ const BADGES_CATALOGUE = [
    "Le code ECO vient de l'Encyclopédie des ouvertures d'échecs, publiée à Belgrade à partir de 1974."],
   ["ouv_30","ouvertures","30 ouvertures différentes jouées","Bibliothèque vivante","un grand bâtiment à colonnes",
    "Trente ouvertures différentes ! Les grands maîtres, eux, en approfondissent quelques-unes plutôt que de toutes les jouer."],
+  /* Entraîneur d'ouvertures (chantier 12, 06/12, planche validée par Alexandre) :
+     une ouverture est sue quand toutes ses lignes le sont (ouvBilan, ouvertures.js). */
+  ["rep_1","ouvertures","Savoir par cœur toutes les lignes d'une ouverture, dans Résoudre > Ouvertures","Première ouverture","un pion et un cerveau",
+   "Une ouverture sue jusqu'au bout. Les joueurs appellent répertoire les ouvertures qu'ils connaissent et jouent d'habitude : le tien commence."],
+  ["rep_3","ouvertures","Savoir par cœur 3 ouvertures, dans Résoudre > Ouvertures","Trois en poche","un cavalier et des livres",
+   "Trois ouvertures sues par cœur. Les codes ECO rangent toutes les ouvertures en cinq familles, de A à E : l'italienne est en C, le gambit dame refusé en D."],
+  ["rep_6","ouvertures","Savoir par cœur les 6 ouvertures, dans Résoudre > Ouvertures","Répertoire complet","une dame et une toque de diplômé",
+   "Trois ouvertures avec les Blancs, trois avec les Noirs : tu as une réponse prête dans chaque partie. La scandinave figure déjà dans un poème catalan de 1475, l'un des plus anciens textes sur les échecs modernes."],
 
   /* ---------- 9. Sprint (5) ---------- */
   ["sprint_10","sprint","Sprint : 10 résolus","Chrono","un chronomètre",

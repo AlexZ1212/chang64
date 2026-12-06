@@ -47,7 +47,7 @@
     "partie": {
       "titre": "Partie contre l'ordinateur, echiquier, affichage",
       "tests": [
-        "check_abandon_ami", "check_acces_accessibilite", "check_annonces_cases",
+        "check_abandon_ami", "check_acces_accessibilite", "check_jouer_sans_voir", "check_annonces_cases",
         "check_avertissement_stockage", "check_bandeau_recul", "check_bandeau_sans_pendule",
         "check_bloc_joueur", "check_clavier_ordinateur", "check_contours_pieces",
         "check_corrections_affichage", "check_couleur_aleatoire", "check_coup_feuille_page",
@@ -63,6 +63,7 @@
         "uitest3", "uitest4", "uitest6", "uitest8"
       ],
       "sources": [
+        "src/sansvoir.js",
         "src/premove.js", "src/reglages_rapides.js", "src/makruk.js", "src/pieces_browser.js",
         "src/jouer.js", "src/parties.js", "src/navigation.js", "src/pictos_build.js", "src/icones_build.js",
         "src/themes.js", "src/elo.js",
@@ -82,7 +83,8 @@
         "check_jour_et_ids", "check_jour_suivant", "check_lien_code", "check_lien_motif",
         "check_motif_multi_niveaux", "check_motifs_minces", "check_ordre_exercices",
         "check_partage_du_jour", "check_revision_erreurs", "check_erreurs_lisibles", "check_sans_gonflage",
-        "check_titre_et_nombres", "check_vignette", "uitest2"
+        "check_titre_et_nombres", "check_vignette", "uitest2",
+        "check_finales_a_jouer", "check_finales_a_jouer_ecran", "check_entraineur_ouvertures"
       ],
       "sources": [
         "src/banque.js", "src/themes.js", "src/themes.json", "src/content.js",
@@ -90,6 +92,8 @@
         "src/filtre_stockfish.js", "src/releve_alternatives.js",
         "src/alternatives_a_revoir.*", "src/alternatives_sans_question.*",
         "src/vignette_build.js", "src/bluesky_jour.js",
+        "src/finales_jouables.js", "src/finales_jouables.json", "src/finales_jouables_build.js",
+        "src/ouvertures.js", "src/ouvertures_ecran.js", "src/entraineur_build.js", "src/entraineur/ouvertures.json",
         "src/functions/api/resultat.js", "src/functions/api/stats.js", "src/resultats_lot.js"
       ]
     },
@@ -168,10 +172,10 @@
         "check_elo_membres", "check_inviter_menu", "check_ligue_ecran", "check_notifs_page",
         "check_groupes_parties", "check_notifs_serveur", "check_partie_directe", "check_parties_gardees", "check_partie_lien_amis", "check_nulle_revanche",
         "check_partie_ecran", "check_partie_fil", "check_profil_membre",
-        "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournoi_classe_arene", "check_tournoi_classe_ecrans", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois"
+        "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournoi_classe_arene", "check_tournoi_classe_ecrans", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois", "check_rappel_jour"
       ],
       "sources": [
-        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/duel.js", "src/elo.js",
+        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/rappel_jour.js", "src/duel.js", "src/elo.js",
         "src/worker-parties/**", "src/functions/api/classement.js",
         "src/functions/api/compte/**", "src/functions/api/groupe/regles.js", "src/functions/api/tournoi/regles.js", "src/badges_membres.js",
         "src/guet.js", "src/resultats_lot.js", "src/functions/api/resultat.js", "src/tournoi.js", "src/tournoi_ecrans.js", "src/mes_tournois.js"

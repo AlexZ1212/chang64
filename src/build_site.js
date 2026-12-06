@@ -1113,7 +1113,10 @@ pages.sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
    Lichess "Grob Gambit, Basman Gambit" se traduit morceau par morceau.
    Un morceau absent garde l'anglais et est releve (check_noms_variantes). */
 const VARIANTES = {}, variantesManquantes = new Set();
-function nomVariante(lang, name) {
+/* silencieux : un morceau absent garde l'anglais sans etre releve. Sert au
+   fichier des noms en partie (noms-ouvertures-<langue>.json), qui couvre tout
+   le livre, y compris des variantes qu'aucune page ne montre. */
+function nomVariante(lang, name, silencieux) {
   if (lang === "en") return name;
   if (!(lang in VARIANTES)) {
     try { VARIANTES[lang] = require(path.join(__dirname, "langues", lang, "variantes.js")); }
@@ -1121,7 +1124,7 @@ function nomVariante(lang, name) {
   }
   return name.split(", ").map(p => {
     const t = VARIANTES[lang][p];
-    if (t == null) { variantesManquantes.add(lang + " : " + p); return p; }
+    if (t == null) { if (!silencieux) variantesManquantes.add(lang + " : " + p); return p; }
     return t;
   }).join(", ");
 }
@@ -2654,7 +2657,7 @@ function pageApplication(lang) {
       const c = ligne.split("\t");
       if (c.length < 4 || !c[2] || vu.has(c[2])) continue;
       vu.add(c[2]);
-      const t = nomVariante(lang, c[2]);
+      const t = nomVariante(lang, c[2], true);
       if (t !== c[2]) v[c[2]] = t;
     }
     const f = LIVRE_OUVERTURES.f.map(fa => nomFamille[fa] || (lang === "fr" ? FAMILY_FR[fa] : TRAD.table(lang, "familles", fa)) || fa);

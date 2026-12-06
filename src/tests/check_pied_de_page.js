@@ -76,8 +76,14 @@ console.log("\n--- Meme forme que les composants de l'application ---");
     const wa=win(S+"/index.html"), wb=win(S+"/fr/ouvertures/index.html");
     const sa=wa.getComputedStyle(wa.document.querySelector(".langswitch summary"));
     const sb=wb.getComputedStyle(wb.document.querySelector(".langsw summary"));
+    /* Socle de la refonte (2026-12-06) : l'application ecrit ses polices et
+       ses tailles par variable (var(--mono)...), que jsdom ne remplace pas.
+       On lit donc la valeur de la variable dans la page, et on compare les
+       deux ecritures sans tenir compte des guillemets ni des espaces. */
+    const variable=(w,v)=>String(v).replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>{const d=new RegExp(n+":([^;}]+)").exec(w.document.querySelector("style").textContent);return d?d[1]:m;});
+    const pareil=v=>String(v).replace(/'/g,'"').replace(/\s*,\s*/g,",");
     for(const k of ["fontSize","fontFamily","fontWeight","paddingTop","paddingLeft","borderRadius","lineHeight"])
-      T("langue, "+k+" identique", String(sa[k])===String(sb[k]), sa[k]+" vs "+sb[k]);
+      T("langue, "+k+" identique", pareil(variable(wa,sa[k]))===pareil(variable(wb,sb[k])), sa[k]+" vs "+sb[k]);
     const ca=wa.getComputedStyle(wa.document.querySelector(".langswitch"));
     const cb=wb.getComputedStyle(wb.document.querySelector(".langsw"));
     for(const k of ["padding","borderRadius"])

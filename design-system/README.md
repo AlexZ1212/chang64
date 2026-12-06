@@ -476,3 +476,17 @@ Une seule famille (`src/pictos_build.js`), dans un carré de rayon `--r` légèr
 - Un picto composé suit la grammaire des médailles : pièce principale en bas à gauche, accent en haut à droite.
 - Un dessin nouveau est en aplats, ses jours dans la couleur du fond (`--oeil`). Pas de dessin au trait.
 - Aucune couleur en dur : tout est en `currentColor`, donc suit le thème.
+
+## Le socle : tailles, polices, espacements (6 décembre 2026, refonte UI)
+
+Posé au début du premier `:root` de `src/template.html`, sans changement visible (banc de captures identique avant et après, voir `design/refonte-ui/socle/rapport.md`). Toute nouvelle règle puise ici plutôt que d'écrire une valeur en dur.
+
+| Variables | Valeurs | Rôle |
+|---|---|---|
+| `--t1` à `--t8` | 11, 12, 13, 14, 16, 19, 22, 28 px | l'échelle des tailles de texte |
+| `--sans`, `--serif`, `--mono` | Archivo, Source Serif 4, JetBrains Mono | les trois polices, avec leurs polices de secours |
+| `--s1` à `--s5` | 4, 8, 12, 16, 24 px | l'échelle des espacements (`gap`, `padding`) |
+| `--btn-t`, `--btn-pad` | 13,5 px ; 10px 14px | le bouton (`.btn`) : texte et marge intérieure |
+| `--glace`, `--glace-bord`, `--fleche`, `--duel-pt` | `#9FD9F2`, `#7FCBEF`, `#2E8B3D`, `#5FB37C` | quatre couleurs de rôle, les mêmes dans tous les thèmes |
+
+Les tailles et les espacements hors échelle encore écrits en dur (12,5 px, 13,5 px, 10 px...) ne sont pas des exceptions voulues : c'est la liste de travail des lots de la refonte, où chaque rangement se montre sur planche avant d'être fait. L'outil qui branche (`design/refonte-ui/socle/brancher.js`) peut être relancé ; `chiffres.js` donne le compte.

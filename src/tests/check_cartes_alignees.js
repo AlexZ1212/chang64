@@ -21,19 +21,23 @@ const net = x => String(x).replace(/\s+/g, " ").replace(/’/g, "'").trim();
 const html = lire(path.join(SITE, "index.html"));
 const css = html.replace(/\s+/g, "");
 const a = s => css.includes(s.replace(/\s+/g, ""));
+/* Socle de la refonte (2026-12-06) : les tailles, les polices et les
+   espacements passent par des variables. Le test garde la meme exigence : la
+   regle cite la variable ET la variable vaut la valeur attendue. */
+const vaut = (nom, v) => a(nom + ":" + v + ";");
 
 (async () => {
   console.log("--- Regles de style ---");
-  T("Resoudre : deux colonnes", a("#solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}"));
+  T("Resoudre : deux colonnes", a("#solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}") && vaut("--s3", "12px"));
   T("Resoudre : une seule colonne sous 760 px, comme Jouer", a("@media(max-width:760px){#solveMenu{grid-template-columns:1fr;gap:10px}}"));
-  T("Resoudre : titre en Source Serif 19 px", a("#solveMenu .solveCard b{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600"));
+  T("Resoudre : titre en Source Serif 19 px", a("#solveMenu .solveCard b{font-family:var(--serif);font-size:var(--t6);font-weight:600") && vaut("--serif", "'Source Serif 4',Georgia,serif") && vaut("--t6", "19px"));
   T("Resoudre : picto de 40 px dans un carre de 56 px", a("#solveMenu .solveCard .picto{width:56px;height:56px}") && a("#solveMenu .solveCard .picto svg{width:40px;height:40px}"));
-  T("Jouer garde son carre de 56 px et son titre de 19 px sur telephone", a(".jouer-carte b{font-size:19px}") && a(".jouer-carte .picto.grand{width:56px;height:56px;border-radius:var(--r)}"));
+  T("Jouer garde son carre de 56 px et son titre de 19 px sur telephone", a(".jouer-carte b{font-size:var(--t6)}") && vaut("--t6", "19px") && a(".jouer-carte .picto.grand{width:56px;height:56px;border-radius:var(--r)}"));
   T("Apprendre : « Revoir tes parties » dans le meme carre", a("#apPartiesPicto .picto{width:56px;height:56px}") && a("#apPartiesPicto .picto svg{width:40px;height:40px}"));
   T("la carte cachee « Erreurs a revoir » ne laisse pas de trou dans la grille", a(".solveCard.avec-picto.hide{display:none}"));
-  T("Explorer : deux colonnes, une seule sous 760 px", a("#exploreLinks{grid-template-columns:repeat(2,1fr);gap:12px}") && a("@media(max-width:760px){#exploreLinks{grid-template-columns:1fr;gap:10px}}"));
+  T("Explorer : deux colonnes, une seule sous 760 px", a("#exploreLinks{grid-template-columns:repeat(2,1fr);gap:var(--s3)}") && vaut("--s3", "12px") && a("@media(max-width:760px){#exploreLinks{grid-template-columns:1fr;gap:10px}}"));
   T("Explorer : picto de 40 px dans un carre de 56 px", a("#exploreLinks a .picto{width:56px;height:56px}") && a("#exploreLinks a .picto svg{width:40px;height:40px}"));
-  T("Explorer : titre en Source Serif 19 px, description en Archivo", a("#exploreLinks a .ex-t{font-family:'Source Serif 4',Georgia,serif;font-size:19px") && a("#exploreLinks a .ex-t span{font-family:Archivo"));
+  T("Explorer : titre en Source Serif 19 px, description en Archivo", a("#exploreLinks a .ex-t{font-family:var(--serif);font-size:var(--t6)") && a("#exploreLinks a .ex-t span{font-family:Archivo"));
 
   console.log("--- Page en francais ---");
   const w = await ouvrir("fr", { attente: 2400 });

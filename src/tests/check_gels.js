@@ -112,7 +112,7 @@ setTimeout(async () => {
   console.log("\n--- Styles ---");
   for (const sel of [".cal-day.gele{", ".cal-day.gel-pret{", ".cal-day .cal-flocon{", ".objv-gel-aide{"])
     T("regle presente pour " + sel.slice(0, -1), html.includes(sel));
-  T("pointille en bleu", /\.cal-day\.gel-pret\{[^}]*dashed #7FCBEF/.test(html));
+  T("pointille en bleu", /\.cal-day\.gel-pret\{[^}]*dashed var\(--glace-bord\)/.test(html) && /--glace-bord:#7FCBEF;/.test(html));
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");
   process.exit(ko ? 1 : 0);

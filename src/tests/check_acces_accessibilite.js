@@ -71,7 +71,10 @@ console.log("\n--- Les textes a lire font au moins 12px ---");
   const taille=cle=>{
     const i=css.indexOf(cle);
     if(i<0)return null;
-    const m=css.slice(i,i+300).match(/font-size:\s*([\d.]+)px/);
+    /* Socle de la refonte (2026-12-06) : la taille peut passer par une
+       variable de l'echelle (var(--t2)...) ; on lit alors sa valeur. */
+    const m=css.slice(i,i+300).match(/font-size:\s*(?:([\d.]+)px|var\((--[a-z0-9-]+)\))/);
+    if(m&&m[2]){const d=new RegExp(m[2]+":([\\d.]+)px").exec(css);return d?parseFloat(d[1]):null;}
     return m?parseFloat(m[1]):null;
   };
   for(const [sel,nom] of [

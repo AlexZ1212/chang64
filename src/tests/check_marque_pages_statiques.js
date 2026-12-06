@@ -72,7 +72,13 @@ console.log("\n--- Le logo reprend exactement celui de l'application ---");
     ["ecart entre logo et nom",".brand",".brand","gap"]
   ]){
     const a=st(app,sa),b=st(pg,sb);
-    T(nom+" identique", a&&b&&a[prop]===b[prop], a&&b ? a[prop]+" vs "+b[prop] : "selecteur introuvable");
+    /* Socle de la refonte (2026-12-06) : l'application ecrit ses polices et
+       ses tailles par variable (var(--serif)...), que jsdom ne remplace pas.
+       On lit donc la valeur de la variable dans la page, et on compare les
+       deux ecritures sans tenir compte des guillemets ni des espaces. */
+    const variable=(win,v)=>String(v).replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>{const d=new RegExp(n+":([^;}]+)").exec(win.document.querySelector("style").textContent);return d?d[1]:m;});
+    const pareil=v=>String(v).replace(/'/g,'"').replace(/\s*,\s*/g,",");
+    T(nom+" identique", a&&b&&pareil(variable(app,a[prop]))===pareil(variable(pg,b[prop])), a&&b ? a[prop]+" vs "+b[prop] : "selecteur introuvable");
   }
   /* Le slogan a quitte le logo le 2026-11-19 (choix d'Alexandre) : il titre le
      bloc de l'histoire du nom, sur l'accueil. */

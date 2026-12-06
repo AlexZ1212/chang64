@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-06",
+  "en": [
+   "A reminder for the puzzle of the day",
+   "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
+  ],
+  "fr": [
+   "Un rappel pour l’exercice du jour",
+   "Les membres peuvent maintenant recevoir un rappel le soir : un seul avis à 19 h, seulement si l’exercice du jour n’est pas encore fait. L’interrupteur est sous le calendrier de l’exercice du jour."
+  ],
+  "es": [
+   "Un recordatorio del ejercicio del día",
+   "Los miembros ya pueden recibir un recordatorio por la tarde: un solo aviso a las 19 h, solo si el ejercicio del día aún no está hecho. El interruptor está bajo el calendario del ejercicio del día."
+  ],
+  "pt": [
+   "Um lembrete do exercício do dia",
+   "Os membros agora podem receber um lembrete à noite: um único aviso às 19h, só se o exercício do dia ainda não estiver feito. O interruptor fica abaixo do calendário do exercício do dia."
+  ],
+  "de": [
+   "Eine Erinnerung an die Aufgabe des Tages",
+   "Mitglieder können sich jetzt abends erinnern lassen: eine einzige Nachricht um 19 Uhr, nur wenn die Aufgabe des Tages noch nicht gelöst ist. Der Schalter steht unter dem Kalender der Aufgabe des Tages."
+  ],
+  "ru": [
+   "Напоминание о задаче дня",
+   "Участники теперь могут получать напоминание вечером: одно уведомление в 19:00, только если задача дня ещё не решена. Переключатель находится под календарём задачи дня."
+  ],
+  "it": [
+   "Un promemoria per l’esercizio del giorno",
+   "I membri ora possono ricevere un promemoria la sera: un solo avviso alle 19, solo se l’esercizio del giorno non è ancora fatto. L’interruttore è sotto il calendario dell’esercizio del giorno."
+  ],
+  "tr": [
+   "Günün bulmacası için hatırlatma",
+   "Üyeler artık akşam bir hatırlatma alabilir: saat 19.00'da tek bir bildirim, yalnızca günün bulmacası henüz çözülmediyse. Düğme, günün bulmacası takviminin altında."
+  ],
+  "pl": [
+   "Przypomnienie o zadaniu dnia",
+   "Członkowie mogą teraz dostawać przypomnienie wieczorem: jedno powiadomienie o 19, tylko jeśli zadanie dnia nie jest jeszcze rozwiązane. Przełącznik jest pod kalendarzem zadania dnia."
+  ],
+  "id": [
+   "Pengingat teka-teki hari ini",
+   "Anggota kini bisa menerima pengingat di malam hari: satu notifikasi pukul 19.00, hanya jika teka-teki hari ini belum selesai. Tombolnya ada di bawah kalender teka-teki hari ini."
+  ]
+ },
+ {
   "d": "2026-12-05",
   "attend": "tournois",
   "en": [

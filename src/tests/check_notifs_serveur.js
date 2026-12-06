@@ -251,8 +251,8 @@ function dechiffrer(a, corps) {
   T("abonnement : accepte", (await abonner("Anna", tel.Anna, 12)).ok === true && (await abonner("Bob", tel.Bob, 12)).ok === true);
   {
     const l = lignes("Bob")[0];
-    T("la ligne garde l'adresse, les deux cles, la langue, le decalage, la session et corr (2026-12-01), rien d'autre",
-      l.endpoint === tel.Bob.endpoint && l.p256dh === tel.Bob.p256dh && l.auth === tel.Bob.auth && l.langue === "fr" && l.fuseau === fuseauPour(12) && l.jeton === jetons.Bob && l.corr === 1 && Object.keys(l).sort().join() === "auth,compte_id,corr,cree,endpoint,fuseau,jeton,langue,p256dh", l);
+    T("la ligne garde l'adresse, les deux cles, la langue, le decalage, la session, corr (2026-12-01) et jour (rappel de l'exercice du jour, 2026-12-06), rien d'autre",
+      l.endpoint === tel.Bob.endpoint && l.p256dh === tel.Bob.p256dh && l.auth === tel.Bob.auth && l.langue === "fr" && l.fuseau === fuseauPour(12) && l.jeton === jetons.Bob && l.corr === 1 && l.jour === 0 && Object.keys(l).sort().join() === "auth,compte_id,corr,cree,endpoint,fuseau,jeton,jour,langue,p256dh", l);
     avancer(1000);
     await abonner("Bob", tel.Bob, 12);
     T("renvoyer le meme abonnement n'ecrit rien", lignes("Bob")[0].cree === l.cree);

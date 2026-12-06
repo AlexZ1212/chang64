@@ -25,6 +25,7 @@ function loadOpeningBook(){
     try{renderHistory();}catch(e){}
   };
   const fail=()=>{OPENING_PENDING=false;};
+  chargerNomsOuvertures();
   /* repli sur XMLHttpRequest si fetch est absent : navigateurs anciens, et
      environnements de test qui n'exposent pas fetch. Sans ce garde-fou, la
      detection d'ouverture leverait une ReferenceError. */
@@ -42,6 +43,32 @@ function loadOpeningBook(){
     }catch(e){fail();}
   }else fail();
 }
+/* Noms traduits (2026-12-06) : familles dans l'ordre du livre, variantes
+   par leur nom anglais, poses par le build pour chaque langue sauf
+   l'anglais (PAGE_LANGUE.nomsOuvertures). Le livre garde les noms anglais,
+   que les medailles d'ouvertures reconnaissent ; seul l'affichage passe
+   par nomOuverture(). Tant que le fichier n'est pas arrive, ou s'il manque,
+   le nom reste en anglais, comme avant. */
+let NOMS_OUV=null,NOMS_OUV_PENDING=false;
+function chargerNomsOuvertures(){
+  const url=PAGE_LANGUE.nomsOuvertures;
+  if(!url||NOMS_OUV||NOMS_OUV_PENDING||typeof fetch!=="function")return;
+  NOMS_OUV_PENDING=true;
+  fetch(url).then(r=>r.ok?r.json():Promise.reject(r.status))
+    .then(d=>{NOMS_OUV=d;NOMS_OUV_PENDING=false;
+      try{renderOpening();}catch(e){}
+      try{renderHistory();}catch(e){}})
+    .catch(()=>{NOMS_OUV_PENDING=false;});
+}
+function nomOuverture(o){
+  if(!o)return "";
+  if(!NOMS_OUV||o.fi==null)return o.name;
+  const fam=NOMS_OUV.f&&NOMS_OUV.f[o.fi]||OPENING_DATA.f[o.fi];
+  if(!o.v)return fam;
+  const v=NOMS_OUV.v&&NOMS_OUV.v[o.v]||o.v;
+  /* en francais, espace insecable avant les deux-points */
+  return fam+(LANG==="fr"?" : ":": ")+v;
+}
 function openingMap(){
   if(OPENINGS)return OPENINGS;
   if(!OPENING_DATA){loadOpeningBook();return null;}
@@ -50,7 +77,7 @@ function openingMap(){
     const p=line.split("\t");
     if(p.length<4)continue;
     const fam=OPENING_DATA.f[+p[1]];
-    OPENINGS.set(p[0],{name:p[2]?fam+": "+p[2]:fam,eco:p[3]});
+    OPENINGS.set(p[0],{name:p[2]?fam+": "+p[2]:fam,eco:p[3],fi:+p[1],v:p[2]||""});
   }
   return OPENINGS;
 }
@@ -77,7 +104,7 @@ function renderOpening(){
   if(!o){el.textContent="";return;}
   const family=o.name.split(":")[0].trim();
   const href=openingHref(family);
-  const label=o.eco+" | "+o.name;
+  const label=o.eco+" | "+nomOuverture(o);
   poserHtml(el,href
     ? '<a href="'+href+'">'+label.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</a>'
     : label.replace(/&/g,"&amp;").replace(/</g,"&lt;"));
@@ -1395,7 +1422,7 @@ function partieLigne(e){
     poserHtml(b,'<span class="res '+g.r+'">'+t(RES_LABEL[g.r])+'</span>'+
       '<span class="meta"><b>'+echapper(partieAdversaire(g,e.k))+'</b>'+
       '<span>'+fmtDate(g.t)+(cad?" | "+echapper(cad):"")+" | "+side+" | "+t(moves===1?"{n} move":"{n} moves",{n:moves})+'</span>'+
-      (op?'<span class="ouv">'+echapper(op.name)+'</span>':"")+'</span>');
+      (op?'<span class="ouv">'+echapper(nomOuverture(op))+'</span>':"")+'</span>');
     return b;
 }
 function sanOf(uciStr,fen){

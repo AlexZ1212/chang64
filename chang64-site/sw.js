@@ -16,13 +16,13 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612061002-9242f4dd0c";
+const CACHE="chang64-202612061123-80f93f632c";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux
    morceaux. Les textes ont leur cache au nom fixe, rafraichi fichier par
    fichier en reseau d'abord : il survit a toutes les publications. */
-const BANQUE_CACHE="chang64-banque-6c5ad80a6320";
+const BANQUE_CACHE="chang64-banque-d94037e697bd";
 const TEXTES_CACHE="chang64-textes";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
@@ -79,7 +79,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.8800239816.js","/prog/app-fonctions-ecrans.1ae27b9494.js","/prog/app-fonctions-membres.d16d181741.js","/prog/app-demarrage.92fc8f769a.js","/prog/lecons.e586c34069.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.570ee12b6b.js","/prog/lot-tournoi.d8bd9a11ad.js","/prog/lot-ouvertures.5fa48acd6d.js"];
+const PROG=["/prog/app-fonctions-socle.b6ad797394.js","/prog/app-fonctions-ecrans.1ae27b9494.js","/prog/app-fonctions-membres.d16d181741.js","/prog/app-demarrage.d3dcf9b379.js","/prog/lecons.e586c34069.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.570ee12b6b.js","/prog/lot-tournoi.d8bd9a11ad.js","/prog/lot-ouvertures.5fa48acd6d.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));

@@ -153,6 +153,8 @@ function bxAcquis(id){
   if((r=id.match(/^jour_(\d+)$/)))return Object.keys(p.dailyLog||{}).length>=+r[1];
   if(id==="jour_semaine")return bxSemaineDuJour();
   if(id==="eg_toutes")return BX_EG.every(e=>b.f["eg_"+e]||(p.endgames||{})[e]!==undefined);
+  /* Les 10 finales a jouer jusqu'au bout (finales_jouables.js, 2026-12-06). */
+  if(id==="fj_toutes")return typeof fjToutesReussies==="function"&&fjToutesReussies();
   if((r=id.match(/^eg_(kq|kr|krr|kbn|kp)$/)))return (p.endgames||{})[r[1]]!==undefined;
   if(id==="sem_toute")return BX_JOURS.every(j=>b.f["sem_"+j]);
   if(id==="jeu_10")return (b.c.vic||0)>=10;

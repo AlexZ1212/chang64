@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-06",
+  "en": [
+   "Endgames to play to the end",
+   "In Solve, Endgames: 10 new positions to play against the computer until the very end. Same material, two goals: win, or hold the draw. King and pawn, bishop and rook pawn, rook against pawn, queen against pawn, rook and pawn against rook. A medal awaits you once all 10 are completed."
+  ],
+  "fr": [
+   "Des finales à jouer jusqu’au bout",
+   "Dans Résoudre, Finales : 10 nouvelles positions à jouer contre l’ordinateur jusqu’au bout. Même matériel, deux buts : gagner, ou tenir la nulle. Roi et pion, fou et pion de la tour, tour contre pion, dame contre pion, tour et pion contre tour. Une médaille t’attend quand les 10 sont réussies."
+  ],
+  "es": [
+   "Finales para jugar hasta el final",
+   "En Resolver, Finales: 10 posiciones nuevas para jugar contra el ordenador hasta el final. Mismo material, dos objetivos: ganar o aguantar las tablas. Rey y peón, alfil y peón de torre, torre contra peón, dama contra peón, torre y peón contra torre. Te espera una medalla cuando superes las 10."
+  ],
+  "pt": [
+   "Finais para jogar até o fim",
+   "Em Resolver, Finais: 10 posições novas para jogar contra o computador até o fim. Mesmo material, dois objetivos: vencer ou segurar o empate. Rei e peão, bispo e peão da torre, torre contra peão, dama contra peão, torre e peão contra torre. Uma medalha espera por você quando concluir as 10."
+  ],
+  "de": [
+   "Endspiele bis zum Schluss",
+   "In Lösen, Endspiele: 10 neue Stellungen, die du gegen den Computer bis zum Schluss spielst. Gleiches Material, zwei Ziele: gewinnen oder das Remis halten. König und Bauer, Läufer und Randbauer, Turm gegen Bauer, Dame gegen Bauer, Turm und Bauer gegen Turm. Hast du alle 10 geschafft, wartet eine Medaille auf dich."
+  ],
+  "ru": [
+   "Эндшпили до конца",
+   "В разделе «Решать», «Эндшпили»: 10 новых позиций, которые нужно доиграть с компьютером до конца. Одинаковый материал, две цели: выиграть или удержать ничью. Король и пешка, слон и крайняя пешка, ладья против пешки, ферзь против пешки, ладья и пешка против ладьи. Пройди все 10, и тебя ждёт медаль."
+  ],
+  "it": [
+   "Finali da giocare fino in fondo",
+   "In Risolvi, Finali: 10 nuove posizioni da giocare contro il computer fino in fondo. Stesso materiale, due obiettivi: vincere o tenere la patta. Re e pedone, alfiere e pedone di torre, torre contro pedone, donna contro pedone, torre e pedone contro torre. Una medaglia ti aspetta quando le avrai superate tutte e 10."
+  ],
+  "tr": [
+   "Sonuna kadar oynanan oyun sonları",
+   "Çöz, Oyun sonları bölümünde: bilgisayara karşı sonuna kadar oynanacak 10 yeni pozisyon. Aynı taşlar, iki hedef: kazanmak ya da beraberliği korumak. Şah ve piyon, fil ve kenar piyonu, kale piyona karşı, vezir piyona karşı, kale ve piyon kaleye karşı. 10'unu da başardığında seni bir madalya bekliyor."
+  ],
+  "pl": [
+   "Końcówki do rozegrania do końca",
+   "W Rozwiąż, Końcówki: 10 nowych pozycji do rozegrania z komputerem do samego końca. Ten sam materiał, dwa cele: wygrać albo utrzymać remis. Król i pion, goniec i pion skrajny, wieża przeciw pionowi, hetman przeciw pionowi, wieża i pion przeciw wieży. Gdy zaliczysz wszystkie 10, czeka na ciebie medal."
+  ],
+  "id": [
+   "Akhir permainan sampai tuntas",
+   "Di Pecahkan, Akhir permainan: 10 posisi baru untuk dimainkan melawan komputer sampai tuntas. Bahan sama, dua tujuan: menang, atau bertahan remis. Raja dan pion, gajah dan pion benteng, benteng lawan pion, menteri lawan pion, benteng dan pion lawan benteng. Sebuah medali menantimu setelah ke-10 posisi berhasil."
+  ]
+ },
+ {
   "d": "2026-12-05",
   "attend": "tournois",
   "en": [

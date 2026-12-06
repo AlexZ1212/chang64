@@ -189,6 +189,8 @@ function renderEgStatus(){
 }
 function renderEndgame(){
   if(!eg)return;
+  /* Finales a jouer jusqu'au bout (finales_jouables.js, 2026-12-06) : la liste sous les mats, et leur propre ecran. */
+  if(typeof fjRendre==="function"&&fjRendre())return;
   $("egName").textContent=t(eg.scen.name);
   $("egBrief").textContent=t(eg.scen.brief);
   /* L'article de la finale, dans la langue de la page (adresses posees par la
@@ -236,6 +238,7 @@ function handleEndgameClick(sq){
   render();
 }
 function playEndgame(m){
+  if(eg&&eg.scen&&eg.scen.fj&&typeof fjJouer==="function"){fjJouer(m);return;}
   game.makeMove(m);lastMove=m;selected=-1;marks={};
   eg.moves++;
   legalCache=game.moves();

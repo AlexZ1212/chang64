@@ -204,6 +204,11 @@ function cpFusionProg(l,d,b,distantRecent){
     o.themeSolved={};
     for(const k of cpCles(l.themeSolved,d.themeSolved))o.themeSolved[k]=cpPlus(cpObjet(l.themeSolved)[k],cpObjet(d.themeSolved)[k],cpObjet(b.themeSolved)[k],avecBase);
   }
+  /* Finales a jouer jusqu'au bout reussies (2026-12-06) : reunies, la date la plus ancienne. */
+  if(l.fjReussies||d.fjReussies){
+    o.fjReussies={};
+    for(const k of cpCles(l.fjReussies,d.fjReussies)){const v=[cpObjet(l.fjReussies)[k],cpObjet(d.fjReussies)[k]].filter(x=>typeof x==="number");if(v.length)o.fjReussies[k]=Math.min.apply(null,v);}
+  }
   if(l.endgames||d.endgames){
     o.endgames={};
     for(const k of cpCles(l.endgames,d.endgames)){const v=[cpObjet(l.endgames)[k],cpObjet(d.endgames)[k]].filter(x=>typeof x==="number");if(v.length)o.endgames[k]=Math.min.apply(null,v);}

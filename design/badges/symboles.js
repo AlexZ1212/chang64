@@ -276,6 +276,8 @@ const S = {
   eg_kp: [P("p", G) + A("crown-simple"), "argent"],
   eg_toutes: [F("crown"), "or"],
   eg_pat: [P("k", G) + A("moon-stars"), "bronze"],
+  /* Finales a jouer jusqu'au bout (06/12) : deux rois face a face, comme les deux fous de finales5_fini. */
+  fj_toutes: [P("k", "translate(-10.5 2) scale(.7)") + P("k", "translate(10.5 2) scale(.7)"), "or"],
   /* Ordinateur */
   jeu_victoire: [F("flag"), "bronze"],
   jeu_niv6: [F("robot", "translate(-6 6) scale(.7)") + PERSO.tetine, "bronze"],

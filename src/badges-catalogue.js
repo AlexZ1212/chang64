@@ -200,6 +200,9 @@ const BADGES_CATALOGUE = [
    "Capablanca conseillait de commencer l'étude des échecs par les finales. Te voilà en avance sur bien des joueurs."],
   ["eg_pat","finales","Un pat par mégarde en finale","Oups, pat","un roi qui bâille",
    "Pat : le roi n'est pas en échec mais ne peut plus bouger. La partie est nulle, même avec une dame d'avance. Ça arrive aux meilleurs."],
+  /* Finales a jouer jusqu'au bout (2026-12-06, QCM d'Alexandre : une medaille quand les 10 sont reussies). */
+  ["fj_toutes","finales","Les 10 finales à jouer réussies","Jusqu'au bout","deux rois face à face",
+   "Au XVIIIᵉ siècle, Philidor a montré comment tenir la nulle avec une tour contre tour et pion. Sa défense porte encore son nom."],
 
   /* ---------- 7. Parties contre l'ordinateur (15) ---------- */
   ["jeu_victoire","ordinateur","Première victoire","Victoire !","un drapeau planté",

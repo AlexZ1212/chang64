@@ -57,6 +57,8 @@ function morceaux() {
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
     ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
+    /* Finales a jouer jusqu'au bout (2026-12-06) : Resoudre > Finales, textes dans data/finales-<langue>.json. */
+    ["finales_jouables", fs.readFileSync(path.join(__dirname, "finales_jouables.js"), "utf8").replace("__FJ_TOTAL__", String(require("./finales_jouables_build.js").total()))],
     /* Provision hors ligne (2026-12-05) : exercices et textes d'Apprendre ranges d'avance. */
     ["provision", fs.readFileSync(path.join(__dirname, "provision.js"), "utf8")],
     /* Resultats d'exercices envoyes en un lot a la sortie (2026-11-29, lot 5A). */
@@ -175,6 +177,8 @@ function ecrire(OUT) {
   /* Chemin d'apprentissage : data/chemin-<langue>.json (chemin_build.js),
      avec la meme ponctuation francaise que les badges. */
   require("./chemin_build.js").ecrire(OUT, (c, x) => ponct(c, x));
+  /* Finales a jouer jusqu'au bout (2026-12-06) : data/finales-<langue>.json, meme ponctuation. */
+  require("./finales_jouables_build.js").ecrire(OUT, (c, x) => ponct(c, x));
   const en = textes("en"), manques = [];
   for (const c of CODES) {
     const t = c === "en" ? en : textes(c), sortie = { _ui: Object.assign({}, en._ui || {}, t._ui || {}) };

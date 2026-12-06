@@ -336,7 +336,7 @@
     if (m && MOTIF_BADGE[m[1]]) return motifHtml(MOTIF_BADGE[m[1]]);
     m = /^eg_(kq|kr|krr|kbn|kp)$/.exec(id);
     if (m) return lienHtml(t("Practise this endgame"), 'data-finale="' + m[1] + '"');
-    if (id === "eg_toutes" || id === "eg_pat") return lienHtml(t("Endgames"), 'data-finales="1"');
+    if (id === "eg_toutes" || id === "eg_pat" || id === "fj_toutes") return lienHtml(t("Endgames"), 'data-finales="1"');
     m = /^ch_([a-z0-9]+)$/.exec(id);
     if (m) { const c = chapitre(m[1]); return c ? lienHtml(t("Open the chapter"), 'data-chap="' + c.i + '"') : ""; }
     if (/^rating_\d+$/.test(id)) return voletHtml("g:elo-rating");

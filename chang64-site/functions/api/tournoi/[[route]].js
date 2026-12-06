@@ -14,9 +14,16 @@
  *
  * Un classement ne montre que des pseudos et des chiffres, comme les
  * tableaux. Une fiche devenue privee depuis n'y apparait plus (sauf a son
- * proprietaire) : son rang reste simplement vide pour les autres. */
+ * proprietaire) : son rang reste simplement vide pour les autres.
+ *
+ * Tournoi de classe (2026-12) : « liste » rend aussi mes tournois de classe
+ * (g: 1 pour une classe, 2 pour un club) ; « classement » n'est lu que par les membres de la classe et son
+ * enseignant, et montre alors toute la classe, fiches privees comprises
+ * (c'est le tournoi des eleves proteges ; choix d'Alexandre du 01/12 : la
+ * classe seulement, aucun lien public). Pour tout autre membre, le tournoi
+ * n'existe pas. */
 import { _commun } from "../compte/[[route]].js";
-import { tournoiParId, tournoisAutour, VAINQUEUR_MIN, PODIUM_MIN, TOURNOI_MAX, STAT_TOURNOIS, STAT_PODIUMS, STAT_VICTOIRES } from "./regles.js";
+import { tournoiParId, tournoisAutour, VAINQUEUR_MIN, PODIUM_MIN, TOURNOI_MAX, STAT_TOURNOIS, STAT_PODIUMS, STAT_VICTOIRES, CLASSE_ID, CLASSE_TOP } from "./regles.js";
 const { json, erreur, sessionLire } = _commun;
 
 const RECENTS = 10;        /* derniers tournois montres */
@@ -26,9 +33,9 @@ const LIGNES = 50;         /* lignes du classement d'un tournoi */
 async function rListe(s, env, now) {
   const tout = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
   const recents = await tout("SELECT id, debut, cad, joueurs FROM tournois WHERE groupe_id = 0 AND etat = 2 ORDER BY debut DESC LIMIT ?1", RECENTS);
-  const miens = await tout(
-    "SELECT t.id, t.debut, t.cad, t.joueurs, j.rang, j.points, j.v, j.n, j.d FROM tournois_joueurs j JOIN tournois t ON t.id = j.tournoi_id " +
-    "WHERE j.compte_id = ?1 AND t.groupe_id = 0 ORDER BY t.debut DESC LIMIT ?2", s.id, MIENS);
+  const miens = (await tout(
+    "SELECT t.id, t.debut, t.cad, t.joueurs, t.groupe_id AS g, (SELECT sorte FROM groupes WHERE id = t.groupe_id) AS sorte, j.rang, j.points, j.v, j.n, j.d FROM tournois_joueurs j JOIN tournois t ON t.id = j.tournoi_id " +
+    "WHERE j.compte_id = ?1 AND t.etat = 2 ORDER BY t.debut DESC LIMIT ?2", s.id, MIENS)).map(x => { const g = x.g ? (x.sorte === 2 ? 2 : 1) : 0; delete x.sorte; return Object.assign(x, { g }); });
   /* Les compteurs des badges : tournois joues, podiums, victoires. */
   const compteurs = { n: 0, podium: 0, v: 0 };
   try {
@@ -41,20 +48,25 @@ async function rListe(s, env, now) {
 
 async function rClassement(s, request, env) {
   const id = new URL(request.url).searchParams.get("id") || "";
-  if (!tournoiParId(id)) return erreur("requete", 400);
-  const t = await env.DB.prepare("SELECT id, debut, cad, joueurs FROM tournois WHERE id = ?1 AND groupe_id = 0 AND etat = 2").bind(id).first();
+  const classe = CLASSE_ID.test(id);
+  if (!classe && !tournoiParId(id)) return erreur("requete", 400);
+  const t = await env.DB.prepare("SELECT id, debut, cad, joueurs, groupe_id AS g, (SELECT sorte FROM groupes WHERE id = groupe_id) AS sorte FROM tournois WHERE id = ?1 AND etat = 2 AND " + (classe ? "groupe_id <> 0" : "groupe_id = 0")).bind(id).first();
   if (!t) return erreur("tournoi", 404);
+  /* Un tournoi de classe : pour la classe et son enseignant seulement. */
+  if (classe && !(await env.DB.prepare(
+    "SELECT 1 AS x FROM groupes g WHERE g.id = ?1 AND (g.prof = ?2 OR EXISTS (SELECT 1 FROM groupes_membres m WHERE m.groupe_id = g.id AND m.compte_id = ?2))"
+  ).bind(t.g, s.id).first())) return erreur("tournoi", 404);
   const ligne = x => Object.assign({ rang: x.rang, p: x.p, points: x.points, v: x.v, n: x.n, d: x.d }, x.id === s.id ? { moi: 1 } : {});
   const liste = ((await env.DB.prepare(
     "SELECT j.compte_id AS id, j.rang, j.points, j.v, j.n, j.d, c.pseudo AS p FROM tournois_joueurs j JOIN comptes c ON c.id = j.compte_id " +
-    "WHERE j.tournoi_id = ?1 AND (c.prive = 0 OR c.id = ?2) ORDER BY j.rang, c.pseudo LIMIT ?3"
-  ).bind(id, s.id, LIGNES).all()).results || []).map(ligne);
+    "WHERE j.tournoi_id = ?1 AND (?4 = 1 OR c.prive = 0 OR c.id = ?2) ORDER BY j.rang, c.pseudo LIMIT ?3"
+  ).bind(id, s.id, classe ? CLASSE_TOP : LIGNES, classe ? 1 : 0).all()).results || []).map(ligne);
   let moi = liste.find(x => x.moi) || null;
   if (!moi) {
     const m = await env.DB.prepare("SELECT j.compte_id AS id, j.rang, j.points, j.v, j.n, j.d, c.pseudo AS p FROM tournois_joueurs j JOIN comptes c ON c.id = j.compte_id WHERE j.tournoi_id = ?1 AND j.compte_id = ?2").bind(id, s.id).first();
     if (m) moi = ligne(m);
   }
-  return json({ id: t.id, debut: t.debut, cad: t.cad, joueurs: t.joueurs, liste, moi });
+  return json(Object.assign({ id: t.id, debut: t.debut, cad: t.cad, joueurs: t.joueurs, liste, moi }, classe ? { g: t.sorte === 2 ? 2 : 1 } : {}));
 }
 
 export async function onRequest({ request, env, params }) {

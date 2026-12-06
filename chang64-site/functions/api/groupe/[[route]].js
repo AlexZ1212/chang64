@@ -47,12 +47,20 @@
  * (« apercu » est un POST et non un GET : le code ne passe pas dans l'adresse.)
  *
  * Les plafonds sont dans l'instruction d'insertion elle-meme : deux envois
- * simultanes ne passent pas entre les mailles. */
+ * simultanes ne passent pas entre les mailles.
+ *
+ * Tournoi de classe (2026-12) : il se lance, se joue et se termine dans le
+ * serveur des parties (worker-parties/arene.js, routes /api/partie/tournoi-
+ * classe). Ici, seulement ce qui se LIT : « liste » et « tableau » disent le
+ * tournoi annonce ou en cours de chaque classe, « tableau » les derniers
+ * tournois finis. Quitter une classe, en etre retire ou la supprimer emporte
+ * les resultats de ses tournois (regles.js). */
 import { _commun } from "../compte/[[route]].js";
 import {
   SORTE_CLASSE, SORTE_CLUB, GROUPES_PAR_PROF, MEMBRES_CLASSE, MEMBRES_CLUB, GROUPES_PAR_MEMBRE, EPREUVES_EN_COURS,
-  releveCalculer, releveLire, groupesEffacerSql, membreSortirSql
+  releveCalculer, releveLire, groupesEffacerSql, membreSortirSql, tournoisGroupesEffacer, tournoisMembreEffacer
 } from "./regles.js";
+import { tournoisClasseListe } from "../tournoi/regles.js";
 const { JOUR, ESSAIS_CODE, BLOCAGE, BLOCAGE_MAX, ALPHA_LIEN, json, erreur, corps, memeOrigine, sessionLire, hmac, tirer, adresseReseaux, lundi, pseudoValider, compteParPseudo, duelComparer, defiExos, defiScore, defiTemps, ficheOublier } = _commun;
 
 const ESSAIS_CONNEXION_JOUR = 200;   /* faux codes de classe par connexion Internet et par jour (une ecole entiere peut se tromper) */
@@ -61,6 +69,7 @@ const ENTREES_PAR_JOUR = 10;         /* classes rejointes par un meme compte en 
 const EPREUVE_MIN = 10 * 60e3;       /* une epreuve dure au moins dix minutes... */
 const EPREUVE_MAX = 8 * JOUR;        /* ...et au plus huit jours (« dans une semaine », quel que soit le fuseau) */
 const EPREUVES_LISTE = 20;
+const TOURNOIS_LISTE = 5;            /* derniers tournois finis d'une classe, dans son tableau */
 const THEMES_ELEVES_MIN = 3;         /* « a retravailler dans la classe » : seulement si au moins 3 eleves ont des erreurs recentes */
 const THEMES_MONTRES = 3;
 const PARTIES_GARDEES = 30;          /* « Tes parties » garde 30 parties : a 30, le tableau dit « 30 ou plus » */
@@ -228,6 +237,7 @@ async function rRejoindre(s, d, env, now, request) {
    n'est plus verrouillee que par le code du compte (rPrive, serveur du compte). */
 async function rQuitter(s, d, env) {
   if (!entier(d.g)) return erreur("requete", 400);
+  await tournoisMembreEffacer(env, d.g, s.id);
   await env.DB.batch(membreSortirSql(env, d.g, s.id));
   return json({ ok: true });
 }
@@ -275,11 +285,12 @@ async function rOuvrir(s, d, env, now, ouvert) {
 async function rRetirer(s, d, env) {
   if (!(await groupeDuProf(env, s, d.g))) return erreur("groupe", 404);
   const c = await compteParPseudo(env, d.pseudo);
-  if (c) await env.DB.batch(membreSortirSql(env, d.g, c.id));
+  if (c) { await tournoisMembreEffacer(env, d.g, c.id); await env.DB.batch(membreSortirSql(env, d.g, c.id)); }
   return json({ ok: true });
 }
 async function rSupprimer(s, d, env) {
   if (!(await groupeDuProf(env, s, d.g))) return erreur("groupe", 404);
+  await tournoisGroupesEffacer(env, "id = ?1 AND prof = ?2", d.g, s.id);
   await env.DB.batch(groupesEffacerSql(env, "id = ?1 AND prof = ?2", d.g, s.id));
   return json({ ok: true });
 }
@@ -294,9 +305,14 @@ async function rListe(s, env, now) {
   const rejoints = await tout("SELECT g.id, g.sorte, c.pseudo AS prof, m.cree AS depuis, (SELECT COUNT(*) FROM groupes_membres WHERE groupe_id = g.id) AS n FROM groupes_membres m JOIN groupes g ON g.id = m.groupe_id JOIN comptes c ON c.id = g.prof WHERE m.compte_id = ?1 ORDER BY m.cree, g.id LIMIT ?2", s.id, GROUPES_PAR_MEMBRE);
   const aMoi = await tout("SELECT e.id, e.groupe_id AS g, e.fin, (SELECT COUNT(*) FROM epreuves_resultats WHERE epreuve_id = e.id) AS faits FROM epreuves e WHERE e.fin > ?2 AND e.groupe_id IN (SELECT id FROM groupes WHERE prof = ?1) ORDER BY e.fin", s.id, now);
   const pourMoi = await tout("SELECT e.id, e.groupe_id AS g, e.fin, EXISTS (SELECT 1 FROM epreuves_resultats WHERE epreuve_id = e.id AND compte_id = ?1) AS fait FROM epreuves e WHERE e.fin > ?2 AND e.groupe_id IN (SELECT groupe_id FROM groupes_membres WHERE compte_id = ?1) ORDER BY e.fin", s.id, now);
+  /* Tournoi de classe : celui qui est annonce ou en cours, pour chaque classe
+     (null sinon). h : l'heure du serveur, contre laquelle la page compte. */
+  const tn = await tournoisClasseListe(env, crees.concat(rejoints).map(g => g.id), s.id, now, 0);
+  const tournoi = g => (tn[g.id] && tn[g.id].cours) || null;
   return json({
-    crees: crees.map(g => ({ id: g.id, sorte: g.sorte, code: g.code, ouvert: g.ouvert === 1 ? 1 : 0, n: g.n, max: plafond(g.sorte), cree: g.cree, epreuves: aMoi.filter(e => e.g === g.id).map(e => ({ id: e.id, fin: e.fin, faits: e.faits })) })),
-    rejoints: rejoints.map(g => ({ id: g.id, sorte: g.sorte, prof: g.prof, n: g.n, depuis: g.depuis, epreuves: pourMoi.filter(e => e.g === g.id).map(e => ({ id: e.id, fin: e.fin, fait: e.fait ? 1 : 0 })) })),
+    h: now,
+    crees: crees.map(g => ({ id: g.id, sorte: g.sorte, code: g.code, ouvert: g.ouvert === 1 ? 1 : 0, n: g.n, max: plafond(g.sorte), cree: g.cree, epreuves: aMoi.filter(e => e.g === g.id).map(e => ({ id: e.id, fin: e.fin, faits: e.faits })), tournoi: tournoi(g) })),
+    rejoints: rejoints.map(g => ({ id: g.id, sorte: g.sorte, prof: g.prof, n: g.n, depuis: g.depuis, epreuves: pourMoi.filter(e => e.g === g.id).map(e => ({ id: e.id, fin: e.fin, fait: e.fait ? 1 : 0 })), tournoi: tournoi(g) })),
     max: { crees: GROUPES_PAR_PROF, rejoints: GROUPES_PAR_MEMBRE, epreuves: EPREUVES_EN_COURS }
   });
 }
@@ -328,8 +344,11 @@ async function rTableau(s, request, env, now) {
     "SELECT e.id, e.cree, e.fin, (SELECT COUNT(*) FROM epreuves_resultats WHERE epreuve_id = e.id) AS faits, " +
     "EXISTS (SELECT 1 FROM epreuves_resultats WHERE epreuve_id = e.id AND compte_id = ?2) AS fait FROM epreuves e WHERE e.groupe_id = ?1 ORDER BY e.fin DESC, e.id DESC LIMIT ?3"
   ).bind(id, s.id, EPREUVES_LISTE).all()).results || []).map(e => Object.assign({ id: e.id, cree: e.cree, fin: e.fin, finie: e.fin <= now ? 1 : 0, faits: e.faits }, prof ? {} : { fait: e.fait ? 1 : 0 }));
+  /* Tournoi de classe : celui qui est annonce ou en cours, et les derniers
+     finis (avec le rang du membre s'il y a joue). */
+  const tn = (await tournoisClasseListe(env, [id], s.id, now, TOURNOIS_LISTE))[id] || { cours: null, finis: [] };
   if (!prof) {
-    return json({ role: "membre", id: g.id, sorte: g.sorte, prof: g.profP, semaine, membres: lignes.map(l => ({ p: l.p, s: l.s })), epreuves });
+    return json({ role: "membre", h: now, id: g.id, sorte: g.sorte, prof: g.profP, semaine, membres: lignes.map(l => ({ p: l.p, s: l.s })), epreuves, tournoi: tn.cours, tournois: tn.finis });
   }
   await groupeVu(env, id, now);
   const themes = new Map();
@@ -357,11 +376,11 @@ async function rTableau(s, request, env, now) {
     };
   });
   return json({
-    role: "prof", id: g.id, sorte: g.sorte, code: g.code, ouvert: g.ouvert === 1 ? 1 : 0, cree: g.cree, semaine, max: plafond(g.sorte), parties_max: PARTIES_GARDEES,
+    role: "prof", h: now, id: g.id, sorte: g.sorte, code: g.code, ouvert: g.ouvert === 1 ? 1 : 0, cree: g.cree, semaine, max: plafond(g.sorte), parties_max: PARTIES_GARDEES,
     membres,
     /* Les themes les plus rates de la classe : par nombre d'eleves, puis d'exercices. */
     themes: avecErreurs >= THEMES_ELEVES_MIN ? Array.from(themes).sort((x, y) => y[1][0] - x[1][0] || y[1][1] - x[1][1] || (x[0] < y[0] ? -1 : 1)).slice(0, THEMES_MONTRES).map(x => x[0]) : [],
-    epreuves
+    epreuves, tournoi: tn.cours, tournois: tn.finis
   });
 }
 

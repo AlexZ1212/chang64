@@ -16,8 +16,14 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612051655-78ec592658";
-const DATA_CACHE="chang64-data-49c38f0922de";
+const CACHE="chang64-202612060356-5556f9deec";
+/* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
+   fichiers, jamais celle des textes. Une banque neuve repart d'un cache
+   vide : un ancien index de niveau ne se melange jamais a de nouveaux
+   morceaux. Les textes ont leur cache au nom fixe, rafraichi fichier par
+   fichier en reseau d'abord : il survit a toutes les publications. */
+const BANQUE_CACHE="chang64-banque-93b5c0cdfff2";
+const TEXTES_CACHE="chang64-textes";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,
    soit environ 5 Mo, loin des 17 Mo qui avaient fait sauter le quota iOS et
@@ -28,6 +34,10 @@ const DATA_CACHE="chang64-data-49c38f0922de";
    et, en mode avion, les exercices ne se chargeaient plus. On garde donc
    l'enveloppe de 5 Mo, mesuree fichier par fichier. */
 const DATA_PLAFOND=5*1024*1024;
+/* Partage de l'enveloppe entre les deux caches (2026-12-05). Les textes d'une
+   langue pesent environ 600 Ko (chapitres, medailles, lecons...). */
+const TEXTES_PLAFOND=3*512*1024;
+const BANQUE_PLAFOND=DATA_PLAFOND-TEXTES_PLAFOND;
 /* Les ecritures du cache de donnees sont mises a la queue leu leu. Mesure
    avant serialisation : cinq shards demandes en meme temps laissaient six
    entrees au lieu de trois, chaque requete lisant keys() avant qu'aucune
@@ -43,7 +53,7 @@ let fileDeco=Promise.resolve();
    partait le premier). La taille est notee dans un en-tete a l'ecriture,
    pour ne pas relire chaque corps a chaque eviction. L'entree qu'on vient
    de ranger n'est jamais evincee. */
-function ranger(c,r,resp){
+function ranger(c,r,resp,plafond){
   fileDeco=fileDeco.then(()=>resp.blob()).then(b=>{
     const h=new Headers(resp.headers);
     h.set("x-chang64-octets",String(b.size));
@@ -51,7 +61,7 @@ function ranger(c,r,resp){
   }).then(()=>c.keys()).then(ks=>Promise.all(ks.map(k=>c.match(k).then(x=>x&&+x.headers.get("x-chang64-octets")||0))).then(tailles=>{
     let total=tailles.reduce((a,t)=>a+t,0);
     const vieux=[];
-    for(let i=0;i<ks.length-1&&total>DATA_PLAFOND;i++){total-=tailles[i];vieux.push(c.delete(ks[i]));}
+    for(let i=0;i<ks.length-1&&total>plafond;i++){total-=tailles[i];vieux.push(c.delete(ks[i]));}
     return Promise.all(vieux);
   })).catch(()=>{});
 }
@@ -69,7 +79,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.1a52e90255.js","/prog/app-fonctions-ecrans.f07451b106.js","/prog/app-fonctions-membres.6e3635bf3d.js","/prog/app-demarrage.ad69ed488d.js","/prog/lecons.6eeb4beb0e.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.848b584987.js","/prog/lot-tournoi.f0e5f474ca.js"];
+const PROG=["/prog/app-fonctions-socle.7f24c31a9a.js","/prog/app-fonctions-ecrans.06f8abbadc.js","/prog/app-fonctions-membres.f8563ba2dc.js","/prog/app-demarrage.ff45c5bfad.js","/prog/lecons.6eeb4beb0e.js","/prog/lot-coach.6e28031921.js","/prog/lot-compte.570ee12b6b.js","/prog/lot-tournoi.d8bd9a11ad.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -81,8 +91,24 @@ function rangerProgramme(){
       .then(()=>c.put(PROG_LISTE,new Response(JSON.stringify(PROG),{headers:{"content-type":"application/json"}})));
   })).catch(()=>{});
 }
+/* Les pages de la version precedente (2026-12-05). La visite qui installe une
+   version neuve passe encore par l'ancien service worker : sa page (/fr/...)
+   est rangee dans l'ancien cache, que l'activation efface. Hors ligne, au
+   lancement suivant, la page de langue manquait. On reprend donc les pages
+   (adresses en « / ») du dernier ancien cache, s'il n'y a rien de plus neuf :
+   leurs fichiers /prog/ sont gardes (rangerProgramme garde la version
+   precedente). Une visite en ligne les remplace aussitot (reseau d'abord). */
+function reprendrePages(){
+  return caches.keys().then(ks=>{
+    const vieux=ks.filter(k=>/^chang64-\d{12}-/.test(k)&&k!==CACHE).sort().pop();
+    if(!vieux)return;
+    return Promise.all([caches.open(vieux),caches.open(CACHE)]).then(([a,n])=>a.keys().then(rs=>Promise.all(rs
+      .filter(r=>/\/$/.test(new URL(r.url).pathname))
+      .map(r=>n.match(r).then(deja=>deja||a.match(r).then(x=>x&&n.put(r,x)))))));
+  }).catch(()=>{});
+}
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
+  e.waitUntil(reprendrePages().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==BANQUE_CACHE&&k!==TEXTES_CACHE&&k!==PROG_CACHE).map(k=>caches.delete(k)))).then(rangerProgramme).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",e=>{
   const r=e.request;
@@ -120,7 +146,7 @@ self.addEventListener("fetch",e=>{
      d'abord, comme les pages (2026-12-02). La page est neuve des la premiere
      visite apres une publication ; ses textes, eux, sortaient encore du cache
      (vu le 02/12 : les chapitres 14 a 16 s'appelaient « … »). */
-  const texte=/^\/data\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges)[-.]/.test(url.pathname);
+  const texte=/^\/data\/(chemin|badges|nouveautes|lecons|fiches|legaux|pieges|jour)[-.]/.test(url.pathname);
   /* Toujours revalide aupres du serveur : le cache HTTP (dix minutes) rendait
      l'ancien fichier, range ensuite comme neuf jusqu'a la publication suivante. */
   const neuf=()=>fetch(r,{cache:"no-cache"});
@@ -128,10 +154,10 @@ self.addEventListener("fetch",e=>{
     e.respondWith(new Promise((ok,ko)=>{
       let fini=false;
       const rendre=x=>{if(!fini&&x){fini=true;clearTimeout(minuteur);ok(x);}};
-      const depuisCache=()=>caches.open(DATA_CACHE).then(c=>c.match(r));
+      const depuisCache=()=>caches.open(TEXTES_CACHE).then(c=>c.match(r));
       const minuteur=setTimeout(()=>{depuisCache().then(rendre);},3000);
       neuf().then(resp=>{
-        if(resp&&resp.ok){const copy=resp.clone();caches.open(DATA_CACHE).then(c=>ranger(c,r,copy));rendre(resp);return;}
+        if(resp&&resp.ok){const copy=resp.clone();caches.open(TEXTES_CACHE).then(c=>ranger(c,r,copy,TEXTES_PLAFOND));rendre(resp);return;}
         depuisCache().then(h=>rendre(h||resp));
       }).catch(err=>depuisCache().then(h=>{rendre(h);if(!fini){fini=true;clearTimeout(minuteur);ko(err);}}));
     }));
@@ -139,10 +165,10 @@ self.addEventListener("fetch",e=>{
   }
   if(url.pathname.startsWith("/data/")){
     e.respondWith(
-      caches.open(DATA_CACHE).then(c=>c.match(r).then(hit=>{
-        if(hit){ranger(c,r,hit.clone());return hit;}
+      caches.open(BANQUE_CACHE).then(c=>c.match(r).then(hit=>{
+        if(hit){ranger(c,r,hit.clone(),BANQUE_PLAFOND);return hit;}
         return neuf().then(resp=>{
-          if(resp&&resp.ok)ranger(c,r,resp.clone());
+          if(resp&&resp.ok)ranger(c,r,resp.clone(),BANQUE_PLAFOND);
           return resp;
         });
       }))

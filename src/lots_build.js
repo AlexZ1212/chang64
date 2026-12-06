@@ -26,7 +26,11 @@ const LOTS = [
      le bandeau de la partie, la fin. Demande par tournoi.js (demarrage) le
      samedi et le dimanche seulement, et par « Mes tournois » dans le menu
      (mes_tournois.js, 2026-12-01). */
-  ["tournoi", ["tournoi_ecrans.js", "mes_tournois.js"]]
+  ["tournoi", ["tournoi_ecrans.js", "mes_tournois.js"]],
+  /* L'entraineur d'ouvertures (2026-12-06, chantier 12) : l'ecran, demande
+     par ouvOuvrir (ouvertures.js, demarrage) au premier clic sur la carte de
+     Resoudre ou sur un lien. */
+  ["ouvertures", ["ouvertures_ecran.js"]]
 ];
 const PREFIXE = "/prog/lot-";
 /* Ce que la construction ajoute a la fin d'un lot. */

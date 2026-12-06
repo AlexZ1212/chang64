@@ -1757,5 +1757,10 @@ module.exports = {
 "Off (blind mode)":"Désactivé",
 "Playing without seeing the board: on. Type your moves in the field under the board.":"Jouer sans voir l'échiquier : activé. Tape tes coups dans le champ sous l'échiquier.",
 "Playing without seeing the board: off.":"Jouer sans voir l'échiquier : désactivé.",
-"Promotion: choose a piece.":"Promotion : choisis une pièce."
+"Promotion: choose a piece.":"Promotion : choisis une pièce.",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Apprends tes premiers coups par cœur. Tu joues la ligne, et le site te reprend dès que tu en sors.",
+"{n}/{total} lines known":"{n}/{total} lignes sues",
+"Train on this opening":"T'entraîner sur cette ouverture",
+"Train on these openings":"T'entraîner sur ces ouvertures"
 };

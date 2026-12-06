@@ -1906,5 +1906,10 @@ module.exports = {
 "Off (blind mode)":"Выкл.",
 "Playing without seeing the board: on. Type your moves in the field under the board.":"Игра без доски: включена. Вводи ходы в поле под доской.",
 "Playing without seeing the board: off.":"Игра без доски: выключена.",
-"Promotion: choose a piece.":"Превращение: выбери фигуру."
+"Promotion: choose a piece.":"Превращение: выбери фигуру.",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Выучи первые ходы наизусть. Ты играешь вариант, а сайт поправляет тебя, как только ты из него выходишь.",
+"{n}/{total} lines known":"Выучено вариантов: {n}/{total}",
+"Train on this opening":"Потренировать этот дебют",
+"Train on these openings":"Потренировать эти дебюты"
 };

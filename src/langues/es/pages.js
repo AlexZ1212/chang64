@@ -55,6 +55,7 @@ module.exports = {
   "Glossary": "Glosario",
   "Play": "Jugar",
   "All openings": "Todas las aperturas",
+  "Train on this opening": "Practicar esta apertura",
   "Play this opening": "Jugar esta apertura",
   "Named lines": "Variantes catalogadas",
   "Variation": "Variante",

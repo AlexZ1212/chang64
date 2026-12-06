@@ -550,10 +550,10 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
    l'echiquier du bouton : marges du panneau, puce de theme et hauteur
    minimale du statut. Rien n'est retire, seulement compacte. */
 @media(max-width:520px){
-  #pane-puzzles .panel{padding:12px}
+  #pane-puzzles .panel,#pane-ouvertures .panel{padding:12px}
   #pane-puzzles .theme-row{margin-bottom:6px}
   #pane-puzzles .quest{font-size:16px;margin-bottom:2px}
-  #pane-puzzles .status{min-height:0;padding:7px 10px}
+  #pane-puzzles .status,#pane-ouvertures .status{min-height:0;padding:7px 10px}
   #pane-puzzles .btnrow{margin-top:8px!important}
   #pane-puzzles hr.rule{margin-top:14px;margin-bottom:10px}
 }
@@ -657,7 +657,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
     /* Finales : le titre et l'explication prennent 45 px de plus que la
        consigne d'un exercice ; sans cette reserve, le message de l'elephant
        passait sous la barre du bas. */
-    #appLayout[data-mode="puzzles"]:has(#solveEndgamesScreen:not(.hide)) .board-frame{max-width:max(260px,calc(100vh - 345px));max-width:max(260px,calc(100svh - 345px))}
+    #appLayout[data-mode="puzzles"]:has(#solveEndgamesScreen:not(.hide)) .board-frame,#appLayout[data-mode="puzzles"]:has(#pane-ouvertures:not(.hide)) .board-frame{max-width:max(260px,calc(100vh - 345px));max-width:max(260px,calc(100svh - 345px))}
   }
   /* Barre d'actions fixee en bas, a portee de pouce, sur une seule ligne :
      Indice, Recommencer, puis l'action principale a droite. 44 px de haut
@@ -681,7 +681,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
        avait de la place en trop. */
     #appLayout[data-mode="puzzles"] .ex-actions #btnNext,#appLayout[data-mode="puzzles"] .ex-actions #btnDailyNext{flex:1.35 1 auto}
     #appLayout[data-mode="puzzles"] .ex-actions .btn{flex:1 1 auto;font-size:13.5px;padding:8px 4px}
-    #pane-puzzles .panel{padding:10px 12px 12px}
+    #pane-puzzles .panel,#pane-ouvertures .panel{padding:10px 12px 12px}
   }
 }
 @media(min-width:600px) and (max-width:860px){
@@ -3173,7 +3173,8 @@ button.cp-lien{display:inline-block;margin:2px 6px;padding:8px 2px}
 .graph.graph-invite .membre-invite{margin:0}
 /* Coherence des exercices (2026-11-18). Les noms de finales sont du texte :
    police courante, la chasse fixe reste aux chiffres et aux cadences. */
-#egChips .chip{font-family:inherit}
+#egChips .chip,#pane-ouvertures .chip{font-family:inherit}
+#pane-ouvertures .tc-chips + .eyebrow{margin-top:14px}
 /* Barre d'action des Finales, du Sprint et des Coordonnees (2026-11-18) :
    fixee en bas sur telephone, a portee de pouce, comme celle des Exercices
    (.ex-actions). Elle disparait si son bouton est masque. Coordonnees : tant
@@ -4030,6 +4031,14 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <b>Coordinates</b>
             <span class="solveCard-desc">Find e4 without counting on your fingers: knowing the squares at a glance is where fast calculation starts.</span>
             <span class="solveCard-sub" id="subSolveCoord"></span>
+          </button>
+          <!-- Entraineur d'ouvertures (2026-12-06, chantier 12) : juste avant
+               les Finales, l'autre entrainement a savoir par coeur. L'ecran
+               est le lot « ouvertures » (ouvertures.js, ouvertures_ecran.js). -->
+          <button type="button" class="solveCard" id="cardSolveOuvertures">
+            <b>Openings</b>
+            <span class="solveCard-desc">Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.</span>
+            <span class="solveCard-sub" id="subSolveOuvertures"></span>
           </button>
           <button type="button" class="solveCard" id="cardSolveEndgames">
             <b>Endgames</b>

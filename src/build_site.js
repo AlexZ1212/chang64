@@ -675,7 +675,7 @@ const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "bilan", "duel", "themes", "webapp", "finales_jouables", "provision", "resultats_lot"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "guet", "premove", "badges_membres",
-    "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "signaler", "navigation", "reglages_rapides", "sansvoir"]]
+    "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "ouvertures", "signaler", "navigation", "reglages_rapides", "sansvoir"]]
 ];
 const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
 for (const [nom, code] of [["lecons", lecons]])
@@ -2106,6 +2106,12 @@ for (const l of LANGUES) fs.mkdirSync(OUT + "/" + l.dirs.openings, { recursive: 
    des gabarits qui citent la famille apres "l'ouverture" plutot qu'avec un
    article a accorder. Les noms de variantes passent par nomVariante() (un
    dictionnaire par langue, voir plus haut). */
+/* Entraineur d'ouvertures (2026-12-06) : la page d'une ouverture travaillee
+   dans Resoudre > Ouvertures y mene (#ouvertures=<id>). Les Blancs d'abord :
+   la page de l'italienne mene a l'italienne, pas a « e5 contre e4 ». */
+const OUV_PAR_FAMILLE = {};
+for (const c of ["w", "b"]) for (const o of require("./entraineur_build.js").lire().ouvertures)
+  if (o.c === c && !OUV_PAR_FAMILLE[o.famille]) OUV_PAR_FAMILLE[o.famille] = o.id;
 for (const { code: lang } of LANGUES) {
   const d = libellesOuvertures(lang);
   const accueil = PAR_CODE[lang].accueil;
@@ -2158,6 +2164,7 @@ for (const { code: lang } of LANGUES) {
     ${note ? `<p>${esc(note)}</p>` : ""}
     <p>${esc(d.listIntro(p.count, name))}</p>
     <a class="cta" href="${accueil}#line=${encodeURIComponent(p.main.moves.split(" ").join("_"))}">${d.play}</a>
+    ${OUV_PAR_FAMILLE[p.family] ? `<a class="cta" href="${accueil}#ouvertures=${OUV_PAR_FAMILLE[p.family]}">${T(lang, "Train on this opening", "T'entraîner sur cette ouverture")}</a>` : ""}
     <a class="cta ghost" href="${d.index}">${d.all}</a>
   </div>
 </div>
@@ -2283,7 +2290,7 @@ const SW_VERSION = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
    fixe, repris en reseau d'abord (voir TEXTES_CACHE dans sw.js).
    jour.json compte parmi les textes : il s'allonge d'une publication a
    l'autre sans toucher aux exercices, et il est relu en reseau d'abord. */
-const TEXTES_DATA = ["chemin", "badges", "nouveautes", "lecons", "fiches", "legaux", "pieges", "jour"];
+const TEXTES_DATA = ["chemin", "badges", "nouveautes", "lecons", "fiches", "legaux", "pieges", "jour", "entraineur"];
 const estTexteData = rel => new RegExp("^data/(" + TEXTES_DATA.join("|") + ")[-.]").test(rel);
 const empreinteData = () => {
   const h = require("crypto").createHash("sha1");

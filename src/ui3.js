@@ -446,6 +446,7 @@ function modeClick(sq){
   else if(mode==="puzzles")handlePuzzleClick(sq);
   else if(mode==="train")handleTrainClick(sq);
   else if(mode==="debut")handleDebutClick(sq);
+  else if(mode==="ouvertures"){if(typeof ouvClic==="function")ouvClic(sq);}
 }
 boardEl.addEventListener("pointerdown",e=>{
   if(busy||pendingPromo||coord)return;

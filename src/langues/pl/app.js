@@ -1904,5 +1904,10 @@ module.exports = {
 "Off (blind mode)":"Wył.",
 "Playing without seeing the board: on. Type your moves in the field under the board.":"Gra bez patrzenia na szachownicę: włączona. Wpisuj ruchy w polu pod szachownicą.",
 "Playing without seeing the board: off.":"Gra bez patrzenia na szachownicę: wyłączona.",
-"Promotion: choose a piece.":"Promocja: wybierz bierkę."
+"Promotion: choose a piece.":"Promocja: wybierz bierkę.",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Naucz się pierwszych ruchów na pamięć. Grasz wariant, a strona poprawia cię, gdy tylko z niego zejdziesz.",
+"{n}/{total} lines known":"Znane warianty: {n}/{total}",
+"Train on this opening":"Poćwicz ten debiut",
+"Train on these openings":"Poćwicz te debiuty"
 };

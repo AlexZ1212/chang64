@@ -319,6 +319,10 @@ const S = {
   ouv_5: [F("notebook"), "bronze"],
   ouv_15: [F("archive"), "argent"],
   ouv_30: [F("bank"), "or"],
+  /* Entraineur d'ouvertures (06/12) : dessins faits par apprendre/symboles-entraineur.js. */
+  rep_1: [P("p", G) + A("brain"), "bronze"],
+  rep_3: [P("n", G) + A("books"), "argent"],
+  rep_6: [P("q", G) + A("graduation-cap"), "or"],
   /* Sprint */
   sprint_10: [F("clock-countdown"), "bronze"],
   sprint_15: [F("sneaker"), "bronze"],

@@ -86,7 +86,7 @@
 const AIG_ORDRE = {
   /* Changement d'ecran (setMode, ui.js). avant = on va quitter l'ecran
      courant (mode n'a pas encore change) ; apres = le nouvel ecran est ouvert. */
-  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "analyser_erreurs", "arrivee", "guet", "tournoi", "sansvoir"],
+  "ecran": ["reglages_rapides", "navigation", "signaler", "apprendre", "premove", "corr", "duel", "parties", "analyser_erreurs", "arrivee", "guet", "tournoi", "sansvoir", "ouvertures"],
   /* Exercice fini, reussi ou non (finishPuzzle, ui.js ; e.args = [reussi,
      message]). avant = rien n'est encore compte (essais, sprint en cours,
      exercice deja reussi aujourd'hui) ; apres = tout est compte et affiche.
@@ -190,12 +190,12 @@ const AIG_ORDRE = {
      pour les lots suivants de 1C. --- */
   /* Lecture du lien de la page (readDeepLink, ui.js). duel lit son lien
      (#duel=...) avant les autres routes et remplace le coeur. */
-  "lien:lire": ["duel"],
+  "lien:lire": ["duel", "ouvertures"],
   /* Le lien lu, applique (applyDeepLink, ui.js ; e.args = [lien lu]).
      apprendre remet le chemin au chapitre 1 pour #start, avant ; duel ouvre
      son defi et remplace le coeur ; badges note, apres, une ligne d'ouverture
      jouee depuis un lien (#line=). */
-  "lien:appliquer": ["apprendre", "duel", "badges"],
+  "lien:appliquer": ["apprendre", "duel", "badges", "ouvertures"],
   /* L'onglet Apprendre dessine (apRendre, apprendre.js, 2026-12-02). Apres le
      coeur : chemin_sections pose les titres des sections et replie celles
      qui sont finies. */

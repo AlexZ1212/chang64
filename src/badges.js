@@ -162,6 +162,8 @@ function bxAcquis(id){
   /* Erreurs a revoir (chantier 20, 01/12) : exercices rates sus par coeur,
      compte par bxErreurSue a la 5e reussite espacee. */
   if((r=id.match(/^err_(\d+)$/)))return (b.c.errSues||0)>=+r[1];
+  /* Entraineur d'ouvertures (2026-12-06) : ouvertures sues sur cet appareil (ouvertures.js). */
+  if((r=id.match(/^rep_(\d+)$/)))return typeof ouvBilan==="function"&&ouvBilan().ouvSues>=+r[1];
   /* Defis de la semaine (defis.js). */
   if(id==="defi_1")return (b.c.defisFaits||0)>=1;
   if(id==="defi_10")return (b.c.defisFaits||0)>=10;

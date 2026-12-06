@@ -1904,5 +1904,10 @@ module.exports = {
 "Off (blind mode)":"Kapalı",
 "Playing without seeing the board: on. Type your moves in the field under the board.":"Tahtayı görmeden oyna: açık. Hamlelerini tahtanın altındaki alana yaz.",
 "Playing without seeing the board: off.":"Tahtayı görmeden oyna: kapalı.",
-"Promotion: choose a piece.":"Terfi: bir taş seç."
+"Promotion: choose a piece.":"Terfi: bir taş seç.",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"İlk hamlelerini ezberle. Varyantı sen oynarsın, ondan çıktığın anda site seni düzeltir.",
+"{n}/{total} lines known":"Öğrenilen varyant: {n}/{total}",
+"Train on this opening":"Bu açılışı çalış",
+"Train on these openings":"Bu açılışları çalış"
 };

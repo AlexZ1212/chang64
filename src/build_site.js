@@ -1198,10 +1198,10 @@ a{color:var(--brass)}
    texte de 880 px, avec les memes marges de page (18/14, et 8 sur telephone). */
 .tete{max-width:1080px;margin:0 auto 22px;position:sticky;top:0;z-index:30;background-color:var(--ink);
 box-shadow:0 14px 14px -6px var(--ink)}
-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 20px;
-padding-bottom:14px;padding-top:11px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:44px;align-items:center;gap:10px 20px;
+padding-bottom:14px;padding-top:10px}
 @media(max-width:599px){body{padding:8px 8px 60px}.wrap:not(.tete){padding:0 8px}
-header{padding-top:4px;padding-bottom:8px}header .brand{align-self:start}}
+header{grid-template-rows:28px;padding-top:4px;padding-bottom:8px}}
 /* Meme logo que l'application : memes tailles, memes proportions, meme
    position relative des elements. Seules les couleurs changent, pour un fond
    clair : l'elephant et le 64 en laiton, "chang" et la baseline en gris
@@ -1225,7 +1225,7 @@ header{padding-top:4px;padding-bottom:8px}header .brand{align-self:start}}
    annulait le defilement horizontal : la rangee passait a la ligne au lieu de
    defiler. Elle est desormais limitee aux nav qui ne sont pas le menu
    principal. */
-header nav:not(.sitenav){display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0;min-width:0}
+header nav:not(.sitenav):not(.sitetabs){display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0;min-width:0}
 nav a{font-size:13px;text-decoration:none;color:var(--sage)}
 nav a:hover{color:var(--brass)}
 h1{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(34px,5vw,44px);font-weight:600;letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
@@ -1234,7 +1234,15 @@ p{margin-bottom:12px;max-width:66ch}
 .lede{font-size:17px;color:var(--sage);margin-bottom:24px}
 .cols{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
-.diagram{background:var(--slate);border:1px solid var(--rule);border-radius:var(--r-l);padding:10px}
+/* Refonte UI, lot 5 (2026-12-06, planches 5 et 6) : le cadre n'entoure plus
+   tout le bloc (plateau, fleches, legende) mais le plateau seul, et c'est
+   celui de l'echiquier de l'application (.board-frame dans template.html :
+   fond, filet, coins de 8, 10 de marge et 5 sur telephone, meme ombre). Les
+   fleches et la legende sont posees dessous, sur la page. */
+.diagram{min-width:0}
+.diagram .cadre{background:var(--slate);border:1px solid var(--rule);border-radius:var(--r);padding:10px;box-shadow:0 18px 46px rgba(0,0,0,.34)}
+@media(max-width:599px){.diagram .cadre{padding:5px}}
+@media print{.diagram .cadre{box-shadow:none}}
 .anim svg{display:block;width:100%;height:auto;border-radius:var(--r-s)}
 /* l'attribut hidden sur un <g> SVG depend de la feuille du navigateur :
    on l'impose explicitement plutot que d'en dependre */
@@ -1265,8 +1273,8 @@ p{margin-bottom:12px;max-width:66ch}
 .animctl button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .animply{font-size:12px;color:var(--sage);font-variant-numeric:tabular-nums}
 .diagram svg{width:100%;height:auto;display:block;border-radius:2px}
-.moves{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.02em;background:var(--slate);
-border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+/* Lot 5 de la refonte : la ligne de coups n'a plus de boite (planche 5). */
+.moves{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;letter-spacing:.02em;margin:0 0 12px}
 /* Separateur visuel entre les exemples d'une page categorie (Clouage,
    Enfilade...) : sans ca, les 2-3 exemples s'enchainaient sans aucune
    rupture visuelle, seul le h2 "Exemple N" les distinguait a l'oeil, et
@@ -1295,9 +1303,25 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}
 th{text-align:left;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);padding:8px;border-bottom:1px solid var(--rule)}
 td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.mono{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--chalk);white-space:nowrap}
-.cta{display:inline-block;background:var(--brass);color:#1c130e;font-weight:600;font-size:14px;text-decoration:none;
-padding:11px 20px;border-radius:var(--r);margin:6px 8px 6px 0;transition:background-color .16s,transform .12s}
-.cta.ghost{background:none;color:var(--chalk);border:1px solid var(--rule)}
+/* Lot 5 de la refonte : les memes boutons que l'application (.btn dans
+   template.html : 13,5 px en 600, marges de 10 et 14, filet de 1, coins de
+   8). Le bouton plein porte lui aussi un filet, de sa couleur : avant, le
+   bouton creux etait plus haut de 2 que le plein pose a cote de lui.
+   .ctas : des boutons qui se suivent (habiller()). Sur telephone ils
+   prennent toute la largeur, ou se rangent cote a cote quand ils tiennent a
+   deux ; un libelle trop long pour la ligne passe sur deux lignes au lieu de
+   faire deborder la page. */
+.cta{display:inline-block;background:var(--brass);color:#1c130e;font-weight:600;font-size:13.5px;text-decoration:none;
+padding:10px 14px;border:1px solid var(--brass);border-radius:var(--r);margin:6px 8px 6px 0;transition:background-color .16s,transform .12s}
+.cta.ghost{background:none;color:var(--chalk);border-color:var(--rule)}
+.ctas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ctas .cta{margin:0;text-align:center}
+/* Sous 600 px : deux boutons se mettent cote a cote s'ils tiennent, chacun
+   s'elargit pour remplir la ligne. A partir de trois, un bouton par ligne :
+   sinon le rangement dependait de la longueur des mots (en francais trois
+   lignes, en allemand un bouton seul puis deux cote a cote). */
+@media(max-width:599px){.ctas .cta{flex:1 1 auto}
+.ctas .cta:first-child:nth-last-child(n+3),.ctas .cta:first-child:nth-last-child(n+3)~.cta{flex-basis:100%}}
 .cta:hover{background:color-mix(in srgb,var(--brass) 86%,#fff)}
 .cta.ghost:hover{background:var(--survol)}
 .cta:active{transform:scale(.96)}
@@ -1366,8 +1390,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
    en pastille, qui restait a moitie vide sur ordinateur. Les rubriques sont
    des liens sur la ligne du logo, celle en cours soulignee de l'accent ; un
    fil d'Ariane situe la page. Sur ecran etroit le menu passe sous le logo et
-   defile, avec les memes indices de defilement qu'avant. */
-.sitenav{display:flex;justify-content:flex-end;
+   defile, avec les memes indices de defilement qu'avant.
+   Refonte UI, lot 5 (2026-12-06, Alexandre sur la planche 21 : « Pourquoi un
+   ordre different pour le sous-menu sur mobile et ordi ? Pourquoi tu prends
+   pas en reference ce qu'on a fait pour mobile ? ») : le meme ordre a toutes
+   les largeurs. La ligne du logo (avec le bouton de langue a droite), puis la
+   barre d'onglets, puis les rubriques, alignees a gauche sous les onglets.
+   Les rubriques ne sont plus sur la ligne du logo sur ordinateur. */
+.sitenav{display:flex;justify-content:flex-start;grid-column:1/-1;grid-row:3;
   overflow-x:auto;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 30px}
 .sitenav::-webkit-scrollbar{display:none}
 .sitenav::before,.sitenav::after{content:"";position:sticky;width:30px;
@@ -1385,29 +1415,84 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
 .sitenav>:not(:first-child){margin-left:20px}
 .sitenav a:hover{color:var(--chalk)}
 .sitenav [aria-current="page"]{color:var(--chalk);font-weight:600;border-bottom-color:var(--brass)}
-@media(max-width:900px){header{grid-template-columns:minmax(0,1fr) auto}
-.sitenav{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+/* Refonte UI, lot 5 (2026-12-06, choix A d'Alexandre sur les planches 5 et
+   6) : la barre d'onglets de l'application s'AJOUTE dans l'en-tete des pages
+   a lire, au-dessus du menu des rubriques, qui reste. « Explorer » y est
+   allume : c'est par cet onglet qu'on arrive sur ces pages. Memes valeurs que
+   .tabs dans template.html (pastille, 4 de marge, 3 entre les onglets, 13 px
+   puis 12,5 sous 520, marges de 15, 8 puis 5), pour que la barre soit la meme
+   au point pres. Chaque onglet est un lien vers l'application (#onglet=...,
+   lu par liensAppliquer dans ui.js). */
+.sitetabs{grid-column:1/-1;grid-row:2;display:flex;gap:3px;background-color:var(--slate);padding:4px;margin-top:6px;
+  border-radius:999px;border:1px solid var(--rule);min-width:0;overflow-x:auto;scrollbar-width:none}
+.sitetabs::-webkit-scrollbar{display:none}
+.sitetabs a{flex:1 1 0;text-align:center;font-size:13px;font-weight:500;color:var(--sage);padding:8px 15px;
+  border-radius:999px;white-space:nowrap;text-decoration:none;transition:background .18s,color .18s}
+.sitetabs a[aria-current]{background-color:var(--brass);color:#1c130e;font-weight:600}
+.sitetabs a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media(hover:hover){.sitetabs a:not([aria-current]):hover{color:var(--chalk);background-color:rgba(236,234,227,.07)}}
+@media(max-width:520px){.sitetabs a{padding:8px 8px;font-size:12.5px}}
+@media(max-width:400px){.sitetabs a{padding:8px 5px}}
+@media(max-width:599px){.sitetabs{margin-top:2px}}
+/* La bulle glisse d'un onglet a l'autre, comme dans l'application (2026-12-06,
+   Alexandre : « Il doit glisser en micro animation comme partout ailleurs »).
+   Meme montage que .tabs-marque dans template.html : un element pose par le
+   script de la page, place et dimensionne par --gx, --gy, --gw, --gh, meme
+   duree (.36s) et meme courbe. Sans script, l'onglet allume garde son fond.
+   Le script (en bas de shell(), « var st=document.querySelector(".sitetabs") »,
+   sans commentaire la-bas : il serait envoye dans chaque page) : la bulle
+   glisse vers l'onglet touche, puis la page de l'application s'ouvre, ou la
+   barre est au meme endroit et le meme onglet allume. Le depart attend
+   200 ms : la bulle est alors arrivee (la courbe fait l'essentiel du trajet
+   dans sa premiere moitie), et elle finit de se poser pendant que la page se
+   charge. Rien n'attend si le systeme demande moins de mouvement, ni pour un
+   clic avec une touche (nouvel onglet). Au retour par « page precedente », la
+   bulle revient sur l'onglet de la page.
+   La bulle est posee sur le rectangle exact de l'onglet (getBoundingClientRect,
+   au dixieme de point) et non sur offsetLeft et offsetWidth, qui arrondissent
+   au point entier : les onglets ont des largeurs a virgule, et en allemand la
+   bulle depassait son onglet d'un point a droite (4 points de vide au lieu
+   de 5). Meme correction dans l'application (placerGlisseur, ui3.js). */
+.sitetabs{position:relative}
+.sitetabs a{position:relative;z-index:1}
+.sitetabs i{position:absolute;left:0;top:0;width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy));
+  background-color:var(--brass);border-radius:999px;pointer-events:none;
+  transition:transform .36s cubic-bezier(.3,1.35,.5,1),width .36s cubic-bezier(.3,1.35,.5,1)}
+.sitetabs.glisse a[aria-current]{background-color:transparent}
+@media(prefers-reduced-motion:reduce){.sitetabs i{transition:none}}
 .fil{font-size:13px;color:var(--sage);margin:-8px 0 18px}
 .fil a{color:inherit;text-decoration:none}
 .fil a:hover{color:var(--brass)}
 .fil b{color:var(--chalk);font-weight:500}
-/* Bascule de langue : meme pastille que dans l'application, avec le meme
-   rayon et le meme fond. Ici ce sont deux liens, chaque langue etant une page
-   distincte. */
-.langsw{background-color:var(--ink);padding:3px;position:relative;
+/* Bascule de langue. Refonte UI, lot 5 (2026-12-06, Alexandre : « Meme hauteur
+   que le burger. Tous les deux sur le meme alignement de droite », puis « Il
+   faut meme epaisseur de contour, meme hauteur de bouton ») : dans les pages,
+   ce bouton occupe la place du bouton du menu de l'application, en haut a
+   droite. Il en reprend donc la construction (.burger dans template.html) :
+   un seul filet de 1 px, le fond de la page, les memes coins, la meme
+   hauteur (44 px, 28 sous 600 px ou une zone invisible de 44 px repond au
+   doigt), le meme survol. L'ancien montage (un cadre, 3 px de vide, puis une
+   pastille pleine) se lisait comme un contour plus epais que celui du menu. */
+.langsw{background-color:var(--ink);padding:0;position:relative;
   border-radius:var(--r);border:1px solid var(--rule);flex:none}
-/* Reprise exacte de .langswitch summary dans l'application : JetBrains Mono
-   en 600, corps 11.5px, marges 7px 10px. Ce n'est pas la police du corps de
-   texte, c'est celle du "64" de la marque : le selecteur de langue appartient
-   a la meme famille visuelle. Depuis le 2026-10-25, la langue courante est
-   affichee seule et la liste des six langues s'ouvre dessous. */
+/* Le libelle garde la police de .langswitch summary dans l'application :
+   JetBrains Mono en 600, corps 11.5px. Ce n'est pas la police du corps de
+   texte, c'est celle du "64" de la marque. Depuis le 2026-10-25, la langue
+   courante est affichee seule et la liste des langues s'ouvre dessous.
+   Hauteur : 1 de filet + 12 de marge + une ligne de 18 + 12 + 1 = 44 ;
+   sous 600 px, 1 + 4 + 18 + 4 + 1 = 28. */
 .langsw summary{list-style:none;cursor:pointer;font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:var(--r-s);
-  background-color:var(--raise);color:var(--chalk);white-space:nowrap}
+  font-size:11.5px;font-weight:600;padding:12px 10px;line-height:18px;border-radius:calc(var(--r) - 1px);
+  color:var(--chalk);white-space:nowrap;transition:background-color .22s}
+.langsw[open] summary{background-color:var(--raise)}
+@media(hover:hover){.langsw summary:hover{background-color:var(--raise)}}
+.langsw summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .langsw summary::-webkit-details-marker{display:none}
 .langsw summary::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 7px;
   border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
 .langsw[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+@media(max-width:599px){.langsw summary{padding:4px 10px}
+.langsw summary::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}
 .langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;
   min-width:150px;padding:4px;background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r)}
 .langmenu a{font-size:13px;color:var(--sage);text-decoration:none;padding:9px 12px;border-radius:var(--r-s);white-space:nowrap}
@@ -1598,6 +1683,31 @@ function sectionLinks(lang, canonical) {
   }).join("");
 }
 
+/* Refonte UI, lot 5 (2026-12-06) : la barre d'onglets de l'application dans
+   l'en-tete des pages a lire. Les cinq noms sont ceux de l'application, lus
+   dans son dictionnaire (langues/<code>/app.js) : aucun texte nouveau, et un
+   onglet renomme la-bas l'est ici aussi. aria-current="true" et non "page" :
+   la page en cours est la rubrique du menu du dessous, pas l'onglet. */
+const ONGLETS_SITE = [["jouer", "Play"], ["apprendre", "Learn"], ["puzzles", "Solve"], ["edit", "Analyse"], ["explore", "Explore"]];
+function ongletsSite(lang, ici) {
+  let D = {};
+  if (lang !== "en") { try { D = require(path.join(__dirname, "langues", lang, "app.js")); } catch (e) { D = {}; } }
+  const accueil = PAR_CODE[lang].accueil;
+  return `<nav class="sitetabs" aria-label="Sections">` + ONGLETS_SITE.map(([id, en]) =>
+    `<a href="${accueil}#onglet=${id}"${ici && id === "explore" ? ' aria-current="true"' : ""}>${esc(typeof D[en] === "string" ? D[en] : en)}</a>`).join("") + `</nav>`;
+}
+/* Refonte UI, lot 5 : l'habillage pose APRES le calcul de la date de contenu
+   (datesDe porte sur le corps tel que les generateurs l'ecrivent : ces deux
+   enveloppes sont de la mise en page, elles ne doivent dater aucune page).
+   - le plateau d'un bloc .diagram entre dans un cadre (.cadre), celui de
+     l'echiquier de l'application ; les fleches et la legende restent dehors ;
+   - des boutons .cta qui se suivent sont reunis dans une rangee (.ctas) : un
+     <span>, valable aussi dans un paragraphe. */
+function habiller(corps) {
+  return String(corps)
+    .replace(/(<div class="diagram">\s*(?:<div class="anim"[^>]*>\s*)?)(<svg[\s\S]*?<\/svg>)/g, '$1<div class="cadre">$2</div>')
+    .replace(/(?:<a class="cta(?: ghost)?"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*)+/g, m => { const fin = m.length - m.trimEnd().length; return '<span class="ctas">' + m.trimEnd() + "</span>" + (fin ? m.slice(-fin) : ""); });
+}
 /* shell() genere l'enveloppe HTML commune a toutes les pages statiques (menu,
    pied de page, script partage). Note sur le script de recentrage du menu
    (recherche "sn=document.querySelector" plus bas) : le menu (.sitenav) est
@@ -1855,6 +1965,7 @@ ${/* Lien d'evitement ajoute le 2026-09-06. L'application en avait un, ces
 <div class="wrap tete">
 <header>
   <a class="brand" href="${accueil}">${brandMark(true)}<span class="names"><span class="bname">chang<span class="sixtyfour">64</span></span></span></a>
+  ${ongletsSite(lang, /aria-current/.test(sectionLinks(lang, canonical)))}
   <nav class="sitenav">${sectionLinks(lang, canonical)}</nav>
   ${langUrls ? selecteurLangue(lang, langUrls) : ""}
 </header>
@@ -1871,7 +1982,7 @@ ${(() => {
     (index ? "<b>" + sec[1] + "</b>" : '<a href="' + sec[0] + '">' + sec[1] + "</a>" + sep + "<b>" + nomCourtFil(title) + "</b>") + "</nav>";
 })()}
 <main id="contenu">
-${body}
+${habiller(body)}
 </main>
 <footer>
   <!-- Plus de menu ici : les six sections sont desormais dans l'entete, le
@@ -1896,6 +2007,7 @@ ${body}
    chaque visite d'une page claire, dans le meme format qu'attend loadLang
    (chaine "fr" ou "en", pas de JSON). */
 try{localStorage.setItem("chang64:lang","${lang}");var c=document.getElementById("cn"),sn=c.parentElement;c.scrollIntoView({block:"nearest"});var u=function(){sn.classList.toggle("sl",sn.scrollLeft>2);sn.classList.toggle("sr",sn.scrollLeft<sn.scrollWidth-sn.clientWidth-2);};u();sn.onscroll=u;}catch(e){}
+try{var st=document.querySelector(".sitetabs"),s0=st.querySelector("[aria-current]");if(s0){var s1=s0,sp=function(){var a=s1.getBoundingClientRect(),c=st.getBoundingClientRect(),y=st.style;y.setProperty("--gx",a.left-c.left-st.clientLeft+st.scrollLeft+"px");y.setProperty("--gy",a.top-c.top-st.clientTop+"px");y.setProperty("--gw",a.width+"px");y.setProperty("--gh",a.height+"px");},sv=function(b){s1.removeAttribute("aria-current");s1=b;s1.setAttribute("aria-current","true");sp();},sm=document.createElement("i");sm.setAttribute("aria-hidden","true");sp();st.appendChild(sm);st.classList.add("glisse");addEventListener("resize",sp);addEventListener("load",sp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sp);addEventListener("pageshow",function(e){if(e.persisted)sv(s0);});st.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("a"):null;if(!b||b===s1||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.preventDefault();sv(b);setTimeout(function(){location.href=b.href;},200);});}}catch(e){}
 try{var eh=document.querySelector("header");while(eh&&getComputedStyle(eh).position!=="sticky")eh=eh.parentElement;if(eh){var mh=function(){var x=eh.getBoundingClientRect().height;if(x>0)document.documentElement.style.scrollPaddingTop=Math.round(x+12)+"px";};mh();addEventListener("resize",mh);addEventListener("load",mh);}}catch(e){}
 ${!/id="grille"/.test(body) ? "" : `
 /* Filtrage de la liste des ouvertures.

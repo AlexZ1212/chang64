@@ -36,7 +36,7 @@ const appli = `(function(){${A}
   window.__releveScene={fenetre:window.innerWidth,page:document.documentElement.scrollWidth,
     tete:{h:a(tete.getBoundingClientRect().height),colle:st.position,x:a(tete.getBoundingClientRect().left),w:a(tete.getBoundingClientRect().width),marge:st.paddingTop+" "+st.paddingBottom},
     logo:bloc(q("header .brand")),onglets:bloc(nav),ongletsUn:qa("#tabsNav button").map(e=>{const b=bloc(e);return {mots:b.mots,x:b.x,w:b.w,h:b.h,taille:b.taille,graisse:b.graisse,fond:b.fond,couleur:b.couleur,marge:b.marge,ici:e.getAttribute("aria-current")||"",texte:larg(e),espace:getComputedStyle(e).letterSpacing,famille:getComputedStyle(e).fontFamily,interligne:getComputedStyle(e).lineHeight};}),
-    cadre:bloc(q(".board-frame")),plateau:bloc(q("#board")),
+    menu:bloc(q(".burger")),cadre:bloc(q(".board-frame")),plateau:bloc(q("#board")),
     boutons:qa(".btn").slice(0,6).map(e=>{const b=bloc(e);return {mots:b.mots,w:b.w,h:b.h,taille:b.taille,graisse:b.graisse,marge:b.marge,coins:b.coins,plein:e.classList.contains("primary")};})};})()`;
 /* Les pages declarent leurs polices en font-display:optional : a la premiere visite (celle du banc) le navigateur garde la police de secours, et tout se mesure faux (un onglet « Jouer » de 31 au lieu de 32,8). Le banc charge donc les vraies polices avant de mesurer, comme les voit un visiteur qui revient. */
 const { POLICES } = require("../../passe2/direction.js");
@@ -71,7 +71,21 @@ const bulles = `(function(){const a=x=>Math.round(x*10)/10;const vis=e=>e&&e.get
     const r=c.getBoundingClientRect(),B=k.map(e=>e.getBoundingClientRect()),p=B[0];
     R.push({ou:sel+(c.id&&sel[0]!=="#"?"#"+c.id:""),haut:a(p.top-r.top),bas:a(r.bottom-p.bottom),gauche:a(Math.min(...B.map(x=>x.left))-r.left),droite:a(r.right-Math.max(...B.map(x=>x.right))),defile:c.scrollWidth>c.clientWidth+1});}}
   window.__releveScene={bulles:R};})()`;
+/* La bulle qui glisse sur une page a lire (2026-12-06) : la marque avant le
+   toucher, puis apres un toucher sur « Jouer ». Le depart vers l'application
+   est retenu (setTimeout neutralise) pour pouvoir mesurer la page. */
+const glisse = `(function(){const a=x=>Math.round(x*10)/10,r=e=>{if(!e)return null;const b=e.getBoundingClientRect();return {x:a(b.left),y:a(b.top),w:a(b.width),h:a(b.height)};};
+  const b=document.querySelector(".sitetabs"),m=b&&b.querySelector("i"),c=b&&b.querySelector("[aria-current]");
+  window.__releveScene={glisse:!!(b&&b.classList.contains("glisse")),marque:r(m),allume:c?c.textContent:"",onglet:r(c),fondOnglet:c?getComputedStyle(c).backgroundColor:"",fondMarque:m?getComputedStyle(m).backgroundColor:"",transition:m?getComputedStyle(m).transitionDuration+" "+getComputedStyle(m).transitionTimingFunction:""};})()`;
+const toucher = `window.setTimeout=function(){return 0;};document.querySelector(".sitetabs a").dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,button:0}))`;
 module.exports = (S) => ({
+  glisse: {
+    titre: "La bulle qui glisse sur une page a lire",
+    scenes: [
+      ["glisse-repos", "Avant le toucher", "neuf", [[style(POLICES), 900], [glisse, 300]], { page: "/fr/ouvertures/partie-italienne" }],
+      ["glisse-jouer", "Apres un toucher sur Jouer", "neuf", [[style(POLICES), 900], [toucher, 700], [glisse, 300]], { page: "/fr/ouvertures/partie-italienne" }]
+    ]
+  },
   bulles: {
     titre: "L'espace autour des bulles",
     scenes: [

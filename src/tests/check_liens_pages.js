@@ -88,7 +88,8 @@ console.log("--- Pages Apprendre : deux boutons au plus, le reste en liens (acco
   }
   const cad = lire(adresses("learn/time-controls").fr);
   T("une page sans motif ni position (les cadences) garde « Jouer une partie » en bouton, l'index en lien",
-    /<a class="cta" href="\/fr\/">Jouer une partie<\/a><p class="liens-bas"><a href="\/fr\/apprendre\/">Retour à l'index<\/a><\/p>/.test(cad));
+    /* Refonte UI, lot 5 (2026-12-06) : le bouton est range dans .ctas, comme tous les boutons des pages. */
+    /<span class="ctas"><a class="cta" href="\/fr\/">Jouer une partie<\/a><\/span><p class="liens-bas"><a href="\/fr\/apprendre\/">Retour à l'index<\/a><\/p>/.test(cad));
 }
 
 console.log("--- Aucun lien casse ---");

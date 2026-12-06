@@ -49,7 +49,14 @@ console.log("\n--- Meme forme que les composants de l'application ---");
   T("langue en pastille, meme rayon que l'application", /\.langsw\{[^}]*border-radius:var\(--r\)/.test(css));
   /* Depuis le 2026-10-25, la langue courante s'affiche seule (summary) et la
      liste des six langues s'ouvre dessous. */
-  T("langue courante surlignee", /\.langsw summary\{[^}]*background-color:var\(--raise\)/.test(css));
+  /* Refonte UI, lot 5 (2026-12-06, Alexandre : « Il faut meme epaisseur de
+     contour, meme hauteur de bouton ») : dans les pages, le bouton de langue
+     tient la place du bouton du menu de l'application. Il n'a donc plus de
+     pastille pleine dans un cadre, mais un seul filet, comme lui ; le fond
+     releve ne vient qu'au survol ou quand la liste est ouverte. Les hauteurs
+     sont gardees par check_pages_a_lire.js. */
+  T("bouton de langue : un seul filet, sans pastille pleine dedans", /\.langsw\{[^}]*padding:0;[^}]*border:1px solid var\(--rule\)/.test(css) && !/\.langsw summary\{(?:[^}]*;)?background(?:-color)?:/.test(css));
+  T("langue ouverte ou survolee : fond releve", /\.langsw\[open\] summary\{background-color:var\(--raise\)\}/.test(css) && /@media\(hover:hover\)\{\.langsw summary:hover\{background-color:var\(--raise\)\}\}/.test(css));
   T("langue active marquee dans la liste", /\.langmenu a\[aria-current="true"\]\{[^}]*background-color:var\(--raise\)/.test(css));
   /* la meme forme dans l'application, pour verifier qu'elles ne divergent pas */
   const app=require("./outils/page_langue.js").lire(S+"/index.html");
@@ -59,17 +66,25 @@ console.log("\n--- Meme forme que les composants de l'application ---");
      generique "header nav" ne doit pas s'appliquer au menu, son flex-wrap
      annulerait le defilement. */
   T("menu en defilement horizontal", /\.sitenav\{[^}]*overflow-x:auto/.test(css));
-  T("sur ecran etroit, le menu passe sous le logo", css.includes("@media(max-width:900px)") && /\.sitenav\{grid-column:1\/-1/.test(css));
+  /* Refonte UI, lot 5 (2026-12-06, demande d'Alexandre : le meme ordre sur
+     telephone et sur ordinateur) : le menu des rubriques est sous le logo et
+     les onglets a toutes les largeurs, plus seulement sur ecran etroit. */
+  T("le menu passe sous le logo, a toutes les largeurs", /\.sitenav\{[^}]*grid-column:1\/-1;grid-row:3/.test(css));
   T("regle generique neutralisee sur le menu", /header nav:not\(\.sitenav\)/.test(css));
   /* La langue vient juste apres le logo, comme dans l'application : l'entete
      est en space-between, donc elle se place a l'oppose. */
   const ordre=(fr.match(/<header>([\s\S]*?)<\/header>/)||[])[1]||"";
   const pLogo=ordre.indexOf('class="brand"'), pLang=ordre.indexOf('class="langsw"'), pNav=ordre.indexOf('class="sitenav"');
   T("logo, menu, puis langue a l'oppose", pLogo<pNav && pNav<pLang, "logo "+pLogo+" menu "+pNav+" langue "+pLang);
-  /* Le selecteur de langue des pages reprend exactement .langswitch summary
-     de l'application : JetBrains Mono en 600, corps 11.5px, marges 7px 10px.
-     Ce n'est pas la police du corps de texte mais celle du "64" de la marque.
-     Comparaison sur les styles calcules, pas sur le code. */
+  /* Le libelle du selecteur de langue des pages reprend celui de
+     .langswitch summary dans l'application : JetBrains Mono en 600, corps
+     11.5px, 10px de marge de chaque cote. Ce n'est pas la police du corps de
+     texte mais celle du "64" de la marque. Comparaison sur les styles
+     calcules, pas sur le code.
+     Depuis le lot 5 de la refonte (2026-12-06), la marge du haut,
+     l'interligne et les coins ne sont plus compares : dans les pages, le
+     bouton prend la hauteur et le contour du bouton du menu (voir plus haut
+     et check_pages_a_lire.js). */
   {
     const jd=require("jsdom");
     const win=f=>new jd.JSDOM(fs.readFileSync(f,"utf8"),{pretendToBeVisual:true,virtualConsole:new jd.VirtualConsole()}).window;
@@ -82,11 +97,11 @@ console.log("\n--- Meme forme que les composants de l'application ---");
        deux ecritures sans tenir compte des guillemets ni des espaces. */
     const variable=(w,v)=>String(v).replace(/var\((--[a-z0-9-]+)\)/g,(m,n)=>{const d=new RegExp(n+":([^;}]+)").exec(w.document.querySelector("style").textContent);return d?d[1]:m;});
     const pareil=v=>String(v).replace(/'/g,'"').replace(/\s*,\s*/g,",");
-    for(const k of ["fontSize","fontFamily","fontWeight","paddingTop","paddingLeft","borderRadius","lineHeight"])
+    for(const k of ["fontSize","fontFamily","fontWeight","paddingLeft"])
       T("langue, "+k+" identique", pareil(variable(wa,sa[k]))===pareil(variable(wb,sb[k])), sa[k]+" vs "+sb[k]);
     const ca=wa.getComputedStyle(wa.document.querySelector(".langswitch"));
     const cb=wb.getComputedStyle(wb.document.querySelector(".langsw"));
-    for(const k of ["padding","borderRadius"])
+    for(const k of ["borderRadius"])
       T("pastille, "+k+" identique", String(ca[k])===String(cb[k]), ca[k]+" vs "+cb[k]);
     const oa=[...wa.document.querySelectorAll(".langswitch .langmenu a")].map(b=>b.textContent.trim()).join("|");
     const ob=[...wb.document.querySelectorAll(".langsw .langmenu a")].map(b=>b.textContent.trim()).join("|");

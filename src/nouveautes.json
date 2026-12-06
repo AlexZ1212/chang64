@@ -2,6 +2,49 @@
  {
   "d": "2026-12-06",
   "en": [
+   "The tabs on the reading pages",
+   "The pages you read, such as Openings or the Glossary, now carry the tab bar at the top: one tap takes you back to playing, learning or solving. The board has the same frame and the buttons the same shape as on the rest of the site."
+  ],
+  "fr": [
+   "Les onglets sur les pages à lire",
+   "Les pages à lire, comme les Ouvertures ou le Lexique, portent maintenant la barre d'onglets en haut : un toucher suffit pour revenir jouer, apprendre ou résoudre. L'échiquier y a le même cadre et les boutons la même forme que dans le reste du site."
+  ],
+  "es": [
+   "Las pestañas en las páginas de lectura",
+   "Las páginas de lectura, como Aperturas o el Glosario, llevan ahora la barra de pestañas arriba: un toque basta para volver a jugar, aprender o resolver. El tablero tiene el mismo marco y los botones la misma forma que en el resto del sitio."
+  ],
+  "pt": [
+   "Os separadores nas páginas de leitura",
+   "As páginas de leitura, como Aberturas ou o Glossário, têm agora a barra de separadores no topo: um toque basta para voltar a jogar, aprender ou resolver. O tabuleiro tem a mesma moldura e os botões a mesma forma que no resto do site."
+  ],
+  "de": [
+   "Die Reiter auf den Leseseiten",
+   "Die Leseseiten, etwa Eröffnungen oder das Glossar, haben jetzt oben die Leiste mit den Reitern: Ein Tipp genügt, um wieder zu spielen, zu lernen oder zu lösen. Das Brett hat denselben Rahmen und die Schaltflächen dieselbe Form wie auf der übrigen Seite."
+  ],
+  "ru": [
+   "Вкладки на страницах для чтения",
+   "На страницах для чтения, таких как «Дебюты» или «Глоссарий», теперь сверху есть панель вкладок: одного касания достаточно, чтобы снова играть, учиться или решать. У доски та же рамка, а у кнопок та же форма, что и на остальном сайте."
+  ],
+  "it": [
+   "Le schede nelle pagine da leggere",
+   "Le pagine da leggere, come Aperture o il Glossario, hanno ora in alto la barra delle schede: basta un tocco per tornare a giocare, imparare o risolvere. La scacchiera ha la stessa cornice e i pulsanti la stessa forma del resto del sito."
+  ],
+  "tr": [
+   "Okuma sayfalarında sekmeler",
+   "Açılışlar veya Sözlük gibi okuma sayfalarının üstünde artık sekme çubuğu var: tek dokunuşla oynamaya, öğrenmeye veya çözmeye dönebilirsin. Tahta sitenin geri kalanındaki çerçeveyi, düğmeler de aynı biçimi taşıyor."
+  ],
+  "pl": [
+   "Zakładki na stronach do czytania",
+   "Strony do czytania, takie jak Debiuty czy Słownik, mają teraz u góry pasek zakładek: jedno dotknięcie wystarczy, by wrócić do gry, nauki lub rozwiązywania. Szachownica ma tę samą ramkę, a przyciski ten sam kształt co w reszcie serwisu."
+  ],
+  "id": [
+   "Tab di halaman bacaan",
+   "Halaman bacaan, seperti Pembukaan atau Glosarium, kini memiliki bilah tab di bagian atas: satu ketukan cukup untuk kembali bermain, belajar, atau memecahkan. Papan memakai bingkai yang sama dan tombol memakai bentuk yang sama seperti di bagian lain situs."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "Explore, without the big frame",
    "The cards of the Explore tab now sit directly on the page, like those of Play and Solve. On a phone they take the full width of the screen."
   ],

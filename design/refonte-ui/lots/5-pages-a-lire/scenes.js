@@ -58,6 +58,12 @@ const LOGO_DEFILE = style(`@media(max-width:599px){.tete{top:-40px}}@media(min-w
 const COMME_APPLI = `(function(){const n=document.querySelector(".tete .sitenav"),t=document.querySelector(".tete"),d=document.createElement("div");d.className="wrap rubs";t.after(d);d.appendChild(n);
   const s=document.createElement("style");s.textContent=".tete{margin-bottom:18px}.tete header{padding-bottom:10px}.tete .langsw{grid-column:-2;justify-self:end}.rubs{max-width:1080px;margin:0 auto 22px}.rubs .sitenav{justify-content:flex-start}@media(max-width:599px){.tete{margin-bottom:8px}.tete header{padding-bottom:4px}.rubs{margin-bottom:18px;padding:0!important}}";document.head.appendChild(s);})()`;
 const LANGUE_HAUTE = style(`@media(max-width:599px){header{grid-template-rows:auto}.langsw summary{padding:7px 10px;line-height:inherit}header .brand{align-self:start}.sitetabs{margin-top:0}}`);
+/* Trois boutons sur telephone (question posee a Alexandre, planche 26). Le
+   site construit les met un par ligne ; COMME_AVANT repose la seule regle
+   d'avant (chaque bouton garde sa largeur, deux tiennent cote a cote quand
+   les mots sont courts), pour montrer les deux rangements dans les dix
+   langues. */
+const COMME_AVANT = style(`@media(max-width:599px){.ctas .cta{flex-basis:auto!important}}`);
 const BAS = [`window.scrollTo(0,620)`, 500];
 const T = (k, avant) => [["tete-" + k + "-haut", k + ", haut de page", "neuf", [[style(POLICES), 900], ...avant, [page, 400]], { page: "/fr/ouvertures/partie-italienne" }],
   ["tete-" + k + "-bas", k + ", page descendue", "neuf", [[style(POLICES), 900], ...avant, BAS, [page, 400]], { page: "/fr/ouvertures/partie-italienne" }]];
@@ -105,6 +111,12 @@ module.exports = (S) => ({
   pages: {
     titre: "Les pages a lire",
     scenes: P.map(([k, adresse]) => [k, k, "neuf", [[style(POLICES), 900], [page, 500]], { page: adresse, entier: true }])
+  },
+  trois: {
+    titre: "Trois boutons sur telephone",
+    scenes: [["ouverture", "/fr/ouvertures/partie-italienne"], ["lexique", "/fr/lexique/clouage"]].flatMap(([k, adresse]) => [
+      ["trois-" + k + "-ligne", k + ", un par ligne", "neuf", [[style(POLICES), 900], [page, 500]], { page: adresse, entier: true }],
+      ["trois-" + k + "-avant", k + ", comme avant", "neuf", [[style(POLICES), 900], [COMME_AVANT, 300], [page, 500]], { page: adresse, entier: true }]])
   },
   appli: {
     titre: "L'appli, pour reference",

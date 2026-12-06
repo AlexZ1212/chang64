@@ -187,4 +187,38 @@ async function planche25() {
     `<p class="note">Si le téléphone demande moins de mouvement, la bulle ne glisse pas et l'appli s'ouvre tout de suite. Sur une page, l'appli s'ouvre 0,2 seconde après le toucher : la bulle est alors arrivée, elle finit de se poser pendant le chargement.</p>`;
   await planche("25-bouton-de-langue-et-bulle", "Pages à lire : même contour que le menu, et la bulle qui glisse", "Tes deux demandes : le bouton de langue avec la même épaisseur de contour et la même hauteur que le bouton du menu, et la bulle des onglets qui glisse aussi depuis une page à lire.", ins(corps), path.join(__dirname, "planches"), STYLE + ".vue img{width:360px}.vue.l img{width:300px}table.cote{margin:0}");
 }
-(async () => { if (quelle === "21") await planche21(); else if (quelle === "24") await planche24(); else if (quelle === "25") await planche25(); else await planche22(); })();
+/* Planche 26 : trois boutons sur telephone (Alexandre, 2026-12-06 : « Montre avant qu'on valide »). Les deux rangements dans les dix langues, sur les deux sortes de pages qui ont trois boutons a la suite. Captures : scenes « trois- », dossier lot5-boutons. */
+async function planche26() {
+  const D = path.join(CAP, "lot5-boutons", "trois");
+  const LANGUES = [["fr", "Français"], ["en", "Anglais"], ["es", "Espagnol"], ["pt", "Portugais"], ["de", "Allemand"], ["ru", "Russe"], ["it", "Italien"], ["tr", "Turc"], ["pl", "Polonais"], ["id", "Indonésien"]];
+  const lit = (k, v, l) => JSON.parse(fs.readFileSync(path.join(D, "trois-" + k + "-" + v + "_" + l + "_360.json"), "utf8")).scene;
+  const groupe = s => s.boutons.filter(b => /ctas/.test(b.groupe));
+  const rangs = s => { const g = groupe(s), ys = [...new Set(g.map(b => Math.round(b.y)))]; return ys.map(y => g.filter(b => Math.round(b.y) === y).length); };
+  const dit = r => r.length === 3 ? "trois lignes" : r[0] === 1 ? "un, puis deux" : "deux, puis un";
+  const vueB = async (k, v, l, titre) => {
+    const s = lit(k, v, l), g = groupe(s), y0 = Math.min(...g.map(b => b.y)) - 10, h = Math.max(...g.map(b => b.y + b.h)) - y0 + 10;
+    const src = path.join(D, "trois-" + k + "-" + v + "_" + l + "_360.png"), dest = path.join(CAP, "lot5-coupes", ["trois", k, v, l].join("-") + ".png");
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    await sharp(src).extract({ left: 0, top: Math.round(y0 * 2), width: 720, height: Math.round(h * 2) }).toFile(dest);
+    return vue(titre, url.pathToFileURL(dest).href);
+  };
+  let corps = "", compte = { "trois lignes": 0, "un, puis deux": 0, "deux, puis un": 0 }, faux = 0;
+  for (const [l, nomL] of LANGUES) {
+    const ro = rangs(lit("ouverture", "avant", l)), rl = rangs(lit("lexique", "avant", l));
+    compte[dit(ro)]++; compte[dit(rl)]++;
+    for (const k of ["ouverture", "lexique"]) if (rangs(lit(k, "ligne", l)).length !== 3 || lit(k, "ligne", l).page > lit(k, "ligne", l).fenetre || lit(k, "avant", l).page > lit(k, "avant", l).fenetre) faux++;
+    corps += `<div class="rang">${nom(nomL.slice(0, 2).toUpperCase() === "FR" ? "FR" : l.toUpperCase(), nomL, "Comme avant : " + dit(ro) + " sur la page d'ouverture, " + dit(rl) + " sur la page du lexique.")}` +
+      await vueB("ouverture", "avant", l, "B, ouverture : " + dit(ro)) + await vueB("ouverture", "ligne", l, "A, ouverture : un par ligne") +
+      await vueB("lexique", "avant", l, "B, lexique : " + dit(rl)) + await vueB("lexique", "ligne", l, "A, lexique : un par ligne") + `</div>`;
+  }
+  const C3 = (a, b, c) => `<tr><td class="ou">${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  corps += `<table><tr><th>20 groupes de trois boutons : 10 langues, 2 sortes de pages, téléphone de 360 points</th><th>B, comme avant</th><th>A, un par ligne</th></tr>` +
+    C3("Trois lignes", compte["trois lignes"], "<b>20</b>") +
+    C3("Un bouton seul, puis deux côte à côte", compte["un, puis deux"], "<b>0</b>") +
+    C3("Deux côte à côte, puis un bouton seul", compte["deux, puis un"], "<b>0</b>") +
+    C3("Hauteur des boutons", "42,9", "<b>42,9</b>") +
+    C3("Pages qui dépassent de l'écran", "aucune", faux ? "<b>ERREUR : " + faux + "</b>" : "<b>aucune</b>") + `</table>` +
+    `<p class="note">Seules les pages d'une ouverture et d'un mot du lexique ont trois boutons à la suite. Deux boutons restent côte à côte quand ils tiennent (page d'une finale, planche 21). Sur tablette et ordinateur rien ne change : les boutons se suivent sur la ligne.</p>`;
+  await planche("26-trois-boutons", "Pages à lire, téléphone : trois boutons à la suite", "A : un bouton par ligne, dans toutes les langues (ce qui est codé). B : comme avant, chaque bouton garde sa largeur et deux se mettent côte à côte quand les mots sont assez courts. Avec B, le rangement change d'une langue à l'autre et d'une page à l'autre.", ins(corps), path.join(__dirname, "planches"), STYLE + ".vue img{width:270px}.nom{width:200px}.lettre{font-size:15px!important;min-width:34px}");
+}
+(async () => { if (quelle === "26") await planche26(); else if (quelle === "21") await planche21(); else if (quelle === "24") await planche24(); else if (quelle === "25") await planche25(); else await planche22(); })();

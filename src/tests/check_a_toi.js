@@ -103,5 +103,5 @@ console.log("\n--- La nouveaute est annoncee dans les 10 langues ---");
   T("son titre porte la formule de chaque langue", !manque.length, manque.join(" "));
 }
 
-console.log("\n" + ok + " verification(s) reussie(s), " + ko + " en echec");
+console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");
 process.exit(ko ? 1 : 0);

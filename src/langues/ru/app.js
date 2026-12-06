@@ -1704,6 +1704,7 @@ module.exports = {
 "Tournaments are not available right now. Try again later.":"Турниры сейчас недоступны. Попробуй позже.",
 "Keep this page open: you are only paired while it is.":"Не закрывай эту страницу: соперника подбирают, только пока она открыта.",
 "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.":"Каждая партия: победа 2 очка, ничья 1, поражение 0. Новая партия начинается сама после предыдущей. На первый ход у тебя 30 секунд. Часы никогда не останавливаются.",
+"Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.":"При равенстве очков выше тот, кто набрал их за меньшее число партий, затем тот, у кого выше Эло.",
 "Entering the tournament…":"Вход в турнир…",
 "Entry opens at {time}.":"Вход откроется в {time}.",
 "before the first game":"до первой партии",

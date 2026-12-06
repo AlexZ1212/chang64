@@ -521,7 +521,7 @@ async function tnFinir(b) {
 function tnRegles() {
   return '<p class="cp-note">' + tnE("Keep this page open: you are only paired while it is.") +
     ' <button type="button" class="info-tip" aria-expanded="false" aria-controls="tnRegles" aria-label="' + tnE("More info") + '">i</button></p>' +
-    '<p class="info-tip-pop hide" id="tnRegles">' + tnE("Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.") + "</p>";
+    '<p class="info-tip-pop hide" id="tnRegles">' + tnE("Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.") + " " + tnE("Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.") + "</p>";
 }
 function tnAreneHtml() {
   const now = tnMaintenant(), j = TN.j, m = TN.m, c = tnClasse(), pm = c || (j && j.prochain);

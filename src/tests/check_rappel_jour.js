@@ -213,8 +213,10 @@ function dechiffrer(a, corps) {
   const priv = { en: JSON.parse(lire("legal_en.json")).privacy };
   for (const l of CODES.filter(x => x !== "en")) priv[l] = require("../langues/" + l + "/app.js")["@privacy"];
   T("Confidentialite : le paragraphe du rappel du jour dans les 10 langues (7 pm / 19)", CODES.every(l => (priv[l].match(/<p>[^<]*(?:7 pm|19[ :.h]|19 )[^<]*<\/p>/g) || []).some(p => /server|serveur|servidor|Server|сервер|sunucu|serwer/.test(p))), CODES.filter(l => !(priv[l].match(/<p>[^<]*(?:7 pm|19[ :.h]|19 )[^<]*<\/p>/g) || []).some(p => /server|serveur|servidor|Server|сервер|sunucu|serwer/.test(p))).join());
-  const nouv = JSON.parse(lire("nouveautes.json"))[0];
-  T("nouveautes : l'entree en tete, dans les 10 langues, sans champ « attend »", nouv.d === "2026-12-06" && !nouv.attend && CODES.every(l => Array.isArray(nouv[l]) && nouv[l].length === 2 && /19|7 pm/.test(nouv[l][1])), nouv.d);
+  /* L'entree n'est plus forcement en tete : d'autres nouveautes du meme jour
+     (refonte, 2026-12-06) peuvent passer devant. On la cherche par son texte. */
+  const nouv = JSON.parse(lire("nouveautes.json")).find(x => x.d === "2026-12-06" && x.en && /7 pm/.test(x.en[1] || "")) || {};
+  T("nouveautes : l'entree du 6/12, dans les 10 langues, sans champ « attend »", nouv.d === "2026-12-06" && !nouv.attend && CODES.every(l => Array.isArray(nouv[l]) && nouv[l].length === 2 && /19|7 pm/.test(nouv[l][1])), nouv.d);
   T("aucun « · » dans les textes neufs", ![page, JSON.stringify(nouv)].some(s => s.includes("·")) && CODES.filter(x => x !== "en").every(l => cles.every(k => !require("../langues/" + l + "/app.js")[k].includes("·"))));
 
   /* ===== 10. La page ===== */

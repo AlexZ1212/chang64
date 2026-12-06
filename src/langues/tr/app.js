@@ -1702,6 +1702,7 @@ module.exports = {
 "Tournaments are not available right now. Try again later.":"Turnuvalar şu anda kullanılamıyor. Daha sonra tekrar dene.",
 "Keep this page open: you are only paired while it is.":"Bu sayfayı açık tut: Yalnızca açıkken eşleştirilirsin.",
 "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.":"Her oyun: galibiyet 2 puan, beraberlik 1, mağlubiyet 0. Bir oyun bitince yenisi kendiliğinden başlar. İlk hamleni yapmak için 30 saniyen var. Saat hiç durmaz.",
+"Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.":"Puanlar eşitse önce bu puanları daha az oyunda toplayan, sonra Elo'su daha yüksek olan öne geçer.",
 "Entering the tournament…":"Turnuvaya giriliyor…",
 "Entry opens at {time}.":"Kayıt {time} itibarıyla açılır.",
 "before the first game":"ilk oyuna kadar",

@@ -1702,6 +1702,7 @@ module.exports = {
 "Tournaments are not available right now. Try again later.":"Turnieje są teraz niedostępne. Spróbuj później.",
 "Keep this page open: you are only paired while it is.":"Nie zamykaj tej strony: dostajesz przeciwnika tylko wtedy, gdy jest otwarta.",
 "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.":"Każda partia: wygrana 2 punkty, remis 1, przegrana 0. Nowa partia zaczyna się sama po poprzedniej. Na pierwszy ruch masz 30 sekund. Zegar nigdy się nie zatrzymuje.",
+"Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.":"Przy równej liczbie punktów wyżej jest ten, kto zdobył je w mniejszej liczbie partii, a potem ten, kto ma wyższe Elo.",
 "Entering the tournament…":"Wchodzisz do turnieju…",
 "Entry opens at {time}.":"Zapisy od {time}.",
 "before the first game":"do pierwszej partii",

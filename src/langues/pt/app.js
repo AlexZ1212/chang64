@@ -1704,6 +1704,7 @@ module.exports = {
 "Tournaments are not available right now. Try again later.":"Os torneios não estão disponíveis agora. Tente de novo mais tarde.",
 "Keep this page open: you are only paired while it is.":"Deixe esta página aberta: você só é emparelhado enquanto ela estiver aberta.",
 "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.":"Cada partida: vitória 2 pontos, empate 1, derrota 0. Uma nova partida começa sozinha depois da anterior. Você tem 30 segundos para fazer seu primeiro lance. O relógio nunca para.",
+"Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.":"Com os mesmos pontos, fica à frente quem os fez em menos partidas e, depois, quem tem o Elo mais alto.",
 "Entering the tournament…":"Entrando no torneio…",
 "Entry opens at {time}.":"Inscrição a partir das {time}.",
 "before the first game":"antes da primeira partida",

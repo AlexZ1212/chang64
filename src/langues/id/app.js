@@ -1702,6 +1702,7 @@ module.exports = {
 "Tournaments are not available right now. Try again later.":"Turnamen sedang tidak tersedia. Coba lagi nanti.",
 "Keep this page open: you are only paired while it is.":"Biarkan halaman ini terbuka: kamu hanya dipasangkan selama halaman ini terbuka.",
 "Each game: a win is worth 2 points, a draw 1, a loss 0. A new game starts by itself after the last one. You have 30 seconds to play your first move. The clock never stops.":"Setiap permainan: menang 2 poin, remis 1, kalah 0. Permainan baru dimulai sendiri setelah yang sebelumnya. Kamu punya 30 detik untuk langkah pertamamu. Jam tidak pernah berhenti.",
+"Tied on points: the player who scored them in fewer games ranks higher, then the one with the higher Elo.":"Jika poin sama, yang meraihnya dalam lebih sedikit permainan berada di atas, lalu yang Elo-nya lebih tinggi.",
 "Entering the tournament…":"Masuk ke turnamen…",
 "Entry opens at {time}.":"Pendaftaran dibuka pukul {time}.",
 "before the first game":"sebelum permainan pertama",

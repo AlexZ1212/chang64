@@ -27,6 +27,16 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
      (apprendre.js, garde par check_onglet_apprendre.js). */
   T("cinq onglets visibles : Jouer, Apprendre, Resoudre, Analyser, Explorer", visibles.join() === "tab-jouer,tab-apprendre,tab-puzzles,tab-edit,tab-explore", visibles.join());
   T("les deux anciens onglets restent dans la page, masques", $("tab-play").hidden && $("tab-friend").hidden);
+  /* 2026-12-06, demande d'Alexandre (« un espacement identique autour de la
+     bulle ») : les deux indices de defilement sont des elements de la rangee,
+     et l'ecart entre onglets s'ajoutait entre eux et le premier et le dernier
+     onglet (7 px a gauche et a droite de la bulle, 4 en haut et en bas). Leur
+     marge negative doit donc reprendre leur largeur PLUS cet ecart. */
+  const regles = [...w.document.querySelectorAll("style")].map(s => s.textContent).join("\n").replace(/\s+/g, "");
+  const ecart = +(regles.match(/\.tabs\{display:flex;gap:(\d+)px/) || [])[1], indice = +(regles.match(/\.tabs::before,\.tabs::after\{content:"";position:sticky;align-self:stretch;width:(\d+)px/) || [])[1];
+  const mg = +(regles.match(/\.tabs::before\{[^}]*margin-right:-(\d+)px/) || [])[1], md = +(regles.match(/\.tabs::after\{[^}]*margin-left:-(\d+)px/) || [])[1];
+  T("meme espace tout autour de la bulle de l'onglet allume (les indices de defilement n'ajoutent pas l'ecart entre onglets)", ecart > 0 && indice > 0 && mg === indice + ecart && md === indice + ecart, [ecart, indice, mg, md].join());
+  T("la pastille de la barre a la meme marge des quatre cotes", /\.tabs\{display:flex;gap:\d+px;background-color:var\(--slate\);padding:var\(--s1\);/.test(regles));
 
   console.log("Le choix");
   $("tab-jouer").click(); await pause(200);

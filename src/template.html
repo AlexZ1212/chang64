@@ -1699,11 +1699,17 @@ div.corr-item:hover{border-color:var(--rule)}
    d'ecran selon le navigateur, une image de fond jamais -- purement
    decoratif, l'indice reste redondant avec le simple fait que le menu
    deborde reellement. */
-.tabs::before{left:-4px;order:-1;margin-right:-25px;border-radius:999px 0 0 999px;
+/* 2026-12-06, demande d'Alexandre (« un espacement identique autour de la
+   bulle ») : ces deux indices sont des elements de la rangee, et l'ecart de
+   3 px entre les onglets (gap) s'appliquait aussi entre eux et le premier et
+   le dernier onglet. La bulle de l'onglet allume se trouvait a 7 px du bord
+   a gauche et a droite, pour 4 en haut et en bas. La marge negative reprend
+   donc la largeur de l'indice PLUS cet ecart (25 + 3) : 4 px tout autour. */
+.tabs::before{left:-4px;order:-1;margin-right:-28px;border-radius:999px 0 0 999px;
   background-position:7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E"),
     linear-gradient(to right,var(--slate) 38%,transparent)}
-.tabs::after{right:-4px;order:999;margin-left:-25px;border-radius:0 999px 999px 0;
+.tabs::after{right:-4px;order:999;margin-left:-28px;border-radius:0 999px 999px 0;
   background-position:right 7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E"),
     linear-gradient(to left,var(--slate) 38%,transparent)}

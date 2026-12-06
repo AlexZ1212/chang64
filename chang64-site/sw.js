@@ -16,7 +16,7 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612061738-43b845ef15";
+const CACHE="chang64-202612061758-43b845ef15";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux

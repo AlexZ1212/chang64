@@ -14,3 +14,11 @@ Le QCM n'a pas été répondu. À sa place, Alexandre a écrit ceci :
 - Les planches d'audit, avec leurs chiffres.
 
 Les principes, les pistes et les maquettes de médailles sont à reprendre.
+
+## Second message, sur les pistes
+
+- **Piste C, Relief doux.** Pas acceptable : les rayons sont énormes et les boutons arrondis en pilule ne vont pas.
+- **Le menu des pistes A (Ardoise calme) et B (Éditoriale).** Il ne va pas du tout. Il s'agit de la barre d'onglets Jouer | Apprendre | Résoudre… : en A, onglet actif sur fond relevé souligné de cuivre ; en B, onglets soulignés sans fond.
+- **Le « À toi de jouer » de la piste B.** Il ne va pas du tout. C'était du Source Serif en italique, sans boîte.
+- **Le style « IA ».** Il faut éviter ce style générique.
+- **La suite.** Reprendre le projet de zéro.

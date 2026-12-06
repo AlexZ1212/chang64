@@ -40,10 +40,10 @@ const a = s => css.includes(s.replace(/\s+/g, ""));
   const d = w.document, $ = id => d.getElementById(id);
   w.eval("setMode('puzzles')"); await attendre(400);
   const cartes = [...d.querySelectorAll("#solveMenu > .solveCard")];
-  T("huit cartes dans Resoudre, chacune avec son picto", cartes.length === 8 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
+  T("neuf cartes dans Resoudre (Ouvertures depuis le 06/12), chacune avec son picto", cartes.length === 9 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
   T("les cartes de Resoudre sont des enfants directs de la grille", cartes.every(c => c.parentNode.id === "solveMenu"));
   T("leurs titres n'ont pas change", cartes.map(c => net(c.querySelector("b").textContent)).join("|") ===
-    "Exercices|Exercice du jour|Duel d'exercices|Erreurs à revoir|Chang Sprint|Coordonnées|Finales|Par motif",
+    "Exercices|Exercice du jour|Duel d'exercices|Erreurs à revoir|Chang Sprint|Coordonnées|Ouvertures|Finales|Par motif",
     cartes.map(c => net(c.querySelector("b").textContent)).join("|"));
   w.eval("setMode('apprendre')"); await attendre(600);
   const p = $("apPartiesPicto");

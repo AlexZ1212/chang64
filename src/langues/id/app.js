@@ -1871,5 +1871,10 @@ module.exports = {
 "Tournament cancelled.":"Turnamen dibatalkan.",
 "Tournament ended.":"Turnamen diakhiri.",
 "Tournament started. Your pupils find it in Play, and in Menu, My class.":"Turnamen dimulai. Murid-muridmu menemukannya di Main, dan di Menu, Kelasku.",
-"Past tournaments":"Turnamen sebelumnya"
+"Past tournaments":"Turnamen sebelumnya",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Hafalkan langkah-langkah pertamamu. Kamu memainkan variasinya, dan situs ini mengoreksimu begitu kamu keluar darinya.",
+"{n}/{total} lines known":"{n}/{total} variasi dihafal",
+"Train on this opening":"Latih pembukaan ini",
+"Train on these openings":"Latih pembukaan-pembukaan ini"
 };

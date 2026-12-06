@@ -55,6 +55,7 @@ module.exports = {
   "Glossary": "Sözlük",
   "Play": "Oyna",
   "All openings": "Tüm açılışlar",
+  "Train on this opening": "Bu açılışı çalış",
   "Play this opening": "Bu açılışı oyna",
   "Named lines": "Adlandırılmış varyantlar",
   "Variation": "Varyant",

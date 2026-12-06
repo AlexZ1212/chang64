@@ -1871,5 +1871,10 @@ module.exports = {
 "Tournament cancelled.":"Turnuva iptal edildi.",
 "Tournament ended.":"Turnuva bitirildi.",
 "Tournament started. Your pupils find it in Play, and in Menu, My class.":"Turnuva başladı. Öğrencilerin onu Oyna bölümünde ve Menü, Sınıfım bölümünde bulur.",
-"Past tournaments":"Geçmiş turnuvalar"
+"Past tournaments":"Geçmiş turnuvalar",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"İlk hamlelerini ezberle. Varyantı sen oynarsın, ondan çıktığın anda site seni düzeltir.",
+"{n}/{total} lines known":"Öğrenilen varyant: {n}/{total}",
+"Train on this opening":"Bu açılışı çalış",
+"Train on these openings":"Bu açılışları çalış"
 };

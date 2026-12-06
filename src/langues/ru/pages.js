@@ -55,6 +55,7 @@ module.exports = {
   "Glossary": "Глоссарий",
   "Play": "Играть",
   "All openings": "Все дебюты",
+  "Train on this opening": "Потренировать этот дебют",
   "Play this opening": "Сыграть этот дебют",
   "Named lines": "Именованные варианты",
   "Variation": "Вариант",

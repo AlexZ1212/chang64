@@ -98,6 +98,8 @@ function morceaux() {
     ["parties", fs.readFileSync(path.join(__dirname, "parties.js"), "utf8")],
     /* « Tes erreurs a revoir » dans Analyser (2026-12-02). */
     ["analyser_erreurs", fs.readFileSync(path.join(__dirname, "analyser_erreurs.js"), "utf8")],
+    /* Entraineur d'ouvertures (2026-12-06) : la porte d'entree ; l'ecran est le lot « ouvertures ». */
+    ["ouvertures", fs.readFileSync(path.join(__dirname, "ouvertures.js"), "utf8").replace("__OUV_LIGNES__", require("./entraineur_build.js").compte())],
     /* Signaler un exercice une fois fini (2026-11-24). */
     ["signaler", fs.readFileSync(path.join(__dirname, "signaler.js"), "utf8")],
     /* Bouton Retour du navigateur et repere de la partie en cours (2026-11-21). */
@@ -175,6 +177,8 @@ function ecrire(OUT) {
   /* Chemin d'apprentissage : data/chemin-<langue>.json (chemin_build.js),
      avec la meme ponctuation francaise que les badges. */
   require("./chemin_build.js").ecrire(OUT, (c, x) => ponct(c, x));
+  /* Entraineur d'ouvertures : data/entraineur-<langue>.json (entraineur_build.js). */
+  require("./entraineur_build.js").ecrire(OUT, (c, x) => ponct(c, x));
   const en = textes("en"), manques = [];
   for (const c of CODES) {
     const t = c === "en" ? en : textes(c), sortie = { _ui: Object.assign({}, en._ui || {}, t._ui || {}) };

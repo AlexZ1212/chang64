@@ -1873,5 +1873,10 @@ module.exports = {
 "Tournament cancelled.":"Torneo cancelado.",
 "Tournament ended.":"Torneo terminado.",
 "Tournament started. Your pupils find it in Play, and in Menu, My class.":"Torneo iniciado. Tus alumnos lo encuentran en Jugar, y en Menú, Mi clase.",
-"Past tournaments":"Torneos anteriores"
+"Past tournaments":"Torneos anteriores",
+/* Entraineur d'ouvertures (2026-12-06). */
+"Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Apréndete de memoria tus primeros movimientos. Juegas la línea y el sitio te corrige en cuanto te sales de ella.",
+"{n}/{total} lines known":"{n}/{total} líneas sabidas",
+"Train on this opening":"Practicar esta apertura",
+"Train on these openings":"Practicar estas aperturas"
 };

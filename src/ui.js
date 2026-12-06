@@ -1427,6 +1427,8 @@ function onSquare(e){
   else if(mode==="friend")handleAmiClick(sq);
   else if(mode==="debut")handleDebutClick(sq);
   else if(mode==="puzzles")handlePuzzleClick(sq);
+  /* Entraineur d'ouvertures (2026-12-06) : son ecran est un lot charge a la demande. */
+  else if(mode==="ouvertures"){if(typeof ouvClic==="function")ouvClic(sq);}
   else if(mode==="edit"){if(typeof handleEditorClick==="function")handleEditorClick(sq);}
   else if(mode==="analyse"){if(typeof handleAnalyseClick==="function")handleAnalyseClick(sq);}
 }

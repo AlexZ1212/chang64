@@ -19,6 +19,7 @@ côte à côte quand ils tiennent à deux. Aucun texte changé.
 | Barre d'onglets | **« Il faut que le menu soit toujours au même endroit »** et **« Il doit glisser en micro animation comme partout ailleurs »**, aussi depuis une page à lire | 25 |
 | Bulle de l'onglet allumé (sa capture de téléphone) | **« un espacement identique autour de la bulle »** : commit `390458be5`, puis la bulle posée au dixième de point dans ce lot | 23, 25 |
 | Ordre de l'en-tête (sur la planche 21) | **« Pourquoi un ordre différent pour le sous-menu sur mobile et ordi ? Pourquoi tu prends pas en référence ce qu'on a fait pour mobile ? »** : le même ordre partout | 21 |
+| Sur téléphone, trois boutons à la suite : un par ligne dans toutes les langues (A), ou comme avant (B). « Montre avant qu'on valide » | **« Ok, A »** : un par ligne | 26 |
 | Médailles du podium des tournois (elles montrent toutes « 1-0 ») | **une planche de propositions, après le lot 5** | à faire |
 
 ## Ce qui est fait
@@ -56,8 +57,9 @@ côte à côte quand ils tiennent à deux. Aucun texte changé.
   plein et creux à la même hauteur). Les boutons qui se suivent sont réunis dans `.ctas` :
   côte à côte s'ils tiennent, toute la largeur sous 600. Sous 600, à partir de trois boutons,
   un par ligne dans toutes les langues (sinon trois lignes en français, mais un bouton seul
-  puis deux côte à côte en allemand, selon la longueur des mots). Choix de ma part, à lui
-  faire confirmer.
+  puis deux côte à côte en allemand, selon la longueur des mots). Validé par Alexandre sur
+  la planche 26 (« Ok, A ») : comme avant, sur 20 groupes de trois boutons, 9 tenaient sur
+  trois lignes, 5 en « un, puis deux » et 6 en « deux, puis un ».
 - **Dates de contenu** : l'habillage est posé après `datesDe()`, aucune page n'est datée par ce lot.
 
 ## Mesuré dans le navigateur
@@ -134,7 +136,7 @@ allemand fait 489 117 caractères (plafond 500 000).
 - `src/build_site.js` : `ongletsSite()`, `habiller()`, les règles `.sitetabs`, `.cadre`, `.ctas`,
   `.moves`, `.cta`, `header`, `.langsw`, le script de la bulle.
 - `src/ui3.js` : `placerGlisseur()`, la bulle posée sur le rectangle exact.
-- `src/tests/check_pages_a_lire.js` : le garde-fou du lot (132 vérifications).
+- `src/tests/check_pages_a_lire.js` : le garde-fou du lot (133 vérifications).
   `check_pied_de_page.js`, `check_liens_pages.js`, `check_pages_exercices.js` : mis à jour.
 - `src/nouveautes.json` : « Les onglets sur les pages à lire », 10 langues.
-- `scenes.js`, `mesure_bulle.js`, `planche.js`, `planche_bulle.js`, `planches/21`, `23` et `25`.
+- `scenes.js`, `mesure_bulle.js`, `planche.js`, `planche_bulle.js`, `planches/21`, `23`, `25` et `26`.

@@ -14,6 +14,15 @@
  *                                      n'y entre pas, l'arene s'il y en a une
  *   GET /api/partie/tournoi-ws?id=     (WebSocket) entrer et rester dans l'arene
  *
+ * Tournoi de classe (2026-12, QCM d'Alexandre du 01/12) : la meme arene,
+ * ouverte aux seuls membres d'une classe et a son enseignant. Ses heures
+ * viennent d'une annonce ecrite par l'enseignant (table tournois) au lieu du
+ * calendrier ; ses regles d'entree sont en bas de regles.js.
+ *   GET  /api/partie/tournoi-classe[?id=]   ouvert ou non ; ou en est ce tournoi
+ *   POST /api/partie/tournoi-classe         {g, quand, cad, duree} l'enseignant lance
+ *   POST /api/partie/tournoi-classe-fin     {id} il annule (avant le debut) ou termine
+ *   GET  /api/partie/tournoi-ws?id=c...     entrer ; &voir=1 : l'enseignant regarde
+ *
  * Messages recus sur le fil (JSON) : {t:"pause"} {t:"reprise"} {t:"sortir"} ;
  *   le texte "ping" recoit "pong" sans reveiller l'objet.
  * Message envoye : {t:"arene", ...} (voir vueCommune et vueMoi), ou
@@ -42,7 +51,9 @@
 import { rappelLire, cleSiPret } from "./notifs.js";
 import {
   tournoiParId, tournoisAutour, tournoiFerme, tournoiSortis, tournoiBlocages, classer, tournoiEcrire, tournoiCompteurs,
-  TOURNOI_MAX, TOURNOI_PROLONGATION, TOURNOI_ARENE_GARDE, POINTS, VAINQUEUR_MIN, PODIUM_MIN
+  TOURNOI_MAX, TOURNOI_PROLONGATION, TOURNOI_ARENE_GARDE, TOURNOI_INSCRIPTION, POINTS, VAINQUEUR_MIN, PODIUM_MIN,
+  tournoiClasseLire, tournoiClasseRole, tournoiClubFerme, tournoiClasseSortis, tournoiClasseCreer, tournoiClasseAnnuler, tournoiClasseRaccourcir,
+  CLASSE_ID, CLASSE_CADENCES, CLASSE_DUREES, CLASSE_DELAI, CLASSE_AVANCE, CLASSE_TOP
 } from "../functions/api/tournoi/regles.js";
 
 export const PREMIER_COUP_TOURNOI = 30e3;  /* premier coup de chacun, sinon defaite (une minute en partie ordinaire) */
@@ -56,8 +67,10 @@ const GESTE = 2e3;                 /* pause, reprise : un geste toutes les 2 sec
 const TOP = 20;                    /* lignes du classement envoyees a tous */
 const SONDE = 30e3;                /* apres la fin, l'arene demande des nouvelles des parties qui trainent */
 const SONDES_PAR_PASSAGE = 15;
-const ECRITURE_ESSAIS = 6;         /* essais d'ecriture des resultats dans la base, espaces de 20 s */
+const CONTROLE = 60e3;             /* la base redit chaque minute qui doit sortir du classement (compte supprime, fiche devenue privee, classe) */
+const ECRITURE_ESSAIS = 6;         /* premiers essais d'ecriture des resultats dans la base, espaces de 20 s */
 const ECRITURE_DELAI = 20e3;
+const ECRITURE_LENT = 10 * 60e3;   /* ensuite un essai toutes les 10 minutes, tant que l'arene existe (un jour) */
 const FILS_PAR_JOUEUR = 3;         /* onglets ouverts sur l'arene par un meme joueur */
 const LOT = 128;                   /* cles ecrites par appel (limite du stockage des objets) */
 
@@ -84,6 +97,7 @@ const reponse = (code, statut) => new Response(JSON.stringify({ erreur: code }),
 /* ---------- Les deux routes du Worker ---------- */
 /* o : les outils d'index.js (sessionLire, memeOrigine, json, erreur, niveau, objet). */
 export async function areneRepondre(request, env, url, route, now, o) {
+  if (route === "tournoi-classe" || route === "tournoi-classe-fin") return classeRepondre(request, env, url, route, now, o);
   if (request.method !== "GET") return o.erreur("inconnu", 404);
 
   if (route === "tournoi") {
@@ -118,7 +132,9 @@ export async function areneRepondre(request, env, url, route, now, o) {
   if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return o.erreur("requete", 426);
   if (!o.memeOrigine(request, true)) return o.erreur("origine", 403);
   if (eteint(env)) return o.erreur("ferme", 404);
-  const t = tournoiParId(url.searchParams.get("id") || "");
+  const demande = url.searchParams.get("id") || "";
+  if (CLASSE_ID.test(demande)) return classeFil(request, env, url, demande, now, o);
+  const t = tournoiParId(demande);
   if (!t) return o.erreur("requete", 400);
   const s = await o.sessionLire(request, env, now);
   if (!s) return o.erreur("session", 401);
@@ -132,16 +148,135 @@ export async function areneRepondre(request, env, url, route, now, o) {
   h.set("X-Pseudo", encodeURIComponent(s.pseudo));
   h.set("X-Elo", String(await o.niveau(env, s.id, t.cad)));
   h.set("X-Tournoi", t.id);
+  /* Ce que seul le Worker dit a l'arene : un navigateur ne l'ecrit pas a sa place. */
+  for (const k of EN_TETES_CLASSE) h.delete(k);
   return o.objet(nomArene(t.id)).fetch(new Request("https://partie/arene-ws", { headers: h }));
+}
+
+/* ---------- Le tournoi de classe : ses routes ---------- */
+const EN_TETES_CLASSE = ["X-Groupe", "X-Debut", "X-Fin", "X-Cad", "X-Voir"];
+/* Entrer dans l'arene d'une classe. Le SERVEUR verifie, a chaque ouverture du
+   fil, que le membre est de cette classe (ou son enseignant) ; pour tout
+   autre, le tournoi n'existe pas. Base en panne : personne n'entre. */
+async function classeFil(request, env, url, id, now, o) {
+  const s = await o.sessionLire(request, env, now);
+  if (!s) return o.erreur("session", 401);
+  if (!ouvertA(env, s.pseudo)) return o.erreur("ferme", 404);
+  let t = null, role = "";
+  try { t = await tournoiClasseLire(env, id); if (t) role = await tournoiClasseRole(env, t, s.id); } catch (e) { return o.erreur("indisponible", 503); }
+  if (!t || !role) return o.erreur("tournoi", 404);
+  /* Regarder sans jouer : l'enseignant seulement. */
+  const voir = url.searchParams.get("voir") === "1";
+  if (voir && role !== "prof") return o.erreur("tournoi", 404);
+  /* Le tournoi d'un club est ferme aux eleves d'une Classe : celui qui a cree
+     le club peut le regarder, pas y jouer (les membres sont deja refuses par
+     leur role). */
+  if (!voir && role === "prof") {
+    try { if (await tournoiClubFerme(env, t, s.id)) return o.erreur("classe", 403); } catch (e) { return o.erreur("indisponible", 503); }
+  }
+  if (now < t.inscription) return o.erreur("tot", 403);
+  if (now >= t.fin + TOURNOI_ARENE_GARDE) return o.erreur("tournoi", 404);
+  const h = new Headers(request.headers);
+  h.set("X-Joueur", String(s.id));
+  h.set("X-Pseudo", encodeURIComponent(s.pseudo));
+  h.set("X-Elo", String(voir ? 800 : await o.niveau(env, s.id, t.cad)));
+  h.set("X-Tournoi", t.id);
+  h.set("X-Groupe", String(t.groupe));
+  h.set("X-Debut", String(t.debut));
+  h.set("X-Fin", String(t.fin));
+  h.set("X-Cad", String(t.cad));
+  h.set("X-Voir", voir ? "1" : "0");
+  return o.objet(nomArene(t.id)).fetch(new Request("https://partie/arene-ws", { headers: h }));
+}
+async function classeRepondre(request, env, url, route, now, o) {
+  const m = request.method;
+  /* Ouvert ou non (l'ecran de l'enseignant ne propose rien tant que
+     l'interrupteur est eteint), et, avec un identifiant, ou en est ce
+     tournoi. */
+  if (route === "tournoi-classe" && m === "GET") {
+    if (eteint(env)) return o.json({ actif: 0, h: now });
+    const s = await o.sessionLire(request, env, now);
+    if (!s) return o.erreur("session", 401);
+    if (!ouvertA(env, s.pseudo)) return o.json({ actif: 0, h: now });
+    const rep = { actif: 1, h: now, cadences: CLASSE_CADENCES, durees: CLASSE_DUREES, delai: CLASSE_DELAI, avance: CLASSE_AVANCE, tournoi: null, role: "", arene: null };
+    const id = url.searchParams.get("id") || "";
+    if (id) {
+      let t = null, role = "";
+      try { t = await tournoiClasseLire(env, id); if (t) role = await tournoiClasseRole(env, t, s.id); } catch (e) { return o.erreur("indisponible", 503); }
+      if (!t || !role) return o.erreur("tournoi", 404);
+      rep.tournoi = { id: t.id, debut: t.debut, fin: t.fin, inscription: t.inscription, cad: t.cad, etat: t.etat, sorte: t.sorte, g: t.groupe };
+      rep.role = role;
+      if (now >= t.inscription && now < t.fin + TOURNOI_ARENE_GARDE) {
+        try {
+          const a = await o.objet(nomArene(t.id)).fetch("https://partie/arene-etat?j=" + s.id);
+          if (a.ok) rep.arene = await a.json();
+        } catch (e) {}
+      }
+    }
+    return o.json(rep);
+  }
+  if (m !== "POST") return o.erreur("inconnu", 404);
+  if (!o.memeOrigine(request)) return o.erreur("origine", 403);
+  if (eteint(env)) return o.erreur("ferme", 404);
+  const s = await o.sessionLire(request, env, now);
+  if (!s) return o.erreur("session", 401);
+  if (!ouvertA(env, s.pseudo)) return o.erreur("ferme", 404);
+  let d = null;
+  try { d = JSON.parse((await request.text()).slice(0, 300)); } catch (e) {}
+  if (!d || typeof d !== "object") return o.erreur("requete", 400);
+
+  /* Lancer : seul l'enseignant de la classe, et tous les plafonds dans
+     l'insertion (tournoiClasseCreer). quand : 0 pour maintenant, sinon
+     l'heure du debut. */
+  if (route === "tournoi-classe") {
+    const quand = d.quand === undefined ? 0 : d.quand;
+    if (!Number.isInteger(d.g) || d.g <= 0 || !CLASSE_CADENCES.includes(d.cad) || !CLASSE_DUREES.includes(d.duree) || !Number.isInteger(quand) || quand < 0) return o.erreur("requete", 400);
+    if (quand && (quand < now - 60e3 || quand > now + CLASSE_AVANCE)) return o.erreur("requete", 400);
+    /* Jamais moins de 3 minutes devant soi : le temps que chacun entre. */
+    const debut = Math.ceil(Math.max(quand, now + CLASSE_DELAI) / 1000) * 1000;
+    const id = "c" + o.idTirer();
+    const refus = await tournoiClasseCreer(env, { id, g: d.g, prof: s.id, debut, cad: d.cad, duree: d.duree }, now);
+    if (refus) return o.erreur(refus, refus === "groupe" ? 404 : refus === "indisponible" ? 503 : refus === "trop" ? 429 : 409);
+    return o.json({ id, debut, fin: debut + d.duree * 60e3, inscription: debut - TOURNOI_INSCRIPTION, cad: d.cad }, 201);
+  }
+
+  /* Annuler (avant le debut : l'annonce disparait, ceux qui attendaient
+     sortent) ou terminer (pendant : plus aucune partie ne commence, celles en
+     cours vont a leur terme, le classement est garde). */
+  let t = null;
+  try { t = await tournoiClasseLire(env, d.id); } catch (e) { return o.erreur("indisponible", 503); }
+  if (!t || t.prof !== s.id) return o.erreur("tournoi", 404);
+  if (t.etat === 2 || now >= t.fin) return o.json({ ok: true, fait: "fini" });
+  const arene = o.objet(nomArene(t.id));
+  if (now < t.debut) {
+    if (!(await tournoiClasseAnnuler(env, t.id))) return o.erreur("indisponible", 503);
+    try { await arene.fetch("https://partie/arene-annuler", { method: "POST" }); } catch (e) {}
+    return o.json({ ok: true, fait: "annule" });
+  }
+  let rep = null;
+  try { rep = await arene.fetch("https://partie/arene-terminer", { method: "POST" }); } catch (e) {}
+  /* Personne n'est entre : il n'y a pas d'arene, l'annonce s'efface. */
+  if (rep && rep.status === 404) { await tournoiClasseAnnuler(env, t.id); return o.json({ ok: true, fait: "annule" }); }
+  if (!rep || !rep.ok) return o.erreur("indisponible", 503);
+  await tournoiClasseRaccourcir(env, t.id, now);
+  return o.json({ ok: true, fait: "termine" });
+}
+/* Les heures d'un tournoi de classe, telles que le Worker les a lues dans
+   l'annonce et passees a l'arene. */
+function classeDesEnTetes(h, id) {
+  const groupe = +h.get("X-Groupe"), debut = +h.get("X-Debut"), fin = +h.get("X-Fin"), cad = +h.get("X-Cad");
+  if (!CLASSE_ID.test(id) || !Number.isInteger(groupe) || groupe <= 0 || !(debut > 0) || !(fin >= debut) || !Number.isInteger(cad)) return null;
+  return { id, debut, fin, inscription: debut - TOURNOI_INSCRIPTION, cad, groupe };
 }
 
 /* ---------- L'arene ---------- */
 /* Ce que l'objet garde :
-     "ar"        le tournoi : { id, debut, fin, cad, phase, ecrit, essais, finalA }
+     "ar"        le tournoi : { id, debut, fin, cad, phase, ecrit, essais, finalA, g }
+                 g : le numero de la classe (0 pour un tournoi public)
                  phase : "avant" (inscriptions), "jeu", "prolongation" (plus
                  d'appariement, les parties en cours finissent), "fini"
                  (classement arrete) ; ecrit : 0 pas encore, 1 resultats dans
-                 la base, -1 abandonne (base absente)
+                 la base ; essaiA : pas de nouvel essai d'ecriture avant
      "j:<n>"     un joueur : { id, p pseudo, elo a l'entree, e Elo courant,
                  pts, v, n, d, parties, g partie en cours, gc sa couleur,
                  ga son adversaire, adv dernier adversaire, bl fois avec les
@@ -160,6 +295,7 @@ export class Arene {
     this.diffA = 0;            /* derniere diffusion */
     this.aDire = new Set();    /* joueurs a prevenir tout de suite */
     this.reste = false;        /* il reste des paires a former au prochain reveil */
+    this.ctrlA = 0;            /* dernier controle de la minute (controler) ; oublie apres un sommeil : on recontrole au reveil */
     this.file = null;
   }
 
@@ -208,11 +344,14 @@ export class Arene {
   /* Ceux qui ont la page du tournoi ouverte : eux seuls sont apparies. */
   presents() {
     const s = new Set();
-    for (const ws of this.fils()) s.add(ws.deserializeAttachment().j);
+    for (const ws of this.fils()) { const a = ws.deserializeAttachment(); if (!a.s) s.add(a.j); }
     return s;
   }
   enCours() { return Array.from(new Set([...this.j.values()].filter(x => x.g).map(x => x.g))); }
   classement() { return classer([...this.j.values()].filter(x => x.parties > 0 && !x.sorti)); }
+  /* Qui doit sortir : la regle des tournois publics (fiche privee, classe),
+     ou celle de la classe (il n'en est plus membre). */
+  sortis(ids) { return this.m.g ? tournoiClasseSortis(this.env, this.m.g, ids) : tournoiSortis(this.env, ids); }
 
   /* ----- Ce que voit la page ----- */
   /* La part commune : la meme pour tous.
@@ -224,12 +363,17 @@ export class Arene {
        garde : 1 quand les resultats sont dans la base (badges permis). */
   vueCommune(now, cl) {
     const m = this.m;
-    return {
+    const v = {
       t: "arene", id: m.id, debut: m.debut, fin: m.fin, cad: m.cad, h: now, phase: m.phase,
       nb: this.j.size, jeu: this.enCours().length, n: cl.length,
-      top: cl.slice(0, TOP).map(x => [x.rang, x.p, x.pts, x.parties, x.g ? 1 : 0]),
+      top: cl.slice(0, m.g ? CLASSE_TOP : TOP).map(x => [x.rang, x.p, x.pts, x.parties, x.g ? 1 : 0]),
       arrete: m.phase === "fini" ? 1 : 0, garde: m.ecrit === 1 ? 1 : 0
     };
+    /* Tournoi de classe : le classement part en entier (une classe tient en
+       cent lignes) et, avant le debut, la liste de ceux qui sont entres :
+       l'enseignant voit qui manque. */
+    if (m.g) { v.g = 1; if (m.phase === "avant") v.ins = [...this.j.values()].filter(x => !x.sorti).map(x => x.p); }
+    return v;
   }
   /* La part de chacun : son rang (null tant qu'il n'a fini aucune partie),
      ses points, sa partie en cours (partie, coul, adv), sa pause, a partir de
@@ -254,7 +398,8 @@ export class Arene {
     for (const ws of fils) {
       const a = ws.deserializeAttachment();
       if (seulement && !seulement.has(a.j)) continue;
-      const x = this.j.get(a.j);
+      /* Un fil qui regarde (a.s) n'a pas de part a lui. */
+      const x = a.s ? null : this.j.get(a.j);
       try { ws.send(commun + ',"moi":' + JSON.stringify(x ? this.vueMoi(x, rangs) : null) + "}"); } catch (e) {}
     }
   }
@@ -293,6 +438,24 @@ export class Arene {
     }
     return paires;
   }
+  /* Le controle de la minute (2026-12-03). Avant, la base n'etait interrogee
+     que pour les joueurs libres, juste avant de les apparier : celui qui
+     supprimait son compte, passait sa fiche en prive ou etait retire de sa
+     classe SANS revenir sur la page gardait son pseudo dans le classement en
+     direct jusqu'a la fin. Maintenant tous les inscrits pas encore sortis
+     sont relus une fois par minute : pendant le jeu et la prolongation un
+     reveil le garantit (prochain) ; avant le debut et apres la fin, c'est au
+     premier evenement (quelqu'un ouvre la page). Une partie en cours va a son
+     terme, et l'adversaire garde ses points. La base ne repond pas : personne
+     ne sort, on redemande a la minute suivante. */
+  async controler(now) {
+    this.ctrlA = now;
+    const l = [...this.j.values()].filter(x => !x.sorti);
+    if (!l.length) return;
+    const sortis = await this.sortis(l.map(x => x.id));
+    if (!sortis || !sortis.size) return;
+    for (const x of l) if (sortis.has(x.id)) { x.sorti = 1; this.salir(x); this.aDire.add(x.id); this.diff = true; }
+  }
   libres(now, presents) {
     return [...this.j.values()].filter(x => !x.g && !x.pause && !x.sorti && x.libre <= now && presents.has(x.id));
   }
@@ -312,7 +475,7 @@ export class Arene {
     /* Avant de mettre deux joueurs face a face : la base dit qui doit sortir
        (fiche devenue privee, entree dans une Classe, compte supprime) et qui
        a bloque qui. Si elle ne repond pas, personne n'est apparie. */
-    const sortis = await tournoiSortis(this.env, libres.map(x => x.id));
+    const sortis = await this.sortis(libres.map(x => x.id));
     if (sortis === null) return;
     if (sortis.size) {
       for (const x of libres) if (sortis.has(x.id)) { x.sorti = 1; this.salir(x); this.aDire.add(x.id); this.diff = true; }
@@ -395,34 +558,44 @@ export class Arene {
   arreter(now) {
     const m = this.m;
     for (const x of this.j.values()) if (x.g) { x.g = null; x.gc = null; x.ga = null; this.salir(x); }
-    m.phase = "fini"; m.finalA = now; m.ecrit = 0; m.essais = 0;
-    this.metaSale = true; this.diff = true; this.essaiA = 0;
+    m.phase = "fini"; m.finalA = now; m.ecrit = 0; m.essais = 0; m.essaiA = 0;
+    this.metaSale = true; this.diff = true;
   }
   /* Les resultats vont dans la base, une seule fois (tournoiEcrire porte sa
      propre garde). Une fiche devenue privee pendant le tournoi sort du
      classement avant l'ecriture. Puis les compteurs des badges sont relus,
-     pour l'ecran de fin de chacun. */
+     pour l'ecran de fin de chacun.
+     La base refuse (panne, limite du jour atteinte) : six essais rapproches,
+     puis un toutes les dix minutes tant que l'arene existe. Jusqu'au
+     2026-12-03 elle abandonnait apres deux minutes : le classement d'un
+     tournoi joue jusqu'au bout n'etait alors jamais garde, meme la base
+     revenue (et la limite du jour de Cloudflare ne se leve qu'a minuit en
+     temps universel). La date du prochain essai est gardee avec le tournoi :
+     un sommeil de l'objet ne la fait pas oublier. */
   async garder(now) {
     const m = this.m;
-    this.essaiA = now + ECRITURE_DELAI;
+    m.essaiA = now + ECRITURE_DELAI;
     this.metaSale = true;
-    const rate = () => { m.essais = (m.essais || 0) + 1; if (m.essais >= ECRITURE_ESSAIS) { m.ecrit = -1; this.diff = true; } };
+    const rate = () => { m.essais = (m.essais || 0) + 1; if (m.essais >= ECRITURE_ESSAIS) m.essaiA = now + ECRITURE_LENT; };
     let cl = this.classement();
-    if (!cl.length) { m.ecrit = 1; this.diff = true; return; }
-    const sortis = await tournoiSortis(this.env, cl.map(x => x.id));
+    /* Personne n'a joue : rien n'est garde, et l'annonce d'un tournoi de classe s'efface. */
+    const vide = async () => { if (m.g) await tournoiClasseAnnuler(this.env, m.id); m.ecrit = 1; this.diff = true; };
+    if (!cl.length) return vide();
+    const sortis = await this.sortis(cl.map(x => x.id));
     if (sortis === null) return rate();
     if (sortis.size) {
       for (const x of this.j.values()) if (sortis.has(x.id) && !x.sorti) { x.sorti = 1; this.salir(x); }
       cl = this.classement();
       this.diff = true;
+      if (!cl.length) return vide();
     }
-    if (!(await tournoiEcrire(this.env, { id: m.id, debut: m.debut, cad: m.cad, groupe: 0 }, cl))) return rate();
+    if (!(await tournoiEcrire(this.env, { id: m.id, debut: m.debut, cad: m.cad, groupe: m.g || 0 }, cl))) return rate();
     const cpt = await tournoiCompteurs(this.env, cl.map(x => x.id));
     for (const c of cl) { const x = this.j.get(c.id); x.cpt = cpt[c.id] || null; this.salir(x); }
     m.ecrit = 1; this.diff = true;
   }
-  async effacer() {
-    for (const ws of this.fils()) { try { ws.close(1000, "fin"); } catch (e) {} }
+  async effacer(raison) {
+    for (const ws of this.fils()) { try { ws.close(1000, raison || "fin"); } catch (e) {} }
     await this.ctx.storage.deleteAll();
     this.m = null; this.j = new Map(); this.sales.clear(); this.metaSale = false; this.aDire.clear(); this.diff = false;
   }
@@ -444,8 +617,10 @@ export class Arene {
     } else if (m.phase === "prolongation") t = Math.min(m.fin + TOURNOI_PROLONGATION, now + SONDE);
     else {
       t = m.finalA + TOURNOI_ARENE_GARDE;
-      if (m.ecrit === 0) t = Math.min(t, Math.max(now + 1000, this.essaiA || 0));
+      if (m.ecrit === 0) t = Math.min(t, Math.max(now + 1000, m.essaiA || 0));
     }
+    /* Le controle de la minute, tant qu'un classement se joue. */
+    if ((m.phase === "jeu" || m.phase === "prolongation") && [...this.j.values()].some(x => !x.sorti)) t = Math.min(t, Math.max(now + 1000, (this.ctrlA || 0) + CONTROLE));
     if (this.diff) t = Math.min(t, Math.max(now + 200, this.diffA + DIFFUSION));
     return t;
   }
@@ -454,6 +629,7 @@ export class Arene {
     if (!m) return;
     if (m.phase === "avant" && now >= m.debut) { m.phase = "jeu"; this.metaSale = true; this.diff = true; }
     if (m.phase === "jeu" && now >= m.fin) { m.phase = "prolongation"; this.metaSale = true; this.diff = true; this.sondeA = now; }
+    if (now - (this.ctrlA || 0) >= CONTROLE) await this.controler(now);
     if (m.phase === "jeu") await this.apparier(now);
     if (m.phase === "prolongation") {
       const tard = now >= m.fin + TOURNOI_PROLONGATION;
@@ -462,7 +638,7 @@ export class Arene {
     }
     if (m.phase === "fini") {
       if (now >= m.finalA + TOURNOI_ARENE_GARDE) return this.effacer();
-      if (m.ecrit === 0 && now >= (this.essaiA || 0)) await this.garder(now);
+      if (m.ecrit === 0 && now >= (m.essaiA || 0)) await this.garder(now);
     }
     /* Le classement : tout de suite s'il n'est pas parti depuis 2 secondes ;
        sinon seulement a ceux qu'il faut prevenir sans attendre (apparies,
@@ -488,6 +664,29 @@ export class Arene {
         return new Response(null, { status: 204 });
       });
     }
+    /* Tournoi de classe : l'enseignant termine avant l'heure. Plus aucune
+       partie ne commence ; celles en cours vont a leur terme et comptent. */
+    if (url.pathname === "/arene-terminer") {
+      return this.serie(async () => {
+        const m = await this.charger();
+        if (!m || !m.g) return new Response(null, { status: 404 });
+        if ((m.phase === "avant" || m.phase === "jeu") && now < m.fin) {
+          m.fin = now; if (m.debut > now) m.debut = now;
+          this.metaSale = true; this.diff = true;
+        }
+        await this.tourner(now);
+        return new Response(null, { status: 204 });
+      });
+    }
+    /* Tournoi de classe : l'enseignant annule avant le debut. Ceux qui
+       attendaient sortent (raison « annule ») et l'arene s'efface. */
+    if (url.pathname === "/arene-annuler") {
+      return this.serie(async () => {
+        const m = await this.charger();
+        if (m && m.g && m.phase === "avant") await this.effacer("annule");
+        return new Response(null, { status: 204 });
+      });
+    }
     if (url.pathname === "/arene-etat") {
       const j = +url.searchParams.get("j");
       return this.serie(async () => {
@@ -507,18 +706,23 @@ export class Arene {
   /* Entrer dans l'arene (ou y revenir). Le Worker a deja verifie la session
      et le droit d'entrer ; ici le calendrier, le plafond, et l'inscription. */
   async fil(request, now) {
-    const t = tournoiParId(request.headers.get("X-Tournoi") || "");
+    const tid = request.headers.get("X-Tournoi") || "";
+    /* Un tournoi de classe : ses heures viennent de l'annonce, lue par le Worker. */
+    const t = CLASSE_ID.test(tid) ? classeDesEnTetes(request.headers, tid) : tournoiParId(tid);
+    const voir = !!(t && t.groupe) && request.headers.get("X-Voir") === "1";
     const id = +request.headers.get("X-Joueur"), pseudo = decodeURIComponent(request.headers.get("X-Pseudo") || ""), elo = +request.headers.get("X-Elo") || 800;
     if (!t || !Number.isInteger(id) || id <= 0) return reponse("requete", 400);
     await this.charger();
     if (!this.m) {
       if (now < t.inscription) return reponse("tot", 403);
       if (now >= t.fin) return reponse("fini", 403);
-      this.m = { id: t.id, debut: t.debut, fin: t.fin, cad: t.cad, phase: "avant", ecrit: 0, essais: 0, finalA: 0 };
+      this.m = { id: t.id, debut: t.debut, fin: t.fin, cad: t.cad, phase: "avant", ecrit: 0, essais: 0, finalA: 0, g: t.groupe || 0 };
       this.metaSale = true;
     }
     let x = this.j.get(id);
-    if (!x) {
+    /* L'enseignant regarde : ni inscrit, ni apparie, ni classe. */
+    if (voir) x = null;
+    else if (!x) {
       /* Apres la 30e minute, on ne s'inscrit plus ; les inscrits, eux, reviennent voir la fin. */
       if (now >= this.m.fin || this.m.phase === "prolongation" || this.m.phase === "fini") return reponse("fini", 403);
       if (this.j.size >= TOURNOI_MAX) return reponse("complet", 403);
@@ -533,7 +737,7 @@ export class Arene {
     while (miens.length >= FILS_PAR_JOUEUR) { try { miens.shift().close(1000, "onglets"); } catch (e) {} }
     const paire = new WebSocketPair();
     this.ctx.acceptWebSocket(paire[1]);
-    paire[1].serializeAttachment({ a: 1, j: id, t: now, g: 0 });
+    paire[1].serializeAttachment(voir ? { a: 1, j: id, t: now, g: 0, s: 1 } : { a: 1, j: id, t: now, g: 0 });
     this.aDire.add(id);
     await this.tourner(now);
     return new Response(null, { status: 101, webSocket: paire[0] });
@@ -543,7 +747,7 @@ export class Arene {
     if (typeof texte !== "string" || texte.length > 100) return;
     let d;
     try { d = JSON.parse(texte); } catch (e) { return; }
-    if (!d || !["pause", "reprise", "sortir"].includes(d.t)) return;
+    if (!d || !["pause", "reprise", "sortir"].includes(d.t) || att.s) return;
     if (now - (att.g || 0) < GESTE) return;
     att.g = now;
     ws.serializeAttachment(att);
@@ -588,4 +792,4 @@ export class Arene {
 }
 
 /* Pour les tests seulement. */
-export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, FILS_PAR_JOUEUR };
+export const _essai = { REPOS, TIC, REVANCHE_ATTENTE, DIFFUSION, PAIRES_PAR_PASSAGE, ABSENCES_PAUSE, GESTE, TOP, SONDE, ECRITURE_ESSAIS, ECRITURE_DELAI, ECRITURE_LENT, FILS_PAR_JOUEUR, CONTROLE };

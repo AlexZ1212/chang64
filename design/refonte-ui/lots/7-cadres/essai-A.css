@@ -1,0 +1,7 @@
+/* Refonte UI, lot 7 « cadres », suite : proposition A de la planche 31, posee dans le Chrome du banc seulement.
+   Le contenu etroit garde sa largeur (une seule, 860) et part du bord gauche de la barre d'onglets.
+   « .tete~.wrap » : la colonne de texte des pages a lire seulement (l'appli a aussi un .wrap, de 1080). */
+@media(min-width:600px){.tete~.wrap{max-width:1080px}.tete~.wrap>:not(footer){max-width:860px}}
+.layout.solo{margin-left:0;margin-right:auto}
+@media(min-width:861px){#pane-apprendre{margin-inline:0 auto}}
+#pane-calendar .panel{margin:0}

@@ -240,4 +240,168 @@ async function planche30() {
     `<p class="note">${COMPTE.note}</p>`;
   await planche("30-cadres-ordinateur", "Les cadres, sur ordinateur : tes deux réponses", "Le site construit, à côté d'avant. Le téléphone est sur la planche 29 ; ses mesures sont refaites ici sur le site final.", ins(corps), path.join(__dirname, "planches"), STYLE);
 }
-(process.argv[2] === "29" ? planche29 : planche30)().catch(e => { console.error(e); process.exit(1); });
+/* Planche 31 : le bord gauche du contenu et celui de la barre d'onglets, sur ordinateur.
+   Aujourd'hui (captures/lot7-alignement-avant), proposition A (lot7-alignement-A, essai-A.css),
+   proposition B (lot7-alignement-B, essai-B.css). Scenes : scenes-alignement.js. */
+async function planche31() {
+  const ecarts = [], AV = "lot7-alignement-avant", LARGEURS = [1024, 1280, 1440];
+  const noms = fs.readdirSync(path.join(CAP(AV), "alignement")).filter(f => /_fr_1280[.]json$/.test(f)).map(f => f.replace(/_fr_1280[.]json$/, "")).sort();
+  const sc = (d, f, L) => scene(d, "alignement", f, "fr", L || 1280);
+  /* Le contenu sans le pied de page (lui va d'un bord a l'autre de la colonne du site). */
+  const contenu = (d, f, L) => { const b = (sc(d, f, L).blocs || []).filter(x => !/^footer/.test(x[0])); if (!b.length) return [null, null, null];
+    const g = Math.min(...b.map(x => x[1])), dr = Math.max(...b.map(x => x[2])); return [g, dr, Math.round((dr - g) * 10) / 10]; };
+  const barre = (d, f, L) => sc(d, f, L).barre || [];
+  const PAGES = noms.filter(f => /^[pd]/.test(f)), ETROITS = ["a02-apprendre", "a06-contre-un-ami", "a07-par-motif"], LARGES = ["a01-jouer", "a03-resoudre", "a04-analyser", "a05-explorer", "a10-preferences", "a11-partie"];
+  /* Aujourd'hui, a 1280 : la barre de 100 a 1180 partout, et quatre largeurs de contenu. */
+  for (const f of noms) { const b = barre(AV, f); if (b[0] !== 100 || b[1] !== 1180) ecarts.push("barre " + f + " : " + b.join(",")); }
+  for (const f of PAGES) { const c = contenu(AV, f); if (c[0] !== 200 || c[1] !== 1080) ecarts.push("page " + f + " : " + c.join(",")); }
+  for (const f of ETROITS) { const c = contenu(AV, f); if (c[0] !== 210 || c[1] !== 1070) ecarts.push("etroit " + f + " : " + c.join(",")); }
+  for (const f of LARGES) { const c = contenu(AV, f); if (c[0] !== 100 || c[1] !== 1180) ecarts.push("large " + f + " : " + c.join(",")); }
+  /* Les deux propositions : le bord gauche du contenu est celui de la barre, a 1024, 1280 et 1440 ;
+     aucune page ne depasse ; sur telephone rien ne bouge. */
+  for (const d of ["lot7-alignement-A", "lot7-alignement-B"]) for (const f of noms) {
+    for (const L of LARGEURS) { const b = barre(d, f, L), c = contenu(d, f, L), s = sc(d, f, L);
+      if (c[0] == null || Math.abs(c[0] - b[0]) > 0.5) ecarts.push(d + " " + f + " " + L + " : contenu a " + c[0] + ", barre a " + b[0]);
+      if (c[1] > b[1] + 0.5) ecarts.push(d + " " + f + " " + L + " : le contenu depasse la barre a droite");
+      if (JSON.stringify(b) !== JSON.stringify(barre(AV, f, L))) ecarts.push(d + " " + f + " " + L + " : la barre a bouge");
+      if (!s.page || s.page.large > s.page.fenetre) ecarts.push(d + " " + f + " " + L + " : la page depasse"); }
+    if (JSON.stringify(sc(d, f, 360).blocs) !== JSON.stringify(sc(AV, f, 360).blocs)) ecarts.push(d + " " + f + " : le telephone a bouge");
+  }
+  const lA = f => contenu("lot7-alignement-A", f)[2], lB = f => contenu("lot7-alignement-B", f)[2];
+  for (const f of [...PAGES, ...ETROITS]) { if (lA(f) !== 860) ecarts.push("A, largeur " + f + " : " + lA(f)); if (lB(f) !== 1080) ecarts.push("B, largeur " + f + " : " + lB(f)); }
+  if (ecarts.length) { console.error("ECARTS (" + ecarts.length + ") : " + ecarts.slice(0, 30).join(" ; ")); process.exit(1); }
+
+  const L = 540, K = L / 1280, HAUT = 700;
+  const STYLE31 = STYLE + `.img.barre::before{left:${Math.round(100 * K * 10) / 10}px}.img.barre::after{left:${Math.round(1180 * K * 10) / 10}px}
+.img.guide::before,.img.guide::after{z-index:1}.rang.trois .vue{flex:none}`;
+  const img = async (d, f, h) => coupe(d, "alignement", f, "fr", 1280, 0, 0, 1280, h || HAUT);
+  const rang = async (n, f, titre, texte, h) => `<div class="rang trois">${nom(n, titre, texte)}` +
+    vue("Aujourd'hui", await img(AV, f, h), L, "guide barre bas") + vue("A, calé à gauche", await img("lot7-alignement-A", f, h), L, "guide barre bas") + vue("B, toute la largeur", await img("lot7-alignement-B", f, h), L, "guide barre bas") + `</div>`;
+  const c = (f, d) => contenu(d || AV, f);
+  let corps = `<h2><small>1. Ce que j'ai mesuré, ordinateur de 1280</small>La barre fait 1080, le contenu a quatre largeurs</h2>
+<p class="sous">La barre d'onglets va de 100 à 1180 sur tous les écrans. Le contenu, lui, ne part pas toujours du même bord. Mesuré sur ${noms.length} écrans : les cinq onglets, six écrans de l'appli et ${PAGES.length} pages à lire (seize sortes en français, quatre en allemand). Même constat à 1024 et à 1440 de large. Sur téléphone, il n'y a pas d'écart.</p>
+<table><tr><th>Écrans</th><th>Le contenu va de</th><th>Largeur</th><th>Écart avec le bord gauche de la barre</th></tr>` +
+    TR("Jouer, Résoudre, Analyser, Explorer, Préférences, une partie", "100 à 1180", "1080", "0") +
+    TR("Apprendre, Contre un ami, Par motif", p(c("a02-apprendre")[0]) + " à " + p(c("a02-apprendre")[1]), p(c("a02-apprendre")[2]), "<b>" + p(c("a02-apprendre")[0] - 100) + "</b>") +
+    TR("Les " + PAGES.length + " pages à lire : ouvertures, familles, motifs, règles, enseignants, lexique, finales, pièges, page introuvable", p(c("p01-ouvertures")[0]) + " à " + p(c("p01-ouvertures")[1]), p(c("p01-ouvertures")[2]), "<b>" + p(c("p01-ouvertures")[0] - 100) + "</b>") +
+    TR("Calendrier", p(c("a09-calendrier")[0]) + " à " + p(c("a09-calendrier")[1]), p(c("a09-calendrier")[2]), "<b>" + p(c("a09-calendrier")[0] - 100) + "</b>") + `</table>
+<h2><small>2. Deux façons d'aligner</small>A, calé à gauche. B, toute la largeur de la barre.</h2>
+<p class="sous"><b>A</b> : le contenu étroit garde une colonne étroite (une seule largeur, 860) et part du bord gauche de la barre. Il reste un vide à droite. <b>B</b> : le contenu prend partout la largeur de la barre, 1080. Les cartes et les listes remplissent la largeur ; les textes gardent leurs lignes courtes (66 caractères au plus, c'est déjà la règle des pages à lire). Les traits pointillés marquent les deux bords de la barre. Images réduites.</p>`;
+  corps += await rang(1, "a02-apprendre", "Onglet Apprendre", "Aujourd'hui 860 au milieu.");
+  corps += await rang(2, "a06-contre-un-ami", "Contre un ami", "Aujourd'hui 860 au milieu.");
+  corps += await rang(3, "a07-par-motif", "Par motif", "Aujourd'hui 860 au milieu.");
+  corps += await rang(4, "p01-ouvertures", "Page « Ouvertures »", "Une liste de cartes. Aujourd'hui 880 au milieu.", 900);
+  corps += await rang(5, "p02-ouverture", "Page d'une ouverture", "Un échiquier, un texte, un tableau.", 900);
+  corps += await rang(6, "p07-regle", "Page d'une règle", "Un texte long.", 900);
+  corps += await rang(7, "p10-lexique", "Page « Lexique »", "Une liste.", 900);
+  corps += await rang(8, "a09-calendrier", "Calendrier", "Une grille de sept jours, 420 de large. Dans les deux cas elle part du bord gauche.", 620);
+  corps += `<h2><small>3. Ce qui ne bouge pas</small>Les quatre autres onglets sont déjà alignés</h2><p class="sous">Jouer, Résoudre, Analyser et Explorer prennent déjà les 1080 de la barre. Rien ne change sur téléphone, ni dans une partie.</p><div class="rang">` +
+    (await Promise.all([["a01-jouer", "Jouer"], ["a03-resoudre", "Résoudre"], ["a04-analyser", "Analyser"], ["a05-explorer", "Explorer"]].map(async ([f, t]) => vue(t, await img(AV, f, 620), 340, "bas")))).join("") + `</div>
+<table><tr><th>Après, ordinateur de 1280</th><th>A, calé à gauche</th><th>B, toute la largeur</th></tr>` +
+    TR("Apprendre, Contre un ami, Par motif", "100 à 960, 860 de large", "100 à 1180, 1080 de large") +
+    TR("Les " + PAGES.length + " pages à lire", "100 à 960, 860 de large (880 aujourd'hui)", "100 à 1180, 1080 de large") +
+    TR("Calendrier", "100 à 520", "100 à 520") +
+    TR("Écart avec le bord gauche de la barre, sur les " + noms.length + " écrans, à 1024, 1280 et 1440", "0", "0") +
+    TR("Pages qui dépassent de l'écran", "0", "0") + TR("Téléphone de 360", "rien ne bouge", "rien ne bouge") + `</table>
+<p class="note">Je n'ai pas proposé de rétrécir la barre aux bords du contenu : elle changerait de largeur d'un onglet à l'autre et entre l'appli et les pages à lire, alors qu'elle doit rester au même endroit partout (lot 5).</p>`;
+  await planche("31-le-bord-gauche", "Le bord gauche : la barre et le contenu", "Sur ordinateur, le contenu ne part pas toujours du bord de la barre d'onglets. Deux façons de l'aligner, sur le site construit, sans rien coder encore.", ins(corps), path.join(__dirname, "planches"), STYLE31);
+}
+/* Planche 32 : le bord gauche sur le site construit (choix B de la planche 31, « toute la largeur »).
+   Avant : captures/lot7-alignement-avant (site de db8f23c25) ; l'arene d'un tournoi et l'avertissement de
+   stockage, ajoutes ensuite : lot7-alignement-avant2 (site final + comme-avant-arene.css).
+   Apres : lot7-alignement-apres. L'essai montre sur la planche 31 : lot7-alignement-B.
+   Tout le site : compare-suite.json (compare.js --suite). Dix langues : lot7-apres5 et lot7-langues5. */
+async function planche32() {
+  const ecarts = [], AV = "lot7-alignement-avant", AV2 = "lot7-alignement-avant2", AP = "lot7-alignement-apres", ESSAI = "lot7-alignement-B", LARGEURS = [1024, 1280, 1440];
+  const liste = d => fs.readdirSync(path.join(CAP(d), "alignement")).filter(f => /_fr_1280[.]json$/.test(f)).map(f => f.replace(/_fr_1280[.]json$/, "")).sort();
+  const NEUFS = ["a12-tournoi", "a13-avertissement"], noms = liste(AP), anciens = liste(AV);
+  if (noms.join() !== [...anciens, ...NEUFS].sort().join()) ecarts.push("scenes : " + noms.length + " apres, " + anciens.length + " avant");
+  const sc = (d, f, L) => scene(d, "alignement", f, "fr", L || 1280);
+  const contenu = (d, f, L) => { const b = (sc(d, f, L).blocs || []).filter(x => !/^footer/.test(x[0])); if (!b.length) return [null, null, null];
+    const g = Math.min(...b.map(x => x[1])), dr = Math.max(...b.map(x => x[2])); return [g, dr, Math.round((dr - g) * 10) / 10]; };
+  const barre = (d, f, L) => sc(d, f, L).barre || [];
+  const avantDe = f => NEUFS.includes(f) ? AV2 : AV;
+  /* Les memes blocs : memes noms, memes bords gauche et droit ; la hauteur a 2 points pres (le banc mesure
+     parfois une page a lire avant que ses polices soient chargees, son entete fait alors 1 point de plus). */
+  const memesBlocs = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => x[0] === b[i][0] && x[1] === b[i][1] && x[2] === b[i][2] && Math.abs(x[3] - b[i][3]) <= 2);
+  const PAGES = noms.filter(f => /^[pd]/.test(f)), ETROITS = ["a02-apprendre", "a06-contre-un-ami", "a07-par-motif"];
+  const PETITS = { "a09-calendrier": 420, "a12-tournoi": 560, "a13-avertissement": 640 };
+  /* Le site construit : le bord gauche du contenu est celui de la barre, a 1024, 1280 et 1440 ; rien ne
+     depasse ; la barre n'a pas bouge ; les blocs sont ceux de l'essai montre sur la planche 31 ; le telephone
+     est comme avant. */
+  for (const f of noms) {
+    for (const L of LARGEURS) { const b = barre(AP, f, L), c = contenu(AP, f, L), s = sc(AP, f, L);
+      if (c[0] == null || Math.abs(c[0] - b[0]) > 0.5) ecarts.push(f + " " + L + " : contenu a " + c[0] + ", barre a " + b[0]);
+      if (c[1] > b[1] + 0.5) ecarts.push(f + " " + L + " : le contenu depasse la barre a droite");
+      if (JSON.stringify(b) !== JSON.stringify(barre(avantDe(f), f, L))) ecarts.push(f + " " + L + " : la barre a bouge");
+      if (!s.page || s.page.large > s.page.fenetre) ecarts.push(f + " " + L + " : la page depasse");
+      if (!NEUFS.includes(f) && !memesBlocs(s.blocs, sc(ESSAI, f, L).blocs)) ecarts.push(f + " " + L + " : pas comme l'essai de la planche 31"); }
+    if (JSON.stringify(sc(AP, f, 360).blocs) !== JSON.stringify(sc(avantDe(f), f, 360).blocs)) ecarts.push(f + " : le telephone a bouge");
+    const p360 = sc(AP, f, 360).page; if (!p360 || p360.large > p360.fenetre) ecarts.push(f + " : la page depasse sur telephone");
+  }
+  /* La tablette (768) : huit ecrans, dont les trois blocs etroits. */
+  const TAB = "lot7-alignement-768", tablette = fs.readdirSync(path.join(CAP(TAB), "alignement")).filter(f => /_fr_768[.]json$/.test(f)).map(f => f.replace(/_fr_768[.]json$/, ""));
+  for (const f of tablette) { const b = barre(TAB, f, 768), c = contenu(TAB, f, 768), s = sc(TAB, f, 768);
+    if (c[0] == null || Math.abs(c[0] - b[0]) > 0.5 || c[1] > b[1] + 0.5 || !s.page || s.page.large > s.page.fenetre) ecarts.push("tablette " + f + " : contenu " + c.join(",") + ", barre " + b.join(",")); }
+  if (tablette.length !== 8) ecarts.push("tablette : " + tablette.length + " ecrans");
+  const large = f => contenu(AP, f)[2];
+  for (const f of noms) { const veut = PETITS[f] || 1080; if (large(f) !== veut) ecarts.push("largeur " + f + " : " + large(f) + " au lieu de " + veut); }
+  for (const f of NEUFS) { const a = contenu(AV2, f), b = barre(AV2, f); if (Math.abs((a[0] - b[0]) - (b[1] - a[1])) > 1 || a[0] - b[0] < 50) ecarts.push("avant, " + f + " n'est pas centre : " + a.join(",")); }
+  /* Tout le site (francais et allemand, 360 et 1280), du premier commit du lot au site final. */
+  const CMP = JSON.parse(fs.readFileSync(path.join(__dirname, "compare-suite.json"), "utf8"));
+  if (CMP[360].changent !== 0) ecarts.push("telephone : " + CMP[360].changent + " ecrans changent (" + CMP[360].lesquels + ")");
+  if (CMP[360].debordent || CMP[1280].debordent) ecarts.push("des pages depassent");
+  /* Les dix langues : la largeur des ecrans sans echiquier sur ordinateur, et le bloc sur telephone. */
+  const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"], COL = ["jouer-menu", "analyser-menu", "analyser-charger", "explorer", "apprendre", "resoudre-menu", "resoudre-motifs", "jouer-inviter"];
+  let colOK = 0, blocOK = 0;
+  for (const l of LANGUES) { const d = l === "fr" || l === "de" ? "lot7-apres5" : "lot7-langues5";
+    for (const f of COL) { const s = scene(d, "colonnes", f, l, 1280); if (s.chaine && s.chaine[0].l === 1080 && s.chaine[0].x === 100) colOK++; else ecarts.push(l + " colonne " + f + " : " + (s.chaine ? s.chaine[0].x + " et " + s.chaine[0].l : "pas de releve")); }
+    for (const f of TOUTES) { const s = scene(d, "boite", f, l, 360); if (s.chaine && s.chaine[0].x === 25 && s.chaine[0].l === 310) blocOK++; else ecarts.push(l + " bloc " + f + " : " + (s.chaine ? s.chaine[0].x + " et " + s.chaine[0].l : "pas de releve")); } }
+  const POIDS = fs.statSync(path.join(RACINE, "src", "site", "de", "index.html")).size;
+  if (POIDS >= 500000) ecarts.push("page allemande : " + POIDS);
+  if (ecarts.length) { console.error("ECARTS (" + ecarts.length + ") : " + ecarts.slice(0, 30).join(" ; ")); process.exit(1); }
+
+  const L = 640, K = L / 1280, HAUT = 700;
+  const STYLE32 = STYLE + `.img.barre::before{left:${Math.round(100 * K * 10) / 10 - 1}px}.img.barre::after{left:${Math.round(1180 * K * 10) / 10}px}
+.img.petit::before{left:${Math.round(100 * 340 / 1280 * 10) / 10 - 1}px}.img.petit::after{left:${Math.round(1180 * 340 / 1280 * 10) / 10}px}
+.img.guide::before,.img.guide::after{z-index:1}.rang.deux .vue{flex:none}`;
+  const img = async (d, f, h, y) => coupe(d, "alignement", f, "fr", 1280, 0, y || 0, 1280, h || HAUT);
+  const rang = async (n, f, titre, texte, h, y) => `<div class="rang deux">${nom(n, titre, texte)}` +
+    vue("Avant", await img(avantDe(f), f, h, y), L, "guide barre bas") + vue("Après", await img(AP, f, h, y), L, "guide barre bas") + `</div>`;
+  const de = (d, f) => { const c = contenu(d, f); return p(c[0]) + " à " + p(c[1]); };
+  const petits = async l => `<div class="rang">` + (await Promise.all(l.map(async ([f, t]) => vue(t, await img(AP, f, 660), 340, "guide petit bas")))).join("") + `</div>`;
+  const haut13 = (sc(AP, "a13-avertissement").blocs || [[0, 0, 0, 300]])[0][3], y13 = Math.max(0, Math.round(haut13) - 250);
+  let corps = `<h2><small>1. Ce que tu as choisi sur la planche 31</small>B, toute la largeur : c'est codé</h2>
+<p class="sous">Sur ordinateur, le contenu prend partout la largeur de la barre d'onglets et part du même bord qu'elle : dans l'appli comme dans les pages à lire. La colonne étroite du milieu (860 dans l'appli, 880 dans les pages à lire) n'existe plus. Les textes gardent leurs lignes courtes. Mesuré sur le site construit, ${noms.length} écrans, à 1024, 1280 et 1440 de large : l'écart entre le bord gauche du contenu et celui de la barre est de <b>0</b> partout. Les traits pointillés marquent les deux bords de la barre. Images réduites, ordinateur de 1280.</p>`;
+  corps += await rang(1, "a02-apprendre", "Onglet Apprendre", "De " + de(AV, "a02-apprendre") + ", puis de " + de(AP, "a02-apprendre") + ".");
+  corps += await rang(2, "a06-contre-un-ami", "Contre un ami", "De " + de(AV, "a06-contre-un-ami") + ", puis de " + de(AP, "a06-contre-un-ami") + ".");
+  corps += await rang(3, "a07-par-motif", "Par motif", "Toujours trois colonnes : neuf motifs, trois mats.");
+  corps += await rang(4, "p01-ouvertures", "Page « Ouvertures »", "De " + de(AV, "p01-ouvertures") + ", puis de " + de(AP, "p01-ouvertures") + ". Quatre cartes de front au lieu de trois.", 900);
+  corps += await rang(5, "p02-ouverture", "Page d'une ouverture", "Le fil d'Ariane et le titre partent du bord de la barre.", 900);
+  corps += await rang(6, "p07-regle", "Page d'une règle", "Le texte garde ses lignes courtes, il part du bord de la barre.", 900);
+  corps += await rang(7, "p10-lexique", "Page « Lexique »", "Une liste.", 900);
+  corps += `<h2><small>2. Trois blocs plus étroits que la page</small>Ils partent du bord gauche, ils ne sont plus au milieu</h2>
+<p class="sous">Le calendrier, vu sur la planche 31. J'ai appliqué la même règle à deux blocs que la planche 31 ne montrait pas : <b>l'arène d'un tournoi</b> (560 de large) et <b>l'avertissement « ce navigateur ne garde pas ta progression »</b> (640 de large). Dis-moi si tu préfères autre chose pour ces deux-là.</p>`;
+  corps += await rang(8, "a09-calendrier", "Calendrier", "420 de large. De " + de(AV, "a09-calendrier") + ", puis de " + de(AP, "a09-calendrier") + ".", 620);
+  corps += await rang(9, "a12-tournoi", "Tournoi, avant l'heure", "560 de large. De " + de(AV2, "a12-tournoi") + ", puis de " + de(AP, "a12-tournoi") + ".", 620);
+  corps += await rang(10, "a13-avertissement", "Avertissement de stockage", "640 de large, sous le contenu. De " + de(AV2, "a13-avertissement") + ", puis de " + de(AP, "a13-avertissement") + ".", 360, y13);
+  corps += `<h2><small>3. Les autres pages à lire, après</small>Toutes partent du bord de la barre</h2><p class="sous">Les ${PAGES.length} pages mesurées (seize sortes en français, quatre en allemand) vont de 100 à 1180.</p>` +
+    await petits([["p03-famille", "Une famille d'ouvertures"], ["p05-motif", "Un motif"], ["p08-enseignants", "Pour les enseignants"], ["p09-compte", "Ton compte"]]) +
+    await petits([["p11-terme", "Un terme du lexique"], ["p13-finale", "Une finale"], ["p15-piege", "Un piège"], ["d02-ouverture", "Allemand, une ouverture"]]);
+  corps += `<h2><small>4. Ce qui ne bouge pas</small>Les quatre autres onglets</h2><p class="sous">Jouer, Résoudre, Analyser et Explorer prenaient déjà les 1080 de la barre. Une partie en cours et le téléphone ne changent pas non plus.</p>` +
+    await petits([["a01-jouer", "Jouer"], ["a03-resoudre", "Résoudre"], ["a04-analyser", "Analyser"], ["a05-explorer", "Explorer"]]) + `
+<table><tr><th>Vérifié sur le site construit</th><th>Résultat</th></tr>` +
+    TR("Écart entre le bord gauche du contenu et celui de la barre, " + noms.length + " écrans, à 1024, 1280 et 1440", "<b>0</b> partout") +
+    TR("Le même écart sur tablette (768), " + tablette.length + " écrans dont le calendrier, l'arène et l'avertissement", "<b>0</b>") +
+    TR("Largeur du contenu à 1280", "1080 sur " + noms.filter(f => !PETITS[f]).length + " écrans ; calendrier 420, arène 560, avertissement 640, au bord gauche") +
+    TR("Les mêmes écrans que l'essai de la planche 31", "oui, bloc pour bloc, sur les " + anciens.length + " écrans de la planche 31") +
+    TR("Tout le site, français et allemand, ordinateur : " + CMP[1280].ecrans + " écrans", CMP[1280].changent + " écrans changent : " + CMP[1280].lesquels) +
+    TR("Tout le site, français et allemand, téléphone : " + CMP[360].ecrans + " écrans", "rien ne bouge") +
+    TR("Pages qui dépassent de l'écran", "0") +
+    TR("Dix langues, ordinateur : les huit écrans sans échiquier", colOK + " sur " + LANGUES.length * COL.length + " de 100 à 1180") +
+    TR("Dix langues, téléphone : le bloc « À toi de jouer. »", blocOK + " sur " + LANGUES.length * TOUTES.length + " de 25 à 335") +
+    TR("Poids de la page allemande", String(POIDS).replace(/(\d)(?=(\d{3})+$)/g, "$1 ") + " caractères (plafond 500 000)") + `</table>
+<p class="note">Vu, pas touché : le grand tableau des joueurs s'ouvre dans une fenêtre qui couvre tout l'écran, avec son propre titre et sans barre d'onglets. Il reste au milieu, 980 de large. Sur téléphone, le texte d'une page à lire commence à 16 du bord et la barre à 8 : un texte sans cadre garde 8 de marge, comme avant.</p>`;
+  await planche("32-le-bord-gauche-apres", "Le bord gauche : le site construit", "Ton choix de la planche 31 (B, toute la largeur), codé et mesuré. Avant, après.", ins(corps), path.join(__dirname, "planches"), STYLE32);
+}
+({ 29: planche29, 31: planche31, 32: planche32 }[process.argv[2]] || planche30)().catch(e => { console.error(e); process.exit(1); });

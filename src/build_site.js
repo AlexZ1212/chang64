@@ -1190,12 +1190,16 @@ const CSS = `*{box-sizing:border-box;margin:0;padding:0}
 @media print{:root{--chalk:#15201C;--sage:#5A6862;--brass:#7E5409}}
 body{background:var(--ink);color:var(--chalk);
 font-family:'Archivo',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.55;padding:18px 14px 60px}
-.wrap{max-width:880px;margin:0 auto}
+.wrap{max-width:1080px;margin:0 auto}
 a{color:var(--brass)}
 /* Logo a la meme taille et a la meme place que dans l'application, qui fait
    reference (2026-11-21, demande d'Alexandre) : l'entete vit dans son propre
-   bandeau de 1080 px (largeur de l'application) au-dessus de la colonne de
-   texte de 880 px, avec les memes marges de page (18/14, et 8 sur telephone). */
+   bandeau de 1080 px (largeur de l'application), avec les memes marges de
+   page (18/14, et 8 sur telephone).
+   Le contenu a la meme largeur que ce bandeau (refonte, lot 7 « cadres »,
+   2026-12-06, choix B d'Alexandre sur la planche 31) : il faisait 880, donc
+   le fil d'Ariane, le titre et les cartes commencaient 100 plus a droite que
+   la barre d'onglets. Les paragraphes gardent leurs lignes courtes (66ch). */
 .tete{max-width:1080px;margin:0 auto 22px;position:sticky;top:0;z-index:30;background-color:var(--ink);
 box-shadow:0 14px 14px -6px var(--ink)}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:44px;align-items:center;gap:10px 20px;
@@ -1524,7 +1528,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
 .footnav [aria-current="page"]{color:var(--sage);font-weight:600}
 /* Ces deux paragraphes heritaient du max-width:66ch pose sur tous les p pour
    la lisibilite du corps de texte. Dans un pied de page centre, ca donne une
-   boite d'environ 473px calee a GAUCHE d'un conteneur de 880px : le texte
+   boite d'environ 473px calee a GAUCHE d'un conteneur de 880px (1080 depuis le 2026-12-06) : le texte
    etait bien centre, mais dans sa boite, donc decale d'environ 200px vers la
    gauche par rapport a la rangee de liens juste au-dessus, qui occupe elle
    toute la largeur. Visible uniquement sur ecran large, la ou 66ch est plus

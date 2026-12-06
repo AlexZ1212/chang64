@@ -149,3 +149,99 @@ les mesures du vrai site d'avant).
 - `compare.js` (tout le site avant et après, écran par écran ; son résultat est dans
   `compare.json`, que la planche 30 lit), `langues.js` (les dix langues), `comme-avant.css` (le
   bloc de Résoudre remis à 318, pour comparer dans les dix langues).
+
+---
+
+# Suite du 6/12 au soir : le bord gauche (planches 31 et 32)
+
+Ajout demandé par Alexandre après le premier commit du lot (`db8f23c25`) : « Oui,
+ajoute-le », puis « Il faut que tout soit cohérent entre les différents menus ».
+
+## Le défaut
+
+Sur ordinateur, la barre d'onglets fait 1080 de large (de 100 à 1180 sur un écran de 1280),
+dans l'appli comme dans les pages à lire. Le contenu, lui, n'avait pas toujours cette
+largeur, et comme il était au milieu son bord gauche n'était pas celui de la barre. Mesuré
+sur 31 écrans (`scenes-alignement.js`, `alignement.js`), à 1024, 1280 et 1440 :
+
+| Écrans | Le contenu allait de | Largeur | Écart à gauche avec la barre |
+| --- | --- | --- | --- |
+| Jouer, Résoudre, Analyser, Explorer, Préférences, Charger une partie, une partie | 100 à 1180 | 1080 | 0 |
+| Apprendre, Contre un ami, Par motif | 210 à 1070 | 860 | **110** |
+| Les 20 pages à lire mesurées (ouvertures, familles, motifs, règles, enseignants, ton compte, lexique, finales, pièges, page introuvable ; français et allemand) | 200 à 1080 | 880 | **100** |
+| Calendrier | 430 à 850 | 420 | **330** |
+
+Sur téléphone, pas d'écart.
+
+## Ce qu'Alexandre a tranché
+
+| Question | Réponse | Planche |
+| --- | --- | --- |
+| Comment aligner : A, colonne étroite de 860 calée à gauche ; B, tout le contenu à la largeur de la barre | **« B, toute la largeur »** | 31 |
+
+Je n'ai pas proposé de rétrécir la barre aux bords du contenu : elle aurait changé de largeur
+d'un onglet à l'autre, alors qu'elle doit rester au même endroit partout (lot 5).
+
+Ce choix remplace la réponse « B, 860 partout » de la planche 29 : la colonne étroite
+n'existe plus.
+
+## Ce qui est fait
+
+- **Appli** (`src/template.html`) : `.layout.solo` (les écrans sans échiquier) n'a plus de
+  largeur maximale ni de centrage ; `#pane-apprendre` non plus ; la variable `--col-lire` et
+  l'exception du menu de Résoudre, devenues inutiles, sont retirées.
+- **« Par motif »** : trois colonnes dites en clair à partir de 861 de large (neuf motifs,
+  trois mats). Sans ça cinq tuiles tenaient de front dans 1080.
+- **Pages à lire** (`src/build_site.js`) : le contenu passe de 880 à 1080, la largeur du
+  bandeau du haut. Les paragraphes gardent leurs lignes courtes (66 caractères au plus, règle
+  déjà en place), le champ de recherche ses 520. Les grilles de cartes et les tableaux
+  prennent la largeur (quatre cartes de front au lieu de trois dans « Ouvertures »).
+- **Trois blocs plus étroits que la page** se rangent au bord gauche au lieu du milieu : le
+  calendrier (420, montré sur la planche 31), l'arène d'un tournoi (560) et l'avertissement
+  « ce navigateur ne garde pas ta progression » (640). Les deux derniers n'étaient pas sur la
+  planche 31 : même règle appliquée, montrés sur la planche 32 pour qu'Alexandre puisse dire
+  s'il veut autre chose.
+- **Nouveautés** : la deuxième phrase de « Des blocs de la même largeur » dit maintenant que
+  tous les écrans et les pages à lire prennent la largeur de la barre d'onglets, 10 langues.
+
+## Vu, pas touché
+
+- **Le grand tableau des joueurs** (`.cpj-table`, 980 au milieu) s'ouvre dans une fenêtre qui
+  couvre tout l'écran, avec son propre titre et sans barre d'onglets : il n'a pas de barre sur
+  laquelle s'aligner.
+- Dans une page à lire, le pied de page reste centré, d'un bord à l'autre de la colonne.
+
+## Mesuré sur le site construit
+
+- **Bord gauche** (`captures/lot7-alignement-apres`, 33 écrans : les 31 de la planche 31, plus
+  l'arène d'un tournoi et l'avertissement) : écart de 0 avec la barre à 1024, 1280 et 1440 ;
+  0 aussi sur tablette (768, 8 écrans dont les trois blocs étroits). À 1280 le contenu fait
+  1080 sur 30 écrans ; calendrier 420, arène 560, avertissement 640, au bord gauche.
+- **Comme l'essai** : sur les 31 écrans de la planche 31, les blocs du site construit sont ceux
+  de l'essai B que la planche montrait (mêmes noms, mêmes bords gauche et droit).
+- **Tout le site** (`compare.js --suite`, du site de `db8f23c25` au site final, français et
+  allemand, résultat dans `compare-suite.json`) : sur ordinateur, 21 écrans sur 159 changent
+  (les pages à lire 13, Contre un ami 4, Apprendre 2, Par motif 1, le calendrier 1) ; sur
+  téléphone, 0 sur 158 ; aucune page ne dépasse de l'écran.
+- **Dix langues** (`langues.js`) : les huit écrans sans échiquier vont de 100 à 1180 dans les
+  dix langues (80 sur 80) ; sur téléphone le bloc reste de 25 à 335 (80 sur 80).
+- **Poids** : page allemande 491 422 octets (plafond 500 000).
+- **Tests ciblés** : 36 fichiers, tous au vert, dont `check_a_toi` (70 vérifications, 6 de
+  plus), `check_pages_a_lire` (133), `check_onglet_apprendre` (105), `check_tournois_ecrans`
+  (88), `check_avertissement_stockage` (10). `check_hors_ligne_provision` échoue encore quand
+  il passe dans la série (25 sur 27, les deux mêmes vérifications qu'avant ce lot) et passe
+  seul (27 sur 27, deux passages) : sensible à la charge de la machine, rien à voir avec ce lot.
+  Pas de suite complète.
+
+## Fichiers de la suite
+
+- `src/template.html`, `src/build_site.js` : les règles ci-dessus.
+- `src/tests/check_a_toi.js` : les vérifications de la colonne de 860 remplacées par celles de
+  la nouvelle règle (largeur du site, plus de colonne étroite, trois blocs étroits au bord
+  gauche, pages à lire à 1080 avec des lignes de 66 caractères).
+- `src/nouveautes.json` : la phrase mise à jour, 10 langues.
+- `scenes-alignement.js` (33 écrans), `alignement.js` (le tableau des bords), `essai-A.css`
+  et `essai-B.css` (les deux propositions de la planche 31), `comme-avant-arene.css` (l'arène
+  et l'avertissement remis au milieu, pour la colonne « avant » de la planche 32),
+  `compare.js --suite` et `compare-suite.json`, `langues.js` (largeurs attendues : 1080),
+  `planche.js` (planches 31 et 32), `planches/31` et `32`.

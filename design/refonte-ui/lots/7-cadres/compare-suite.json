@@ -1,0 +1,17 @@
+{
+ "360": {
+  "ecrans": 158,
+  "changent": 0,
+  "lesquels": "",
+  "debordent": 0,
+  "bruit": 1
+ },
+ "1280": {
+  "ecrans": 159,
+  "changent": 21,
+  "lesquels": "le calendrier (1), Apprendre (2), les pages à lire (13), Contre un ami (4), Par motif (1)",
+  "debordent": 0,
+  "bruit": 0
+ },
+ "note": "Un écran compte une fois, qu'il change en français, en allemand ou dans les deux. Du site du premier commit du lot (db8f23c25) au site final : sur ordinateur, les écrans étroits et les pages à lire prennent la largeur de la barre d'onglets. Hors compte, sur téléphone : 1 pages à lire où quelques textes changent de 1 à 4 points de large d'une mesure à l'autre, lot ou pas."
+}

@@ -1,0 +1,6 @@
+/* Refonte UI, lot 7 « cadres », suite : l'arene d'un tournoi et l'avertissement
+   de stockage comme ils etaient avant le choix B de la planche 31 (centres),
+   pour la colonne « avant » de la planche 32. A passer au banc avec --style
+   sur le site du lot (scenes a12 et a13 de scenes-alignement.js). */
+.tn-arene{margin:0 auto}
+.storagewarn{margin:0 auto 12px}

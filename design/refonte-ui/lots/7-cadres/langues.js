@@ -12,7 +12,7 @@
 const fs = require("fs"), path = require("path");
 const DOSSIERS = process.argv.slice(2);
 if (!DOSSIERS.length) { console.error("usage : node langues.js <dossier de releves> ..."); process.exit(1); }
-const ATTENDU = { "jouer-menu": 1080, "analyser-menu": 1080, "analyser-charger": 1080, "explorer": 1080, "apprendre": 860, "resoudre-menu": 1080, "resoudre-motifs": 860, "jouer-inviter": 860 };
+const ATTENDU = { "jouer-menu": 1080, "analyser-menu": 1080, "analyser-charger": 1080, "explorer": 1080, "apprendre": 1080, "resoudre-menu": 1080, "resoudre-motifs": 1080, "jouer-inviter": 1080 };
 const par = {}, fautes = [];
 const L = l => (par[l] = par[l] || { ecrans: 0, debordent: [], blocs: 0, blocsFaux: [], colonnes: 0, colonnesFausses: [], enonces: null, notes: [] });
 for (const D of DOSSIERS) for (const g of fs.readdirSync(D)) {

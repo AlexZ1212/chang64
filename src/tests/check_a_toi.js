@@ -17,10 +17,14 @@
    partie ». Un bloc va donc partout de 25 a 335 : 8 de marge de page, 1 de
    filet et 16 de marge interieure dans un panneau ; dans la lecon, qui est
    une fenetre d'un bord a l'autre, 1 de filet, 12 de marge et 12 de retrait.
-   Sur ordinateur (planche 29) : le menu de Resoudre prend les 1080 de la
-   colonne du site, et la colonne etroite des ecrans a lire n'a plus qu'une
-   largeur, 860. La largeur reelle a l'ecran se mesure avec
-   design/refonte-ui/lots/7-cadres (scenes.js, planche.js). */
+   Sur ordinateur (planche 31, choix B d'Alexandre : « Il faut que tout soit
+   coherent entre les differents menus ») : tout le contenu prend la largeur
+   de la barre d'onglets, 1080, dans l'application comme dans les pages a
+   lire, et commence au meme bord qu'elle. Il n'y a plus de colonne etroite
+   centree (860 dans l'application, 880 dans les pages a lire) ; un bloc plus
+   etroit que la page (le calendrier, l'arene d'un tournoi) se range a gauche.
+   La largeur reelle a l'ecran se mesure avec design/refonte-ui/lots/7-cadres
+   (scenes.js, scenes-alignement.js, planche.js). */
 const fs = require("fs"), path = require("path");
 const SRC = path.join(__dirname, "..");
 let ok = 0, ko = 0;
@@ -138,25 +142,42 @@ console.log("\n--- La meme largeur partout (lot 7 « cadres ») ---");
   const dansLecon = mf && pf && pt ? 8 + mf[3] + 1 + pf[3] + pt[3] : NaN;
   T("un bloc de la lecon commence a 25 du bord, comme dans un panneau", dansLecon === 25 && !!pt && pt[1] === pt[3] && pt[0] === 0 && pt[2] === 0, String(dansLecon));
 
-  /* Ordinateur : une seule colonne etroite, et le menu de Resoudre sur toute la colonne du site. */
-  T("la colonne etroite a une seule largeur, 860", (css.match(/--col-lire:860px/g) || []).length === 1);
+  /* Ordinateur : tout le contenu a la largeur de la barre d'onglets, et commence a son bord gauche. */
+  const largeurDe = sel => { const r = seule(sel).filter(x => /(?:^|;)\s*max-width:/.test(x[1])); return r.length === 1 ? (/(?:^|;)\s*max-width:([^;]+)/.exec(r[0][1]) || [])[1] : r.length + " regles"; };
+  T("la colonne du site fait 1080", largeurDe(".wrap") === "1080px", largeurDe(".wrap"));
+  T("plus de colonne etroite : la variable a disparu", !/--col-lire/.test(css));
   const solo = seule(".layout.solo");
-  T("ecrans sans echiquier : la colonne etroite", solo.length === 1 && /max-width:var\(--col-lire\)/.test(solo[0][1]) && /margin-left:auto;margin-right:auto/.test(solo[0][1]), solo.map(r => r[1]).join(" | "));
-  const ap = seule("#pane-apprendre").filter(r => /max-width/.test(r[1]));
-  T("Apprendre : la meme colonne etroite", ap.length === 1 && /max-width:var\(--col-lire\)/.test(ap[0][1]), ap.map(r => r[1]).join(" | "));
-  T("plus de colonne de 760", !regles.some(r => /\.layout|#pane-apprendre/.test(r[0]) && /max-width:760px/.test(r[1])));
-  /* La construction retire les espaces autour de « > ». */
-  const menu = regles.filter(r => r[0].split(" > ").join(">") === ".layout.solo:has(#pane-puzzles:not(.hide)>#solveMenu:not(.hide))");
-  T("le menu de Resoudre prend toute la colonne du site", menu.length === 1 && /^max-width:none$/.test(menu[0][1].trim()), menu.map(r => r[1]).join(" | "));
-  T("le menu de Resoudre n'elargit que son onglet", /<div id="pane-puzzles"[^>]*>(?:\s|<!--[\s\S]*?-->)*<div id="solveMenu"/.test(page));
+  T("ecrans sans echiquier : toute la largeur du site, sans centrage", solo.length === 1 && !/max-width|margin/.test(solo[0][1]), solo.map(r => r[1]).join(" | "));
+  const retrecit = regles.filter(r => r[0].split(",").some(x => /\.layout\.solo(?:[:.\[][^ ]*)?$/.test(x.trim())) && /max-width/.test(r[1]));
+  T("aucune regle ne retrecit ces ecrans", !retrecit.length, retrecit.map(r => r[0] + "{" + r[1] + "}").join(" | ").slice(0, 300));
+  T("Apprendre : toute la largeur du site", !regles.some(r => r[0].split(",").map(x => x.trim()).includes("#pane-apprendre") && /max-width|margin-inline|margin-left/.test(r[1])));
+  /* Un bloc plus etroit que la page se range au bord gauche, il n'est pas centre. */
+  for (const [nom, sel, large] of [["le calendrier", "#pane-calendar .panel", "420px"], ["l'arene d'un tournoi", ".tn-arene", "560px"], ["l'avertissement de stockage", ".storagewarn", "640px"]]) {
+    const r = seule(sel).filter(x => /max-width/.test(x[1])), m = r.length === 1 ? cotes(r[0][1], "margin") : null;
+    T(nom + " : " + large + " au plus, au bord gauche", r.length === 1 && largeurDe(sel) === large && !!m && m[1] === 0 && m[3] === 0 && !/auto/.test(r[0][1]), r.map(x => x[1]).join(" | ").slice(0, 160));
+  }
+  /* Les pages a lire : leur feuille de style est ecrite par build_site.js. */
+  {
+    const lire = fs.readFileSync(path.join(SRC, "site", "fr", "ouvertures", "index.html"), "utf8");
+    const cssLire = [...lire.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n");
+    const rl = [...cssLire.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => [m[1].replace(/\/\*[\s\S]*?\*\//g, "").trim(), m[2]]);
+    const lw = sel => rl.filter(r => r[0] === sel && /max-width/.test(r[1])).map(r => (/max-width:([^;]+)/.exec(r[1]) || [])[1]);
+    T("pages a lire : le contenu a la largeur de la barre, 1080", lw(".wrap").join() === "1080px" && lw(".tete").join() === "1080px", lw(".wrap").join() + " et " + lw(".tete").join());
+    T("pages a lire : plus de colonne de 880", !/max-width:880px/.test(cssLire));
+    T("pages a lire : les paragraphes gardent des lignes courtes", rl.some(r => r[0].split(",").map(x => x.trim()).includes("p") && /max-width:66ch/.test(r[1])));
+  }
+  /* Le menu de Resoudre : ses huit cartes sur deux colonnes, le picto a gauche (planche 29). */
   const grille = seule("#solveMenu").filter(r => /grid-template-columns/.test(r[1]));
   T("ses cartes restent sur deux colonnes", grille.some(r => /grid-template-columns:repeat\(2,1fr\)/.test(r[1])), grille.map(r => r[1]).join(" | "));
 
-  /* « Par motif » dans la colonne etroite : ses tuiles restent sur trois colonnes (neuf motifs, trois mats). */
-  const tuiles = seule("#solveMotifsScreen .motif-grille"), mini = tuiles.length === 1 ? +(/minmax\(min\(100%,(\d+)px\),1fr\)/.exec(tuiles[0][1]) || [])[1] : NaN;
+  /* « Par motif » : ses tuiles restent sur trois colonnes (neuf motifs, trois mats), dites en clair sur
+     ordinateur ou l'ecran fait 1080 ; en dessous de 861, la largeur minimale d'une tuile les donne. */
+  const motifsOrdi = [...css.matchAll(/@media ?\(min-width:861px\) ?\{ ?#solveMotifsScreen \.motif-grille ?\{([^}]*)\}/g)].map(m => m[1]);
+  T("« Par motif » : trois colonnes sur ordinateur", motifsOrdi.length === 1 && /^grid-template-columns:repeat\(3,1fr\)$/.test(motifsOrdi[0].trim()), motifsOrdi.join(" | "));
+  const tuiles = seule("#solveMotifsScreen .motif-grille").filter(r => /minmax/.test(r[1])), mini = tuiles.length === 1 ? +(/minmax\(min\(100%,(\d+)px\),1fr\)/.exec(tuiles[0][1]) || [])[1] : NaN;
   const grilleBase = seule(".motif-grille"), pas = grilleBase.length === 1 && /gap:var\(--s2\)/.test(grilleBase[0][1]) ? cran["var(--s2)"] : NaN;
   const dedans = 860 - 2 * (filet + (mp ? mp[3] : NaN)), colonnes = Math.floor((dedans + pas) / (mini + pas));
-  T("« Par motif » garde trois colonnes dans la colonne de 860", colonnes === 3, colonnes + " colonnes, tuile de " + mini + " au moins dans " + dedans);
+  T("« Par motif » garde trois colonnes a 860 de large, juste sous la regle d'ordinateur", colonnes === 3, colonnes + " colonnes, tuile de " + mini + " au moins dans " + dedans);
 
   /* L'enonce d'un exercice sur telephone : l'espacement des titres de panneau, pour que
      « Les Blancs jouent et gagnent du materiel. » tienne sur une ligne dans un bloc de 310. */

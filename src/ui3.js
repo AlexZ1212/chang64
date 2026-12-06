@@ -1093,8 +1093,10 @@ function applyBoardTheme(){
 /* ---------- annonces ---------- */
 let lastAnnounce="";
 function announce(msg,level){
-  if(prefAnnounce==="off")return;
-  if(level==="status"&&prefAnnounce!=="full")return;
+  /* Jouer sans voir l'echiquier (sansvoir.js, 2026-12-06) : tout est dit. */
+  const niveau=typeof sansVoirActif==="function"&&sansVoirActif()?"full":prefAnnounce;
+  if(niveau==="off")return;
+  if(level==="status"&&niveau!=="full")return;
   const el=$("srAnnounce");
   if(!el||!msg)return;
   /* un texte identique au precedent n'est pas relu : on force le changement */
@@ -1247,7 +1249,8 @@ if(typeof playUser==="function"){
     basePlayUser3(m);
     try{
       const san=sanList&&sanList.length?sanList[sanList.length-1]:"";
-      if(san)announce(t("You: {move}",{move:san}),"move");
+      /* En toutes lettres (2026-12-06) : « Cavalier prend e5, echec ». */
+      if(san)announce(t("You: {move}",{move:sanEnMots(san)}),"move");
     }catch(e){}
   };
 }
@@ -1259,10 +1262,10 @@ if(typeof botMove==="function"){
     try{
       if(sanList&&sanList.length>before){
         const san=sanList[sanList.length-1];
-        announce(t("Opponent: {move}",{move:san}),"move");
-        const g=viewGame();
-        if(g.isCheckmate())announce(t("Checkmate"),"status");
-        else if(g.inCheck())announce(t("Check"),"status");
+        /* L'echec et le mat sont dits avec le coup, en toutes lettres
+           (2026-12-06) : une seconde annonce juste derriere remplacait la
+           premiere avant qu'elle soit lue. */
+        announce(t("Opponent: {move}",{move:sanEnMots(san)}),"move");
       }
     }catch(e){}
   };

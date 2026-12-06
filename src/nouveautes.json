@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-06",
+  "en": [
+   "Play without seeing the board",
+   "For screen reader users (NVDA, JAWS, VoiceOver): type your moves in a field under the board (e4, Nf3, O-O), and every move is read aloud in full words. Type p to hear where the pieces are, t for the clock, l for the last move. Turn it on in Preferences, Accessibility. Works in every game and in puzzles."
+  ],
+  "fr": [
+   "Jouer sans voir l’échiquier",
+   "Pour qui joue avec un lecteur d’écran (NVDA, JAWS, VoiceOver) : tu tapes tes coups dans un champ sous l’échiquier (e4, Cf3, O-O), et chaque coup est lu en toutes lettres. Tape p pour savoir où sont les pièces, t pour la pendule, d pour le dernier coup. À allumer dans Préférences, Accessibilité. Ça marche dans toutes les parties et dans les exercices."
+  ],
+  "es": [
+   "Jugar sin ver el tablero",
+   "Para quien juega con un lector de pantalla (NVDA, JAWS, VoiceOver): escribes tus jugadas en un campo bajo el tablero (e4, Cf3, O-O) y cada jugada se lee con todas sus letras. Escribe p para saber dónde están las piezas, t para el reloj, u para la última jugada. Se activa en Preferencias, Accesibilidad. Funciona en todas las partidas y en los ejercicios."
+  ],
+  "pt": [
+   "Jogar sem ver o tabuleiro",
+   "Para quem joga com um leitor de tela (NVDA, JAWS, VoiceOver): você digita seus lances num campo abaixo do tabuleiro (e4, Cf3, O-O), e cada lance é lido por extenso. Digite p para saber onde estão as peças, t para o relógio, u para o último lance. Ative em Preferências, Acessibilidade. Funciona em todas as partidas e nos exercícios."
+  ],
+  "de": [
+   "Spielen, ohne das Brett zu sehen",
+   "Für alle, die mit einem Screenreader spielen (NVDA, JAWS, VoiceOver): Du gibst deine Züge in ein Feld unter dem Brett ein (e4, Sf3, O-O), und jeder Zug wird in ganzen Wörtern vorgelesen. Gib f ein, um zu hören, wo die Figuren stehen, z für die Uhr, l für den letzten Zug. Einschalten unter Einstellungen, Barrierefreiheit. Funktioniert in allen Partien und bei den Aufgaben."
+  ],
+  "ru": [
+   "Играть, не видя доски",
+   "Для тех, кто играет с программой экранного доступа (NVDA, JAWS, VoiceOver): вводи ходы в поле под доской (e4, Кf3, O-O), и каждый ход читается словами. Введи ф, чтобы узнать, где стоят фигуры, ч для часов, п для последнего хода. Включается в Настройках, раздел Доступность. Работает во всех партиях и в задачах."
+  ],
+  "it": [
+   "Giocare senza vedere la scacchiera",
+   "Per chi gioca con un lettore di schermo (NVDA, JAWS, VoiceOver): scrivi le tue mosse in un campo sotto la scacchiera (e4, Cf3, O-O) e ogni mossa viene letta per esteso. Scrivi p per sapere dove sono i pezzi, t per l’orologio, u per l’ultima mossa. Si attiva in Preferenze, Accessibilità. Funziona in tutte le partite e negli esercizi."
+  ],
+  "tr": [
+   "Tahtayı görmeden oyna",
+   "Ekran okuyucuyla oynayanlar için (NVDA, JAWS, VoiceOver): hamlelerini tahtanın altındaki bir alana yazarsın (e4, Af3, O-O) ve her hamle kelimelerle okunur. Taşların nerede olduğunu duymak için t, saat için s, son hamle için n yaz. Tercihler, Erişilebilirlik bölümünden açılır. Tüm oyunlarda ve bulmacalarda çalışır."
+  ],
+  "pl": [
+   "Graj bez patrzenia na szachownicę",
+   "Dla grających z czytnikiem ekranu (NVDA, JAWS, VoiceOver): wpisujesz ruchy w polu pod szachownicą (e4, Sf3, O-O), a każdy ruch jest czytany pełnymi słowami. Wpisz b, by usłyszeć, gdzie stoją bierki, z dla zegara, o dla ostatniego ruchu. Włączasz to w Preferencjach, w części Dostępność. Działa we wszystkich partiach i w zadaniach."
+  ],
+  "id": [
+   "Bermain tanpa melihat papan",
+   "Untuk yang bermain dengan pembaca layar (NVDA, JAWS, VoiceOver): ketik langkahmu di kolom di bawah papan (e4, Kf3, O-O), dan setiap langkah dibacakan dengan kata-kata. Ketik b untuk mendengar letak bidak, j untuk jam, t untuk langkah terakhir. Aktifkan di Preferensi, Aksesibilitas. Berlaku di semua permainan dan teka-teki."
+  ]
+ },
+ {
   "d": "2026-12-05",
   "attend": "tournois",
   "en": [

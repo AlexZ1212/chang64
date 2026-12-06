@@ -93,6 +93,20 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   T("aucune erreur dans la page",!err.length,err);
   await b.fermer();
  }
+ /* Medaille : la derniere ligne de l'italienne devient sue en fin de ligne */
+ {
+  const b=await ouvrir({largeur:360,hauteur:780});
+  await b.aller(base+"/fr/");
+  await b.js("localStorage.clear();localStorage.setItem('chang64:prefs',JSON.stringify({anim:false,son:false}));const l={};for(let k=0;k<3;k++)l['italienne:'+k]={p:4,due:Date.now()+9e9};l['italienne:2']={p:3,due:Date.now()-1000};const m={};localStorage.setItem('chang64:ouvertures',JSON.stringify({v:1,l,m:{},d:'italienne'}));1");
+  await b.aller(base+"/fr/#ouvertures=italienne");await b.js("new Promise(r=>setTimeout(r,2000))");
+  await b.js(H);
+  const avant=await b.js("({k:ouv.k,badge:prog.badges.includes('rep_1')})");
+  T("medaille : la ligne a revoir est choisie, pas encore de medaille",avant.k===2&&!avant.badge,avant);
+  const r=await b.js("(async()=>{for(let k=0;k<40&&!ouv.fini;k++){if(busy){await dodo(200);continue;}const r=await jouerSan(ouv.coups[ouv.i]);if(r!==1)return r;await dodo(900);}await dodo(600);return {st:etat().st,badge:prog.badges.includes('rep_1'),bravo:!!document.getElementById('bravo')&&!document.getElementById('bravo').hidden,texte:(document.getElementById('bravo')||{}).textContent||''}})()");
+  T("medaille : « Premiere ouverture » gagnee en fin de ligne, fenetre Bravo",r.badge&&r.bravo&&/Première ouverture/.test(r.texte)&&/par cœur/.test(r.st),{st:r.st,badge:r.badge,bravo:r.bravo,t:r.texte.slice(0,80)});
+  await b.capture(path.join(OUT,"360-medaille.png"));
+  await b.fermer();
+ }
  /* Autres langues : textes et debordement a 360 */
  for(const lg of ["de","ru","pl","id"]){
   const b=await ouvrir({largeur:360,hauteur:780});

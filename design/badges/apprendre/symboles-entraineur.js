@@ -15,6 +15,8 @@ const N = {
   rep_3: [avec("total_200", "jeu_classique"), "argent"], /* cavalier + livres : P("n", G) + A("books") */
   rep_6: [avec("ligue_dame", "debut_fini"), "or"]       /* dame + toque : P("q", G) + A("graduation-cap") */
 };
+/* Les livres depassaient l'anneau interieur (rayon 43,2 pour 42,5 permis, check_medailles_anneau.js) : un peu plus petit. */
+N.rep_3[0] = N.rep_3[0].replace('<g data-cale="1" transform="scale(1.000)', '<g data-cale="1" transform="scale(.970)');
 const o = {}; for (const k in N) o[k] = { s: N[k][0], m: N[k][1] };
 fs.writeFileSync(path.join(__dirname, "symboles-entraineur.json"), JSON.stringify(o));
 console.log(Object.keys(o).join(" "));

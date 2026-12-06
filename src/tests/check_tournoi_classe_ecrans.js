@@ -345,7 +345,11 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   const MOT = { en: "class or club tournament", fr: "tournoi de classe ou de club", es: "torneo de clase o de club", pt: "torneio de turma ou de clube", de: "Klassen- oder Vereinsturnier", ru: "Турнир класса или клуба", it: "torneo di classe o di circolo", tr: "Sınıf veya kulüp turnuvası", pl: "Turniej klasy lub klubu", id: "Turnamen kelas atau klub" };
   /* 38 paragraphes : les 37 du site depuis les parties gardees 30 jours (2026-12-03), plus celui du tournoi de classe. */
   T("la page Confidentialite parle du tournoi de classe dans les dix langues", CODES.every(l => priv[l].includes(MOT[l]) && priv[l].split("<p>").length === 38), CODES.filter(l => !priv[l].includes(MOT[l])).join());
-  const NV = require("../nouveautes.json")[0];
+  /* En tete des nouveautes de son jour : une nouveaute plus recente peut
+     passer devant (l'entraineur d'ouvertures, 06/12). */
+  const TOUTES = require("../nouveautes.json"), RANG = TOUTES.findIndex(e => e.attend === "tournois" && e.en[0] === "Class tournaments");
+  const NV = TOUTES[RANG] || {};
+  T("la nouveaute est en tete (seules des plus recentes devant)", RANG >= 0 && TOUTES.slice(0, RANG).every(e => e.d > NV.d), RANG);
   T("la nouveaute est en tete, dans les dix langues, et attend l'ouverture des tournois", NV.attend === "tournois" && CODES.every(l => Array.isArray(NV[l]) && NV[l].length === 2 && NV[l][1].length > 100 && !NV[l][1].includes("·")), JSON.stringify(NV).slice(0, 200));
   const BT = { en: require("../badges-textes/en.json") }; for (const l in DICTS) if (l !== "fr") BT[l] = require("../badges-textes/" + l + ".json");
   const WE = { en: "weekend", es: "fin de semana", pt: "fim de semana", de: "Wochenend", ru: "выходного", it: "fine settimana", tr: "hafta sonu", pl: "weekendow", id: "akhir pekan" };

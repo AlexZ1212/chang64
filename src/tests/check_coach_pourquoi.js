@@ -200,7 +200,7 @@ console.log("--- Exercices tires des parties : les nouveaux cas donnent « trouv
   w.eval("gotoPly(8)");
   await pause(60);
   T("sous l'echiquier : la meme phrase, puis le coup conseille", /ton adversaire gagne la dame par/.test(lu($("plyInfo"))) && /Mieux : Damee7/.test(lu($("plyInfo"))), lu($("plyInfo")));
-  T("pour un lecteur d'ecran, les coups en toutes lettres, separes par des virgules", /par Cavalier c6\+, Fou e7, Cavalier xd8\./.test(propre(w.eval("coachPli(7,true).phrase"))), propre(w.eval("coachPli(7,true).phrase")));
+  T("pour un lecteur d'ecran, les coups en toutes lettres, separes par des virgules", /par Cavalier c6, échec, Fou e7, Cavalier prend d8\./.test(propre(w.eval("coachPli(7,true).phrase"))), propre(w.eval("coachPli(7,true).phrase")));
   T("la faute garde son exercice « trouve mieux » dans la liste des candidats", w.eval("coachCandidats(analysis.plies,analysis.coach).length") === 1);
   T("les champs de la suite sont gardes avec l'exercice (ligne, gagne, perdu)", (() => {
     const src = fs.readFileSync(path.join(__dirname, "..", "coach.js"), "utf8");

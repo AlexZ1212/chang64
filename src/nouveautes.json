@@ -1,46 +1,45 @@
 [
  {
-  "d": "2026-12-05",
-  "attend": "tournois",
+  "d": "2026-12-06",
   "en": [
-   "Class tournaments",
-   "A teacher can now start a tournament for a class or a club: right away or at a chosen time, in Blitz 3+2, Blitz 5+3 or Rapid 10+5, for 20 to 60 minutes. Only the members of the class come in, and pupils with a private profile can play in it. The teacher follows the ranking live and can show it large. It is in Menu, My classes; pupils find it in Play and in My class."
+   "A reminder for the puzzle of the day",
+   "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
   ],
   "fr": [
-   "Le tournoi de classe",
-   "Un enseignant peut maintenant lancer un tournoi pour sa classe ou son club : tout de suite ou à une heure choisie, en Blitz 3+2, Blitz 5+3 ou Rapide 10+5, pendant 20 à 60 minutes. Seuls les membres de la classe entrent, et les élèves à la fiche privée peuvent y jouer. L’enseignant suit le classement en direct et peut le montrer en grand. C’est dans Menu, Mes classes ; les élèves le trouvent dans Jouer et dans Ma classe."
+   "Un rappel pour l’exercice du jour",
+   "Les membres peuvent maintenant recevoir un rappel le soir : un seul avis à 19 h, seulement si l’exercice du jour n’est pas encore fait. L’interrupteur est sous le calendrier de l’exercice du jour."
   ],
   "es": [
-   "El torneo de clase",
-   "Un profesor ya puede iniciar un torneo para su clase o su club: enseguida o a una hora elegida, en Blitz 3+2, Blitz 5+3 o Rápidas 10+5, durante 20 a 60 minutos. Solo entran los miembros de la clase, y los alumnos con perfil privado pueden jugarlo. El profesor sigue la clasificación en directo y puede mostrarla en grande. Está en Menú, Mis clases; los alumnos lo encuentran en Jugar y en Mi clase."
+   "Un recordatorio del ejercicio del día",
+   "Los miembros ya pueden recibir un recordatorio por la tarde: un solo aviso a las 19 h, solo si el ejercicio del día aún no está hecho. El interruptor está bajo el calendario del ejercicio del día."
   ],
   "pt": [
-   "O torneio da turma",
-   "Um professor agora pode lançar um torneio para a turma ou o clube: na hora ou em um horário escolhido, em Blitz 3+2, Blitz 5+3 ou Rápida 10+5, por 20 a 60 minutos. Só os membros da turma entram, e os alunos com perfil privado podem jogar. O professor acompanha a classificação ao vivo e pode mostrá-la grande. Fica em Menu, Minhas turmas; os alunos o encontram em Jogar e em Minha turma."
+   "Um lembrete do exercício do dia",
+   "Os membros agora podem receber um lembrete à noite: um único aviso às 19h, só se o exercício do dia ainda não estiver feito. O interruptor fica abaixo do calendário do exercício do dia."
   ],
   "de": [
-   "Das Klassenturnier",
-   "Eine Lehrkraft kann jetzt ein Turnier für ihre Klasse oder ihren Verein starten: sofort oder zu einer gewählten Uhrzeit, im Blitz 3+2, Blitz 5+3 oder Schnellschach 10+5, für 20 bis 60 Minuten. Nur die Mitglieder der Klasse kommen hinein, und Schüler mit privatem Profil können mitspielen. Die Lehrkraft verfolgt die Rangliste live und kann sie groß zeigen. Zu finden unter Menü, Meine Klassen; die Schüler finden es unter Spielen und unter Meine Klasse."
+   "Eine Erinnerung an die Aufgabe des Tages",
+   "Mitglieder können sich jetzt abends erinnern lassen: eine einzige Nachricht um 19 Uhr, nur wenn die Aufgabe des Tages noch nicht gelöst ist. Der Schalter steht unter dem Kalender der Aufgabe des Tages."
   ],
   "ru": [
-   "Турнир класса",
-   "Учитель теперь может начать турнир для своего класса или клуба: сразу или в выбранное время, в блиц 3+2, блиц 5+3 или рапид 10+5, от 20 до 60 минут. Входят только участники класса, и ученики с закрытым профилем могут в нём играть. Учитель следит за таблицей в реальном времени и может показать её крупно. Это в Меню, Мои классы; ученики найдут турнир в разделах Играть и Мой класс."
+   "Напоминание о задаче дня",
+   "Участники теперь могут получать напоминание вечером: одно уведомление в 19:00, только если задача дня ещё не решена. Переключатель находится под календарём задачи дня."
   ],
   "it": [
-   "Il torneo di classe",
-   "Un insegnante ora può avviare un torneo per la sua classe o il suo circolo: subito o a un orario scelto, in Blitz 3+2, Blitz 5+3 o Rapid 10+5, da 20 a 60 minuti. Entrano solo i membri della classe, e gli alunni con profilo privato possono giocarlo. L’insegnante segue la classifica in diretta e può mostrarla in grande. È in Menu, Le mie classi; gli alunni lo trovano in Gioca e in La mia classe."
+   "Un promemoria per l’esercizio del giorno",
+   "I membri ora possono ricevere un promemoria la sera: un solo avviso alle 19, solo se l’esercizio del giorno non è ancora fatto. L’interruttore è sotto il calendario dell’esercizio del giorno."
   ],
   "tr": [
-   "Sınıf turnuvası",
-   "Bir öğretmen artık sınıfı veya kulübü için turnuva başlatabilir: hemen ya da seçilen bir saatte, Blitz 3+2, Blitz 5+3 veya Rapid 10+5 ile, 20 ile 60 dakika arasında. Yalnızca sınıfın üyeleri girer, gizli profilli öğrenciler de oynayabilir. Öğretmen sıralamayı canlı izler ve büyük gösterebilir. Menü, Sınıflarım bölümünde; öğrenciler onu Oyna ve Sınıfım bölümlerinde bulur."
+   "Günün bulmacası için hatırlatma",
+   "Üyeler artık akşam bir hatırlatma alabilir: saat 19.00'da tek bir bildirim, yalnızca günün bulmacası henüz çözülmediyse. Düğme, günün bulmacası takviminin altında."
   ],
   "pl": [
-   "Turniej klasy",
-   "Nauczyciel może teraz rozpocząć turniej dla swojej klasy lub klubu: od razu albo o wybranej godzinie, w tempie Blitz 3+2, Blitz 5+3 lub Rapid 10+5, na 20 do 60 minut. Wchodzą tylko członkowie klasy, a uczniowie z prywatnym profilem mogą w nim grać. Nauczyciel śledzi ranking na żywo i może pokazać go w dużym rozmiarze. To jest w Menu, Moje klasy; uczniowie znajdą turniej w Graj i w Moja klasa."
+   "Przypomnienie o zadaniu dnia",
+   "Członkowie mogą teraz dostawać przypomnienie wieczorem: jedno powiadomienie o 19, tylko jeśli zadanie dnia nie jest jeszcze rozwiązane. Przełącznik jest pod kalendarzem zadania dnia."
   ],
   "id": [
-   "Turnamen kelas",
-   "Guru kini dapat memulai turnamen untuk kelas atau klubnya: saat itu juga atau pada waktu pilihan, dalam Blitz 3+2, Blitz 5+3, atau Rapid 10+5, selama 20 sampai 60 menit. Hanya anggota kelas yang masuk, dan murid dengan profil pribadi dapat ikut bermain. Guru mengikuti peringkat secara langsung dan dapat menampilkannya dalam ukuran besar. Ada di Menu, Kelas-kelasku; murid menemukannya di Main dan di Kelasku."
+   "Pengingat teka-teki hari ini",
+   "Anggota kini bisa menerima pengingat di malam hari: satu notifikasi pukul 19.00, hanya jika teka-teki hari ini belum selesai. Tombolnya ada di bawah kalender teka-teki hari ini."
   ]
  },
  {
@@ -173,46 +172,47 @@
   ]
  },
  {
-  "d": "2026-12-06",
+  "d": "2026-12-05",
+  "attend": "tournois",
   "en": [
-   "A reminder for the puzzle of the day",
-   "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
+   "Class tournaments",
+   "A teacher can now start a tournament for a class or a club: right away or at a chosen time, in Blitz 3+2, Blitz 5+3 or Rapid 10+5, for 20 to 60 minutes. Only the members of the class come in, and pupils with a private profile can play in it. The teacher follows the ranking live and can show it large. It is in Menu, My classes; pupils find it in Play and in My class."
   ],
   "fr": [
-   "Un rappel pour l’exercice du jour",
-   "Les membres peuvent maintenant recevoir un rappel le soir : un seul avis à 19 h, seulement si l’exercice du jour n’est pas encore fait. L’interrupteur est sous le calendrier de l’exercice du jour."
+   "Le tournoi de classe",
+   "Un enseignant peut maintenant lancer un tournoi pour sa classe ou son club : tout de suite ou à une heure choisie, en Blitz 3+2, Blitz 5+3 ou Rapide 10+5, pendant 20 à 60 minutes. Seuls les membres de la classe entrent, et les élèves à la fiche privée peuvent y jouer. L’enseignant suit le classement en direct et peut le montrer en grand. C’est dans Menu, Mes classes ; les élèves le trouvent dans Jouer et dans Ma classe."
   ],
   "es": [
-   "Un recordatorio del ejercicio del día",
-   "Los miembros ya pueden recibir un recordatorio por la tarde: un solo aviso a las 19 h, solo si el ejercicio del día aún no está hecho. El interruptor está bajo el calendario del ejercicio del día."
+   "El torneo de clase",
+   "Un profesor ya puede iniciar un torneo para su clase o su club: enseguida o a una hora elegida, en Blitz 3+2, Blitz 5+3 o Rápidas 10+5, durante 20 a 60 minutos. Solo entran los miembros de la clase, y los alumnos con perfil privado pueden jugarlo. El profesor sigue la clasificación en directo y puede mostrarla en grande. Está en Menú, Mis clases; los alumnos lo encuentran en Jugar y en Mi clase."
   ],
   "pt": [
-   "Um lembrete do exercício do dia",
-   "Os membros agora podem receber um lembrete à noite: um único aviso às 19h, só se o exercício do dia ainda não estiver feito. O interruptor fica abaixo do calendário do exercício do dia."
+   "O torneio da turma",
+   "Um professor agora pode lançar um torneio para a turma ou o clube: na hora ou em um horário escolhido, em Blitz 3+2, Blitz 5+3 ou Rápida 10+5, por 20 a 60 minutos. Só os membros da turma entram, e os alunos com perfil privado podem jogar. O professor acompanha a classificação ao vivo e pode mostrá-la grande. Fica em Menu, Minhas turmas; os alunos o encontram em Jogar e em Minha turma."
   ],
   "de": [
-   "Eine Erinnerung an die Aufgabe des Tages",
-   "Mitglieder können sich jetzt abends erinnern lassen: eine einzige Nachricht um 19 Uhr, nur wenn die Aufgabe des Tages noch nicht gelöst ist. Der Schalter steht unter dem Kalender der Aufgabe des Tages."
+   "Das Klassenturnier",
+   "Eine Lehrkraft kann jetzt ein Turnier für ihre Klasse oder ihren Verein starten: sofort oder zu einer gewählten Uhrzeit, im Blitz 3+2, Blitz 5+3 oder Schnellschach 10+5, für 20 bis 60 Minuten. Nur die Mitglieder der Klasse kommen hinein, und Schüler mit privatem Profil können mitspielen. Die Lehrkraft verfolgt die Rangliste live und kann sie groß zeigen. Zu finden unter Menü, Meine Klassen; die Schüler finden es unter Spielen und unter Meine Klasse."
   ],
   "ru": [
-   "Напоминание о задаче дня",
-   "Участники теперь могут получать напоминание вечером: одно уведомление в 19:00, только если задача дня ещё не решена. Переключатель находится под календарём задачи дня."
+   "Турнир класса",
+   "Учитель теперь может начать турнир для своего класса или клуба: сразу или в выбранное время, в блиц 3+2, блиц 5+3 или рапид 10+5, от 20 до 60 минут. Входят только участники класса, и ученики с закрытым профилем могут в нём играть. Учитель следит за таблицей в реальном времени и может показать её крупно. Это в Меню, Мои классы; ученики найдут турнир в разделах Играть и Мой класс."
   ],
   "it": [
-   "Un promemoria per l’esercizio del giorno",
-   "I membri ora possono ricevere un promemoria la sera: un solo avviso alle 19, solo se l’esercizio del giorno non è ancora fatto. L’interruttore è sotto il calendario dell’esercizio del giorno."
+   "Il torneo di classe",
+   "Un insegnante ora può avviare un torneo per la sua classe o il suo circolo: subito o a un orario scelto, in Blitz 3+2, Blitz 5+3 o Rapid 10+5, da 20 a 60 minuti. Entrano solo i membri della classe, e gli alunni con profilo privato possono giocarlo. L’insegnante segue la classifica in diretta e può mostrarla in grande. È in Menu, Le mie classi; gli alunni lo trovano in Gioca e in La mia classe."
   ],
   "tr": [
-   "Günün bulmacası için hatırlatma",
-   "Üyeler artık akşam bir hatırlatma alabilir: saat 19.00'da tek bir bildirim, yalnızca günün bulmacası henüz çözülmediyse. Düğme, günün bulmacası takviminin altında."
+   "Sınıf turnuvası",
+   "Bir öğretmen artık sınıfı veya kulübü için turnuva başlatabilir: hemen ya da seçilen bir saatte, Blitz 3+2, Blitz 5+3 veya Rapid 10+5 ile, 20 ile 60 dakika arasında. Yalnızca sınıfın üyeleri girer, gizli profilli öğrenciler de oynayabilir. Öğretmen sıralamayı canlı izler ve büyük gösterebilir. Menü, Sınıflarım bölümünde; öğrenciler onu Oyna ve Sınıfım bölümlerinde bulur."
   ],
   "pl": [
-   "Przypomnienie o zadaniu dnia",
-   "Członkowie mogą teraz dostawać przypomnienie wieczorem: jedno powiadomienie o 19, tylko jeśli zadanie dnia nie jest jeszcze rozwiązane. Przełącznik jest pod kalendarzem zadania dnia."
+   "Turniej klasy",
+   "Nauczyciel może teraz rozpocząć turniej dla swojej klasy lub klubu: od razu albo o wybranej godzinie, w tempie Blitz 3+2, Blitz 5+3 lub Rapid 10+5, na 20 do 60 minut. Wchodzą tylko członkowie klasy, a uczniowie z prywatnym profilem mogą w nim grać. Nauczyciel śledzi ranking na żywo i może pokazać go w dużym rozmiarze. To jest w Menu, Moje klasy; uczniowie znajdą turniej w Graj i w Moja klasa."
   ],
   "id": [
-   "Pengingat teka-teki hari ini",
-   "Anggota kini bisa menerima pengingat di malam hari: satu notifikasi pukul 19.00, hanya jika teka-teki hari ini belum selesai. Tombolnya ada di bawah kalender teka-teki hari ini."
+   "Turnamen kelas",
+   "Guru kini dapat memulai turnamen untuk kelas atau klubnya: saat itu juga atau pada waktu pilihan, dalam Blitz 3+2, Blitz 5+3, atau Rapid 10+5, selama 20 sampai 60 menit. Hanya anggota kelas yang masuk, dan murid dengan profil pribadi dapat ikut bermain. Guru mengikuti peringkat secara langsung dan dapat menampilkannya dalam ukuran besar. Ada di Menu, Kelas-kelasku; murid menemukannya di Main dan di Kelasku."
   ]
  },
  {

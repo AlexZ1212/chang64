@@ -62,7 +62,8 @@ setTimeout(async()=>{
 
   console.log("\n--- 4. Rien ne touche le bloc qui le precede ---");
   const blocs=$("solveEndgamesScreen").querySelectorAll(".bloc");
-  T("l'ecran Finales a bien deux blocs", blocs.length===2, blocs.length+" blocs");
+  /* Au moins deux : les finales a jouer (2026-12-06) en ajoutent deux, cachees au depart. */
+  T("l'ecran Finales a au moins deux blocs", blocs.length>=2, blocs.length+" blocs");
   T("le second ne colle pas au premier",
     parseFloat(style(blocs[1]).marginTop)>=12, style(blocs[1]).marginTop);
   T("le recap hebdo est dans le bloc 'Ma progression'",

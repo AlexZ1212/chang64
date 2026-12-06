@@ -68,7 +68,7 @@ const poser = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stringify(f
   T("le commentaire du coup est affiche, en rouge", !cache("plyInfo") && $("plyInfo").classList.contains("blunder"), $("plyInfo").className);
   T("coup joue, etiquette, raison, conseil", lu($("plyInfo")) === "Joué Cavalierc3 GaffeLe fou en g5 était déjà attaqué et rien ne le défend : hxg5 le prend.Mieux : Fouh4", lu($("plyInfo")));
   T("la raison et le conseil ont chacun leur ligne", !!$("plyInfo").querySelector(".coach-phrase") && !!$("plyInfo").querySelector(".coach-mieux") && !!$("plyInfo").querySelector(".coach-verdict"));
-  T("le lecteur d'ecran lit le coup puis la phrase", propre($("srAnnounce").textContent) === "Coup 5, Cavalier c3. Gaffe. Le fou en g5 était déjà attaqué et rien ne le défend : hxg5 le prend. Mieux : Fou h4", $("srAnnounce").textContent);
+  T("le lecteur d'ecran lit le coup puis la phrase", propre($("srAnnounce").textContent) === "Coup 5, Cavalier c3. Gaffe. Le fou en g5 était déjà attaqué et rien ne le défend : h prend g5 le prend. Mieux : Fou h4", $("srAnnounce").textContent);
   w.eval("gotoPly(11)");
   await pause(100);
   T("erreur sans raison : « Le coach preferait », sans ligne de conseil", lu($("plyInfo")) === "Joué Damed2 ErreurLe coach préférait Cavalierf3." && !$("plyInfo").querySelector(".coach-mieux"), lu($("plyInfo")));

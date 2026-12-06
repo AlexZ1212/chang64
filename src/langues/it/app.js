@@ -1878,7 +1878,7 @@ module.exports = {
 "Long castle":"Arrocco lungo",
 "Short castle":"Arrocco corto",
 "{a} takes {b}":"{a} prende in {b}",
-"promotes to {piece}":"promozione a {piece}",
+"promotes to {piece}":"promozione: {piece}",
 "Type a move, for example {ex}. Or type {p} for the pieces, {t} for the clock, {d} for the last move, {a} for this help, or a square followed by a question mark.":"Scrivi una mossa, per esempio {ex}. Oppure scrivi {p} per i pezzi, {t} per l'orologio, {d} per l'ultima mossa, {a} per questo aiuto, o una casa seguita da un punto interrogativo.",
 "{square} is empty.":"{square}: casa vuota.",
 "There is no game on the board right now.":"Al momento non c'è nessuna partita sulla scacchiera.",

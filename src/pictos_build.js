@@ -5,7 +5,7 @@
  * Une seule famille de dessins pour les cartes de Jouer, de Resoudre et
  * d'Explorer, et pour le menu. Regle voulue par Alexandre : un meme symbole a
  * la meme forme partout. Chaque picto reprend donc TEL QUEL le dessin d'une
- * medaille de badges-medailles.json (epees, chrono, boussole...), ou suit leur
+ * medaille de badges-medailles.json (cavaliers du duel, chrono, boussole...), ou suit leur
  * grammaire : pieces de l'auteur (pieces_browser.js) en aplat, piece
  * principale en bas a gauche, accent en haut a droite. Quatre dessins sont
  * propres a ce fichier (calendrier, lexique, attention, fiches), dans le
@@ -37,7 +37,7 @@ const piece = (t, x, y, s, creux) => {
 /* Le dessin nu d'une medaille, sans son calage propre a la medaille ronde. */
 /* Meme poids visuel partout : un dessin seul occupe 80 % de la boite, un dessin compose (piece + accent) toute la boite. */
 const nu = k => M[k][1].replace(/<g data-cale="1" transform="[^"]*">/, "<g>");
-const POIDS = { solved_1: 1.08, duel_gagne: 1.02, sprint_10: .86, debut_fini: .86 };
+const POIDS = { solved_1: 1.08, duel_gagne: 1, sprint_10: .86, debut_fini: .86 };
 const glyphe = k => '<g transform="scale(' + (POIDS[k] || (/data-accent|scale(.6)/.test(M[k][1]) ? 1.06 : .8)) + ')">' + nu(k) + "</g>";
 const accent = (k, s) => '<g transform="translate(14.5 -14.5) scale(' + (s || .5) + ')">' + nu(k) + "</g>";
 /* Dessins nouveaux (2026-11-19), dans le style des medailles : aplats, les

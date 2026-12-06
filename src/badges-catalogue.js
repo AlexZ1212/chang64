@@ -258,7 +258,7 @@ const BADGES_CATALOGUE = [
   /* Defi entre amis, par lien ou entre membres (3, 2026-11-18). */
   ["duel_lien","ami","Terminer un duel d'exercices à envoyer","Gant jeté","deux maillons",
    "Cinq exercices, un score, un lien à envoyer. Jeter son gant, c'était autrefois la façon de provoquer quelqu'un en duel."],
-  ["duel_gagne","ami","Battre le score de l'adversaire dans un duel d'exercices","Touché !","deux épées croisées",
+  ["duel_gagne","ami","Battre le score de l'adversaire dans un duel d'exercices","Touché !","deux cavaliers face à face",
    "Tu as fait mieux sur les cinq mêmes exercices. Aux échecs, pas de hasard : mêmes positions, mêmes chances pour les deux."],
   ["duel_parfait","ami","5 sur 5 du premier coup dans un duel d'exercices","Cinq sur cinq","cinq étoiles",
    "Cinq exercices, cinq fois le bon coup du premier essai. Bobby Fischer a gagné le championnat des États-Unis 1963-1964 sur un score parfait : 11 victoires en 11 parties."],

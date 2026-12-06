@@ -75,7 +75,11 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
   T("un picto sur chacune des cinq rubriques d'Explorer", liens.length === 5 && liens.every(a => a.querySelectorAll(".picto.petit svg").length === 1), liens.filter(a => !a.querySelector(".picto svg")).map(a => a.getAttribute("href")).join());
   T("les finales ont le meme dessin dans Resoudre et dans Explorer", $("cardSolveEndgames").querySelector(".picto svg").innerHTML === liens.find(a => /finales/.test(a.getAttribute("href"))).querySelector(".picto svg").innerHTML);
   const menu = w.document.querySelector("[data-vue-defis-membres] svg.tiroir-ico");
-  T("menu : les epees croisees des fenetres de defi", !!menu && menu.getAttribute("viewBox") === "-24 -24 48 48" && menu.innerHTML === $("cardSolveDuel").querySelector(".picto svg").innerHTML);
+  T("menu : les deux cavaliers des fenetres de duel", !!menu && menu.getAttribute("viewBox") === "-24 -16.5 48 33" && menu.classList.contains("duo") && menu.innerHTML === $("cardSolveDuel").querySelector(".picto svg").innerHTML);
+  /* Refonte UI, lot 2 (2026-12-06) : le dessin a deux cavaliers est plus large que la colonne des
+     pictos (20 points) ; il y reste centre (4,5 points de chaque cote) et ses jours prennent le fond du menu. */
+  T("menu : le dessin large reste centre sur la colonne des pictos", /\.tiroir-ico\.duo\{width:29px;margin-inline:-4\.5px;--oeil:var\(--slate\)\}/.test(w.document.documentElement.innerHTML) && /\.tiroir-ico\{flex:none;width:20px;height:20px;/.test(w.document.documentElement.innerHTML));
+  T("carte et menu : plus d'epees croisees", !/M128,12l12,26V150/.test(w.eval("PICTOS.defi")) && (w.eval("PICTOS.defi").match(/scale\(1\.0667\)/g) || []).length === 2);
   T("les dessins prennent la couleur du theme, aucune couleur en dur", !/#[0-9a-fA-F]{6}/.test(w.eval("JSON.stringify(PICTOS)")) && /currentColor/.test(w.eval("PICTOS.ami")));
 
   const dessin = e => e.querySelector(".picto svg").innerHTML;

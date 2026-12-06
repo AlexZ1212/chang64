@@ -123,9 +123,12 @@ if (typeof PICTOS !== "undefined" && PICTOS.ami) {
   const s = document.querySelector("#menuCorrLigne svg.tiroir-ico");
   if (s) { s.setAttribute("viewBox", "-24 -24 48 48"); poserHtml(s, PICTOS.ami); }
 }
-/* Menu : « Defis entre membres » portait une epee seule, les fenetres de defi
-   deux epees croisees. Un meme symbole, une meme forme. */
+/* Menu : « Duels entre membres » porte le dessin des fenetres de duel et de la
+   carte « Duel d'exercices ». Un meme symbole, une meme forme : deux cavaliers
+   face a face (refonte UI, lot 2, 2026-12-06 ; avant, deux epees croisees).
+   Le dessin est large et bas : sa fenetre est recadree sur lui (classe duo,
+   template.html) pour que les cavaliers gardent une taille lisible. */
 {
   const s = document.querySelector('[data-vue-defis-membres] svg.tiroir-ico');
-  if (s && typeof PICTOS !== "undefined" && PICTOS.defi) { s.setAttribute("viewBox", "-24 -24 48 48"); poserHtml(s, PICTOS.defi); }
+  if (s && typeof PICTOS !== "undefined" && PICTOS.defi) { s.setAttribute("viewBox", "-24 -16.5 48 33"); s.classList.add("duo"); poserHtml(s, PICTOS.defi); }
 }

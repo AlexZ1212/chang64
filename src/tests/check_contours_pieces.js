@@ -49,8 +49,12 @@ const REPERE = /translate\(-24 -24\) scale\(1\.0667\)/g;
   const ids = Object.keys(M).filter(k => Array.isArray(M[k]));
   const C = require("../../design/badges/contours.js");
   const avecPiece = ids.filter(k => /scale\(1\.0667\)/.test(M[k][1]));
-  const sansTrait = avecPiece.filter(k => compte(M[k][1], REPERE) !== compte(M[k][1], C.DEJA));
+  /* Piece claire, « en creux » (refonte UI, lot 2, 2026-12-06 : le cavalier clair de la medaille
+     des duels) : memes contours, les deux couleurs echangees, comme dans les pictos. */
+  const CREUX = new RegExp('<g fill="var\\(--oeil\\)" stroke="currentColor" stroke-width="' + (2 * C.VISIBLE) + '" stroke-linejoin="round" paint-order="stroke"[^>]*translate\\(-24 -24\\) scale\\(1\\.0667\\)">', "g");
+  const sansTrait = avecPiece.filter(k => compte(M[k][1], REPERE) !== compte(M[k][1], C.DEJA) + compte(M[k][1], CREUX));
   T(avecPiece.length + " medailles portent une piece, toutes ont leurs contours", avecPiece.length >= 80 && sansTrait.length === 0, sansTrait.join(","));
+  T("medaille des duels : un cavalier clair et un cavalier sombre, face a face", compte(M.duel_gagne[1], CREUX) === 1 && compte(M.duel_gagne[1], C.DEJA) === 1 && /scale\(-[0-9.]+ [0-9.]+\)/.test(M.duel_gagne[1].split("</g>")[0]) && !/M128,12l12,26V150/.test(M.duel_gagne[1]), M.duel_gagne[1].slice(0, 200));
   T("rien ne reste a traiter (contours.js)", ids.every(k => C.contours(M[k][1]) === M[k][1]));
   T("meme trait que dans les pictos", epais.length === 1 && C.TRAIT.includes(epais[0]) && tous.includes(C.TRAIT), C.TRAIT);
   const yeux = ids.filter(k => /<g fill="currentColor" stroke[^>]*>(?:<(?:path|circle)[^>]*\/>)*<path[^>]*style="fill:var\(--oeil\)"\/>/.test(M[k][1]));

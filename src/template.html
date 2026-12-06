@@ -2727,6 +2727,12 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 .tiroir-lien{justify-content:flex-start}
 .tiroir-lien>span[data-t]{margin-right:auto}
 .tiroir-ico{flex:none;width:20px;height:20px;color:var(--brass)}
+/* Picto a deux pieces (les deux cavaliers des duels, jouer.js) : plus large que
+   haut. Il deborde de 4,5 points de chaque cote de la colonne des pictos, sans
+   deplacer le texte ; ses jours prennent le fond du menu, ou celui de la ligne
+   survolee. */
+.tiroir-ico.duo{width:29px;margin-inline:-4.5px;--oeil:var(--slate)}
+@media(hover:hover){.tiroir-lien:hover .tiroir-ico.duo{--oeil:var(--raise)}}
 .tiroir-lien+.tiroir-lien{position:relative}
 .tiroir-lien+.tiroir-lien::before{content:"";position:absolute;left:44px;right:12px;top:0;border-top:1px solid var(--rule)}
 
@@ -5032,7 +5038,7 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
              Montree seulement quand il a au moins une partie. -->
         <button type="button" class="tiroir-lien" id="menuCorrLigne" hidden><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><span data-t="Games in progress">Games in progress</span><span class="tiroir-detail" id="menuCorrDetail"></span></button>
         <!-- Defis entre membres (2026-11-17, compte.js) : le nombre a droite = defis a relever + reponses pas encore vues. -->
-        <button type="button" class="tiroir-lien" data-vue-defis-membres="1"><svg class="tiroir-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,32H152a8,8,0,0,0-6.34,3.12l-64,83.21L72,108.69a16,16,0,0,0-22.64,0l-12.69,12.7a16,16,0,0,0,0,22.63l20,20-28,28a16,16,0,0,0,0,22.63l12.69,12.68a16,16,0,0,0,22.62,0l28-28,20,20a16,16,0,0,0,22.64,0l12.69-12.7a16,16,0,0,0,0-22.63l-9.64-9.64,83.21-64A8,8,0,0,0,224,104V40A8,8,0,0,0,216,32Zm-8,68.06-81.74,62.88L115.32,152l50.34-50.34a8,8,0,0,0-11.32-11.31L104,140.68,93.07,129.74,155.94,48H208Z"/></svg><span data-t="Member duels">Member duels</span><span class="tiroir-detail" id="menuDefisMembresDetail"></span></button>
+        <button type="button" class="tiroir-lien" data-vue-defis-membres="1"><svg class="tiroir-ico duo" viewBox="-24 -16.5 48 33" aria-hidden="true" focusable="false"></svg><span data-t="Member duels">Member duels</span><span class="tiroir-detail" id="menuDefisMembresDetail"></span></button>
         <!-- Classes et clubs (2026-11-30, phase 4, classes_ecrans.js) : « Ma classe »
              pour un eleve (le point = une epreuve a jouer), « Mes classes » pour
              l enseignant. Montrees par le lot du compte, une fois la liste lue. -->

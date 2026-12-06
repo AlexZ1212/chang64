@@ -2,6 +2,49 @@
  {
   "d": "2026-12-06",
   "en": [
+   "A new icon for duels",
+   "Two knights facing each other replace the crossed swords: in the menu, on the “Puzzle duel” card and on the “Touché!” medal."
+  ],
+  "fr": [
+   "Un nouveau picto pour les duels",
+   "Deux cavaliers face à face remplacent les épées croisées : dans le menu, sur la carte « Duel d’exercices » et sur la médaille « Touché ! »."
+  ],
+  "es": [
+   "Un nuevo icono para los duelos",
+   "Dos caballos frente a frente sustituyen a las espadas cruzadas: en el menú, en la tarjeta «Duelo de ejercicios» y en la medalla «¡Tocado!»."
+  ],
+  "pt": [
+   "Um novo ícone para os duelos",
+   "Dois cavalos frente a frente substituem as espadas cruzadas: no menu, no cartão “Duelo de exercícios” e na medalha “Touché!”."
+  ],
+  "de": [
+   "Ein neues Symbol für Duelle",
+   "Zwei Springer, die sich gegenüberstehen, ersetzen die gekreuzten Schwerter: im Menü, auf der Karte „Aufgaben-Duell“ und auf der Medaille „Touché!“."
+  ],
+  "ru": [
+   "Новый значок дуэлей",
+   "Два коня друг против друга заменили скрещённые мечи: в меню, на карточке «Дуэль задач» и на медали «Туше!»."
+  ],
+  "it": [
+   "Una nuova icona per i duelli",
+   "Due cavalli faccia a faccia sostituiscono le spade incrociate: nel menu, sulla scheda «Duello di esercizi» e sulla medaglia «Touché!»."
+  ],
+  "tr": [
+   "Düellolar için yeni simge",
+   "Karşı karşıya duran iki at, çapraz kılıçların yerini aldı: menüde, “Bulmaca düellosu” kartında ve “Tuş!” madalyasında."
+  ],
+  "pl": [
+   "Nowa ikona pojedynków",
+   "Dwa skoczki naprzeciw siebie zastępują skrzyżowane miecze: w menu, na karcie „Pojedynek na zadania” i na medalu „Touché!”."
+  ],
+  "id": [
+   "Ikon baru untuk duel",
+   "Dua kuda yang berhadapan menggantikan pedang bersilang: di menu, pada kartu “Duel teka-teki”, dan pada medali “Touché!”."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "“Your move”, the same everywhere",
    "The message under the board now looks the same on every screen: the same box, the elephant, and the same words, in games, lessons and puzzles alike."
   ],

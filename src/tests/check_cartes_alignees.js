@@ -59,6 +59,19 @@ const vaut = (nom, v) => a(nom + ":" + v + ";");
   w.eval("setMode('explore')"); await attendre(400);
   const ex = [...d.querySelectorAll("#exploreLinks > a")];
   T("Explorer : cinq cartes, chacune avec son picto", ex.length === 5 && ex.every(e => !!e.querySelector(".picto svg")), ex.length);
+  /* Refonte UI, lot 4 (2026-12-06, choix d'Alexandre sur les planches 4 et
+     18) : les cartes d'Explorer sont posees sur la page, comme celles de Jouer
+     et de Resoudre, et non plus enfermees dans un grand cadre ; « Explorer »
+     est un titre d'ecran, pas une petite etiquette en capitales. */
+  {
+    const pane = d.getElementById("pane-explore"), titre = d.getElementById("exploreTitle"), note = d.getElementById("exploreNote"), liens = d.getElementById("exploreLinks");
+    T("Explorer : plus de grand cadre autour des cartes", !pane.querySelector(".panel") && liens.parentElement === pane && !liens.closest(".panel"));
+    T("Explorer : « Explorer » est un titre d'ecran (h2), suivi de sa phrase puis des cartes", titre.tagName === "H2" && titre.classList.contains("ecran-titre") && !titre.classList.contains("eyebrow") && titre.nextElementSibling === note && note.classList.contains("ecran-sous") && note.nextElementSibling === liens && !note.getAttribute("style"));
+    T("Explorer : le titre et la phrase sont remplis", titre.textContent.trim().length > 3 && note.textContent.trim().length > 20, titre.textContent);
+    const fois = s => css.split(s).length - 1;
+    T("le titre d'ecran sans cadre a les valeurs du titre d'un cadre, ecrites une seule fois", a(".panel h2,.ecran-titre{font-family:var(--serif);font-size:var(--t7);font-weight:600;") && vaut("--t7", "22px") && a(".panel .sub,.ecran-sous{color:var(--sage);font-size:12.5px;margin-bottom:14px}") && fois(".panelh2{") === 0 && fois("ecran-titre{") === 1 && fois("ecran-sous{") === 1, fois("ecran-titre{") + " et " + fois("ecran-sous{"));
+    T("Explorer garde toute la largeur sur ordinateur, comme Jouer et Analyser (choix A)", !/#pane-explore\{[^}]*max-width/.test(css));
+  }
   w.close();
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");

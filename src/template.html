@@ -1515,8 +1515,11 @@ div.corr-item:hover{border-color:var(--rule)}
    des que rushSlot en contenait un. Marge explicite plutot que de compter
    sur la coincidence des classes des voisins. */
 #rushLauncher{margin-top:14px}
-.panel h2{font-family:var(--serif);font-size:var(--t7);font-weight:600;letter-spacing:-.01em;line-height:1.22;margin-bottom:3px}
-.panel .sub{color:var(--sage);font-size:12.5px;margin-bottom:14px}
+/* .ecran-titre et .ecran-sous : le titre et la phrase d'un ecran pose sur la
+   page, sans cadre (Explorer) ; memes valeurs que dans un cadre, ecrites une
+   seule fois. */
+.panel h2,.ecran-titre{font-family:var(--serif);font-size:var(--t7);font-weight:600;letter-spacing:-.01em;line-height:1.22;margin-bottom:3px}
+.panel .sub,.ecran-sous{color:var(--sage);font-size:12.5px;margin-bottom:14px}
 .eyebrow{font-size:var(--t3);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
 .field{margin-bottom:14px}
 .seg{display:flex;gap:3px;background-color:var(--ink);padding:3px;border-radius:var(--r);border:1px solid var(--rule)}
@@ -4810,11 +4813,13 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
   </div>
 
   <div id="pane-explore" class="hide">
-    <div class="panel">
-      <div class="eyebrow" id="exploreTitle">Explore</div>
-      <p class="note" id="exploreNote" style="margin-top:0;margin-bottom:12px"></p>
-      <div class="explore" id="exploreLinks"></div>
-    </div>
+    <!-- Refonte UI, lot 4 (2026-12-06, choix d'Alexandre sur la planche 4) :
+         les cartes sont posees sur la page, comme celles de Jouer et de
+         Resoudre, et non plus enfermees dans un grand cadre ; « Explorer »
+         est un titre d'ecran. -->
+    <h2 class="ecran-titre" id="exploreTitle">Explore</h2>
+    <p class="ecran-sous" id="exploreNote"></p>
+    <div class="explore" id="exploreLinks"></div>
   </div>
 
   <!-- ================= CALENDAR (page a part) ================= -->

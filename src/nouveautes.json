@@ -2,6 +2,49 @@
  {
   "d": "2026-12-06",
   "en": [
+   "Explore, without the big frame",
+   "The cards of the Explore tab now sit directly on the page, like those of Play and Solve. On a phone they take the full width of the screen."
+  ],
+  "fr": [
+   "Explorer, sans le grand cadre",
+   "Les cartes de l'onglet Explorer sont posées directement sur la page, comme celles de Jouer et de Résoudre. Sur téléphone, elles prennent toute la largeur de l'écran."
+  ],
+  "es": [
+   "Explorar, sin el marco grande",
+   "Las tarjetas de la pestaña Explorar se apoyan ahora directamente en la página, como las de Jugar y Resolver. En el teléfono ocupan todo el ancho de la pantalla."
+  ],
+  "pt": [
+   "Explorar, sem a moldura grande",
+   "Os cartões do separador Explorar ficam agora diretamente na página, como os de Jogar e Resolver. No telemóvel, ocupam toda a largura do ecrã."
+  ],
+  "de": [
+   "Entdecken, ohne den großen Rahmen",
+   "Die Karten im Reiter Entdecken liegen jetzt direkt auf der Seite, wie die von Spielen und Lösen. Auf dem Handy nutzen sie die ganze Breite des Bildschirms."
+  ],
+  "ru": [
+   "Обзор без большой рамки",
+   "Карточки вкладки «Обзор» теперь лежат прямо на странице, как во вкладках «Играть» и «Решать». На телефоне они занимают всю ширину экрана."
+  ],
+  "it": [
+   "Esplora, senza la grande cornice",
+   "Le schede di Esplora ora poggiano direttamente sulla pagina, come quelle di Gioca e Risolvi. Sul telefono occupano tutta la larghezza dello schermo."
+  ],
+  "tr": [
+   "Keşfet, büyük çerçeve olmadan",
+   "Keşfet sekmesindeki kartlar artık Oyna ve Çöz sekmelerindeki gibi doğrudan sayfanın üzerinde duruyor. Telefonda ekranın tüm genişliğini kaplıyorlar."
+  ],
+  "pl": [
+   "Odkrywaj, bez dużej ramki",
+   "Karty w zakładce Odkrywaj leżą teraz bezpośrednio na stronie, tak jak w zakładkach Graj i Rozwiąż. Na telefonie zajmują całą szerokość ekranu."
+  ],
+  "id": [
+   "Jelajahi, tanpa bingkai besar",
+   "Kartu di tab Jelajahi kini terletak langsung di halaman, seperti kartu di tab Main dan Pecahkan. Di ponsel, kartu memakai seluruh lebar layar."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "Clearer medals",
    "Medals with two drawings have been redrawn: the piece at the bottom left, the small drawing at the top right, with real space between them. The cards that use these drawings change with them."
   ],

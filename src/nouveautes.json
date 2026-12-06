@@ -1,6 +1,50 @@
 [
  {
   "d": "2026-12-06",
+  "attend": "tournois",
+  "en": [
+   "Podium medals",
+   "In a tournament, each step of the podium now has its own medal: the king and a 1 in gold for first place, the queen and a 2 in silver for second, the rook and a 3 in bronze for third."
+  ],
+  "fr": [
+   "Les médailles du podium",
+   "Dans un tournoi, chaque marche du podium a maintenant sa propre médaille : le roi et le 1 en or pour le premier, la dame et le 2 en argent pour le deuxième, la tour et le 3 en bronze pour le troisième."
+  ],
+  "es": [
+   "Las medallas del podio",
+   "En un torneo, cada escalón del podio tiene ahora su propia medalla: el rey y el 1 en oro para el primero, la dama y el 2 en plata para el segundo, la torre y el 3 en bronce para el tercero."
+  ],
+  "pt": [
+   "As medalhas do pódio",
+   "Num torneio, cada degrau do pódio tem agora a sua própria medalha: o rei e o 1 em ouro para o primeiro, a dama e o 2 em prata para o segundo, a torre e o 3 em bronze para o terceiro."
+  ],
+  "de": [
+   "Die Medaillen auf dem Podest",
+   "In einem Turnier hat jetzt jede Stufe des Podests ihre eigene Medaille: König und 1 in Gold für den Ersten, Dame und 2 in Silber für den Zweiten, Turm und 3 in Bronze für den Dritten."
+  ],
+  "ru": [
+   "Медали пьедестала",
+   "В турнире у каждой ступени пьедестала теперь своя медаль: король и 1 в золоте за первое место, ферзь и 2 в серебре за второе, ладья и 3 в бронзе за третье."
+  ],
+  "it": [
+   "Le medaglie del podio",
+   "In un torneo, ogni gradino del podio ha ora la sua medaglia: il re e l'1 in oro per il primo, la donna e il 2 in argento per il secondo, la torre e il 3 in bronzo per il terzo."
+  ],
+  "tr": [
+   "Kürsü madalyaları",
+   "Bir turnuvada kürsünün her basamağının artık kendi madalyası var: birinci için altın üzerinde şah ve 1, ikinci için gümüş üzerinde vezir ve 2, üçüncü için bronz üzerinde kale ve 3."
+  ],
+  "pl": [
+   "Medale na podium",
+   "W turnieju każdy stopień podium ma teraz własny medal: król i 1 w złocie za pierwsze miejsce, hetman i 2 w srebrze za drugie, wieża i 3 w brązie za trzecie."
+  ],
+  "id": [
+   "Medali podium",
+   "Dalam turnamen, setiap anak tangga podium kini punya medalinya sendiri: raja dan angka 1 berwarna emas untuk juara pertama, menteri dan angka 2 berwarna perak untuk juara kedua, benteng dan angka 3 berwarna perunggu untuk juara ketiga."
+  ]
+ },
+ {
+  "d": "2026-12-06",
   "en": [
    "The tabs on the reading pages",
    "The pages you read, such as Openings or the Glossary, now carry the tab bar at the top: one tap takes you back to playing, learning or solving. The board has the same frame and the buttons the same shape as on the rest of the site."

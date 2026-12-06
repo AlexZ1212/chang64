@@ -349,6 +349,22 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   T("classement arrete : la fenetre de fin s'ouvre", !duel.hidden && /Tournoi du samedi terminé/.test(fin), fin);
   T("le rang, les victoires, nulles, defaites et points, separes par des virgules", /1er sur 2/.test(fin) && /\d+ victoires?, \d+ nulles?, \d+ défaites?, \d+ points?/.test(fin), fin);
   T("le podium : les marches, la medaille d'or au premier", A.document.querySelectorAll("#duelContenu .tn-marche").length === 3 && /Anna/.test(net(A.document.querySelector("#duelContenu .tn-marche.m1").textContent)), net(A.document.querySelector("#duelContenu .tn-podium").textContent));
+  /* Les trois medailles du podium : la piece et son rang (choix d'Alexandre, planche 27 de la refonte, 2026-12-06).
+     Avant, les trois portaient le « 1-0 » de mp_victoire, repeint dans chaque metal. */
+  {
+    const MD = require("../badges-medailles.json"), METAUX = ["or", "argent", "bronze"], pod = METAUX.map(m => MD["_podium_" + m]);
+    const noyau = s => s.replace(/<g data-cale="1"[^>]*>/, "").replace(/ transform="[^"]*"/g, "");
+    T("podium : une medaille par metal, hors collection (_podium_or, _podium_argent, _podium_bronze)", pod.every((p, i) => Array.isArray(p) && p[0] === METAUX[i] && typeof p[1] === "string"), JSON.stringify(pod.map(p => p && p[0])));
+    T("podium : chaque medaille porte une piece et son rang en petit dessin", pod.every(p => p && (p[1].match(/data-sujet="1"/g) || []).length === 1 && (p[1].match(/data-accent="1"/g) || []).length === 1 && /paint-order="stroke"/.test(p[1])));
+    T("podium : trois dessins differents, et aucun n'est celui d'une medaille de la collection", new Set(pod.map(p => p && noyau(p[1]))).size === 3 &&
+      Object.keys(MD).every(k => /^_podium_/.test(k) || !Array.isArray(MD[k]) || pod.every(p => noyau(MD[k][1]) !== noyau(p[1]))));
+    const src = lire("tournoi_ecrans.js"), corps = src.slice(src.indexOf("function tnMetaux()"), src.indexOf("/* ---------- Tournoi de classe : la vue de l'enseignant"));
+    T("podium : tnMetaux pose ces medailles et ne repeint plus mp_victoire", corps.includes('"_podium_" + e.dataset.metal') && !corps.includes("mp_victoire") && !corps.includes("md[0] ="), corps.slice(0, 300));
+    for (let i = 0; i < 10 && !A.document.querySelector("#duelContenu .tn-metal svg"); i++) await avancer(500);
+    const graves = [...A.document.querySelectorAll("#duelContenu .tn-metal")].map(e => [e.dataset.metal, (e.querySelector("svg") || { getAttribute: () => "" }).getAttribute("class"), e.innerHTML.includes('data-accent="1"')]);
+    T("podium, dans la fenetre de fin : la medaille de chaque marche est gravee dans son metal, avec son petit dessin", graves.length >= 1 && graves.every(g => g[1] === "bx-medaille bx-" + g[0] && g[2]), JSON.stringify(graves));
+    T("podium : mp_victoire garde son metal", MD.mp_victoire[0] === "bronze" && A.eval("bxMedailles").mp_victoire[0] === "bronze");
+  }
   T("Elo Blitz avant → apres, et le nombre de parties", /Elo Blitz/.test(fin) && /→/.test(fin) && /Parties/.test(fin));
   T("« Revoir mes parties » et « Fermer »", /Revoir mes parties/.test(fin) && /Fermer/.test(fin));
   T("les resultats sont gardes : le badge « Premier tournoi » est note", !!A.bxEtat().f.tn_1 && !!B.bxEtat().f.tn_1);

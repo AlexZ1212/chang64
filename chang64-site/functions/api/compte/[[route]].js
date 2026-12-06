@@ -784,7 +784,9 @@ async function rExporter(s, env) {
   /* Notifications (2026-11-28) : ce qui est garde pour chaque appareil
      abonne, sans les deux cles de chiffrement (elles ne disent rien de lui). */
   let notifs = [];
-  try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree, corr FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; } catch (e) {}
+  /* Rappel de l'exercice du jour (2026-12-06) : la colonne jour, quand elle existe. */
+  try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree, corr, jour FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; }
+  catch (e) { try { notifs = (await env.DB.prepare("SELECT endpoint, langue, fuseau, cree, corr FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC").bind(s.id).all()).results || []; } catch (e2) {} }
   /* Rappel des tournois (2026-12-01) : les jours choisis, s'il y en a. */
   let rappel = null;
   try { rappel = await env.DB.prepare("SELECT jours, cree FROM rappels_tournoi WHERE compte_id = ?1").bind(s.id).first(); } catch (e) {}
@@ -818,7 +820,7 @@ async function rExporter(s, env) {
     classes_et_clubs: await groupesExporter(env, s.id),
     /* Tournois (2026-11-30) : son rang et ses points a chaque tournoi joue. */
     tournois: await tournoisExporter(env, s.id),
-    notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau, parties_par_correspondance: x.corr !== 0 })),
+    notifications: notifs.map(x => ({ depuis_le: new Date(x.cree).toISOString(), service: (() => { try { return new URL(x.endpoint).hostname; } catch (e) { return ""; } })(), adresse: x.endpoint, langue: x.langue, decalage_horaire_minutes: x.fuseau, parties_par_correspondance: x.corr !== 0, rappel_de_l_exercice_du_jour: x.jour === 1 })),
     parties_gardees_30_jours: gardees.map(x => ({ finie_le: new Date(x.fin).toISOString(), numero_de_cadence: x.cad, couleur: x.b === s.id ? "blancs" : "noirs", resultat: x.res, fin: x.motif, coups: x.coups, dixiemes_de_seconde_par_coup: x.temps, classement_apres: (x.b === s.id ? x.elo_b : x.elo_n) || null })),
     rappel_des_tournois: rappel ? { samedi: !!(rappel.jours & 1), dimanche: !!(rappel.jours & 2), depuis_le: new Date(rappel.cree).toISOString() } : null,
     joueurs_bloques: bloques.map(x => x.p),

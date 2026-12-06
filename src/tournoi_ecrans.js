@@ -435,20 +435,25 @@ const tnStatut = txt => '<div class="status" role="status">' + echapper(txt) + "
 const tnBouton = (action, txt, primaire) => '<div class="btnrow"><button type="button" class="btn' + (primaire ? " primary" : "") + '" data-tn="' + action + '">' + tnE(txt) + "</button></div>";
 /* Plusieurs boutons sur une ligne : [[action, texte, primaire], ...]. */
 const tnBoutons = l => '<div class="btnrow">' + l.map(x => '<button type="button" class="btn' + (x[2] ? " primary" : "") + '" data-tn="' + x[0] + '">' + tnE(x[1]) + "</button>").join("") + "</div>";
-/* Le podium : les trois premiers du classement, sur les trois metaux du site
-   (poses par tnMetaux une fois dans la page). */
+/* Le podium : les trois premiers du classement, chacun sous sa medaille
+   (posee par tnMetaux une fois dans la page). */
 function tnPodium(top) {
   top = Array.isArray(top) ? top : [];
   const marche = (x, rang) => x ? '<div class="tn-marche m' + rang + '"><span class="popin-medaille tn-metal" data-metal="' + ["or", "argent", "bronze"][rang - 1] + '" aria-hidden="true"></span><span class="tn-nom">' + echapper(String(x[1])) + "</span><i>" + rang + "</i></div>" : '<div class="tn-marche m' + rang + '"></div>';
   return '<div class="tn-podium">' + marche(top[1], 2) + marche(top[0], 1) + marche(top[2], 3) + "</div>";
 }
+/* Les trois medailles du podium ont chacune leur dessin, la piece et son rang
+   (choix d'Alexandre, planche 27 de la refonte, 2026-12-06) : le roi et 1 en
+   or, la dame et 2 en argent, la tour et 3 en bronze. Avant, les trois
+   portaient le « 1-0 » de la medaille mp_victoire, repeint dans chaque metal.
+   Les dessins sont dans badges-medailles.json sous _podium_or, _podium_argent
+   et _podium_bronze : hors collection, comme _profil. */
 function tnMetaux() {
   const poser = () => {
-    if (typeof bxMedailles === "undefined" || !bxMedailles || !bxMedailles.mp_victoire || typeof bxMedaille !== "function") return;
+    if (typeof bxMedailles === "undefined" || !bxMedailles || typeof bxMedaille !== "function") return;
     for (const e of document.querySelectorAll(".tn-metal")) {
-      const md = bxMedailles.mp_victoire, avant = md[0];
-      md[0] = e.dataset.metal;
-      try { poserHtml(e, bxMedaille("mp_victoire", true)); } finally { md[0] = avant; }
+      const id = "_podium_" + e.dataset.metal;
+      if (Array.isArray(bxMedailles[id])) poserHtml(e, bxMedaille(id, true));
     }
   };
   poser();
@@ -644,7 +649,7 @@ function tnFinOuvrir() {
     tnPodium(top) +
     '<div class="bilan-tuiles"><div class="bilan-tuile tn-elo" style="--i:0"><b>' + echapper(elo) + "</b><span>" + tnE(m.cad === 10 ? "Rapid Elo" : "Blitz Elo") + '</span></div><div class="bilan-tuile" style="--i:1"><b>' + tnNb(moi.parties) + "</b><span>" + tnE("Games") + "</span></div></div>" +
     '<div class="duel-boutons"><button type="button" class="btn" data-duel-fermer data-tn-fin="parties" data-duel-premier>' + tnE("Review my games") + '</button><button type="button" class="btn" data-duel-fermer data-tn-fin="fermer">' + tnE("Close") + "</button></div>");
-  /* Les trois metaux du site, sur la medaille de la victoire (mp_victoire). */
+  /* Les trois medailles du podium : la piece et son rang. */
   tnMetaux();
   for (const b of document.querySelectorAll("[data-tn-fin]")) b.addEventListener("click", () => {
     TN.finOuverte = false;

@@ -1,0 +1,8 @@
+/* Refonte UI, lot 7 « cadres », suite : proposition B de la planche 31, posee dans le Chrome du banc seulement.
+   Le contenu prend partout la largeur de la barre d'onglets (1080). Les textes gardent leurs lignes courtes
+   (66 caracteres au plus, deja la regle des pages a lire), les cartes et les listes remplissent la largeur.
+   « .tete~.wrap » : la colonne de texte des pages a lire. */
+@media(min-width:600px){.tete~.wrap{max-width:1080px}}
+.layout.solo{max-width:none}
+@media(min-width:861px){#pane-apprendre{max-width:none}#solveMotifsScreen .motif-grille{grid-template-columns:repeat(3,1fr)}}
+#pane-calendar .panel{margin:0}

@@ -1,0 +1,6 @@
+/* Refonte UI, lot 7 « cadres » : feuille d essai qui remet le bloc de Resoudre comme avant le lot sur telephone (318 de large, enonce et bandeau du duel d origine). Sert a savoir, dans les dix langues, ce que le bloc plus etroit change :
+   node mesure_planche_ui.js --familles=resoudre --scenes=exercice-du-jour-reussi,exercice-rate,duel --largeurs=360 --langues=fr,de,en,es,pt,ru,it,tr,pl,id --style=../design/refonte-ui/lots/7-cadres/comme-avant.css --sortie=../design/refonte-ui/captures/lot7-langues-comme-avant
+   Le « i » colle a son titre n existait pas quand ce releve a ete pris. */
+@media(max-width:520px){#pane-puzzles .panel,#pane-ouvertures .panel{padding-left:12px!important;padding-right:12px!important}#pane-puzzles .quest{letter-spacing:0!important}#pane-puzzles .duel-bandeau{padding:8px 10px 8px 12px!important;column-gap:12px!important}}
+.eyebrow:has(>.info-tip){padding-right:0!important}
+.eyebrow>.info-tip{margin-right:0!important}

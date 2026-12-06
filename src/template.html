@@ -270,7 +270,7 @@ body{
    bouton ne sert a rien au doigt. Discret, c'est une indication, pas une
    alerte. */
 .nextlock{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--sage);opacity:.9}
-.storagewarn{margin:0 auto 12px;max-width:640px;padding:10px 14px;text-align:left;
+.storagewarn{margin:0 0 12px;max-width:640px;padding:10px 14px;text-align:left;
   background-color:var(--slate);color:var(--chalk);border-left:3px solid var(--brass);
   font-size:var(--t3);line-height:1.5;border-radius:0 var(--r-s) var(--r-s) 0}
 /* Message affiche uniquement quand JavaScript est absent : il doit se voir
@@ -566,11 +566,24 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
 /* Sur telephone, l'objectif est que "Exercice suivant" reste atteignable
    sans defiler apres chaque exercice. On resserre donc ce qui separe
    l'echiquier du bouton : marges du panneau, puce de theme et hauteur
-   minimale du statut. Rien n'est retire, seulement compacte. */
+   minimale du statut. Rien n'est retire, seulement compacte.
+   Le haut et le bas seulement (refonte, lot 7 « cadres », 2026-12-06) : a
+   gauche et a droite le panneau garde les 16 de tous les panneaux du site.
+   A 12, ses blocs (« A toi de jouer. », les boutons) faisaient 318 de large
+   sur un telephone de 360 quand ceux de Jouer en font 310. */
 @media(max-width:520px){
-  #pane-puzzles .panel,#pane-ouvertures .panel{padding:var(--s3)}
+  #pane-puzzles .panel,#pane-ouvertures .panel{padding:var(--s3) var(--s4)}
   #pane-puzzles .theme-row{margin-bottom:6px}
-  #pane-puzzles .quest{font-size:var(--t5);margin-bottom:2px}
+  /* L'espacement des titres de panneau (.panel h2), pose ici depuis le lot 7
+     « cadres » : le bloc a perdu 8 de large (310 au lieu de 318 sur un
+     telephone de 360) et « Les Blancs jouent et gagnent du materiel. », 315,5
+     de large, passait sur deux lignes. */
+  #pane-puzzles .quest{font-size:var(--t5);margin-bottom:2px;letter-spacing:-.01em}
+  /* Le bandeau du duel garde pour son titre la place qu'il avait avant le lot
+     7 « cadres » : ses marges et son ecart rendent les 8 que le bloc a perdus
+     (26 au lieu de 34). Sinon « Duel d'exercices » et « Exercice 1 sur 5 »
+     passaient sur deux lignes sur un telephone de 360. */
+  #pane-puzzles .duel-bandeau{padding:8px 8px 8px 10px;column-gap:8px}
   #pane-puzzles .btnrow{margin-top:8px!important}
   #pane-puzzles hr.rule{margin-top:14px;margin-bottom:10px}
 }
@@ -639,9 +652,15 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
    creation) : l'echiquier est masque, mais la grille gardait ses deux
    colonnes -- le contenu restait tasse dans la colonne etroite de droite,
    avec un trou a gauche a la place du plateau. Tant que .board-wrap est
-   masque, une seule colonne, centree et de largeur lisible. Pose par
-   majLayoutSolo() (ui.js), appelee partout ou le plateau se masque. */
-.layout.solo{grid-template-columns:minmax(0,1fr);max-width:760px;margin-left:auto;margin-right:auto}
+   masque, une seule colonne. Pose par majLayoutSolo() (ui.js), appelee
+   partout ou le plateau se masque.
+   Cette colonne prend toute la largeur du site, celle de la barre d'onglets
+   (refonte, lot 7 « cadres », 2026-12-06, choix B d'Alexandre sur la planche
+   31 : « Il faut que tout soit coherent entre les differents menus »). Elle
+   etait etroite et centree (760, puis 860) : le bord gauche de « Contre un
+   ami », de « Par motif » et d'Apprendre n'etait pas celui de la barre. Ne
+   pas lui redonner de largeur maximale. */
+.layout.solo{grid-template-columns:minmax(0,1fr)}
 .layout.solo .board-side{display:none}
 .board-side{display:flex;flex-direction:column;gap:10px;min-width:0}
 /* ---------- ecran d'exercice : echiquier a la hauteur, actions a portee ----------
@@ -698,7 +717,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
        avait de la place en trop. */
     #appLayout[data-mode="puzzles"] .ex-actions #btnNext,#appLayout[data-mode="puzzles"] .ex-actions #btnDailyNext{flex:1.35 1 auto}
     #appLayout[data-mode="puzzles"] .ex-actions .btn{flex:1 1 auto;font-size:13.5px;padding:8px 4px}
-    #pane-puzzles .panel,#pane-ouvertures .panel{padding:10px 12px 12px}
+    #pane-puzzles .panel,#pane-ouvertures .panel{padding:10px var(--s4) 12px}
   }
 }
 @media(min-width:600px) and (max-width:860px){
@@ -733,7 +752,11 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
   .debut-tete h2{margin:0;font-size:var(--t7)}
   .debut-fermer{margin-left:auto;font:inherit;font-size:var(--t7);line-height:1;width:44px;height:44px;padding:0;border-radius:var(--r);border:1px solid var(--rule);background-color:var(--raise);color:var(--chalk);cursor:pointer}
   .debut-fermer:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-  #appLayout[data-mode="debut"] .panel.debut{padding:0;background:none;border:0;box-shadow:none}
+  /* Le texte et les blocs de la lecon sont rentres de 12 : avec les 12 et le
+     filet de la fenetre, ils vont de 25 a 335 sur un telephone de 360, comme
+     les blocs d'un panneau (« le meme bloc, la meme largeur », Alexandre,
+     2026-12-06). Le titre de la fenetre et l'echiquier gardent leur largeur. */
+  #appLayout[data-mode="debut"] .panel.debut{padding:0 var(--s3);background:none;border:0;box-shadow:none}
   #appLayout[data-mode="debut"] .debut-pas{margin:6px 0 10px}
   #appLayout[data-mode="debut"] .debut-titre{font-size:var(--t7)}
   #appLayout[data-mode="debut"] .board-frame{max-width:max(240px,calc(100vh - 90px));max-width:max(240px,calc(100svh - 90px))}
@@ -854,7 +877,8 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
 /* Meme carre que les cartes de Jouer et d'Analyser (2026-11-29). */
 #apPartiesPicto .picto{width:56px;height:56px}
 #apPartiesPicto .picto svg{width:40px;height:40px}
-@media(min-width:861px){#pane-apprendre{max-width:860px;margin-inline:auto}}
+/* Apprendre prend toute la largeur du site, comme les autres onglets (lot 7,
+   planche 31) : pas de largeur maximale ici. */
 /* Jouer et Inviter (suite de l'audit UX, 2026-10-24) : meme probleme que
    Resoudre, avec en plus une pendule au-dessus et une au-dessous du
    plateau. Sur iPad, plateau de 718 px de 249 a 967 : la pendule du joueur,
@@ -1329,7 +1353,9 @@ div.corr-item:hover{border-color:var(--rule)}
 .jouer-carte .tn-quand b{display:inline;font-family:inherit;font-size:15px;letter-spacing:0;color:var(--brass);font-variant-numeric:tabular-nums}
 .jouer-carte.verrou .tn-ferme{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--chalk)}
 @media(min-width:761px){.tn-carte{flex-direction:row;align-items:center;gap:20px}}
-.tn-arene{max-width:560px;margin:0 auto}
+/* Un bloc plus etroit que la page commence au bord gauche de la barre
+   d'onglets, il n'est pas centre (lot 7, planche 31). */
+.tn-arene{max-width:560px;margin:0}
 .tn-tete{display:flex;align-items:center;gap:var(--s3);margin-bottom:12px}
 .tn-tete .picto{flex:none;width:56px;height:56px;border-radius:var(--r)}
 .tn-tete .picto svg{width:40px;height:40px;animation:none}
@@ -1406,6 +1432,14 @@ div.corr-item:hover{border-color:var(--rule)}
 /* Finales a jouer jusqu'au bout (2026-12-06) : la phrase sous le titre de la liste. */
 .fj-intro{margin:0 0 10px}
 .motif-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--s2)}
+/* « Par motif » garde ses trois colonnes sur ordinateur (refonte, lot 7,
+   2026-12-06). La colonne etroite est passee de 760 a 860 : a 190 de large au
+   moins, quatre tuiles tenaient de front, les neuf motifs se rangeaient en
+   4, 4 et 1 et « Fourchette de cavalier » passait sur deux lignes. */
+#solveMotifsScreen .motif-grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+/* Sur ordinateur l'ecran prend toute la largeur du site (planche 31) : trois
+   colonnes dites en clair, sinon cinq tuiles tiendraient de front. */
+@media(min-width:861px){#solveMotifsScreen .motif-grille{grid-template-columns:repeat(3,1fr)}}
 .motif-tuile{display:block;text-align:left;background-color:var(--slate);
   border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;
   cursor:pointer;font:inherit;color:inherit;transition:border-color .16s,transform .08s}
@@ -1699,11 +1733,17 @@ div.corr-item:hover{border-color:var(--rule)}
    d'ecran selon le navigateur, une image de fond jamais -- purement
    decoratif, l'indice reste redondant avec le simple fait que le menu
    deborde reellement. */
-.tabs::before{left:-4px;order:-1;margin-right:-25px;border-radius:999px 0 0 999px;
+/* 2026-12-06, demande d'Alexandre (« un espacement identique autour de la
+   bulle ») : ces deux indices sont des elements de la rangee, et l'ecart de
+   3 px entre les onglets (gap) s'appliquait aussi entre eux et le premier et
+   le dernier onglet. La bulle de l'onglet allume se trouvait a 7 px du bord
+   a gauche et a droite, pour 4 en haut et en bas. La marge negative reprend
+   donc la largeur de l'indice PLUS cet ecart (25 + 3) : 4 px tout autour. */
+.tabs::before{left:-4px;order:-1;margin-right:-28px;border-radius:999px 0 0 999px;
   background-position:7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E"),
     linear-gradient(to right,var(--slate) 38%,transparent)}
-.tabs::after{right:-4px;order:999;margin-left:-25px;border-radius:0 999px 999px 0;
+.tabs::after{right:-4px;order:999;margin-left:-28px;border-radius:0 999px 999px 0;
   background-position:right 7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E"),
     linear-gradient(to left,var(--slate) 38%,transparent)}
@@ -1825,7 +1865,8 @@ header>*{min-width:0}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:11.5px;color:var(--sage)}
 .cal-legend span{display:inline-flex;align-items:center;gap:6px}
 .cal-legend .cal-day{width:14px;height:14px;aspect-ratio:auto;flex:none;font-size:0;border-radius:var(--r-xs)}
-#pane-calendar .panel{max-width:420px;margin:0 auto}
+/* Au bord gauche de la barre d'onglets, pas au milieu (lot 7, planche 31). */
+#pane-calendar .panel{max-width:420px;margin:0}
 .ladder{display:flex;gap:var(--s1);margin-bottom:6px}
 .ladder i{flex:1;height:5px;border-radius:999px;background-color:var(--raise)}
 .ladder i.on{background-color:var(--brass)}
@@ -1884,6 +1925,14 @@ header>*{min-width:0}
   font-family:Georgia,'Times New Roman',serif;line-height:1;cursor:pointer;
   vertical-align:middle;flex:none;padding:0}
 .info-tip:hover,.info-tip:focus-visible{color:var(--chalk);border-color:var(--sage)}
+/* Le « i » d'un petit titre ne tombe jamais seul a la ligne (refonte, lot 7
+   « cadres », 2026-12-06). Sa marge de droite annule sa place (6 + 24), et le
+   titre garde ces 30 en reserve a droite : tant que le titre et son « i »
+   tiennent sur une ligne, rien ne bouge d'un point ; sinon le dernier mot
+   passe a la ligne avec lui. Vu sur un telephone de 360 : « Calendrier des
+   exercices du jour » laissait son « i » seul sur une deuxieme ligne. */
+.eyebrow:has(>.info-tip){padding-right:30px}
+.eyebrow>.info-tip{margin-right:-30px}
 /* margin-bottom:12px plutot que 2px (2026-09-04) : une fois l'infobulle
    ouverte, le texte qui suit (sans rapport avec elle) collait directement
    sous son cadre -- pas assez d'air pour lire les deux comme deux blocs
@@ -2220,15 +2269,18 @@ html[data-mouvement="calme"] .rr-feuille{animation:none}
 /* Meme indice de defilement que la barre d'onglets (degrade colle au bord +
    chevron), a la place des deux boutons |< >| separes qu'il remplace :
    swipe et tap sur un coup restent les gestes principaux, les fleches du
-   clavier couvrent le pas-a-pas. */
+   clavier couvrent le pas-a-pas.
+   Marge de -26 et non -25 (refonte, lot 7, 2026-12-06) : la largeur du voile
+   plus l'ecart de 1 entre deux coups, sinon le premier coup partait a 7 du
+   bord au lieu de 6 (meme correction que la barre d'onglets, -28 = 25 + 3). */
 .navscroll::before,.navscroll::after{content:"";position:sticky;align-self:stretch;width:25px;
   flex:none;pointer-events:none;z-index:2;opacity:0;transition:opacity .15s;
   background-repeat:no-repeat,no-repeat;background-size:9px 9px,100% 100%}
-.navscroll::before{left:-7px;order:-1;margin-right:-25px;border-radius:var(--r) 0 0 var(--r);
+.navscroll::before{left:-7px;order:-1;margin-right:-26px;border-radius:var(--r) 0 0 var(--r);
   background-position:7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E"),
     linear-gradient(to right,var(--slate) 38%,transparent)}
-.navscroll::after{right:-7px;order:999;margin-left:-25px;border-radius:0 var(--r) var(--r) 0;
+.navscroll::after{right:-7px;order:999;margin-left:-26px;border-radius:0 var(--r) var(--r) 0;
   background-position:right 7px center,0 0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397A49D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E"),
     linear-gradient(to left,var(--slate) 38%,transparent)}

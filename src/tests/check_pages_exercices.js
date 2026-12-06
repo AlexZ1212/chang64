@@ -60,12 +60,20 @@ for(const f of en){const s=fs.statSync(S+"/puzzles/"+f).size; if(s>max){max=s;ma
    vers la lecon du motif, et le style des liens discrets du bas des pages
    Apprendre, partage par toutes les pages) ; la plus lourde, Deviation,
    passait de 81 600 a 82 266 octets. */
-T("page la plus lourde sous 82 Ko", max<83968, Math.round(max/1024)+" Ko ("+maxf+")");
+/* 82 -> 85 Ko le 2026-12-06 : refonte UI, lot 5 « pages a lire » (choix
+   d'Alexandre, planches 5, 6, 21 a 25). Chaque page a lire porte desormais la
+   barre d'onglets de l'application (cinq liens, ses regles, la bulle qui
+   glisse et son petit script), le cadre de l'echiquier et les boutons de
+   l'application : environ 3,6 Ko de plus par page. La plus lourde, Deviation,
+   passe de 82 266 a 85 900 octets. */
+T("page la plus lourde sous 85 Ko", max<87040, Math.round(max/1024)+" Ko ("+maxf+")");
 const tot=en.reduce((a,f)=>a+fs.statSync(S+"/puzzles/"+f).size,0);
 /* 70 -> 75 Ko le 2026-11-21 : coordonnees sur chaque diagramme (demande
    d'Alexandre), deja compactees a 0,4 Ko par diagramme ; ces pages en ont
    plusieurs. */
-T("moyenne sous 75 Ko", tot/en.length<76800, Math.round(tot/en.length/1024)+" Ko de moyenne");
+/* 75 -> 79 Ko le 2026-12-06 : meme raison (lot 5 de la refonte UI) ; la
+   moyenne passe de 76 030 environ a 79 666 octets. */
+T("moyenne sous 79 Ko", tot/en.length<80896, Math.round(tot/en.length/1024)+" Ko de moyenne");
 
 console.log("\n--- Toutes au sitemap ---");
 const sm=fs.readFileSync(S+"/sitemap.xml","utf8");

@@ -2,6 +2,136 @@
  {
   "d": "2026-12-06",
   "en": [
+   "Blocks of the same width",
+   "On a phone, the blocks of Solve and of the lessons are now as wide as those of a game. On a computer, every screen and every reading page is now as wide as the tab bar and starts at the same edge."
+  ],
+  "fr": [
+   "Des blocs de la même largeur",
+   "Sur téléphone, les blocs de Résoudre et des leçons ont maintenant la même largeur que ceux d'une partie. Sur ordinateur, tous les écrans et les pages à lire prennent la largeur de la barre d'onglets et commencent au même bord qu'elle."
+  ],
+  "es": [
+   "Bloques del mismo ancho",
+   "En el teléfono, los bloques de Resolver y de las lecciones tienen ahora el mismo ancho que los de una partida. En el ordenador, todas las pantallas y las páginas de lectura tienen ahora el ancho de la barra de pestañas y empiezan en el mismo borde."
+  ],
+  "pt": [
+   "Blocos com a mesma largura",
+   "No telemóvel, os blocos de Resolver e das lições têm agora a mesma largura que os de uma partida. No computador, todas as telas e as páginas de leitura têm agora a largura da barra de separadores e começam na mesma margem."
+  ],
+  "de": [
+   "Blöcke in gleicher Breite",
+   "Auf dem Handy sind die Blöcke in Lösen und in den Lektionen jetzt so breit wie die einer Partie. Am Computer sind alle Bildschirme und die Leseseiten jetzt so breit wie die Leiste mit den Reitern und beginnen an derselben Kante."
+  ],
+  "ru": [
+   "Блоки одной ширины",
+   "На телефоне блоки во вкладке «Решать» и в уроках теперь той же ширины, что и в партии. На компьютере все экраны и страницы для чтения теперь той же ширины, что и панель вкладок, и начинаются от того же края."
+  ],
+  "it": [
+   "Blocchi della stessa larghezza",
+   "Sul telefono, i blocchi di Risolvi e delle lezioni ora hanno la stessa larghezza di quelli di una partita. Sul computer, tutte le schermate e le pagine da leggere ora sono larghe quanto la barra delle schede e partono dallo stesso bordo."
+  ],
+  "tr": [
+   "Aynı genişlikte bloklar",
+   "Telefonda Çöz sekmesindeki ve derslerdeki bloklar artık bir oyundaki bloklarla aynı genişlikte. Bilgisayarda tüm ekranlar ve okuma sayfaları artık sekme çubuğu kadar geniş ve aynı kenardan başlıyor."
+  ],
+  "pl": [
+   "Bloki tej samej szerokości",
+   "Na telefonie bloki w zakładce Rozwiąż i w lekcjach mają teraz tę samą szerokość co w partii. Na komputerze wszystkie ekrany i strony do czytania mają teraz szerokość paska zakładek i zaczynają się od tej samej krawędzi."
+  ],
+  "id": [
+   "Blok dengan lebar yang sama",
+   "Di ponsel, blok di tab Pecahkan dan di pelajaran kini selebar blok dalam sebuah partai. Di komputer, semua layar dan halaman bacaan kini selebar bilah tab dan mulai dari tepi yang sama."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "attend": "tournois",
+  "en": [
+   "Podium medals",
+   "In a tournament, each step of the podium now has its own medal: the king and a 1 in gold for first place, the queen and a 2 in silver for second, the rook and a 3 in bronze for third."
+  ],
+  "fr": [
+   "Les médailles du podium",
+   "Dans un tournoi, chaque marche du podium a maintenant sa propre médaille : le roi et le 1 en or pour le premier, la dame et le 2 en argent pour le deuxième, la tour et le 3 en bronze pour le troisième."
+  ],
+  "es": [
+   "Las medallas del podio",
+   "En un torneo, cada escalón del podio tiene ahora su propia medalla: el rey y el 1 en oro para el primero, la dama y el 2 en plata para el segundo, la torre y el 3 en bronce para el tercero."
+  ],
+  "pt": [
+   "As medalhas do pódio",
+   "Num torneio, cada degrau do pódio tem agora a sua própria medalha: o rei e o 1 em ouro para o primeiro, a dama e o 2 em prata para o segundo, a torre e o 3 em bronze para o terceiro."
+  ],
+  "de": [
+   "Die Medaillen auf dem Podest",
+   "In einem Turnier hat jetzt jede Stufe des Podests ihre eigene Medaille: König und 1 in Gold für den Ersten, Dame und 2 in Silber für den Zweiten, Turm und 3 in Bronze für den Dritten."
+  ],
+  "ru": [
+   "Медали пьедестала",
+   "В турнире у каждой ступени пьедестала теперь своя медаль: король и 1 в золоте за первое место, ферзь и 2 в серебре за второе, ладья и 3 в бронзе за третье."
+  ],
+  "it": [
+   "Le medaglie del podio",
+   "In un torneo, ogni gradino del podio ha ora la sua medaglia: il re e l'1 in oro per il primo, la donna e il 2 in argento per il secondo, la torre e il 3 in bronzo per il terzo."
+  ],
+  "tr": [
+   "Kürsü madalyaları",
+   "Bir turnuvada kürsünün her basamağının artık kendi madalyası var: birinci için altın üzerinde şah ve 1, ikinci için gümüş üzerinde vezir ve 2, üçüncü için bronz üzerinde kale ve 3."
+  ],
+  "pl": [
+   "Medale na podium",
+   "W turnieju każdy stopień podium ma teraz własny medal: król i 1 w złocie za pierwsze miejsce, hetman i 2 w srebrze za drugie, wieża i 3 w brązie za trzecie."
+  ],
+  "id": [
+   "Medali podium",
+   "Dalam turnamen, setiap anak tangga podium kini punya medalinya sendiri: raja dan angka 1 berwarna emas untuk juara pertama, menteri dan angka 2 berwarna perak untuk juara kedua, benteng dan angka 3 berwarna perunggu untuk juara ketiga."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "The tabs on the reading pages",
+   "The pages you read, such as Openings or the Glossary, now carry the tab bar at the top: one tap takes you back to playing, learning or solving. The board has the same frame and the buttons the same shape as on the rest of the site."
+  ],
+  "fr": [
+   "Les onglets sur les pages à lire",
+   "Les pages à lire, comme les Ouvertures ou le Lexique, portent maintenant la barre d'onglets en haut : un toucher suffit pour revenir jouer, apprendre ou résoudre. L'échiquier y a le même cadre et les boutons la même forme que dans le reste du site."
+  ],
+  "es": [
+   "Las pestañas en las páginas de lectura",
+   "Las páginas de lectura, como Aperturas o el Glosario, llevan ahora la barra de pestañas arriba: un toque basta para volver a jugar, aprender o resolver. El tablero tiene el mismo marco y los botones la misma forma que en el resto del sitio."
+  ],
+  "pt": [
+   "Os separadores nas páginas de leitura",
+   "As páginas de leitura, como Aberturas ou o Glossário, têm agora a barra de separadores no topo: um toque basta para voltar a jogar, aprender ou resolver. O tabuleiro tem a mesma moldura e os botões a mesma forma que no resto do site."
+  ],
+  "de": [
+   "Die Reiter auf den Leseseiten",
+   "Die Leseseiten, etwa Eröffnungen oder das Glossar, haben jetzt oben die Leiste mit den Reitern: Ein Tipp genügt, um wieder zu spielen, zu lernen oder zu lösen. Das Brett hat denselben Rahmen und die Schaltflächen dieselbe Form wie auf der übrigen Seite."
+  ],
+  "ru": [
+   "Вкладки на страницах для чтения",
+   "На страницах для чтения, таких как «Дебюты» или «Глоссарий», теперь сверху есть панель вкладок: одного касания достаточно, чтобы снова играть, учиться или решать. У доски та же рамка, а у кнопок та же форма, что и на остальном сайте."
+  ],
+  "it": [
+   "Le schede nelle pagine da leggere",
+   "Le pagine da leggere, come Aperture o il Glossario, hanno ora in alto la barra delle schede: basta un tocco per tornare a giocare, imparare o risolvere. La scacchiera ha la stessa cornice e i pulsanti la stessa forma del resto del sito."
+  ],
+  "tr": [
+   "Okuma sayfalarında sekmeler",
+   "Açılışlar veya Sözlük gibi okuma sayfalarının üstünde artık sekme çubuğu var: tek dokunuşla oynamaya, öğrenmeye veya çözmeye dönebilirsin. Tahta sitenin geri kalanındaki çerçeveyi, düğmeler de aynı biçimi taşıyor."
+  ],
+  "pl": [
+   "Zakładki na stronach do czytania",
+   "Strony do czytania, takie jak Debiuty czy Słownik, mają teraz u góry pasek zakładek: jedno dotknięcie wystarczy, by wrócić do gry, nauki lub rozwiązywania. Szachownica ma tę samą ramkę, a przyciski ten sam kształt co w reszcie serwisu."
+  ],
+  "id": [
+   "Tab di halaman bacaan",
+   "Halaman bacaan, seperti Pembukaan atau Glosarium, kini memiliki bilah tab di bagian atas: satu ketukan cukup untuk kembali bermain, belajar, atau memecahkan. Papan memakai bingkai yang sama dan tombol memakai bentuk yang sama seperti di bagian lain situs."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "Explore, without the big frame",
    "The cards of the Explore tab now sit directly on the page, like those of Play and Solve. On a phone they take the full width of the screen."
   ],

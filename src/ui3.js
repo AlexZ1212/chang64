@@ -2510,10 +2510,24 @@ function placerGlisseur(c,actif){
   if(!b||!b.offsetWidth){c.classList.remove("glisse","glisse-pale");return;}
   const premier=!c.classList.contains("glisse");
   if(premier)c.classList.add("glisse-net");
-  c.style.setProperty("--gx",b.offsetLeft+"px");
-  c.style.setProperty("--gy",b.offsetTop+"px");
-  c.style.setProperty("--gw",b.offsetWidth+"px");
-  c.style.setProperty("--gh",b.offsetHeight+"px");
+  /* 2026-12-06 (Alexandre : « un espacement identique autour de la bulle ») :
+     offsetLeft et offsetWidth arrondissent au point entier, alors qu'un onglet
+     mesure par exemple 62,33 sur 35,38. La bulle s'ecartait donc de son
+     onglet : 5 points au-dessus et 5,4 dessous, et jusqu'a 1 point de trop a
+     droite selon la langue. On la pose sur le rectangle exact du bouton.
+     Deux garde-fous gardent l'ancien calcul : pendant une animation qui
+     change l'echelle du conteneur (les rectangles sont alors faux), et si le
+     rectangle s'ecarte de plus d'un point de l'ancien calcul. */
+  let gx=b.offsetLeft,gy=b.offsetTop,gw=b.offsetWidth,gh=b.offsetHeight;
+  if(b.getBoundingClientRect){
+    const rb=b.getBoundingClientRect(),rc=c.getBoundingClientRect();
+    const fx=rb.left-rc.left-c.clientLeft+c.scrollLeft,fy=rb.top-rc.top-c.clientTop+c.scrollTop;
+    if(rb.width&&Math.abs(rc.width-c.offsetWidth)<1&&Math.abs(rb.width-gw)<1&&Math.abs(rb.height-gh)<1&&Math.abs(fx-gx)<1.01&&Math.abs(fy-gy)<1.01){gx=fx;gy=fy;gw=rb.width;gh=rb.height;}
+  }
+  c.style.setProperty("--gx",gx+"px");
+  c.style.setProperty("--gy",gy+"px");
+  c.style.setProperty("--gw",gw+"px");
+  c.style.setProperty("--gh",gh+"px");
   c.classList.toggle("glisse-pale",!!b.disabled);
   c.classList.add("glisse");
   /* Deux images : la premiere applique la place sans transition, la

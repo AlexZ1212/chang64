@@ -1,0 +1,17 @@
+{
+ "360": {
+  "ecrans": 158,
+  "changent": 19,
+  "lesquels": "la barre des coups (7), la leçon (2), les écrans de Résoudre (9), Par motif (1)",
+  "debordent": 0,
+  "bruit": 0
+ },
+ "1280": {
+  "ecrans": 159,
+  "changent": 13,
+  "lesquels": "la barre des coups (7), Contre un ami (4), le menu de Résoudre (1), Par motif (1)",
+  "debordent": 0,
+  "bruit": 3
+ },
+ "note": "Un écran compte une fois, qu'il change en français, en allemand ou dans les deux. La barre des coups bouge de 1 point (le premier coup passe de 7 à 6 du bord). Hors compte : 3 pages à lire au plus, où quelques textes changent de 1 à 4 points de large d'une mesure à l'autre, lot ou pas (l'outil les mesure parfois avant que leurs polices soient chargées ; elles ont leur propre feuille de style, que ce lot ne touche pas)."
+}

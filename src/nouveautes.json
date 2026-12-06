@@ -2,6 +2,49 @@
  {
   "d": "2026-12-06",
   "en": [
+   "“Your move”, the same everywhere",
+   "The message under the board now looks the same on every screen: the same box, the elephant, and the same words, in games, lessons and puzzles alike."
+  ],
+  "fr": [
+   "« À toi de jouer », pareil partout",
+   "Le message sous l’échiquier a maintenant la même présentation sur tous les écrans : la même boîte, l’éléphant et les mêmes mots, en partie, en leçon comme en exercice."
+  ],
+  "es": [
+   "«Te toca», igual en todas partes",
+   "El mensaje bajo el tablero tiene ahora el mismo aspecto en todas las pantallas: la misma caja, el elefante y las mismas palabras, en las partidas, las lecciones y los ejercicios."
+  ],
+  "pt": [
+   "“Sua vez”, igual em todo lugar",
+   "A mensagem abaixo do tabuleiro agora tem a mesma aparência em todas as telas: a mesma caixa, o elefante e as mesmas palavras, nas partidas, nas lições e nos exercícios."
+  ],
+  "de": [
+   "„Du bist am Zug“, überall gleich",
+   "Die Meldung unter dem Brett sieht jetzt auf allen Bildschirmen gleich aus: derselbe Kasten, der Elefant und dieselben Worte, in Partien, Lektionen und Aufgaben."
+  ],
+  "ru": [
+   "«Твой ход»: везде одинаково",
+   "Сообщение под доской теперь выглядит одинаково на всех экранах: та же рамка, тот же значок и те же слова, в партиях, уроках и задачах."
+  ],
+  "it": [
+   "«Tocca a te», uguale ovunque",
+   "Il messaggio sotto la scacchiera ha ora lo stesso aspetto in tutte le schermate: lo stesso riquadro, l’elefante e le stesse parole, nelle partite, nelle lezioni e negli esercizi."
+  ],
+  "tr": [
+   "“Sıra sende”, her yerde aynı",
+   "Tahtanın altındaki mesaj artık bütün ekranlarda aynı görünüyor: aynı kutu, aynı simge ve aynı sözler; oyunlarda, derslerde ve alıştırmalarda."
+  ],
+  "pl": [
+   "„Twój ruch”, wszędzie tak samo",
+   "Komunikat pod szachownicą wygląda teraz tak samo na wszystkich ekranach: ta sama ramka, ten sam znak i te same słowa, w partiach, lekcjach i zadaniach."
+  ],
+  "id": [
+   "“Giliranmu”, sama di mana-mana",
+   "Pesan di bawah papan kini tampil sama di semua layar: kotak yang sama, ikon yang sama, dan kata-kata yang sama, dalam partai, pelajaran, dan latihan."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
    "A reminder for the puzzle of the day",
    "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
   ],

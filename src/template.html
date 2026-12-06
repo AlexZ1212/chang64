@@ -571,7 +571,6 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
   #pane-puzzles .panel,#pane-ouvertures .panel{padding:var(--s3)}
   #pane-puzzles .theme-row{margin-bottom:6px}
   #pane-puzzles .quest{font-size:var(--t5);margin-bottom:2px}
-  #pane-puzzles .status,#pane-ouvertures .status{min-height:0;padding:7px 10px}
   #pane-puzzles .btnrow{margin-top:8px!important}
   #pane-puzzles hr.rule{margin-top:14px;margin-bottom:10px}
 }
@@ -2528,7 +2527,7 @@ html[data-mouvement="calme"] .btn.coche::after,html[data-mouvement="calme"] .btn
    l'elephant trop bas a cote du texte (remarque d'Alexandre). align-self :
    centre sur toute la hauteur du message, une ou deux lignes. */
 /* Couleur du theme (2026-11-18) : le dessin est un masque. */
-#exStatus::before,#egStatus::before{content:"";flex:none;align-self:center;width:30px;height:23px;margin-right:10px;transform-origin:50% 100%;
+.status:not(:empty):not(.direct-nulle)::before{content:"";flex:none;align-self:center;width:30px;height:23px;margin-right:10px;transform-origin:50% 100%;
   background-color:var(--brass);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 9 60 46'%3E%3Cpath fill-rule='evenodd' d='M51.5 22A12 12 0 1 0 45.5 32.39V38A12 12 0 0 0 57.5 50A3 3 0 0 0 57.5 44A6 6 0 0 1 51.5 38ZM46.5 19A2.25 2.25 0 0 1 42 19A2.25 2.25 0 0 1 46.5 19ZM25.6 14.08A24 24 0 0 0 3.5 38V54H11.5V46A8 8 0 0 1 27.5 46V54H35.5V37.49A16 16 0 0 1 25.6 14.08Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 9 60 46'%3E%3Cpath fill-rule='evenodd' d='M51.5 22A12 12 0 1 0 45.5 32.39V38A12 12 0 0 0 57.5 50A3 3 0 0 0 57.5 44A6 6 0 0 1 51.5 38ZM46.5 19A2.25 2.25 0 0 1 42 19A2.25 2.25 0 0 1 46.5 19ZM25.6 14.08A24 24 0 0 0 3.5 38V54H11.5V46A8 8 0 0 1 27.5 46V54H35.5V37.49A16 16 0 0 1 25.6 14.08Z'/%3E%3C/svg%3E") center/contain no-repeat;}
 /* Serie en pastilles, sous le chiffre : une par exercice reussi d'affilee,
    jusqu'a cinq ; la derniere gagnee arrive en rebondissant. */

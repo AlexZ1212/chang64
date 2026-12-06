@@ -1463,7 +1463,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Repasar el camino",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Te toca: juega la siguiente jugada de la idea.",
+"Your move. Find the next move of the idea.":"Te toca: juega la siguiente jugada de la idea.",
 "Another good move.":"También es una buena jugada.",
 "This move can be played, but there is a better one.":"Esta jugada se puede hacer, pero hay una mejor.",
 "That is not the next move of your idea. Try again.":"Esa no es la siguiente jugada de tu idea. Inténtalo de nuevo.",

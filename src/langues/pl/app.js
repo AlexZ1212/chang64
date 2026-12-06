@@ -430,7 +430,7 @@ module.exports = {
 "Create game":"Utwórz partię",
 "Undo my move":"Cofnij mój ruch",
 "Invite to chang64":"Zaproś do chang64",
-"Your move, then send the link.":"Wykonaj ruch, potem wyślij link.",
+"Your move, then send the link.":"Twój ruch: zagraj, potem wyślij link.",
 "Move saved. Send this link to your friend.":"Ruch zapisany. Wyślij ten link znajomemu.",
 "Checkmate. You win this one.":["Mat, ta partia jest twoja. Możesz się trochę pochwalić.","Mat, ta partia jest twoja! Znajomy jest ci winien rewanż.","Mat, ta partia jest twoja. Bądź miły w następnej wiadomości."],
 "Checkmate. Your friend wins.":["Mat, wygrywa twój znajomy. Czas poprosić o rewanż.","Mat, wygrywa twój znajomy. Zawsze jest następna partia.","Mat, tę partię wygrał znajomy. Weźmiesz rewanż?"],
@@ -1461,7 +1461,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Powtórz ścieżkę",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Twój ruch: zagraj kolejny ruch tego pomysłu.",
+"Your move. Find the next move of the idea.":"Twój ruch: zagraj kolejny ruch tego pomysłu.",
 "Another good move.":"To też dobry ruch.",
 "This move can be played, but there is a better one.":"Tak można zagrać, ale jest lepszy ruch.",
 "That is not the next move of your idea. Try again.":"To nie jest kolejny ruch twojego pomysłu. Spróbuj jeszcze raz.",

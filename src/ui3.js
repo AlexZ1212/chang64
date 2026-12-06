@@ -2372,7 +2372,7 @@ function debutEssaiSocle(m,ex){
     boardEl.classList.add("shake");
     setTimeout(()=>boardEl.classList.remove("shake"),340);
     /* faux : la raison propre a ce coup, ou "*" pour tout autre coup faux. */
-    debutStatut("lose",dansSuite?t("Not quite. Try again.")+" "+t("Your turn: play the next move of the idea."):second?t("Not quite. Try again.")+" "+(ex.ensuite||ex.consigne):(ex.faux&&(ex.faux[uci]||ex.faux["*"]))||(ex.aussi?t("This move costs you dearly. Try again."):t("Not quite. Try again."))+" "+(ex.mieux||ex.consigne));
+    debutStatut("lose",dansSuite?t("Not quite. Try again.")+" "+t("Your move. Find the next move of the idea."):second?t("Not quite. Try again.")+" "+(ex.ensuite||ex.consigne):(ex.faux&&(ex.faux[uci]||ex.faux["*"]))||(ex.aussi?t("This move costs you dearly. Try again."):t("Not quite. Try again."))+" "+(ex.mieux||ex.consigne));
     setTimeout(()=>{if(g===lecon.gen&&mode==="debut"&&!lecon.ok){marks=reperes();render();}},700);
     return;
   }
@@ -2402,7 +2402,7 @@ function debutSuite(ex,i,g){
   if(!ex.suite||i>=ex.suite.length){debutReussi(ex);return;}
   if(i%2===1){
     lecon.suite=i;lecon.occupe=false;legalCache=game.moves();marks={};
-    debutStatut("",t("Your turn: play the next move of the idea."));
+    debutStatut("",t("Your move. Find the next move of the idea."));
     render();
     return;
   }
@@ -2741,7 +2741,7 @@ abonner("progression","echelle",()=>{
   niveauVu=n;
 });
 /* ---------- Exercices (lot 4) ---------- */
-/* L'elephant devant le message (#exStatus::before) : saut sur une reussite,
+/* L'elephant devant le message (.status::before, anime dans les exercices et les finales) : saut sur une reussite,
    tete penchee sur une erreur. Web Animations sur le pseudo-element : le
    message est reecrit sans cesse (textContent, className), une classe
    posee dessus serait effacee aussitot. */

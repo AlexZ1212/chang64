@@ -57,7 +57,7 @@ const plis = (n, fautes) => "(function(){const F=" + JSON.stringify(fautes) + ",
   T("on passe a l'ecran d'exercice", w.eval("mode") === "puzzles" && w.eval("puzzle&&puzzle.id") === e1.id && w.eval("game.fen()") === e1.pj.f, w.eval("mode") + " " + w.eval("puzzle&&puzzle.id"));
   T("pas de motif affiche : « Tire de ta partie »", propre($("exTheme").textContent) === "Tiré de ta partie", $("exTheme").textContent);
   T("la consigne : le coup joue, trouve mieux", /^Tu avais joué .*f3\. Trouve mieux !$/.test(propre($("exQuest").textContent)), $("exQuest").textContent);
-  T("le camp au trait", propre($("exStatus").textContent) === "À toi. Les Blancs jouent.", $("exStatus").textContent);
+  T("le camp au trait", propre($("exStatus").textContent) === "À toi de jouer avec les Blancs.", $("exStatus").textContent);
   T("d'ou vient la position", propre($("exExplain").textContent) === "Partie du 20/11, coup 4.", $("exExplain").textContent);
   T("la bulle dit que le Niveau exercices ne bouge pas", /ne change pas ton Niveau exercices/.test(propre($("tipStrength").textContent)), $("tipStrength").textContent);
   jouer("a2a3");

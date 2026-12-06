@@ -47,7 +47,7 @@
     "partie": {
       "titre": "Partie contre l'ordinateur, echiquier, affichage",
       "tests": [
-        "check_abandon_ami", "check_acces_accessibilite", "check_jouer_sans_voir", "check_annonces_cases",
+        "check_a_toi", "check_abandon_ami", "check_acces_accessibilite", "check_jouer_sans_voir", "check_annonces_cases",
         "check_avertissement_stockage", "check_bandeau_recul", "check_bandeau_sans_pendule",
         "check_bloc_joueur", "check_clavier_ordinateur", "check_contours_pieces",
         "check_corrections_affichage", "check_couleur_aleatoire", "check_coup_feuille_page",

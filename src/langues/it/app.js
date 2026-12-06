@@ -430,7 +430,7 @@ module.exports = {
 "Create game":"Crea la partita",
 "Undo my move":"Annulla la mia mossa",
 "Invite to chang64":"Invita su chang64",
-"Your move, then send the link.":"Fai la tua mossa, poi manda il link.",
+"Your move, then send the link.":"Tocca a te: muovi, poi manda il link.",
 "Move saved. Send this link to your friend.":"Mossa salvata. Manda questo link al tuo amico.",
 "Checkmate. You win this one.":["Scacco matto, questa partita è tua. Puoi vantartene un po'.","Scacco matto, questa partita è tua! Il tuo amico ti deve una rivincita.","Scacco matto, questa partita è tua. Sii gentile nel prossimo messaggio."],
 "Checkmate. Your friend wins.":["Scacco matto, vince il tuo amico. È ora di chiedere la rivincita.","Scacco matto, vince il tuo amico. C'è sempre la prossima partita.","Scacco matto, questa la vince il tuo amico. Ti prendi la rivincita?"],
@@ -1461,7 +1461,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Ripassa il percorso",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Tocca a te: gioca la mossa successiva dell'idea.",
+"Your move. Find the next move of the idea.":"Tocca a te: gioca la mossa successiva dell'idea.",
 "Another good move.":"Buona mossa anche questa.",
 "This move can be played, but there is a better one.":"Questa mossa si può giocare, ma ce n'è una migliore.",
 "That is not the next move of your idea. Try again.":"Non è la mossa successiva della tua idea. Riprova.",

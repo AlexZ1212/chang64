@@ -99,7 +99,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
       if (ex.suite) for (let k = 0; k < ex.suite.length; k += 2) {
         await pause(820);
         if (k + 1 >= ex.suite.length) break;
-        T(nom + " : a toi de jouer la suite (coup " + (k + 2) + ")", ev("lecon.suite") === k + 1 && ev("lecon.occupe") === false && ev("lecon.ok") === false && /À toi : joue la suite de l'idée./.test(net($("debutStatus").textContent)), net($("debutStatus").textContent));
+        T(nom + " : a toi de jouer la suite (coup " + (k + 2) + ")", ev("lecon.suite") === k + 1 && ev("lecon.occupe") === false && ev("lecon.ok") === false && /À toi de jouer. Trouve la suite de l'idée./.test(net($("debutStatus").textContent)), net($("debutStatus").textContent));
         if (!fauxSuite) {
           fauxSuite = true;
           const n0 = ev("game.history.length");

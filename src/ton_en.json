@@ -139,9 +139,9 @@
   "The computer is on its way…"
  ],
  "Move taken back. Your turn.": [
-  "Move taken back. We'll pretend nothing happened. Your turn.",
-  "Move taken back. Nobody saw a thing. Your turn.",
-  "Undo done. Second chance, your turn."
+  "Move taken back. We'll pretend nothing happened. Your move.",
+  "Move taken back. Nobody saw a thing. Your move.",
+  "Undo done. Second chance, your move."
  ],
  "Checkmate. You win this one.": [
   "Checkmate, you win this one. Bragging rights are yours.",

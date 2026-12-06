@@ -1463,7 +1463,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Rever o caminho",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Sua vez: jogue o próximo lance da ideia.",
+"Your move. Find the next move of the idea.":"Sua vez: jogue o próximo lance da ideia.",
 "Another good move.":"Também é um bom lance.",
 "This move can be played, but there is a better one.":"Esse lance dá para jogar, mas há um melhor.",
 "That is not the next move of your idea. Try again.":"Esse não é o próximo lance da sua ideia. Tente de novo.",

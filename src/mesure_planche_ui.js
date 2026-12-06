@@ -520,6 +520,8 @@ async function passe(base, lang, L) {
         if (!o.bravo) await c.js(`(function(){${S.fermerBravo};})();1`).catch(() => {});
         if (!o.brut) await c.js(`window.__pl.avancer(300).then(()=>1)`).catch(() => {});
         const rel = JSON.parse(await c.js(RELEVE));
+        /* Une scene peut laisser son propre releve dans window.__releveScene (mesures d'un element precis). */
+        try { const x = await c.js("JSON.stringify(window.__releveScene||null)"); if (x && x !== "null") rel.scene = JSON.parse(x); } catch (e) {}
         if (rel.pictosMenu) { try { rel.pictosMenu = JSON.parse(await c.js(PICTOS_MENU)); } catch (e) { notes.push("pictos du menu : " + e.message.split("\n")[0]); } }
         const td = o.entier ? await c.js(tiroir) : null;
         if (td) {

@@ -430,7 +430,7 @@ module.exports = {
 "Create game":"Buat partai",
 "Undo my move":"Batalkan langkahku",
 "Invite to chang64":"Undang ke chang64",
-"Your move, then send the link.":"Langkahmu, lalu kirim tautannya.",
+"Your move, then send the link.":"Giliranmu: melangkah, lalu kirim tautannya.",
 "Move saved. Send this link to your friend.":"Langkah tersimpan. Kirim tautan ini ke temanmu.",
 "Checkmate. You win this one.":["Skakmat, partai ini milikmu. Boleh pamer sedikit.","Skakmat, partai ini milikmu! Temanmu berutang tanding ulang.","Skakmat, partai ini milikmu. Bersikaplah ramah di pesan berikutnya."],
 "Checkmate. Your friend wins.":["Skakmat, temanmu menang. Saatnya minta tanding ulang.","Skakmat, temanmu menang. Selalu ada partai berikutnya.","Skakmat, temanmu memenangkan yang ini. Mau balas dendam?"],
@@ -1461,7 +1461,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Ulangi jalurnya",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Giliranmu: mainkan langkah berikutnya dari ide ini.",
+"Your move. Find the next move of the idea.":"Giliranmu: mainkan langkah berikutnya dari ide ini.",
 "Another good move.":"Ini juga langkah bagus.",
 "This move can be played, but there is a better one.":"Langkah ini bisa dimainkan, tetapi ada yang lebih baik.",
 "That is not the next move of your idea. Try again.":"Itu bukan langkah berikutnya dari idemu. Coba lagi.",

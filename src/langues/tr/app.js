@@ -430,7 +430,7 @@ module.exports = {
 "Create game":"Oyunu oluştur",
 "Undo my move":"Hamlemi geri al",
 "Invite to chang64":"chang64'e davet et",
-"Your move, then send the link.":"Hamleni yap, sonra bağlantıyı gönder.",
+"Your move, then send the link.":"Sıra sende: oyna, sonra bağlantıyı gönder.",
 "Move saved. Send this link to your friend.":"Hamle kaydedildi. Bu bağlantıyı arkadaşına gönder.",
 "Checkmate. You win this one.":["Şah mat, bu oyun senin. Biraz övünebilirsin.","Şah mat, bu oyun senin! Arkadaşın sana bir rövanş borçlu.","Şah mat, bu oyun senin. Bir sonraki mesajında nazik ol."],
 "Checkmate. Your friend wins.":["Şah mat, arkadaşın kazandı. Rövanş isteme zamanı.","Şah mat, arkadaşın kazandı. Her zaman bir sonraki oyun var.","Şah mat, bunu arkadaşın kazandı. Rövanşı alacak mısın?"],
@@ -1461,7 +1461,7 @@ module.exports = {
 /* Bouton de l'accueil vers Apprendre (2026-11-24) */
 "Review the path":"Yolu yeniden gözden geçir",
 /* Apprendre : le joueur joue toute la sequence (2026-11-24) */
-"Your turn: play the next move of the idea.":"Sıra sende: fikrin sonraki hamlesini oyna.",
+"Your move. Find the next move of the idea.":"Sıra sende: fikrin sonraki hamlesini oyna.",
 "Another good move.":"Bu da iyi bir hamle.",
 "This move can be played, but there is a better one.":"Bu hamle oynanabilir ama daha iyisi var.",
 "That is not the next move of your idea. Try again.":"Bu, fikrinin sonraki hamlesi değil. Tekrar dene.",

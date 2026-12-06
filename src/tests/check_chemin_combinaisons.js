@@ -91,7 +91,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
         if (faux) {
           const s0 = ev("window.__sons"), n0 = ev("game.history.length");
           await jouer(faux);
-          T(nom + " : dans la suite, " + faux + " est refuse sans rien jouer", ev("lecon.ok") === false && ev("game.history.length") === n0 && ev("window.__sons") - s0 === 1 && net($("debutStatus").textContent).endsWith(" " + net(ev("t('Your turn: play the next move of the idea.')"))), $("debutStatus").textContent);
+          T(nom + " : dans la suite, " + faux + " est refuse sans rien jouer", ev("lecon.ok") === false && ev("game.history.length") === n0 && ev("window.__sons") - s0 === 1 && net($("debutStatus").textContent).endsWith(" " + net(ev("t('Your move. Find the next move of the idea.')"))), $("debutStatus").textContent);
         }
       }
       /* Les autres coups releves (suiteAussi) : l'exercice est reussi tout de suite. */

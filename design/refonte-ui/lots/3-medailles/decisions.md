@@ -85,3 +85,17 @@ Vu en mesurant, pas touché :
 - des dessins qui ne passent pas par `ajuster.js` (absents de `symboles.json`) sont un peu hauts ou bas dans leur boîte : `mb_top10` et `_profil` (2,2 trop haut), `mb_defi` (1,2 trop haut), `_bilan` (0,9 trop bas), `fete_0801` (0,75 trop haut).
 
 Refaire : `cd src && node -r <pont des modules> ../design/refonte-ui/lots/3-medailles/centrage_mesure.js` (mesure des 34 pictos), puis `planche_centrage.js` (planche 19).
+
+## « Contre un ami » : les deux pions au milieu (planche 20)
+
+Réponse d'Alexandre à la question de la planche 19 : oui pour « Contre un ami », les sept autres restent tels quels.
+
+Les deux pions remontent de 2 unités (`ami` dans `src/pictos_build.js`). Le même dessin sert à trois endroits, qui changent ensemble : la carte de Jouer, le carré des parties en cours, la ligne « Parties en cours » du menu.
+
+| Mesuré dans le navigateur | Avant | Après |
+|---|---|---|
+| Milieu du dessin dans sa boîte de 48 | 2 trop bas | au milieu |
+| Carré : vide au-dessus et au-dessous des pions | 19,5 et 16,9 | 18,2 et 18,2 |
+| Menu : vide au-dessus et au-dessous des pions | 17,7 et 16 | 16,9 et 16,9 |
+
+Dans le carré, la tête du pion de droite reste à plus de 8 points de la pastille du nombre. Contrôle : `check_medailles_vide` garde aussi « Contre un ami » au milieu. Refaire : `scenes_centrage.js` (groupe `ami`), puis `planche_ami.js`.

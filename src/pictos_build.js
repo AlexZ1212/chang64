@@ -86,7 +86,8 @@ const accentDessin = (d, s, c, y) => '<g transform="translate(' + (c || 14.5) + 
    design/refonte-ui/lots/3-medailles/pictos_main.js : ne pas les retoucher a la main. */
 const P = {
   ordinateur: '<g transform="scale(1.06)">' + piece("n", -7.25, 8.194, .837) + accentDessin(DESSINS.puce, .405, 12.25, -13.5) + "</g>",
-  ami: piece("p", -10, 1.5, .92) + piece("p", 10, 1.5, .92),
+  /* Les deux pions etaient 2 unites trop bas dans la boite (2026-12-06, planche 19, accord d'Alexandre) : remontes au milieu. */
+  ami: piece("p", -10, -.5, .92) + piece("p", 10, -.5, .92),
   enligne: '<g transform="scale(1.06)">' + piece("p", -8.19, 4.469, 1.063) + accentDessin(DESSINS.globe, .436, 11.31, -13.5) + "</g>",
   exercices: glyphe("solved_1", true),
   jour: '<g transform="scale(.94)">' + DESSINS.calendrier + "</g>",

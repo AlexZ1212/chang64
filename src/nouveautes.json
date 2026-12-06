@@ -1,6 +1,49 @@
 [
  {
   "d": "2026-12-06",
+  "en": [
+   "Blocks of the same width",
+   "On a phone, the blocks of Solve and of the lessons are now as wide as those of a game. On a computer, the Solve menu takes the full width, like those of Play and Analyse."
+  ],
+  "fr": [
+   "Des blocs de la même largeur",
+   "Sur téléphone, les blocs de Résoudre et des leçons ont maintenant la même largeur que ceux d'une partie. Sur ordinateur, le menu de Résoudre prend toute la largeur, comme ceux de Jouer et d'Analyser."
+  ],
+  "es": [
+   "Bloques del mismo ancho",
+   "En el teléfono, los bloques de Resolver y de las lecciones tienen ahora el mismo ancho que los de una partida. En el ordenador, el menú de Resolver ocupa todo el ancho, como los de Jugar y Analizar."
+  ],
+  "pt": [
+   "Blocos com a mesma largura",
+   "No telemóvel, os blocos de Resolver e das lições têm agora a mesma largura que os de uma partida. No computador, o menu de Resolver ocupa toda a largura, como os de Jogar e Analisar."
+  ],
+  "de": [
+   "Blöcke in gleicher Breite",
+   "Auf dem Handy sind die Blöcke in Lösen und in den Lektionen jetzt so breit wie die einer Partie. Am Computer nutzt das Menü von Lösen die ganze Breite, wie die von Spielen und Analysieren."
+  ],
+  "ru": [
+   "Блоки одной ширины",
+   "На телефоне блоки во вкладке «Решать» и в уроках теперь той же ширины, что и в партии. На компьютере меню вкладки «Решать» занимает всю ширину, как во вкладках «Играть» и «Анализ»."
+  ],
+  "it": [
+   "Blocchi della stessa larghezza",
+   "Sul telefono, i blocchi di Risolvi e delle lezioni ora hanno la stessa larghezza di quelli di una partita. Sul computer, il menu di Risolvi occupa tutta la larghezza, come quelli di Gioca e Analizza."
+  ],
+  "tr": [
+   "Aynı genişlikte bloklar",
+   "Telefonda Çöz sekmesindeki ve derslerdeki bloklar artık bir oyundaki bloklarla aynı genişlikte. Bilgisayarda Çöz menüsü, Oyna ve Analiz et menüleri gibi tüm genişliği kaplıyor."
+  ],
+  "pl": [
+   "Bloki tej samej szerokości",
+   "Na telefonie bloki w zakładce Rozwiąż i w lekcjach mają teraz tę samą szerokość co w partii. Na komputerze menu zakładki Rozwiąż zajmuje całą szerokość, tak jak w zakładkach Graj i Analizuj."
+  ],
+  "id": [
+   "Blok dengan lebar yang sama",
+   "Di ponsel, blok di tab Pecahkan dan di pelajaran kini selebar blok dalam sebuah partai. Di komputer, menu Pecahkan memakai seluruh lebar, seperti menu Main dan Analisis."
+  ]
+ },
+ {
+  "d": "2026-12-06",
   "attend": "tournois",
   "en": [
    "Podium medals",

@@ -219,7 +219,7 @@
         "check_contraste_texte", "check_datation", "check_date_application",
         "check_echiquier_anime", "check_finales_animees", "check_identite", "check_indexnow",
         "check_liens_corrompus", "check_marque_pages_statiques", "check_meta_descriptions",
-        "check_navigation", "check_navigation_sections", "check_pages_ouvertures_bilingues",
+        "check_navigation", "check_navigation_sections", "check_pages_a_lire", "check_pages_ouvertures_bilingues",
         "check_pied_de_page", "check_points_d_entree", "check_recherche_ouvertures",
         "check_redirections_exercices", "check_seo_entete", "check_texte_alternatif",
         "check_textes_dupliques", "check_urls_indexees",

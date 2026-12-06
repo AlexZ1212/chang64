@@ -39,7 +39,13 @@ const piece = (t, x, y, s, creux) => {
 /* Meme poids visuel partout : un dessin seul occupe 80 % de la boite, un dessin compose (piece + accent) toute la boite. */
 const nu = k => M[k][1].replace(/<g data-cale="1" transform="[^"]*">/, "<g>");
 const POIDS = { solved_1: 1.08, duel_gagne: 1, sprint_10: .86, debut_fini: .86 };
-const glyphe = k => '<g transform="scale(' + (POIDS[k] || (/data-accent|scale(.6)/.test(M[k][1]) ? 1.06 : .8)) + ')">' + nu(k) + "</g>";
+/* Le meme dessin, avec le decalage qui le met au milieu de sa medaille (le
+   « translate » du calage) mais sans son agrandissement : pour un picto dont
+   le dessin n'est pas centre de lui-meme (2026-12-06 : la cible d'« Exercices »
+   depassait de sa boite a droite, la broche d'« Enfilade » etait trop haute). */
+const centre = k => M[k][1].replace(/<g data-cale="1" transform="scale\([^)]*\) (translate\([^)]*\))">/, '<g transform="$1">');
+/* c : vrai pour garder le centrage de la medaille. */
+const glyphe = (k, c) => '<g transform="scale(' + (POIDS[k] || (/data-accent|scale(.6)/.test(M[k][1]) ? 1.06 : .8)) + ')">' + (c ? centre(k) : nu(k)) + "</g>";
 const accent = (k, s) => '<g transform="translate(14.5 -14.5) scale(' + (s || .5) + ')">' + nu(k) + "</g>";
 /* Dessins nouveaux (2026-11-19), dans le style des medailles : aplats, les
    jours se font dans la couleur du fond (--oeil). Boite de 48 centree. */
@@ -82,7 +88,7 @@ const P = {
   ordinateur: '<g transform="scale(1.06)">' + piece("n", -7.25, 8.194, .837) + accentDessin(DESSINS.puce, .405, 12.25, -13.5) + "</g>",
   ami: piece("p", -10, 1.5, .92) + piece("p", 10, 1.5, .92),
   enligne: '<g transform="scale(1.06)">' + piece("p", -8.19, 4.469, 1.063) + accentDessin(DESSINS.globe, .436, 11.31, -13.5) + "</g>",
-  exercices: glyphe("solved_1"),
+  exercices: glyphe("solved_1", true),
   jour: '<g transform="scale(.94)">' + DESSINS.calendrier + "</g>",
   defi: glyphe("duel_gagne"),
   erreurs: glyphe("lec_rancunier"),
@@ -115,7 +121,7 @@ const P = {
    picto a gauche) : chaque tuile porte le dessin de la medaille de son motif,
    comme les cartes de Resoudre portent celui d'un badge. */
 for (const k of ["winning_capture", "knight_fork", "pawn_fork", "pin", "skewer", "deflection", "double_attack", "quiet_move", "back_rank_mate", "mate_in_one", "mate_in_two", "mate_in_three"])
-  if (M["theme_" + k]) P["motif_" + k] = glyphe("theme_" + k);
+  if (M["theme_" + k]) P["motif_" + k] = glyphe("theme_" + k, true);
 /* Poids (27/11) : les pieces reviennent dans beaucoup de pictos (le roi des
    trois mats, la dame, le pion...), et chacune y recopiait son trace entier.
    Chaque trace long (d="...") present au moins deux fois n'est plus ecrit

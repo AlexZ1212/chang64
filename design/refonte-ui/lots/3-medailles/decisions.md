@@ -63,3 +63,25 @@ node planche.js                 (planches 12 à 15)
 node planche_cas.js             (planches 16 et 17)
 cd src && node mesure_planche_ui.js --scenes-de=../design/refonte-ui/lots/3-medailles/scenes.js --largeurs=360,1280 --langues=fr --sortie=../design/refonte-ui/captures/lot3-medailles-apres
 ```
+
+## Suite du 6 décembre : trois dessins remis au milieu (planche 19)
+
+Demande d'Alexandre après le lot (« Occupe t'en quand tu as un moment »).
+
+| Quoi | Avant | Après |
+|---|---|---|
+| Carte « Exercices » de Résoudre | milieu à 2,9 à droite et 1,4 trop bas, dépasse de 0,1 à droite | au milieu, dans sa boîte |
+| Tuile « Enfilade » | 1,8 trop haut | au milieu |
+| Tuile « Fourchette de pion » (même cause) | 0,5 trop haut | au milieu |
+| Médaille « Bâtisseur » (`milieu_fini`) | marteau à 2,25 à droite et 0,75 trop haut | calée par `ajuster.js`, au milieu |
+
+Comment : dans `src/pictos_build.js`, `glyphe(k, true)` garde le décalage qui met le dessin au milieu de sa médaille (il n'enlève que l'agrandissement propre à la médaille ronde). La carte « Exercices » et les douze tuiles de « Travailler un motif » passent par là ; dix tuiles avaient déjà un décalage nul et ne changent pas.
+
+Contrôles : `check_medailles_vide` (3 de plus, 16 OK) ; mesuré aussi dans le navigateur (`scenes_centrage.js`).
+
+Vu en mesurant, pas touché :
+
+- huit autres pictos ont leur milieu à plus d'un demi-point du centre (planche 19, a à h) : Contre un ami (2,0 trop bas), Tes parties (1,6 à gauche), Règles du jeu (1,3 trop bas), Erreurs à revoir (1,2 à gauche), Composer une position, Charger une partie, Bibliothèque, Exercice du jour (moins de 1). Pour les deux flèches rondes, le rond est déjà au milieu : c'est la pointe qui dépasse. À trancher par Alexandre ;
+- des dessins qui ne passent pas par `ajuster.js` (absents de `symboles.json`) sont un peu hauts ou bas dans leur boîte : `mb_top10` et `_profil` (2,2 trop haut), `mb_defi` (1,2 trop haut), `_bilan` (0,9 trop bas), `fete_0801` (0,75 trop haut).
+
+Refaire : `cd src && node -r <pont des modules> ../design/refonte-ui/lots/3-medailles/centrage_mesure.js` (mesure des 34 pictos), puis `planche_centrage.js` (planche 19).

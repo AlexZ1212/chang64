@@ -76,6 +76,25 @@ const a2 = x => Math.round(x * 100) / 100;
     }
     T("ordinateur, enligne, pieges : au moins " + D.VIDE + " de vide", main.every(m => m[1] >= D.VIDE), main);
     T("ordinateur, enligne, pieges : le petit dessin a la taille des autres (17 a 19 dans la carte)", main.every(m => m[2] >= 17 && m[2] <= 19), main);
+    /* 2026-12-06, remarque d'Alexandre : la cible d'« Exercices » depassait de
+       sa boite a droite et n'etait pas au milieu, la broche d'« Enfilade »
+       etait trop haute. La carte et les douze tuiles de « Travailler un
+       motif » gardent le centrage de leur medaille. */
+    const tuiles = ["exercices"].concat(Object.keys(P).filter(k => /^motif_/.test(k))), pasAuMilieu = [], sortis = [];
+    for (const k of tuiles) {
+      const e = await D.encre(P[k]);
+      if (Math.max(-e.x0, e.x1, -e.y0, e.y1) > 24.01) sortis.push([k, a2(e.x0), a2(e.x1), a2(e.y0), a2(e.y1)]);
+      if (Math.abs(e.cx) > .3 || Math.abs(e.cy) > .3) pasAuMilieu.push([k, a2(e.cx), a2(e.cy)]);
+    }
+    T("« Exercices » et les douze tuiles de motifs tiennent dans leur boite (" + tuiles.length + ")", tuiles.length === 13 && sortis.length === 0, sortis);
+    T("« Exercices » et les douze tuiles de motifs sont au milieu de leur boite", pasAuMilieu.length === 0, pasAuMilieu);
+    /* La medaille « Batisseur » (milieu_fini) n'etait jamais passee par l'outil
+       de calage (design/badges/ajuster.js) : son marteau etait a 2,25 a droite
+       et 0,75 trop haut. */
+    {
+      const e = await D.encre(M.milieu_fini[1]);
+      T("« Batisseur » est calee, son marteau au milieu de la medaille", /^<g data-cale="1" transform="scale\(1\.000\) translate\(-2\.25 0\.75\)">/.test(M.milieu_fini[1]) && Math.abs(e.cx) <= .3 && Math.abs(e.cy) <= .3, [a2(e.cx), a2(e.cy)]);
+    }
   }
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   process.exit(ko ? 1 : 0);

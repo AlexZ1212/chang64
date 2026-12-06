@@ -147,7 +147,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
   T("toucher l'interrupteur : le navigateur pose sa question, une fois", p.demandes === 1);
   T("l'appareil s'abonne avec la cle du site, pour des notifications visibles", p.abonnements.length === 1 && p.abonnements[0].userVisibleOnly === true && Buffer.from(p.abonnements[0].applicationServerKey).toString("base64url") === CLE);
   const a = notifs()[0] && notifs()[0].abonner;
-  T("le serveur recoit l'adresse, les deux cles, la langue, le decalage horaire et corr: 1 (2026-12-01), rien d'autre", !!a && a.endpoint === "https://fcm.googleapis.com/fcm/send/essai" && a.p256dh === "P".repeat(87) && a.auth === "S".repeat(22) && a.langue === "fr" && a.fuseau === -new Date().getTimezoneOffset() && a.corr === 1 && Object.keys(a).sort().join() === "auth,corr,endpoint,fuseau,langue,p256dh", a);
+  T("le serveur recoit l'adresse, les deux cles, la langue, le decalage horaire, corr: 1 (2026-12-01) et jour: 0 (rappel de l'exercice du jour, 2026-12-06), rien d'autre", !!a && a.endpoint === "https://fcm.googleapis.com/fcm/send/essai" && a.p256dh === "P".repeat(87) && a.auth === "S".repeat(22) && a.langue === "fr" && a.fuseau === -new Date().getTimezoneOffset() && a.corr === 1 && a.jour === 0 && Object.keys(a).sort().join() === "auth,corr,endpoint,fuseau,jour,langue,p256dh", a);
   T("l'interrupteur est allume, avec sa precision", $("notifsBascule").getAttribute("aria-checked") === "true" && net($("notifsNote").textContent) === "Sur cet appareil, jamais entre 22 h et 8 h." && !cache("notifsNote"));
   /* La partie rouverte : ses notifications s'effacent de l'appareil. */
   w.eval("corrOuvrir('" + ID + "')");

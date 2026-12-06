@@ -672,6 +672,7 @@ async function directGuetter() {
   const nouvelles = await directNouvelles(), liste = nouvelles.liste;
   if (nouvelles.ok && typeof corrRecu === "function") corrRecu(nouvelles.corr);
   if (nouvelles.ok && typeof notifsCle === "function") notifsCle(nouvelles.push);
+  if (nouvelles.ok && typeof rjServeur === "function") rjServeur(nouvelles.pushJour);
   if (occupe()) return;
   const inv = liste.find(x => x && !directDeclinees[x.id] && /^[a-z2-9]{12}$/.test(x.id));
   if (!inv || (directId && !(directE && directE.phase === "fin")) || (typeof duelOccupe === "function" && duelOccupe())) return;

@@ -90,7 +90,7 @@
  *   {t:"erreur", e:"limite"|"coup"}.
  */
 import moteur from "../engine.js";
-import { prevenir, rattraper, cleSiPret, notifsEcrire } from "./notifs.js";
+import { prevenir, rattraper, cleSiPret, notifsEcrire, jourPresent } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
@@ -101,6 +101,8 @@ import { SORTE_CLASSE } from "../functions/api/groupe/regles.js";
 import { Arene, areneRepondre, nomArene, PREMIER_COUP_TOURNOI, ouvertA } from "./arene.js";
 /* Rappel des tournois (2026-12-01) : a 16 h 50 a Paris, l'entree ouvre (rappels.js). */
 import { rappelsLancer, rappelsDebut, rappelsEnCours, rappelsAlarme, CRONS_RAPPEL } from "./rappels.js";
+/* Rappel de l'exercice du jour (2026-12-06) : a 19 h a l'heure de l'appareil, s'il n'est pas fait (jour.js). */
+import { jourLancer, jourDebut, jourEnCours, jourAlarme } from "./jour.js";
 const { Game, pType, pColor, K } = moteur;
 
 const COOKIE = "__Secure-c64";
@@ -531,6 +533,8 @@ async function repondre(request, env, ctx) {
     /* Notifications en place : la cle publique du site, pour l'interrupteur. */
     const cle = await cleSiPret(env, now);
     if (cle) rep.push = cle;
+    /* Le rappel de l'exercice du jour peut etre propose (colonne en place). */
+    if (cle && await jourPresent(env, now)) rep.pushJour = 1;
     return json(rep);
   }
 
@@ -647,6 +651,9 @@ export default {
       try { const l = await env.DB.prepare("SELECT dernier FROM balayages WHERE id = 1").first(); if (l && l.dernier > 0) dernier = l.dernier; } catch (e) {}
       await rattraper(env, dernier, now);
     } catch (e) {}
+    /* Rappel de l'exercice du jour (2026-12-06) : les appareils chez qui il
+       est 19 h, si l'exercice n'est pas fait. Ne leve jamais d'erreur. */
+    await jourLancer(env, Date.now());
     /* Temoin (2026-11-22) : l'heure du dernier passage, dans la table
        balayages (une seule ligne). Cloudflare n'affichait aucune execution du
        declencheur : c'est le moyen de savoir s'il tourne. Rien de personnel.
@@ -1026,6 +1033,8 @@ export class Partie {
     if (url.pathname.startsWith("/arene-")) return this.arene().fetch(request, url, now);
     /* Rappel des tournois : cet objet est « rappels-<id> » (rappels.js). */
     if (url.pathname === "/rappels-lancer") return rappelsDebut(this.ctx, this.env, now, url.searchParams.get("id") || "");
+    /* Rappel de l'exercice du jour : cet objet est « jour-<heure> » (jour.js). */
+    if (url.pathname === "/jour-lancer") return jourDebut(this.ctx, this.env, now, url.searchParams.get("h") || "");
     const p = await this.lire();
 
     /* Tournois : l'arene cree une partie, ses deux joueurs deja assis. Le
@@ -1328,7 +1337,11 @@ export class Partie {
   async alarm() {
     const now = Date.now(), p = await this.lire();
     /* Pas de partie ici : c'est peut-etre le reveil d'une arene (arene.js). */
-    if (!p) return (await rappelsEnCours(this.ctx)) ? rappelsAlarme(this.ctx, this.env, now) : this.arene().alarme(now);
+    if (!p) {
+      if (await rappelsEnCours(this.ctx)) return rappelsAlarme(this.ctx, this.env, now);
+      if (await jourEnCours(this.ctx)) return jourAlarme(this.ctx, this.env, now);
+      return this.arene().alarme(now);
+    }
     p.alarme = 0;
     /* Partie de tournoi finie dont l'arene n'a pas encore accuse reception : on rappelle. */
     if (p.ar && p.phase === "fin" && !p.arDit && (p.arN || 0) < 6 && now < this.echeance()) {

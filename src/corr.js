@@ -54,6 +54,7 @@ async function corrActualiser() {
   const n = await directNouvelles();
   if (n.ok) corrRecu(n.corr);
   if (n.ok && typeof notifsCle === "function") notifsCle(n.push);
+  if (n.ok && typeof rjServeur === "function") rjServeur(n.pushJour);
 }
 function corrBientot() {
   clearTimeout(corrMinuteur);

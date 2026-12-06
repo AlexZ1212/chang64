@@ -428,7 +428,12 @@ CREATE TABLE IF NOT EXISTS abonnements (
   -- Les avis des parties par correspondance, voulus sur cet appareil (2026-12-01) :
   -- 0 quand l appareil ne s est abonne que pour le rappel des tournois. Ajoutee
   -- en production par : ALTER TABLE abonnements ADD COLUMN corr INTEGER NOT NULL DEFAULT 1;
-  corr INTEGER NOT NULL DEFAULT 1
+  corr INTEGER NOT NULL DEFAULT 1,
+  -- Le rappel de l exercice du jour, voulu sur cet appareil (2026-12-06) :
+  -- 1 = un avis a 19 h, heure de l appareil, si l exercice du jour n est pas
+  -- fait ; 0 = non. A ajouter en production, apres l accord d Alexandre, par :
+  --   ALTER TABLE abonnements ADD COLUMN jour INTEGER NOT NULL DEFAULT 0;
+  jour INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS abonnements_compte ON abonnements (compte_id);
 

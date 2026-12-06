@@ -1,48 +1,5 @@
 [
  {
-  "d": "2026-12-06",
-  "en": [
-   "Opening trainer",
-   "Learn the first moves of six openings by heart: the Italian, the Scotch and the London System with White; e5 against e4, the Scandinavian and d5 against d4 with Black. You play the line, an arrow shows each new move with its idea, and the site corrects you as soon as you leave it. Each line comes back after 1, 3, 7 and 21 days. It is in Solve, Openings."
-  ],
-  "fr": [
-   "L’entraîneur d’ouvertures",
-   "Apprends par cœur les premiers coups de six ouvertures : l’italienne, l’écossaise et le système de Londres avec les Blancs ; e5 contre e4, la scandinave et d5 contre d4 avec les Noirs. Tu joues la ligne, une flèche montre chaque nouveau coup avec son idée, et le site te reprend dès que tu en sors. Chaque ligne revient après 1, 3, 7 et 21 jours. C’est dans Résoudre, Ouvertures."
-  ],
-  "es": [
-   "El entrenador de aperturas",
-   "Apréndete de memoria los primeros movimientos de seis aperturas: la italiana, la escocesa y el sistema Londres con blancas; e5 contra e4, la escandinava y d5 contra d4 con negras. Juegas la línea, una flecha muestra cada movimiento nuevo con su idea, y el sitio te corrige en cuanto te sales de ella. Cada línea vuelve al cabo de 1, 3, 7 y 21 días. Está en Resolver, Aperturas."
-  ],
-  "pt": [
-   "O treinador de aberturas",
-   "Decore os primeiros lances de seis aberturas: a Italiana, a Escocesa e o Sistema Londres de brancas; e5 contra e4, a Escandinava e d5 contra d4 de pretas. Você joga a linha, uma seta mostra cada lance novo com sua ideia, e o site corrige você assim que sai dela. Cada linha volta depois de 1, 3, 7 e 21 dias. Fica em Resolver, Aberturas."
-  ],
-  "de": [
-   "Der Eröffnungstrainer",
-   "Lerne die ersten Züge von sechs Eröffnungen auswendig: Italienisch, Schottisch und das Londoner System mit Weiß; e5 gegen e4, Skandinavisch und d5 gegen d4 mit Schwarz. Du spielst die Variante, ein Pfeil zeigt jeden neuen Zug mit seiner Idee, und die Seite korrigiert dich, sobald du sie verlässt. Jede Variante kommt nach 1, 3, 7 und 21 Tagen wieder. Du findest ihn unter Lösen, Eröffnungen."
-  ],
-  "ru": [
-   "Тренажёр дебютов",
-   "Выучи наизусть первые ходы шести дебютов: итальянскую партию, шотландскую партию и Лондонскую систему за белых; e5 против e4, скандинавскую защиту и d5 против d4 за чёрных. Ты играешь вариант, стрелка показывает каждый новый ход и его идею, а сайт поправляет тебя, как только ты из него выходишь. Каждый вариант возвращается через 1, 3, 7 и 21 день. Это в разделе «Решать», «Дебюты»."
-  ],
-  "it": [
-   "L’allenatore di aperture",
-   "Impara a memoria le prime mosse di sei aperture: l’italiana, la scozzese e il sistema Londra con il Bianco; e5 contro e4, la scandinava e d5 contro d4 con il Nero. Giochi la linea, una freccia mostra ogni mossa nuova con la sua idea, e il sito ti corregge appena ne esci. Ogni linea torna dopo 1, 3, 7 e 21 giorni. Lo trovi in Risolvi, Aperture."
-  ],
-  "tr": [
-   "Açılış antrenörü",
-   "Altı açılışın ilk hamlelerini ezberle: beyazla İtalyan oyunu, İskoç oyunu ve Londra sistemi; siyahla e4'e karşı e5, İskandinav savunması ve d4'e karşı d5. Varyantı sen oynarsın, bir ok her yeni hamleyi fikriyle gösterir ve varyanttan çıktığın anda site seni düzeltir. Her varyant 1, 3, 7 ve 21 gün sonra geri gelir. Çöz, Açılışlar bölümünde."
-  ],
-  "pl": [
-   "Trener debiutów",
-   "Naucz się na pamięć pierwszych ruchów sześciu debiutów: partii włoskiej, partii szkockiej i systemu londyńskiego białymi; e5 przeciw e4, obrony skandynawskiej i d5 przeciw d4 czarnymi. Grasz wariant, strzałka pokazuje każdy nowy ruch z jego ideą, a strona poprawia cię, gdy tylko z niego zejdziesz. Każdy wariant wraca po 1, 3, 7 i 21 dniach. Znajdziesz go w Rozwiąż, Debiuty."
-  ],
-  "id": [
-   "Pelatih pembukaan",
-   "Hafalkan langkah-langkah pertama enam pembukaan: Italia, Skotlandia, dan Sistem London dengan Putih; e5 melawan e4, Skandinavia, dan d5 melawan d4 dengan Hitam. Kamu memainkan variasinya, sebuah panah menunjukkan setiap langkah baru beserta idenya, dan situs ini mengoreksimu begitu kamu keluar darinya. Setiap variasi kembali setelah 1, 3, 7, dan 21 hari. Ada di Pecahkan, Pembukaan."
-  ]
- },
- {
   "d": "2026-12-05",
   "attend": "tournois",
   "en": [
@@ -84,6 +41,49 @@
   "id": [
    "Turnamen kelas",
    "Guru kini dapat memulai turnamen untuk kelas atau klubnya: saat itu juga atau pada waktu pilihan, dalam Blitz 3+2, Blitz 5+3, atau Rapid 10+5, selama 20 sampai 60 menit. Hanya anggota kelas yang masuk, dan murid dengan profil pribadi dapat ikut bermain. Guru mengikuti peringkat secara langsung dan dapat menampilkannya dalam ukuran besar. Ada di Menu, Kelas-kelasku; murid menemukannya di Main dan di Kelasku."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "Opening trainer",
+   "Learn the first moves of six openings by heart: the Italian, the Scotch and the London System with White; e5 against e4, the Scandinavian and d5 against d4 with Black. You play the line, an arrow shows each new move with its idea, and the site corrects you as soon as you leave it. Each line comes back after 1, 3, 7 and 21 days. It is in Solve, Openings."
+  ],
+  "fr": [
+   "L’entraîneur d’ouvertures",
+   "Apprends par cœur les premiers coups de six ouvertures : l’italienne, l’écossaise et le système de Londres avec les Blancs ; e5 contre e4, la scandinave et d5 contre d4 avec les Noirs. Tu joues la ligne, une flèche montre chaque nouveau coup avec son idée, et le site te reprend dès que tu en sors. Chaque ligne revient après 1, 3, 7 et 21 jours. C’est dans Résoudre, Ouvertures."
+  ],
+  "es": [
+   "El entrenador de aperturas",
+   "Apréndete de memoria los primeros movimientos de seis aperturas: la italiana, la escocesa y el sistema Londres con blancas; e5 contra e4, la escandinava y d5 contra d4 con negras. Juegas la línea, una flecha muestra cada movimiento nuevo con su idea, y el sitio te corrige en cuanto te sales de ella. Cada línea vuelve al cabo de 1, 3, 7 y 21 días. Está en Resolver, Aperturas."
+  ],
+  "pt": [
+   "O treinador de aberturas",
+   "Decore os primeiros lances de seis aberturas: a Italiana, a Escocesa e o Sistema Londres de brancas; e5 contra e4, a Escandinava e d5 contra d4 de pretas. Você joga a linha, uma seta mostra cada lance novo com sua ideia, e o site corrige você assim que sai dela. Cada linha volta depois de 1, 3, 7 e 21 dias. Fica em Resolver, Aberturas."
+  ],
+  "de": [
+   "Der Eröffnungstrainer",
+   "Lerne die ersten Züge von sechs Eröffnungen auswendig: Italienisch, Schottisch und das Londoner System mit Weiß; e5 gegen e4, Skandinavisch und d5 gegen d4 mit Schwarz. Du spielst die Variante, ein Pfeil zeigt jeden neuen Zug mit seiner Idee, und die Seite korrigiert dich, sobald du sie verlässt. Jede Variante kommt nach 1, 3, 7 und 21 Tagen wieder. Du findest ihn unter Lösen, Eröffnungen."
+  ],
+  "ru": [
+   "Тренажёр дебютов",
+   "Выучи наизусть первые ходы шести дебютов: итальянскую партию, шотландскую партию и Лондонскую систему за белых; e5 против e4, скандинавскую защиту и d5 против d4 за чёрных. Ты играешь вариант, стрелка показывает каждый новый ход и его идею, а сайт поправляет тебя, как только ты из него выходишь. Каждый вариант возвращается через 1, 3, 7 и 21 день. Это в разделе «Решать», «Дебюты»."
+  ],
+  "it": [
+   "L’allenatore di aperture",
+   "Impara a memoria le prime mosse di sei aperture: l’italiana, la scozzese e il sistema Londra con il Bianco; e5 contro e4, la scandinava e d5 contro d4 con il Nero. Giochi la linea, una freccia mostra ogni mossa nuova con la sua idea, e il sito ti corregge appena ne esci. Ogni linea torna dopo 1, 3, 7 e 21 giorni. Lo trovi in Risolvi, Aperture."
+  ],
+  "tr": [
+   "Açılış antrenörü",
+   "Altı açılışın ilk hamlelerini ezberle: beyazla İtalyan oyunu, İskoç oyunu ve Londra sistemi; siyahla e4'e karşı e5, İskandinav savunması ve d4'e karşı d5. Varyantı sen oynarsın, bir ok her yeni hamleyi fikriyle gösterir ve varyanttan çıktığın anda site seni düzeltir. Her varyant 1, 3, 7 ve 21 gün sonra geri gelir. Çöz, Açılışlar bölümünde."
+  ],
+  "pl": [
+   "Trener debiutów",
+   "Naucz się na pamięć pierwszych ruchów sześciu debiutów: partii włoskiej, partii szkockiej i systemu londyńskiego białymi; e5 przeciw e4, obrony skandynawskiej i d5 przeciw d4 czarnymi. Grasz wariant, strzałka pokazuje każdy nowy ruch z jego ideą, a strona poprawia cię, gdy tylko z niego zejdziesz. Każdy wariant wraca po 1, 3, 7 i 21 dniach. Znajdziesz go w Rozwiąż, Debiuty."
+  ],
+  "id": [
+   "Pelatih pembukaan",
+   "Hafalkan langkah-langkah pertama enam pembukaan: Italia, Skotlandia, dan Sistem London dengan Putih; e5 melawan e4, Skandinavia, dan d5 melawan d4 dengan Hitam. Kamu memainkan variasinya, sebuah panah menunjukkan setiap langkah baru beserta idenya, dan situs ini mengoreksimu begitu kamu keluar darinya. Setiap variasi kembali setelah 1, 3, 7, dan 21 hari. Ada di Pecahkan, Pembukaan."
   ]
  },
  {
@@ -170,6 +170,49 @@
   "id": [
    "Bermain tanpa melihat papan",
    "Untuk yang bermain dengan pembaca layar (NVDA, JAWS, VoiceOver): ketik langkahmu di kolom di bawah papan (e4, Kf3, O-O), dan setiap langkah dibacakan dengan kata-kata. Ketik b untuk mendengar letak bidak, j untuk jam, t untuk langkah terakhir. Aktifkan di Preferensi, Aksesibilitas. Berlaku di semua permainan dan teka-teki."
+  ]
+ },
+ {
+  "d": "2026-12-06",
+  "en": [
+   "A reminder for the puzzle of the day",
+   "Members can now get a reminder in the evening: one notification at 7 pm, only if the puzzle of the day is not solved yet. Turn it on under the calendar of the puzzle of the day."
+  ],
+  "fr": [
+   "Un rappel pour l’exercice du jour",
+   "Les membres peuvent maintenant recevoir un rappel le soir : un seul avis à 19 h, seulement si l’exercice du jour n’est pas encore fait. L’interrupteur est sous le calendrier de l’exercice du jour."
+  ],
+  "es": [
+   "Un recordatorio del ejercicio del día",
+   "Los miembros ya pueden recibir un recordatorio por la tarde: un solo aviso a las 19 h, solo si el ejercicio del día aún no está hecho. El interruptor está bajo el calendario del ejercicio del día."
+  ],
+  "pt": [
+   "Um lembrete do exercício do dia",
+   "Os membros agora podem receber um lembrete à noite: um único aviso às 19h, só se o exercício do dia ainda não estiver feito. O interruptor fica abaixo do calendário do exercício do dia."
+  ],
+  "de": [
+   "Eine Erinnerung an die Aufgabe des Tages",
+   "Mitglieder können sich jetzt abends erinnern lassen: eine einzige Nachricht um 19 Uhr, nur wenn die Aufgabe des Tages noch nicht gelöst ist. Der Schalter steht unter dem Kalender der Aufgabe des Tages."
+  ],
+  "ru": [
+   "Напоминание о задаче дня",
+   "Участники теперь могут получать напоминание вечером: одно уведомление в 19:00, только если задача дня ещё не решена. Переключатель находится под календарём задачи дня."
+  ],
+  "it": [
+   "Un promemoria per l’esercizio del giorno",
+   "I membri ora possono ricevere un promemoria la sera: un solo avviso alle 19, solo se l’esercizio del giorno non è ancora fatto. L’interruttore è sotto il calendario dell’esercizio del giorno."
+  ],
+  "tr": [
+   "Günün bulmacası için hatırlatma",
+   "Üyeler artık akşam bir hatırlatma alabilir: saat 19.00'da tek bir bildirim, yalnızca günün bulmacası henüz çözülmediyse. Düğme, günün bulmacası takviminin altında."
+  ],
+  "pl": [
+   "Przypomnienie o zadaniu dnia",
+   "Członkowie mogą teraz dostawać przypomnienie wieczorem: jedno powiadomienie o 19, tylko jeśli zadanie dnia nie jest jeszcze rozwiązane. Przełącznik jest pod kalendarzem zadania dnia."
+  ],
+  "id": [
+   "Pengingat teka-teki hari ini",
+   "Anggota kini bisa menerima pengingat di malam hari: satu notifikasi pukul 19.00, hanya jika teka-teki hari ini belum selesai. Tombolnya ada di bawah kalender teka-teki hari ini."
   ]
  },
  {

@@ -151,7 +151,7 @@ function dechiffrer(a, corps) {
   T("...mais pas au mauvais des deux passages", (await R.rappelsLancer(envAllume, Date.UTC(2026, 11, 5, 14, 50))) === false && appele === 1);
   const idx = lire("worker-parties/index.js");
   T("index.js : scheduled() passe la main a rappels.js pour ses deux declencheurs", /CRONS_RAPPEL\.includes\(evenement\.cron\)\) \{ await rappelsLancer\(env, Date\.now\(\)\); return; \}/.test(idx));
-  T("index.js : l'objet « rappels- » recoit /rappels-lancer et ses reveils", idx.includes('url.pathname === "/rappels-lancer"') && /rappelsEnCours\(this\.ctx\)\) \? rappelsAlarme/.test(idx));
+  T("index.js : l'objet « rappels- » recoit /rappels-lancer et ses reveils", idx.includes('url.pathname === "/rappels-lancer"') && /rappelsEnCours\(this\.ctx\)\) return rappelsAlarme\(this\.ctx, this\.env, now\)/.test(idx));
   T("index.js : la route refuse un rappel tant que l'interrupteur est eteint pour ce membre", /d\.rappel !== undefined && !ouvertA\(env, s\.pseudo\)\) return erreur\("ferme", 404\)/.test(idx));
 
   /* ===== 4. La correspondance n'ecrit plus a un appareil du seul rappel ===== */

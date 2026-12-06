@@ -674,7 +674,7 @@ const PROG = require("./programme_build.js");
 const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "bilan", "duel", "themes", "webapp", "finales_jouables", "provision", "resultats_lot"]],
-  ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "guet", "premove", "badges_membres",
+  ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "rappel_jour", "guet", "premove", "badges_membres",
     "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "ouvertures", "signaler", "navigation", "reglages_rapides", "sansvoir"]]
 ];
 const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
@@ -2541,7 +2541,7 @@ self.addEventListener("push",e=>{
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const l=LANGUES_APP.includes(d.l)?d.l:"en";
   e.waitUntil(self.registration.showNotification(typeof d.t==="string"&&d.t?d.t.slice(0,80):"chang64",{
-    body:typeof d.c==="string"?d.c.slice(0,200):"",icon:"/icon-192.png",tag:"c64-"+(id||"parties"),renotify:true,lang:l,
+    body:typeof d.c==="string"?d.c.slice(0,200):"",icon:"/icon-192.png",tag:"c64-"+(id||(d.g==="jour"?"jour":"parties")),renotify:true,lang:l,
     data:{id,g:typeof d.g==="string"?d.g.slice(0,12):"",l}
   }));
 });
@@ -2554,7 +2554,8 @@ self.addEventListener("notificationclick",e=>{
   const id=typeof d.id==="string"&&/^[a-z2-9]{12}$/.test(d.id)?d.id:"";
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
   /* Rappel des tournois (2026-12-01) : l'arene. */
-  const url=base+(d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Rappel de l'exercice du jour (2026-12-06) : l'exercice du jour. */
+  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

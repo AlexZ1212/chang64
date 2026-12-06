@@ -92,7 +92,7 @@ const AIG_ORDRE = {
      exercice deja reussi aujourd'hui) ; apres = tout est compte et affiche.
      Le coeur s'arrete tot pendant un sprint (onPuzzleResult) : les « apres »
      passent quand meme, comme autrefois. */
-  "exercice:fini": ["lecons", "coach", "compte", "duel", "bilan", "defis", "objectif", "badges", "compagnon", "partage"],
+  "exercice:fini": ["rappel_jour", "lecons", "coach", "compte", "duel", "bilan", "defis", "objectif", "badges", "compagnon", "partage"],
   /* Vue du tiroir du menu (menuVue, menu.js ; e.args = [nom de la vue]).
      Chaque abonne masque sa vue, ou la montre et remplace le coeur. Les
      trois abonnes de compte_ecrans.js (le lot « compte ») changent e.args en

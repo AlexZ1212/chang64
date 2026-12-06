@@ -14,7 +14,7 @@
    Usage :
      node mesure_planche_ui.js [--sortie=dossier] [--largeurs=360,768,1280]
                                [--langues=fr,de] [--familles=jouer,resoudre]
-                               [--scenes=mot] [--sombre] [--style=essai.css]
+                               [--scenes=mot] [--sombre] [--style=essai.css] [--echelle=2]
                                [--scenes-de=fichier.js]
      node mesure_planche_ui.js --comparer=<dossier d'avant> [--sortie=dossier d'apres]
 
@@ -444,7 +444,7 @@ async function capturer(c, fichier, entier, L, H, ecrans) {
 
 async function passe(base, lang, L) {
   const H = HAUTEUR[L] || 800;
-  const c = await ouvrir({ largeur: L, hauteur: H, sombre: !!ARGS.sombre, echelle: L <= 400 ? 2 : 1, pause: 150 });
+  const c = await ouvrir({ largeur: L, hauteur: H, sombre: !!ARGS.sombre, echelle: +ARGS.echelle || (L <= 400 ? 2 : 1), pause: 150 });
   await c.cdp("Network.enable");
   const BLOQUES = ["*chang64.com*", "*lichess.org*", "*bsky*", "*cloudflareinsights*", "*googleapis*", "*gstatic*", "*pages.dev*"];
   await c.cdp("Network.setBlockedURLs", { urls: BLOQUES });
@@ -537,7 +537,7 @@ async function passe(base, lang, L) {
             .composite(vues.map((f, k) => ({ input: f, left: 0, top: k * (m.height + 8) }))).png().toFile(path.join(dossier, nomf + ".png"));
           for (const f of vues) fs.unlinkSync(f);
         } else await capturer(c, path.join(dossier, nomf + ".png"), o.entier, L, H, o.ecrans);
-        rel.empile = !!td; rel.echelle = L <= 400 ? 2 : 1; rel.entier = !!o.entier;
+        rel.empile = !!td; rel.echelle = +ARGS.echelle || (L <= 400 ? 2 : 1); rel.entier = !!o.entier;
         rel.notes = notes; rel.titre = titre; rel.adresse = await c.js("location.pathname+location.hash");
         fs.writeFileSync(path.join(dossier, nomf + ".json"), JSON.stringify(rel, null, 1));
         bilan.push(fam + "/" + nomf + (notes.length ? "  (" + notes.join(" | ") + ")" : "") + (rel.erreurs.length ? "  [erreurs page : " + rel.erreurs.length + "]" : ""));

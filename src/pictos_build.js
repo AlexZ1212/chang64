@@ -5,7 +5,7 @@
  * Une seule famille de dessins pour les cartes de Jouer, de Resoudre et
  * d'Explorer, et pour le menu. Regle voulue par Alexandre : un meme symbole a
  * la meme forme partout. Chaque picto reprend donc TEL QUEL le dessin d'une
- * medaille de badges-medailles.json (cavaliers du duel, chrono, boussole...), ou suit leur
+ * medaille de badges-medailles.json (pions et eclair du duel, chrono, boussole...), ou suit leur
  * grammaire : pieces de l'auteur (pieces_browser.js) en aplat, piece
  * principale en bas a gauche, accent en haut a droite, un vrai vide entre
  * les deux (regle des medailles, design/badges/diagonale.js). Quatre dessins sont

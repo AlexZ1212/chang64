@@ -532,6 +532,9 @@ const S = {
   lec_membre_temps: [P("k", G) + A("clock-countdown"), "bronze"],
   /* Amis et defis entre membres */
   mb_ami_partie: [F("users", G) + AP("n"), "bronze"],
+  /* 2026-12-07, lot 10 de la refonte (planche 41) : le dessin ci-dessous n est plus celui du site.
+     Il est pose par design/refonte-ui/lots/10-duels/candidats.js (deux pions et l eclair des duels).
+     Ne pas le reecrire depuis cette fabrique. */
   mb_defi_gagne: [F("paper-plane-tilt", "translate(-3 -4) scale(.84)") + F("star", "translate(14 14) scale(.4)"), "argent"],
   mb_amis5: [PERSO.ronde(5), "argent"],
   /* Parties entre membres */
@@ -540,6 +543,9 @@ const S = {
   mp_10: [F("clipboard-text"), "argent"],
   mp_50: [P("k", G) + A("trophy"), "or"],
   mp_david: [P("p", "translate(-14 8) scale(.5)") + P("r", "translate(8 -1) scale(.8)"), "or"],
+  /* 2026-12-07, lot 10 de la refonte (planche 41) : le dessin ci-dessous n est plus celui du site.
+     Il est pose par design/refonte-ui/lots/10-duels/candidats.js (deux pions et l eclair des duels).
+     Ne pas le reecrire depuis cette fabrique. */
   mp_revanche: [P("n", "translate(-11 6) scale(-.54 .54)") + P("n", "translate(11 6) scale(.54)") + F("repeat", "translate(0 -15) scale(.38)"), "argent"],
   mp_hasard: [F("dice-five"), "bronze"],
   cad_blitz: [T("3+2", 20, 7.5), "bronze"],

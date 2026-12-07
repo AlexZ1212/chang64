@@ -68,6 +68,13 @@ const REPERE = /translate\(-24 -24\) scale\(1\.0667\)/g;
   T("medaille des duels : deux pions et un eclair entre eux", compte(M.duel_gagne[1], CREUX) === 0 && compte(M.duel_gagne[1], C.DEJA) === 2 && compte(M.duel_gagne[1], /<circle cx="22\.5" cy="13\.53" r="5\.53"\/>/g) === 2 && M.duel_gagne[1].includes(' d="' + ECLAIR + '"') && !/scale\(-/.test(M.duel_gagne[1]) && !/M128,12l12,26V150/.test(M.duel_gagne[1]), M.duel_gagne[1].slice(0, 200));
   T("...ce n'est pas le dessin de la medaille du blitz, ni celui d'une autre medaille", M.duel_gagne[1] !== M.jeu_blitz[1] && ids.filter(k => M[k][1] === M.duel_gagne[1]).length === 1);
   T("...l'eclair a un jour autour de lui, qui le detache des pions", /<g fill="currentColor" stroke="var\(--oeil\)" stroke-width="[0-9.]+" stroke-linejoin="round" paint-order="stroke" transform="translate\([-0-9. ]+\) scale\([0-9.]+\) translate\(-128 -128\)"><path d="M213\.85,125\.46/.test(M.duel_gagne[1]));
+  /* Lot 10 (2026-12-07, planche 41, choix A d'Alexandre) : le dessin des duels decline sur les medailles
+     des duels entre membres. « Duel remporte » : les deux pions et l'eclair, plus une etoile ; « Match
+     retour » : les deux pions des duels a la place des derniers cavaliers face a face, meme fleche. */
+  const PION = /<circle cx="22\.5" cy="13\.53" r="5\.53"\/>/g, CAVALIER = /M14\.4,33\.1h20\.67/;
+  T("« Duel remporte » : le dessin des duels et une etoile", M.mb_defi_gagne[1].includes(M.duel_gagne[1]) && compte(M.mb_defi_gagne[1], PION) === 2 && /translate\(-128 -128\)"><path d="M234\.29,114\.85/.test(M.mb_defi_gagne[1]) && !/M231\.4,44\.34/.test(M.mb_defi_gagne[1]), M.mb_defi_gagne[1].slice(0, 160));
+  T("« Match retour » : deux pions et la fleche qui boucle, plus aucun cavalier", compte(M.mp_revanche[1], PION) === 2 && compte(M.mp_revanche[1], C.DEJA) === 2 && !CAVALIER.test(M.mp_revanche[1]) && M.mp_revanche[1].includes('<path d="M24,128A72.08,72.08,0,0,1,96,56h96V40'));
+  T("...deux dessins qu'aucune autre medaille ne porte", ["mb_defi_gagne", "mp_revanche"].every(m => ids.filter(k => M[k][1] === M[m][1]).length === 1));
   T("rien ne reste a traiter (contours.js)", ids.every(k => C.contours(M[k][1]) === M[k][1]));
   T("meme trait que dans les pictos", epais.length === 1 && C.TRAIT.includes(epais[0]) && tous.includes(C.TRAIT), C.TRAIT);
   const yeux = ids.filter(k => /<g fill="currentColor" stroke[^>]*>(?:<(?:path|circle)[^>]*\/>)*<path[^>]*style="fill:var\(--oeil\)"\/>/.test(M[k][1]));

@@ -2466,6 +2466,8 @@ footer .linkbtn{padding:4px 2px}
 /* Onglets : la pastille laiton, qui disparait en fondu sur l'accueil (aucun
    onglet n'y est actif) et reapparait en place. */
 .tabs-marque{background-color:var(--brass);border-radius:999px;z-index:0;opacity:0}
+/* 2026-12-07, planche 42. Alexandre : « a un ou deux pixels pres, la bulle n epouse pas parfaitement le contour gris ». Mesure : 4 points de blanc tout le long de la courbe, a 0,1 point pres ; c est un effet d optique, plus visible quand le blanc est large. Son choix B : 3 points. La bulle deborde de son onglet d un point de chaque cote (le padding de la barre en laisse 4). */
+.tabs .tabs-marque{width:calc(var(--gw) + 2px);height:calc(var(--gh) + 2px);transform:translate(calc(var(--gx) - 1px),calc(var(--gy) - 1px))}
 /* Etapes de "Je debute" (2026-11-15) : le disque laiton passe sous les
    numeros d'une etape a l'autre. */
 .debut-pas{position:relative}

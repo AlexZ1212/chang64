@@ -160,6 +160,8 @@ console.log("\n--- La bulle glisse, comme dans l'application ---");
   const duree = variable(app, "--duree-moyenne"), courbe = variable(app, "--courbe-ressort"), marque = regle(css, ".sitetabsi");
   T("la marque : meme duree (" + duree + ") et meme courbe que dans l'application", !!duree && !!courbe && marque.includes("transition:transform" + duree + courbe) && regle(app, ".seg.glisse::before,.tc-cats.glisse::before,.tc-chips.glisse::before,.chips.glisse::before,.tabs-marque").includes("transition:transformvar(--duree-moyenne)var(--courbe-ressort)"), marque);
   T("la marque : la pastille laiton de l'application, placee par --gx, --gy, --gw, --gh", marque.includes("background-color:var(--brass)") && marque.includes("border-radius:999px") && marque.includes("width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy))") && regle(app, ".tabs-marque").includes("background-color:var(--brass);border-radius:999px"));
+  /* Planche 42 (7/12) : 3 points de blanc entre la bulle et le trait gris, comme dans l'application. */
+  T("la marque : a 3 points du trait gris, comme dans l'application", regle(css, ".sitetabs>i") === "width:calc(var(--gw)+2px);height:calc(var(--gh)+2px);transform:translate(calc(var(--gx)-1px),calc(var(--gy)-1px))", regle(css, ".sitetabs>i"));
   T("sans script, l'onglet allume garde son fond ; avec, c'est la marque qui le porte", /background-color:var\(--brass\)/.test(regle(css, ".sitetabsa[aria-current]")) && css.includes(".sitetabs.glissea[aria-current]{background-color:transparent}"));
   T("aucun glissement si le systeme demande moins de mouvement", css.includes("@media(prefers-reduced-motion:reduce){.sitetabsi{transition:none}}") && pfr.includes('matchMedia("(prefers-reduced-motion: reduce)").matches)return;'));
 }

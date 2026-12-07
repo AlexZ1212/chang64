@@ -202,6 +202,11 @@ const RELEVE = `(function(){
   o.elements=[].concat(btn.map(e=>({el:nom(e),sorte:"bouton",r:pos(e),sig:e.__sig,txt:(e.innerText||"").trim().slice(0,30)})),
     cadres.map(e=>({el:nom(e),sorte:"cadre",r:pos(e),niveau:prof(e)+1})),
     visibles.filter(aTexte).slice(0,700).map(e=>({el:nom(e),sorte:"texte",r:pos(e),taille:getComputedStyle(e).fontSize,txt:(e.innerText||"").trim().slice(0,30)})));
+  /* Petits textes (lot 11, 7/12, alerte « Very small text » de WAVE) : tout
+     texte visible sous 11 points, sans limite de nombre, avec la classe de
+     l'element et celles de ses deux parents pour retrouver la regle. */
+  const cl=e=>e?(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className.trim()?"."+e.className.trim().split(/\\s+/).join("."):""):"";
+  o.petits=visibles.filter(e=>aTexte(e)&&parseFloat(getComputedStyle(e).fontSize)<11).map(e=>({el:nom(e),tag:e.localName,cl:cl(e),p1:cl(e.parentElement),p2:cl(e.parentElement&&e.parentElement.parentElement),taille:getComputedStyle(e).fontSize,txt:(e.innerText||"").trim().replace(/\\s+/g," ").slice(0,40),r:pos(e),sr:!!e.closest(".visually-hidden,.sr-only,.skiplink")}));
   o.defilement=Math.round(scrollY);
   o.erreurs=window.__pl?window.__pl.erreurs.slice():[];
   return JSON.stringify(o);

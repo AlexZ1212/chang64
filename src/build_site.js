@@ -1464,6 +1464,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
   background-color:var(--brass);border-radius:999px;pointer-events:none;
   transition:transform .36s cubic-bezier(.3,1.35,.5,1),width .36s cubic-bezier(.3,1.35,.5,1)}
 .sitetabs.glisse a[aria-current]{background-color:transparent}
+/* 2026-12-07, planche 42, meme regle que la barre de l application (template.html). Alexandre : « a un ou deux pixels pres, la bulle n epouse pas parfaitement le contour gris ». Mesure : 4 points de blanc tout le long de la courbe, a 0,1 point pres ; c est un effet d optique, plus visible quand le blanc est large. Son choix B : 3 points. La bulle deborde de son onglet d un point de chaque cote (le padding de la barre en laisse 4). */
+.sitetabs>i{width:calc(var(--gw) + 2px);height:calc(var(--gh) + 2px);transform:translate(calc(var(--gx) - 1px),calc(var(--gy) - 1px))}
 @media(prefers-reduced-motion:reduce){.sitetabs i{transition:none}}
 .fil{font-size:13px;color:var(--sage);margin:-8px 0 18px}
 .fil a{color:inherit;text-decoration:none}

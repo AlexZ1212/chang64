@@ -72,3 +72,17 @@ Fichiers : `scenes_dom.js` (relevé), `essai-11.css` (maquette), `scenes.js`,
     - en italien, « PUNTEGGIO ESERCIZI » (Résoudre) et « MOSSE USATE » (Finales).
   - C'est la conséquence de son choix 2 (le mot passe à la ligne au lieu de
     rapetisser). À lui de dire avant la publication s'il veut autre chose.
+
+## Tests ciblés (site construit, 7/12)
+
+Tous verts. La suite complète reste à lancer par la session principale.
+
+- `check_ux_suite`, `check_pages_a_lire`, `check_poids_script` (page sous 500 000).
+- Médailles et pièces : `check_badges_membres`, `check_badges_apprendre`,
+  `check_medailles_vide`, `check_contours_pieces`, `check_medailles_anneau`.
+- Ceux qui lisent les nouveautés : `check_a_toi`, `check_classes_ecrans`,
+  `check_coach_pourquoi`, `check_entraineur_ouvertures`, `check_erreurs_lisibles`,
+  `check_mes_tournois`, `check_notifs_page`, `check_petits_points_2811`.
+- Ceux qui touchent ces textes : `check_ajustements_2411` (bxNomsAjuster),
+  `check_correctifs_2711` (homeStripAjuster), `check_feuille_pieces`.
+- Et `check_boutons_nommes`.

@@ -195,6 +195,10 @@ function statsRangeeBrancher(rangee,zone,lire){
     poserHtml(zone,statsBilan(x[0],x[1],x[2])||'<div class="stats-bilan"><p class="stats-vide">'+echapper(t("No game of this kind yet."))+"</p></div>");
   });
   if(typeof defileBrancher==="function")defileBrancher(rangee);
+  /* Lot 12 (2026-12-07, planche 46) : la rangee, construite apres le chargement,
+     rejoint les blocs a pastille glissante (meme pastille que Jouer en ligne,
+     meme bout droit exact au bout du defilement). */
+  if(typeof initGlisseurs==="function")initGlisseurs();
 }
 /* Contre l'ordinateur : les parties gardees dans « Tes parties » (30 au plus,
    toutes sortes confondues). Ni les parties d'entrainement du chemin, ni

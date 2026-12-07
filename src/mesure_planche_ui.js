@@ -15,7 +15,7 @@
      node mesure_planche_ui.js [--sortie=dossier] [--largeurs=360,768,1280]
                                [--langues=fr,de] [--familles=jouer,resoudre]
                                [--scenes=mot] [--sombre] [--style=essai.css] [--echelle=2]
-                               [--scenes-de=fichier.js]
+                               [--scenes-de=fichier.js] [--mesure=releve.js]
      node mesure_planche_ui.js --comparer=<dossier d'avant> [--sortie=dossier d'apres]
 
    Par defaut : sortie dans design/refonte-ui/captures/avant, 360, 768 et
@@ -527,6 +527,8 @@ async function passe(base, lang, L) {
         const rel = JSON.parse(await c.js(RELEVE));
         /* Une scene peut laisser son propre releve dans window.__releveScene (mesures d'un element precis). */
         try { const x = await c.js("JSON.stringify(window.__releveScene||null)"); if (x && x !== "null") rel.scene = JSON.parse(x); } catch (e) {}
+        /* --mesure=fichier.js : un releve de plus, le meme apres chaque scene (lot 12 : les blocs a pastille glissante). Le fichier est une expression JS qui rend une valeur serialisable. */
+        if (ARGS.mesure) { try { rel.mesure = JSON.parse(await c.js("JSON.stringify(" + fs.readFileSync(path.resolve(ARGS.mesure), "utf8") + ")")); } catch (e) { notes.push("mesure : " + e.message.split("\n")[0].slice(0, 160)); } }
         if (rel.pictosMenu) { try { rel.pictosMenu = JSON.parse(await c.js(PICTOS_MENU)); } catch (e) { notes.push("pictos du menu : " + e.message.split("\n")[0]); } }
         const td = o.entier ? await c.js(tiroir) : null;
         if (td) {

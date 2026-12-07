@@ -96,6 +96,9 @@
   --mono:'JetBrains Mono',monospace;
   /* Espacements : cinq crans (gap, padding). */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
+  /* Blocs a pastille glissante (lot 12, 7/12, planche 46) : le blanc entre la
+     pastille et le contour, et la hauteur d'un bouton (45,38 de bloc en tout). */
+  --pastille-blanc:3px;--pastille-h:calc(12.5px * 1.55 + 18px);
   /* Le bouton (.btn) : sa taille de texte et sa marge interieure. */
   --btn-t:13.5px;--btn-pad:10px 14px;
   /* Quatre couleurs de role, hors themes : le gel (texte et flocon, puis
@@ -2484,8 +2487,11 @@ footer .linkbtn{padding:4px 2px}
 /* Onglets : la pastille laiton, qui disparait en fondu sur l'accueil (aucun
    onglet n'y est actif) et reapparait en place. */
 .tabs-marque{background-color:var(--brass);border-radius:999px;z-index:0;opacity:0}
-/* 2026-12-07, planche 42. Alexandre : « a un ou deux pixels pres, la bulle n epouse pas parfaitement le contour gris ». Mesure : 4 points de blanc tout le long de la courbe, a 0,1 point pres ; c est un effet d optique, plus visible quand le blanc est large. Son choix B : 3 points. La bulle deborde de son onglet d un point de chaque cote (le padding de la barre en laisse 4). */
-.tabs .tabs-marque{width:calc(var(--gw) + 2px);height:calc(var(--gh) + 2px);transform:translate(calc(var(--gx) - 1px),calc(var(--gy) - 1px))}
+/* 2026-12-07, planche 42. Alexandre : « a un ou deux pixels pres, la bulle n epouse pas parfaitement le contour gris ». Mesure : 4 points de blanc tout le long de la courbe, a 0,1 point pres ; c est un effet d optique, plus visible quand le blanc est large. Son choix B : 3 points.
+   2026-12-07, lot 12 (planche 46). Alexandre : « Certains blocs avec les cadences n ont pas les memes mesures en haut et en bas vs a droite et a gauche. Il faut egalement que tous les blocs cadences aient la meme hauteur », puis « Et ailleurs ». Mesure : 3 points dans la barre d onglets et les segments, 4 dans les rangees de cadence, et au bout d une rangee qui defile de 3,3 a 4,6 a droite (le navigateur arrondit le bout du defilement) ; hauteurs 45,38, 37,8 et 43,38. Ses choix : 3 points partout, 45,38 partout ; la rangee des forces (nom et Elo sur deux lignes) reste plus haute ; les puces (10+0...) ne changent pas, leur lisere est leur pastille. Une seule regle : le blanc vient du padding, la pastille se pose sur le bouton (plus de debord d un point). Le bout droit d une rangee qui defile : bordDroitExact (ui3.js). */
+.tabs,.tc-cats,.seg{padding:var(--pastille-blanc)}
+.tabs button,.tc-cats button,.seg button{height:var(--pastille-h);padding-top:0;padding-bottom:0}
+.tc-cats.seg-force button{height:auto;padding-top:6px;padding-bottom:6px}
 /* Etapes de "Je debute" (2026-11-15) : le disque laiton passe sous les
    numeros d'une etape a l'autre. */
 .debut-pas{position:relative}

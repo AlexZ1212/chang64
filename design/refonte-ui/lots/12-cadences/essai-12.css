@@ -1,0 +1,16 @@
+/* Lot 12 « blocs a pastille » (2026-12-07), maquette posee par le banc (--style).
+   Une seule regle pour tous les blocs a contour dont la pastille glisse (barre
+   d'onglets de l'appli et des pages, rangees de cadence, segments) :
+   - 3 points de blanc entre la pastille et le contour, sur les quatre cotes
+     (le blanc choisi pour la barre d'onglets, planche 42) ;
+   - des boutons de 37,38 de haut, donc des blocs de 45,38 partout (la hauteur
+     de la barre d'onglets sur telephone).
+   La pastille est posee sur le bouton, sans le debord d'un point du lot 9 : le
+   blanc vient du padding, le meme partout.
+   Exception : la rangee des forces (nom et Elo sur deux lignes) garde sa hauteur. */
+.tabs,.tc-cats,.seg,.sitetabs{padding:3px !important}
+.tabs button,.tc-cats button,.seg button{height:37.38px !important;padding-top:0 !important;padding-bottom:0 !important}
+.tc-cats.seg-force button{height:auto !important;padding-top:6px !important;padding-bottom:6px !important}
+.tabs .tabs-marque{width:var(--gw) !important;height:var(--gh) !important;transform:translate(var(--gx),var(--gy)) !important}
+.sitetabs a{height:37.38px !important;display:flex !important;align-items:center;justify-content:center;padding-top:0 !important;padding-bottom:0 !important}
+.sitetabs>i{width:var(--gw) !important;height:var(--gh) !important;transform:translate(var(--gx),var(--gy)) !important}

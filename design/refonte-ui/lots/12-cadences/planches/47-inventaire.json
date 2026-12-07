@@ -1,0 +1,155 @@
+[
+ {
+  "t": "La barre d'onglets (Jouer choisi)",
+  "avant": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Accueil : les cadences, Correspondance choisie",
+  "avant": [
+   4,
+   4,
+   4,
+   4.02,
+   45.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   2.99,
+   45.38
+  ]
+ },
+ {
+  "t": "Jouer en ligne : les cadences, Correspondance choisie",
+  "avant": [
+   4,
+   4,
+   4,
+   3.95,
+   45.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3.02,
+   45.38
+  ]
+ },
+ {
+  "t": "Statistiques : les cadences, la dernière choisie",
+  "avant": [
+   4,
+   4,
+   4,
+   3.59,
+   45.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Jouer contre l'ordinateur : les cadences, la dernière choisie",
+  "avant": [
+   4,
+   4,
+   4,
+   4.47,
+   45.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Jouer contre l'ordinateur : la couleur",
+  "avant": [
+   3,
+   3,
+   3,
+   3,
+   37.8
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Analyser : le trait",
+  "avant": [
+   3,
+   3,
+   3,
+   3,
+   37.8
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Coordonnées : la vue",
+  "avant": [
+   3,
+   3,
+   3,
+   3,
+   37.8
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   45.38
+  ]
+ },
+ {
+  "t": "Jouer contre l'ordinateur : la force (nom et Elo sur deux lignes)",
+  "avant": [
+   4,
+   4,
+   4,
+   4.34,
+   52.38
+  ],
+  "apres": [
+   3,
+   3,
+   3,
+   3,
+   50.38
+  ]
+ }
+]

@@ -2516,7 +2516,36 @@ const GLISSEURS=[
      d'une etape a l'autre ; la rangee est reconstruite a chaque etape. */
   {sel:".debut-pas",actif:'button[aria-current="step"]'}
 ];
+/* Lot 12 (2026-12-07, planche 46) : au bout d'une rangee a contour qui defile
+   (cadences sur telephone), la pastille du dernier bouton doit garder le meme
+   blanc a droite qu'en haut (3 points). Le navigateur arrete le defilement sur
+   un point entier : le blanc de droite valait de 3,3 a 4,6 selon la langue.
+   Allonger le padding n'y peut rien (seul l'entier change) ; on elargit donc
+   le DERNIER bouton de moins d'un point, moitie de chaque cote (son libelle
+   reste au milieu), pour que le bout de la rangee tombe juste. Rien quand la
+   rangee tient dans sa boite, ni pendant une animation d'echelle. */
+function bordDroitExact(c){
+  if(!c.matches||!c.matches(".tabs,.tc-cats,.seg")||!c.getBoundingClientRect)return;
+  const it=[...c.children].filter(x=>x.tagName==="BUTTON"&&x.offsetWidth);
+  if(!it.length)return;
+  const der=it[it.length-1];
+  if(der.style.paddingLeft||der.style.paddingRight){der.style.paddingLeft="";der.style.paddingRight="";}
+  const cs=getComputedStyle(c),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+  const bords=(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0);
+  for(let k=0;k<3;k++){
+    const rc=c.getBoundingClientRect();
+    if(!rc.width||Math.abs(rc.width-c.offsetWidth)>=1)return;
+    const iw=rc.width-bords,fin=pl+der.getBoundingClientRect().right-it[0].getBoundingClientRect().left;
+    if(fin+pr<=iw+.01)return;
+    const d=iw-fin-pr,delta=d-Math.floor(d);
+    if(delta<.01||delta>.99)return;
+    const ds=getComputedStyle(der);
+    der.style.paddingLeft=(parseFloat(ds.paddingLeft)+delta/2)+"px";
+    der.style.paddingRight=(parseFloat(ds.paddingRight)+delta/2)+"px";
+  }
+}
 function placerGlisseur(c,actif){
+  bordDroitExact(c);
   const b=c.querySelector(actif);
   if(!b||!b.offsetWidth){c.classList.remove("glisse","glisse-pale");return;}
   const premier=!c.classList.contains("glisse");

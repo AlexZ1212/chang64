@@ -5,7 +5,9 @@
 
    Parties en cours    : le sablier (hourglass), « A, sablier » ;
    Duels entre membres : l'eclair (lightning), son idee (« Pourquoi pas un
-                         eclair ? ») ; aucun eclair ailleurs sur le site.
+                         eclair ? »). Un eclair plein est aussi le dessin de la
+                         medaille « Eclair » (victoire en blitz) : il le sait
+                         et garde l'eclair dans le menu (planche 37).
    Dessins Phosphor « regular » 2.1.1 (licence MIT), candidats.json. Les deux
    lignes portaient les pieces de leur carte, posees par jouer.js : la page
    porte maintenant le dessin, jouer.js ne pose plus rien dans le menu, et la

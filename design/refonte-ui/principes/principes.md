@@ -84,13 +84,13 @@ L'onglet actif est clair sur un fond relevé. Le nom de l'ouverture passe en gri
 - Mes classes et Statistiques ont exactement le même dessin, un histogramme.
 - Le podium de Mes tournois lui ressemble aussi.
 
-**Fait au lot 8 (7/12), choix d'Alexandre sur les planches 34 et 36.**
+**Fait au lot 8 (7/12), choix d'Alexandre sur les planches 34, 36 et 37.**
 
 - Mon compte passe au trait. Meilleurs joueurs prend le podium, Mes tournois la coupe au trait : la coupe veut dire « tournoi » partout.
 - Mes classes prend une toque (pas le groupe de trois personnes, trop proche de Mes amis). Statistiques prend une courbe qui monte.
-- Parties en cours prend un sablier et Duels entre membres un éclair (son idée) : à 20 points, les pièces pleines de leurs cartes étaient trop petites. Les cartes gardent leurs pièces.
+- Parties en cours prend un sablier et Duels entre membres un éclair (son idée) : à 20 points, les pièces pleines de leurs cartes étaient trop petites. La carte « Contre un ami » garde ses deux pions.
 - Résultat mesuré : 21 lignes sur 22 au trait, aucun picto plein, aucun dessin en double.
-- Hors du menu : « Charger une partie » (Analyser) a son propre dessin, une feuille et une flèche vers le haut.
+- Hors du menu : « Charger une partie » (Analyser) a son propre dessin, une feuille et une flèche vers le haut. Le dessin des duels (carte « Duel d'exercices », fenêtres de duel, médaille « Touché ! ») devient deux pions et un éclair, à la place des deux cavaliers : un ami, deux pions ; un duel, deux pions et un éclair. L'éclair seul reste aussi la médaille du blitz, il le sait.
 
 Les planches de l'audit sont dans `../audit/pictos-menu/`, celles du lot et ses décisions dans `../lots/8-pictos/`.
 

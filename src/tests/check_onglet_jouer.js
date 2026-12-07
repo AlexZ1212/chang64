@@ -89,7 +89,9 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
      cavaliers du lot 2 etaient trop petits (14 points, dont un au trait d'un demi-point) : la ligne porte
      un eclair, idee d'Alexandre. La carte et les fenetres de duel gardent les deux cavaliers. */
   T("menu : « Duels entre membres » porte un eclair au trait", !!menu && menu.getAttribute("viewBox") === "0 0 256 256" && !menu.classList.contains("duo") && /^<path d="M215\.79,118\.17a8,8,0,0,0-5/.test(menu.innerHTML));
-  T("la carte « Duel d'exercices » garde les deux cavaliers", ($("cardSolveDuel").querySelector(".picto svg").innerHTML.match(/scale\(1\.0667\)/g) || []).length === 2);
+  /* Planche 37 (« le picto duels avec les deux cavaliers ne va pas du tout ! Pourquoi pas un eclair ? »,
+     puis « A, deux pions et un eclair ») : la carte reprend le dessin de la medaille « Touche ! ». */
+  T("la carte « Duel d'exercices » porte deux pions et un eclair", ($("cardSolveDuel").querySelector(".picto svg").innerHTML.match(/scale\(1\.0667\)/g) || []).length === 2 && ($("cardSolveDuel").querySelector(".picto svg").innerHTML.match(/<circle cx="22\.5" cy="13\.53" r="5\.53"/g) || []).length === 2 && /M213\.85,125\.46l-112,120/.test($("cardSolveDuel").querySelector(".picto svg").innerHTML));
   T("menu : plus de case large, tous les pictos font 20 points", !/tiroir-ico\.duo|tiroir-ico duo/.test(w.document.documentElement.innerHTML) && /\.tiroir-ico\{flex:none;width:20px;height:20px;/.test(w.document.documentElement.innerHTML));
   T("carte et menu : plus d'epees croisees", !/M128,12l12,26V150/.test(w.eval("PICTOS.defi")) && (w.eval("PICTOS.defi").match(/scale\(1\.0667\)/g) || []).length === 2);
   T("les dessins prennent la couleur du theme, aucune couleur en dur", !/#[0-9a-fA-F]{6}/.test(w.eval("JSON.stringify(PICTOS)")) && /currentColor/.test(w.eval("PICTOS.ami")));

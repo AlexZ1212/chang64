@@ -137,7 +137,21 @@ const fr = n => String(n).replace(".", ",");
   if (cA.svg === cE.svg) ecarts.push("les deux cartes ont encore le meme dessin");
   /* La carte du duel et la carte « Contre un ami » gardent leurs pieces. */
   const cD = lire(AP, "c4-resoudre-duel", "fr_360").carte || {};
-  if (!/^Duel d'exercices/.test(cD.nom || "") || (cD.svg.match(/scale\(1\.0667\)/g) || []).length !== 2) ecarts.push("la carte du duel n'a plus ses deux cavaliers");
+  if (!/^Duel d'exercices/.test(cD.nom || "") || (cD.svg.match(/scale\(1\.0667\)/g) || []).length !== 2 || !/M213\.85,125\.46/.test(cD.svg)) ecarts.push("la carte du duel ne porte pas deux pions et un eclair");
+  /* Le dessin des duels (planche 37, « A, deux pions et un eclair ») : la carte, la fenetre de fin de duel, la medaille. */
+  const MED = JSON.parse(fs.readFileSync(path.join(RACINE, "src", "badges-medailles.json"), "utf8"));
+  const duel = (d, f) => JSON.parse(fs.readFileSync(path.join(RACINE, "design", "refonte-ui", "captures", "lot8-duel-" + d, "duel", f + "_fr_360.json"), "utf8"));
+  const dA = { c: duel("avant", "d1-carte"), f: duel("avant", "d2-fenetre"), l: duel("avant", "d3-liste") }, dP = { c: duel("apres", "d1-carte"), f: duel("apres", "d2-fenetre"), l: duel("apres", "d3-liste") };
+  for (const k of ["c", "f", "l"]) { if (dP[k].scene.pose || dA[k].scene.pose) ecarts.push("duel " + k + " : une maquette est posee"); if (dP[k].erreurs.length || dP[k].debordePage) ecarts.push("duel " + k + " : erreur ou debordement"); }
+  if (dP.c.scene.carte.join() !== dA.c.scene.carte.join() || dP.c.scene.carre.join() !== dA.c.scene.carre.join()) ecarts.push("duel : la carte a bouge");
+  if (dP.f.scene.medaille.join() !== dA.f.scene.medaille.join() || dP.l.scene.case.join() !== dA.l.scene.case.join()) ecarts.push("duel : la medaille a bouge");
+  if (dP.f.scene.symbole !== MED.duel_gagne[1].length || dP.f.scene.symbole === dA.f.scene.symbole) ecarts.push("duel : la fenetre ne porte pas le nouveau dessin");
+  if ((dP.c.scene.svg.match(/<circle cx="22\.5" cy="13\.53" r="5\.53"/g) || []).length !== 2 || !/M213\.85,125\.46/.test(dP.c.scene.svg)) ecarts.push("duel : la carte ne porte pas deux pions et un eclair");
+  const medailles = Object.keys(MED).filter(k => Array.isArray(MED[k])), jumelles = medailles.filter(k => MED[k][1] === MED.duel_gagne[1]);
+  if (jumelles.length !== 1 || MED.duel_gagne[1] === MED.jeu_blitz[1]) ecarts.push("duel : dessin de medaille en double : " + jumelles.join());
+  const coupeDuel = async (d, f, x, y, l, h) => { const src = path.join(RACINE, "design", "refonte-ui", "captures", "lot8-duel-" + d, "duel", f + "_fr_360.png"), dest = path.join(RACINE, "design", "refonte-ui", "captures", "lot8-coupes", ["p35", d, f, Math.round(x), Math.round(y), Math.round(l), Math.round(h)].join("-") + ".png");
+    const m = await sharp(src).metadata(), top = Math.max(0, Math.round(y * 2)), left = Math.max(0, Math.round(x * 2));
+    await sharp(src).extract({ left, top, width: Math.min(Math.round(l * 2), m.width - left), height: Math.min(Math.round(h * 2), m.height - top) }).toFile(dest); return url.pathToFileURL(dest).href; };
   for (const v of VUES) if (dDe((lire(AP, "c1-analyser", v).carte || {}).svg) !== CP["file-arrow-up"]) ecarts.push("c1 " + v + " : pas le nouveau dessin");
   /* Tout le reste des trois ecrans : la place de chaque element, avant et apres. */
   let fixes = 0;
@@ -172,7 +186,7 @@ const fr = n => String(n).replace(".", ",");
   corps += await paire(3, "Mes classes", "La toque, à la place de l'histogramme de « Statistiques ». Montrée sous « Ma classe », sa voisine.", ["Mes classes"], "Ma classe", 2);
   corps += await paire(4, "Statistiques", "La courbe qui monte. Montrée entre ses deux voisines.", ["Statistiques"], "Défis de la semaine", 3);
   corps += await paire(5, "Parties en cours", "Le sablier (planche 36) à la place des deux pions pleins. Montrée sous « Mes amis ».", ["Parties en cours"], "Mes amis", 2);
-  corps += await paire(6, "Duels entre membres", "L'éclair, ton idée, à la place des deux petits cavaliers. Aucun autre éclair sur le site. Le picto rentre dans la colonne des autres.", ["Duels entre membres"], "Duels entre membres", 2);
+  corps += await paire(6, "Duels entre membres", "L'éclair, ton idée, à la place des deux petits cavaliers. Le picto rentre dans la colonne des autres.", ["Duels entre membres"], "Duels entre membres", 2);
 
   /* ---- 2. Le menu entier. ---- */
   corps += `<h2><small>2. Le menu d'un membre</small>Avant, après, et après sur ordinateur et en allemand</h2>
@@ -206,8 +220,18 @@ const fr = n => String(n).replace(".", ",");
 <div class="rang">${nom("", "Explorer", "La bibliothèque d'exemples tactiques : rien n'a changé.").replace(/<i[^>]*><\/i>/, "")}` +
     `<div class="opt"><small>Avant</small>${await carteImg(AV, "c2-explorer", "fr_360", cE0)}</div><div class="opt apres"><small>Après</small>${await carteImg(AP, "c2-explorer", "fr_360", cE)}</div></div>`;
 
-  /* ---- 5. Les mesures. ---- */
-  corps += `<h2><small>5. Ce que j'ai mesuré</small>Sur le site construit, français et allemand, 360 et 1280</h2>
+  /* ---- 5. Le dessin des duels. ---- */
+  { const C4 = dA.c.scene.carte, Md = dA.f.scene.medaille, Kc = dA.l.scene.case;
+    const colonne = async (d, apres) => `<div class="opt${apres ? " apres" : ""}" style="width:324px;box-sizing:content-box"><small>${apres ? "Après" : "Avant"}</small>
+<img src="${await coupeDuel(d, "d1-carte", C4[0] - 2, C4[1] - 2, C4[2] + 4, C4[3] + 4)}" alt="" style="width:324px">
+<img src="${await coupeDuel(d, "d2-fenetre", 18, Md[1] - 22, 324, 190)}" alt="" style="width:324px;margin-top:10px">
+<img src="${await coupeDuel(d, "d3-liste", 52, Kc[1] - 12, 300, 112)}" alt="" style="width:300px;margin:10px auto 0"></div>`;
+    corps += `<h2><small>5. Le dessin des duels, hors du menu</small>Deux pions et un éclair, à la place des deux cavaliers</h2>
+<p class="sous">Ton choix de la planche 37. La carte « Duel d'exercices » de Résoudre, la fenêtre de fin de duel et la médaille « Touché ! » portent le même dessin, comme avant. Un ami, c'est deux pions ; un duel, deux pions et un éclair. L'éclair seul reste le dessin de la médaille « Éclair » du blitz.</p>
+<div class="rang">${nom(8, "Le dessin des duels", "Aucun élément n'a bougé : même carte, même médaille, à la même place. Dessin unique parmi les " + medailles.length + " médailles.")}` + await colonne("avant", false) + await colonne("apres", true) + `</div>`; }
+
+  /* ---- 6. Les mesures. ---- */
+  corps += `<h2><small>6. Ce que j'ai mesuré</small>Sur le site construit, français et allemand, 360 et 1280</h2>
 <table><tr><th>Contrôle</th><th>Avant</th><th>Après</th></tr>` +
     TR("Lignes du menu au trait", "17 sur 22", "<b>21 sur 22</b> (l'autre : l'anneau de « Objectif du jour »)") +
     TR("Pictos pleins dans le menu", "4 : « Mon compte », « Meilleurs joueurs », et les pièces de « Parties en cours » et de « Duels entre membres »", "<b>0</b>") +
@@ -215,12 +239,13 @@ const fr = n => String(n).replace(".", ",");
     TR("Sens de la coupe", "« Meilleurs joueurs » dans le menu, le tournoi sur sa carte", "<b>le tournoi partout</b> : au trait dans le menu, en aplat sur la carte et dans l'arène") +
     TR("Place des pictos du menu (membre et visiteur, 360)", "", places + " pictos sur " + places + " à la place attendue, au point près (celui des duels, large de 29, rentre dans la colonne)") +
     TR("Taille et alignement des pictos (4 vues, 3 états du menu)", "les deux cavaliers débordaient de 4,5 points de chaque côté", mesures + " mesures : tous de 20 sur 20, tous alignés") +
-    TR("Cartes et fenêtres de duel, carte « Contre un ami », carré des parties en attente", "", "inchangés : ils gardent les deux cavaliers et les deux pions") +
+    TR("Dessin des duels (carte, fenêtre de fin de duel, médaille « Touché ! »)", "deux cavaliers face à face", "<b>deux pions et un éclair</b>, dans les mêmes cases ; aucune autre médaille n'a ce dessin") +
+    TR("Carte « Contre un ami », carré des parties en attente", "", "inchangés : ils gardent les deux pions") +
     TR("Même dessin, deux sens, hors du menu", "1 : les fiches et le cavalier", "<b>0</b>") +
     TR("Carte « Charger une partie »", "case de 56 en " + cA0.carre.slice(0, 2).map(fr).join(" ; "), "case de 56 en " + cA.carre.slice(0, 2).map(fr).join(" ; ") + ", dessin de " + fr(boite.l) + " sur " + fr(boite.h)) +
     TR("Le reste des écrans Analyser, Explorer et Jouer (360)", "", fixes + " éléments, aucun n'a bougé") +
     TR("Débordement à 360 et à 1280, textes coupés, erreurs", "", "aucun, sur " + VUES.length * SCENES.length + " écrans") +
     TR("Poids de la page la plus lourde (allemand)", "491 648", String(poids).replace(/(\d)(?=(\d{3})+$)/g, "$1 ") + " (limite : 500 000)") + `</table>
 <p class="note">Rien n'est publié. Les dessins viennent de Phosphor (licence MIT), la famille que le menu utilisait déjà. Le relief reste réservé aux médailles, l'éléphant ne bouge pas. Une ligne dans Nouveautés, dans les 10 langues.</p>`;
-  await planche("35-pictos-apres", "Les pictos du menu : avant, après", "Tes réponses aux planches 34 et 36, codées et mesurées sur le site construit : « Mon compte » au trait, le podium et la coupe échangés, la toque, la courbe qui monte, le sablier, l'éclair, et la feuille avec sa flèche vers le haut pour « Charger une partie ».", ins(corps), path.join(__dirname, "planches"), STYLE);
+  await planche("35-pictos-apres", "Les pictos du menu : avant, après", "Tes réponses aux planches 34, 36 et 37, codées et mesurées sur le site construit : « Mon compte » au trait, le podium et la coupe échangés, la toque, la courbe qui monte, le sablier, l'éclair, la feuille avec sa flèche vers le haut pour « Charger une partie », et le dessin des duels (planche 37) : deux pions et un éclair.", ins(corps), path.join(__dirname, "planches"), STYLE);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -38,10 +38,19 @@ après avoir rogné 9 points. Plus de 12 % : plein.
 | « Charger une partie » (Analyser) | la feuille et la flèche, **« Comme ça mais flèche vers le haut car on charge une partie »** | 34 |
 | « Duels entre membres » | **« Le picto duels entre membre ne me convient pas »**, puis, devant les quatre candidats de la planche 36 : **« Pourquoi pas un éclair ? »** | 36 |
 | « Parties en cours » | **A, sablier** | 36 |
+| Le dessin des duels hors du menu | **« Et le picto duels avec les deux cavaliers ne va pas du tout ! Pourquoi pas un éclair ? »**, puis **A, deux pions et un éclair** | 37 |
+| L'éclair seul dans le menu, alors que c'est aussi la médaille du blitz | **Oui, on garde l'éclair** | 37 |
 
-L'éclair n'était pas un des candidats de la planche 36 : c'est son idée. Vérifié avant de
-coder : aucun éclair ailleurs sur le site, il n'a donc qu'un sens. Il lui est montré sur le
-site construit, planche 35.
+L'éclair n'était pas un des candidats de la planche 36 : c'est son idée.
+
+**Une erreur de ma part, corrigée.** J'ai d'abord écrit qu'il n'y avait aucun éclair ailleurs
+sur le site : mon contrôle regardait la page et les programmes, pas les médailles. Or la
+médaille « Éclair » (victoire en blitz, `jeu_blitz`) porte un éclair seul, et « Du premier
+coup » et « Jour du roi » en portent un aussi, avec autre chose. Je le lui ai dit sur la planche
+37. Conséquence : sur la médaille « Touché ! », qui donne son dessin à la carte et aux fenêtres
+de duel, un éclair seul aurait fait deux médailles au même dessin. D'où « deux pions et un
+éclair », un dessin qu'aucune autre médaille ne porte (« Fair-play » a deux pions qui se tapent
+dans la main). Dans le menu, il garde l'éclair seul en le sachant.
 
 ## Ce qui est fait
 
@@ -52,6 +61,12 @@ site construit, planche 35.
   (`lightning`). La règle de la case large (`.tiroir-ico.duo`) est retirée.
 - `src/jouer.js` : le programme ne pose plus rien dans le menu (il y posait les deux pions et
   les deux cavaliers). Le carré des parties en attente garde ses deux pions.
+- `src/badges-medailles.json` : le dessin de `duel_gagne` (« Touché ! ») devient deux pions et
+  un éclair, écrit par `duel_eclair.js --ecrire`. La carte « Duel d'exercices », la fenêtre de
+  fin de duel et celle du défi de classe le reprennent tel quel (`PICTOS.defi`), comme avant.
+  Les pions sont ceux du site, avec leurs contours ; l'éclair est le tracé de la médaille du
+  blitz (Phosphor), haut de 27, avec un jour de 1,4 autour de lui. `src/badges-catalogue.js` :
+  la note du dessin.
 - `src/pictos_build.js` : `ana_charger` devient la feuille et la flèche vers le haut (Phosphor
   `file-arrow-up`, graisse pleine, comme les autres pictos de carte), à l'échelle 1,026 pour
   faire 40 de haut comme le stylo de la carte voisine. `biblio` garde les fiches et le cavalier.
@@ -61,14 +76,18 @@ site construit, planche 35.
   « Mes tournois » (`check_mes_tournois` le refuse : l'entrée des tournois attend son
   interrupteur) : elle dit « la coupe pour les tournois ».
 - Tests : `check_pictos_menu.js` (nouveau, inscrit dans `domaines.json`), `check_carre_parties.js`,
-  `check_onglet_jouer.js`, `check_a_toi.js` (un commentaire).
+  `check_onglet_jouer.js`, `check_a_toi.js` (un commentaire), `check_contours_pieces.js` (la
+  médaille des duels ; l'épaisseur du jour de l'éclair est mesurée une fois ramenée à l'échelle).
 
 ## Vu, pas touché
 
-- Les cartes et les fenêtres de duel gardent les deux cavaliers ; la carte « Contre un ami » et
-  le carré des parties en attente gardent les deux pions. Le sablier et l'éclair ne sont que
-  dans le menu. À dire à Alexandre : le carré (en haut de page) et la ligne du menu parlent
-  des mêmes parties avec deux dessins.
+- La carte « Contre un ami » et le carré des parties en attente gardent les deux pions. Le
+  sablier n'est que dans le menu : le carré (en haut de page) et la ligne du menu parlent des
+  mêmes parties avec deux dessins. Dit à Alexandre.
+- La médaille « Match retour » (`mp_revanche`) garde ses deux cavaliers face à face et sa flèche
+  qui boucle : ce n'est pas le dessin des duels.
+- L'entrée des Nouveautés du 6/12 (lot 2, déjà en ligne) parle encore des deux cavaliers : c'est
+  l'histoire du site, elle reste. Celle du 7/12 dit le nouveau dessin.
 - Le globe : « Langue » dans le menu et « Contre un joueur en ligne » sur sa carte (son choix
   du 22/11).
 - Le téléphone : « Installer l'application », « Ajouter un appareil », l'écran « tourne ton
@@ -94,12 +113,16 @@ Site construit, français et allemand, 360 et 1280, 28 écrans (`captures/lot8-a
 | Débordement, textes coupés, erreurs | | aucun |
 | Page la plus lourde (allemand) | 491 648 | 492 521 (limite 500 000) |
 
-Tests ciblés, un par un, tous verts : check_pictos_menu, check_a_toi, check_carre_parties,
-check_onglet_jouer, check_cartes_alignees, check_jouer_cartes, check_classes_ecrans,
-check_mes_tournois, check_tournois_ecrans, check_inviter_menu, check_lot_compte,
-check_poids_script, check_sante_du_site, check_csp, check_ponctuation_html,
+Tests ciblés, un par un, tous verts. Au premier commit (`53b04dc1a`) : check_pictos_menu,
+check_a_toi, check_carre_parties, check_onglet_jouer, check_cartes_alignees, check_jouer_cartes,
+check_classes_ecrans, check_mes_tournois, check_tournois_ecrans, check_inviter_menu,
+check_lot_compte, check_poids_script, check_sante_du_site, check_csp, check_ponctuation_html,
 check_correctifs_2711, check_contours_pieces, check_correspondance, check_correspondance_ecran,
-check_duel_regle, check_aiguillage, check_corrections_affichage. Pas de suite complète.
+check_duel_regle, check_aiguillage, check_corrections_affichage. Après le dessin des duels
+(planche 37), les mêmes sauf check_correspondance et check_corrections_affichage, plus ceux des
+médailles : check_badges_membres, check_badges_apprendre, check_medailles_anneau,
+check_medailles_vide, check_profil_membre, check_petits_defauts, check_petits_points_2811,
+check_erreurs_lisibles. Pas de suite complète.
 
 ## Fichiers du lot
 
@@ -110,6 +133,9 @@ check_duel_regle, check_aiguillage, check_corrections_affichage. Pas de suite co
 - `pieces_trait.js`, `pieces-trait.json` : le cavalier et les pions du site dessinés au trait
   (candidats de la planche 36, non retenus).
 - `essais.js`, `essai-1.json` à `essai-8.json` : les maquettes.
-- `poser.js`, `poser2.js`, `nouveaute.js`, `nouveaute2.js` : ce qui a été posé dans le site
-  (ne se rejouent pas).
-- `planche.js` (34), `planche36.js` (36), `planche35.js` (35, avant et après).
+- `duel_eclair.js`, `duel-eclair.json`, `scenes_duel.js` : les candidats du dessin des duels
+  et leurs scènes (carte, fenêtre de fin de duel, médaille).
+- `poser.js`, `poser2.js`, `nouveaute.js`, `nouveaute2.js`, `nouveaute3.js` : ce qui a été
+  posé dans le site (ne se rejouent pas).
+- `planche.js` (34), `planche36.js` (36), `planche37.js` (37), `planche35.js` (35, avant et
+  après).

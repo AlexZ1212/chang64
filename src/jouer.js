@@ -121,8 +121,9 @@ for (const [id, nom] of [["icoPlay", "ordinateur"], ["icoPuzzles", "exercices"],
    La ligne « Parties en cours » porte un sablier et « Duels entre membres » un
    eclair, dessines dans la page (template.html) : plus rien n'est pose ici. A
    20 points, les pieces pleines des cartes etaient trop petites (deux
-   cavaliers de 14 points, dont un au trait d'un demi-point). Les cartes et les
-   fenetres de duel gardent leurs pieces. */
+   cavaliers de 14 points, dont un au trait d'un demi-point). La carte « Contre
+   un ami » garde ses deux pions ; la carte et les fenetres de duel portent deux
+   pions et un eclair, le dessin de la medaille « Touche ! » (planche 37). */
 if (typeof PICTOS !== "undefined" && PICTOS.ami) {
   const c = $("carreDessin");
   if (c && !c.firstChild) poserHtml(c, '<svg viewBox="-24 -24 48 48" focusable="false">' + PICTOS.ami + "</svg>");

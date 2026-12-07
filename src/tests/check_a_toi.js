@@ -22,7 +22,8 @@
    de la barre d'onglets, 1080, dans l'application comme dans les pages a
    lire, et commence au meme bord qu'elle. Il n'y a plus de colonne etroite
    centree (860 dans l'application, 880 dans les pages a lire) ; un bloc plus
-   etroit que la page (le calendrier, l'arene d'un tournoi) se range a gauche.
+   etroit que la page (le calendrier, l'arene d'un tournoi) se place au milieu
+   de la bande de la barre (planche 33, « ca doit etre centre »).
    La largeur reelle a l'ecran se mesure avec design/refonte-ui/lots/7-cadres
    (scenes.js, scenes-alignement.js, planche.js). */
 const fs = require("fs"), path = require("path");

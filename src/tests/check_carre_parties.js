@@ -40,7 +40,9 @@ const LISTE = [
   const carre = $("carreParties");
   T("le carre est un bouton, cache tant que rien n'attend", !!carre && carre.tagName === "BUTTON" && carre.hidden === true);
   T("son dessin : les deux pions de la carte « Contre un ami »", $("carreDessin").innerHTML.includes(PICTOS.ami.slice(0, 60)) && $("carreDessin").getAttribute("aria-hidden") === "true");
-  T("la ligne « Parties en cours » du menu porte le meme dessin, plus l'enveloppe", d.querySelector("#menuCorrLigne svg").innerHTML.includes(PICTOS.ami.slice(0, 60)) && !/M224,48H32a8,8,0,0,0-8,8V192/.test(d.querySelector("#menuCorrLigne svg").innerHTML));
+  /* Refonte UI, lot 8 (2026-12-07, planche 36, « A, sablier ») : dans le menu tout est au trait. La ligne
+     porte un sablier ; les deux pions restent sur le carre et sur la carte « Contre un ami ». */
+  T("la ligne « Parties en cours » du menu porte un sablier au trait : ni les pions, ni l'enveloppe", d.querySelector("#menuCorrLigne svg").getAttribute("viewBox") === "0 0 256 256" && /^<path d="M200,75\.64V40a16,16,0,0,0-/.test(d.querySelector("#menuCorrLigne svg").innerHTML) && !d.querySelector("#menuCorrLigne svg").innerHTML.includes(PICTOS.ami.slice(0, 60)) && !/M224,48H32a8,8,0,0,0-8,8V192/.test(d.querySelector("#menuCorrLigne svg").innerHTML));
 
   console.log("--- Des parties attendent ---");
   w.eval("setMode('puzzles')"); await attendre(150);

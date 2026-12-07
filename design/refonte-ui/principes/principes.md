@@ -84,13 +84,15 @@ L'onglet actif est clair sur un fond relevé. Le nom de l'ouverture passe en gri
 - Mes classes et Statistiques ont exactement le même dessin, un histogramme.
 - Le podium de Mes tournois lui ressemble aussi.
 
-**Proposition.**
+**Fait au lot 8 (7/12), choix d'Alexandre sur les planches 34 et 36.**
 
-- Mon compte, Meilleurs joueurs et Duels entre membres passent au trait.
-- Mes classes prend un groupe de trois personnes.
-- Statistiques prend une courbe.
+- Mon compte passe au trait. Meilleurs joueurs prend le podium, Mes tournois la coupe au trait : la coupe veut dire « tournoi » partout.
+- Mes classes prend une toque (pas le groupe de trois personnes, trop proche de Mes amis). Statistiques prend une courbe qui monte.
+- Parties en cours prend un sablier et Duels entre membres un éclair (son idée) : à 20 points, les pièces pleines de leurs cartes étaient trop petites. Les cartes gardent leurs pièces.
+- Résultat mesuré : 21 lignes sur 22 au trait, aucun picto plein, aucun dessin en double.
+- Hors du menu : « Charger une partie » (Analyser) a son propre dessin, une feuille et une flèche vers le haut.
 
-Les planches sont dans `../audit/pictos-menu/`.
+Les planches de l'audit sont dans `../audit/pictos-menu/`, celles du lot et ses décisions dans `../lots/8-pictos/`.
 
 ## P6. Une médaille = un symbole, ou une pièce et un attribut à place fixe
 

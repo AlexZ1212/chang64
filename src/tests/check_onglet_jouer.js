@@ -42,8 +42,10 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
   $("tab-jouer").click(); await pause(200);
   T("Jouer ouvre le choix, sans echiquier", w.eval("mode") === "jouer" && !cache("pane-jouer") && cache("appLayout"));
   T("l'onglet Jouer est allume, Explorer ne l'est pas", allume("tab-jouer") && !allume("tab-explore") && cache("pane-explore"));
-  const titres = [...w.document.querySelectorAll("#pane-jouer .jouer-carte b")].map(b => b.textContent.replace(/[  ]/g, " "));
-  /* Depuis le 2026-11-21, une troisieme carte : contre un joueur en ligne. */
+  const titres = [...w.document.querySelectorAll("#pane-jouer .jouer-carte:not(.hide) b")].map(b => b.textContent.replace(/[  ]/g, " "));
+  /* Depuis le 2026-11-21, une troisieme carte : contre un joueur en ligne.
+     Les cartes des tournois, cachees hors tournoi, portent leur nom des la
+     page depuis le 2026-12-07 (WAVE) : seules les cartes visibles comptent. */
   T("trois cartes : ordinateur, ami, joueur en ligne", titres.join("|") === "Contre l'ordinateur|Contre un ami|Contre un joueur en ligne", titres.join("|"));
   T("chaque carte porte son grand picto", w.document.querySelectorAll("#pane-jouer .picto.grand svg").length === 3 && $("jouerOrdiPicto").innerHTML.length > 200);
   T("le texte de la carte « ami » decrit ce qui est ouvert au public", /lien/.test($("jouerAmiTexte").textContent) && !/pendule/.test($("jouerAmiTexte").textContent));

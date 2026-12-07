@@ -71,7 +71,7 @@ Fichiers : `scenes_dom.js` (relevé), `essai-11.css` (maquette), `scenes.js`,
       page grandit de 5 à 19 points.
     - en italien, « PUNTEGGIO ESERCIZI » (Résoudre) et « MOSSE USATE » (Finales).
   - C'est la conséquence de son choix 2 (le mot passe à la ligne au lieu de
-    rapetisser). À lui de dire avant la publication s'il veut autre chose.
+    rapetisser). Validé par Alexandre le 7/12 : « Ok pour moi ».
 
 ## Tests ciblés (site construit, 7/12)
 

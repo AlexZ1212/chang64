@@ -46,6 +46,14 @@ setTimeout(() => {
   T("categories identiques", vivant.cats === statique.cats, vivant.cats + "  au lieu de  " + statique.cats);
   T("puces identiques", vivant.chips === statique.chips, vivant.chips + "  au lieu de  " + statique.chips);
   T("note identique", vivant.note === statique.note, vivant.note);
+  /* PageSpeed bureau du 2026-12-07 : CLS de 0,126 sur .hero-rest. L'echiquier
+     decoratif, vide dans la page, faisait 0 px de large avant d'etre rempli
+     par ui3.js (337 px apres, a 1350 px de large) : la rangee de l'accroche
+     grandissait de 20 px. Mesure au navigateur : 0,125 avant, 0,003 apres.
+     Sa colonne lui donne sa largeur des le premier rendu. */
+  console.log("\n--- L'echiquier decoratif garde sa place avant d'etre dessine ---");
+  T(".hero-visual a la largeur de sa colonne", /\.hero-visual\{display:block;width:100%/.test(html.replace(/\s+/g, "")));
+  T("vide, il ne montre pas d'ombre", /\.hero-board:empty\{box-shadow:none\}/.test(html));
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");
   process.exit(ko ? 1 : 0);
 }, 1500);

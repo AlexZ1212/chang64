@@ -85,6 +85,17 @@ console.log("\n--- Barre d'onglets equilibree (2026-10-25) ---");
    360 px, chaque libelle reste entier et rien ne defile. */
 /* 2026-12-07 (lot 9, planche 40, choix A d'Alexandre) : le meme blanc entre les mots plutot que la meme largeur. */
 T("onglets : le meme blanc entre les mots (flex 1 1 auto)", /\.tabs button\{flex:1 1 auto\}/.test(css));
+/* Lot 11 (7/12, planche 43), choix d'Alexandre : aucun texte sous 11 points ; seules
+   les coordonnees de l'echiquier (.sq .co) gardent leur taille. Les deux scripts qui
+   rapetissent un mot pour le faire tenir s'arretent a 11. */
+{
+  const petits = [...css.matchAll(/([^{}]+)\{[^{}]*?font-size:(\d+(?:\.\d+)?)px/g)].filter(m => +m[2] < 11).map(m => m[1].trim());
+  T("aucune taille de texte sous 11 points, sauf les coordonnees de l'echiquier", petits.length === 1 && petits[0] === ".sq .co", petits.join(" | "));
+  const src = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  T("bandeau de l'accueil : un libelle ne rapetisse pas sous 11 points", /while\(e\.scrollWidth>e\.clientWidth\+\.5&&f>11\)/.test(src("ui2.js")));
+  T("noms des medailles : pas sous 11 points, un nom long passe sur deux lignes", /e\.style\.fontSize=Math\.max\(11,/.test(src("badges.js")) && !/9\.5/.test(src("badges.js").slice(src("badges.js").indexOf("function bxNomsAjuster(")).split("\n").slice(0, 25).join("\n")));
+  T("allemand : « Aufgabenwertung » porte un trait d'union discret", src("langues/de/app.js").includes('"Puzzle rating":"Aufgaben­wertung"'));
+}
 /* Planche 42 (7/12), choix B d'Alexandre : 3 points de blanc entre la bulle et le trait gris de la barre, au lieu de 4. */
 T("onglets : la bulle a 3 points du trait gris (elle deborde d'un point de son onglet)", css.includes(".tabs .tabs-marque{width:calc(var(--gw) + 2px);height:calc(var(--gh) + 2px);transform:translate(calc(var(--gx) - 1px),calc(var(--gy) - 1px))}"));
 

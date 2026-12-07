@@ -1,0 +1,19 @@
+/* Lot 11 « petits textes » (2026-12-07), maquette : aucun texte sous 11 points.
+   Posee par le banc (--style) apres les feuilles du site, dans son Chrome
+   seulement. !important passe aussi devant les tailles que deux scripts
+   ecrivent dans la page pour faire tenir un mot (bandeau de l'accueil,
+   ui2.js ; noms des medailles, badges.js) : c'est le pire cas, celui ou le
+   mot ne peut plus rapetisser sous 11.
+   Les coordonnees de l'echiquier (.sq .co, et le texte de l'echiquier de
+   l'accueil) ne bougent pas : exception voulue. */
+.strip .stat span,
+.strip .stat em,
+.stat span,
+.chud-label,
+.chud-meta i,
+.rushitem span,
+.cal-dow,
+.sheet-head,
+.navchip .navnum,
+.evalv b,
+.bx-nom { font-size: 11px !important }

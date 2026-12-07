@@ -33,8 +33,6 @@ const vaut = (nom, v) => a(nom + ":" + v + ";");
   T("Resoudre : titre en Source Serif 19 px", a("#solveMenu .solveCard b{font-family:var(--serif);font-size:var(--t6);font-weight:600") && vaut("--serif", "'Source Serif 4',Georgia,serif") && vaut("--t6", "19px"));
   T("Resoudre : picto de 40 px dans un carre de 56 px", a("#solveMenu .solveCard .picto{width:56px;height:56px}") && a("#solveMenu .solveCard .picto svg{width:40px;height:40px}"));
   T("Jouer garde son carre de 56 px et son titre de 19 px sur telephone", a(".jouer-carte b{font-size:var(--t6)}") && vaut("--t6", "19px") && a(".jouer-carte .picto.grand{width:56px;height:56px;border-radius:var(--r)}"));
-  T("Apprendre : « Revoir tes parties » dans le meme carre", a("#apPartiesPicto .picto{width:56px;height:56px}") && a("#apPartiesPicto .picto svg{width:40px;height:40px}"));
-  T("la carte cachee « Erreurs a revoir » ne laisse pas de trou dans la grille", a(".solveCard.avec-picto.hide{display:none}"));
   T("Explorer : deux colonnes, une seule sous 760 px", a("#exploreLinks{grid-template-columns:repeat(2,1fr);gap:var(--s3)}") && vaut("--s3", "12px") && a("@media(max-width:760px){#exploreLinks{grid-template-columns:1fr;gap:10px}}"));
   T("Explorer : picto de 40 px dans un carre de 56 px", a("#exploreLinks a .picto{width:56px;height:56px}") && a("#exploreLinks a .picto svg{width:40px;height:40px}"));
   T("Explorer : titre en Source Serif 19 px, description en Archivo", a("#exploreLinks a .ex-t{font-family:var(--serif);font-size:var(--t6)") && a("#exploreLinks a .ex-t span{font-family:Archivo"));
@@ -44,17 +42,13 @@ const vaut = (nom, v) => a(nom + ":" + v + ";");
   const d = w.document, $ = id => d.getElementById(id);
   w.eval("setMode('puzzles')"); await attendre(400);
   const cartes = [...d.querySelectorAll("#solveMenu > .solveCard")];
-  T("neuf cartes dans Resoudre (Ouvertures depuis le 06/12), chacune avec son picto", cartes.length === 9 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
+  T("huit cartes dans Resoudre (Ouvertures depuis le 06/12, « Erreurs a revoir » devenue une ligne le 07/12), chacune avec son picto", cartes.length === 8 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
   T("les cartes de Resoudre sont des enfants directs de la grille", cartes.every(c => c.parentNode.id === "solveMenu"));
   T("leurs titres n'ont pas change", cartes.map(c => net(c.querySelector("b").textContent)).join("|") ===
-    "Exercices|Exercice du jour|Duel d'exercices|Erreurs à revoir|Chang Sprint|Coordonnées|Ouvertures|Finales|Par motif",
+    "Exercices|Exercice du jour|Duel d'exercices|Chang Sprint|Coordonnées|Ouvertures|Finales|Par motif",
     cartes.map(c => net(c.querySelector("b").textContent)).join("|"));
   w.eval("setMode('apprendre')"); await attendre(600);
-  const p = $("apPartiesPicto");
-  /* Meme passage par le parseur des deux cotes : <path/> devient <path></path>. */
-  const ref = d.createElement("span"); ref.innerHTML = w.pictoHtml("ana_parties");
-  T("« Revoir tes parties » porte le picto de « Tes parties » d'Analyser", !!p.querySelector(".picto svg") && p.innerHTML === ref.innerHTML && /scale\(1\.27\)/.test(p.innerHTML));
-  T("son titre n'a pas change", net($("apParties").querySelector("b").textContent) === "Revoir tes parties");
+  T("« Revoir tes parties » n'est plus dans Apprendre (07/12)", !$("apParties"));
   T("la carte du test reste sans picto", !$("apTest").querySelector(".picto"));
   w.eval("setMode('explore')"); await attendre(400);
   const ex = [...d.querySelectorAll("#exploreLinks > a")];

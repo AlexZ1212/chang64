@@ -106,33 +106,12 @@ const CHAPITRES = require("../chemin/plan.json").chapitres;
   w.dispatchEvent(new w.PopStateEvent("popstate", { state: { c64: "debut" } })); await pause(300);
   T("et Avancer rouvre la lecon ou l'on etait", w.eval("mode") === "debut" && w.eval("leconCh") === "debut");
 
-  console.log("« Revoir tes parties » : la liste existante");
+  /* « Revoir tes parties » a quitte Apprendre le 2026-12-07 (choix A
+     d'Alexandre) : la meme liste est dans Analyser. */
+  console.log("« Revoir tes parties » : plus dans Apprendre");
   $("tab-apprendre").click(); await pause(300);
-  T("sans partie : la carte invite a jouer", /Joue d'abord/.test(net($("apPartiesSub").textContent)), $("apPartiesSub").textContent);
-  T("la carte est un bouton qui annonce son etat", $("apParties").tagName === "BUTTON" && $("apParties").getAttribute("aria-expanded") === "false" && $("apParties").getAttribute("aria-controls") === "apPartiesBloc" && $("apPartiesBloc").hidden);
-  $("apParties").click(); await pause(200);
-  T("elle deplie le bloc « Tes parties » sous elle", !$("apPartiesBloc").hidden && $("historyPanel").parentNode === $("apPartiesBloc") && !cache("historyPanel") && $("apParties").getAttribute("aria-expanded") === "true");
-  T("un seul bloc « Tes parties » dans la page", w.document.querySelectorAll("#historyPanel").length === 1 && w.document.querySelectorAll("#historyList").length === 1);
-  $("apParties").click(); await pause(200);
-  T("un second appui le replie et le rend a Analyser", $("apPartiesBloc").hidden && $("historyPanel").parentNode === $("anaParties"));
-  $("apParties").click(); await pause(100);
-  $("tab-jouer").click(); await pause(200); $("jouerOrdi").click(); await pause(300);
-  T("quitter l'onglet rend le bloc a Analyser", $("historyPanel").parentNode === $("anaParties") && $("apPartiesBloc").hidden);
-  w.close();
-
-  /* Avec une partie gardee : le compte, puis la revue avec le coach. */
-  w = await ouvrir("fr", { fetch: true, avant(x) {
-    x.localStorage.setItem("chang64:games", JSON.stringify([{ t: Date.now() - 6e4, k: "o", c: "w", r: "loss", tc: "", lvl: 1, elo: 700, m: "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 d2d3 d7d6", fen: null }]));
-  } });
-  $ = id => w.document.getElementById(id);
-  $("tab-apprendre").click(); await pause(500);
-  T("avec une partie : « Parties a revoir : 1 »", /Parties à revoir : 1/.test(net($("apPartiesSub").textContent)), $("apPartiesSub").textContent);
-  $("apParties").click(); await pause(200);
-  const item = w.document.querySelector("#apPartiesBloc .history-item");
-  T("la partie est dans la liste depliee", !!item);
-  if (item) { item.click(); await pause(600); }
-  T("la choisir ouvre la revue de l'ecran de jeu", w.eval("mode") === "play" && w.eval("isReviewGame") === true);
-  T("le bloc est revenu a sa place, dans Analyser", $("historyPanel").parentNode === $("anaParties"));
+  T("la carte n'est plus dans l'onglet", !$("apParties") && !$("apPartiesBloc"));
+  T("« Tes parties » reste a sa place, dans Analyser", $("historyPanel").parentNode === $("anaParties"));
   w.close();
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");

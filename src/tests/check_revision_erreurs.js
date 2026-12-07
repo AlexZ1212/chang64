@@ -70,9 +70,11 @@ function ouvrir(page, envois) {
   };
   await attendre(1200);
   const menu = async () => { clic($("tab-puzzles")); await attendre(500); w.eval("showSolveScreen('menu')"); await attendre(200); };
-  const carte = () => $("cardSolveMistakes");
+  /* 2026-12-07 (choix A d'Alexandre) : la carte « Erreurs a revoir » est devenue
+     une ligne en tete du menu, qui lance la revision et ramene a Analyser. */
+  const carte = () => $("solveRevoir");
 
-  console.log("\n--- La carte du menu ---");
+  console.log("\n--- La ligne du menu ---");
   await menu();
   T("cachee tant que la file est vide", carte().classList.contains("hide"));
   const lot = JSON.parse(fs.readFileSync(path.join(SITE, "data", "level-1-0.json"), "utf8"));
@@ -83,8 +85,8 @@ function ouvrir(page, envois) {
     {id:${JSON.stringify(c.id)},theme:"x",code:"",ts:0,box:3,due:Date.now()+864e5}];saveProg();`);
   await menu();
   T("affichee quand la file a des erreurs", !carte().classList.contains("hide"));
-  T("annonce deux erreurs echues", $("subSolveMistakes").textContent === "2 to review now", $("subSolveMistakes").textContent);
-  T("cliquable", !carte().disabled);
+  T("annonce deux erreurs echues", $("solveRevoirLien").textContent === "Mistakes to review: 2 →", $("solveRevoirLien").textContent);
+  T("plus de carte en double avec Analyser", !$("cardSolveMistakes"));
 
   console.log("\n--- Le bloc de l'ecran Exercices ---");
   w.eval("renderMistakeQueue()");
@@ -101,7 +103,7 @@ function ouvrir(page, envois) {
   T("la bulle ne parle plus de toucher une croix", !/Tap one/.test($("tipMistakes").textContent));
 
   console.log("\n--- La session ---");
-  clic(carte()); await attendre(1500);
+  clic($("solveRevoirLien")); await attendre(1500);
   T("ouvre la premiere erreur echue", w.eval("puzzle.id") === a.id, w.eval("puzzle.id"));
   T("marquee comme revision", $("exTheme").textContent.startsWith("Review | "), $("exTheme").textContent);
   T("erreur rejouee resolue", await resoudre());
@@ -111,9 +113,9 @@ function ouvrir(page, envois) {
   T("Suivant ouvre l'erreur echue suivante", w.eval("puzzle.id") === b.id, w.eval("puzzle.id"));
   T("pas l'erreur pas encore echue", w.eval("puzzle.id") !== c.id);
   clic($("btnNext")); await attendre(800);
-  T("la file epuisee, retour au menu", w.eval("solveScreen") === "menu", w.eval("solveScreen"));
+  T("la file epuisee, retour a Analyser", w.eval("mode") === "analyser", w.eval("mode"));
   T("session terminee", w.eval("revisionEnCours") === false);
-  clic($("cardSolvePuzzles")); await attendre(2000);
+  await menu(); clic($("cardSolvePuzzles")); await attendre(2000);
   T("ensuite, Exercices reprend la file normale", !$("exTheme").textContent.startsWith("Review"), $("exTheme").textContent);
   w.close();
 
@@ -123,7 +125,8 @@ function ouvrir(page, envois) {
     const wl = ouvrir(l + "/index.html"); await attendre(800);
     const s = wl.eval("t(\"{n} to review now\",{n:3})"), r = wl.eval("t(\"Review | \")");
     T(l + " : phrases traduites", !/to review|Review/.test(s + r) && /3/.test(s), s + " | " + r);
-    if (attendu[l]) T(l + " : titre de la carte", wl.document.getElementById("cardSolveMistakes").textContent.replace(/ /g, " ").includes(attendu[l]));
+    const ligne = wl.eval("t(\"Mistakes to review: {n} →\",{n:3})");
+    T(l + " : la ligne du menu est traduite", !/Mistakes/.test(ligne) && /3 →$/.test(ligne) && (!attendu[l] || ligne.split(" ").join(" ").includes(attendu[l])), ligne);
     wl.close();
   }
 

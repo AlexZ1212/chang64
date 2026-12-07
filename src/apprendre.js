@@ -959,13 +959,8 @@ function apRendreSocle() {
   const av = $("apVenir");
   av.textContent = cheminD ? cheminD.aVenir || "" : "";
   av.classList.toggle("hide", !av.textContent);
-  /* « Revoir tes parties » : la liste existante, posee sous la carte. Meme
-     picto que la carte « Tes parties » d'Analyser (2026-11-29). */
-  if (!$("apPartiesPicto").firstChild && typeof pictoHtml === "function") poserHtml($("apPartiesPicto"), pictoHtml("ana_parties"));
-  let n = 0;
-  try { n = toutesParties().length; } catch (e) {}
-  const attente = apPartieEnAttente();
-  $("apPartiesSub").textContent = attente ? t("Game in progress") + " →" : n ? t("Games to review: {n} →", { n: n }) : t("Play a game first: it will be waiting for you here.");
+  /* « Revoir tes parties » a quitte Apprendre le 2026-12-07 (choix A
+     d'Alexandre) : la meme liste est dans Analyser (« Tes parties »). */
   /* Fiches de regles : memes pages, memes adresses. */
   const f = cheminFiches, boite = $("apFiches");
   if (f && !boite.firstChild) {
@@ -974,30 +969,6 @@ function apRendreSocle() {
     $("apFichesToutes").textContent = t("All the rule sheets →");
   }
 }
-function apPartieEnAttente() {
-  try { return (typeof partieOrdiEnAttente === "function" && partieOrdiEnAttente()) || (typeof jouerPartieAmi === "function" && jouerPartieAmi()); } catch (e) { return false; }
-}
-/* Le bloc unique #historyPanel vient sous la carte, puis retourne a sa place,
-   en haut d'Analyser (#anaParties, parties.js, depuis le 2026-11-29), quand
-   on quitte l'onglet. */
-function apPartiesOuvrir() {
-  const hp = $("historyPanel"), bloc = $("apPartiesBloc"), carte = $("apParties"); if (!hp || !bloc) return;
-  if (apPartieEnAttente()) { setMode(typeof navPartie === "function" && navPartie() || "play"); goTop(); return; }
-  if (bloc.hidden) {
-    if (hp.parentNode !== bloc) bloc.appendChild(hp);
-    hp.classList.remove("hide");
-    if (typeof renderHistory === "function") renderHistory();
-    bloc.hidden = false; carte.setAttribute("aria-expanded", "true");
-    try { bloc.scrollIntoView({ behavior: mouvementCalme() ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
-  } else { apPartiesRanger(); }
-}
-function apPartiesRanger() {
-  const hp = $("historyPanel"), bloc = $("apPartiesBloc"), chez = $("anaParties"); if (!hp || !bloc) return;
-  if (hp.parentNode === bloc && chez) chez.insertBefore(hp, chez.firstChild);
-  bloc.hidden = true;
-  if ($("apParties")) $("apParties").setAttribute("aria-expanded", "false");
-}
-
 /* ---------- Le bouton de l'accueil, et tout ce qui suit la progression ---------- */
 /* Ce que propose le bouton de l'accueil (2026-11-24, decision d'Alexandre
    « 4 cas ») : { cas, i } avec cas = "debut" (rien commence : « Je debute »),
@@ -1067,7 +1038,7 @@ abonner("ecran", "apprendre", {
   avant(e) {
     const m = e.args[0], d = mode;
     if (d === "debut" && m !== "debut" && test.actif) testArreter();
-    if (d === "apprendre" && m !== "apprendre") { apPartiesRanger(); if (typeof cheminDeplies !== "undefined") cheminDeplies.clear(); }
+    if (d === "apprendre" && m !== "apprendre" && typeof cheminDeplies !== "undefined") cheminDeplies.clear();
     return d;
   },
   apres(e, d) { if (e.args[0] !== "apprendre" && d === "debut" && mode !== "debut") leconAjuster(true); }
@@ -1077,7 +1048,6 @@ if ($("tab-apprendre")) {
   $("apTestGo").onclick = () => testLancer();
   $("apTestRefaire").onclick = () => testLancer();
   $("apTestPlusTard").onclick = () => { if (!chemin.p) { chemin.p = { x: 1 }; cheminEcrire(); } apRendre(); $("apTestRefaire").focus(); };
-  $("apParties").onclick = apPartiesOuvrir;
 }
 /* L'adresse directe #start mene toujours au chapitre 1. */
 /* Point « lien:appliquer » (aiguillage.js) : avant le coeur. */

@@ -18,7 +18,7 @@ function pictoHtml(nom, taille) {
   return '<span class="picto' + (taille ? " " + taille : "") + '" aria-hidden="true"><svg viewBox="-24 -24 48 48" focusable="false">' + PICTOS[nom] + "</svg></span>";
 }
 /* Le picto de chaque carte de Resoudre et de chaque rubrique d'Explorer. */
-const PICTOS_RESOUDRE = { cardSolvePuzzles: "exercices", cardSolveDaily: "jour", cardSolveDuel: "defi", cardSolveMistakes: "erreurs",
+const PICTOS_RESOUDRE = { cardSolvePuzzles: "exercices", cardSolveDaily: "jour", cardSolveDuel: "defi",
   cardSolveSprint: "sprint", cardSolveCoord: "coord", cardSolveOuvertures: "ouvertures", cardSolveEndgames: "finales", cardSolveMotifs: "motif" };
 const PICTOS_EXPLORER = { openings: "ouvertures", learn: "regles", glossary: "lexique", endgames: "finales", traps: "pieges", puzzles: "biblio" };
 

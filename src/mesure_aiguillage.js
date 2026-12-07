@@ -281,7 +281,7 @@ async function page(cote, lang, T0, o) {
 function hasard(graine) { let a = graine | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const ECRANS_PUZZLES = ["menu", "puzzles", "daily", "endgames", "motifs", "mistakes"];
 const BOUTONS = ["#tab-jouer", "#tab-apprendre", "#tab-puzzles", /* #tab-edit : ecart voulu (chantier 28), l'editeur reste joint par A.ecran("edit") */ "#tab-explore", "#brand", "#cardPlay", "#cardPuzzles", "#cardFriend", "#heroPuzzle", "#heroDebut", "#jouerOrdi", "#jouerAmi",
-  "#jouerEnLigne", "#cardSolvePuzzles", "#cardSolveDaily", "#cardSolveSprint", "#cardSolveCoord", "#cardSolveEndgames", "#cardSolveMotifs", "#cardSolveMistakes", "#btnGoRush", "#btnCoord",
+  "#jouerEnLigne", "#cardSolvePuzzles", "#cardSolveDaily", "#cardSolveSprint", "#cardSolveCoord", "#cardSolveEndgames", "#cardSolveMotifs", "#btnGoRush", "#btnCoord",
   "#editAnalyse", "#analyseBack", "#editPlay", "#btnStart", "#btnReady", "#btnNext", "#btnHint", "#btnMenu", "#btnNew", "#btnResign", "#btnUndo", "#btnAnalyse", "#btnFlip", "#carreParties", "#retourEcran", "#btnReglages"];
 function action(r) {
   const x = r(), k = Math.floor(r() * 1e6);

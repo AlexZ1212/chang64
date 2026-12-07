@@ -2130,13 +2130,14 @@ function renderSolveMenu(){
   const proposes=MOTIFS_ENTRAINEMENT.filter(m=>motifPropose(m.theme));
   const motifsFaits=proposes.filter(m=>(prog.themeSolved||{})[m.theme]>0).length;
   set("subSolveMotifs",t("{n}/{total} patterns started",{n:motifsFaits,total:proposes.length}));
-  /* Erreurs a revoir : la carte n'apparait qu'une fois la file non vide. */
-  const cm=$("cardSolveMistakes");
-  if(cm){
-    const n=erreursEchues().length;
-    cm.classList.toggle("hide",!prog.mistakeQueue.length);
-    cm.disabled=!n;
-    set("subSolveMistakes",n?t("{n} to review now",{n}):t("Nothing to review right now"));
+  /* Erreurs a revoir (2026-12-07) : une ligne, seulement quand des exercices
+     rates sont echus (ni les positions de parties ni le Sprint, qui ont leur
+     carte dans Analyser). */
+  const sr=$("solveRevoir");
+  if(sr){
+    const n=erreursEchues().filter(m=>!m.pj&&!m.sp).length;
+    sr.classList.toggle("hide",!n);
+    if(n)$("solveRevoirLien").textContent=t("Mistakes to review: {n} →",{n});
   }
 }
 /* Grille des motifs. Les decomptes viennent de THEME_COUNTS, donc du fichier
@@ -2768,7 +2769,7 @@ function suiteRevision(){
   revisionVus.add(m.id);
   retryMistake(m.id);
 }
-if($("cardSolveMistakes"))$("cardSolveMistakes").onclick=lancerRevision;
+if($("solveRevoirLien"))$("solveRevoirLien").onclick=()=>{if(typeof anaErrOuvrir==="function")anaErrOuvrir("exercice");else lancerRevision();};
 function retryMistake(id){
   revisionId=id;
   /* Meme drapeau anti-course qu'attemptDailyArchive()/viewDailyArchive()

@@ -76,10 +76,10 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
   console.log("Pictogrammes");
   $("tab-puzzles").click(); await pause(300);
-  const cartes = ["cardSolvePuzzles", "cardSolveDaily", "cardSolveDuel", "cardSolveMistakes", "cardSolveSprint", "cardSolveCoord", "cardSolveEndgames", "cardSolveMotifs"];
-  T("un picto sur chacune des huit cartes de Resoudre", cartes.every(id => $(id).querySelectorAll(".picto svg").length === 1), cartes.filter(id => !$(id).querySelector(".picto svg")).join());
+  const cartes = ["cardSolvePuzzles", "cardSolveDaily", "cardSolveDuel", "cardSolveSprint", "cardSolveCoord", "cardSolveEndgames", "cardSolveMotifs"];
+  T("un picto sur chacune des sept cartes de Resoudre", cartes.every(id => $(id).querySelectorAll(".picto svg").length === 1), cartes.filter(id => !$(id).querySelector(".picto svg")).join());
   T("le texte des cartes est intact (titre, description, ligne d'etat)", cartes.every(id => $(id).querySelector(".solveCard-texte b") && $(id).querySelector(".solveCard-texte .solveCard-desc") && $(id).querySelector(".solveCard-texte .solveCard-sub")) && !!$("subSolvePuzzles").textContent);
-  T("une carte masquee le reste", w.getComputedStyle($("cardSolveMistakes")).display === ($("cardSolveMistakes").classList.contains("hide") ? "none" : "flex"));
+  T("plus de carte « Erreurs a revoir » (une ligne depuis le 07/12)", !$("cardSolveMistakes") && !!$("solveRevoir"));
   $("tab-explore").click(); await pause(300);
   const liens = [...w.document.querySelectorAll("#exploreLinks a")];
   /* Cinq rubriques depuis le 2026-11-22 : les fiches de regles ont quitte

@@ -53,10 +53,13 @@ function mtProchain(j) {
   let etat = "", bouton = "";
   if (j.ferme) etat = mtNote(echapper(tnFermePhrase(j.ferme)));
   else if (now >= p.debut) {
-    etat = mtNote(echapper(t("In progress")) + ", " + echapper(t("{time} left", { time: tnDuree(p.fin - now) })) + (a && a.nb ? ", " + echapper(tnJoueurs(a.nb)) : ""));
+    /* Les deux comptes a rebours (2026-12-07, Alexandre : « fixé, ce serait
+       bien qu'il s'écoule en direct comme ailleurs ») : le meme <b data-tn-fin>
+       que la carte de Jouer (tnCompte), avance chaque seconde par tnTic. */
+    etat = mtNote(echapper(t("In progress")) + ", " + echapper(t("{time} left", { time: "\u0001" })).replace("\u0001", tnCompte(p.fin)) + (a && a.nb ? ", " + echapper(tnJoueurs(a.nb)) : ""));
     bouton = a && a.inscrit ? "Back to the tournament" : "Join the tournament";
   } else if (aujourdhui) {
-    etat = mtNote(echapper(t("Starts in {time}", { time: tnDuree(p.debut - now) })) + (a && a.nb ? ", " + echapper(tnJoueurs(a.nb)) : ""));
+    etat = mtNote(echapper(t("Starts in {time}", { time: "\u0001" })).replace("\u0001", tnCompte(p.debut)) + (a && a.nb ? ", " + echapper(tnJoueurs(a.nb)) : ""));
     bouton = a && a.inscrit ? "Back to the tournament" : now >= p.inscription ? "Join the tournament" : "See the tournament";
   } else etat = mtNote(mtE("Entry opens 10 minutes before the start."));
   return mtSect(now >= p.debut ? "In progress" : "Next tournament") +
@@ -141,7 +144,8 @@ async function mtRappelGeste(b) {
 async function mtVue(ecran, d) {
   const v = $("menuTournoisVue"); if (!v) return;
   mtEcran = ecran;
-  const poser = (titre, h) => { if (mtEcran !== ecran || v.hidden) return; $("menuTitre").textContent = titre; poserHtml(v, h); v.scrollTop = 0; };
+  const poser = (titre, h) => { if (mtEcran !== ecran || v.hidden) return; $("menuTitre").textContent = titre; poserHtml(v, h); v.scrollTop = 0;
+    if (v.querySelector("[data-tn-fin]")) { tnComptes(v); tnTicDemarrer(); } };
   const retour = '<button type="button" class="linkbtn cp-lien" data-mt="liste">' + mtE("Back") + "</button>";
   if (typeof cp === "undefined" || !cp) {
     poser(t("My tournaments"), mtNote(mtE("Create a free account to play in tournaments.")) + '<button type="button" class="btn primary cp-large" data-vue-compte="1">' + mtE("Create an account") + "</button>");

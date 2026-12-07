@@ -1282,7 +1282,7 @@ module.exports = {
 "Continue →":"Continuer →",
 "Start →":"Commencer →",
 "Chapter {n}":"Chapitre {n}",
-"Games to review: {n} →":"Parties à revoir : {n} →",
+"Games to review: {n} →":"Parties à revoir : {n} →","Mistakes to review: {n} →":"Erreurs à revoir : {n} →",
 "Play a game first: it will be waiting for you here.":"Joue d'abord une partie : elle t'attendra ici.",
 "Continue: chapter {n}":"Continuer : chapitre {n}",
 "Correct.":"Bonne réponse.",

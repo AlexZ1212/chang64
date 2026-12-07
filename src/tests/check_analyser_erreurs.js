@@ -11,7 +11,7 @@
      analyser une tant qu'aucune n'a donne d'erreur ;
    - pendant la session, Analyser reste allume et « ‹ Analyser » y ramene ;
      a la fin aussi ;
-   - la carte « Erreurs a revoir » de Resoudre melange toujours tout. */
+   - dans Resoudre, une ligne qui ne compte et ne lance que les exercices (07/12). */
 const fs = require("fs"), path = require("path");
 const { ouvrir } = require("./outils/page_langue.js");
 let ok = 0, ko = 0;
@@ -90,12 +90,18 @@ const CARTES = ["anaErrPartie", "anaErrExercice", "anaErrSprint"];
   T("une seule position, puis retour au menu", w.eval("mode") === "analyser", w.eval("mode"));
   $("tab-puzzles").click(); await pause(200);
 
-  console.log("Resoudre melange toujours tout");
-  T("la carte compte les quatre", propre($("subSolveMistakes").textContent) === "4 à revoir maintenant", $("subSolveMistakes").textContent);
-  $("cardSolveMistakes").click(); await pause(700);
-  T("la session part de Resoudre, sans retour vers Analyser", w.eval("puzzle.id") === A.id && allume("tab-puzzles") && retour() === "");
+  /* 2026-12-07 (choix A d'Alexandre) : plus de carte en double dans Resoudre, une ligne
+     qui ne compte que les exercices rates et lance leur revision, comme la carte d'Analyser. */
+  console.log("Resoudre : une ligne vers les exercices a revoir");
+  poser([err(A), err(B, { sp: 1 }), pj]);
+  $("tab-puzzles").click(); await pause(200); w.eval("showSolveScreen('menu')"); await pause(200);
+  T("la ligne ne compte que les exercices (ni Sprint ni parties)", !$("solveRevoir").classList.contains("hide") && propre($("solveRevoirLien").textContent) === "Erreurs à revoir : 1 →", $("solveRevoirLien").textContent);
+  $("solveRevoirLien").click(); await pause(700);
+  T("un clic lance la revision, sous Analyser", w.eval("puzzle.id") === A.id && allume("tab-edit") && retour() === "‹ Analyser", retour());
   w.eval("nextPuzzle()"); await pause(700);
-  T("et passe par l'erreur du Sprint", w.eval("puzzle.id") === B.id, w.eval("puzzle.id"));
+  T("puis ramene a Analyser", w.eval("mode") === "analyser", w.eval("mode"));
+  poser([err(B, { sp: 1 }), pj]); $("tab-puzzles").click(); await pause(200); w.eval("showSolveScreen('menu')"); await pause(200);
+  T("sans exercice rate, pas de ligne", $("solveRevoir").classList.contains("hide"));
 
   console.log("La marque du Sprint");
   poser([err(C)]);

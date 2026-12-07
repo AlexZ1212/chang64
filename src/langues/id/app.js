@@ -1429,7 +1429,7 @@ module.exports = {
 "Continue →":"Lanjutkan →",
 "Start →":"Mulai →",
 "Chapter {n}":"Bab {n}",
-"Games to review: {n} →":"Partai untuk ditinjau: {n} →",
+"Games to review: {n} →":"Partai untuk ditinjau: {n} →","Mistakes to review: {n} →":"Kesalahan untuk diulang: {n} →",
 "Play a game first: it will be waiting for you here.":"Mainkan satu partai dulu: ia akan menunggumu di sini.",
 "Continue: chapter {n}":"Lanjutkan: bab {n}",
 "Correct.":"Jawaban benar.",

@@ -884,15 +884,10 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
 .ap-fiches-bloc .note a{color:var(--brass);font-weight:600;text-decoration:none}
 .ap-fiches-bloc .note a:hover{text-decoration:underline}
 .ap-fiches-bloc .note a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-#apPartiesBloc{margin-bottom:12px}
 @media(max-width:860px){.ap-fiches{grid-template-columns:1fr 1fr}}
 /* Sur telephone, une fiche par ligne : a deux colonnes, les titres allemands
    (« Bauernumwandlung ») etaient coupes au milieu d'un mot. */
 @media(max-width:480px){.ap-fiches{grid-template-columns:1fr}}
-#apPartiesPicto{flex:none}
-/* Meme carre que les cartes de Jouer et d'Analyser (2026-11-29). */
-#apPartiesPicto .picto{width:56px;height:56px}
-#apPartiesPicto .picto svg{width:40px;height:40px}
 /* Apprendre prend toute la largeur du site, comme les autres onglets (lot 7,
    planche 31) : pas de largeur maximale ici. */
 /* Jouer et Inviter (suite de l'audit UX, 2026-10-24) : meme probleme que
@@ -1232,6 +1227,10 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    hauteur des cartes voisines. */
 #solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
 #solveMenu .solveCard{margin-bottom:0}
+#solveMenu .solve-revoir{grid-column:1/-1;margin:0;text-align:center}
+/* Meme allure que les autres liens a fleche (« Toutes les fiches → ») : couleur du theme, gras, souligne au survol. */
+#solveMenu .solve-revoir .linkbtn{color:var(--brass);font-weight:600;text-decoration:none}
+#solveMenu .solve-revoir .linkbtn:hover{text-decoration:underline}
 #solveMenu .solveCard b{font-family:var(--serif);font-size:var(--t6);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:0}
 #solveMenu .solveCard-desc{font-size:13.5px;line-height:1.5;margin-top:6px}
 #solveMenu .solveCard .picto{width:56px;height:56px}
@@ -1391,6 +1390,9 @@ div.corr-item:hover{border-color:var(--rule)}
 .mt-prochain .mt-meta{margin:0 0 4px;font-family:var(--mono);font-size:12.5px;color:var(--sage);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .mt-prochain .mt-meta::-webkit-scrollbar{display:none}
 .mt-prochain .cp-note,.mt-prochain .cp-msg{margin:8px 0 10px}
+/* Le compte a rebours du prochain tournoi (2026-12-07) : gras, couleur du
+   theme, chiffres de meme largeur, comme sur la carte de Jouer (.tn-quand b). */
+.mt-prochain [data-tn-fin]{font-weight:700;color:var(--brass);font-variant-numeric:tabular-nums}
 .mt-tuiles{margin:0 8px 6px}
 .mt-liste{margin:0 8px 10px}
 .mt-centre{text-align:center}
@@ -1717,6 +1719,10 @@ div.corr-item:hover{border-color:var(--rule)}
    plus simple a copier tel quel pour un signalement. */
 .excode{display:inline-block;font-family:var(--mono);font-size:var(--t1);color:var(--sage);border:1px solid var(--rule);padding:2px 8px;border-radius:999px;user-select:all}
 .excode-wrap{display:inline-flex;align-items:center}
+/* Sans code, pas de pastille (2026-12-07, Alexandre) : une position tiree
+   d'une partie (coach.js) n'a pas de numero, et la pastille vide trainait
+   entre « Tire de ta partie » et le « i ». Les vrais exercices gardent la leur. */
+.excode:empty{display:none}
 .excode-wrap .excode{margin-left:0}
 /* min-width:0 est indispensable, pas cosmetique. Les boutons sont en
    white-space:nowrap, donc la largeur minimale de la rangee vaut la somme de
@@ -4099,6 +4105,12 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
              (#puzzle=, defi du jour, revision d'une erreur) le contournent
              et vont droit au contenu, voir showSolveScreen() dans ui2.js. -->
         <div id="solveMenu">
+          <!-- Erreurs a revoir (2026-12-07, choix A d'Alexandre) : la carte
+               « Erreurs a revoir » faisait doublon avec celle d'Analyser. Il
+               reste cette ligne, visible seulement quand des exercices rates
+               sont a revoir ; un clic lance la revision (anaErrOuvrir,
+               analyser_erreurs.js), qui ramene a Analyser a la fin. -->
+          <p class="solve-revoir hide" id="solveRevoir"><button type="button" class="linkbtn" id="solveRevoirLien"></button></p>
           <button type="button" class="solveCard" id="cardSolvePuzzles">
             <b>Puzzles</b>
             <span class="solveCard-desc">Puzzles at your level, as many as you like. Get better and they get tougher.</span>
@@ -4114,16 +4126,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
             <b>Puzzle duel</b>
             <span class="solveCard-desc">Five puzzles at your level. Play them, send the link: your friend gets the same ones and has to do better. Good luck to them.</span>
             <span class="solveCard-sub" id="subSolveDuel"></span>
-          </button>
-          <!-- Erreurs a revoir (2026-10-26) : la file de repetition espacee
-               existait deja (prog.mistakeQueue), mais on ne la trouvait que
-               sous forme de croix dans la colonne de l'ecran Exercices.
-               Carte cachee tant que la file est vide ; un clic enchaine
-               toutes les erreurs echues, voir lancerRevision() dans ui2.js. -->
-          <button type="button" class="solveCard hide" id="cardSolveMistakes">
-            <b>Mistakes to review</b>
-            <span class="solveCard-desc">The puzzles you got wrong come back for a rematch, further apart after each success, until you know them by heart.</span>
-            <span class="solveCard-sub" id="subSolveMistakes"></span>
           </button>
           <button type="button" class="solveCard" id="cardSolveSprint">
             <b>Chang Sprint</b>
@@ -4873,15 +4875,6 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <p class="ap-venir hide" id="apVenir"></p>
       <p class="note ap-refaire hide" id="apRefaire"><button type="button" class="linkbtn" id="apTestRefaire">Take the placement test</button></p>
     </div>
-    <button type="button" class="ap-carte" id="apParties" aria-expanded="false" aria-controls="apPartiesBloc">
-      <span id="apPartiesPicto"></span>
-      <span class="ap-txt">
-        <b>Review your games</b>
-        <span class="ap-desc">The coach shows you your blunders, one sentence at a time, and the move it preferred.</span>
-        <span class="ap-sub" id="apPartiesSub"></span>
-      </span>
-    </button>
-    <div id="apPartiesBloc" hidden></div>
     <div class="panel ap-fiches-bloc">
       <h2 class="eyebrow">Rule sheets</h2>
       <div class="ap-fiches" id="apFiches"></div>

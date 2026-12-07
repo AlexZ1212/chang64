@@ -104,12 +104,9 @@ const propre = s => String(s).replace(/[  ]/g, " ");
   d.querySelector("#anaPartiesEnCours [data-retour-jeu]").click(); await pause(200);
   T("« Retour a la partie » y ramene", w.eval("mode") === "play" && w.eval("isReviewGame") === false && w.eval("gameStarted") === true);
 
-  console.log("Apprendre deplie toujours la meme liste");
-  w.eval("resigned=myColor;"); $("tab-apprendre").click(); await pause(200);
-  $("apParties").click(); await pause(200);
-  T("le bloc va sous la carte", $("historyPanel").parentNode === $("apPartiesBloc") && !cache("historyPanel"));
-  $("tab-edit").click(); await pause(200);
-  T("puis revient dans « Tes parties »", $("historyPanel").parentNode === $("anaParties"));
+  /* « Revoir tes parties » a quitte Apprendre le 2026-12-07 (choix A d'Alexandre). */
+  console.log("Une seule liste, dans Analyser");
+  T("plus de carte dans Apprendre", !$("apParties") && $("historyPanel").parentNode === $("anaParties"));
 
   console.log("\n" + ok + " OK, " + ko + " FAIL");
   w.close();

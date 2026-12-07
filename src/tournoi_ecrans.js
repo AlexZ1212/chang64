@@ -626,18 +626,30 @@ function tnBandeau() {
 }
 /* Une seconde : comptes a rebours de la carte, de l'arene et du bandeau ; et,
    une partie du tournoi finie, le retour a l'arene. */
+/* La vue « Mes tournois » du menu, si elle est ouverte et montre un compte a rebours. */
+function tnMenuCompte() {
+  const v = $("menuTournoisVue");
+  return v && !v.hidden && typeof mtEcran !== "undefined" && mtEcran === "liste" && v.querySelector("[data-tn-fin]") ? v : null;
+}
 function tnTicDemarrer() { if (!TN.tic) TN.tic = setInterval(tnTic, 1000); }
 function tnTic() {
   if (typeof mode === "undefined") return;
   if (mode === "jouer") { tnCarteDessiner(); tnCarteClasseDessiner(); }
   if (mode === "tournoi") tnRendre();
   tnBandeau();
+  /* « Mes tournois » ouvert dans le menu (2026-12-07) : son compte avance aussi.
+     Arrive a zero, la vue se redessine (le tournoi commence ou se termine). */
+  const mtv = tnMenuCompte();
+  if (mtv) {
+    if ([...mtv.querySelectorAll("[data-tn-fin]")].some(e => +e.dataset.tnFin <= tnMaintenant())) { if (!TN.mtZero) { TN.mtZero = true; mtVue("liste"); } }
+    else { TN.mtZero = false; tnComptes(mtv); }
+  }
   if (tnDansPartie() && directE.phase === "fin") {
     const cle = directE.id + "/" + directE.n;
     if (!TN.vu[cle]) TN.vu[cle] = Date.now();
     else if (Date.now() - TN.vu[cle] >= TN_RETOUR && !(TN.m.moi && TN.m.moi.partie && TN.m.moi.partie !== directE.id)) tnRetour();
   }
-  if (mode !== "jouer" && mode !== "tournoi" && !tnFilOuvert() && !tnDansPartie()) { clearInterval(TN.tic); TN.tic = 0; }
+  if (mode !== "jouer" && mode !== "tournoi" && !tnFilOuvert() && !tnDansPartie() && !mtv) { clearInterval(TN.tic); TN.tic = 0; }
 }
 
 /* ---------- La fin : le podium, puis les badges ---------- */

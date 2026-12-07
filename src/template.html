@@ -1883,6 +1883,9 @@ header>*{min-width:0}
 }
 .select:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .linkbox{width:100%;font-family:var(--mono);font-size:11.5px;color:var(--chalk);background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:9px 10px;margin-bottom:10px}
+/* Texte d aide des champs (2026-12-07) : gris-vert du site, 6,6 pour 1 sur
+   l ardoise, au lieu du gris du navigateur (3,7 pour 1, erreur de WAVE). */
+::placeholder{color:var(--sage);opacity:1}
 .linkbox:focus{outline:2px solid var(--brass);outline-offset:1px}
 .linkbox[hidden]{display:none}
 /* Bloc de partage modele (2026-11-18, choisi par Alexandre sur le defi du
@@ -4768,8 +4771,8 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <!-- Notifications (2026-11-28, notifs.js) : visible seulement quand le
            serveur les propose et que le membre a une partie par correspondance. -->
       <div class="notifs-ligne hide" id="notifsLigne">
-        <button type="button" class="adapte" id="notifsBascule" role="switch" aria-checked="false" aria-describedby="notifsNote"><span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte" id="notifsBasculeTexte"></span></button>
-        <p class="notifs-ios hide" id="notifsIos"><span id="notifsIosTexte"></span> <button type="button" class="linkbtn" id="notifsIosVoir"></button></p>
+        <button type="button" class="adapte" id="notifsBascule" role="switch" aria-checked="false" aria-describedby="notifsNote"><span class="adapte-pastille" aria-hidden="true"></span><span class="adapte-texte" id="notifsBasculeTexte">Notify me when it's my turn</span></button>
+        <p class="notifs-ios hide" id="notifsIos"><span id="notifsIosTexte"></span> <button type="button" class="linkbtn" id="notifsIosVoir">See how</button></p>
         <p class="note hide" id="notifsNote" role="status"></p>
         <details class="notifs-aide hide" id="notifsAide"><summary id="notifsAideTitre"></summary><p id="notifsAideTexte"></p></details>
       </div>
@@ -4778,10 +4781,10 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
       <!-- Tournoi du week-end (2026-11-30, phase 4, tournoi_ecrans.js) : large,
            au-dessus des trois autres, le samedi et le dimanche seulement.
            Cachee tant que le serveur ne dit pas qu'il y a un tournoi. -->
-      <button type="button" class="jouer-carte tn-carte hide" id="tnCarte"></button>
+      <button type="button" class="jouer-carte tn-carte hide" id="tnCarte"><span class="jouer-texte"><b>Tournament</b></span></button>
       <!-- Tournoi de classe (2026-12) : la meme carte, pour les membres d'une
            classe et son enseignant, quand un tournoi est annonce ou en cours. -->
-      <button type="button" class="jouer-carte tn-carte hide" id="tnCarteClasse"></button>
+      <button type="button" class="jouer-carte tn-carte hide" id="tnCarteClasse"><span class="jouer-texte"><b>Class tournament</b></span></button>
       <button type="button" class="jouer-carte" id="jouerOrdi">
         <span id="jouerOrdiPicto"></span>
         <span class="jouer-texte">

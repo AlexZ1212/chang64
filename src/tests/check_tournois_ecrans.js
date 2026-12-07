@@ -213,7 +213,9 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   sauter(paris(5, 16, 40));
   A.setMode("home"); A.setMode("jouer"); await avancer(1500);
   T("samedi, interrupteur eteint : la question est posee au serveur", appelsTournoi.length === 1);
-  T("...et rien ne se voit : ni carte...", !carteVisible(A) && net(carte(A).textContent) === "");
+  /* La carte cachee garde son nom d attente (« Tournoi », 2026-12-07, pour les
+     lecteurs d ecran et WAVE) : rien d autre n y est dessine. */
+  T("...et rien ne se voit : ni carte...", !carteVisible(A) && /^(Tournoi|Tournament)?$/.test(net(carte(A).textContent)), net(carte(A).textContent));
   T("...ni arene...", arene(A) === "" && A.document.getElementById("pane-tournoi").classList.contains("hide"));
   T("...ni badge des tournois dans la collection", !A.BADGES.filter(A.bxVisible).some(b => b.f === "tournois") && A.BADGES.filter(b => b.f === "tournois").length === 4);
   T("...ni bandeau au-dessus de l'echiquier", A.document.getElementById("tnBandeau").classList.contains("hide"));

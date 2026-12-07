@@ -1374,6 +1374,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
   padding:11px 14px;border:1px solid var(--rule);border-radius:var(--r);
   background:var(--slate);color:var(--chalk)}
 .filtre input:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:var(--brass)}
+/* Texte d aide des champs (2026-12-07) : la couleur par defaut du navigateur
+   (gris 117) ne faisait que 3,7 pour 1 sur l ardoise (erreur de contraste de
+   WAVE). Le gris-vert du site fait 6,6 pour 1. */
+::placeholder{color:var(--sage);opacity:1}
 .filtre-etat{margin:8px 0 0;font-size:13px;color:var(--sage);min-height:1.2em}
 /* Meme motif que .sitenav (le menu principal) : une pastille arrondie sur
    fond legerement contraste, l'option choisie surlignee en laiton. Reprise

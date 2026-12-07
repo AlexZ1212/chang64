@@ -155,6 +155,21 @@ const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
     T("et le choix est garde pour le depart", $("coordSide").children[1].getAttribute("aria-pressed") === "true");
     d.querySelector('#readySide [data-v="w"]').click();
     T("« Vue des Blancs » le remet a l'endroit", ev("flipped") === false);
+    /* 2026-12-07, Alexandre : « quand on veut rejouer, je veux qu'on puisse
+       choisir sa couleur ». La fenetre « Temps ecoule » porte le meme choix. */
+    ev("startCoord();stopCoord()");
+    T("fin des Coordonnees : la fenetre propose la vue, avec le choix en cours", !$("finSide").classList.contains("hide") && $("finSide").children[0].getAttribute("aria-pressed") === "true");
+    T("les deux libelles sont traduits", net($("finSide").textContent) === net($("readySide").textContent), net($("finSide").textContent));
+    d.querySelector('#finSide [data-v="b"]').click();
+    T("« Vue des Noirs » retourne l'echiquier et sera la vue de la partie suivante", ev("flipped") === true && $("coordSide").children[1].getAttribute("aria-pressed") === "true");
+    $("resultNew").click();
+    T("« Rejouer » repart tout de suite, en vue des Noirs", ev("!!coord&&flipped") === true);
+    ev("stopCoord()");
+    T("la fenetre suivante garde la vue des Noirs", $("finSide").children[1].getAttribute("aria-pressed") === "true");
+    d.querySelector('#finSide [data-v="w"]').click();
+    ev("showFin('a','b','c',function(){})");
+    T("ailleurs (fin d'un sprint), pas de choix de vue", $("finSide").classList.contains("hide"));
+    $("resultClose").click();
     ev("setMode('home')");
   }
 

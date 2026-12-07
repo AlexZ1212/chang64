@@ -3806,6 +3806,15 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
           <div class="result-card">
             <b id="resultTitle"></b>
             <span id="resultSub"></span>
+            <!-- Choix de la vue pour rejouer les Coordonnees (2026-12-07,
+                 Alexandre : « quand on veut rejouer, je veux qu'on puisse
+                 choisir sa couleur »). Meme controle que readySide, au-dessus :
+                 « Rejouer » repart tout de suite avec la vue choisie, toujours
+                 en un clic. Masque partout ailleurs (showFin, ui2.js). -->
+            <div class="seg hide" id="finSide" style="margin:14px 0">
+              <button type="button" data-v="w" aria-pressed="true">White's view</button>
+              <button type="button" data-v="b" aria-pressed="false">Black's view</button>
+            </div>
             <!-- Revanche d'une partie en direct (2026-12-01) : demandee, en attente, ou adversaire parti. -->
             <p class="result-revanche hide" id="resultRevanche"></p>
             <div class="result-actions result-revanche-duo hide" id="resultRevancheDuo"><button class="btn primary" type="button" id="resultRevancheOui">Accept</button><button class="btn" type="button" id="resultRevancheNon">Decline</button></div>

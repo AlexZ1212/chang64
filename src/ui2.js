@@ -663,6 +663,7 @@ function renderResult(show){
      jamais declencher l'action laissee par un bilan (relancer un sprint). */
   effacerBilanSprint();
   finAction=null;finWasRushSprint=false;
+  { const fs=$("finSide"); if(fs)fs.classList.add("hide"); }
   b.className="result "+resultInfo.kind;
   $("resultTitle").textContent=resultInfo.title;
   $("resultSub").textContent=resultInfo.sub;
@@ -728,8 +729,18 @@ function effacerBilanSprint(){
   const no=$("rushHistoryNote"); if(no)no.classList.add("hide");
   if(typeof sprintFinCache==="function")sprintFinCache();
 }
-function showFin(titre,sousTitre,libelleRejouer,action){
+function showFin(titre,sousTitre,libelleRejouer,action,sideChoice){
   const b=$("resultBanner"); if(!b)return;
+  /* Choix de la vue (Coordonnees seulement, 2026-12-07) : il reprend celui de
+     coordSide, que startCoord() lit, comme readySide dans showReadyFor. */
+  const fs=$("finSide");
+  if(fs){
+    fs.classList.toggle("hide",!sideChoice);
+    if(sideChoice){
+      const cs=$("coordSide"),noir=cs&&cs.children[1].getAttribute("aria-pressed")==="true";
+      for(const x of fs.children)x.setAttribute("aria-pressed",String((x.dataset.v==="b")===!!noir));
+    }
+  }
   finAction=action||null;
   /* Reset par defaut a chaque appel : showFin() est partagee par Chang
      Sprint (rushEnd/btnRushSummary, qui reposent ce drapeau a true juste

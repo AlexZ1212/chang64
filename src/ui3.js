@@ -323,7 +323,7 @@ function stopCoord(){
       record?t("Score: {score}. Your best yet.",{score:s})
             :t("Score: {score}. Your best is {best}.",{score:s,best:prog.coordBest||0}),
       t("Play again"),
-      ()=>startCoord());
+      ()=>startCoord(),true);
   }
   saveProg();
   $("coordBest").textContent=prog.coordBest;
@@ -408,6 +408,17 @@ $("coordSide").addEventListener("click",e=>{
   for(const x of e.currentTarget.children)x.setAttribute("aria-pressed",x===b);
   if(coord){flipped=b.dataset.v==="b";render();}
 });
+/* Le meme choix dans la fenetre de fin (finSide, 2026-12-07) : il recopie
+   dans coordSide, que startCoord() lit, et retourne l'echiquier derriere. */
+{ const fs=$("finSide");
+  if(fs)fs.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    for(const x of e.currentTarget.children)x.setAttribute("aria-pressed",x===b);
+    const cs=$("coordSide");
+    if(cs)for(const x of cs.children)x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v);
+    flipped=b.dataset.v==="b";render();
+  });
+}
 /* Le choix de couleur de l'overlay (readySide, template.html) reste
    synchronise avec coordSide plutot que d'etre une source separee :
    startCoord() (plus haut) continue de lire coordSide sans modification,

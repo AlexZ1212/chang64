@@ -245,3 +245,69 @@ n'existe plus.
   et l'avertissement remis au milieu, pour la colonne « avant » de la planche 32),
   `compare.js --suite` et `compare-suite.json`, `langues.js` (largeurs attendues : 1080),
   `planche.js` (planches 31 et 32), `planches/31` et `32`.
+
+# Suite du 7/12 : les blocs étroits au milieu (planche 33)
+
+Par-dessus le site en ligne du 7/12 au matin (lots 5 à 7 publiés, `279b65deb`, IndexNow
+`9f05ac26d`). Rien publié.
+
+## Ce qu'Alexandre a tranché
+
+Sur la planche 32 (le calendrier, l'arène d'un tournoi et l'avertissement de stockage rangés au
+bord gauche), sa réponse du 7/12 : **« Ben je pense que ça doit être centré non ? »**
+
+La règle devient : sur ordinateur, un bloc plus étroit que la page se place **au milieu** de la
+bande de la barre d'onglets. La même règle pour les trois. Le reste du choix B de la planche 31
+ne bouge pas : les écrans et les pages à lire gardent toute la largeur de la barre.
+
+## Ce qui est fait
+
+Trois lignes de `src/template.html`, une par bloc : `#pane-calendar .panel`, `.tn-arene` et
+`.storagewarn` reprennent des marges « auto » à gauche et à droite (ce qu'elles avaient avant
+le commit `281541da1`). Aucun programme touché, aucun texte changé.
+
+## Mesuré sur le site construit
+
+Captures `lot7-milieu` et `lot7-milieu-768` (après), `lot7-milieu-avant` et
+`lot7-milieu-avant-768` (le même site avec `comme-avant-gauche.css`, c'est-à-dire le site en
+ligne). Les contrôles sont dans `planche.js` (`planche33`), qui s'arrête au premier écart.
+
+| Bloc | 768 | 1024 | 1280 | 1440 |
+| --- | --- | --- | --- | --- |
+| Calendrier (420) | 160 et 160 | 288 et 288 | 330 et 330 | 330 et 330 |
+| Arène d'un tournoi (560) | 90 et 90 | 218 et 218 | 260 et 260 | 260 et 260 |
+| Avertissement (640) | 50 et 50 | 178 et 178 | 220 et 220 | 220 et 220 |
+
+(Le vide à gauche et le vide à droite, entre le bloc et les bords de la barre.)
+
+- Largeur des trois blocs : inchangée. Téléphone de 360 : les trois blocs au même endroit
+  qu'avant, au point près.
+- Les 10 autres écrans de l'appli mesurés (les cinq onglets, Contre un ami, Par motif, Charger
+  une partie, Préférences, une partie) : rien ne bouge à 360, 1024, 1280 et 1440, le contenu
+  part toujours du bord de la barre. La barre n'a pas bougé. Aucune page ne dépasse.
+- La colonne « avant » de la planche est bien le site d'avant : mêmes blocs que sur le site de
+  `281541da1`, sur 52 mesures sur 52.
+- Page allemande : 491 648 octets (plafond 500 000).
+- Pas remesuré : les 159 écrans du site. Seules ces trois règles changent, et un relevé des
+  captures du lot (`lot7-apres5`, 1280) ne trouve aucun autre bloc étroit seul sur sa ligne
+  dans l'appli.
+
+## Vu, pas touché
+
+- Dans une page à lire, le champ de recherche (`#coteFiltre`) et une carte seule sur sa ligne
+  (`#contenu .cadre`, 300 de large) restent à gauche : ce sont des cases d'une grille, à la
+  place qu'elles ont quand la ligne est pleine.
+- La phrase des Nouveautés (« … commencent au même bord qu'elle ») n'est pas retouchée : elle
+  parle des écrans et des pages, pas de ces trois blocs.
+
+## Tests ciblés
+
+22 fichiers au vert, dont `check_a_toi` (71, la règle « au milieu » y est vérifiée),
+`check_avertissement_stockage` (10), `check_calendrier_etats` (40), `check_tournois_ecrans`
+(88), `check_tournois_arene` (169). Pas de suite complète.
+
+## Fichiers
+
+- `src/template.html`, `src/tests/check_a_toi.js`
+- `design/refonte-ui/lots/7-cadres/planche.js` (`planche33`), `comme-avant-gauche.css`,
+  `planches/33-les-blocs-etroits-au-milieu.png`

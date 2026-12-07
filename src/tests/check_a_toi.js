@@ -151,11 +151,14 @@ console.log("\n--- La meme largeur partout (lot 7 « cadres ») ---");
   const retrecit = regles.filter(r => r[0].split(",").some(x => /\.layout\.solo(?:[:.\[][^ ]*)?$/.test(x.trim())) && /max-width/.test(r[1]));
   T("aucune regle ne retrecit ces ecrans", !retrecit.length, retrecit.map(r => r[0] + "{" + r[1] + "}").join(" | ").slice(0, 300));
   T("Apprendre : toute la largeur du site", !regles.some(r => r[0].split(",").map(x => x.trim()).includes("#pane-apprendre") && /max-width|margin-inline|margin-left/.test(r[1])));
-  /* Un bloc plus etroit que la page se range au bord gauche, il n'est pas centre. */
+  /* Un bloc plus etroit que la page se place au milieu de la bande de la barre d'onglets
+     (Alexandre, planche 32 : « ca doit etre centre ») : marges gauche et droite « auto ». */
   for (const [nom, sel, large] of [["le calendrier", "#pane-calendar .panel", "420px"], ["l'arene d'un tournoi", ".tn-arene", "560px"], ["l'avertissement de stockage", ".storagewarn", "640px"]]) {
-    const r = seule(sel).filter(x => /max-width/.test(x[1])), m = r.length === 1 ? cotes(r[0][1], "margin") : null;
-    T(nom + " : " + large + " au plus, au bord gauche", r.length === 1 && largeurDe(sel) === large && !!m && m[1] === 0 && m[3] === 0 && !/auto/.test(r[0][1]), r.map(x => x[1]).join(" | ").slice(0, 160));
+    const r = seule(sel).filter(x => /max-width/.test(x[1])), mm = r.length === 1 ? /(?:^|;)\s*margin\s*:\s*([^;]+)/.exec(r[0][1]) : null;
+    const v = mm ? mm[1].trim().split(/\s+/) : [], droite = v.length === 1 ? v[0] : v[1], gauche = v.length === 4 ? v[3] : droite;
+    T(nom + " : " + large + " au plus, au milieu", r.length === 1 && largeurDe(sel) === large && gauche === "auto" && droite === "auto" && !/margin-(left|right|inline)/.test(r[0][1]), r.map(x => x[1]).join(" | ").slice(0, 160));
   }
+  T("ces trois blocs n'ont qu'une regle de marge", !regles.some(r => /(^|,)\s*(#pane-calendar \.panel|\.tn-arene|\.storagewarn)\s*(,|$)/.test(r[0]) && /margin/.test(r[1]) && !/max-width/.test(r[1])));
   /* Les pages a lire : leur feuille de style est ecrite par build_site.js. */
   {
     const lire = fs.readFileSync(path.join(SRC, "site", "fr", "ouvertures", "index.html"), "utf8");

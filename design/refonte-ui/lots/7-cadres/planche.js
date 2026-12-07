@@ -404,4 +404,86 @@ async function planche32() {
 <p class="note">Vu, pas touché : le grand tableau des joueurs s'ouvre dans une fenêtre qui couvre tout l'écran, avec son propre titre et sans barre d'onglets. Il reste au milieu, 980 de large. Sur téléphone, le texte d'une page à lire commence à 16 du bord et la barre à 8 : un texte sans cadre garde 8 de marge, comme avant.</p>`;
   await planche("32-le-bord-gauche-apres", "Le bord gauche : le site construit", "Ton choix de la planche 31 (B, toute la largeur), codé et mesuré. Avant, après.", ins(corps), path.join(__dirname, "planches"), STYLE32);
 }
-({ 29: planche29, 31: planche31, 32: planche32 }[process.argv[2]] || planche30)().catch(e => { console.error(e); process.exit(1); });
+/* Planche 33 : les trois blocs plus etroits que la page reprennent le milieu de la bande de la barre
+   d'onglets (Alexandre, sur la planche 32 : « Ben je pense que ca doit etre centre non ? »).
+   Avant : captures/lot7-milieu-avant et lot7-milieu-avant-768 (le site du lot + comme-avant-gauche.css,
+   c'est-a-dire le site en ligne du 7/12). Apres : lot7-milieu et lot7-milieu-768 (le site du lot).
+   Le site d'avant la reunion : lot7-alignement-apres (site de 281541da1), pour verifier que la colonne
+   « avant » est bien ce qui etait en ligne. */
+async function planche33() {
+  const ecarts = [], AV = "lot7-milieu-avant", AP = "lot7-milieu", AV768 = "lot7-milieu-avant-768", AP768 = "lot7-milieu-768", ANCIEN = "lot7-alignement-apres", LARGEURS = [1024, 1280, 1440];
+  const liste = d => fs.readdirSync(path.join(CAP(d), "alignement")).filter(f => /_fr_1280[.]json$/.test(f)).map(f => f.replace(/_fr_1280[.]json$/, "")).sort();
+  const noms = liste(AP), TROIS = ["a09-calendrier", "a12-tournoi", "a13-avertissement"], AUTRES = noms.filter(f => !TROIS.includes(f));
+  const PETITS = { "a09-calendrier": 420, "a12-tournoi": 560, "a13-avertissement": 640 };
+  if (noms.length !== 13 || liste(AV).join() !== noms.join()) ecarts.push("scenes : " + noms.length + " apres, " + liste(AV).length + " avant");
+  const dossier = (d, L) => L === 768 ? (d === AP ? AP768 : AV768) : d;
+  const sc = (d, f, L) => scene(dossier(d, L || 1280), "alignement", f, "fr", L || 1280);
+  const contenu = (d, f, L) => { const b = (sc(d, f, L).blocs || []).filter(x => !/^footer/.test(x[0])); if (!b.length) return [null, null, null];
+    const g = Math.min(...b.map(x => x[1])), dr = Math.max(...b.map(x => x[2])); return [g, dr, Math.round((dr - g) * 10) / 10]; };
+  const barre = (d, f, L) => sc(d, f, L).barre || [];
+  const memesBlocs = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => x[0] === b[i][0] && x[1] === b[i][1] && x[2] === b[i][2] && Math.abs(x[3] - b[i][3]) <= 2);
+  /* Les trois blocs : au milieu de la bande (meme vide a gauche et a droite), a 768, 1024, 1280 et 1440 ;
+     avant, ils etaient au bord gauche ; leur largeur n'a pas change. */
+  const vides = {};
+  for (const f of TROIS) for (const L of [768, ...LARGEURS]) {
+    const b = barre(AP, f, L), c = contenu(AP, f, L), a = contenu(AV, f, L), s = sc(AP, f, L);
+    if (c[0] == null || a[0] == null) { ecarts.push(f + " " + L + " : pas de releve"); continue; }
+    const g = Math.round((c[0] - b[0]) * 10) / 10, d = Math.round((b[1] - c[1]) * 10) / 10; vides[f + L] = [g, d];
+    if (Math.abs(g - d) > 0.5 || g < 0) ecarts.push(f + " " + L + " : " + g + " a gauche, " + d + " a droite");
+    if (Math.abs(a[0] - b[0]) > 0.5) ecarts.push(f + " " + L + " : avant, le bloc n'etait pas au bord gauche (" + a[0] + ")");
+    if (c[2] !== a[2]) ecarts.push(f + " " + L + " : la largeur a change, " + a[2] + " puis " + c[2]);
+    if (L >= 1024 && c[2] !== PETITS[f]) ecarts.push(f + " " + L + " : " + c[2] + " de large au lieu de " + PETITS[f]);
+    if (JSON.stringify(b) !== JSON.stringify(barre(AV, f, L))) ecarts.push(f + " " + L + " : la barre a bouge");
+    if (!s.page || s.page.large > s.page.fenetre) ecarts.push(f + " " + L + " : la page depasse");
+    if (Math.abs((sc(AP, f, L).blocs[0] || [])[3] - (sc(AV, f, L).blocs[0] || [])[3]) > 2) ecarts.push(f + " " + L + " : le bloc a change de hauteur dans la page");
+  }
+  /* Le telephone : les trois blocs comme avant, au point pres. */
+  for (const f of TROIS) { if (!memesBlocs(sc(AP, f, 360).blocs, sc(AV, f, 360).blocs)) ecarts.push(f + " : le telephone a bouge");
+    const p360 = sc(AP, f, 360).page; if (!p360 || p360.large > p360.fenetre) ecarts.push(f + " : la page depasse sur telephone"); }
+  /* Les dix autres ecrans de l'appli : rien ne bouge, a 360, 1024, 1280 et 1440. */
+  for (const f of AUTRES) for (const L of [360, ...LARGEURS]) { const s = sc(AP, f, L);
+    if (!memesBlocs(s.blocs, sc(AV, f, L).blocs)) ecarts.push(f + " " + L + " : a bouge");
+    if (L > 360 && (contenu(AP, f, L)[0] !== barre(AP, f, L)[0])) ecarts.push(f + " " + L + " : le contenu ne part plus du bord de la barre");
+    if (!s.page || s.page.large > s.page.fenetre) ecarts.push(f + " " + L + " : la page depasse"); }
+  /* La colonne « avant » est bien le site d'avant : memes blocs que sur le site de 281541da1. */
+  let commeEnLigne = 0;
+  for (const f of noms) for (const L of [360, ...LARGEURS]) { if (memesBlocs(sc(AV, f, L).blocs, scene(ANCIEN, "alignement", f, "fr", L).blocs)) commeEnLigne++; else ecarts.push(f + " " + L + " : la colonne « avant » n'est pas le site d'avant"); }
+  const POIDS = fs.statSync(path.join(RACINE, "src", "site", "de", "index.html")).size;
+  if (POIDS >= 500000) ecarts.push("page allemande : " + POIDS);
+  if (ecarts.length) { console.error("ECARTS (" + ecarts.length + ") : " + ecarts.slice(0, 30).join(" ; ")); process.exit(1); }
+
+  const STYLE33 = STYLE + `.img.gd::before{left:var(--g)}.img.gd::after{left:var(--d)}.img.guide::before,.img.guide::after{z-index:1}.rang.deux .vue{flex:none}.rang.trois .vue{flex:none}`;
+  const vueG = (titre, c, large, b, k) => `<div class="vue"><small>${titre}</small><span class="img${b ? " guide gd" : ""} bas" style="width:${Math.round(large)}px${b ? ";--g:" + (Math.round(b[0] * k * 10) / 10 - 1) + "px;--d:" + Math.round(b[1] * k * 10) / 10 + "px" : ""}"><img src="${c.src}" alt="" style="width:${Math.round(large)}px"></span></div>`;
+  /* Le cadrage : le calendrier et l'arene depuis le haut de la page, l'avertissement autour de sa ligne. */
+  const HAUT = { "a09-calendrier": 620, "a12-tournoi": 620, "a13-avertissement": 360 };
+  const yDe = (d, f, L) => f === "a13-avertissement" ? Math.max(0, Math.round((sc(d, f, L).blocs[0] || [0, 0, 0, 300])[3]) - 250) : 0;
+  const img = async (d, f, L) => coupe(dossier(d, L), "alignement", f, "fr", L, 0, yDe(d, f, L), L, HAUT[f]);
+  const de = (d, f, L) => { const c = contenu(d, f, L); return p(c[0]) + " à " + p(c[1]); };
+  const NOM = { "a09-calendrier": "Calendrier", "a12-tournoi": "Tournoi, avant l'heure", "a13-avertissement": "Avertissement « ce navigateur ne garde pas ta progression »" };
+  const K = 0.5;
+  const rang = async (n, f) => `<div class="rang deux">${nom(n, NOM[f], PETITS[f] + " de large. De " + de(AV, f) + ", puis de " + de(AP, f) + " : " + p(vides[f + 1280][0]) + " de vide de chaque côté.")}` +
+    vueG("Avant (en ligne ce matin) : au bord gauche", await img(AV, f, 1280), 1280 * K, barre(AV, f, 1280), K) + vueG("Après : au milieu", await img(AP, f, 1280), 1280 * K, barre(AP, f, 1280), K) + `</div>`;
+  const K2 = 0.36;
+  const autres = async (n, f) => `<div class="rang trois">${nom(n, NOM[f], [768, 1024, 1440].map(L => (L === 768 ? "Tablette de 768" : "Écran de " + L) + " : " + p(vides[f + L][0]) + " et " + p(vides[f + L][1])).join(". ") + ".")}` +
+    (await Promise.all([768, 1024, 1440].map(async L => vueG(L === 768 ? "Tablette de 768" : "Ordinateur de " + L, await img(AP, f, L), L * K2, barre(AP, f, L), K2)))).join("") + `</div>`;
+  const tel = async () => `<div class="rang">` + (await Promise.all(TROIS.map(async f => vueG(NOM[f].replace(/ « .*/, ""), await img(AP, f, 360), 300)))).join("") + `</div>`;
+  let corps = `<h2><small>1. Ta réponse à la planche 32</small>« Ça doit être centré » : c'est fait</h2>
+<p class="sous">Sur ordinateur, un bloc plus étroit que la page se place <b>au milieu</b> de la bande de la barre d'onglets. La règle est la même pour les trois blocs étroits du site : le calendrier, l'arène d'un tournoi et l'avertissement. Le reste du lot 7 ne bouge pas : les écrans et les pages à lire gardent toute la largeur de la barre. Les traits pointillés marquent les deux bords de la barre. Images réduites, ordinateur de 1280.</p>`;
+  corps += await rang(1, "a09-calendrier") + await rang(2, "a12-tournoi") + await rang(3, "a13-avertissement");
+  corps += `<h2><small>2. Aux autres largeurs, après</small>Le milieu tient sur tablette, sur un petit et sur un grand écran</h2>
+<p class="sous">Le vide à gauche et le vide à droite du bloc, mesurés entre le bloc et les bords de la barre.</p>`;
+  corps += await autres(4, "a09-calendrier") + await autres(5, "a12-tournoi") + await autres(6, "a13-avertissement");
+  corps += `<h2><small>3. Sur téléphone</small>Rien ne change</h2><p class="sous">Sur un téléphone de 360, ces trois blocs prennent déjà toute la largeur de l'écran : ils sont au même endroit qu'avant, au point près.</p>` + await tel() + `
+<table><tr><th>Vérifié sur le site construit</th><th>Résultat</th></tr>` +
+    TR("Vide à gauche et vide à droite des trois blocs, à 768, 1024, 1280 et 1440", "<b>égaux</b> sur les 12 mesures") +
+    TR("Largeur des trois blocs à 1280", "calendrier 420, arène 560, avertissement 640 : comme avant") +
+    TR("Les trois blocs sur téléphone de 360", "comme avant, au point près") +
+    TR("Les " + AUTRES.length + " autres écrans de l'appli mesurés, à 360, 1024, 1280 et 1440", "rien ne bouge, le contenu part toujours du bord de la barre") +
+    TR("La barre d'onglets", "n'a pas bougé") +
+    TR("Pages qui dépassent de l'écran", "0") +
+    TR("La colonne « avant » comparée au site du 6/12 au soir", "la même sur " + commeEnLigne + " mesures sur " + noms.length * 4) +
+    TR("Poids de la page allemande", String(POIDS).replace(/(\d)(?=(\d{3})+$)/g, "$1 ") + " caractères (plafond 500 000)") + `</table>
+<p class="note">Je n'ai pas remesuré les 159 écrans du site : seules trois lignes de la feuille de style changent, une par bloc, et ces trois blocs sont tous sur cette planche. Vu, pas touché : dans une page à lire, le champ de recherche et une carte seule sur sa ligne restent à gauche, à leur place dans la grille. Le grand tableau des joueurs était déjà au milieu.</p>`;
+  await planche("33-les-blocs-etroits-au-milieu", "Les blocs étroits : au milieu", "Tu as dit « ça doit être centré ». Le calendrier, l'arène d'un tournoi et l'avertissement reprennent le milieu. Avant, après.", ins(corps), path.join(__dirname, "planches"), STYLE33);
+}
+({ 29: planche29, 31: planche31, 32: planche32, 33: planche33 }[process.argv[2]] || planche30)().catch(e => { console.error(e); process.exit(1); });

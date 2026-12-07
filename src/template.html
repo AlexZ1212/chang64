@@ -348,8 +348,15 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
    Meme principe que les autres selecteurs du site (couleur, force,
    cadence). flex-basis 0 : la place se partage a parts egales ; le
    min-width automatique garde chaque libelle entier, et la barre defile
-   encore si un ecran tres etroit ne peut pas tout contenir. */
-.tabs button{flex:1 1 0}
+   encore si un ecran tres etroit ne peut pas tout contenir.
+   2026-12-07, refonte UI lot 9, planche 40 : « Apprendre est plus proche de
+   Resoudre que de Jouer. Bref il faut tt reequilibrer » (Alexandre, choix A).
+   Avec des onglets de meme largeur, les blancs entre les mots variaient
+   jusqu'a 28 points (mot court, mot long). flex-basis auto : chaque onglet
+   prend son mot, plus une part egale de la place qui reste ; les blancs entre
+   les mots sont egaux, la barre reste pleine, et la bulle de l'onglet allume
+   epouse son mot. Meme regle dans les pages a lire (build_site.js, .sitetabs a). */
+.tabs button{flex:1 1 auto}
 .tabs button[aria-current="page"]{background-color:var(--brass);color:var(--on-brass);font-weight:600}
 .tabs button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 /* 8 px au lieu de 11 depuis le retrait de Regarder (2026-10-25) : les cinq

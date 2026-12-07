@@ -83,7 +83,8 @@ T("SVG : un jour au navigateur, 5 minutes au CDN", /\/\*\.svg\s+Cache-Control: p
 console.log("\n--- Barre d'onglets equilibree (2026-10-25) ---");
 /* Mesure dans le navigateur : 5 x 210 px a 1280 px de large ; a 375 et
    360 px, chaque libelle reste entier et rien ne defile. */
-T("onglets de meme largeur (flex 1 1 0)", /\.tabs button\{flex:1 1 0\}/.test(css));
+/* 2026-12-07 (lot 9, planche 40, choix A d'Alexandre) : le meme blanc entre les mots plutot que la meme largeur. */
+T("onglets : le meme blanc entre les mots (flex 1 1 auto)", /\.tabs button\{flex:1 1 auto\}/.test(css));
 
 console.log("\n--- Pieds de l'elephant sur la ligne de base (2026-10-25) ---");
 /* Mesure dans le navigateur : ecart pieds / ligne de base de "chang" de

@@ -2555,7 +2555,10 @@ function initGlisseurs(){
          conteneur lui-meme, ce qui relancerait l'observateur sans fin. */
       new MutationObserver(maj).observe(c,{childList:true,subtree:true,attributes:true,
         attributeFilter:["aria-pressed","aria-checked","aria-current","disabled"]});
-      if(window.ResizeObserver)new ResizeObserver(maj).observe(c);
+      /* Les onglets prennent la largeur de leur mot (lot 9, 2026-12-07) : un
+         onglet peut changer de largeur sans que la barre change de taille. On
+         observe donc aussi chaque bouton, pour que la bulle le suive. */
+      if(window.ResizeObserver){const ro=new ResizeObserver(maj);ro.observe(c);if(g.marque)for(const b of c.children)if(!b.classList.contains("tabs-marque"))ro.observe(b);}
       maj();
     }
   }

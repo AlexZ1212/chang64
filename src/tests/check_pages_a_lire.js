@@ -79,7 +79,7 @@ const pfr = P.fr.html, css = styles(pfr), app = styles(lire(path.join(SITE, "fr"
     T("pastille, " + n + " : " + valeur(app, prend(a, n)), !!prend(a, n) && valeur(app, prend(a, n)) === valeur(css, prend(p, n)), valeur(app, prend(a, n)) + " vs " + valeur(css, prend(p, n)));
   for (const n of ["font-size", "font-weight", "padding", "border-radius", "white-space"])
     T("onglet, " + n + " : " + valeur(app, prend(ab, n)), !!prend(ab, n) && valeur(app, prend(ab, n)) === valeur(css, prend(pb, n)), valeur(app, prend(ab, n)) + " vs " + valeur(css, prend(pb, n)));
-  T("onglets de meme largeur, comme dans l'application", app.includes(".tabsbutton{flex:110}") && /(?:^|;)flex:110(?:;|$)/.test(pb));
+  T("le meme blanc entre les mots, comme dans l'application (lot 9, planche 40)", app.includes(".tabsbutton{flex:11auto}") && /(?:^|;)flex:11auto(?:;|$)/.test(pb));
   T("onglet allume : meme fond, meme encre, meme graisse", valeur(app, regle(app, '.tabsbutton[aria-current="page"]')) === valeur(css, regle(css, ".sitetabsa[aria-current]")), regle(app, '.tabsbutton[aria-current="page"]') + " vs " + regle(css, ".sitetabsa[aria-current]"));
   T("sous 520 px : memes marges et meme corps", app.includes("@media(max-width:520px){.tabsbutton{padding:8px8px;font-size:12.5px}}") && css.includes("@media(max-width:520px){.sitetabsa{padding:8px8px;font-size:12.5px}}"));
   T("sous 400 px : memes marges", app.includes("@media(max-width:400px){.tabsbutton{padding:8px5px}}") && css.includes("@media(max-width:400px){.sitetabsa{padding:8px5px}}"));

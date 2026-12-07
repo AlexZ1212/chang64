@@ -1426,11 +1426,12 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
    .tabs dans template.html (pastille, 4 de marge, 3 entre les onglets, 13 px
    puis 12,5 sous 520, marges de 15, 8 puis 5), pour que la barre soit la meme
    au point pres. Chaque onglet est un lien vers l'application (#onglet=...,
-   lu par liensAppliquer dans ui.js). */
+   lu par liensAppliquer dans ui.js). Depuis le 2026-12-07 (lot 9, planche 40),
+   flex:1 1 auto comme .tabs button : le meme blanc entre tous les mots. */
 .sitetabs{grid-column:1/-1;grid-row:2;display:flex;gap:3px;background-color:var(--slate);padding:4px;margin-top:6px;
   border-radius:999px;border:1px solid var(--rule);min-width:0;overflow-x:auto;scrollbar-width:none}
 .sitetabs::-webkit-scrollbar{display:none}
-.sitetabs a{flex:1 1 0;text-align:center;font-size:13px;font-weight:500;color:var(--sage);padding:8px 15px;
+.sitetabs a{flex:1 1 auto;text-align:center;font-size:13px;font-weight:500;color:var(--sage);padding:8px 15px;
   border-radius:999px;white-space:nowrap;text-decoration:none;transition:background .18s,color .18s}
 .sitetabs a[aria-current]{background-color:var(--brass);color:#1c130e;font-weight:600}
 .sitetabs a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}

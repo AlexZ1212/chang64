@@ -61,5 +61,13 @@ for (const l of LANGUES) {
   T("page Ouvertures : idem", regle.test(ouv));
 }
 
+/* Alerte « Missing fieldset » de WAVE (2026-12-07) : les quatre raisons de
+   « Signaler » sont des boutons radio ; leur groupe se dit radiogroup. */
+{
+  const doc = new JSDOM(lire(path.join(SRC, "site", "fr", "index.html"))).window.document;
+  const g = doc.getElementById("signalerChoix");
+  T("Signaler : les raisons forment un groupe de boutons radio nomme", !!g && g.getAttribute("role") === "radiogroup" && !!doc.getElementById(g.getAttribute("aria-labelledby")));
+}
+
 console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");
 process.exit(ko ? 1 : 0);

@@ -233,7 +233,7 @@ function duelFermer(){
   if(duelAvant&&duelAvant.focus&&document.contains(duelAvant))duelAvant.focus();
 }
 /* En-tete du modele commun (2026-11-18) : une medaille gravee, plus d'arc ni
-   d'elephant. Deux cavaliers face a face pour un defi a relever ou un resultat, deux
+   d'elephant. Deux pions et un eclair (planche 37, 2026-12-07) pour un defi a relever ou un resultat, deux
    maillons pour le defi qu'on vient de preparer. */
 const duelMedaille=id=>'<span class="popin-medaille" data-medaille="'+id+'" aria-hidden="true"></span>';
 const DUEL_FILET='<div class="popin-filet"></div>';

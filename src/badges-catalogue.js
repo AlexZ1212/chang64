@@ -691,7 +691,7 @@ const BADGES_CATALOGUE = [
   /* Amis et defis entre membres (3, 2026-11-22). */
   ["mb_ami_partie","membres","Terminer une partie contre un membre de ta liste d'amis","Partie amicale","deux silhouettes et un cavalier",
    "Une partie contre un de tes amis. En club, on appelle « amicale » une partie jouée pour le plaisir, hors tournoi."],
-  ["mb_defi_gagne","membres","Gagner un duel d'exercices contre un membre","Duel remporté","un avion en papier et une étoile",
+  ["mb_defi_gagne","membres","Gagner un duel d'exercices contre un membre","Duel remporté","deux pions, un éclair et une étoile",
    "Cinq exercices, et tu as fait mieux que ton adversaire. La résolution de problèmes a même son championnat du monde, disputé chaque année depuis 1977."],
   ["mb_amis5","membres","Avoir 5 amis dans ta liste","Tablée","cinq pions en rond",
    "Aux Olympiades d'échecs, chaque équipe compte quatre joueurs et un remplaçant. Cinq, comme tes amis : l'équipe est au complet."],
@@ -709,7 +709,7 @@ const BADGES_CATALOGUE = [
    "Le premier tournoi international d'échecs s'est joué à Londres en 1851 ; l'Allemand Adolf Anderssen l'a gagné. Cinquante parties : tu as l'endurance d'un joueur de tournoi."],
   ["mp_david","parties_membres","Battre un membre qui a au moins 100 points d'Elo de plus que toi","David contre Goliath","un petit pion face à une grande tour",
    "Avec 100 points d'Elo d'avance, la formule donne environ 64% des points au mieux classé. Soixante-quatre, comme les cases de l'échiquier, et tu viens de la faire mentir."],
-  ["mp_revanche","parties_membres","Terminer une revanche en direct","Match retour","deux cavaliers face à face et une flèche qui boucle",
+  ["mp_revanche","parties_membres","Terminer une revanche en direct","Match retour","deux pions et une flèche qui boucle",
    "Battu par Alekhine en 1927, Capablanca a réclamé une revanche pendant des années : elle n'a jamais eu lieu. Toi, tu as eu la tienne tout de suite."],
   ["mp_hasard","parties_membres","Terminer une partie contre un adversaire tiré au hasard","Système suisse","un dé",
    "Dans un tournoi au système suisse, on affronte à chaque ronde un joueur qui a à peu près autant de points que soi. La formule est née à Zurich, en 1895."],

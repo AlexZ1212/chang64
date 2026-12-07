@@ -2,44 +2,87 @@
  {
   "d": "2026-12-07",
   "en": [
+   "A balanced tab bar",
+   "The space between the words of the tab bar (Play, Learn, Solve, Analyse, Explore) is now the same everywhere. The highlighted tab fits its word. Its bubble now follows the outline of the bar more closely."
+  ],
+  "fr": [
+   "Une barre d'onglets équilibrée",
+   "L'espace entre les mots de la barre d'onglets (Jouer, Apprendre, Résoudre, Analyser, Explorer) est maintenant le même partout. L'onglet allumé épouse son mot. Sa bulle suit de plus près le contour de la barre."
+  ],
+  "es": [
+   "Una barra de pestañas equilibrada",
+   "El espacio entre las palabras de la barra de pestañas (Jugar, Aprender, Resolver, Analizar, Explorar) ahora es el mismo en todas partes. La pestaña activa se ajusta a su palabra. Su burbuja sigue ahora más de cerca el contorno de la barra."
+  ],
+  "pt": [
+   "Uma barra de abas equilibrada",
+   "O espaço entre as palavras da barra de abas (Jogar, Aprender, Resolver, Analisar, Explorar) agora é o mesmo em todo lugar. A aba ativa se ajusta à sua palavra. A bolha agora acompanha mais de perto o contorno da barra."
+  ],
+  "de": [
+   "Eine ausgewogene Tableiste",
+   "Der Abstand zwischen den Wörtern der Tableiste (Spielen, Lernen, Lösen, Analysieren, Entdecken) ist jetzt überall gleich. Der aktive Tab passt sich seinem Wort an. Seine Blase folgt jetzt enger dem Rand der Leiste."
+  ],
+  "ru": [
+   "Ровная панель вкладок",
+   "Расстояние между словами на панели вкладок теперь везде одинаковое. Выбранная вкладка подстраивается под своё слово. Его подсветка теперь точнее повторяет контур панели."
+  ],
+  "it": [
+   "Una barra delle schede equilibrata",
+   "Lo spazio tra le parole della barra delle schede (Gioca, Impara, Risolvi, Analizza, Esplora) ora è uguale ovunque. La scheda attiva si adatta alla sua parola. La sua bolla ora segue più da vicino il contorno della barra."
+  ],
+  "tr": [
+   "Dengeli bir sekme çubuğu",
+   "Sekme çubuğundaki kelimeler arasındaki boşluk artık her yerde aynı. Seçili sekme kendi kelimesine göre şekilleniyor. Baloncuğu artık çubuğun kenarını daha yakından izliyor."
+  ],
+  "pl": [
+   "Wyważony pasek kart",
+   "Odstęp między słowami na pasku kart jest teraz wszędzie taki sam. Wybrana karta dopasowuje się do swojego słowa. Jej podświetlenie ściślej przylega teraz do obrysu paska."
+  ],
+  "id": [
+   "Bilah tab yang seimbang",
+   "Jarak antarkata di bilah tab kini sama di mana-mana. Tab yang aktif menyesuaikan dengan katanya. Gelembungnya kini lebih rapat mengikuti garis tepi bilah."
+  ]
+ },
+ {
+  "d": "2026-12-07",
+  "en": [
    "Menu icons that match",
-   "In the menu, every line is now drawn in outline, and each has its own drawing: a mortarboard for “My classes”, a curve for “Statistics”, a podium for “Top players”, the cup for tournaments, an hourglass for “Games in progress”, a lightning bolt for “Member duels”. In Analyse, “Load a game” has its own drawing too. The duel drawing changes too: two pawns and a lightning bolt."
+   "In the menu, every line is now drawn in outline, and each has its own drawing: a mortarboard for “My classes”, a curve for “Statistics”, a podium for “Top players”, the cup for tournaments, an hourglass for “Games in progress”, a lightning bolt for “Member duels”. In Analyse, “Load a game” has its own drawing too. The duel drawing changes too: two pawns and a lightning bolt. The “Duel won” and “Return match” medals use it as well."
   ],
   "fr": [
    "Des pictos accordés dans le menu",
-   "Dans le menu, toutes les lignes sont maintenant dessinées au trait, et chacune a son propre dessin : une toque pour « Mes classes », une courbe pour « Statistiques », un podium pour « Meilleurs joueurs », la coupe pour les tournois, un sablier pour « Parties en cours », un éclair pour « Duels entre membres ». Dans Analyser, « Charger une partie » a aussi son propre dessin. Le dessin des duels change aussi : deux pions et un éclair."
+   "Dans le menu, toutes les lignes sont maintenant dessinées au trait, et chacune a son propre dessin : une toque pour « Mes classes », une courbe pour « Statistiques », un podium pour « Meilleurs joueurs », la coupe pour les tournois, un sablier pour « Parties en cours », un éclair pour « Duels entre membres ». Dans Analyser, « Charger une partie » a aussi son propre dessin. Le dessin des duels change aussi : deux pions et un éclair. Les médailles « Duel remporté » et « Match retour » le reprennent."
   ],
   "es": [
    "Iconos del menú a juego",
-   "En el menú, todas las líneas se dibujan ahora con trazo, y cada una tiene su propio dibujo: un birrete para «Mis clases», una curva para «Estadísticas», un podio para «Mejores jugadores», la copa para los torneos, un reloj de arena para «Partidas en curso», un rayo para «Duelos entre miembros». En Analizar, «Cargar una partida» también tiene su propio dibujo. El dibujo de los duelos también cambia: dos peones y un rayo."
+   "En el menú, todas las líneas se dibujan ahora con trazo, y cada una tiene su propio dibujo: un birrete para «Mis clases», una curva para «Estadísticas», un podio para «Mejores jugadores», la copa para los torneos, un reloj de arena para «Partidas en curso», un rayo para «Duelos entre miembros». En Analizar, «Cargar una partida» también tiene su propio dibujo. El dibujo de los duelos también cambia: dos peones y un rayo. Las medallas «Duelo ganado» y «Partido de vuelta» también lo usan."
   ],
   "pt": [
    "Ícones do menu a condizer",
-   "No menu, todas as linhas são agora desenhadas a traço, e cada uma tem o seu próprio desenho: um capelo para “Minhas turmas”, uma curva para “Estatísticas”, um pódio para “Melhores jogadores”, a taça para os torneios, uma ampulheta para “Partidas em andamento”, um raio para “Duelos entre membros”. Em Analisar, “Carregar uma partida” também tem o seu próprio desenho. O desenho dos duelos também muda: dois peões e um raio."
+   "No menu, todas as linhas são agora desenhadas a traço, e cada uma tem o seu próprio desenho: um capelo para “Minhas turmas”, uma curva para “Estatísticas”, um pódio para “Melhores jogadores”, a taça para os torneios, uma ampulheta para “Partidas em andamento”, um raio para “Duelos entre membros”. Em Analisar, “Carregar uma partida” também tem o seu próprio desenho. O desenho dos duelos também muda: dois peões e um raio. As medalhas “Duelo vencido” e “Jogo de volta” também o usam."
   ],
   "de": [
    "Stimmige Symbole im Menü",
-   "Im Menü sind jetzt alle Zeilen als Umriss gezeichnet, und jede hat ihr eigenes Symbol: ein Doktorhut für „Meine Klassen“, eine Kurve für „Statistiken“, ein Podest für „Beste Spieler“, der Pokal für die Turniere, eine Sanduhr für „Laufende Partien“, ein Blitz für „Duelle unter Mitgliedern“. In Analysieren hat „Partie laden“ ebenfalls ein eigenes Symbol. Auch das Symbol der Duelle ändert sich: zwei Bauern und ein Blitz."
+   "Im Menü sind jetzt alle Zeilen als Umriss gezeichnet, und jede hat ihr eigenes Symbol: ein Doktorhut für „Meine Klassen“, eine Kurve für „Statistiken“, ein Podest für „Beste Spieler“, der Pokal für die Turniere, eine Sanduhr für „Laufende Partien“, ein Blitz für „Duelle unter Mitgliedern“. In Analysieren hat „Partie laden“ ebenfalls ein eigenes Symbol. Auch das Symbol der Duelle ändert sich: zwei Bauern und ein Blitz. Auch die Medaillen „Duell gewonnen“ und „Rückspiel“ übernehmen es."
   ],
   "ru": [
    "Согласованные значки в меню",
-   "В меню все строки теперь нарисованы контуром, и у каждой свой рисунок: академическая шапочка для «Мои классы», кривая для «Статистика», пьедестал для «Лучшие игроки», кубок для турниров, песочные часы для «Текущие партии», молния для «Дуэли участников». В разделе «Анализ» у строки «Загрузить партию» тоже свой рисунок. Рисунок дуэлей тоже меняется: две пешки и молния."
+   "В меню все строки теперь нарисованы контуром, и у каждой свой рисунок: академическая шапочка для «Мои классы», кривая для «Статистика», пьедестал для «Лучшие игроки», кубок для турниров, песочные часы для «Текущие партии», молния для «Дуэли участников». В разделе «Анализ» у строки «Загрузить партию» тоже свой рисунок. Рисунок дуэлей тоже меняется: две пешки и молния. Его используют и медали «Дуэль выиграна» и «Ответный матч»."
   ],
   "it": [
    "Icone del menu coordinate",
-   "Nel menu, tutte le righe ora sono disegnate a tratto, e ognuna ha il suo disegno: un tocco per «Le mie classi», una curva per «Statistiche», un podio per «Migliori giocatori», la coppa per i tornei, una clessidra per «Partite in corso», un fulmine per «Duelli tra membri». In Analizza, anche «Carica una partita» ha il suo disegno. Cambia anche il disegno dei duelli: due pedoni e un fulmine."
+   "Nel menu, tutte le righe ora sono disegnate a tratto, e ognuna ha il suo disegno: un tocco per «Le mie classi», una curva per «Statistiche», un podio per «Migliori giocatori», la coppa per i tornei, una clessidra per «Partite in corso», un fulmine per «Duelli tra membri». In Analizza, anche «Carica una partita» ha il suo disegno. Cambia anche il disegno dei duelli: due pedoni e un fulmine. Lo usano anche le medaglie «Duello vinto» e «Partita di ritorno»."
   ],
   "tr": [
    "Menüde uyumlu simgeler",
-   "Menüde artık bütün satırlar çizgiyle çiziliyor ve her birinin kendi çizimi var: “Sınıflarım” için bir mezuniyet kepi, “İstatistikler” için bir eğri, “En iyi oyuncular” için bir kürsü, turnuvalar için kupa, “Devam eden oyunlar” için bir kum saati, “Üyeler arası düellolar” için bir şimşek. Analiz et sekmesinde “Oyun yükle” de kendi çizimine kavuştu. Düelloların çizimi de değişiyor: iki piyon ve bir şimşek."
+   "Menüde artık bütün satırlar çizgiyle çiziliyor ve her birinin kendi çizimi var: “Sınıflarım” için bir mezuniyet kepi, “İstatistikler” için bir eğri, “En iyi oyuncular” için bir kürsü, turnuvalar için kupa, “Devam eden oyunlar” için bir kum saati, “Üyeler arası düellolar” için bir şimşek. Analiz et sekmesinde “Oyun yükle” de kendi çizimine kavuştu. Düelloların çizimi de değişiyor: iki piyon ve bir şimşek. “Düello kazanıldı” ve “Rövanş maçı” madalyaları da bu çizimi kullanıyor."
   ],
   "pl": [
    "Spójne ikony w menu",
-   "W menu wszystkie wiersze są teraz rysowane konturem, a każdy ma własny rysunek: biret dla „Moje klasy”, krzywa dla „Statystyki”, podium dla „Najlepsi gracze”, puchar dla turniejów, klepsydra dla „Trwające partie”, błyskawica dla „Pojedynki członków”. W zakładce Analizuj „Wczytaj partię” też ma własny rysunek. Zmienia się też rysunek pojedynków: dwa pionki i błyskawica."
+   "W menu wszystkie wiersze są teraz rysowane konturem, a każdy ma własny rysunek: biret dla „Moje klasy”, krzywa dla „Statystyki”, podium dla „Najlepsi gracze”, puchar dla turniejów, klepsydra dla „Trwające partie”, błyskawica dla „Pojedynki członków”. W zakładce Analizuj „Wczytaj partię” też ma własny rysunek. Zmienia się też rysunek pojedynków: dwa pionki i błyskawica. Używają go też medale „Pojedynek wygrany” i „Mecz rewanżowy”."
   ],
   "id": [
    "Ikon menu yang serasi",
-   "Di menu, semua baris kini digambar dengan garis, dan masing-masing punya gambarnya sendiri: topi wisuda untuk “Kelas-kelasku”, kurva untuk “Statistik”, podium untuk “Pemain terbaik”, piala untuk turnamen, jam pasir untuk “Permainan yang berjalan”, petir untuk “Duel antaranggota”. Di Analisis, “Muat partai” juga punya gambarnya sendiri. Gambar duel juga berubah: dua bidak dan satu petir."
+   "Di menu, semua baris kini digambar dengan garis, dan masing-masing punya gambarnya sendiri: topi wisuda untuk “Kelas-kelasku”, kurva untuk “Statistik”, podium untuk “Pemain terbaik”, piala untuk turnamen, jam pasir untuk “Permainan yang berjalan”, petir untuk “Duel antaranggota”. Di Analisis, “Muat partai” juga punya gambarnya sendiri. Gambar duel juga berubah: dua bidak dan satu petir. Medali “Duel dimenangkan” dan “Laga balasan” juga memakainya."
   ]
  },
  {

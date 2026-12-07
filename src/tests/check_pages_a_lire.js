@@ -79,7 +79,7 @@ const pfr = P.fr.html, css = styles(pfr), app = styles(lire(path.join(SITE, "fr"
     T("pastille, " + n + " : " + valeur(app, prend(a, n)), !!prend(a, n) && valeur(app, prend(a, n)) === valeur(css, prend(p, n)), valeur(app, prend(a, n)) + " vs " + valeur(css, prend(p, n)));
   for (const n of ["font-size", "font-weight", "padding", "border-radius", "white-space"])
     T("onglet, " + n + " : " + valeur(app, prend(ab, n)), !!prend(ab, n) && valeur(app, prend(ab, n)) === valeur(css, prend(pb, n)), valeur(app, prend(ab, n)) + " vs " + valeur(css, prend(pb, n)));
-  T("onglets de meme largeur, comme dans l'application", app.includes(".tabsbutton{flex:110}") && /(?:^|;)flex:110(?:;|$)/.test(pb));
+  T("le meme blanc entre les mots, comme dans l'application (lot 9, planche 40)", app.includes(".tabsbutton{flex:11auto}") && /(?:^|;)flex:11auto(?:;|$)/.test(pb));
   T("onglet allume : meme fond, meme encre, meme graisse", valeur(app, regle(app, '.tabsbutton[aria-current="page"]')) === valeur(css, regle(css, ".sitetabsa[aria-current]")), regle(app, '.tabsbutton[aria-current="page"]') + " vs " + regle(css, ".sitetabsa[aria-current]"));
   T("sous 520 px : memes marges et meme corps", app.includes("@media(max-width:520px){.tabsbutton{padding:8px8px;font-size:12.5px}}") && css.includes("@media(max-width:520px){.sitetabsa{padding:8px8px;font-size:12.5px}}"));
   T("sous 400 px : memes marges", app.includes("@media(max-width:400px){.tabsbutton{padding:8px5px}}") && css.includes("@media(max-width:400px){.sitetabsa{padding:8px5px}}"));
@@ -160,6 +160,8 @@ console.log("\n--- La bulle glisse, comme dans l'application ---");
   const duree = variable(app, "--duree-moyenne"), courbe = variable(app, "--courbe-ressort"), marque = regle(css, ".sitetabsi");
   T("la marque : meme duree (" + duree + ") et meme courbe que dans l'application", !!duree && !!courbe && marque.includes("transition:transform" + duree + courbe) && regle(app, ".seg.glisse::before,.tc-cats.glisse::before,.tc-chips.glisse::before,.chips.glisse::before,.tabs-marque").includes("transition:transformvar(--duree-moyenne)var(--courbe-ressort)"), marque);
   T("la marque : la pastille laiton de l'application, placee par --gx, --gy, --gw, --gh", marque.includes("background-color:var(--brass)") && marque.includes("border-radius:999px") && marque.includes("width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy))") && regle(app, ".tabs-marque").includes("background-color:var(--brass);border-radius:999px"));
+  /* Planche 42 (7/12) : 3 points de blanc entre la bulle et le trait gris, comme dans l'application. */
+  T("la marque : a 3 points du trait gris, comme dans l'application", regle(css, ".sitetabs>i") === "width:calc(var(--gw)+2px);height:calc(var(--gh)+2px);transform:translate(calc(var(--gx)-1px),calc(var(--gy)-1px))", regle(css, ".sitetabs>i"));
   T("sans script, l'onglet allume garde son fond ; avec, c'est la marque qui le porte", /background-color:var\(--brass\)/.test(regle(css, ".sitetabsa[aria-current]")) && css.includes(".sitetabs.glissea[aria-current]{background-color:transparent}"));
   T("aucun glissement si le systeme demande moins de mouvement", css.includes("@media(prefers-reduced-motion:reduce){.sitetabsi{transition:none}}") && pfr.includes('matchMedia("(prefers-reduced-motion: reduce)").matches)return;'));
 }

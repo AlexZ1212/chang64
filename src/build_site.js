@@ -1467,7 +1467,14 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);color:v
 .sitetabs i{position:absolute;left:0;top:0;width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy));
   background-color:var(--brass);border-radius:999px;pointer-events:none;
   transition:transform .36s cubic-bezier(.3,1.35,.5,1),width .36s cubic-bezier(.3,1.35,.5,1)}
-.sitetabs.glisse a[aria-current]{background-color:transparent}
+/* Au repos, l'onglet allume garde son propre fond laiton, pose sous lui par
+   la bulle du meme laiton : rien ne change a l'oeil. Il ne devient transparent
+   que pendant le glissement (classe en-route, posee 400 ms par le script).
+   Transparent en permanence (avant le 2026-12-07), WAVE lisait son texte
+   sombre sur la barre sombre, faute de voir la bulle : « Very low contrast »
+   sur toutes les pages a lire (relevé d'Alexandre sur /fr/exercices/). */
+.sitetabs.en-route a[aria-current]{background-color:transparent}
+.sitetabs.en-route a{transition:none}
 /* 2026-12-07, planche 42, meme regle que la barre de l application (template.html). Alexandre : « a un ou deux pixels pres, la bulle n epouse pas parfaitement le contour gris ». Mesure : 4 points de blanc tout le long de la courbe, a 0,1 point pres ; c est un effet d optique, plus visible quand le blanc est large. Son choix B : 3 points. La bulle deborde de son onglet d un point de chaque cote (le padding de la barre en laisse 4). */
 .sitetabs>i{width:calc(var(--gw) + 2px);height:calc(var(--gh) + 2px);transform:translate(calc(var(--gx) - 1px),calc(var(--gy) - 1px))}
 @media(prefers-reduced-motion:reduce){.sitetabs i{transition:none}}
@@ -2018,7 +2025,7 @@ ${habiller(body)}
    chaque visite d'une page claire, dans le meme format qu'attend loadLang
    (chaine "fr" ou "en", pas de JSON). */
 try{localStorage.setItem("chang64:lang","${lang}");var c=document.getElementById("cn"),sn=c.parentElement;c.scrollIntoView({block:"nearest"});var u=function(){sn.classList.toggle("sl",sn.scrollLeft>2);sn.classList.toggle("sr",sn.scrollLeft<sn.scrollWidth-sn.clientWidth-2);};u();sn.onscroll=u;}catch(e){}
-try{var st=document.querySelector(".sitetabs"),s0=st.querySelector("[aria-current]");if(s0){var s1=s0,sp=function(){var a=s1.getBoundingClientRect(),c=st.getBoundingClientRect(),y=st.style;y.setProperty("--gx",a.left-c.left-st.clientLeft+st.scrollLeft+"px");y.setProperty("--gy",a.top-c.top-st.clientTop+"px");y.setProperty("--gw",a.width+"px");y.setProperty("--gh",a.height+"px");},sv=function(b){s1.removeAttribute("aria-current");s1=b;s1.setAttribute("aria-current","true");sp();},sm=document.createElement("i");sm.setAttribute("aria-hidden","true");sp();st.appendChild(sm);st.classList.add("glisse");addEventListener("resize",sp);addEventListener("load",sp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sp);addEventListener("pageshow",function(e){if(e.persisted)sv(s0);});st.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("a"):null;if(!b||b===s1||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.preventDefault();sv(b);setTimeout(function(){location.href=b.href;},200);});}}catch(e){}
+try{var st=document.querySelector(".sitetabs"),s0=st.querySelector("[aria-current]");if(s0){var s1=s0,sp=function(){var a=s1.getBoundingClientRect(),c=st.getBoundingClientRect(),y=st.style;y.setProperty("--gx",a.left-c.left-st.clientLeft+st.scrollLeft+"px");y.setProperty("--gy",a.top-c.top-st.clientTop+"px");y.setProperty("--gw",a.width+"px");y.setProperty("--gh",a.height+"px");},sv=function(b){st.classList.add("en-route");clearTimeout(st._r);st._r=setTimeout(function(){st.classList.remove("en-route");},400);s1.removeAttribute("aria-current");s1=b;s1.setAttribute("aria-current","true");sp();},sm=document.createElement("i");sm.setAttribute("aria-hidden","true");sp();st.appendChild(sm);st.classList.add("glisse");addEventListener("resize",sp);addEventListener("load",sp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sp);addEventListener("pageshow",function(e){if(e.persisted)sv(s0);});st.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("a"):null;if(!b||b===s1||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.preventDefault();sv(b);setTimeout(function(){location.href=b.href;},200);});}}catch(e){}
 try{var eh=document.querySelector("header");while(eh&&getComputedStyle(eh).position!=="sticky")eh=eh.parentElement;if(eh){var mh=function(){var x=eh.getBoundingClientRect().height;if(x>0)document.documentElement.style.scrollPaddingTop=Math.round(x+12)+"px";};mh();addEventListener("resize",mh);addEventListener("load",mh);}}catch(e){}
 ${!/id="grille"/.test(body) ? "" : `
 /* Filtrage de la liste des ouvertures.

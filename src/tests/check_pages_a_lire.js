@@ -162,7 +162,9 @@ console.log("\n--- La bulle glisse, comme dans l'application ---");
   T("la marque : la pastille laiton de l'application, placee par --gx, --gy, --gw, --gh", marque.includes("background-color:var(--brass)") && marque.includes("border-radius:999px") && marque.includes("width:var(--gw);height:var(--gh);transform:translate(var(--gx),var(--gy))") && regle(app, ".tabs-marque").includes("background-color:var(--brass);border-radius:999px"));
   /* Planche 42 (7/12) : 3 points de blanc entre la bulle et le trait gris, comme dans l'application. */
   T("la marque : a 3 points du trait gris, comme dans l'application", regle(css, ".sitetabs>i") === "width:calc(var(--gw)+2px);height:calc(var(--gh)+2px);transform:translate(calc(var(--gx)-1px),calc(var(--gy)-1px))", regle(css, ".sitetabs>i"));
-  T("sans script, l'onglet allume garde son fond ; avec, c'est la marque qui le porte", /background-color:var\(--brass\)/.test(regle(css, ".sitetabsa[aria-current]")) && css.includes(".sitetabs.glissea[aria-current]{background-color:transparent}"));
+  T("sans script, l'onglet allume garde son fond ; avec, c'est la marque qui le porte", /background-color:var\(--brass\)/.test(regle(css, ".sitetabsa[aria-current]")) && css.includes(".sitetabs.en-routea[aria-current]{background-color:transparent}") && !css.includes(".sitetabs.glissea[aria-current]"));
+  /* WAVE (2026-12-07) : au repos, l onglet allume porte son fond laiton lui-meme ; il ne s efface que pendant le glissement. */
+  T("le fond ne s'efface que pendant le glissement (400 ms)", pfr.includes('st.classList.add("en-route")') && pfr.includes('st.classList.remove("en-route");},400)'));
   T("aucun glissement si le systeme demande moins de mouvement", css.includes("@media(prefers-reduced-motion:reduce){.sitetabsi{transition:none}}") && pfr.includes('matchMedia("(prefers-reduced-motion: reduce)").matches)return;'));
 }
 (async () => {

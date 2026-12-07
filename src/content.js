@@ -910,6 +910,29 @@ module.exports = function (H) {
   function pieceEn(letter) { return EN_PIECE[letter] || "piece"; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
+  /* Faits d'une prise gagnante (2026-12-07). Trois exemples de la page Motifs
+     « Prise gagnante » n'avaient pas de champ explain : la phrase affichait
+     « la pièce adverse en undefined » (en francais et en anglais ; les autres
+     langues sautaient la phrase). La case est l'arrivee du premier coup de la
+     solution, la piece est celle qui s'y trouve dans le fen : deux faits lus,
+     rien d'invente. */
+  function pieceDuFen(fen, sq) {
+    const ligne = String(fen).split(" ")[0].split("/")[8 - +sq[1]] || "";
+    let col = 0;
+    for (const c of ligne) {
+      if (/\d/.test(c)) { col += +c; continue; }
+      if (col === sq.charCodeAt(0) - 97) return c.toLowerCase();
+      col++;
+    }
+    return null;
+  }
+  function faitsExplication(p) {
+    const d = p.explain || {};
+    if (p.theme !== "Winning capture" || (d.piece && d.sq) || !p.sol || !p.sol[0]) return d;
+    const sq = p.sol[0].slice(2, 4), piece = pieceDuFen(p.fen, sq);
+    return piece ? Object.assign({}, d, { piece, sq }) : d;
+  }
+
   /* Rejoue la solution complete pour recuperer le SAN de chaque coup et le camp au trait --
      ne fait AUCUNE hypothese sur la position, tout est recalcule depuis le fen reel. */
   function replaySolution(p) {
@@ -935,7 +958,7 @@ module.exports = function (H) {
      traduite choisit la forme ({x:acc}) et accorde ce qui doit l'etre. Les
      cles sont des phrases anglaises a variables, propres a ces gabarits. */
   function explicationTraduite(lang, p, side, sans) {
-    const d = p.explain || {};
+    const d = faitsExplication(p);
     const g = (pc, sq) => GRAMMAIRE.groupe(lang, pc, sq);
     const v = { side: tr(lang, side === "w" ? "White (subject)" : "Black (subject)"), first: sans[0] };
     const ligne = sans.map((x, i) => (i % 2 === 0 ? `${Math.floor(i / 2) + 1}.` : "") + x).join(" ");
@@ -990,7 +1013,7 @@ module.exports = function (H) {
   }
   function exampleExplanation(lang, p, side, sans) {
     if (lang !== "en" && lang !== "fr") return explicationTraduite(lang, p, side, sans);
-    const d = p.explain || {};
+    const d = faitsExplication(p);
     const sideLabel = lang === "fr" ? (side === "w" ? "Les Blancs" : "Les Noirs") : (side === "w" ? "White" : "Black");
     const first = sans[0];
     if (p.theme === "Winning capture") {

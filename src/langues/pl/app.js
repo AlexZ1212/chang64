@@ -658,7 +658,7 @@ module.exports = {
 "Makruk, Thai chess":"Makruk, szachy tajskie",
 "Back to chess":"Wróć do szachów",
 "Opponent":"Przeciwnik",
-"Against the computer":"Z komputerem",
+"Against the computer":"Z komputerem",
 "Two players":"Dwóch graczy",
 "Easy":"Łatwy",
 "Medium":"Średni",

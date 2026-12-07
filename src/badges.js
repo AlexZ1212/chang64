@@ -698,7 +698,7 @@ renderBadges=function(el){
    d'Alexandre sur Safari : « Échauffemen / t »). Dans Chrome, « Échauffement »
    tenait de justesse dans sa carte (74,6 px pour 74,6) ; la police de Safari
    est un peu plus large. Un mot plus large que la carte fait donc baisser la
-   taille de ce seul nom, jusqu'a 9,5 px. Un mot qui porte un trait d'union
+   taille de ce seul nom, jusqu'a 11 px (9,5 avant le 7/12). Un mot qui porte un trait d'union
    conditionnel (allemand, russe : badges-textes) se coupe a ce trait, comme
    avant ; overflow-wrap:anywhere reste le dernier recours. Mesure quand la
    grille est visible (le menu l'affiche juste apres l'avoir remplie). */
@@ -719,11 +719,12 @@ function bxNomsAjuster(el){
       for(const mot of e.textContent.split(/[\s ]+/)){
         if(!mot)continue;
         sonde.textContent=mot.replace(/­/g,"");const l=sonde.getBoundingClientRect().width;
-        /* Un mot a trait d'union conditionnel est reduit s'il tient a 9,5 px ; sinon il se coupe a ce trait. */
-        if(mot.indexOf("­")>=0&&l*9.5/parseFloat(cs.fontSize)>w)continue;
+        /* Un mot a trait d'union conditionnel est reduit s'il tient a 11 px ; sinon il se coupe a ce trait.
+           11 et non plus 9,5 : lot 11 (7/12, planche 43), plus aucun texte sous 11 points ; un nom long passe sur deux lignes. */
+        if(mot.indexOf("­")>=0&&l*11/parseFloat(cs.fontSize)>w)continue;
         max=Math.max(max,l);
       }
-      if(max>w)e.style.fontSize=Math.max(9.5,Math.floor(parseFloat(cs.fontSize)*w/max*10)/10)+"px";
+      if(max>w)e.style.fontSize=Math.max(11,Math.floor(parseFloat(cs.fontSize)*w/max*10)/10)+"px";
     }
     sonde.remove();
   });

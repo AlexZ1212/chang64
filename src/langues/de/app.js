@@ -248,7 +248,7 @@ module.exports = {
 "Level":"Stufe",
 "Streak":"Serie",
 "Best":"Rekord",
-"Puzzle rating":"Aufgabenwertung",
+"Puzzle rating":"Aufgaben­wertung",
 "of":"von",
 "Next puzzle":"Nächste Aufgabe",
 "Hint":"Tipp",

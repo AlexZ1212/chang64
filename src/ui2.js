@@ -2521,7 +2521,8 @@ function updateRating(puzzleLevel,won){
 }
 /* Ma progression, accueil (27/11) : les libelles ne se coupent plus au
    milieu d'un mot. Si un mot ne tient pas dans sa case (« AUFGABENWERTUNG »
-   a 360 px), on reduit la police de CE libelle, par demi-pixel, jusqu'a 8 px.
+   a 360 px), on reduit la police de CE libelle, par demi-pixel, jusqu'a 11 px
+   (7/12, planche 43 : plus de texte sous 11 points ; le mot se coupe ensuite).
    Recalcule quand la bande change de taille (elle est cachee au depart). */
 /* Un mot compose (« teka-teki », « FIDE-Wertung ») ne se coupe pas sur son
    tiret : html deja echappe, chaque mot a tiret dans un span insecable (28/11). */
@@ -2533,7 +2534,8 @@ function homeStripAjuster(){
     if(!e.children.length&&/\S-\S/.test(e.textContent))poserHtml(e,sansCoupure(echapper(e.textContent)));
     e.style.fontSize="";
     let f=parseFloat(getComputedStyle(e).fontSize)||10;
-    while(e.scrollWidth>e.clientWidth+.5&&f>8){f-=.5;e.style.fontSize=f+"px";}
+    /* Jamais sous 11 points (lot 11, 7/12, planche 43) : au-dela, le mot se coupe (trait d union discret, ou overflow-wrap). */
+    while(e.scrollWidth>e.clientWidth+.5&&f>11){f-=.5;e.style.fontSize=f+"px";}
   });
 }
 if(typeof ResizeObserver==="function"){

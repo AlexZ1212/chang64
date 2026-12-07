@@ -38,6 +38,8 @@
  * classement, « Montrer en grand », « Terminer maintenant », « Jouer aussi ».
  * Cherchez tnClasse(). */
 const TN_PING = 25000, TN_LECTURE = 60000, TN_RETOUR = 3000, TN_ESSAIS = 8;
+/* La coupe des tournois : pictos_build.js la lit ici pour composer PICTOS.tournoi, et
+   tests/check_pictos_menu.js la compare a celle du menu. */
 const TN_COUPE = "M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z";
 /* Ce que la page sait du tournoi.
    j : la derniere reponse de /api/partie/tournoi (ou { visiteur: 1 }) ;
@@ -65,10 +67,10 @@ function tnTitreArene(debut) { const c = tnClasse(); return c ? t(c.sorte === 2 
    « Mes tournois » du menu, qui la porte au trait (refonte UI, lot 8, 2026-12-07 :
    la coupe veut dire « tournoi » partout, « Meilleurs joueurs » a pris le podium). */
 function tnPicto(grand) {
-  let d = typeof PICTOS !== "undefined" && PICTOS.enligne ? PICTOS.enligne : "";
-  const coupe = '<g transform="translate(12 -12) scale(.48)"><g transform="scale(.1875) translate(-128 -128)"><path fill="currentColor" d="' + TN_COUPE + '"/></g></g>';
-  const i = d.lastIndexOf('<g transform="translate(12 -12)');
-  d = i < 0 ? d + coupe : d.slice(0, i) + coupe + "</g>";
+  /* Le dessin est compose une fois pour toutes dans pictos_build.js (PICTOS.tournoi) : le 7/12,
+     Alexandre a vu la coupe posee par-dessus le globe, parce que ce programme recomposait le dessin
+     a partir de celui d'« En ligne » en cherchant le globe a une place qu'il n'occupait plus. */
+  const d = typeof PICTOS !== "undefined" && PICTOS.tournoi ? PICTOS.tournoi : "";
   return '<span class="picto' + (grand ? " grand" : "") + '" aria-hidden="true"><svg viewBox="-24 -24 48 48" focusable="false">' + d + "</svg></span>";
 }
 

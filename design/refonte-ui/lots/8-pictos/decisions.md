@@ -146,3 +146,19 @@ check_erreurs_lisibles. Pas de suite complète.
   posé dans le site (ne se rejouent pas).
 - `planche.js` (34), `planche36.js` (36), `planche37.js` (37), `planche35.js` (35, avant et
   après).
+
+## Le picto des tournois (planche 39, 7/12 au soir)
+
+Alexandre : « Vérifie le picto dans jouer sur les tournoi, hier j'ai cru voir un bug », avec une
+capture de la carte des tournois, thème violet. C'était bien un bug, en ligne depuis le lot 3
+(6/12). `tnPicto()` (tournoi_ecrans.js) recomposait le dessin à partir de celui d'« En ligne » en
+cherchant le globe à sa place d'avant le lot 3 (`translate(12 -12)`). Le lot 3 l'avait déplacé :
+le programme ne le trouvait plus et ajoutait la coupe PAR-DESSUS le globe, dont le haut dépassait.
+
+Correction : le dessin est composé une fois pour toutes dans `pictos_build.js` (`PICTOS.tournoi`) :
+le pion d'« En ligne » et la coupe `TN_COUPE` (lue dans tournoi_ecrans.js, une seule source),
+placés par la règle des médailles (`coupe_tournoi.js`, même calcul que le lot 3). La coupe fait la
+largeur du globe (17) ; le pion remonte de 0,8 pour garder l'ensemble au milieu.
+`check_tournois_ecrans` vérifie qu'il n'y a plus de globe sous la coupe. Tests ciblés verts :
+check_tournois_ecrans, check_tournoi_classe_ecrans, check_pictos_menu, check_correctifs_2711,
+check_onglet_jouer, check_poids_script, check_contours_pieces, check_mes_tournois.

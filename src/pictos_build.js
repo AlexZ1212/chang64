@@ -74,7 +74,9 @@ DESSINS.globe = phosphor(GLOBE_LANGUE);
 /* Puce de l'ordinateur : « cpu », graisse pleine. Elle remplace la puce
    dessinee a la main (boitier, coeur et douze pattes), jugee peu jolie. */
 DESSINS.puce = phosphor("M104,104h48v48H104Zm136,48a8,8,0,0,1-8,8H216v40a16,16,0,0,1-16,16H160v16a8,8,0,0,1-16,0V216H112v16a8,8,0,0,1-16,0V216H56a16,16,0,0,1-16-16V160H24a8,8,0,0,1,0-16H40V112H24a8,8,0,0,1,0-16H40V56A16,16,0,0,1,56,40H96V24a8,8,0,0,1,16,0V40h32V24a8,8,0,0,1,16,0V40h40a16,16,0,0,1,16,16V96h16a8,8,0,0,1,0,16H216v32h16A8,8,0,0,1,240,152ZM168,96a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8Z");
-const FEUILLE_HAUT = "M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34Zm-56,67.32a8,8,0,0,1-11.32,0L136,139.31V184a8,8,0,0,1-16,0V139.31l-10.34,10.35a8,8,0,0,1-11.32-11.32l24-24a8,8,0,0,1,11.32,0l24,24A8,8,0,0,1,157.66,149.66ZM152,88V44l44,44Z";
+/* La coupe des tournois : une seule source, tournoi_ecrans.js (TN_COUPE). */
+const TN_COUPE = fs.readFileSync(path.join(__dirname, "tournoi_ecrans.js"), "utf8").split('const TN_COUPE = "')[1].split('"')[0];
+const FEUILLE_HAUT ="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34Zm-56,67.32a8,8,0,0,1-11.32,0L136,139.31V184a8,8,0,0,1-16,0V139.31l-10.34,10.35a8,8,0,0,1-11.32-11.32l24-24a8,8,0,0,1,11.32,0l24,24A8,8,0,0,1,157.66,149.66ZM152,88V44l44,44Z";
 /* c : le centre de l'accent (14.5 par defaut). Un dessin Phosphor occupe presque
    toute sa boite : il se pose un peu plus pres du centre, sinon ses bords
    sortent de la boite de 48 et sont rognes (constate le 2026-11-22). */
@@ -90,6 +92,12 @@ const P = {
   /* Les deux pions etaient 2 unites trop bas dans la boite (2026-12-06, planche 19, accord d'Alexandre) : remontes au milieu. */
   ami: piece("p", -10, -.5, .92) + piece("p", 10, -.5, .92),
   enligne: '<g transform="scale(1.06)">' + piece("p", -8.19, 4.469, 1.063) + accentDessin(DESSINS.globe, .436, 11.31, -13.5) + "</g>",
+  /* Les tournois (cartes de Jouer, tete de l'arene) : le pion d'« En ligne » et la coupe de tournoi_ecrans.js
+     (TN_COUPE, celle de la ligne « Mes tournois » du menu). Bug vu par Alexandre le 2026-12-07 : la carte
+     recomposait ce dessin a partir d'« En ligne » en cherchant le globe a son ancienne place ; depuis le
+     lot 3 il n'y est plus, et la coupe se posait PAR-DESSUS le globe. Placements calcules par la regle des
+     medailles : design/refonte-ui/lots/8-pictos/coupe_tournoi.js. */
+  tournoi: '<g transform="scale(1.06)">' + piece("p", -8.19, 3.659, 1.063) + accentDessin(phosphor(TN_COUPE), .378, 11.31, -14.877) + "</g>",
   exercices: glyphe("solved_1", true),
   jour: '<g transform="scale(.94)">' + DESSINS.calendrier + "</g>",
   defi: glyphe("duel_gagne"),

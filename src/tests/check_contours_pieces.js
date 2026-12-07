@@ -32,8 +32,14 @@ const REPERE = /translate\(-24 -24\) scale\(1\.0667\)/g;
   T("le trait a la couleur des jours, la piece celle du theme", /<g fill="currentColor" stroke="var\(--oeil\)"/.test(PICTOS.ordinateur) && !/#[0-9a-fA-F]{3,6}/.test(tous));
   T("l'oeil et le naseau du cavalier n'ont pas de trait", compte(PICTOS.ordinateur, /style="fill:var\(--oeil\);stroke:none"/g) === 2);
   T("piece en creux (Bibliotheque) : les deux couleurs s'echangent, l'oeil se voit", /<g fill="var\(--oeil\)" stroke="currentColor"/.test(PICTOS.biblio) && compte(PICTOS.biblio, /style="fill:currentColor;stroke:none"/g) === 2);
-  const epais = [...new Set((tous.match(/stroke-width="([\d.]+)" stroke-linejoin="round" paint-order="stroke"/g) || []))];
+  /* Les pieces : un groupe dans le repere 45 -> 48. Un autre dessin peut porter le meme jour autour de lui
+     (l'eclair des duels, refonte UI, lot 8, 2026-12-07) : il est ecrit dans son propre repere (boite de
+     256), son trait est donc mesure une fois ramene a la boite de 48, et doit faire la meme epaisseur. */
+  const epais = [...new Set((tous.match(/stroke-width="([\d.]+)" stroke-linejoin="round" paint-order="stroke"(?= transform="[^"]*translate\(-24 -24\) scale\(1\.0667\)")/g) || []))];
   T("une seule epaisseur de contour partout", epais.length === 1, epais.join(" | "));
+  const autres = [...tous.matchAll(/stroke-width="([\d.]+)" stroke-linejoin="round" paint-order="stroke" transform="(?![^"]*translate\(-24 -24\) scale\(1\.0667\))[^"]*?scale\(([\d.]+)\) translate\(-128 -128\)"/g)].map(m => Math.round(m[1] * m[2] * 100) / 100);
+  const hors = (tous.match(/stroke-width="[\d.]+" stroke-linejoin="round" paint-order="stroke"/g) || []).length - (tous.match(/stroke-width="[\d.]+" stroke-linejoin="round" paint-order="stroke"(?= transform="[^"]*translate\(-24 -24\) scale\(1\.0667\)")/g) || []).length;
+  T("un dessin qui n'est pas une piece porte un jour de la meme epaisseur, une fois a l'echelle", autres.length === hors && autres.every(e => e === 2.8), autres.join(" | ") + " (" + hors + ")");
 
   console.log("--- Picto « Pieges d'ouverture » ---");
   {
@@ -54,7 +60,14 @@ const REPERE = /translate\(-24 -24\) scale\(1\.0667\)/g;
   const CREUX = new RegExp('<g fill="var\\(--oeil\\)" stroke="currentColor" stroke-width="' + (2 * C.VISIBLE) + '" stroke-linejoin="round" paint-order="stroke"[^>]*translate\\(-24 -24\\) scale\\(1\\.0667\\)">', "g");
   const sansTrait = avecPiece.filter(k => compte(M[k][1], REPERE) !== compte(M[k][1], C.DEJA) + compte(M[k][1], CREUX));
   T(avecPiece.length + " medailles portent une piece, toutes ont leurs contours", avecPiece.length >= 80 && sansTrait.length === 0, sansTrait.join(","));
-  T("medaille des duels : un cavalier clair et un cavalier sombre, face a face", compte(M.duel_gagne[1], CREUX) === 1 && compte(M.duel_gagne[1], C.DEJA) === 1 && /scale\(-[0-9.]+ [0-9.]+\)/.test(M.duel_gagne[1].split("</g>")[0]) && !/M128,12l12,26V150/.test(M.duel_gagne[1]), M.duel_gagne[1].slice(0, 200));
+  /* Refonte UI, lot 8 (2026-12-07, planche 37, « A, deux pions et un eclair ») : les deux cavaliers du
+     lot 2 « ne vont pas du tout ». Deux pions sombres, avec leurs contours, et un eclair entre eux.
+     L'eclair seul est le dessin de la medaille « Eclair » (victoire en blitz) : les deux medailles
+     partagent le trace de l'eclair, pas le dessin. */
+  const ECLAIR = (/ d="([^"]+)"/.exec(M.jeu_blitz[1]) || [])[1] || "?";
+  T("medaille des duels : deux pions et un eclair entre eux", compte(M.duel_gagne[1], CREUX) === 0 && compte(M.duel_gagne[1], C.DEJA) === 2 && compte(M.duel_gagne[1], /<circle cx="22\.5" cy="13\.53" r="5\.53"\/>/g) === 2 && M.duel_gagne[1].includes(' d="' + ECLAIR + '"') && !/scale\(-/.test(M.duel_gagne[1]) && !/M128,12l12,26V150/.test(M.duel_gagne[1]), M.duel_gagne[1].slice(0, 200));
+  T("...ce n'est pas le dessin de la medaille du blitz, ni celui d'une autre medaille", M.duel_gagne[1] !== M.jeu_blitz[1] && ids.filter(k => M[k][1] === M.duel_gagne[1]).length === 1);
+  T("...l'eclair a un jour autour de lui, qui le detache des pions", /<g fill="currentColor" stroke="var\(--oeil\)" stroke-width="[0-9.]+" stroke-linejoin="round" paint-order="stroke" transform="translate\([-0-9. ]+\) scale\([0-9.]+\) translate\(-128 -128\)"><path d="M213\.85,125\.46/.test(M.duel_gagne[1]));
   T("rien ne reste a traiter (contours.js)", ids.every(k => C.contours(M[k][1]) === M[k][1]));
   T("meme trait que dans les pictos", epais.length === 1 && C.TRAIT.includes(epais[0]) && tous.includes(C.TRAIT), C.TRAIT);
   const yeux = ids.filter(k => /<g fill="currentColor" stroke[^>]*>(?:<(?:path|circle)[^>]*\/>)*<path[^>]*style="fill:var\(--oeil\)"\/>/.test(M[k][1]));

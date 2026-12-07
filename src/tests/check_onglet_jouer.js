@@ -85,10 +85,14 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
   T("un picto sur chacune des cinq rubriques d'Explorer", liens.length === 5 && liens.every(a => a.querySelectorAll(".picto.petit svg").length === 1), liens.filter(a => !a.querySelector(".picto svg")).map(a => a.getAttribute("href")).join());
   T("les finales ont le meme dessin dans Resoudre et dans Explorer", $("cardSolveEndgames").querySelector(".picto svg").innerHTML === liens.find(a => /finales/.test(a.getAttribute("href"))).querySelector(".picto svg").innerHTML);
   const menu = w.document.querySelector("[data-vue-defis-membres] svg.tiroir-ico");
-  T("menu : les deux cavaliers des fenetres de duel", !!menu && menu.getAttribute("viewBox") === "-24 -16.5 48 33" && menu.classList.contains("duo") && menu.innerHTML === $("cardSolveDuel").querySelector(".picto svg").innerHTML);
-  /* Refonte UI, lot 2 (2026-12-06) : le dessin a deux cavaliers est plus large que la colonne des
-     pictos (20 points) ; il y reste centre (4,5 points de chaque cote) et ses jours prennent le fond du menu. */
-  T("menu : le dessin large reste centre sur la colonne des pictos", /\.tiroir-ico\.duo\{width:29px;margin-inline:-4\.5px;--oeil:var\(--slate\)\}/.test(w.document.documentElement.innerHTML) && /\.tiroir-ico\{flex:none;width:20px;height:20px;/.test(w.document.documentElement.innerHTML));
+  /* Refonte UI, lot 8 (2026-12-07, planche 36) : dans le menu tout est au trait. A 20 points les deux
+     cavaliers du lot 2 etaient trop petits (14 points, dont un au trait d'un demi-point) : la ligne porte
+     un eclair, idee d'Alexandre. La carte et les fenetres de duel gardent les deux cavaliers. */
+  T("menu : « Duels entre membres » porte un eclair au trait", !!menu && menu.getAttribute("viewBox") === "0 0 256 256" && !menu.classList.contains("duo") && /^<path d="M215\.79,118\.17a8,8,0,0,0-5/.test(menu.innerHTML));
+  /* Planche 37 (« le picto duels avec les deux cavaliers ne va pas du tout ! Pourquoi pas un eclair ? »,
+     puis « A, deux pions et un eclair ») : la carte reprend le dessin de la medaille « Touche ! ». */
+  T("la carte « Duel d'exercices » porte deux pions et un eclair", ($("cardSolveDuel").querySelector(".picto svg").innerHTML.match(/scale\(1\.0667\)/g) || []).length === 2 && ($("cardSolveDuel").querySelector(".picto svg").innerHTML.match(/<circle cx="22\.5" cy="13\.53" r="5\.53"/g) || []).length === 2 && /M213\.85,125\.46l-112,120/.test($("cardSolveDuel").querySelector(".picto svg").innerHTML));
+  T("menu : plus de case large, tous les pictos font 20 points", !/tiroir-ico\.duo|tiroir-ico duo/.test(w.document.documentElement.innerHTML) && /\.tiroir-ico\{flex:none;width:20px;height:20px;/.test(w.document.documentElement.innerHTML));
   T("carte et menu : plus d'epees croisees", !/M128,12l12,26V150/.test(w.eval("PICTOS.defi")) && (w.eval("PICTOS.defi").match(/scale\(1\.0667\)/g) || []).length === 2);
   T("les dessins prennent la couleur du theme, aucune couleur en dur", !/#[0-9a-fA-F]{6}/.test(w.eval("JSON.stringify(PICTOS)")) && /currentColor/.test(w.eval("PICTOS.ami")));
 

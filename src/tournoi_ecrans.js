@@ -61,7 +61,9 @@ function tnTitreArene(debut) { const c = tnClasse(); return c ? t(c.sorte === 2 
 
 /* ---------- Le picto ----------
    Grammaire des pictos de Jouer (pictos_build.js) : le pion de « Contre un
-   joueur en ligne », la coupe de « Meilleurs joueurs » (Phosphor) en accent. */
+   joueur en ligne », la coupe (Phosphor, graisse pleine) en accent. C'est la coupe de la ligne
+   « Mes tournois » du menu, qui la porte au trait (refonte UI, lot 8, 2026-12-07 :
+   la coupe veut dire « tournoi » partout, « Meilleurs joueurs » a pris le podium). */
 function tnPicto(grand) {
   let d = typeof PICTOS !== "undefined" && PICTOS.enligne ? PICTOS.enligne : "";
   const coupe = '<g transform="translate(12 -12) scale(.48)"><g transform="scale(.1875) translate(-128 -128)"><path fill="currentColor" d="' + TN_COUPE + '"/></g></g>';

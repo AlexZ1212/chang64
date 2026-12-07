@@ -114,21 +114,17 @@ for (const [id, nom] of [["icoPlay", "ordinateur"], ["icoPuzzles", "exercices"],
   const e = $(id), h = pictoHtml(nom);
   if (e && h) { poserHtml(e, h); e.classList.add("avec-picto"); }
 }
-/* Parties entre membres qui attendent : le carre de notification et la ligne
-   « Parties en cours » du menu portent les deux pions de la carte « Contre un
-   ami » (2026-11-22, choix d'Alexandre : l'enveloppe faisait penser a un message). */
+/* Parties entre membres qui attendent : le carre de notification porte les deux
+   pions de la carte « Contre un ami » (2026-11-22, choix d'Alexandre :
+   l'enveloppe faisait penser a un message).
+   Refonte UI, lot 8 (2026-12-07, planche 36) : dans le menu, tout est au trait.
+   La ligne « Parties en cours » porte un sablier et « Duels entre membres » un
+   eclair, dessines dans la page (template.html) : plus rien n'est pose ici. A
+   20 points, les pieces pleines des cartes etaient trop petites (deux
+   cavaliers de 14 points, dont un au trait d'un demi-point). La carte « Contre
+   un ami » garde ses deux pions ; la carte et les fenetres de duel portent deux
+   pions et un eclair, le dessin de la medaille « Touche ! » (planche 37). */
 if (typeof PICTOS !== "undefined" && PICTOS.ami) {
   const c = $("carreDessin");
   if (c && !c.firstChild) poserHtml(c, '<svg viewBox="-24 -24 48 48" focusable="false">' + PICTOS.ami + "</svg>");
-  const s = document.querySelector("#menuCorrLigne svg.tiroir-ico");
-  if (s) { s.setAttribute("viewBox", "-24 -24 48 48"); poserHtml(s, PICTOS.ami); }
-}
-/* Menu : « Duels entre membres » porte le dessin des fenetres de duel et de la
-   carte « Duel d'exercices ». Un meme symbole, une meme forme : deux cavaliers
-   face a face (refonte UI, lot 2, 2026-12-06 ; avant, deux epees croisees).
-   Le dessin est large et bas : sa fenetre est recadree sur lui (classe duo,
-   template.html) pour que les cavaliers gardent une taille lisible. */
-{
-  const s = document.querySelector('[data-vue-defis-membres] svg.tiroir-ico');
-  if (s && typeof PICTOS !== "undefined" && PICTOS.defi) { s.setAttribute("viewBox", "-24 -16.5 48 33"); s.classList.add("duo"); poserHtml(s, PICTOS.defi); }
 }

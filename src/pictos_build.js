@@ -74,6 +74,7 @@ DESSINS.globe = phosphor(GLOBE_LANGUE);
 /* Puce de l'ordinateur : « cpu », graisse pleine. Elle remplace la puce
    dessinee a la main (boitier, coeur et douze pattes), jugee peu jolie. */
 DESSINS.puce = phosphor("M104,104h48v48H104Zm136,48a8,8,0,0,1-8,8H216v40a16,16,0,0,1-16,16H160v16a8,8,0,0,1-16,0V216H112v16a8,8,0,0,1-16,0V216H56a16,16,0,0,1-16-16V160H24a8,8,0,0,1,0-16H40V112H24a8,8,0,0,1,0-16H40V56A16,16,0,0,1,56,40H96V24a8,8,0,0,1,16,0V40h32V24a8,8,0,0,1,16,0V40h40a16,16,0,0,1,16,16V96h16a8,8,0,0,1,0,16H216v32h16A8,8,0,0,1,240,152ZM168,96a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8Z");
+const FEUILLE_HAUT = "M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34Zm-56,67.32a8,8,0,0,1-11.32,0L136,139.31V184a8,8,0,0,1-16,0V139.31l-10.34,10.35a8,8,0,0,1-11.32-11.32l24-24a8,8,0,0,1,11.32,0l24,24A8,8,0,0,1,157.66,149.66ZM152,88V44l44,44Z";
 /* c : le centre de l'accent (14.5 par defaut). Un dessin Phosphor occupe presque
    toute sa boite : il se pose un peu plus pres du centre, sinon ses bords
    sortent de la boite de 48 et sont rognes (constate le 2026-11-22). */
@@ -97,7 +98,10 @@ const P = {
      dessin fasse environ 40 px, comme ceux des cartes de Jouer (remarque
      d'Alexandre : meme taille d'icone dans les menus du meme niveau). */
   ana_parties: '<g transform="scale(1.27)">' + glyphe("lec_rancunier") + "</g>",
-  ana_charger: '<g transform="scale(1.13)">' + DESSINS.fiches + piece("n", -3.500, 4.200, .52, true) + "</g>",
+  /* « Charger une partie » : une feuille et une fleche vers le haut (Phosphor « file-arrow-up », graisse pleine).
+     Refonte UI, lot 8, 2026-12-07, choix d'Alexandre sur la planche 34 (« fleche vers le haut car on charge une
+     partie ») : la carte portait les fiches et le cavalier de la bibliotheque d'Explorer, un dessin pour deux sens. */
+  ana_charger: '<g transform="scale(1.026)">' + phosphor(FEUILLE_HAUT) + "</g>",
   stylo: '<g transform="scale(1.33)">' + glyphe("solved_3000") + "</g>",
   /* Les erreurs a revoir d'Analyser (2026-12-02, choix d'Alexandre : dessins 1) :
      le plus grand dessin qui tienne entier dans sa boite, 44 sur 48, centre.

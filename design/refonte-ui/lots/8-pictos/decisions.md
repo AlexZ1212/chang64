@@ -40,6 +40,8 @@ après avoir rogné 9 points. Plus de 12 % : plein.
 | « Parties en cours » | **A, sablier** | 36 |
 | Le dessin des duels hors du menu | **« Et le picto duels avec les deux cavaliers ne va pas du tout ! Pourquoi pas un éclair ? »**, puis **A, deux pions et un éclair** | 37 |
 | L'éclair seul dans le menu, alors que c'est aussi la médaille du blitz | **Oui, on garde l'éclair** | 37 |
+| Le sablier seul aussi sur trois médailles (Règle des 50 coups, Cent jours, Drapeau tombé) | **On garde comme ça** | 38 |
+| La coupe seule aussi sur la médaille « Steinitz » (500 jours) | **On garde comme ça** | 38 |
 
 L'éclair n'était pas un des candidats de la planche 36 : c'est son idée.
 
@@ -51,6 +53,11 @@ coup » et « Jour du roi » en portent un aussi, avec autre chose. Je le lui ai
 de duel, un éclair seul aurait fait deux médailles au même dessin. D'où « deux pions et un
 éclair », un dessin qu'aucune autre médaille ne porte (« Fair-play » a deux pions qui se tapent
 dans la main). Dans le menu, il garde l'éclair seul en le sachant.
+
+Planche 38 : après « Ok pour A, attention, pas de doublons », les dessins du menu comparés aux
+344 médailles du catalogue. Aucun doublon dans le menu ni avec les cartes ; trois dessins qu'on
+retrouve seuls sur une médaille (sablier, coupe, éclair). Il les garde tous les trois. Le podium,
+la courbe et les coupes des médailles de tournoi portent un détail en plus (étoile, pion, cadre, 10).
 
 ## Ce qui est fait
 
@@ -139,3 +146,19 @@ check_erreurs_lisibles. Pas de suite complète.
   posé dans le site (ne se rejouent pas).
 - `planche.js` (34), `planche36.js` (36), `planche37.js` (37), `planche35.js` (35, avant et
   après).
+
+## Le picto des tournois (planche 39, 7/12 au soir)
+
+Alexandre : « Vérifie le picto dans jouer sur les tournoi, hier j'ai cru voir un bug », avec une
+capture de la carte des tournois, thème violet. C'était bien un bug, en ligne depuis le lot 3
+(6/12). `tnPicto()` (tournoi_ecrans.js) recomposait le dessin à partir de celui d'« En ligne » en
+cherchant le globe à sa place d'avant le lot 3 (`translate(12 -12)`). Le lot 3 l'avait déplacé :
+le programme ne le trouvait plus et ajoutait la coupe PAR-DESSUS le globe, dont le haut dépassait.
+
+Correction : le dessin est composé une fois pour toutes dans `pictos_build.js` (`PICTOS.tournoi`) :
+le pion d'« En ligne » et la coupe `TN_COUPE` (lue dans tournoi_ecrans.js, une seule source),
+placés par la règle des médailles (`coupe_tournoi.js`, même calcul que le lot 3). La coupe fait la
+largeur du globe (17) ; le pion remonte de 0,8 pour garder l'ensemble au milieu.
+`check_tournois_ecrans` vérifie qu'il n'y a plus de globe sous la coupe. Tests ciblés verts :
+check_tournois_ecrans, check_tournoi_classe_ecrans, check_pictos_menu, check_correctifs_2711,
+check_onglet_jouer, check_poids_script, check_contours_pieces, check_mes_tournois.

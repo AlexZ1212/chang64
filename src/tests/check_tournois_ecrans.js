@@ -233,6 +233,9 @@ const paris = (j, h, m) => Date.UTC(2026, 11, j, h - 1, m || 0, 0);   /* decembr
   const avantCompte = carteTexte(A).match(/Commence dans (\d+):(\d\d)/), noeud = carte(A).querySelector("[data-tn-fin]");
   T("avant les inscriptions : les regles, et l'heure d'ouverture", /Inscription 10 minutes avant/.test(net(carte(A).textContent)) && /Les règles →/.test(net(carte(A).textContent)));
   T("le picto de 56 px (pion et coupe) dans son carre", !!carte(A).querySelector(".picto.grand svg"));
+  /* Bug vu par Alexandre le 7/12 : la coupe etait posee par-dessus le globe d'« En ligne », qui restait dessous. */
+  { const P = require("../pictos_build.js"), s = carte(A).querySelector(".picto.grand svg").innerHTML.replace(/"/g, "'"), coupe = fs.readFileSync(path.join(SRC, "tournoi_ecrans.js"), "utf8").split('const TN_COUPE = "')[1].split('"')[0];
+    T("le picto des tournois : un pion et la coupe, plus aucun globe dessous", s.includes(coupe) && !s.includes(P.GLOBE_LANGUE) && s.split(coupe).length === 2 && s.includes("translate(11.31 -14.877) scale(0.378)"), s.slice(0, 120)); }
   await avancer(2000);
   { const apres = carteTexte(A).match(/Commence dans (\d+):(\d\d)/), s = m => +m[1] * 60 + +m[2];
     T("le compte a rebours avance de 2 secondes, sans redessiner la carte", apres && s(avantCompte) - s(apres) === 2 && carte(A).querySelector("[data-tn-fin]") === noeud, carteTexte(A)); }

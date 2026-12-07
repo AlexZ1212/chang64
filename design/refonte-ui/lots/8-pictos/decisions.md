@@ -40,6 +40,8 @@ après avoir rogné 9 points. Plus de 12 % : plein.
 | « Parties en cours » | **A, sablier** | 36 |
 | Le dessin des duels hors du menu | **« Et le picto duels avec les deux cavaliers ne va pas du tout ! Pourquoi pas un éclair ? »**, puis **A, deux pions et un éclair** | 37 |
 | L'éclair seul dans le menu, alors que c'est aussi la médaille du blitz | **Oui, on garde l'éclair** | 37 |
+| Le sablier seul aussi sur trois médailles (Règle des 50 coups, Cent jours, Drapeau tombé) | **On garde comme ça** | 38 |
+| La coupe seule aussi sur la médaille « Steinitz » (500 jours) | **On garde comme ça** | 38 |
 
 L'éclair n'était pas un des candidats de la planche 36 : c'est son idée.
 
@@ -51,6 +53,11 @@ coup » et « Jour du roi » en portent un aussi, avec autre chose. Je le lui ai
 de duel, un éclair seul aurait fait deux médailles au même dessin. D'où « deux pions et un
 éclair », un dessin qu'aucune autre médaille ne porte (« Fair-play » a deux pions qui se tapent
 dans la main). Dans le menu, il garde l'éclair seul en le sachant.
+
+Planche 38 : après « Ok pour A, attention, pas de doublons », les dessins du menu comparés aux
+344 médailles du catalogue. Aucun doublon dans le menu ni avec les cartes ; trois dessins qu'on
+retrouve seuls sur une médaille (sablier, coupe, éclair). Il les garde tous les trois. Le podium,
+la courbe et les coupes des médailles de tournoi portent un détail en plus (étoile, pion, cadre, 10).
 
 ## Ce qui est fait
 

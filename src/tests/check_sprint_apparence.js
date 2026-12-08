@@ -72,6 +72,13 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
       ["exQuest", "exActions", "solvePuzzlesSidebar"].map(i => i + ":" + w.getComputedStyle($(i)).display).join(" "));
     $("tab-puzzles").click(); await dodo(500); $("cardSolveSprint").click(); await dodo(500);
     T(l + " le Sprint se rouvre normalement", js("rush===null") && d.body.classList.contains("rush-on") && !cache("readyBanner"));
+    T(l + " un exercice deja pose : la presentation du Sprint reste", !cache("exPanel") && $("rushSlot").contains($("exPanel")));
+    /* Les autres ecrans aussi (mesure_passages.js) : Jouer, Apprendre, Analyser... */
+    $("tab-jouer").click(); await dodo(500); $("jouerOrdi").click(); await dodo(800);
+    T(l + " Sprint pas lance puis partie contre l'ordinateur : plus en mode Sprint", !d.body.classList.contains("rush-on") && js("mode") === "play");
+    $("cardSolveSprint").click(); await dodo(300);
+    js("setMode('debut')"); await dodo(500);
+    T(l + " Sprint pas lance puis lecon : plus en mode Sprint", !d.body.classList.contains("rush-on"));
     w.close();
   }
   const src = fs.readFileSync(path.join(__dirname, "..", "sprint.js"), "utf8");

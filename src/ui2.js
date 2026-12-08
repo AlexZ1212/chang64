@@ -3347,7 +3347,13 @@ function beginRushFlow(){
      rien : masquee ici, elle redevient legitime des que loadPuzzle()
      (ui.js) charge un vrai exercice -- le premier exercice reel du sprint
      y compris, via rushNext() au clic sur "Commencer". */
-  const ep=$("exPanel"); if(ep)ep.classList.add("hide");
+  /* 2026-12-08 : la carte n'est plus masquee. Depuis la refonte, une regle de
+     template.html (« Avant un Sprint ») n'y montre que #sprintIntro (titre et
+     explication du Sprint) tant que l'ecran « Chang Sprint » est a l'ecran.
+     Masquee ici, elle ne revenait que si nextPuzzle() venait de charger un
+     exercice : un sprint ouvert apres un exercice (encore ouvert, rate, duel,
+     exercice du jour) perdait sa presentation. */
+  const ep=$("exPanel"); if(ep)ep.classList.remove("hide");
   /* btnRushAgain (rushLauncher, template.html) : si on relance un sprint
      par un autre chemin que ce bouton lui-meme (la carte du menu, par
      exemple), il doit disparaitre comme si on l'avait clique -- jamais

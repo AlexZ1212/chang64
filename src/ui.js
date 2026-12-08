@@ -3764,6 +3764,15 @@ function ecranOuvrir(m,opts){
      le sprint que lors d'un vrai changement d'ecran. */
   if(coord)stopCoord();
   if(rush&&m!==de&&!f.sprint)rushEnd(t("Stopped."));
+  /* Un sprint ouvert mais jamais lance (2026-12-08) : beginRushFlow() pose
+     rush-on des l'ecran « Chang Sprint », avant « Commencer », et seul
+     rushEnd() le retirait. Reste pose, il cachait l'enonce, les boutons et
+     la colonne d'Exercices, et detournait les clics de l'echiquier vers les
+     exercices (clic sur une case, plus haut dans ce fichier) dans une partie contre l'ordinateur. */
+  else if(!rush&&m!==de&&!f.sprint&&document.body.classList.contains("rush-on")){
+    document.body.classList.remove("rush-on");
+    if(typeof rushRestore==="function")rushRestore();
+  }
   /* 3. Menage du plateau commun (les cinq ecrans d'origine). */
   if(f.commun)ecranMenage(m);
   /* 4. La partie contre l'ordinateur est mise de cote. */

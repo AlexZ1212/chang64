@@ -228,6 +228,11 @@ function cpFusionProg(l,d,b,distantRecent){
   {
     const e=cpFusionElo(l.eloOrdi,d.eloOrdi,avecBase?b.eloOrdi:null,distantRecent);
     if(e)o.eloOrdi=e;else delete o.eloOrdi;
+    /* Elo Blitz et Classique contre l'ordinateur (2026-12-08, elo.js) : meme
+       fusion, famille par famille. */
+    const F=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{},ef={};
+    for(const k of ["b","c"]){const x=cpFusionElo(F(l.eloOrdiF)[k],F(d.eloOrdiF)[k],avecBase?F(b.eloOrdiF)[k]:null,distantRecent);if(x)ef[k]=x;}
+    if(Object.keys(ef).length)o.eloOrdiF=ef;else delete o.eloOrdiF;
   }
   const s=cpSerie(l,d);
   if(s.k){o.days=s.n;o.lastDay=s.k;}

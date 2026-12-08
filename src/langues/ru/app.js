@@ -1921,5 +1921,8 @@ module.exports = {
 "Create an account to get a reminder in the evening.":"Создай аккаунт, чтобы получать напоминание вечером.",
 /* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
 "Next tip →":"Следующий совет →",
-"See the summary →":"К итогам →"
+"See the summary →":"К итогам →",
+/* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
+"Elo by time control":"Эло по контролю времени",
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"У блица, рапида и классики своё Эло. Рапид, который учитывает и партии без часов, — твоё основное Эло: его показывают числа выше, значки и твоя карточка. Блиц и классика начинают с него."
 };

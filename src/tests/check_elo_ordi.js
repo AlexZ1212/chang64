@@ -9,7 +9,9 @@
    - les trois rappels vers le compte, une fois par session, jamais pour un
      membre ;
    - la fusion du compte (jamais le plus haut : le plus de parties) ;
-   - la borne du serveur et la ligne de la fiche d'un joueur. */
+   - la borne du serveur et la ligne de la fiche d'un joueur ;
+   - un Elo par cadence (2026-12-08) : Blitz (avec le Bullet), Rapide (avec
+     Sans pendule, l'Elo de reference), Classique. */
 const path = require("path"), fs = require("fs"), { pathToFileURL } = require("url");
 const { ouvrir, SITE } = require("./outils/page_langue.js");
 const { fausseD1 } = require("../serveur_local.js");
@@ -118,6 +120,61 @@ function finir(w, o) {
   w.eval("localStorage.removeItem(\"chang64:compte\")");
   T("a ma mesure : l'ordinateur lit ce classement", w.eval("eloJoueurOrdi()") === Math.max(600, Math.round(w.eval("prog.eloOrdi.r") / 50) * 50), w.eval("eloJoueurOrdi()"));
 
+  console.log("--- Un Elo par cadence (2026-12-08) ---");
+  const rapide = () => w.eval("JSON.parse(JSON.stringify(prog.eloOrdi))");
+  const avantR = rapide();
+  T("aucun Elo Blitz ni Classique avant leur premiere partie", w.eval("prog.eloOrdiF") === undefined);
+  w.eval("tcCat='blitz';tcIdx=1");
+  finir(w, { resultat: "win", elo: avantR.r, coups: partie() });
+  let b = w.eval("JSON.parse(JSON.stringify(prog.eloOrdiF.b))");
+  T("une partie de Blitz : l'Elo Blitz part de l'Elo Rapide (+20 a force egale)", b.n === 1 && b.r === avantR.r + 20 && b.h[0][1] === avantR.r, dit(b));
+  T("l'Elo Rapide n'a pas bouge", dit(rapide()) === dit(avantR));
+  T("la partie garde sa cadence (3+2)", w.eval("history[0].tc") === "3+2");
+  T("carte de fin : la famille est dite", /^\+20 Elo ≈ \d+ in Blitz$/.test($("resultElo").textContent.replace(/\s+/g, " ")), $("resultElo").textContent);
+  w.eval("tcCat='bullet';tcIdx=0");
+  finir(w, { resultat: "loss", elo: 900, coups: partie() });
+  T("le Bullet compte dans le Blitz", w.eval("prog.eloOrdiF.b.n") === 2 && w.eval("prog.eloOrdi.n") === avantR.n);
+  w.eval("tcCat='classical';tcIdx=0");
+  finir(w, { resultat: "draw", elo: 900, coups: partie() });
+  T("le Classique a son Elo, parti du Rapide", w.eval("prog.eloOrdiF.c.n") === 1 && w.eval("prog.eloOrdiF.c.h[0][1]") === avantR.r, w.eval("JSON.stringify(prog.eloOrdiF.c)"));
+  T("carte de fin : « in Classical »", / in Classical$/.test($("resultElo").textContent), $("resultElo").textContent);
+  w.eval("tcCat='none';tcIdx=0;pendingNoClock=false");
+  finir(w, { resultat: "win", elo: 900, coups: partie() });
+  T("Sans pendule compte dans le Rapide", w.eval("prog.eloOrdi.n") === avantR.n + 1 && w.eval("prog.eloOrdiF.b.n") === 2 && w.eval("prog.eloOrdiF.c.n") === 1);
+  T("carte de fin : « in Rapid »", / in Rapid$/.test($("resultElo").textContent), $("resultElo").textContent);
+  w.eval("tcCat='rapid';tcIdx=0");
+  finir(w, { resultat: "win", elo: 900, coups: partie() });
+  T("le Rapide compte dans le Rapide", w.eval("prog.eloOrdi.n") === avantR.n + 2);
+  T("les badges d'Elo lisent toujours le Rapide seul (prog.eloOrdi)", /p.eloOrdi&&p.eloOrdi.n>=20/.test(fs.readFileSync(path.join(__dirname, "..", "badges.js"), "utf8")) && !/eloOrdiF/.test(fs.readFileSync(path.join(__dirname, "..", "badges.js"), "utf8")));
+  w.eval("prog.eloOrdi.r=1000;prog.eloOrdiF.b.r=1400;prog.eloOrdiF.b.n=19;tcCat='blitz'");
+  T("a ma mesure, Blitz pas encore etabli (19 parties) : l'Elo Rapide", w.eval("eloJoueurOrdi()") === 1000, w.eval("eloJoueurOrdi()"));
+  w.eval("prog.eloOrdiF.b.n=20");
+  T("a ma mesure, Blitz etabli (20 parties) : l'Elo Blitz", w.eval("eloJoueurOrdi()") === 1400, w.eval("eloJoueurOrdi()"));
+  w.eval("tcCat='bullet'");
+  T("a ma mesure en Bullet : l'Elo Blitz aussi", w.eval("eloJoueurOrdi()") === 1400);
+  w.eval("tcCat='classical'");
+  T("a ma mesure en Classique, pas etabli : l'Elo Rapide", w.eval("eloJoueurOrdi()") === 1000);
+  w.eval("tcCat='rapid'");
+  w.eval("menuOuvrir();menuVue(\"stats\")");
+  await attendre(1900);
+  const fam = [...d.querySelectorAll("#menuEloCadences .menu-tuile")].map(x => x.dataset.f + "=" + x.querySelector("b").textContent + "|" + x.querySelector("small").textContent);
+  T("statistiques : trois tuiles Blitz, Rapide, Classique, avec leurs parties", fam.length === 3 && /^b=1400\|20 games$/.test(fam[0]) && /^r=1000\|/.test(fam[1]) && /^c=\d+\|1 game$/.test(fam[2]), dit(fam));
+  T("les chiffres du haut restent ceux du Rapide", /1000/.test(tuiles()[0]), dit(tuiles()));
+  T("l'explication dit les trois Elo", /Blitz, Rapid and Classical each have their own Elo/.test($("menuStats").textContent));
+  w.eval("menuFermer();delete prog.eloOrdiF;menuOuvrir();menuVue(\"stats\")");
+  await attendre(400);
+  T("sans partie de Blitz ni de Classique : pas de rangee des cadences", !$("menuEloCadences"));
+  w.eval("menuFermer()");
+  const FF = (l, dd, bb, rec) => { w.__f = [l, dd, bb, rec]; return w.eval("JSON.parse(JSON.stringify(cpFusionProg(window.__f[0],window.__f[1],window.__f[2],window.__f[3]).eloOrdiF||null))"); };
+  const EF = (k, r, n) => ({ eloOrdiF: { [k]: { r, n, pic: r, h: [[n, r]] } } });
+  let ff = FF(EF("b", 1200, 30), EF("b", 1500, 3), null, false);
+  T("fusion : l'Elo Blitz aux 30 parties l'emporte", ff && ff.b.r === 1200 && ff.b.n === 30 && !ff.c, dit(ff));
+  ff = FF(EF("b", 1200, 30), EF("c", 900, 4), null, true);
+  T("fusion : Blitz d'un cote, Classique de l'autre, les deux restent", ff && ff.b.n === 30 && ff.c.n === 4, dit(ff));
+  ff = FF({ eloOrdiF: { b: { r: 1030, n: 12, pic: 1030, h: [] } } }, { eloOrdiF: { b: { r: 980, n: 11, pic: 980, h: [] } } }, { eloOrdiF: { b: { r: 1000, n: 10, pic: 1000, h: [] } } }, false);
+  T("fusion avec base : les variations s'additionnent", ff.b.r === 1010 && ff.b.n === 13, dit(ff));
+  T("fusion sans rien : aucun champ invente", FF({}, {}, null, false) === null);
+
   console.log("--- Fusion du compte ---");
   const F = (l, dd, b, rec) => { w.__f = [l, dd, b, rec]; return w.eval("JSON.parse(JSON.stringify(cpFusionProg(window.__f[0],window.__f[1],window.__f[2],window.__f[3]).eloOrdi||null))"); };
   const E = (r, n, pic, h) => ({ eloOrdi: { r, n, pic: pic || r, h: h || [[n, r]] } });
@@ -145,6 +202,7 @@ function finir(w, o) {
   T("2 parties : jamais plus de 880", P({ r: 2600, n: 2, pic: 2900, h: [] }).r === 880 && P({ r: 2600, n: 2, pic: 2900, h: [] }).pic === 880);
   T("plancher a 100, plafond a 3000", P({ r: -50, n: 500 }).r === 100 && P({ r: 99999, n: 500 }).r === 3000);
   T("aucune partie, ou champ illisible : rien n'est garde", P({ r: 900, n: 0 }) === null && P({ r: "900", n: 3 }) === null && P([1, 2]) === null && P(null) === null);
+  T("Elo Blitz parti d'un Rapide a 30 parties : 1900 permis apres 3 parties", P({ r: 1900, n: 3 }, 30).r === 1900 && P({ r: 1900, n: 3 }).r === 920);
   T("courbe : 50 points au plus, points mal formes retires", P({ r: 900, n: 80, h: Array.from({ length: 70 }, (x, i) => [i, 900]).concat([["a", 1], [1]]) }).h.length === 50);
   const env = { DB: fausseD1() };
   const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url");
@@ -167,6 +225,10 @@ function finir(w, o) {
   T("et garde tel quel", g.j.donnees.progress.eloOrdi.r === 1012 && g.j.donnees.progress.eloOrdi.n === 30 && g.j.donnees.progress.solved === 4);
   let p = await appel("GET", "profil?p=Tricheur");
   T("fiche du joueur : l'Elo contre l'ordinateur y figure", p.s === 200 && p.j.eo && p.j.eo.r === 1012 && p.j.eo.n === 30, dit(p.j && p.j.eo));
+  r = await appel("PUT", "synchro", { version: g.j.version, donnees: { progress: { solved: 4, eloOrdi: { r: 1012, n: 30, pic: 1050, h: [] }, eloOrdiF: { b: { r: 2900, n: 2, pic: 2900, h: [] }, c: { r: 1100, n: 5, pic: 1100, h: [] }, z: { r: 1, n: 1 } } } } }, cookie);
+  g = await appel("GET", "synchro", undefined, cookie);
+  const gf = g.j.donnees.progress.eloOrdiF;
+  T("serveur : Elo Blitz gonfle borne (800 + 40 x 32 = 2080), Classique garde, cle inconnue retiree", r.s === 200 && gf && gf.b.r === 2080 && gf.c.r === 1100 && gf.z === undefined, dit(gf));
   r = await appel("PUT", "synchro", { version: g.j.version, donnees: { progress: { solved: 4, eloOrdi: "n'importe quoi" } } }, cookie);
   g = await appel("GET", "synchro", undefined, cookie);
   T("Elo illisible : retire, le reste de la progression est garde", r.s === 200 && g.j.donnees.progress.eloOrdi === undefined && g.j.donnees.progress.solved === 4);
@@ -196,7 +258,7 @@ function finir(w, o) {
   w.eval("cppFermer()");
   finir(w, { resultat: "win", elo: 1100 });
   const carte = w.document.getElementById("resultElo").textContent.replace(/\s+/g, " ");
-  T("carte de fin en francais", carte === "+34 Elo ≈ 834 contre l'ordinateur", carte);
+  T("carte de fin en francais", carte === "+34 Elo ≈ 834 en Rapide", carte);
   w.close();
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

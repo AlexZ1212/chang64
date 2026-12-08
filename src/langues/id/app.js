@@ -1919,5 +1919,8 @@ module.exports = {
 "Create an account to get a reminder in the evening.":"Buat akun untuk menerima pengingat di malam hari.",
 /* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
 "Next tip →":"Saran berikutnya →",
-"See the summary →":"Lihat ringkasan →"
+"See the summary →":"Lihat ringkasan →",
+/* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
+"Elo by time control":"Elo per kontrol waktu",
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid, dan Klasik masing-masing punya Elo sendiri. Rapid, yang juga menghitung partai tanpa jam, adalah Elo utamamu: angka di atas, lencanamu, dan profilmu memakainya. Blitz dan Klasik dimulai darinya."
 };

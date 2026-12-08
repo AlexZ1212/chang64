@@ -2,6 +2,135 @@
  {
   "d": "2026-12-08",
   "en": [
+   "One Elo per time control",
+   "Against the computer, Blitz (with Bullet), Rapid (with No clock) and Classical now each have their own Elo. Your Elo so far becomes your Rapid Elo and stays your main one. Blitz and Classical start from it. The end-of-game card says which one moved, and Statistics shows all three. With “Adapt to my level”, the computer follows the Elo of the time control you chose once it is settled, after 20 games."
+  ],
+  "fr": [
+   "Un Elo par cadence",
+   "Contre l’ordinateur, le Blitz (avec le Bullet), le Rapide (avec Sans pendule) et le Classique ont maintenant chacun leur Elo. Ton Elo d’avant devient ton Elo Rapide et reste ton Elo principal. Le Blitz et le Classique partent de lui. La carte de fin de partie dit lequel a bougé, et Statistiques montre les trois. Avec « S’adapter à mon niveau », l’ordinateur suit l’Elo de la cadence choisie une fois qu’il est établi, après 20 parties."
+  ],
+  "es": [
+   "Un Elo por ritmo de juego",
+   "Contra el ordenador, Blitz (con Bullet), Rápidas (con Sin reloj) y Clásicas tienen ahora cada una su propio Elo. Tu Elo de antes pasa a ser tu Elo de Rápidas y sigue siendo el principal. Blitz y Clásicas parten de él. La tarjeta de fin de partida dice cuál ha cambiado, y Estadísticas muestra los tres. Con «Adaptarse a mi nivel», el ordenador sigue el Elo del ritmo elegido una vez establecido, tras 20 partidas."
+  ],
+  "pt": [
+   "Um Elo por ritmo de jogo",
+   "Contra o computador, Blitz (com Bullet), Rápida (com Sem relógio) e Clássica agora têm cada uma o seu próprio Elo. O seu Elo de antes passa a ser o seu Elo de Rápida e continua sendo o principal. Blitz e Clássica partem dele. O cartão de fim de partida diz qual mudou, e Estatísticas mostra os três. Com «Adaptar ao meu nível», o computador segue o Elo do ritmo escolhido depois que ele se firma, após 20 partidas."
+  ],
+  "de": [
+   "Eine Elo pro Bedenkzeit",
+   "Gegen den Computer haben Blitz (mit Bullet), Schnellschach (mit Ohne Uhr) und Klassisch jetzt jeweils ihre eigene Elo. Deine bisherige Elo wird deine Schnellschach-Elo und bleibt deine Haupt-Elo. Blitz und Klassisch starten von ihr aus. Die Karte am Partieende zeigt, welche sich bewegt hat, und die Statistiken zeigen alle drei. Mit „An mein Niveau anpassen“ folgt der Computer der Elo der gewählten Bedenkzeit, sobald sie nach 20 Partien feststeht."
+  ],
+  "ru": [
+   "Своё Эло для каждого контроля",
+   "В партиях с компьютером у блица (вместе с пулей), рапида (вместе с игрой без часов) и классики теперь своё Эло. Твоё прежнее Эло становится Эло в рапиде и остаётся основным. Блиц и классика начинают с него. Карточка в конце партии говорит, какое Эло изменилось, а в статистике видны все три. В режиме «Под мой уровень» компьютер берёт Эло выбранного контроля, когда оно установится, после 20 партий."
+  ],
+  "it": [
+   "Un Elo per cadenza",
+   "Contro il computer, Blitz (con il Bullet), Rapid (con Senza orologio) e Classica hanno ora ciascuna il proprio Elo. Il tuo Elo di prima diventa il tuo Elo Rapid e resta quello principale. Blitz e Classica partono da lì. La scheda di fine partita dice quale si è mosso, e Statistiche mostra tutti e tre. Con «Adatta al mio livello», il computer segue l’Elo della cadenza scelta una volta stabilito, dopo 20 partite."
+  ],
+  "tr": [
+   "Her tempo için ayrı Elo",
+   "Bilgisayara karşı Blitz (Bullet ile), Rapid (Saatsiz ile) ve Klasik'in artık her birinin kendi Elo'su var. Önceki Elo'n Rapid Elo'n olur ve ana Elo'n olarak kalır. Blitz ve Klasik ondan başlar. Oyun sonu kartı hangisinin değiştiğini söyler, İstatistikler üçünü de gösterir. «Seviyeme uyarla» ile bilgisayar, 20 oyundan sonra yerleşince seçtiğin tempo için Elo'nu izler."
+  ],
+  "pl": [
+   "Osobne Elo dla każdego tempa",
+   "W partiach z komputerem Blitz (razem z Bulletem), Rapid (razem z grą bez zegara) i partie klasyczne mają teraz każde własne Elo. Twoje dotychczasowe Elo staje się twoim Elo w Rapidzie i pozostaje głównym. Blitz i partie klasyczne zaczynają od niego. Karta na koniec partii mówi, które się zmieniło, a Statystyki pokazują wszystkie trzy. Z opcją „Dopasuj do mojego poziomu” komputer gra według Elo wybranego tempa, gdy się ustali, po 20 partiach."
+  ],
+  "id": [
+   "Satu Elo per kontrol waktu",
+   "Melawan komputer, Blitz (dengan Bullet), Rapid (dengan Tanpa jam), dan Klasik kini masing-masing punya Elo sendiri. Elo-mu sebelumnya menjadi Elo Rapid dan tetap Elo utamamu. Blitz dan Klasik dimulai darinya. Kartu akhir permainan menyebut mana yang berubah, dan Statistik menampilkan ketiganya. Dengan «Sesuaikan dengan levelku», komputer mengikuti Elo kontrol waktu yang kamu pilih setelah mapan, sesudah 20 partai."
+  ]
+ },
+ {
+  "d": "2026-12-08",
+  "en": [
+   "A new game after a finished one",
+   "When a game against the computer is over, the “Against the computer” card now offers a new game instead of reopening the finished one. Your games stay in Your games."
+  ],
+  "fr": [
+   "Une nouvelle partie après une partie finie",
+   "Quand une partie contre l’ordinateur est finie, la carte « Contre l’ordinateur » propose maintenant une nouvelle partie au lieu de rouvrir la partie finie. Tes parties restent dans Tes parties."
+  ],
+  "es": [
+   "Una partida nueva tras una terminada",
+   "Cuando termina una partida contra el ordenador, la tarjeta «Contra el ordenador» propone ahora una partida nueva en lugar de volver a abrir la terminada. Tus partidas siguen en Tus partidas."
+  ],
+  "pt": [
+   "Uma partida nova depois de uma terminada",
+   "Quando uma partida contra o computador termina, o cartão «Contra o computador» agora propõe uma partida nova em vez de reabrir a que terminou. As suas partidas continuam em «Suas partidas»."
+  ],
+  "de": [
+   "Eine neue Partie nach einer beendeten",
+   "Ist eine Partie gegen den Computer zu Ende, bietet die Karte „Gegen den Computer“ jetzt eine neue Partie an, statt die beendete wieder zu öffnen. Deine Partien bleiben unter Deine Partien."
+  ],
+  "ru": [
+   "Новая партия после завершённой",
+   "Когда партия с компьютером закончена, карточка «Против компьютера» теперь предлагает новую партию, а не открывает завершённую. Твои партии остаются в разделе «Твои партии»."
+  ],
+  "it": [
+   "Una nuova partita dopo una finita",
+   "Quando una partita contro il computer è finita, la scheda «Contro il computer» ora propone una nuova partita invece di riaprire quella finita. Le tue partite restano in «Le tue partite»."
+  ],
+  "tr": [
+   "Biten oyundan sonra yeni oyun",
+   "Bilgisayara karşı bir oyun bittiğinde, «Bilgisayara karşı» kartı artık biten oyunu yeniden açmak yerine yeni bir oyun önerir. Oyunların, «Oyunların» bölümünde kalır."
+  ],
+  "pl": [
+   "Nowa partia po zakończonej",
+   "Gdy partia z komputerem się skończy, karta „Z komputerem” proponuje teraz nową partię zamiast otwierać zakończoną. Twoje partie zostają w zakładce „Twoje partie”."
+  ],
+  "id": [
+   "Partai baru setelah partai selesai",
+   "Saat partai melawan komputer selesai, kartu «Melawan komputer» kini menawarkan partai baru alih-alih membuka lagi partai yang sudah selesai. Semua partaimu tetap tersimpan di «Partaimu»."
+  ]
+ },
+ {
+  "d": "2026-12-08",
+  "en": [
+   "Solve before Learn",
+   "In the tab bar, Solve now comes right after Play, and Learn after Solve."
+  ],
+  "fr": [
+   "Résoudre avant Apprendre",
+   "Dans la barre d’onglets, Résoudre vient maintenant juste après Jouer, et Apprendre après Résoudre."
+  ],
+  "es": [
+   "Resolver antes que Aprender",
+   "En la barra de pestañas, Resolver va ahora justo después de Jugar, y Aprender después de Resolver."
+  ],
+  "pt": [
+   "Resolver antes de Aprender",
+   "Na barra de abas, Resolver agora vem logo depois de Jogar, e Aprender depois de Resolver."
+  ],
+  "de": [
+   "Lösen vor Lernen",
+   "In der Reiterleiste steht Lösen jetzt direkt nach Spielen, und Lernen nach Lösen."
+  ],
+  "ru": [
+   "«Решать» перед «Учиться»",
+   "В строке вкладок «Решать» теперь идёт сразу после «Играть», а «Учиться» после «Решать»."
+  ],
+  "it": [
+   "Risolvi prima di Impara",
+   "Nella barra delle schede, Risolvi ora viene subito dopo Gioca, e Impara dopo Risolvi."
+  ],
+  "tr": [
+   "Çöz, Öğren'den önce",
+   "Sekme çubuğunda Çöz artık Oyna'nın hemen ardından, Öğren ise Çöz'den sonra geliyor."
+  ],
+  "pl": [
+   "Rozwiąż przed Ucz się",
+   "Na pasku kart Rozwiąż jest teraz zaraz po Graj, a Ucz się po Rozwiąż."
+  ],
+  "id": [
+   "Pecahkan sebelum Belajar",
+   "Di bilah tab, Pecahkan kini ada tepat setelah Main, dan Belajar setelah Pecahkan."
+  ]
+ },
+ {
+  "d": "2026-12-08",
+  "en": [
    "Next tip from the coach",
    "When you review a game in Analyse, a “Next tip →” link under the coach’s sentence takes you straight to your next blunder or mistake, then to the move it praises. After the last one, “See the summary →” brings you back to the coach’s list."
   ],

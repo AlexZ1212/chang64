@@ -3293,6 +3293,9 @@ button.cp-lien{display:inline-block;margin:2px 6px;padding:8px 2px}
 .menu-tuiles.trois{grid-template-columns:repeat(3,1fr)}
 .menu-tuiles.trois .menu-tuile{padding:12px 8px;min-width:0}
 .menu-tuiles.trois .menu-tuile span{font-size:var(--t2)}
+/* Elo par cadence contre l'ordinateur (2026-12-08) : « Schnellschach » touchait le bord
+   de sa tuile a 360 px ; un mot trop long se coupe avec un trait d'union. */
+#menuEloCadences .menu-tuile span{hyphens:auto;overflow-wrap:break-word}
 #cpProfilContenu .cpp-direct-titre{margin:14px 0 6px}
 #cpProfilContenu .cpp-direct{padding-top:0;margin-bottom:10px}
 .membre-invite p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--sage)}

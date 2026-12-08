@@ -690,8 +690,14 @@ const BOT_ELO=NIVEAU_ELO,NIVEAU_MESURE=5;
 /* Elo du joueur contre l'ordinateur : prog.eloOrdi.r (classement tenu par le
    chantier Elo, conversation Fable) ; a defaut, son classement d'exercices,
    ramene entre 600 et 1500 ; a defaut, 800. Arrondi a 50. */
+/* 2026-12-08 (choix A d'Alexandre) : en Blitz (avec le Bullet) ou en
+   Classique, l'Elo de cette famille (prog.eloOrdiF, elo.js) une fois etabli,
+   apres 20 parties ; avant, et pour le Rapide, l'Elo Rapide (prog.eloOrdi). */
 function eloJoueurOrdi(){
-  const e=prog&&prog.eloOrdi&&typeof prog.eloOrdi.r==="number"?prog.eloOrdi.r:
+  const fam=tcCat==="bullet"||tcCat==="blitz"?"b":tcCat==="classical"?"c":"r";
+  const ef=fam!=="r"&&prog&&prog.eloOrdiF&&prog.eloOrdiF[fam];
+  const e=ef&&typeof ef.r==="number"&&ef.n>=20?ef.r:
+    prog&&prog.eloOrdi&&typeof prog.eloOrdi.r==="number"?prog.eloOrdi.r:
     prog&&typeof prog.rating==="number"?Math.max(600,Math.min(1500,prog.rating)):800;
   return Math.max(ELO_ORDI_MIN,Math.min(ELO_ORDI_MAX,Math.round(e/50)*50));
 }

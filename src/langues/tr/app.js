@@ -1919,5 +1919,8 @@ module.exports = {
 "Create an account to get a reminder in the evening.":"Akşam hatırlatma almak için hesap oluştur.",
 /* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
 "Next tip →":"Sonraki ipucu →",
-"See the summary →":"Özete git →"
+"See the summary →":"Özete git →",
+/* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
+"Elo by time control":"Tempoya göre Elo",
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid ve Klasik'in her birinin kendi Elo'su var. Saatsiz oyunları da sayan Rapid, ana Elo'ndur: yukarıdaki sayılar, rozetlerin ve profilin onu kullanır. Blitz ve Klasik ondan başlar."
 };

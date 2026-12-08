@@ -1772,5 +1772,8 @@ module.exports = {
 "Create an account to get a reminder in the evening.":"Crée un compte pour recevoir un rappel le soir.",
 /* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
 "Next tip →":"Conseil suivant →",
-"See the summary →":"Voir le résumé →"
+"See the summary →":"Voir le résumé →",
+/* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
+"Elo by time control":"Elo par cadence",
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Le Blitz, le Rapide et le Classique ont chacun leur Elo. Le Rapide, qui compte aussi les parties sans pendule, est ton Elo principal : les chiffres ci-dessus, tes badges et ta fiche l’utilisent. Le Blitz et le Classique partent de lui."
 };

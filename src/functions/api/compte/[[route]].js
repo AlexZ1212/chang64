@@ -247,11 +247,15 @@ function chiffres(donnees) {
    grand saut possible d'une partie. Un champ mal forme est retire. Rend
    l'objet propre, ou null. */
 const ELO_DEPART = 800, ELO_SAUT = 40, ELO_PARTIES_MAX = 100000;
-function eloOrdiPropre(e) {
+/* avant : parties deja comptees ailleurs. Un Elo Blitz ou Classique part de
+   l'Elo Rapide du moment (2026-12-08) : son ecart a 800 tient donc dans les
+   parties des deux. */
+function eloOrdiPropre(e, avant = 0) {
   if (!e || typeof e !== "object" || Array.isArray(e) || !Number.isFinite(e.r) || !Number.isFinite(e.n)) return null;
   const n = Math.max(0, Math.min(ELO_PARTIES_MAX, Math.floor(e.n)));
   if (!n) return null;
-  const bas = Math.max(100, ELO_DEPART - ELO_SAUT * n), haut = Math.min(3000, ELO_DEPART + ELO_SAUT * n);
+  const pas = n + Math.max(0, Math.min(ELO_PARTIES_MAX, Math.floor(avant) || 0));
+  const bas = Math.max(100, ELO_DEPART - ELO_SAUT * pas), haut = Math.min(3000, ELO_DEPART + ELO_SAUT * pas);
   const borne = v => Math.max(bas, Math.min(haut, Math.round(v)));
   const r = borne(e.r);
   const h = (Array.isArray(e.h) ? e.h : []).filter(x => Array.isArray(x) && x.length === 2 && Number.isFinite(x[0]) && Number.isFinite(x[1]))
@@ -261,9 +265,17 @@ function eloOrdiPropre(e) {
 /* Applique la borne a la progression recue, sur place. */
 function eloOrdiBorner(donnees) {
   const p = donnees && typeof donnees.progress === "object" && donnees.progress && !Array.isArray(donnees.progress) ? donnees.progress : null;
-  if (!p || p.eloOrdi === undefined) return;
-  const e = eloOrdiPropre(p.eloOrdi);
-  if (e) p.eloOrdi = e; else delete p.eloOrdi;
+  if (!p) return;
+  if (p.eloOrdi !== undefined) {
+    const e = eloOrdiPropre(p.eloOrdi);
+    if (e) p.eloOrdi = e; else delete p.eloOrdi;
+  }
+  /* Elo Blitz (b) et Classique (c) contre l'ordinateur : rien d'autre n'est garde. */
+  if (p.eloOrdiF !== undefined) {
+    const f = p.eloOrdiF, o = {}, nr = p.eloOrdi ? p.eloOrdi.n : 0;
+    if (f && typeof f === "object" && !Array.isArray(f)) for (const k of ["b", "c"]) { const e = eloOrdiPropre(f[k], nr); if (e) o[k] = e; }
+    if (Object.keys(o).length) p.eloOrdiF = o; else delete p.eloOrdiF;
+  }
 }
 /* Rend le JSON a garder, ou null : un objet, pas un tableau, pas trop gros. */
 function donneesTexte(donnees) {

@@ -1921,5 +1921,8 @@ module.exports = {
 "Create an account to get a reminder in the evening.":"Lege ein Konto an, um abends erinnert zu werden.",
 /* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
 "Next tip →":"Nächster Tipp →",
-"See the summary →":"Zur Zusammenfassung →"
+"See the summary →":"Zur Zusammenfassung →",
+/* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
+"Elo by time control":"Elo nach Bedenkzeit",
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Schnellschach und Klassisch haben jeweils ihre eigene Elo. Schnellschach, das auch Partien ohne Uhr zählt, ist deine Haupt-Elo: Die Zahlen oben, deine Abzeichen und dein Profil verwenden sie. Blitz und Klassisch starten von ihr aus."
 };

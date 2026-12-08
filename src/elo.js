@@ -30,6 +30,29 @@ function eloVariation(joueur,adversaire,resultat,parties){
 }
 function eloValide(e){return !!(e&&typeof e==="object"&&typeof e.r==="number"&&isFinite(e.r)&&typeof e.n==="number"&&e.n>=0);}
 function eloEtat(){return typeof prog!=="undefined"&&prog&&eloValide(prog.eloOrdi)?prog.eloOrdi:null;}
+/* Un Elo par famille de cadences contre l'ordinateur (2026-12-08, decisions
+   d'Alexandre, A aux quatre questions) : Blitz (avec le Bullet), Rapide (avec
+   « Sans pendule »), Classique, comme entre membres. Le Rapide reste l'Elo de
+   reference : il vit toujours dans prog.eloOrdi (badges eo_*, fiche du joueur,
+   chiffre mis en avant, « a ma mesure » par defaut) ; l'Elo d'avant devient
+   donc l'Elo Rapide. Blitz et Classique vivent dans prog.eloOrdiF.b et .c, et
+   chacun part de l'Elo Rapide du moment ou sa premiere partie compte (800
+   sans Elo), pour eviter de gros sauts au debut. */
+const ELO_ORDI_FAMILLES=[["b","Blitz"],["r","Rapid"],["c","Classical"]];
+/* Famille d'une partie, lue sur son « 3+2 » (vide : Sans pendule). */
+function eloFamilleTc(tc){
+  const m=/^(\d+)\+(\d+)$/.exec(String(tc||"").trim());
+  if(!m)return "r";
+  const a=+m[1],b=+m[2];
+  const c=typeof TC_CATS!=="undefined"?TC_CATS.find(x=>x.id!=="daily"&&x.id!=="none"&&x.items.some(it=>it[0]===a&&it[1]===b)):null;
+  const id=c?c.id:(a+b*2/3<3?"bullet":a+b*2/3<8?"blitz":a+b*2/3<25?"rapid":"classical");
+  return id==="bullet"||id==="blitz"?"b":id==="classical"?"c":"r";
+}
+function eloEtatF(f){
+  if(f==="r")return eloEtat();
+  const x=typeof prog!=="undefined"&&prog&&prog.eloOrdiF&&typeof prog.eloOrdiF==="object"?prog.eloOrdiF[f]:null;
+  return eloValide(x)?x:null;
+}
 /* Compte une partie finie. p : l'entree de l'historique ({c,r,elo,m,fen}).
    Rend ce qui a change, ou null si la partie ne compte pas. */
 function eloCompter(p){
@@ -38,16 +61,19 @@ function eloCompter(p){
   if((p.c==="w"?Math.ceil(demi/2):Math.floor(demi/2))<ELO_COUPS_MIN)return null;
   const s=p.r==="win"?1:p.r==="draw"?0.5:p.r==="loss"?0:null;
   if(s===null)return null;
-  const av=eloEtat(),avant=av?Math.round(av.r):ELO_DEPART,n=av?Math.floor(av.n):0;
+  const f=eloFamilleTc(p.tc),ref=eloEtat();
+  const av=eloEtatF(f),avant=av?Math.round(av.r):ref?Math.round(ref.r):ELO_DEPART,n=av?Math.floor(av.n):0;
   const picAvant=av&&typeof av.pic==="number"?av.pic:avant;
   const r=Math.max(ELO_PLANCHER,Math.min(ELO_PLAFOND,avant+eloVariation(avant,p.elo,s,n)));
   const t0=typeof p.t==="number"?p.t:Date.now();
   /* Le premier point de la courbe est le depart, pour qu'une seule partie
      trace deja un trait. */
   const h=(av&&Array.isArray(av.h)&&av.h.length?av.h.slice():[[t0-1,avant]]).concat([[t0,r]]).slice(-ELO_POINTS);
-  prog.eloOrdi={r:r,n:n+1,pic:Math.max(picAvant,r),h:h};
+  const e={r:r,n:n+1,pic:Math.max(picAvant,r),h:h};
+  if(f==="r")prog.eloOrdi=e;
+  else{if(!prog.eloOrdiF||typeof prog.eloOrdiF!=="object"||Array.isArray(prog.eloOrdiF))prog.eloOrdiF={};prog.eloOrdiF[f]=e;}
   if(typeof saveProg==="function")saveProg();
-  return {d:r-avant,r:r,n:n+1,record:n>=ELO_PROVISOIRE&&r>picAvant,m:p.m};
+  return {d:r-avant,r:r,n:n+1,record:n>=ELO_PROVISOIRE&&r>picAvant,m:p.m,f:f};
 }
 /* Derniere partie comptee : ce que la carte de fin de partie affiche. */
 let eloDernier=null,eloRappelFait=false;
@@ -97,7 +123,8 @@ function eloCarte(){
   l.classList.toggle("hide",!ici);
   n.classList.toggle("hide",!ici||!e.rappel);
   if(!ici)return;
-  poserHtml(l,"<b>"+(e.d<0?"−":"+")+Math.abs(e.d)+" Elo</b> "+echapper(t("≈ {r} against the computer",{r:e.r})));
+  /* La famille est dite (« +12 Elo ≈ 950 en Blitz ») : chacune a son Elo. */
+  poserHtml(l,"<b>"+(e.d<0?"−":"+")+Math.abs(e.d)+" Elo</b> ≈ "+echapper(t(ELO_FAMILLE_PHRASE[e.f||"r"],{r:e.r})));
   if(e.rappel)poserHtml(n,echapper(e.rappel)+' <button type="button" class="linkbtn" data-vue-compte="1">'+echapper(t("Create an account"))+"</button>");
 }
 if(typeof renderResult==="function"){
@@ -118,8 +145,11 @@ function eloBloc(apresTuiles){
     ["Rated games",e?Math.floor(e.n):0],
     ["Last game",der===null?"–":(der<0?"−":"+")+Math.abs(der)]
   ];
+  const fam={b:eloEtatF("b"),r:e,c:eloEtatF("c")};
   return '<div class="menu-tuiles" id="menuEloTuiles">'+tuiles.map(([l,v])=>
       '<div class="menu-tuile">'+tuileChiffre(v)+"<span>"+echapper(t(l))+"</span></div>").join("")+"</div>"+
+    /* Les trois Elo, des qu'une partie de Blitz ou de Classique a compte. */
+    (fam.b||fam.c?'<p class="tiroir-section">'+echapper(t("Elo by time control"))+'</p><div id="menuEloCadences">'+eloFamillesTuiles(fam,ELO_ORDI_FAMILLES)+"</div>":"")+
     (apresTuiles||"")+
     '<p class="tiroir-section">'+echapper(t("Elo over time"))+"</p>"+
     '<div class="graph ratinggraph menu-graphe" id="menuEloGraph"></div>'+
@@ -128,6 +158,7 @@ function eloBloc(apresTuiles){
     ["Your Elo measures your level in games against the computer. You start at 800.",
      "A win earns points and a loss costs points. Beating a stronger computer earns more; losing to a weaker one costs more.",
      "Only finished games count: at least 4 moves, from the starting position. The first 20 games move it faster.",
+     "Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.",
      "It is a chang64 measure: it cannot be compared directly with a FIDE rating or another site's."].map(x=>"<p>"+sansCoupure(echapper(t(x)))+"</p>").join("")+"</details>";
 }
 /* Elo entre membres dans Ma progression : rempli par menu.js une fois la
@@ -160,8 +191,8 @@ function eloFamillesFiche(j){
 /* Dans les statistiques, les quatre Elo sont des tuiles, comme l'Elo contre
    l'ordinateur (2026-11-22 : un meme aspect pour un meme type de chiffre). La
    liste a lignes reste celle de la fiche d'un joueur. */
-function eloFamillesTuiles(f){
-  return '<div class="menu-tuiles">'+ELO_FAMILLES.map(([c,nom])=>{
+function eloFamillesTuiles(f,familles){
+  return '<div class="menu-tuiles'+(familles&&familles.length===3?" trois":"")+'">'+(familles||ELO_FAMILLES).map(([c,nom])=>{
     const x=f[c],la=!!(x&&x.n>0);
     return '<div class="menu-tuile" data-f="'+c+'">'+
       (la?"<b>"+Math.round(x.r)+"</b>":'<b class="vide"><span aria-hidden="true">–</span><span class="visually-hidden">'+echapper(t("No game of this kind yet."))+"</span></b>")+

@@ -1,8 +1,8 @@
 {
  "/": {
-  "sceau": "ce574c6105699e7c",
+  "sceau": "119cad08b16a815a",
   "publiee": "2026-09-06",
-  "modifiee": "2026-12-07"
+  "modifiee": "2026-12-08"
  },
  "/404": {
   "sceau": "0a18f5dac808b914",
@@ -1080,9 +1080,9 @@
   "modifiee": "2026-11-28"
  },
  "/de/motive/gewinnender-schlagzug": {
-  "sceau": "5b2ab53eaba44016",
+  "sceau": "6be152d6344623a3",
   "publiee": "2026-10-25",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/de/motive/gewinnzug": {
   "sceau": "85c8ce313cf891cc",
@@ -2385,9 +2385,9 @@
   "modifiee": "2026-11-28"
  },
  "/es/motivos/captura-ganadora": {
-  "sceau": "8fa6b0d13c902fa7",
+  "sceau": "29755e63461908b8",
   "publiee": "2026-10-25",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/es/motivos/clavada": {
   "sceau": "8e0229ea76d95aff",
@@ -2650,9 +2650,9 @@
   "modifiee": "2026-11-28"
  },
  "/fr/exercices/prise-gagnante": {
-  "sceau": "86b6a2c70a735f54",
+  "sceau": "29d2af0286696a08",
   "publiee": "2026-09-06",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/fr/finales/": {
   "sceau": "4dab4fef4bc87bb9",
@@ -4435,9 +4435,9 @@
   "modifiee": "2026-11-28"
  },
  "/id/motif/makan-yang-menang": {
-  "sceau": "b2e70b9fc4310db0",
+  "sceau": "02598f06868e3196",
   "publiee": "2026-11-01",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/id/motif/pengalihan": {
   "sceau": "a4fae1b412b9d08c",
@@ -6210,9 +6210,9 @@
   "modifiee": "2026-11-28"
  },
  "/it/motivi/cattura-vincente": {
-  "sceau": "6e82d1dafe8cf9b3",
+  "sceau": "4805b342a8cbc1e3",
   "publiee": "2026-11-01",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/it/motivi/deviazione": {
   "sceau": "13e6d6b4754524ee",
@@ -8020,9 +8020,9 @@
   "modifiee": "2026-11-28"
  },
  "/pl/motywy/wygrywajace-bicie": {
-  "sceau": "c0049b61b7e60acf",
+  "sceau": "4962cb5ff423dd9b",
   "publiee": "2026-11-01",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/pl/motywy/wygrywajacy-ruch": {
   "sceau": "ad141048b91cf9e6",
@@ -9610,9 +9610,9 @@
   "modifiee": "2026-11-28"
  },
  "/pt/motivos/captura-vencedora": {
-  "sceau": "78ef259b4af3ac52",
+  "sceau": "21d1d4a39876ceb7",
   "publiee": "2026-10-25",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/pt/motivos/cravada": {
   "sceau": "c1cf3244533bfe52",
@@ -9730,9 +9730,9 @@
   "modifiee": "2026-11-28"
  },
  "/puzzles/winning-capture": {
-  "sceau": "2071c80c640f31c4",
+  "sceau": "590e48b1f0dfb652",
   "publiee": "2026-09-06",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/puzzles/winning-move": {
   "sceau": "f56f9f6b3e474e74",
@@ -10915,9 +10915,9 @@
   "modifiee": "2026-11-28"
  },
  "/ru/puzzles/winning-capture": {
-  "sceau": "22cc2f42380b729e",
+  "sceau": "b8a6f7d7f4445165",
   "publiee": "2026-10-25",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/ru/puzzles/winning-move": {
   "sceau": "70f7700cc9f2e13c",
@@ -11810,9 +11810,9 @@
   "modifiee": "2026-11-28"
  },
  "/tr/motifler/kazandiran-alma": {
-  "sceau": "42d92dd585e2e5a7",
+  "sceau": "67820be1b4dea0c6",
   "publiee": "2026-11-01",
-  "modifiee": "2026-11-28"
+  "modifiee": "2026-12-08"
  },
  "/tr/motifler/kazandiran-hamle": {
   "sceau": "0bd0a187a8a5c6d3",

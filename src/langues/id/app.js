@@ -1916,5 +1916,8 @@ module.exports = {
 "Do you want a reminder for the puzzle of the day?":"Mau diingatkan tentang teka-teki hari ini?",
 "One notification in the evening, only if you haven't solved it yet.":"Satu notifikasi di malam hari, hanya jika belum kamu selesaikan.",
 "On iPhone and iPad, install chang64 to get a reminder for the puzzle of the day.":"Di iPhone dan iPad, pasang chang64 untuk menerima pengingat teka-teki hari ini.",
-"Create an account to get a reminder in the evening.":"Buat akun untuk menerima pengingat di malam hari."
+"Create an account to get a reminder in the evening.":"Buat akun untuk menerima pengingat di malam hari.",
+/* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
+"Next tip →":"Saran berikutnya →",
+"See the summary →":"Lihat ringkasan →"
 };

@@ -657,22 +657,50 @@ function coachEffacer(){
 /* Point « coach:affiche » (aiguillage.js, 2026-11-29) : lecons.js y pose ses
    liens vers les lecons. */
 function coachAfficher(){return aiguiller("coach:affiche",this,arguments,coachBlocRemplir);}
-function coachBlocRemplir(){
-  const bloc=$("coachBloc");if(!bloc)return;
-  if(typeof analysis==="undefined"||!analysis||!analysis.coach){bloc.classList.add("hide");return;}
-  const P=analysis.plies,fautes=[];
-  P.forEach((p,i)=>{if(p.mover===myColor&&(p.tag==="blunder"||p.tag==="mistake"))fautes.push(i);});
-  /* Toutes les gaffes et erreurs (27/11, choix d'Alexandre : « pourquoi pas
-     plus quand cela le necessite » ; on en montrait trois), puis un compliment
-     s'il y en a un, dans l'ordre de la partie. Les imprecisions suivent,
-     repliees sous « Voir les imprecisions ». */
-  const montres=fautes.slice();
+/* Les moments du bloc « Le coach », dans l'ordre de la partie (rangs des
+   plis, a partir de 0) : toutes les gaffes et erreurs du joueur (27/11, choix
+   d'Alexandre : « pourquoi pas plus quand cela le necessite » ; on en
+   montrait trois), puis un compliment s'il y en a un. Les imprecisions n'en
+   sont pas : elles restent repliees sous « Voir les imprecisions ». Le lien
+   « Conseil suivant » (coachSuivantPoser) parcourt la meme liste. */
+function coachMoments(){
+  if(typeof analysis==="undefined"||!analysis||!analysis.coach)return {montres:[],nFautes:0};
+  const P=analysis.plies,montres=[];
+  P.forEach((p,i)=>{if(p.mover===myColor&&(p.tag==="blunder"||p.tag==="mistake"))montres.push(i);});
   const nFautes=montres.length;
-  const imprecisions=[];
-  P.forEach((p,i)=>{if(p.mover===myColor&&p.tag==="inacc")imprecisions.push(i);});
   const comp=analysis.coach.findIndex((x,i)=>x&&x.c&&P[i]&&P[i].mover===myColor&&!(P[i].tag==="blunder"||P[i].tag==="mistake"));
   if(comp>=0)montres.push(comp);
   montres.sort((a,b)=>a-b);
+  return {montres:montres,nFautes:nFautes};
+}
+/* « Conseil suivant → » sous la phrase du coach (2026-12-08, choix C
+   d'Alexandre) : un lien a fleche, comme « Voir mes parties → », qui mene au
+   moment suivant de la liste du coach. Apres le dernier, « Voir le resume → »
+   descend au bloc « Le coach ». Pas de lien « precedent » : la barre des
+   coups revient en arriere. Rien sans moment, ni pendant une partie. */
+function coachSuivantPoser(box,plyVu){
+  if(!box||coachInterdit()||!analysis||!analysis.coach)return;
+  const m=coachMoments().montres;
+  if(!m.length)return;
+  const suivant=m.find(i=>i+1>plyVu);
+  const b=document.createElement("button");
+  b.type="button";b.className="coach-suivant";
+  if(suivant!==undefined){
+    b.textContent=t("Next tip →");
+    b.onclick=()=>gotoPly(suivant+1);
+  }else{
+    b.textContent=t("See the summary →");
+    b.onclick=()=>{const c=$("coachBloc");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});};
+  }
+  box.appendChild(b);
+}
+function coachBlocRemplir(){
+  const bloc=$("coachBloc");if(!bloc)return;
+  if(typeof analysis==="undefined"||!analysis||!analysis.coach){bloc.classList.add("hide");return;}
+  const P=analysis.plies;
+  const {montres,nFautes}=coachMoments();
+  const imprecisions=[];
+  P.forEach((p,i)=>{if(p.mover===myColor&&p.tag==="inacc")imprecisions.push(i);});
   const ech=typeof echapper==="function"?echapper:(s=>String(s).replace(/[&<>"]/g,""));
   const ligne=i=>{
     const co=coachPli(i,false,true);if(!co)return "";
@@ -686,7 +714,7 @@ function coachBlocRemplir(){
     h+='<li class="coach-plus"><details><summary>'+ech(n===1?t("See the inaccuracy"):t("See the {n} inaccuracies",{n:n}))+'</summary><ul class="coach-liste coach-imprecisions">'+hi+"</ul></details></li>";
   }
   const intro=$("coachIntro"),liste=$("coachListe");
-  if(intro)intro.textContent=!fautes.length
+  if(intro)intro.textContent=!nFautes
     ?t("No blunder and no mistake on your side. Well played!")
     :t(nFautes===1?"{n} moment to review. Tap the line to see the position.":"{n} moments to review. Tap a line to see the position.",{n:nFautes});
   if(liste){

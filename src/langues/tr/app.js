@@ -1916,5 +1916,8 @@ module.exports = {
 "Do you want a reminder for the puzzle of the day?":"Günün bulmacası için hatırlatma ister misin?",
 "One notification in the evening, only if you haven't solved it yet.":"Akşam tek bir bildirim, yalnızca henüz çözmediysen.",
 "On iPhone and iPad, install chang64 to get a reminder for the puzzle of the day.":"iPhone ve iPad'de, günün bulmacası hatırlatmasını almak için chang64'ü yükle.",
-"Create an account to get a reminder in the evening.":"Akşam hatırlatma almak için hesap oluştur."
+"Create an account to get a reminder in the evening.":"Akşam hatırlatma almak için hesap oluştur.",
+/* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
+"Next tip →":"Sonraki ipucu →",
+"See the summary →":"Özete git →"
 };

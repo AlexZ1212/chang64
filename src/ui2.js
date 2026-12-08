@@ -213,6 +213,8 @@ function renderPlyInfo(){
   if(co){
     if(co.bien)box.className="plyinfo best";
     poserHtml(box,html+(a.tag&&!co.bien?' <span class="coach-verdict">'+t(VERDICT[a.tag])+'</span>':"")+co.html);
+    /* « Conseil suivant → » (coach.js, 2026-12-08). */
+    if(typeof coachSuivantPoser==="function")coachSuivantPoser(box,plyVu);
     return;
   }
   if(a.best){
@@ -224,6 +226,7 @@ function renderPlyInfo(){
       '<span class="verdict">'+t(VERDICT[a.tag])+" | "+t("{n} advantage lost.",{n:fmtNum(a.loss/100)})+'</span>';
   }
   poserHtml(box,html);
+  if(typeof coachSuivantPoser==="function")coachSuivantPoser(box,plyVu);
 }
 function markBestMove(){
   if(reviewPly===null||!analysis)return;

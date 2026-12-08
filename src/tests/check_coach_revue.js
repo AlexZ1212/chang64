@@ -58,6 +58,20 @@ const poser = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stringify(f
   T("et dit pourquoi", lu(lignes()[0].querySelector("span")) === "Le fou en g5 était déjà attaqué et rien ne le défend : hxg5 le prend.", lu(lignes()[0].querySelector("span")));
   T("sans cas verifiable : seulement le coup prefere", lu(lignes()[1].querySelector("span")) === "Le coach préférait Cavalierf3." && lignes()[1].classList.contains("sans"), lu(lignes()[1].querySelector("span")));
   T("chaque ligne est un bouton", lignes().every(l => l.tagName === "BUTTON" && l.type === "button"));
+  /* « Conseil suivant → » sous la phrase (2026-12-08, choix C d'Alexandre) : il
+     parcourt les moments du bloc, puis « Voir le résume → » apres le dernier. */
+  {
+    const lien = () => d.querySelector("#plyInfo .coach-suivant");
+    w.eval("gotoPly(2)"); await pause(100);
+    T("conseil suivant : un lien sous l'echiquier, avant le premier moment", !!lien() && lien().tagName === "BUTTON" && propre(lien().textContent) === "Conseil suivant →", lien() && lien().textContent);
+    lien().click(); await pause(100);
+    T("conseil suivant : il mene au premier moment (coup 9)", w.eval("reviewPly") === 9 && propre(lien().textContent) === "Conseil suivant →", w.eval("reviewPly"));
+    lien().click(); await pause(100);
+    T("conseil suivant : puis au dernier, qui propose le resume", w.eval("reviewPly") === 11 && propre(lien().textContent) === "Voir le résumé →", w.eval("reviewPly") + " " + (lien() && lien().textContent));
+    lien().click(); await pause(100);
+    T("voir le resume : la position ne change pas", w.eval("reviewPly") === 11);
+    T("conseil suivant : le meme parcours que le bloc « Le coach »", w.eval("coachMoments().montres.join(',')") === lignes().map(l => +l.dataset.ply - 1).join(","));
+  }
   T("la phrase « le plus couteux » en notation brute a disparu", !/g5h4/.test($("analysisNote").textContent), $("analysisNote").textContent);
   T("aucune position a rejouer : ni note ni bouton", cache("coachExoNote") && cache("btnCoachRejouer"));
 
@@ -66,12 +80,12 @@ const poser = (w, n, fautes) => w.eval("(function(){const F=" + JSON.stringify(f
   await pause(100);
   T("la ligne mene au coup", w.eval("reviewPly") === 9);
   T("le commentaire du coup est affiche, en rouge", !cache("plyInfo") && $("plyInfo").classList.contains("blunder"), $("plyInfo").className);
-  T("coup joue, etiquette, raison, conseil", lu($("plyInfo")) === "Joué Cavalierc3 GaffeLe fou en g5 était déjà attaqué et rien ne le défend : hxg5 le prend.Mieux : Fouh4", lu($("plyInfo")));
+  T("coup joue, etiquette, raison, conseil", lu($("plyInfo")) === "Joué Cavalierc3 GaffeLe fou en g5 était déjà attaqué et rien ne le défend : hxg5 le prend.Mieux : Fouh4Conseil suivant →", lu($("plyInfo")));
   T("la raison et le conseil ont chacun leur ligne", !!$("plyInfo").querySelector(".coach-phrase") && !!$("plyInfo").querySelector(".coach-mieux") && !!$("plyInfo").querySelector(".coach-verdict"));
   T("le lecteur d'ecran lit le coup puis la phrase", propre($("srAnnounce").textContent) === "Coup 5, Cavalier c3. Gaffe. Le fou en g5 était déjà attaqué et rien ne le défend : h prend g5 le prend. Mieux : Fou h4", $("srAnnounce").textContent);
   w.eval("gotoPly(11)");
   await pause(100);
-  T("erreur sans raison : « Le coach preferait », sans ligne de conseil", lu($("plyInfo")) === "Joué Damed2 ErreurLe coach préférait Cavalierf3." && !$("plyInfo").querySelector(".coach-mieux"), lu($("plyInfo")));
+  T("erreur sans raison : « Le coach preferait », sans ligne de conseil", lu($("plyInfo")) === "Joué Damed2 ErreurLe coach préférait Cavalierf3.Voir le résumé →" && !$("plyInfo").querySelector(".coach-mieux"), lu($("plyInfo")));
   w.eval("gotoPly(10)");
   await pause(100);
   T("coup de l'adversaire : aucune phrase du coach", !cache("plyInfo") && !$("plyInfo").querySelector(".coach-phrase"), lu($("plyInfo")));

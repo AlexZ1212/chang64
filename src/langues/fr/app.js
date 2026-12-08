@@ -1769,5 +1769,8 @@ module.exports = {
 "Do you want a reminder for the puzzle of the day?":"Veux-tu un rappel pour l'exercice du jour ?",
 "One notification in the evening, only if you haven't solved it yet.":"Un seul avis, le soir, seulement si tu ne l'as pas encore fait.",
 "On iPhone and iPad, install chang64 to get a reminder for the puzzle of the day.":"Sur iPhone et iPad, installe chang64 pour recevoir le rappel de l'exercice du jour.",
-"Create an account to get a reminder in the evening.":"Crée un compte pour recevoir un rappel le soir."
+"Create an account to get a reminder in the evening.":"Crée un compte pour recevoir un rappel le soir.",
+/* Coach de relecture : lien vers le conseil suivant (2026-12-08, choix C d'Alexandre). */
+"Next tip →":"Conseil suivant →",
+"See the summary →":"Voir le résumé →"
 };

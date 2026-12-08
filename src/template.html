@@ -2180,6 +2180,11 @@ header>*{min-width:0}
 .plyinfo .coach-verdict{margin-left:6px;font-size:12.5px;color:var(--sage)}
 .plyinfo .coach-phrase{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--chalk)}
 .plyinfo .coach-mieux{display:block;margin-top:6px;font-size:13.5px;color:var(--brass)}
+/* « Conseil suivant → » (2026-12-08, choix C d'Alexandre) : meme allure que
+   « Voir mes parties → » (.jouer-go). La zone a toucher deborde de 10 en bas. */
+.plyinfo .coach-suivant{display:block;width:fit-content;margin:0 0 -10px;padding:10px 0;background:none;border:0;font:inherit;font-size:var(--t3);font-weight:600;line-height:1.55;color:var(--brass);text-align:left;cursor:pointer}
+.plyinfo .coach-suivant:hover{text-decoration:underline}
+.plyinfo .coach-suivant:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .coach-bloc{margin-top:16px}
 .coach-bloc .note{margin:4px 0 0}
 .coach-liste{list-style:none;margin:10px 0 0;padding:0}

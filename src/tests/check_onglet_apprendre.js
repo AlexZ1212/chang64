@@ -26,10 +26,10 @@ const CHAPITRES = require("../chemin/plan.json").chapitres;
   for (const l of CODES) {
     const w = await ouvrir(l, { fetch: true, attente: 900 });
     const b = [...w.document.querySelectorAll("#tabsNav button")].filter(x => !x.hidden);
-    T(l + " : cinq onglets, Apprendre en deuxieme", b.map(x => x.id).join() === "tab-jouer,tab-apprendre,tab-puzzles,tab-edit,tab-explore", b.map(x => x.id).join());
-    T(l + " : libelle « " + ONGLET[l] + " »", b[1].textContent === ONGLET[l], b[1].textContent);
+    T(l + " : cinq onglets, Apprendre en troisieme", b.map(x => x.id).join() === "tab-jouer,tab-puzzles,tab-apprendre,tab-edit,tab-explore", b.map(x => x.id).join());
+    T(l + " : libelle « " + ONGLET[l] + " »", b[2].textContent === ONGLET[l], b[2].textContent);
     T(l + " : aucun libelle d'onglet ne depasse 11 lettres", b.every(x => x.textContent.length <= 11), b.map(x => x.textContent).join("|"));
-    b[1].click(); await pause(500);
+    b[2].click(); await pause(500);
     const titres = [...w.document.querySelectorAll("#apChemin .ap-chap b")].map(x => x.textContent);
     T(l + " : chaque chapitre titre dans la langue", titres.length === CHAPITRES.length && titres.every(x => x && x !== "…") && (l === "en" || titres[1] !== "All the rules"), titres.join(" | "));
     const f = [...w.document.querySelectorAll("#apFiches a")];

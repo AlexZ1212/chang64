@@ -1708,7 +1708,7 @@ function sectionLinks(lang, canonical) {
    dans son dictionnaire (langues/<code>/app.js) : aucun texte nouveau, et un
    onglet renomme la-bas l'est ici aussi. aria-current="true" et non "page" :
    la page en cours est la rubrique du menu du dessous, pas l'onglet. */
-const ONGLETS_SITE = [["jouer", "Play"], ["apprendre", "Learn"], ["puzzles", "Solve"], ["edit", "Analyse"], ["explore", "Explore"]];
+const ONGLETS_SITE = [["jouer", "Play"], ["puzzles", "Solve"], ["apprendre", "Learn"], ["edit", "Analyse"], ["explore", "Explore"]];
 function ongletsSite(lang, ici) {
   let D = {};
   if (lang !== "en") { try { D = require(path.join(__dirname, "langues", lang, "app.js")); } catch (e) { D = {}; } }

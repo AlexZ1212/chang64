@@ -25,7 +25,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
   const visibles = [...w.document.querySelectorAll("#tabsNav button")].filter(b => !b.hidden).map(b => b.id);
   /* Cinq onglets depuis le 2026-11-22 : « Apprendre » en deuxieme position
      (apprendre.js, garde par check_onglet_apprendre.js). */
-  T("cinq onglets visibles : Jouer, Apprendre, Resoudre, Analyser, Explorer", visibles.join() === "tab-jouer,tab-apprendre,tab-puzzles,tab-edit,tab-explore", visibles.join());
+  T("cinq onglets visibles : Jouer, Resoudre, Apprendre, Analyser, Explorer", visibles.join() === "tab-jouer,tab-puzzles,tab-apprendre,tab-edit,tab-explore", visibles.join());
   T("les deux anciens onglets restent dans la page, masques", $("tab-play").hidden && $("tab-friend").hidden);
   /* 2026-12-06, demande d'Alexandre (« un espacement identique autour de la
      bulle ») : les deux indices de defilement sont des elements de la rangee,

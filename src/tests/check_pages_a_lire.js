@@ -25,7 +25,7 @@ const { lire, SITE } = require("./outils/page_langue.js");
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
 const LANGUES = ["en", "fr", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
-const ONGLETS = [["jouer", "Play"], ["apprendre", "Learn"], ["puzzles", "Solve"], ["edit", "Analyse"], ["explore", "Explore"]];
+const ONGLETS = [["jouer", "Play"], ["puzzles", "Solve"], ["apprendre", "Learn"], ["edit", "Analyse"], ["explore", "Explore"]];
 const serre = s => String(s).replace(/\s+/g, "");
 const styles = html => serre((html.match(/<style>[\s\S]*?<\/style>/g) || []).join("\n"));
 /* Toutes les regles dont le selecteur est exactement sel (pas « .hero .btn » pour « .btn »), mises bout a bout. */

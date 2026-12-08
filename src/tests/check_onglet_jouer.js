@@ -66,6 +66,19 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
   $("tab-explore").click(); await pause(200);
   $("tab-jouer").click(); await pause(300);
   T("une partie en cours contre l'ordinateur est retrouvee directement", w.eval("mode") === "play" && cache("pane-jouer"));
+  /* Partie finie (2026-12-08, choix A d'Alexandre) : ni l'onglet ni la carte
+     ne la rouvrent ; la carte prepare une nouvelle partie. */
+  w.eval("game.__marque=1");
+  $("tab-explore").click(); await pause(200);
+  $("tab-jouer").click(); await pause(300);
+  $("jouerOrdi").click(); await pause(300);
+  T("partie en cours : la carte rouvre la meme partie", w.eval("mode") === "play" && w.eval("game.__marque") === 1 && w.eval("gameStarted") === true);
+  w.eval("resultInfo={kind:'win',title:'x',sub:'y'}");
+  $("tab-explore").click(); await pause(200);
+  $("tab-jouer").click(); await pause(300);
+  T("partie finie : l'onglet Jouer ouvre le choix", w.eval("mode") === "jouer");
+  $("jouerOrdi").click(); await pause(300);
+  T("partie finie : la carte propose une nouvelle partie", w.eval("mode") === "play" && w.eval("game.__marque") === undefined && w.eval("gameStarted") === false && w.eval("resultInfo") === null);
 
   console.log("Anciens points d'entree");
   $("tab-friend").click(); await pause(200);

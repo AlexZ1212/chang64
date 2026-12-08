@@ -30,7 +30,7 @@ function jouerPartieOrdi() {
        ouvre ses cartes (2026-11-29, accord d'Alexandre). */
     if (typeof isReviewGame !== "undefined" && isReviewGame) return false;
     if (mode === "play") return !!gameStarted && !resultInfo;
-    return !!(mainGame && mainStarted);
+    return !!(mainGame && mainStarted) && !(typeof mainFini !== "undefined" && mainFini);
   } catch (e) { return false; }
 }
 /* Une partie par correspondance ouverte a l'ecran ne retient pas l'onglet :
@@ -83,7 +83,8 @@ if ($("tab-jouer")) {
   /* Apres une relecture, la partie relue reste rangee (mainGame) : la carte
      prepare une nouvelle partie au lieu de la rouvrir (2026-11-29). */
   $("jouerOrdi").onclick = () => {
-    if (typeof isReviewGame !== "undefined" && isReviewGame) { mainGame = null; mainStarted = false; }
+    /* Une partie finie n'est pas rouverte non plus (2026-12-08, choix A). */
+    if ((typeof isReviewGame !== "undefined" && isReviewGame) || (typeof mainFini !== "undefined" && mainFini)) { mainGame = null; mainStarted = false; mainFini = false; }
     setMode("play"); goTop();
   };
   $("jouerAmi").onclick = () => { setMode("friend"); if (typeof amiCadenceDefaut === "function") amiCadenceDefaut(); if (typeof amiModeRegler === "function") amiModeRegler(amiModeDefaut()); goTop(); };

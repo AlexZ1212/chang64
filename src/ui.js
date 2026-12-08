@@ -506,6 +506,10 @@ let botLevel=2;
 let pendingPromo=null;
 let sanList=[];
 let mainGame=null,mainSan=null,mainLast=null,mainStarted=false,mainFlipped=false;
+/* La partie mise de cote etait-elle finie (2026-12-08) ? Alors la carte
+   « Contre l'ordinateur » et l'onglet Jouer proposent une nouvelle partie
+   au lieu de la rouvrir (choix A d'Alexandre). */
+let mainFini=false;
 let gameStarted=false;
 
 /* puzzles */
@@ -3776,7 +3780,7 @@ function ecranOuvrir(m,opts){
   /* 3. Menage du plateau commun (les cinq ecrans d'origine). */
   if(f.commun)ecranMenage(m);
   /* 4. La partie contre l'ordinateur est mise de cote. */
-  if(de==="play"&&m!=="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;}
+  if(de==="play"&&m!=="play"&&game){mainGame=game;mainSan=sanList;mainLast=lastMove;mainStarted=gameStarted;mainFlipped=flipped;mainFini=!!resultInfo;}
   mode=m;
   if(f.commun||f.libere)busy=false;
   /* 5. Onglets, blocs, habillage : ici et nulle part ailleurs. */

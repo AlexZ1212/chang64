@@ -1484,7 +1484,7 @@ function ouvrirPartieGardee(rec,source){
     mainGame=null;
     refreshGame();
   }else{
-    mainGame=g;mainSan=san;mainLast=dernier;mainStarted=true;mainFlipped=myColor===B;
+    mainGame=g;mainSan=san;mainLast=dernier;mainStarted=true;mainFlipped=myColor===B;if(typeof mainFini!=="undefined")mainFini=false;
     setMode("play");
   }
   gotoPly(0);

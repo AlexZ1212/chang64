@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-08",
+  "en": [
+   "Next tip from the coach",
+   "When you review a game in Analyse, a “Next tip →” link under the coach’s sentence takes you straight to your next blunder or mistake, then to the move it praises. After the last one, “See the summary →” brings you back to the coach’s list."
+  ],
+  "fr": [
+   "Le conseil suivant du coach",
+   "Quand tu relis une partie dans Analyser, un lien « Conseil suivant → » sous la phrase du coach t’emmène directement à ta gaffe ou ton erreur suivante, puis au coup qu’il félicite. Après le dernier, « Voir le résumé → » te ramène à la liste du coach."
+  ],
+  "es": [
+   "El siguiente consejo del entrenador",
+   "Cuando repasas una partida en Analizar, un enlace «Siguiente consejo →» bajo la frase del entrenador te lleva directamente a tu siguiente error grave o error, y luego a la jugada que elogia. Después del último, «Ver el resumen →» te devuelve a la lista del entrenador."
+  ],
+  "pt": [
+   "A próxima dica do treinador",
+   "Quando você revê uma partida em Analisar, um link «Próxima dica →» abaixo da frase do treinador leva você direto ao seu próximo erro grave ou erro, depois ao lance que ele elogia. Depois do último, «Ver o resumo →» leva você de volta à lista do treinador."
+  ],
+  "de": [
+   "Der nächste Tipp des Trainers",
+   "Wenn du in Analysieren eine Partie durchgehst, bringt dich der Link „Nächster Tipp →“ unter dem Satz des Trainers direkt zu deinem nächsten Patzer oder Fehler, dann zu dem Zug, den er lobt. Nach dem letzten führt dich „Zur Zusammenfassung →“ zur Liste des Trainers zurück."
+  ],
+  "ru": [
+   "Следующий совет тренера",
+   "Когда ты разбираешь партию в «Анализе», ссылка «Следующий совет →» под фразой тренера сразу ведёт к твоему следующему зевку или ошибке, а затем к ходу, который он хвалит. После последнего ссылка «К итогам →» возвращает к списку тренера."
+  ],
+  "it": [
+   "Il consiglio successivo dell’allenatore",
+   "Quando rivedi una partita in Analizza, il link «Consiglio successivo →» sotto la frase dell’allenatore ti porta subito al tuo prossimo errore grave o errore, poi alla mossa che elogia. Dopo l’ultimo, «Vedi il riepilogo →» ti riporta all’elenco dell’allenatore."
+  ],
+  "tr": [
+   "Koçun bir sonraki ipucu",
+   "«Analiz et» bölümünde bir oyunu gözden geçirirken koçun cümlesinin altındaki «Sonraki ipucu →» bağlantısı seni doğrudan bir sonraki vahim hatana ya da hatana, ardından övdüğü hamleye götürür. Sonuncusundan sonra «Özete git →» seni koçun listesine geri getirir."
+  ],
+  "pl": [
+   "Następna rada trenera",
+   "Gdy przeglądasz partię w zakładce „Analizuj”, link „Następna rada →” pod zdaniem trenera prowadzi cię prosto do twojego następnego grubego błędu lub błędu, a potem do ruchu, który chwali. Po ostatnim „Zobacz podsumowanie →” wraca do listy trenera."
+  ],
+  "id": [
+   "Saran berikutnya dari pelatih",
+   "Saat kamu meninjau permainan di Analisis, tautan «Saran berikutnya →» di bawah kalimat pelatih langsung membawamu ke blunder atau kesalahanmu berikutnya, lalu ke langkah yang ia puji. Setelah yang terakhir, «Lihat ringkasan →» membawamu kembali ke daftar pelatih."
+  ]
+ },
+ {
   "d": "2026-12-07",
   "en": [
    "Neater selectors",

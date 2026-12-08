@@ -2234,10 +2234,16 @@ header>*{min-width:0}
 .lecons-phrase{margin:10px 0 0;font-size:13.5px;color:var(--sage)}
 .lecons-lien{margin:4px 0}
 .lecons-lien a{display:inline-flex;align-items:center;min-height:44px;color:var(--brass);font-size:var(--t4)}
-/* P9 : le petit « ? » rond a cote de Gaffe, Erreur, Imprecision. */
-.lecon-mot{display:inline-flex;justify-content:center;width:24px;min-height:24px;height:24px;margin:0 0 0 6px;padding:0;
-  border:1px solid rgba(var(--brass-rgb),.5);border-radius:50%;font-size:var(--t3);font-weight:600;vertical-align:middle;
-  position:relative}
+/* P9 : le petit « ? » rond a cote de Gaffe, Erreur, Imprecision.
+   2026-12-08 (« le ? n'est pas centre dans le cercle ») : mesure a
+   l'encre, le « ? » etait 1,5 px trop haut dans le cercle et le cercle 1,5 px
+   sous le mot. A 24 px, l'ecran ne pouvait pas faire mieux qu'un demi-pixel
+   d'ecart ; a 25 px, avec 2 px en haut et le cercle remonte de 1 px, le « ? »
+   tombe au centre du cercle et le cercle au centre des majuscules du mot, a
+   moins de 0,2 px pres sur les ecrans de densite 1, 2 et 3. */
+.lecon-mot{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;width:25px;min-height:25px;height:25px;margin:0 0 0 6px;padding:2px 0 0;
+  border:1px solid rgba(var(--brass-rgb),.5);border-radius:50%;font-size:var(--t3);font-weight:600;line-height:1;vertical-align:middle;
+  position:relative;top:-1px}
 .lecon-mot::after{content:"";position:absolute;inset:-10px}
 .lecon-volet-mot .lecon-corps{margin-top:8px}
 /* Dans la fiche d'un badge (texte centre), le volet reste aligne a gauche. */

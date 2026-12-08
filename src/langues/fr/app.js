@@ -1650,7 +1650,7 @@ module.exports = {
 "The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.":"Les exercices que tu as ratés reviennent ici. Réussis-en un cinq fois, à quelques jours d'écart, et tu le sais par cœur.",
 "to review today":"à revoir aujourd'hui",
 "will come back later":{"one":"reviendra plus tard","other":"reviendront plus tard"},
-"known by heart":{"one":"su par cœur","other":"sus par cœur"},
+"known by heart":{"one":"maîtrisé","other":"maîtrisés"},
 "Review it":"Le revoir",
 "Review all {n}":"Revoir les {n}",
 "The coach's word":"Le mot du coach",
@@ -1761,7 +1761,7 @@ module.exports = {
 "Promotion: choose a piece.":"Promotion : choisis une pièce.",
 /* Entraineur d'ouvertures (2026-12-06). */
 "Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Apprends tes premiers coups par cœur. Tu joues la ligne, et le site te reprend dès que tu en sors.",
-"{n}/{total} lines known":"{n}/{total} lignes sues",
+"{n}/{total} lines known":"{n}/{total} lignes maîtrisées",
 "Train on this opening":"T'entraîner sur cette ouverture",
 "Train on these openings":"T'entraîner sur ces ouvertures",
 "Remind me of the puzzle of the day":"Me rappeler l'exercice du jour",

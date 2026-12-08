@@ -1206,7 +1206,7 @@
     "coups": "Coups joués",
     "fautes": "Fautes",
     "faute1": "Faute",
-    "sues": "Lignes sues",
+    "sues": "Lignes maîtrisées",
     "jours": {
      "3": "3 jours",
      "7": "7 jours",
@@ -1333,7 +1333,7 @@
     "coups": "Jugadas",
     "fautes": "Errores",
     "faute1": "Error",
-    "sues": "Líneas sabidas",
+    "sues": "Líneas dominadas",
     "jours": {
      "3": "3 días",
      "7": "7 días",
@@ -1460,7 +1460,7 @@
     "coups": "Lances jogados",
     "fautes": "Erros",
     "faute1": "Erro",
-    "sues": "Linhas sabidas",
+    "sues": "Linhas dominadas",
     "jours": {
      "3": "3 dias",
      "7": "7 dias",
@@ -1841,7 +1841,7 @@
     "coups": "Mosse giocate",
     "fautes": "Errori",
     "faute1": "Errore",
-    "sues": "Linee sapute",
+    "sues": "Linee padroneggiate",
     "jours": {
      "3": "3 giorni",
      "7": "7 giorni",

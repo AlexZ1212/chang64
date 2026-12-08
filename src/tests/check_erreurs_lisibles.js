@@ -57,11 +57,11 @@ const CLES = ["The puzzles you got wrong come back here. Solve one five times, a
   console.log("--- 2. Les trois pastilles et le bouton ---");
   T("trois pastilles rondes, dans l'ordre", [...box.querySelectorAll(".erreurs-rond")].map(x => x.classList[1]).join("|") === "maintenant|plus-tard|sues");
   T("3 a revoir aujourd'hui, 2 plus tard, 3 sus par coeur", rond("maintenant") === "3" && rond("plus-tard") === "2" && rond("sues") === "3");
-  T("pluriels : « reviendront plus tard », « sus par cœur »", nom("plus-tard") === "reviendront plus tard" && nom("sues") === "sus par cœur" && nom("maintenant") === "à revoir aujourd'hui");
+  T("pluriels : « reviendront plus tard », « maîtrisés » (plus de « sus », 08/12)", nom("plus-tard") === "reviendront plus tard" && nom("sues") === "maîtrisés" && nom("maintenant") === "à revoir aujourd'hui");
   T("« Revoir les 3 », qui lance la revision", net($("btnMistakes").textContent) === "Revoir les 3" && $("btnMistakes").onclick === w.lancerRevision);
   T("ni rangee des motifs ni barre de maitrise", !box.querySelector(".erreurs-pastille,.erreurs-barre,.erreurs-plus-tard,.defile"));
   poser([["Pin", 1], ["Pin", 0]], 1);
-  T("singuliers : « reviendra plus tard », « su par cœur », « Le revoir »", nom("plus-tard") === "reviendra plus tard" && nom("sues") === "su par cœur" && net($("btnMistakes").textContent) === "Le revoir");
+  T("singuliers : « reviendra plus tard », « maîtrisé », « Le revoir »", nom("plus-tard") === "reviendra plus tard" && nom("sues") === "maîtrisé" && net($("btnMistakes").textContent) === "Le revoir");
   const css = fs.readFileSync(path.join(SRC, "template.html"), "utf8");
   T("pastilles rondes (border-radius:50%)", /\.erreurs-rond-n\{[^}]*border-radius:50%/.test(css));
   T("bloc centre", /\.erreurs-carte\{[^}]*text-align:center/.test(css));

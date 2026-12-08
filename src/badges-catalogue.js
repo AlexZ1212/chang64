@@ -307,9 +307,9 @@ const BADGES_CATALOGUE = [
   /* Entraîneur d'ouvertures (chantier 12, 06/12, planche validée par Alexandre) :
      une ouverture est sue quand toutes ses lignes le sont (ouvBilan, ouvertures.js). */
   ["rep_1","ouvertures","Savoir par cœur toutes les lignes d'une ouverture, dans Résoudre > Ouvertures","Première ouverture","un pion et un cerveau",
-   "Une ouverture sue jusqu'au bout. Les joueurs appellent répertoire les ouvertures qu'ils connaissent et jouent d'habitude : le tien commence."],
+   "Une ouverture maîtrisée jusqu'au bout. Les joueurs appellent répertoire les ouvertures qu'ils connaissent et jouent d'habitude : le tien commence."],
   ["rep_3","ouvertures","Savoir par cœur 3 ouvertures, dans Résoudre > Ouvertures","Trois en poche","un cavalier et des livres",
-   "Trois ouvertures sues par cœur. Les codes ECO rangent toutes les ouvertures en cinq familles, de A à E : l'italienne est en C, le gambit dame refusé en D."],
+   "Trois ouvertures maîtrisées. Les codes ECO rangent toutes les ouvertures en cinq familles, de A à E : l'italienne est en C, le gambit dame refusé en D."],
   ["rep_6","ouvertures","Savoir par cœur les 6 ouvertures, dans Résoudre > Ouvertures","Répertoire complet","une dame et une toque de diplômé",
    "Trois ouvertures avec les Blancs, trois avec les Noirs : tu as une réponse prête dans chaque partie. La scandinave figure déjà dans un poème catalan de 1475, l'un des plus anciens textes sur les échecs modernes."],
 
@@ -767,11 +767,11 @@ const BADGES_CATALOGUE = [
    "Cinquante-deux défis, autant que de semaines dans l'année."],
 
   /* ---------- Erreurs à revoir (3), chantier 20, 01/12 ---------- */
-  ["err_1","erreurs","1 exercice raté su par cœur","Par cœur","un cerveau",
+  ["err_1","erreurs","Maîtriser 1 exercice raté","Par cœur","un cerveau",
    "Revoir une erreur à quelques jours d'écart aide à la retenir. On appelle ça la répétition espacée."],
-  ["err_10","erreurs","10 exercices ratés sus par cœur","Dix revanches","un cavalier et une flèche de retour",
+  ["err_10","erreurs","Maîtriser 10 exercices ratés","Dix revanches","un cavalier et une flèche de retour",
    "Dix exercices ratés, dix revanches gagnées. Ceux-là ne reviendront plus."],
-  ["err_50","erreurs","50 exercices ratés sus par cœur","Mémoire d'éléphant","l'éléphant de chang64 et un cerveau",
+  ["err_50","erreurs","Maîtriser 50 exercices ratés","Mémoire d'éléphant","l'éléphant de chang64 et un cerveau",
    "En thaï, chang veut dire éléphant. Et l'éléphant est connu pour sa mémoire."]
 ];
 if (typeof module !== "undefined") module.exports = BADGES_CATALOGUE;

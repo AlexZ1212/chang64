@@ -1910,7 +1910,7 @@ module.exports = {
 "Promotion: choose a piece.":"Promoção: escolha uma peça.",
 /* Entraineur d'ouvertures (2026-12-06). */
 "Learn your first moves by heart. You play the line, and the site corrects you as soon as you leave it.":"Decore seus primeiros lances. Você joga a linha, e o site corrige você assim que sai dela.",
-"{n}/{total} lines known":"{n}/{total} linhas sabidas",
+"{n}/{total} lines known":"{n}/{total} linhas dominadas",
 "Train on this opening":"Treinar esta abertura",
 "Train on these openings":"Treinar estas aberturas",
 "Remind me of the puzzle of the day":"Lembrar-me do exercício do dia",

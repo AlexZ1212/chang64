@@ -766,16 +766,22 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
 @media(max-width:599px){
   body[data-mode="debut"] header,body[data-mode="debut"] footer{display:none}
   body[data-mode="debut"]{padding-bottom:8px}
-  #appLayout[data-mode="debut"]{margin:-10px -8px 0;padding:var(--s3);row-gap:10px;background-color:var(--slate);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--e2)}
+  /* Meme largeur que les cartes, avec la marge de la page (2026-12-08,
+     Alexandre : « il faudrait avoir la meme largeur qu'ailleurs ») : la
+     fenetre allait d'un bord a l'autre et remontait de 2 px au-dessus du
+     haut de l'ecran, ses coins arrondis etaient manges par le haut du
+     telephone. Elle va maintenant de 8 a 352 sur 360, comme les cartes de
+     Resoudre, et commence 8 px sous le haut. */
+  #appLayout[data-mode="debut"]{margin:0;padding:var(--s3);row-gap:10px;background-color:var(--slate);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--e2)}
   #appLayout[data-mode="debut"] .debut-tete{display:flex;align-items:center;gap:10px}
   .debut-tete h2{margin:0;font-size:var(--t7)}
   .debut-fermer{margin-left:auto;font:inherit;font-size:var(--t7);line-height:1;width:44px;height:44px;padding:0;border-radius:var(--r);border:1px solid var(--rule);background-color:var(--raise);color:var(--chalk);cursor:pointer}
   .debut-fermer:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-  /* Le texte et les blocs de la lecon sont rentres de 12 : avec les 12 et le
-     filet de la fenetre, ils vont de 25 a 335 sur un telephone de 360, comme
-     les blocs d'un panneau (« le meme bloc, la meme largeur », Alexandre,
-     2026-12-06). Le titre de la fenetre et l'echiquier gardent leur largeur. */
-  #appLayout[data-mode="debut"] .panel.debut{padding:0 var(--s3);background:none;border:0;box-shadow:none}
+  /* Le texte et les blocs de la lecon vont de 25 a 335 sur un telephone de
+     360, comme les blocs d'un panneau (« le meme bloc, la meme largeur »,
+     Alexandre, 2026-12-06) : 8 de page, le filet, 12 de fenetre et 4 ici
+     (12 avant le 2026-12-08, quand la fenetre allait d'un bord a l'autre). */
+  #appLayout[data-mode="debut"] .panel.debut{padding:0 4px;background:none;border:0;box-shadow:none}
   #appLayout[data-mode="debut"] .debut-pas{margin:6px 0 10px}
   #appLayout[data-mode="debut"] .debut-titre{font-size:var(--t7)}
   #appLayout[data-mode="debut"] .board-frame{max-width:max(240px,calc(100vh - 90px));max-width:max(240px,calc(100svh - 90px))}

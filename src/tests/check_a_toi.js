@@ -16,7 +16,9 @@
    dans apprendre doit avoir la meme largeur que le bloc de la feuille de
    partie ». Un bloc va donc partout de 25 a 335 : 8 de marge de page, 1 de
    filet et 16 de marge interieure dans un panneau ; dans la lecon, qui est
-   une fenetre d'un bord a l'autre, 1 de filet, 12 de marge et 12 de retrait.
+   une fenetre de la largeur des cartes (8/12 : elle allait d'un bord a
+   l'autre et ses coins etaient manges par le haut du telephone), 8 de page,
+   1 de filet, 12 de marge et 4 de retrait.
    Sur ordinateur (planche 31, choix B d'Alexandre : « Il faut que tout soit
    coherent entre les differents menus ») : tout le contenu prend la largeur
    de la barre d'onglets, 1080, dans l'application comme dans les pages a
@@ -139,7 +141,7 @@ console.log("\n--- La meme largeur partout (lot 7 « cadres ») ---");
   const fenetre = regles.filter(r => r[0] === '#appLayout[data-mode="debut"]' && /margin:/.test(r[1]) && /border:1px solid/.test(r[1]));
   const texte = seule('#appLayout[data-mode="debut"] .panel.debut');
   const mf = fenetre.length === 1 ? cotes(fenetre[0][1], "margin") : null, pf = fenetre.length === 1 ? cotes(fenetre[0][1], "padding") : null, pt = texte.length === 1 ? cotes(texte[0][1], "padding") : null;
-  T("la lecon : une fenetre d'un bord a l'autre de l'ecran", !!mf && mf[3] === -8 && mf[1] === -8, fenetre.map(r => r[1]).join(" | ").slice(0, 200));
+  T("la lecon : une fenetre de la largeur des cartes, pas d'un bord a l'autre", !!mf && mf.every(v => v === 0), fenetre.map(r => r[1]).join(" | ").slice(0, 200));
   const dansLecon = mf && pf && pt ? 8 + mf[3] + 1 + pf[3] + pt[3] : NaN;
   T("un bloc de la lecon commence a 25 du bord, comme dans un panneau", dansLecon === 25 && !!pt && pt[1] === pt[3] && pt[0] === 0 && pt[2] === 0, String(dansLecon));
 

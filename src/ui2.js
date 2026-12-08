@@ -2038,6 +2038,17 @@ function majBoutonSuivant(){
 }
 function showSolveScreen(screen){
   solveScreen=screen;
+  /* Sprint ouvert mais jamais lance (2026-12-08, Alexandre : « dans les
+     exercices, on a perdu une tres bonne partie de l'interface », en venant
+     du Sprint). beginRushFlow() pose rush-on des l'ecran « Chang Sprint »,
+     avant « Commencer » ; seul rushEnd() le retirait. En repartant vers le
+     menu ou Exercices sans avoir lance le sprint, rush-on restait : titre,
+     enonce, boutons et colonne d'Exercices masques. Pas de sprint en cours :
+     on retire la classe et on rend exPanel a Exercices. */
+  if(typeof rush!=="undefined"&&!rush&&document.body.classList.contains("rush-on")){
+    document.body.classList.remove("rush-on");
+    if(typeof rushRestore==="function")rushRestore();
+  }
   /* "egEcran" et non "eg" : "eg" est la partie de finale en cours (ui3.js),
      et un const local du meme nom la masquait dans toute cette fonction. */
   const menu=$("solveMenu"),ex=$("exPanel"),pzSide=$("solvePuzzlesSidebar"),

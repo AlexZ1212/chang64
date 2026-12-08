@@ -61,6 +61,17 @@ const dodo = ms => new Promise(r => setTimeout(r, ms));
     T(l + " une autre fin ne garde rien du Sprint", !$("resultBanner").classList.contains("sprint") && cache("resultScore") && cache("resultErreurs"));
     js("showReadyFor('a',()=>{})");
     T(l + " une autre fenetre de depart non plus", !$("readyBanner").classList.contains("sprint") && cache("readySprint"));
+    /* 2026-12-08 (Alexandre) : Sprint ouvert sans « Commencer », puis Resoudre
+       et Exercices. rush-on restait : titre, enonce, boutons et colonne caches. */
+    $("cardSolveSprint").click(); await dodo(500);
+    T(l + " Sprint ouvert, pas lance", js("rush===null") && d.body.classList.contains("rush-on"));
+    $("tab-puzzles").click(); await dodo(500); $("cardSolvePuzzles").click(); await dodo(1500);
+    const vu = id => w.getComputedStyle($(id)).display !== "none";
+    T(l + " Exercices ensuite : plus en mode Sprint", !d.body.classList.contains("rush-on"));
+    T(l + " Exercices ensuite : enonce, boutons et colonne visibles", vu("exQuest") && vu("exActions") && vu("solvePuzzlesSidebar") && !cache("exPanel") && $("pane-puzzles").contains($("exPanel")),
+      ["exQuest", "exActions", "solvePuzzlesSidebar"].map(i => i + ":" + w.getComputedStyle($(i)).display).join(" "));
+    $("tab-puzzles").click(); await dodo(500); $("cardSolveSprint").click(); await dodo(500);
+    T(l + " le Sprint se rouvre normalement", js("rush===null") && d.body.classList.contains("rush-on") && !cache("readyBanner"));
     w.close();
   }
   const src = fs.readFileSync(path.join(__dirname, "..", "sprint.js"), "utf8");

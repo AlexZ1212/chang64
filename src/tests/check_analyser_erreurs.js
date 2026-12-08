@@ -96,6 +96,9 @@ const CARTES = ["anaErrPartie", "anaErrExercice", "anaErrSprint"];
   poser([err(A), err(B, { sp: 1 }), pj]);
   $("tab-puzzles").click(); await pause(200); w.eval("showSolveScreen('menu')"); await pause(200);
   T("la ligne ne compte que les exercices (ni Sprint ni parties)", !$("solveRevoir").classList.contains("hide") && propre($("solveRevoirLien").textContent) === "Erreurs à revoir : 1 →", $("solveRevoirLien").textContent);
+  /* 2026-12-08 (choix C d'Alexandre, version accordee) : dans la carte Exercices, sous le palier. */
+  T("la ligne est dans la carte Exercices, juste sous elle, hors du bouton de la carte",
+    $("solveRevoir").parentNode.id === "solveExercices" && $("solveRevoir").previousElementSibling === $("cardSolvePuzzles") && !$("cardSolvePuzzles").contains($("solveRevoir")));
   $("solveRevoirLien").click(); await pause(700);
   T("un clic lance la revision, sous Analyser", w.eval("puzzle.id") === A.id && allume("tab-edit") && retour() === "‹ Analyser", retour());
   w.eval("nextPuzzle()"); await pause(700);

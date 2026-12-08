@@ -41,9 +41,9 @@ const vaut = (nom, v) => a(nom + ":" + v + ";");
   const w = await ouvrir("fr", { attente: 2400 });
   const d = w.document, $ = id => d.getElementById(id);
   w.eval("setMode('puzzles')"); await attendre(400);
-  const cartes = [...d.querySelectorAll("#solveMenu > .solveCard")];
+  const cartes = [...d.querySelectorAll("#solveMenu > .solveCard, #solveMenu > .solve-double > .solveCard")];
   T("huit cartes dans Resoudre (Ouvertures depuis le 06/12, « Erreurs a revoir » devenue une ligne le 07/12), chacune avec son picto", cartes.length === 8 && cartes.every(c => !!c.querySelector(".picto svg")), cartes.length);
-  T("les cartes de Resoudre sont des enfants directs de la grille", cartes.every(c => c.parentNode.id === "solveMenu"));
+  T("les cartes de Resoudre sont dans la grille (Exercices dans .solve-double avec son lien « Erreurs a revoir », 08/12)", cartes.every(c => c.parentNode.id === "solveMenu" || (c.id === "cardSolvePuzzles" && c.parentNode.parentNode.id === "solveMenu" && !!c.parentNode.querySelector("#solveRevoir"))));
   T("leurs titres n'ont pas change", cartes.map(c => net(c.querySelector("b").textContent)).join("|") ===
     "Exercices|Exercice du jour|Duel d'exercices|Chang Sprint|Coordonnées|Ouvertures|Finales|Par motif",
     cartes.map(c => net(c.querySelector("b").textContent)).join("|"));

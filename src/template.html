@@ -1236,9 +1236,19 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    hauteur des cartes voisines. */
 #solveMenu{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
 #solveMenu .solveCard{margin-bottom:0}
-#solveMenu .solve-revoir{grid-column:1/-1;margin:0;text-align:center}
-/* Meme allure que les autres liens a fleche (« Toutes les fiches → ») : couleur du theme, gras, souligne au survol. */
-#solveMenu .solve-revoir .linkbtn{color:var(--brass);font-weight:600;text-decoration:none}
+/* Carte Exercices et son lien « Erreurs a revoir » (2026-12-08, choix C
+   d'Alexandre) : l'habit de la carte passe sur .solve-double ; sans erreur a
+   revoir, elle est identique aux autres. Le lien commence sous le texte
+   (16 de marge, picto de 56, 14 d'ecart), avec les ecarts mesures de
+   « Voir mes parties → » (.jouer-go) : 18 entre les textes, 20 sous le lien. */
+.solve-double{min-width:0;background-color:var(--slate);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--e1);transition:border-color .16s}
+.solve-double:has(>.solveCard:hover){border-color:var(--brass)}
+#solveMenu .solve-double>.solveCard{background:none;border:0;box-shadow:none}
+#solveMenu .solve-double>.solveCard:has(+.solve-revoir:not(.hide)){padding-bottom:0}
+#solveMenu .solve-revoir{margin:0;padding:12px var(--s4) var(--s4) calc(var(--s4) + 70px);font-size:var(--t3);line-height:1.55}
+/* Meme allure que les autres liens a fleche : couleur du theme, gras, souligne
+   au survol. La zone a toucher deborde de 10 en haut et en bas, sans bouger le texte. */
+#solveMenu .solve-revoir .linkbtn{display:inline-block;margin:-10px 0;padding:10px 0;text-align:left;color:var(--brass);font-size:var(--t3);font-weight:600;text-decoration:none}
 #solveMenu .solve-revoir .linkbtn:hover{text-decoration:underline}
 #solveMenu .solveCard b{font-family:var(--serif);font-size:var(--t6);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:0}
 #solveMenu .solveCard-desc{font-size:13.5px;line-height:1.5;margin-top:6px}
@@ -4119,15 +4129,22 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <div id="solveMenu">
           <!-- Erreurs a revoir (2026-12-07, choix A d'Alexandre) : la carte
                « Erreurs a revoir » faisait doublon avec celle d'Analyser. Il
-               reste cette ligne, visible seulement quand des exercices rates
+               reste une ligne, visible seulement quand des exercices rates
                sont a revoir ; un clic lance la revision (anaErrOuvrir,
-               analyser_erreurs.js), qui ramene a Analyser a la fin. -->
-          <p class="solve-revoir hide" id="solveRevoir"><button type="button" class="linkbtn" id="solveRevoirLien">Mistakes to review</button></p>
+               analyser_erreurs.js), qui ramene a Analyser a la fin.
+               2026-12-08 (choix C d'Alexandre, version accordee) : la ligne
+               passe DANS la carte Exercices, sous son palier, en lien a
+               fleche comme « Voir mes parties → ». Un bouton ne pouvant pas
+               en contenir un autre, l'habit de la carte est porte par
+               .solve-double, qui tient la carte et le lien cote a cote. -->
+          <div class="solve-double" id="solveExercices">
           <button type="button" class="solveCard" id="cardSolvePuzzles">
             <b>Puzzles</b>
             <span class="solveCard-desc">Puzzles at your level, as many as you like. Get better and they get tougher.</span>
             <span class="solveCard-sub" id="subSolvePuzzles"></span>
           </button>
+          <p class="solve-revoir hide" id="solveRevoir"><button type="button" class="linkbtn" id="solveRevoirLien">Mistakes to review</button></p>
+          </div>
           <button type="button" class="solveCard" id="cardSolveDaily">
             <b>Puzzle of the day</b>
             <span class="solveCard-desc">One new puzzle every day, like a morning coffee. Come back to build your streak, or catch up on a past day in the calendar.</span>

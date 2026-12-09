@@ -11,7 +11,7 @@
   ],
   "es": [
    "Un Elo por ritmo de juego",
-   "Contra el ordenador, Blitz (con Bullet), Rápidas (con Sin reloj) y Clásicas tienen ahora cada una su propio Elo. Tu Elo de antes pasa a ser tu Elo de Rápidas y sigue siendo el principal. Blitz y Clásicas parten de él. La tarjeta de fin de partida dice cuál ha cambiado, y Estadísticas muestra los tres. Con «Adaptarse a mi nivel», el ordenador sigue el Elo del ritmo elegido una vez establecido, tras 20 partidas."
+   "Contra la computadora, Blitz (con Bullet), Rápidas (con Sin reloj) y Clásicas tienen ahora cada una su propio Elo. Tu Elo de antes pasa a ser tu Elo de Rápidas y sigue siendo el principal. Blitz y Clásicas parten de él. La tarjeta de fin de partida dice cuál ha cambiado, y Estadísticas muestra los tres. Con «Adaptarse a mi nivel», la computadora sigue el Elo del ritmo elegido una vez establecido, tras 20 partidas."
   ],
   "pt": [
    "Um Elo por ritmo de jogo",
@@ -54,7 +54,7 @@
   ],
   "es": [
    "Una partida nueva tras una terminada",
-   "Cuando termina una partida contra el ordenador, la tarjeta «Contra el ordenador» propone ahora una partida nueva en lugar de volver a abrir la terminada. Tus partidas siguen en Tus partidas."
+   "Cuando termina una partida contra la computadora, la tarjeta «Contra la computadora» propone ahora una partida nueva en lugar de volver a abrir la terminada. Tus partidas siguen en Tus partidas."
   ],
   "pt": [
    "Uma partida nova depois de uma terminada",
@@ -355,7 +355,7 @@
   ],
   "es": [
    "Bloques del mismo ancho",
-   "En el teléfono, los bloques de Resolver y de las lecciones tienen ahora el mismo ancho que los de una partida. En el ordenador, todas las pantallas y las páginas de lectura tienen ahora el ancho de la barra de pestañas y empiezan en el mismo borde."
+   "En el teléfono, los bloques de Resolver y de las lecciones tienen ahora el mismo ancho que los de una partida. En la computadora, todas las pantallas y las páginas de lectura tienen ahora el ancho de la barra de pestañas y empiezan en el mismo borde."
   ],
   "pt": [
    "Blocos com a mesma largura",
@@ -743,7 +743,7 @@
   ],
   "es": [
    "Finales para jugar hasta el final",
-   "En Resolver, Finales: 10 posiciones nuevas para jugar contra el ordenador hasta el final. Mismo material, dos objetivos: ganar o aguantar las tablas. Rey y peón, alfil y peón de torre, torre contra peón, dama contra peón, torre y peón contra torre. Te espera una medalla cuando superes las 10."
+   "En Resolver, Finales: 10 posiciones nuevas para jugar contra la computadora hasta el final. Mismo material, dos objetivos: ganar o aguantar las tablas. Rey y peón, alfil y peón de torre, torre contra peón, dama contra peón, torre y peón contra torre. Te espera una medalla cuando superes las 10."
   ],
   "pt": [
    "Finais para jogar até o fim",
@@ -1346,7 +1346,7 @@
   ],
   "es": [
    "Tus resultados por ritmo",
-   "En Menú, Estadísticas, Partidas contra el ordenador, toca Bullet, Blitz, Rápidas, Clásicas o Sin reloj para ver tus victorias, tablas y derrotas a ese ritmo. Las cifras cuentan tus últimas partidas guardadas. Para los miembros."
+   "En Menú, Estadísticas, Partidas contra la computadora, toca Bullet, Blitz, Rápidas, Clásicas o Sin reloj para ver tus victorias, tablas y derrotas a ese ritmo. Las cifras cuentan tus últimas partidas guardadas. Para los miembros."
   ],
   "pt": [
    "Seus resultados por ritmo",
@@ -1605,7 +1605,7 @@
   ],
   "es": [
    "Resolver y Explorar, con el mismo aspecto que Jugar",
-   "Las tarjetas de Resolver y Explorar tienen ahora las mismas imágenes y los mismos títulos que las de Jugar y Analizar. En el ordenador ocupan dos columnas. En Aprender, la tarjeta «Repasa tus partidas» sigue el mismo modelo."
+   "Las tarjetas de Resolver y Explorar tienen ahora las mismas imágenes y los mismos títulos que las de Jugar y Analizar. En la computadora ocupan dos columnas. En Aprender, la tarjeta «Repasa tus partidas» sigue el mismo modelo."
   ],
   "pt": [
    "Resolver e Explorar com o mesmo visual de Jogar",
@@ -1691,7 +1691,7 @@
   ],
   "es": [
    "Entérate cuando te toque",
-   "En una partida por correspondencia, chang64 ya puede avisarte en tu teléfono o tu ordenador: cuando tu rival ha jugado, antes de que se acabe tu plazo, cuando un miembro te invita y cuando termina una partida. Nunca entre las 22 h y las 8 h. Se activa en Jugar, debajo de tus partidas en curso. En iPhone y iPad, instala primero la aplicación."
+   "En una partida por correspondencia, chang64 ya puede avisarte en tu teléfono o tu computadora: cuando tu rival ha jugado, antes de que se acabe tu plazo, cuando un miembro te invita y cuando termina una partida. Nunca entre las 22 h y las 8 h. Se activa en Jugar, debajo de tus partidas en curso. En iPhone y iPad, instala primero la aplicación."
   ],
   "pt": [
    "Saiba quando é a sua vez",
@@ -1820,7 +1820,7 @@
   ],
   "es": [
    "Una insignia para el nivel Suave",
-   "Ganar al ordenador en el nivel Suave ahora da su propia insignia, Robot bebé, como los otros cuatro niveles. Si ya has ganado en ese nivel, se añade a tu colección. En la colección, las familias de insignias ahora están ordenadas por importancia, con el Makruk al final."
+   "Ganar a la computadora en el nivel Suave ahora da su propia insignia, Robot bebé, como los otros cuatro niveles. Si ya has ganado en ese nivel, se añade a tu colección. En la colección, las familias de insignias ahora están ordenadas por importancia, con el Makruk al final."
   ],
   "pt": [
    "Uma medalha para o nível Suave",
@@ -1905,8 +1905,8 @@
    "Après une analyse, le coach montre maintenant toutes tes gaffes et tes erreurs, plus seulement trois ; tes imprécisions sont rangées dessous. Dans Analyser, tu choisis la force de l'ordinateur avant de jouer depuis une position. Les duels d'exercices gagnés entre membres sont désormais comptés : une colonne dans Meilleurs joueurs, et sur la fiche du joueur une ligne avec ton rang, tes victoires, tes nuls et tes défaites. Les motifs de Résoudre ont aussi des dessins plus parlants."
   ],
   "es": [
-   "Todos los momentos del entrenador, la fuerza del ordenador en Analizar y los duelos ganados",
-   "Tras un análisis, el entrenador muestra ahora todos tus errores graves y tus errores, no solo tres; tus imprecisiones quedan plegadas debajo. En Analizar, eliges la fuerza del ordenador antes de jugar desde una posición. Los duelos de ejercicios ganados entre miembros ya se cuentan: una columna en Mejores jugadores y, en el perfil del jugador, una línea con tu puesto, tus victorias, tus empates y tus derrotas. Los motivos de Resolver también tienen dibujos más claros."
+   "Todos los momentos del entrenador, la fuerza de la computadora en Analizar y los duelos ganados",
+   "Tras un análisis, el entrenador muestra ahora todos tus errores graves y tus errores, no solo tres; tus imprecisiones quedan plegadas debajo. En Analizar, eliges la fuerza de la computadora antes de jugar desde una posición. Los duelos de ejercicios ganados entre miembros ya se cuentan: una columna en Mejores jugadores y, en el perfil del jugador, una línea con tu puesto, tus victorias, tus empates y tus derrotas. Los motivos de Resolver también tienen dibujos más claros."
   ],
   "pt": [
    "Todos os momentos do treinador, a força do computador em Analisar e os duelos vencidos",
@@ -1949,7 +1949,7 @@
   ],
   "es": [
    "Un nivel Suave, y lecciones que juegas hasta el final",
-   "Contra el ordenador, un quinto nivel, Suave (unos 400 Elo), para tus primeras partidas; los niveles caben en una fila que se desliza, como los ritmos. En Aprender, ahora juegas tú toda la combinación: la aplicación solo juega las jugadas del rival. Y el botón de la portada siempre te lleva a tu capítulo."
+   "Contra la computadora, un quinto nivel, Suave (unos 400 Elo), para tus primeras partidas; los niveles caben en una fila que se desliza, como los ritmos. En Aprender, ahora juegas tú toda la combinación: la aplicación solo juega las jugadas del rival. Y el botón de la portada siempre te lleva a tu capítulo."
   ],
   "pt": [
    "Um nível Suave, e lições jogadas até o fim",
@@ -1992,7 +1992,7 @@
   ],
   "es": [
    "Volver con un gesto",
-   "Un botón ‹ arriba de cada subpantalla te devuelve a la pantalla anterior; en el móvil, también puedes deslizar desde el borde izquierdo. Preferencias, Accesibilidad y las páginas legales te devuelven justo donde estabas. En el ordenador, tras un clic en el tablero, las flechas recorren las jugadas. E Invitar a chang64 muestra un código QR, para abrir el sitio en el móvil de un amigo."
+   "Un botón ‹ arriba de cada subpantalla te devuelve a la pantalla anterior; en el teléfono, también puedes deslizar desde el borde izquierdo. Preferencias, Accesibilidad y las páginas legales te devuelven justo donde estabas. En la computadora, tras un clic en el tablero, las flechas recorren las jugadas. E Invitar a chang64 muestra un código QR, para abrir el sitio en el teléfono de un amigo."
   ],
   "pt": [
    "Voltar com um gesto",
@@ -2121,7 +2121,7 @@
   ],
   "es": [
    "Entrenamiento: deshacer una jugada",
-   "Contra el ordenador, un nuevo interruptor debajo de la fuerza: Entrenamiento. Actívalo antes de la partida y podrás deshacer una jugada tantas veces como quieras. Una partida de entrenamiento no cuenta ni para tu Elo ni para tus insignias; desactivado, la partida es puntuable y nada te ayuda."
+   "Contra la computadora, un nuevo interruptor debajo de la fuerza: Entrenamiento. Actívalo antes de la partida y podrás deshacer una jugada tantas veces como quieras. Una partida de entrenamiento no cuenta ni para tu Elo ni para tus insignias; desactivado, la partida es puntuable y nada te ayuda."
   ],
   "pt": [
    "Treino: voltar um lance",
@@ -2293,7 +2293,7 @@
   ],
   "es": [
    "El jefe abre el capítulo siguiente, y ritmos de juego iguales",
-   "En Aprender, vencer al jefe de un capítulo abre ahora el capítulo siguiente. Tras tres derrotas contra él, el siguiente se abre igualmente, y los capítulos que ya habías abierto siguen abiertos. Entre miembros, los ritmos de juego son los mismos que contra el ordenador: el 5+3 es un Blitz, y las Rápidas suman el 10+5."
+   "En Aprender, vencer al jefe de un capítulo abre ahora el capítulo siguiente. Tras tres derrotas contra él, el siguiente se abre igualmente, y los capítulos que ya habías abierto siguen abiertos. Entre miembros, los ritmos de juego son los mismos que contra la computadora: el 5+3 es un Blitz, y las Rápidas suman el 10+5."
   ],
   "pt": [
    "O chefão abre o próximo capítulo, e ritmos de jogo iguais",
@@ -2422,7 +2422,7 @@
   ],
   "es": [
    "Una pestaña Aprender, con un camino que seguir",
-   "La nueva pestaña Aprender reúne todo lo necesario para empezar: un camino de capítulos hechos de lecciones cortas sobre el tablero, cada uno con un jefe al final, el ordenador jugando con desventaja. «Soy principiante» pasa a ser el capítulo 1 y tu progreso se conserva; le siguen dos capítulos nuevos, Todas las reglas y No regalar nada. Una prueba de nivel puede elegir tu capítulo de salida, tu nivel de ejercicios y la fuerza del ordenador. Las fichas de reglas se han mudado allí desde Explorar."
+   "La nueva pestaña Aprender reúne todo lo necesario para empezar: un camino de capítulos hechos de lecciones cortas sobre el tablero, cada uno con un jefe al final, la computadora jugando con desventaja. «Soy principiante» pasa a ser el capítulo 1 y tu progreso se conserva; le siguen dos capítulos nuevos, Todas las reglas y No regalar nada. Una prueba de nivel puede elegir tu capítulo de salida, tu nivel de ejercicios y la fuerza de la computadora. Las fichas de reglas se han mudado allí desde Explorar."
   ],
   "pt": [
    "Uma aba Aprender, com um caminho para seguir",
@@ -2551,7 +2551,7 @@
   ],
   "es": [
    "Nuevas insignias para las partidas entre miembros",
-   "Tus partidas contra otros miembros ya tienen sus insignias: primera partida, primer punto, Blitz, correspondencia, rival al azar, niveles de Elo. También las hay para tu Elo contra el ordenador, los amigos, los duelos de ejercicios y las ligas. Las que ya habías merecido están en tu colección."
+   "Tus partidas contra otros miembros ya tienen sus insignias: primera partida, primer punto, Blitz, correspondencia, rival al azar, niveles de Elo. También las hay para tu Elo contra la computadora, los amigos, los duelos de ejercicios y las ligas. Las que ya habías merecido están en tu colección."
   ],
   "pt": [
    "Novas medalhas para as partidas entre membros",
@@ -2637,7 +2637,7 @@
   ],
   "es": [
    "Jugadas preparadas de antemano, y flechas",
-   "Mientras tu rival piensa, ya puedes hacer tus próximas jugadas: cada una sale en cuanto te toca, si sigue siendo legal. Toca en otro sitio para cancelarlas. En el ordenador, el clic derecho dibuja flechas y círculos en el tablero, que solo ves tú."
+   "Mientras tu rival piensa, ya puedes hacer tus próximas jugadas: cada una sale en cuanto te toca, si sigue siendo legal. Toca en otro sitio para cancelarlas. En la computadora, el clic derecho dibuja flechas y círculos en el tablero, que solo ves tú."
   ],
   "pt": [
    "Lances preparados com antecedência, e setas",
@@ -2851,8 +2851,8 @@
    "Aux niveaux Débutant et Tranquille, l'ordinateur ne donne plus sa dame au hasard : il se trompe comme un joueur de son niveau. Il prend aussi un temps de réflexion avant de jouer. Et les explications sous les exercices ont été vérifiées une à une par Stockfish."
   ],
   "es": [
-   "Un ordenador más humano",
-   "En los niveles Principiante y Tranquilo, el ordenador ya no regala su dama al azar: se equivoca como un jugador de su nivel. También se toma un momento para pensar antes de jugar. Y las explicaciones bajo los ejercicios han sido comprobadas una a una por Stockfish."
+   "Una computadora más humano",
+   "En los niveles Principiante y Tranquilo, la computadora ya no regala su dama al azar: se equivoca como un jugador de su nivel. También se toma un momento para pensar antes de jugar. Y las explicaciones bajo los ejercicios han sido comprobadas una a una por Stockfish."
   ],
   "pt": [
    "Um computador mais humano",
@@ -2938,7 +2938,7 @@
   ],
   "es": [
    "Una sola pestaña Jugar, y pictogramas",
-   "Jugar se abre ahora con dos tarjetas: contra el ordenador o contra un amigo. Cada tarjeta del sitio tiene su pictograma. El código de transferencia y el restablecimiento del progreso están ahora en el menú."
+   "Jugar se abre ahora con dos tarjetas: contra la computadora o contra un amigo. Cada tarjeta del sitio tiene su pictograma. El código de transferencia y el restablecimiento del progreso están ahora en el menú."
   ],
   "pt": [
    "Uma só aba Jogar, e pictogramas",
@@ -3282,7 +3282,7 @@
   ],
   "es": [
    "Todas las estadísticas de un vistazo",
-   "En Mejores jugadores, gira el móvil para ver todas las estadísticas de cada jugador y ordenar por cualquier columna."
+   "En Mejores jugadores, gira el teléfono para ver todas las estadísticas de cada jugador y ordenar por cualquier columna."
   ],
   "pt": [
    "Todas as estatísticas de uma vez",
@@ -3324,7 +3324,7 @@
    "Il commence maintenant ses parties comme un humain : Italienne, Sicilienne, Gambit dame et bien d'autres, et pas la même à chaque fois."
   ],
   "es": [
-   "El ordenador juega aperturas de verdad",
+   "La computadora juega aperturas de verdad",
    "Ahora empieza sus partidas como un humano: Italiana, Siciliana, Gambito de dama y muchas más, y no la misma cada vez."
   ],
   "pt": [
@@ -3497,7 +3497,7 @@
   ],
   "es": [
    "Un tono más vivo",
-   "La app ahora reacciona con un guiño: el ordenador se rasca la cabeza, el rey hace las maletas. Varias versiones se turnan, así que no leerás la misma frase dos veces seguidas."
+   "La app ahora reacciona con un guiño: la computadora se rasca la cabeza, el rey hace las maletas. Varias versiones se turnan, así que no leerás la misma frase dos veces seguidas."
   ],
   "pt": [
    "Um tom mais animado",

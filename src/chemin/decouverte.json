@@ -802,7 +802,7 @@
   "titre": {
    "en": "The boss: a stronger computer, without a bishop",
    "fr": "Le boss : l'ordinateur plus fort, sans un fou",
-   "es": "El jefe: un ordenador más fuerte, sin un alfil",
+   "es": "El jefe: una computadora más fuerte, sin un alfil",
    "pt": "O chefão: um computador mais forte, sem um bispo",
    "de": "Der Boss: ein stärkerer Computer, ohne einen Läufer",
    "ru": "Босс: компьютер сильнее, без одного слона",
@@ -814,7 +814,7 @@
   "intro": {
    "en": "Beat the computer at level 2: it starts a bishop down. On every move, check whether one of your pieces can step aside with check. No clock, and you can take back a move.",
    "fr": "Bats l'ordinateur au niveau 2 : il commence avec un fou de moins. À chaque coup, regarde si une de tes pièces peut s'écarter avec échec. Pas de pendule, et tu peux reprendre un coup.",
-   "es": "Gana al ordenador en el nivel 2: empieza con un alfil de menos. En cada jugada, mira si una de tus piezas puede apartarse dando jaque. Sin reloj, y puedes deshacer una jugada.",
+   "es": "Gana a la computadora en el nivel 2: empieza con un alfil de menos. En cada jugada, mira si una de tus piezas puede apartarse dando jaque. Sin reloj, y puedes deshacer una jugada.",
    "pt": "Vença o computador no nível 2: ele começa com um bispo a menos. A cada lance, veja se uma das suas peças pode sair do caminho dando xeque. Sem relógio, e você pode voltar um lance.",
    "de": "Schlag den Computer auf Stufe 2: Er beginnt mit einem Läufer weniger. Schau bei jedem Zug, ob eine deiner Figuren mit Schach wegziehen kann. Keine Uhr, und du darfst einen Zug zurücknehmen.",
    "ru": "Обыграй компьютер на уровне 2: он начинает без одного слона. На каждом ходу смотри, может ли твоя фигура уйти с шахом. Без часов, и ход можно взять назад.",

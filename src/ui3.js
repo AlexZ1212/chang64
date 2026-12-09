@@ -683,6 +683,10 @@ const baseAnalyseGame=analyseGame;
 analyseGame=async function(){
   if(mode==="play"&&!isReviewGame&&!gameFinished()&&!analysis)return;
   if(!gameUci.length){$("analysisNote").textContent=t("Play a few moves first.");$("analysisOut").classList.remove("hide");return;}
+  /* La carte de fin se ferme, comme avec son propre bouton (resultAnalyse,
+     ui2.js) : « Analyser la partie » sous l'echiquier la laissait posee sur
+     l'analyse (retour d'Alexandre du 9/12, boss perdu). */
+  {const rb=$("resultBanner");if(rb&&!rb.classList.contains("hide")&&(mode==="play"||mode==="friend")){resultDismissed=true;rb.className="result hide";}}
   if(typeof focusBoard==="function")focusBoard();
   /* Le coach de relecture (COACH.plis, coachPreparer) est un lot charge a la
      demande (lots.js, 2026-11-29, etape 1C) : on l'attend ici, bouton

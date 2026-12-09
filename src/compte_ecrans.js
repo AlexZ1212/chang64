@@ -742,10 +742,15 @@ async function cppOuvrir(pseudo){
   };
   const tete=(nom,sous,rangs,pays)=>'<div class="cpp-tete">'+medaille(rangs)+'<div class="cpp-qui"><p class="bilan-entete">'+cpE("Player profile")+'</p><h2><span id="cpProfilTitre">'+echapper(String(nom))+"</span>"+(pays&&cpyLigne(pays)?' <span class="cpp-drapeau" role="img" aria-label="'+echapper(cpyNom(pays))+'" title="'+echapper(cpyNom(pays))+'">'+cpyDrapeau(pays)+"</span>":"")+"</h2>"+(sous?'<p class="bilan-sous">'+echapper(sous)+"</p>":"")+"</div></div>";
   const fermer='<button type="button" class="btn cpp-fermer" data-cpp-fermer>'+cpE("Close")+"</button>";
-  const poser=h=>{poserHtml(c,h);const b=c.querySelector("[data-cpp-premier]")||c.querySelector("[data-cpp-fermer]");if(b)b.focus();};
+  /* La fiche s'ouvre en haut (2026-12-09, retour d'Alexandre : « on arrive au
+     milieu »). Le premier bouton (Defier ou Fermer) est en bas : le focus,
+     sans preventScroll, faisait defiler la fiche jusqu'a lui. */
+  const enHaut=()=>{f.scrollTop=0;c.scrollTop=0;};
+  const viser=b=>{if(!b)return;try{b.focus({preventScroll:true});}catch(e){b.focus();}enHaut();};
+  const poser=h=>{poserHtml(c,h);viser(c.querySelector("[data-cpp-premier]")||c.querySelector("[data-cpp-fermer]"));};
   poserHtml(c,tete(pseudo)+'<p class="cp-note cp-centre">'+cpE("Loading…")+"</p>"+fermer);
   f.hidden=false;f.dataset.pseudo=String(pseudo);
-  const b0=c.querySelector("[data-cpp-fermer]");if(b0)b0.focus();
+  viser(c.querySelector("[data-cpp-fermer]"));
   let j;
   if(typeof bxCharger==="function")bxCharger();
   try{j=await cppLire(pseudo);if(typeof bxCharger==="function")await bxCharger();}

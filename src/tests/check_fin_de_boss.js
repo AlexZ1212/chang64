@@ -154,11 +154,15 @@ const espionAnnonces = () => ev("window.__annonces=[];(function(){const av=objAn
   ev("try{bravoFermer();}catch(e){}bravoFile=[]");
   $("resultClose").click(); await pause(300);
   T("le lien « Retour au chemin » ramene a l'onglet Apprendre", ev("mode") === "apprendre");
+  /* Partie finie (2026-12-08, choix A d'Alexandre) : l'onglet Jouer ne la
+     rouvre plus, il ouvre le choix. Les deux boutons de la carte sont essayes
+     sur deux nouvelles victoires contre le dernier boss. */
   $("tab-jouer").click(); await pause(300);
-  T("revenir sur la partie finie montre la meme carte", ev("mode") === "play" && carte().b1 === "Résoudre des exercices", dit(carte()));
+  T("revenir sur l'onglet Jouer apres la partie finie ouvre le choix", ev("mode") === "jouer", ev("mode"));
+  await lancer(DERNIER); await finir("win", "B"); ev("try{bravoFermer();}catch(e){}bravoFile=[]");
   $("resultNew").click(); await pause(300);
   T("« Resoudre des exercices » ouvre Resoudre", ev("mode") === "puzzles");
-  $("tab-jouer").click(); await pause(300);
+  await lancer(DERNIER); await finir("win", "B"); ev("try{bravoFermer();}catch(e){}bravoFile=[]");
   $("resultAnalyse").click(); await pause(300);
   T("« Jouer une partie » ouvre le choix de partie", ev("mode") === "jouer", ev("mode"));
   w.close();

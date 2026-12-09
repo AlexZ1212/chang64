@@ -2396,6 +2396,11 @@ function debutEssaiSocle(m,ex){
   }
   game.makeMove(m);lastMove=m;marks={};legalCache=[];lecon.occupe=true;
   render();
+  /* Un autre mat que celui de la suite (2026-12-09, suiteMat enfin transmis
+     par chemin_build.js) : la phrase de fin nomme parfois la case du mat prevu
+     (« la tour f7 fait mat en f8 ») ou la piece de promotion. Dans ce cas, une
+     phrase qui reste vraie ; sinon, la phrase de la lecon. */
+  if(dansSuite&&uci!==ex.suite[k])ex=leconFinAutre(ex,k,uci);
   if(dansSuite){lecon.suite=-1;debutSuite(ex,k+1,lecon.gen);return;}
   if(ex.reponse&&!second){
     const g=lecon.gen;
@@ -2431,6 +2436,20 @@ function debutSuite(ex,i,g){
     debutAnnoncer(m);game.makeMove(m);lastMove=m;render();   /* render() fait entendre le coup */
     debutSuite(ex,i+1,g);
   },750);
+}
+/* La phrase de fin quand le joueur finit autrement que la suite ecrite
+   (2026-12-09) : tout mat au dernier coup (debutEssaiSocle) ou un coup de
+   ex.suiteAussi (chemin_aussi.js). Si la phrase nomme une case ou le joueur
+   devait encore aller, ou s'il y a une promotion en jeu, elle deviendrait
+   fausse : « Echec et mat. Bravo. » a la place. Sinon, la phrase de la lecon. */
+function leconFinAutre(ex,k,uci){
+  /* Seulement pour un vrai mat (le coup est deja joue) : un autre bon coup
+     qui ne mate pas garde la phrase de la lecon, comme avant. */
+  if(!game.isCheckmate())return ex;
+  const reste=(ex.suite||[]).filter((u,i)=>i>=k&&i%2===1),fin=String(ex.apres||"");
+  const nomme=reste.some(u=>fin.includes(u.slice(2,4)));
+  if(nomme||uci.length>4||reste.some(u=>u.length>4))return Object.assign({},ex,{apres:t("Checkmate. Well done.")});
+  return ex;
 }
 function debutReussi(ex){
   lecon.ok=true;lecon.occupe=false;

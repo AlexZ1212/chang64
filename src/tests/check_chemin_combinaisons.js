@@ -16,6 +16,18 @@ const { ouvrir } = require("./outils/page_langue.js");
 const { Game } = require("../engine.js");
 const CH = require("../chemin/plan.json").chapitres, IDS = ["attirer", "tourner", "bout"];
 const DATA = id => require("../chemin/" + id + ".json");
+/* Phrase de fin attendue pour un autre coup accepte (2026-12-09, leconFinAutre
+   dans ui3.js) : si ce coup fait mat et que la phrase de la lecon nomme une
+   case ou le joueur devait encore aller (ou qu'une promotion est en jeu),
+   « Echec et mat. Bravo. » ; sinon la phrase de la lecon. */
+function finAttendue(ex, k, v) {
+  const y = new Game(ex.fen);
+  for (const u of [ex.sol[0]].concat(ex.suite.slice(0, k), [v])) y.makeMove(y.moves().find(m => y.uci(m) === u));
+  if (!y.isCheckmate()) return ex.apres.fr;
+  const reste = ex.suite.filter((u, i) => i >= k && i % 2 === 1);
+  const change = reste.some(u => ex.apres.fr.includes(u.slice(2, 4))) || v.length > 4 || reste.some(u => u.length > 4);
+  return change ? "Échec et mat. Bravo." : ex.apres.fr;
+}
 let ok = 0, ko = 0;
 const T = (n, c, d) => { if (c) { ok++; console.log("  OK   " + n); } else { ko++; console.log("  FAIL " + n + (d !== undefined ? "  -> " + d : "")); } };
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -99,7 +111,7 @@ const avec = o => ({ fetch: true, avant(w) { for (const k in o) w.localStorage.s
         nAussi++;
         await poser(e, x); await jusqua(ex, +k);
         await jouer(v); await pause(60);
-        T(nom + " : au coup " + (+k + 1) + " de la suite, " + v + " est accepte aussi, et l'exercice est reussi", ev("lecon.ok") === true && ev("game.history.length") === +k + 2 && ev("game.uci(game.history[game.history.length-1].m)") === v && net($("debutStatus").textContent) === net(ex.apres.fr), ev("game.history.length") + " / " + $("debutStatus").textContent);
+        T(nom + " : au coup " + (+k + 1) + " de la suite, " + v + " est accepte aussi, et l'exercice est reussi", ev("lecon.ok") === true && ev("game.history.length") === +k + 2 && ev("game.uci(game.history[game.history.length-1].m)") === v && net($("debutStatus").textContent) === net(finAttendue(ex, +k, v)), ev("game.history.length") + " / " + $("debutStatus").textContent);
         await pause(900);
         T(nom + " : apres " + v + ", l'ordinateur ne joue plus rien", ev("game.history.length") === +k + 2 && ev("lecon.suite") === -1);
       }

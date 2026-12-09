@@ -224,7 +224,11 @@ function ecrire(OUT, ponct) {
     const exo = ex => {
       const o = { fen: ex.fen, sol: ex.sol, consigne: tx(ex.consigne) };
       /* suiteAussi : Combinaisons, 2026-12-05 (chemin_aussi.js). */
-      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes", "suiteAussi"]) if (ex[k] !== undefined) o[k] = ex[k];
+      /* suiteMat (2026-12-09) : la page l'attend (debutEssaiSocle, ui3.js) pour
+         accepter tout mat au dernier coup d'une suite, mais il n'etait pas
+         transmis. Retour d'Alexandre : Detourner 4.2, Da4 mat refuse (seul Da1
+         etait accepte). */
+      for (const k of ["cible", "avant", "mat", "suite", "reponse", "aussi", "fautes", "suiteAussi", "suiteMat"]) if (ex[k] !== undefined) o[k] = ex[k];
       if (ex.ensuite) o.ensuite = tx(ex.ensuite);
       if (ex.apres) o.apres = tx(ex.apres);
       for (const c of ["idee", "mieux"]) if (ex[c]) o[c] = tx(ex[c]);

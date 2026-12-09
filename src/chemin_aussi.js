@@ -21,7 +21,8 @@ abonner("lecon:essai", "chemin_aussi", {
     selected = -1;
     game.makeMove(m); lastMove = m; marks = {}; legalCache = []; lecon.suite = -1;
     render();
-    debutReussi(ex);
+    /* 2026-12-09 : phrase de fin qui reste vraie (leconFinAutre, ui3.js). */
+    debutReussi(typeof leconFinAutre === "function" ? leconFinAutre(ex, k, uci) : ex);
     e.remplacer(undefined);
   }
 });

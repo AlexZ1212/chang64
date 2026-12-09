@@ -983,6 +983,13 @@ ecranDeclarer("train",{onglets:["tab-puzzles"],blocs:["pane-train"],plateau:true
      sont deux cartes distinctes du menu desormais (2026-09-03), plus
      une paire toujours affichee ensemble comme du temps de l'onglet
      "Entrainement". */
+  /* 2026-12-09 : la marque du corps de page est effacee en quittant cet
+     ecran (ecranOuvrir, ui.js). « Rejouer » apres un Sprint (showFin,
+     btnRushAgain, btnRushSummary, ui2.js) revient ici sans repasser par
+     beginRushFlow : elle est donc reposee a chaque ouverture, d'apres
+     trainView, sinon la barre du Sprint (#rushBar, sprint.js) resterait
+     cachee. */
+  document.body.dataset.entrainement=trainView==="coord"?"coord":"sprint";
   { const rl=$("rushLauncher"); if(rl)rl.classList.toggle("hide",trainView!=="sprint"); }
   { const cl=$("coordLauncher"); if(cl)cl.classList.toggle("hide",trainView!=="coord"); }
   /* Resynchronise l'etat (visible/cache, texte, couleur) du bouton

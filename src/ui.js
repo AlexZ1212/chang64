@@ -3783,6 +3783,12 @@ function ecranOuvrir(m,opts){
     document.body.classList.remove("rush-on");
     if(typeof rushRestore==="function")rushRestore();
   }
+  /* La marque « sprint » ou « coord » du corps de page (2026-12-09) : posee
+     par beginRushFlow/beginCoordFlow (ui2.js, ui3.js) et par l'ouverture de
+     l'ecran « train » (ui3.js), elle restait posee sur tous les autres
+     ecrans. Sans effet visible (ses regles ne visent que l'ecran du Sprint
+     et des Coordonnees), mais mesure_passages.js la relevait partout. */
+  if(!f.sprint&&document.body.dataset.entrainement)delete document.body.dataset.entrainement;
   /* 3. Menage du plateau commun (les cinq ecrans d'origine). */
   if(f.commun)ecranMenage(m);
   /* 4. La partie contre l'ordinateur est mise de cote. */

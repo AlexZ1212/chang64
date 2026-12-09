@@ -97,6 +97,17 @@ const ARRIVEES = {
   "Explorer": [clic("#tab-explore", 1200)]
 };
 
+/* Ce que la progression ajoute ou retire (2026-12-09) : apres une partie ou
+   un exercice, l'ecran d'arrivee montre logiquement plus que celui d'une page
+   neuve (chiffres de l'accueil, resume de la semaine, badge gagne, erreurs a
+   revoir, carre des parties). Ces elements ne comptent pas comme ecarts. */
+const PROGRES = new Set(["carreParties", "carreDessin", "carreNombre", "badgeRecentGrid", "weeklyRecap", "mistakeSection", "mistakeGrid", "btnMistakes",
+  "solveRevoir", "solveRevoirLien", "homeStrip", "hElo", "hRating", "hStreak", "homeStatsBtn", "homeStart", "homeStartBtn"]);
+/* Les passages qui different de la page neuve par choix : une partie en cours
+   contre l'ordinateur est retrouvee directement par l'onglet Jouer
+   (check_onglet_jouer.js, 2026-11-19). */
+const VOULUS = { "partie en cours|Jouer": "la partie en cours est retrouvee" };
+
 /* Ce qu'on releve de l'ecran : chaque element a identifiant visible (hors
    medailles, qui changent avec les badges), les classes du corps de page et
    les reperes du programme. */
@@ -127,7 +138,12 @@ async function travailleur(base, taches, resultats) {
       await c.aller(base + "/fr/"); await c.attendre(1800);
       await c.js(`window.__erreurs=[];addEventListener("error",e=>__erreurs.push(e.message+" @"+String(e.filename).split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>__erreurs.push("promesse : "+(e.reason&&e.reason.message||e.reason)));1`);
       const actions = [];
-      for (const [x, ms] of (DEPARTS[dep] || []).concat(ARRIVEES[arr])) { actions.push(await c.js(x)); await c.attendre(ms); }
+      for (const [x, ms] of DEPARTS[dep] || []) { actions.push(await c.js(x)); await c.attendre(ms); }
+      /* Menu ouvert (2026-12-09) : son voile couvre tout l'ecran, un doigt ne
+         peut pas atteindre un onglet sans le fermer d'abord. On le ferme donc
+         comme un joueur, d'une touche sur le voile. */
+      await c.js(`(function(){const v=document.querySelector("#menuTiroir:not([hidden]) .tiroir-voile");if(v)v.click();return 1})()`); await c.attendre(500);
+      for (const [x, ms] of ARRIVEES[arr]) { actions.push(await c.js(x)); await c.attendre(ms); }
       await c.js("window.scrollTo(0,0);1");
       const r = JSON.parse(await c.js(RELEVE));
       r.actions = actions.filter(a => /absent|inactif/.test(a));
@@ -147,22 +163,29 @@ async function travailleur(base, taches, resultats) {
   finally { s.close(); }
   console.log("");
   const ref = {}; for (const [d, a, r] of resultats) if (d === "accueil") ref[a] = r;
-  let n = 0;
+  let n = 0, voulus = 0;
   const lignes = [];
   for (const [d, a, r] of resultats.sort((x, y) => (x[0] + x[1]).localeCompare(y[0] + y[1]))) {
     const R = ref[a], ecarts = [];
     if (r.erreurs.length) ecarts.push("erreurs : " + r.erreurs.join(" | "));
     if (r.actions.length) ecarts.push("bouton manquant : " + r.actions.join(", "));
-    if (d !== "accueil") {
-      const manque = R.vis.filter(x => !r.vis.includes(x)), trop = r.vis.filter(x => !R.vis.includes(x));
+    const voulu = d !== "accueil" && !!VOULUS[d + "|" + a]; if (voulu) voulus++;
+    if (d !== "accueil" && !voulu) {
+      const manque = R.vis.filter(x => !r.vis.includes(x) && !PROGRES.has(x)), trop = r.vis.filter(x => !R.vis.includes(x) && !PROGRES.has(x));
       if (manque.length) ecarts.push("manquent : " + manque.join(", "));
       if (trop.length) ecarts.push("en trop : " + trop.join(", "));
       if (r.corps !== R.corps) ecarts.push("classes du corps : « " + r.corps + " » au lieu de « " + R.corps + " »");
-      for (const k of Object.keys(R.reperes)) if (r.reperes[k] !== R.reperes[k]) ecarts.push(k + " = " + JSON.stringify(r.reperes[k]) + " au lieu de " + JSON.stringify(R.reperes[k]));
+      /* Deux reperes ne comptent que la ou ils servent (2026-12-09) : le nom
+         du plateau (#appLayout) quand le plateau est a l'ecran -- trois ecrans
+         (Sprint et Coordonnees, ouvertures, exploration libre) gardent EXPRES
+         celui de l'ecran d'ou l'on vient --, et le dernier ecran de Resoudre
+         (solveScreen) quand on est dans Resoudre. */
+      const vu = { plateau: r.vis.includes("appLayout") || R.vis.includes("appLayout"), ecran: r.reperes.mode === "puzzles" || R.reperes.mode === "puzzles" };
+      for (const k of Object.keys(R.reperes)) if (vu[k] !== false && r.reperes[k] !== R.reperes[k]) ecarts.push(k + " = " + JSON.stringify(r.reperes[k]) + " au lieu de " + JSON.stringify(R.reperes[k]));
     }
     if (ecarts.length) { n++; lignes.push(d + "  ->  " + a + "\n    " + ecarts.join("\n    ")); }
   }
   console.log(lignes.join("\n"));
-  console.log("\n" + n + " passage(s) avec ecart sur " + resultats.length);
+  console.log("\n" + n + " passage(s) avec ecart sur " + resultats.length + (voulus ? " (" + voulus + " different(s) par choix, voir VOULUS)" : ""));
   if (process.env.SORTIE) fs.writeFileSync(process.env.SORTIE, JSON.stringify(resultats));
 })().catch(e => { console.error(e); process.exit(1); });

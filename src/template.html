@@ -2878,6 +2878,15 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 .erreurs-coach-texte b{display:block;font-size:var(--t2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
 .erreurs-coach-texte p{margin:0;font-size:var(--t4);line-height:1.45;color:var(--chalk);overflow-wrap:break-word}
 .erreurs-coach-texte .lecons-phrase{margin-top:6px}
+/* La lecon du motif (lecons.js) : sous l'elephant, sur toute la largeur, sans
+   cadre de plus, un grand echiquier centre puis le texte (9/12, maquette A). */
+.erreurs-coach{flex-wrap:wrap}
+.erreurs-coach>.lecons-revient{flex:0 0 100%;min-width:0}
+.erreurs-coach .lecons-phrase{margin:4px 0 0;font-size:var(--t4);line-height:1.45;color:var(--chalk)}
+.erreurs-coach .lecon-corps{margin:10px 0 0;padding:0;background:none;border:0}
+.erreurs-coach .lecon-fond{flex-direction:column;align-items:center;gap:12px}
+.erreurs-coach .lecon-plateau{width:min(240px,100%);height:auto;aspect-ratio:1}
+.erreurs-coach .lecon-fond p{align-self:stretch}
 .erreurs-medailles{display:flex;justify-content:center;gap:14px;margin:4px 0 6px}
 .erreurs-medaille{display:flex;flex-direction:column;align-items:center;gap:var(--s1);width:56px;font-size:11.5px;color:var(--sage)}
 .erreurs-medaille svg{width:46px;height:46px}

@@ -110,7 +110,7 @@
     return '<div class="lecon-fond">' + plateau(e.f) + "<p>" + e.p + "</p></div>" +
       '<p class="lecon-actions"><a href="' + ech(e.u) + '">' + ech(mot ? t("Glossary") + " →" : t("Read the whole lesson")) + "</a>" +
       (e.m && typeof applyDeepLink === "function" && !(typeof motifPropose === "function" && !motifPropose(e.m))
-        ? '<button type="button" class="linkbtn lecon-motif" data-motif="' + ech(e.m) + '">' + ech(t("Practise this theme in Solve →")) + "</button>" : "") + "</p>";
+        ? '<button type="button" class="linkbtn lecon-motif" data-motif="' + ech(e.m) + '">' + ech(t("Practise this theme in Solve →").replace(/ →$/, " →")) + "</button>" : "") + "</p>";
   }
   function basculer(b) {
     const corps = $i(b.getAttribute("aria-controls"));
@@ -318,7 +318,10 @@
       const d = document.createElement("div");
       d.className = "lecons-revient";
       poserHtml(d, '<p class="lecons-phrase">' + ech(t("Look at the lesson before redoing them.")) + "</p>" + v);
-      (c.querySelector(".erreurs-coach-texte") || c).appendChild(d);
+      /* Pose sous l'elephant et son texte, sur toute la largeur du mot du
+         coach (9/12, maquette A choisie par Alexandre) : dans la colonne du
+         texte, l'echiquier faisait 96 px et le texte s'ecrasait a cote. */
+      c.appendChild(d);
     });
   }
   if (typeof renderMistakeQueue === "function") {

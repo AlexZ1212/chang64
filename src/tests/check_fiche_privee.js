@@ -119,7 +119,7 @@ const code = n => Buffer.from(String(n).padStart(32, "x")).toString("base64url")
   console.log("--- Une base sans la colonne prive ---");
   env = { DB: fausseD1() };
   /* Une base aussi ancienne n'a pas non plus les index du lot A (2026-11-28), qui portent sur ces colonnes. */
-  for (const i of ["comptes_serie", "comptes_badges", "comptes_sprint", "comptes_direct", "comptes_duels", "comptes_note_classes"]) env.DB.brut.exec("DROP INDEX IF EXISTS " + i);
+  for (const i of ["comptes_serie", "comptes_badges", "comptes_sprint", "comptes_direct", "comptes_duels", "comptes_coord", "comptes_note_classes"]) env.DB.brut.exec("DROP INDEX IF EXISTS " + i);
   env.DB.brut.exec("ALTER TABLE comptes DROP COLUMN prive");
   const cA = await creer("Anna", 30), cB = await creer("Boris", 5);
   T("tableaux, recherche, fiche, etat, demande d'ami et duel marchent encore",

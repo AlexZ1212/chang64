@@ -1,5 +1,48 @@
 [
  {
+  "d": "2026-12-09",
+  "en": [
+   "Your Coordinates record on your profile",
+   "Your player profile now shows your Coordinates record and your place among the members, just above the Sprint. Top players also has a Coordinates table. Your record appears there after your next puzzle."
+  ],
+  "fr": [
+   "Ton record aux Coordonnées dans ta fiche",
+   "Ta fiche de joueur montre maintenant ton record aux Coordonnées et ta place parmi les membres, juste au-dessus du Sprint. Meilleurs joueurs a aussi son tableau des Coordonnées. Ton record y apparaît après ton prochain exercice."
+  ],
+  "es": [
+   "Tu récord en Coordenadas en tu perfil",
+   "Tu perfil de jugador ahora muestra tu récord en Coordenadas y tu lugar entre los miembros, justo encima del Sprint. Mejores jugadores también tiene una tabla de Coordenadas. Tu récord aparece ahí después de tu próximo ejercicio."
+  ],
+  "pt": [
+   "Seu recorde em Coordenadas no seu perfil",
+   "Seu perfil de jogador agora mostra seu recorde em Coordenadas e sua posição entre os membros, logo acima do Sprint. Melhores jogadores também tem uma tabela de Coordenadas. Seu recorde aparece lá depois do seu próximo exercício."
+  ],
+  "de": [
+   "Dein Koordinaten-Rekord in deinem Profil",
+   "Dein Spielerprofil zeigt jetzt deinen Koordinaten-Rekord und deinen Platz unter den Mitgliedern, direkt über dem Sprint. Beste Spieler hat auch eine Koordinaten-Tabelle. Dein Rekord erscheint dort nach deiner nächsten Aufgabe."
+  ],
+  "ru": [
+   "Твой рекорд в координатах в профиле",
+   "Профиль игрока теперь показывает твой рекорд в координатах и твоё место среди участников, сразу над спринтом. В разделе «Лучшие игроки» тоже есть таблица координат. Рекорд появится там после следующей задачи."
+  ],
+  "it": [
+   "Il tuo record nelle Coordinate nel profilo",
+   "Il tuo profilo ora mostra il tuo record nelle Coordinate e la tua posizione tra i membri, subito sopra lo Sprint. Anche Migliori giocatori ha una tabella delle Coordinate. Il tuo record compare lì dopo il tuo prossimo esercizio."
+  ],
+  "tr": [
+   "Koordinat rekorun profilinde",
+   "Oyuncu profilin artık Koordinat rekorunu ve üyeler arasındaki sıranı Sprint’in hemen üstünde gösteriyor. En iyi oyuncular bölümünde de bir Koordinat tablosu var. Rekorun bir sonraki bulmacandan sonra orada görünür."
+  ],
+  "pl": [
+   "Twój rekord we Współrzędnych w profilu",
+   "Twój profil gracza pokazuje teraz rekord we Współrzędnych i twoje miejsce wśród członków, tuż nad Sprintem. Najlepsi gracze mają też tabelę Współrzędnych. Rekord pojawi się tam po twoim następnym zadaniu."
+  ],
+  "id": [
+   "Rekor Koordinat di profilmu",
+   "Profil pemainmu sekarang menampilkan rekor Koordinat dan peringkatmu di antara anggota, tepat di atas Sprint. Pemain terbaik juga punya tabel Koordinat. Rekormu muncul di sana setelah soal berikutnya."
+  ]
+ },
+ {
   "d": "2026-12-08",
   "en": [
    "One Elo per time control",

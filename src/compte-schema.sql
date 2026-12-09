@@ -604,3 +604,9 @@ CREATE TABLE IF NOT EXISTS parties_gardees (
   elo_n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (fin, partie)
 ) WITHOUT ROWID;
+
+-- 2026-12-09 (demande d'Alexandre) : record aux Coordonnees, montre dans la
+-- fiche d'un joueur (avec son rang) et dans « Meilleurs joueurs ». Le code
+-- marche sans : fiche a 0 sans rang, tableau vide.
+ALTER TABLE comptes ADD COLUMN coord INTEGER NOT NULL DEFAULT 0;
+CREATE INDEX IF NOT EXISTS comptes_coord ON comptes (coord DESC, prive) WHERE coord > 0;

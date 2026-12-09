@@ -17,7 +17,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 const MECHANT = '<img src=x onerror="window.pirate=1">';
 const JOUEURS = [{ p: "Alice", v: 300 }, { p: MECHANT, v: 200 }, { p: "Bob", v: 100 }];
 const PROFILS = {
-  Alice: { pays: "FR", p: "Alice", depuis: "2026-03", s: 12, n: 1450, r: 300, j: 9, b: 31, k: 14, rangs: { s: 2, n: 1, r: 1, j: 4, b: 3, k: 7 },
+  Alice: { pays: "FR", p: "Alice", depuis: "2026-03", s: 12, n: 1450, r: 300, j: 9, b: 31, c: 23, k: 14, rangs: { s: 2, n: 1, r: 1, j: 4, b: 3, c: 5, k: 7 },
     bl: ["solved_1", "days_3", "inconnu_xyz", "_profil", "<img src=x onerror=\"window.pirate=1\">"].concat(["solved_10", "solved_25", "solved_50", "solved_64", "solved_100", "days_1", "days_7", "days_14", "days_30", "eg_kq", "eg_kr", "eg_krr", "eg_kp", "mb_compte", "duel_lien"]) },
   Moi: { p: "Moi", depuis: "2026-11", s: 0, n: 820, r: 15, j: 1, b: 2, k: 0, rangs: { s: null, n: 73, r: 68, j: 80, b: 91, k: null } }
 };
@@ -85,7 +85,7 @@ function ouvrir(page) {
   T("code de pays inconnu : rien d'affiche", w.eval('cpyLigne("XX")') === "" && w.eval('cpyLigne("<b")') === "" && /France/.test(w.eval('cpyLigne("FR")')));
   T("mois de creation en toutes lettres", /March 2026/.test(fiche), fiche.slice(0, 120));
   const lignes = [...d.querySelectorAll("#cpProfilContenu .cpp-liste li")].map(li => li.textContent);
-  T("huit chiffres avec leur rang, puis les duels gagnes (27/11)", lignes.length === 8 && /^Games won between members/.test(lignes[6]) && /^Puzzle duels won/.test(lignes[7]) && /1450/.test(lignes[1]) && /#1/.test(lignes[1]) && /14/.test(lignes[5]) && /#7/.test(lignes[5]), JSON.stringify(lignes));
+  T("neuf chiffres avec leur rang, le record aux Coordonnees juste au-dessus du Sprint (9/12), puis les duels gagnes", lignes.length === 9 && /^Games won between members/.test(lignes[7]) && /^Puzzle duels won/.test(lignes[8]) && /1450/.test(lignes[1]) && /#1/.test(lignes[1]) && lignes[5] === "Coordinates record23#5" && /^Sprint record14#7$/.test(lignes[6]), JSON.stringify(lignes));
   T("sans compte : pas de bouton de defi", !d.querySelector("#cpProfilContenu [data-cpp-defier]"));
   T("le focus est dans la fiche", $("cpProfil").contains(d.activeElement));
 

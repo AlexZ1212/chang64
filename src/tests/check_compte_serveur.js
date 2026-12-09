@@ -76,7 +76,7 @@ const avancer = ms => { decalage += ms; };
   console.log("\nCreation");
   let r = await appel("POST", "pseudo", { pseudo: "Alexandre" });
   T("pseudo libre avant creation", r.s === 200 && r.j.libre === true);
-  r = await appel("POST", "creer", { pseudo: "Alexandre", code: code(1), donnees: { progress: { solved: 40, rating: 950, days: 3, badges: ["a", "b"], rushBest: 7 } } });
+  r = await appel("POST", "creer", { pseudo: "Alexandre", code: code(1), donnees: { progress: { solved: 40, rating: 950, days: 3, badges: ["a", "b"], rushBest: 7, coordBest: 6 } } });
   T("creation : 201", r.s === 201 && r.j.pseudo === "Alexandre" && r.j.version === 1, r.texte);
   T("code de secours rendu, 4 groupes de 4", /^([0-9A-HJKMNP-TV-Z]{4}-){3}[0-9A-HJKMNP-TV-Z]{4}$/.test(r.j.secours), r.j.secours);
   const secours1 = r.j.secours, cookieA = r.cookie;
@@ -85,7 +85,7 @@ const avancer = ms => { decalage += ms; };
   let l = lignes("SELECT * FROM comptes")[0];
   T("la base ne contient ni le code ni le code de secours", !JSON.stringify(l).includes(code(1)) && !JSON.stringify(l).includes(secours1) && !JSON.stringify(l).includes(secours1.replace(/-/g, "")));
   T("la base ne contient pas le jeton de session", !JSON.stringify(lignes("SELECT * FROM jetons")).includes(cookieA.split("=")[1]));
-  T("chiffres du classement lus a la creation", l.note === 950 && l.resolus === 40 && l.serie === 3 && l.badges === 2 && l.sprint === 7 && l.sem_resolus === 0, JSON.stringify(l));
+  T("chiffres du classement lus a la creation", l.note === 950 && l.resolus === 40 && l.serie === 3 && l.badges === 2 && l.sprint === 7 && l.coord === 6 && l.sem_resolus === 0, JSON.stringify(l));
   T("aucune colonne d'adresse IP ni d'e-mail", !Object.keys(l).some(k => /ip|mail|agent/i.test(k)));
   r = await appel("POST", "pseudo", { pseudo: "alexandre" });
   T("pseudo pris, sans casse", r.j.libre === false && r.j.raison === "pris");
@@ -157,16 +157,16 @@ const avancer = ms => { decalage += ms; };
   console.log("\nSynchronisation");
   r = await appel("GET", "synchro", undefined, { cookie: cookieA });
   T("lecture : version 1 et la progression", r.s === 200 && r.j.version === 1 && r.j.donnees.progress.solved === 40);
-  r = await appel("PUT", "synchro", { version: 1, donnees: { progress: { solved: 52, rating: 990, days: 4, badges: ["a", "b", "c"], rushBest: 9 } } }, { cookie: cookieA });
+  r = await appel("PUT", "synchro", { version: 1, donnees: { progress: { solved: 52, rating: 990, days: 4, badges: ["a", "b", "c"], rushBest: 9, coordBest: 11 } } }, { cookie: cookieA });
   T("ecriture a la bonne version", r.s === 200 && r.j.version === 2, r.texte);
   l = lignes("SELECT * FROM comptes")[0];
-  T("chiffres mis a jour, 12 exercices cette semaine", l.note === 990 && l.resolus === 52 && l.badges === 3 && l.sem_resolus === 12, JSON.stringify([l.note, l.resolus, l.sem_resolus]));
+  T("chiffres mis a jour, 12 exercices cette semaine", l.note === 990 && l.resolus === 52 && l.badges === 3 && l.coord === 11 && l.sem_resolus === 12, JSON.stringify([l.note, l.resolus, l.sem_resolus]));
   r = await appel("PUT", "synchro", { version: 1, donnees: { progress: { solved: 1 } } }, { cookie: cookieB });
   T("version perimee : 409 avec l'etat actuel", r.s === 409 && r.j.version === 2 && r.j.donnees.progress.solved === 52, r.texte);
   T("rien n'a ete ecrase", lignes("SELECT resolus FROM comptes")[0].resolus === 52);
-  r = await appel("PUT", "synchro", { version: 2, donnees: { progress: { solved: 5000, rating: 99999, days: -4, rushBest: "x" } } }, { cookie: cookieB });
+  r = await appel("PUT", "synchro", { version: 2, donnees: { progress: { solved: 5000, rating: 99999, days: -4, rushBest: "x", coordBest: 99999 } } }, { cookie: cookieB });
   l = lignes("SELECT * FROM comptes")[0];
-  T("valeurs absurdes bornees, saut de la semaine plafonne", l.note === 3500 && l.serie === 0 && l.sprint === 0 && l.sem_resolus === 312, JSON.stringify([l.note, l.serie, l.sprint, l.sem_resolus]));
+  T("valeurs absurdes bornees, saut de la semaine plafonne", l.note === 3500 && l.serie === 0 && l.sprint === 0 && l.coord === 500 && l.sem_resolus === 312, JSON.stringify([l.note, l.serie, l.sprint, l.sem_resolus]));
   avancer(8 * 864e5);
   r = await appel("PUT", "synchro", { version: 3, donnees: { progress: { solved: 5004 } } }, { cookie: cookieB });
   T("nouvelle semaine : le compteur repart", lignes("SELECT sem_resolus FROM comptes")[0].sem_resolus === 4);
@@ -633,6 +633,26 @@ const avancer = ms => { decalage += ms; };
       env = garde;
     }
 
+    {
+      /* Sans la colonne coord (base pas encore mise a jour, 2026-12-09) : le
+         compte marche, la fiche montre 0 sans rang, le tableau est vide. */
+      const env3 = { DB: fausseD1() };
+      env3.DB.brut.exec("DROP INDEX comptes_coord; ALTER TABLE comptes DROP COLUMN coord");
+      const garde = env; env = env3;
+      const c3r = await appel("POST", "creer", { pseudo: "SansCoord", code: code(7), donnees: { progress: { solved: 12, coordBest: 8 } } });
+      const s3 = await appel("PUT", "synchro", { version: 1, donnees: { progress: { solved: 14, coordBest: 9 } } }, { cookie: c3r.cookie });
+      const rep = await mod.onRequest({ request: new Request("https://chang64.com/api/compte/profil?p=SansCoord"), env, params: { route: ["profil"] } });
+      const fiche = await rep.json();
+      T("sans la colonne coord : creation, envoi et fiche marchent", c3r.s === 201 && s3.s === 200 && rep.status === 200 && fiche.c === 0 && fiche.rangs.c === null && fiche.r === 14, JSON.stringify([c3r.s, s3.s, fiche.c, fiche.rangs]));
+      const cl3 = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "classement.js")).href);
+      const tab = async par => { const r = await cl3.onRequestGet({ request: new Request("https://chang64.com/api/classement?par=" + par), env }); return { s: r.status, j: await r.json() }; };
+      const tc = await tab("coord"), tt = await tab("tout");
+      T("sans la colonne coord : tableau des Coordonnees vide, grand tableau sans elle", tc.s === 200 && tc.j.joueurs.length === 0 && tt.s === 200 && tt.j.joueurs.length === 1 && tt.j.joueurs[0].c === 0 && tt.j.joueurs[0].r === 14, JSON.stringify([tc, tt]));
+      T("sans la colonne coord : l'export marche", (await appel("GET", "exporter", undefined, { cookie: c3r.cookie })).s === 200);
+      env = garde;
+    }
+    T("export : record aux Coordonnees", JSON.parse((await appel("GET", "exporter", undefined, { cookie: cA })).texte).record_coordonnees === 0);
+
     /* Plafond. */
     const now = Date.now();
     const insC = env.DB.brut.prepare("INSERT INTO comptes (cle, pseudo, pin_hash, secours_hash, cree, vu) VALUES (?, ?, 'h', 's', ?, ?)");
@@ -671,10 +691,28 @@ const avancer = ms => { decalage += ms; };
     T("moins de 10 exercices : absent du tableau des notes", !r.j.joueurs.some(x => ["Joueur1", "Joueur2", "Joueur3"].includes(x.p)));
     for (const par of ["resolus", "serie", "badges", "sprint"]) { r = await tableau(par); T("tableau " + par, r.s === 200 && r.j.joueurs.length > 0 && r.j.joueurs.every((x, i, l) => !i || l[i - 1].v >= x.v)); }
     r = await tableau("tout");
-    T("tableau complet : les huit chiffres de chaque joueur (duels compris), rien d'autre", r.s === 200 && r.j.par === "tout" && r.j.joueurs.length > 0 && r.j.joueurs.every(x => Object.keys(x).join() === "p,s,n,r,j,b,k,d,u"), JSON.stringify(r.j && r.j.joueurs[0]));
+    T("tableau complet : les huit chiffres de chaque joueur (duels compris), rien d'autre", r.s === 200 && r.j.par === "tout" && r.j.joueurs.length > 0 && r.j.joueurs.every(x => Object.keys(x).join() === "p,s,n,r,j,b,k,d,u,c"), JSON.stringify(r.j && r.j.joueurs[0]));
     const j59 = r.j.joueurs.find(x => x.p === "Joueur59"), j60 = r.j.joueurs.find(x => x.p === "Joueur60");
     T("tableau complet : valeurs exactes, semaine passee comptee zero", j59 && j59.s === 59 && j59.n === 859 && j59.r === 177 && j60 && j60.s === 0 && j60.n === 860, JSON.stringify([j59, j60]));
     T("tableau complet : reunion des six tableaux, sans doublon", r.j.joueurs.length <= 300 && new Set(r.j.joueurs.map(x => x.p)).size === r.j.joueurs.length);
+    /* Record aux Coordonnees (2026-12-09) : colonne coord, tableau, rang. */
+    env.DB.brut.exec("UPDATE comptes SET coord = 0");
+    env.DB.brut.exec("UPDATE comptes SET coord = 25 WHERE cle = 'j3'; UPDATE comptes SET coord = 31 WHERE cle = 'j4'; UPDATE comptes SET coord = 25 WHERE cle = 'j5'");
+    r = await tableau("coord");
+    T("tableau coord : seuls les records non nuls, du meilleur au moins bon", r.s === 200 && r.j.joueurs.map(x => x.p + ":" + x.v).join() === "Joueur4:31,Joueur3:25,Joueur5:25", JSON.stringify(r.j && r.j.joueurs));
+    /* Deux joueurs absents de tous les autres tableaux : l'un n'a que des
+       duels gagnes, l'autre qu'un record aux Coordonnees. */
+    ins.run("seulduel", "SeulDuel", now, now, 800, 0, 0, 0, 0, "2020-01-06", 0);
+    ins.run("seulcoord", "SeulCoord", now, now, 800, 0, 0, 0, 0, "2020-01-06", 0);
+    env.DB.brut.exec("UPDATE comptes SET duel_v = 4 WHERE cle = 'seulduel'; UPDATE comptes SET coord = 9 WHERE cle = 'seulcoord'");
+    r = await tableau("tout");
+    const j4 = r.j.joueurs.find(x => x.p === "Joueur4"), sc = r.j.joueurs.find(x => x.p === "SeulCoord");
+    T("tableau complet : le record aux Coordonnees (c) de chaque joueur", j4 && j4.c === 31 && j4.r === 12 && r.j.joueurs.filter(x => x.c > 0).length === 4, JSON.stringify(j4));
+    T("tableau complet : un joueur present seulement aux Coordonnees y figure", sc && sc.c === 9 && sc.r === 0, JSON.stringify(sc));
+    /* Avant le 9/12, la requete des duels se greffait dans celle des
+       exercices resolus : un joueur des duels loin aux resolus manquait. */
+    T("tableau complet : un joueur present seulement aux duels y figure", r.j.joueurs.some(x => x.p === "SeulDuel" && x.u === 4), JSON.stringify(r.j.joueurs.map(x => x.p)));
+    env.DB.brut.exec("DELETE FROM comptes WHERE cle IN ('seulduel', 'seulcoord'); UPDATE comptes SET coord = 0");
     T("critere inconnu : 400", (await tableau("pin_hash")).s === 400 && (await tableau("note;DROP")).s === 400);
 
     /* Profil public (2026-11-18) : memes chiffres, rang dans chaque tableau. */
@@ -686,11 +724,18 @@ const avancer = ms => { decalage += ms; };
     };
     r = await profil("j60");
     T("profil : sans session, 200", r.s === 200 && r.j.p === "Joueur60", r.texte);
-    T("profil : rien d'autre que pseudo, mois, sept chiffres, parties en direct, rangs et Elo contre l'ordinateur", Object.keys(r.j).join() === "p,depuis,s,n,r,j,b,k,d,dir,rangs,u,du,eo,em,ef,bl,pays" && r.j.u === 0 && JSON.stringify(r.j.du) === "{\"v\":0,\"n\":0,\"d\":0}" && r.j.eo === null && r.j.em === null && r.j.ef === null && Object.keys(r.j.dir).join() === "v,n,d,f" && JSON.stringify(r.j.dir.f) === JSON.stringify({ b: [0, 0, 0], r: [0, 0, 0], c: [0, 0, 0], k: [0, 0, 0] }) && Array.isArray(r.j.bl) && r.j.pays === "" && Object.keys(r.j.rangs).join() === "s,n,r,j,b,k,d,u" && /^\d{4}-\d{2}$/.test(r.j.depuis), JSON.stringify(r.j));
+    T("profil : rien d'autre que pseudo, mois, sept chiffres, parties en direct, rangs et Elo contre l'ordinateur", Object.keys(r.j).join() === "p,depuis,s,n,r,j,b,k,d,dir,rangs,u,du,c,eo,em,ef,bl,pays" && r.j.u === 0 && JSON.stringify(r.j.du) === "{\"v\":0,\"n\":0,\"d\":0}" && r.j.eo === null && r.j.em === null && r.j.ef === null && Object.keys(r.j.dir).join() === "v,n,d,f" && JSON.stringify(r.j.dir.f) === JSON.stringify({ b: [0, 0, 0], r: [0, 0, 0], c: [0, 0, 0], k: [0, 0, 0] }) && Array.isArray(r.j.bl) && r.j.pays === "" && Object.keys(r.j.rangs).join() === "s,n,r,j,b,k,d,u,c" && r.j.c === 0 && r.j.rangs.c === null && /^\d{4}-\d{2}$/.test(r.j.depuis), JSON.stringify(r.j));
     T("profil : premier a la note et aux exercices", r.j.n === 860 && r.j.rangs.n === 1 && r.j.r === 180 && r.j.rangs.r === 1);
     T("profil : rang = 1 + ceux qui font strictement mieux", r.j.j === 6 && r.j.rangs.j === 13, JSON.stringify(r.j.rangs));
     T("profil : hors tableau (zero, ou semaine passee) : pas de rang", r.j.s === 0 && r.j.rangs.s === null && r.j.rangs.b === null && r.j.rangs.k === null, JSON.stringify(r.j));
     T("profil : mis en cache cinq minutes", /s-maxage=300/.test(r.h.get("Cache-Control")));
+    /* Record aux Coordonnees (2026-12-09) : le chiffre et son rang. */
+    env.DB.brut.exec("UPDATE comptes SET coord = 25 WHERE cle = 'j23'; UPDATE comptes SET coord = 31 WHERE cle = 'j24'; UPDATE comptes SET coord = 25 WHERE cle = 'j25'");
+    r = await profil("j23");
+    T("profil : record aux Coordonnees et son rang (ex aequo au meme rang)", r.j.c === 25 && r.j.rangs.c === 2 && (await profil("j25")).j.rangs.c === 2 && (await profil("j24")).j.rangs.c === 1, JSON.stringify([r.j.c, r.j.rangs.c, (await profil("j25")).j.rangs.c, (await profil("j24")).j.rangs.c]));
+    env.DB.brut.exec("UPDATE comptes SET prive = 1 WHERE cle = 'j24'");
+    T("profil : le rang ne compte que les fiches publiques", (await profil("j23")).j.rangs.c === 1);
+    env.DB.brut.exec("UPDATE comptes SET prive = 0 WHERE cle = 'j24'; UPDATE comptes SET coord = 0");
     r = await profil("J10");
     T("profil : rang au-dela des 50 premiers", r.s === 200 && r.j.rangs.r === 51 && r.j.rangs.n === 51, JSON.stringify(r.j));
     ins.run("petit", "Petit", now, now, 2000, 3, 0, 0, 0, sem, 1);
@@ -713,7 +758,7 @@ const avancer = ms => { decalage += ms; };
     env.DB.brut.prepare("UPDATE comptes SET direct_v = 9, direct_n = 2, direct_d = 4, direct_b_v = 3, direct_b_n = 1, direct_k_v = 2, direct_k_d = 4 WHERE cle = 'j13'").run();
     r = await profil("j13");
     T("profil : les quatre familles, chacune [gagnees, nulles, perdues], a cote du total", r.s === 200 && JSON.stringify(r.j.dir) === JSON.stringify({ v: 9, n: 2, d: 4, f: { b: [3, 1, 0], r: [0, 0, 0], c: [0, 0, 0], k: [2, 0, 4] } }), JSON.stringify(r.j.dir));
-    T("profil : toujours les memes cles, rien de plus", Object.keys(r.j).join() === "p,depuis,s,n,r,j,b,k,d,dir,rangs,u,du,eo,em,ef,bl,pays");
+    T("profil : toujours les memes cles, rien de plus", Object.keys(r.j).join() === "p,depuis,s,n,r,j,b,k,d,dir,rangs,u,du,c,eo,em,ef,bl,pays");
     const cF = (await appel("POST", "creer", { pseudo: "Famille", code: code(7) })).cookie;
     env.DB.brut.prepare("UPDATE comptes SET direct_v = 5, direct_d = 1, direct_r_v = 5, direct_c_d = 1 WHERE cle = 'famille'").run();
     r = await appel("GET", "exporter", undefined, { cookie: cF });

@@ -381,7 +381,7 @@ document.addEventListener("keydown",e=>{
    seuls les joueurs qui ont un compte y figurent. La ligne du joueur
    connecte est mise en avant. Chaque tableau est garde une minute ici, cinq
    sur le serveur. */
-const CPJ=[["semaine","This week"],["note","Puzzle rating"],["resolus","Puzzles solved"],["serie","Days in a row"],["badges","Badges"],["sprint","Sprint record"],["direct","Games won between members"],["duels","Puzzle duels won"]];
+const CPJ=[["semaine","This week"],["note","Puzzle rating"],["resolus","Puzzles solved"],["serie","Days in a row"],["badges","Badges"],["coord","Coordinates record"],["sprint","Sprint record"],["direct","Games won between members"],["duels","Puzzle duels won"]];
 let cpjCache={};
 const CPL=["Pawn","Knight","Bishop","Rook","Queen"];
 async function cpjVue(par){
@@ -489,7 +489,7 @@ async function cpjVue(par){
    telephone il s'ouvre en tournant l'appareil : c'est la seule exception a
    l'ecran "Redresse ton telephone" (html.joueurs-ouverts, voir le CSS). Sur
    ordinateur et tablette, le bouton "Toutes les stats" l'ouvre. */
-const CPJ_COLONNES=[["s","This week"],["n","Puzzle rating"],["r","Puzzles"],["j","Streak"],["b","Badges"],["k","Sprint"],["d","Member wins"],["u","Duels"]];
+const CPJ_COLONNES=[["s","This week"],["n","Puzzle rating"],["r","Puzzles"],["j","Streak"],["b","Badges"],["c","Coordinates"],["k","Sprint"],["d","Member wins"],["u","Duels"]];
 let cpjTout=null,cpjToutT=0,cpjTri="r",cpjSens=-1;
 function cpjGrandDessiner(){
   const g=$("cpjGrand");if(!g)return;

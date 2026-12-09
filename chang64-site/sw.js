@@ -16,13 +16,13 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612090618-e9cf52c8c8";
+const CACHE="chang64-202612091851-e9cf52c8c8";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux
    morceaux. Les textes ont leur cache au nom fixe, rafraichi fichier par
    fichier en reseau d'abord : il survit a toutes les publications. */
-const BANQUE_CACHE="chang64-banque-d94037e697bd";
+const BANQUE_CACHE="chang64-banque-14adb0615f66";
 const TEXTES_CACHE="chang64-textes";
 /* Plafond du cache de donnees en OCTETS (2026-10-25), et non plus en nombre
    d'entrees. Les trois entrees du 2026-09-06 visaient des shards de 1 a 2 Mo,

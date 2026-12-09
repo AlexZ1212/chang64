@@ -25,7 +25,7 @@ const net = s => String(s).replace(/\s+/g, " ").trim();
 const LANGUES = ["fr", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
 const CLES = ["The puzzles you got wrong come back here. Solve one five times, a few days apart, and you know it by heart.",
   "to review today", "will come back later", "known by heart", "Review it", "Review all {n}", "The coach's word",
-  "What comes back most often: {pattern}, {n} of your {total} mistakes.", "Look at the lesson before redoing them.", "Next medal: {n} of {total}"];
+  "What comes back most often: {pattern}, {n} of your {total} mistakes.", "Look at the lesson before redoing them.", "Medals for puzzles known by heart", "1 more puzzle to know by heart for the next medal", "{n} more puzzles to know by heart for the next medal"];
 
 (async () => {
   const w = await ouvrir("fr", { fetch: true });
@@ -95,7 +95,10 @@ const CLES = ["The puzzles you got wrong come back here. Solve one five times, a
   T("trois medailles : 1, 10, 50", meds.map(m => net(m.textContent)).join("|") === "1|10|50");
   T("seule la premiere est gagnee", meds.map(m => m.classList.contains("gagnee")).join() === "true,false,false");
   T("les autres dans le metal « ombre », sans relief", meds.slice(1).every(m => m.querySelector("svg.bx-ombre") && !m.querySelector(".bx-relief")));
-  T("« Prochaine médaille : 3 sur 10 »", net(box.querySelector(".erreurs-prochaine").textContent) === "Prochaine médaille : 3 sur 10");
+  T("un titre dit ce que comptent les medailles (9/12)", net((box.querySelector(".erreurs-medailles-titre") || {}).textContent) === "Médailles des exercices maîtrisés");
+  T("« Encore 7 exercices à maîtriser pour la prochaine médaille »", net(box.querySelector(".erreurs-prochaine").textContent) === "Encore 7 exercices à maîtriser pour la prochaine médaille", net(box.querySelector(".erreurs-prochaine").textContent));
+  ev("prog.bx.c.errSues=9;renderMistakeQueue()");
+  T("au singulier quand il en reste un", net(box.querySelector(".erreurs-prochaine").textContent) === "Encore 1 exercice à maîtriser pour la prochaine médaille", net(box.querySelector(".erreurs-prochaine").textContent));
   poser([["Pin", 1]], 50, ["err_1", "err_10", "err_50"]);
   T("toutes gagnees : plus de « Prochaine médaille »", !box.querySelector(".erreurs-prochaine") && box.querySelectorAll(".erreurs-medaille.gagnee").length === 3);
   T("Memoire d'elephant gagnee : sans relief clair", !box.querySelectorAll(".erreurs-medaille")[2].querySelector(".bx-relief") && !!box.querySelectorAll(".erreurs-medaille")[2].querySelector(".bx-reflet"));

@@ -1804,6 +1804,9 @@ module.exports = {
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Najczęściej wraca: {pattern}, {n} z {total} twoich błędów.",
 "Look at the lesson before redoing them.":"Zajrzyj do lekcji, zanim rozwiążesz je ponownie.",
 "Next medal: {n} of {total}":"Następny medal: {n} z {total}",
+"Medals for puzzles known by heart":"Medale za zadania opanowane na pamięć",
+"1 more puzzle to know by heart for the next medal":"Do następnego medalu: opanuj na pamięć jeszcze 1 zadanie",
+"{n} more puzzles to know by heart for the next medal":{"one":"Do następnego medalu: opanuj na pamięć jeszcze {n} zadanie","few":"Do następnego medalu: opanuj na pamięć jeszcze {n} zadania","many":"Do następnego medalu: opanuj na pamięć jeszcze {n} zadań","other":"Do następnego medalu: opanuj na pamięć jeszcze {n} zadania"},
 /* Sections du chemin d'Apprendre (2026-12-01). */
 "Section {n}":"Część {n}",
 "All chapters finished":"Wszystkie rozdziały ukończone",

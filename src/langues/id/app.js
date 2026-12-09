@@ -1804,6 +1804,9 @@ module.exports = {
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Yang paling sering kembali: {pattern}, {n} dari {total} kesalahanmu.",
 "Look at the lesson before redoing them.":"Lihat pelajarannya sebelum mengerjakannya lagi.",
 "Next medal: {n} of {total}":"Medali berikutnya: {n} dari {total}",
+"Medals for puzzles known by heart":"Medali teka-teki yang sudah hafal",
+"1 more puzzle to know by heart for the next medal":"Tinggal 1 teka-teki lagi untuk dihafal demi medali berikutnya",
+"{n} more puzzles to know by heart for the next medal":"Tinggal {n} teka-teki lagi untuk dihafal demi medali berikutnya",
 /* Sections du chemin d'Apprendre (2026-12-01). */
 "Section {n}":"Bagian {n}",
 "All chapters finished":"Semua bab selesai",

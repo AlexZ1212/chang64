@@ -2730,6 +2730,10 @@ function renderMistakeQueue(){
   /* Les trois medailles, gagnees en couleur, les autres dans le metal
      « ombre » de la collection ; puis la prochaine a gagner. */
   if(typeof bxMedaille==="function"){
+    /* Un titre dit ce que comptent les medailles, et la ligne du dessous ce
+       qu'il reste a faire (9/12, retour d'Alexandre : « 0 sur 1 » sous trois
+       medailles ne se comprenait pas ; version B). */
+    box.appendChild(el("p","erreurs-medailles-titre",t("Medals for puzzles known by heart")));
     const PALIERS=[1,10,50],med=el("div","erreurs-medailles");
     med.setAttribute("aria-hidden","true");
     PALIERS.forEach(n=>{
@@ -2744,7 +2748,7 @@ function renderMistakeQueue(){
        pas encore la, on redessine le bloc des qu'ils le sont. */
     if(typeof bxMedailles!=="undefined"&&!bxMedailles&&typeof bxCharger==="function")bxCharger().then(ok=>{if(ok)renderMistakeQueue();});
     const prochain=PALIERS.find(n=>sues<n);
-    if(prochain)box.appendChild(el("p","erreurs-prochaine",t("Next medal: {n} of {total}",{n:sues,total:prochain})));
+    if(prochain){const reste=prochain-sues;box.appendChild(el("p","erreurs-prochaine",reste===1?t("1 more puzzle to know by heart for the next medal"):t("{n} more puzzles to know by heart for the next medal",{n:reste})));}
   }
   box.setAttribute("aria-label",t("Mistakes to review"));
   sec.classList.remove("hide");

@@ -1804,6 +1804,9 @@ module.exports = {
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"En sık geri gelen: {pattern}, {total} hatandan {n} tanesi.",
 "Look at the lesson before redoing them.":"Tekrar çözmeden önce derse göz at.",
 "Next medal: {n} of {total}":"Sonraki madalya: {n}/{total}",
+"Medals for puzzles known by heart":"Ezbere bilinen bulmaca madalyaları",
+"1 more puzzle to know by heart for the next medal":"Sonraki madalya için ezberlenecek 1 bulmaca kaldı",
+"{n} more puzzles to know by heart for the next medal":"Sonraki madalya için ezberlenecek {n} bulmaca kaldı",
 /* Sections du chemin d'Apprendre (2026-12-01). */
 "Section {n}":"{n}. kısım",
 "All chapters finished":"Tüm bölümler bitti",

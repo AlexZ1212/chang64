@@ -1806,6 +1806,9 @@ module.exports = {
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Чаще всего возвращается: {pattern}, {n} из {total} твоих ошибок.",
 "Look at the lesson before redoing them.":"Посмотри урок, прежде чем решать их снова.",
 "Next medal: {n} of {total}":"Следующая медаль: {n} из {total}",
+"Medals for puzzles known by heart":"Медали за задачи, выученные наизусть",
+"1 more puzzle to know by heart for the next medal":"До следующей медали: выучи наизусть ещё 1 задачу",
+"{n} more puzzles to know by heart for the next medal":{"one":"До следующей медали: выучи наизусть ещё {n} задачу","few":"До следующей медали: выучи наизусть ещё {n} задачи","many":"До следующей медали: выучи наизусть ещё {n} задач","other":"До следующей медали: выучи наизусть ещё {n} задачи"},
 /* Sections du chemin d'Apprendre (2026-12-01). */
 "Section {n}":"Раздел {n}",
 "All chapters finished":"Все главы пройдены",

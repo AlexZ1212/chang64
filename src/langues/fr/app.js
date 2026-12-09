@@ -1657,6 +1657,9 @@ module.exports = {
 "What comes back most often: {pattern}, {n} of your {total} mistakes.":"Ce qui revient le plus souvent : {pattern}, {n} de tes {total} erreurs.",
 "Look at the lesson before redoing them.":"Regarde la leçon avant de les refaire.",
 "Next medal: {n} of {total}":"Prochaine médaille : {n} sur {total}",
+"Medals for puzzles known by heart":"Médailles des exercices maîtrisés",
+"1 more puzzle to know by heart for the next medal":"Encore 1 exercice à maîtriser pour la prochaine médaille",
+"{n} more puzzles to know by heart for the next medal":"Encore {n} exercices à maîtriser pour la prochaine médaille",
 /* Sections du chemin d'Apprendre (2026-12-01). */
 "Section {n}":"Section {n}",
 "All chapters finished":"Tous les chapitres sont finis",

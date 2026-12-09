@@ -63,7 +63,9 @@ const T=(l,ok,x)=>console.log((ok?"  ok  ":" FAIL ")+l+(x?" — "+x:""));
   /* Un overlay attend le feu vert avant de lancer les trente secondes :
      perdre les deux premieres a comprendre ou on est, ca compte. */
   if(!$("readyBanner").classList.contains("hide")){click($("readyStart")); await wait(400);}
-  T("timer started", parseFloat($("chudTime").textContent)<30 && parseFloat($("chudTime").textContent)>28, $("chudTime").textContent);
+  /* 0:29 au-dessus de dix secondes, comme le Sprint (2026-12-09, coord_bandeau.js). */
+  const sec=v=>v.includes(":")?(+v.split(":")[0])*60+(+v.split(":")[1]):parseFloat(v);
+  T("timer started", sec($("chudTime").textContent)<30 && sec($("chudTime").textContent)>=28, $("chudTime").textContent);
   T("board emptied", pieceCount()===0, pieceCount()+" pieces");
   T("a square is asked for", /^[a-h][1-8]$/.test($("chudSquare").textContent), $("chudSquare").textContent);
   const target=$("chudSquare").textContent;

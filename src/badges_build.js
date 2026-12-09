@@ -53,6 +53,7 @@ function morceaux() {
     ["objectif", fs.readFileSync(path.join(__dirname, "objectif.js"), "utf8")],
     ["defis", fs.readFileSync(path.join(__dirname, "defis.js"), "utf8")],
     ["sprint", fs.readFileSync(path.join(__dirname, "sprint.js"), "utf8")],   /* Chang Sprint, l'apparence (2026-12-02) */
+    ["coord_bandeau", fs.readFileSync(path.join(__dirname, "coord_bandeau.js"), "utf8")],   /* Coordonnees, le bandeau du Sprint (2026-12-09) */
     ["bilan", fs.readFileSync(path.join(__dirname, "bilan.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],

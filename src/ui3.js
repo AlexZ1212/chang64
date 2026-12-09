@@ -294,8 +294,9 @@ function startCoord(){
 function coordTick(){
   if(!coord)return;
   const left=Math.max(0,coord.endsAt-Date.now());
-  const secs=(left/1000).toFixed(1);
-  $("chudTime").textContent=secs;
+  /* Temps, fil et mot du score : coordBandeau (coord_bandeau.js, 2026-12-09). */
+  if(typeof coordBandeau==="function")coordBandeau(left,coord.score);
+  else $("chudTime").textContent=(left/1000).toFixed(1);
   $("chudScore").textContent=coord.score;
   $("chudMiss").textContent=coord.misses;
   $("chudSquare").textContent=coord.target;
@@ -392,6 +393,7 @@ function beginCoordFlow(){
   game=new Game("8/8/8/8/8/8/8/8 w - - 0 1");
   selected=-1;marks={};lastMove=null;legalCache=[];
   render();
+  if(typeof coordBandeauDepart==="function")coordBandeauDepart();
   /* Titre "Coordinates" plutot que le "Ready when you are" generique
      (2026-09-03), meme raison que beginRushFlow() (ui2.js). */
   if(typeof showReadyFor==="function")

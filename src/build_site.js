@@ -674,7 +674,7 @@ const NL = String(OP.o.split("\n").filter(Boolean).length);
 const PROG = require("./programme_build.js");
 const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
-  ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "bilan", "duel", "themes", "webapp", "finales_jouables", "provision", "resultats_lot"]],
+  ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "coord_bandeau", "bilan", "duel", "themes", "webapp", "finales_jouables", "provision", "resultats_lot"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "rappel_jour", "guet", "premove", "badges_membres",
     "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "ouvertures", "signaler", "navigation", "reglages_rapides", "sansvoir"]]
 ];

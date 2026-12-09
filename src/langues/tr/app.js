@@ -1815,6 +1815,7 @@ module.exports = {
 "{n} life left":"{n} can kaldı",
 "{n} lives left":"{n} can kaldı",
 "solved":"çözüldü",
+"correct":"doğru",
 "Missed, on to the next one.":"Olmadı, sıradaki.",
 "puzzle solved":"bulmaca çözüldü",
 "puzzles solved":"bulmaca çözüldü",

@@ -78,3 +78,23 @@ abonner("bilan:ouvrir","webapp",()=>{
 });
 /* Accessibilite : l'adresse pour signaler un obstacle. */
 {const c=$("a11yContact");if(c)c.textContent=t("Something gets in your way? Write to us at {email}.",{email:"contact@chang64.com"});}
+/* Rechargement au retour apres une longue absence (2026-12-09, choix
+   d'Alexandre : 30 minutes). Sur iPhone, une web app laissee en
+   arriere-plan puis rouverte ne repond parfois plus aux touchers (defaut
+   connu de Safari, bugs WebKit 226848 et 211018) ; seule une relance la
+   remet en route. Apres plus de 30 minutes d'absence, on recharge donc la
+   page au retour : la progression est deja enregistree, la partie contre
+   l'ordinateur aussi (savePlay, ui2.js), une partie en direct se rouvre par
+   son adresse. Seulement dans l'app installee (estDejaInstallee, ui3.js),
+   jamais hors ligne. */
+const APP_RETOUR_MAX=30*60e3;
+let appCacheeDepuis=0;
+function appRetour(){
+  const depuis=appCacheeDepuis;appCacheeDepuis=0;
+  if(!depuis||Date.now()-depuis<APP_RETOUR_MAX)return false;
+  if(!(typeof estDejaInstallee==="function"&&estDejaInstallee()))return false;
+  if(navigator.onLine===false)return false;
+  location.reload();
+  return true;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)appCacheeDepuis=Date.now();else appRetour();});

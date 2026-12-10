@@ -35,7 +35,7 @@ html[data-mouvement="calme"] #rushFil{display:none}
 #readyBanner.sprint .ready-sprint{display:contents}
 #readyBanner.sprint .picto{order:-1;align-self:center;margin-bottom:10px}
 .ready-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px;padding:0;list-style:none}
-.ready-tuiles li{min-width:0;padding:8px 4px;background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r)}
+.ready-tuiles li{min-width:0;padding:8px 4px;background-color:var(--ink);border:1px solid transparent;border-radius:var(--r)}
 .ready-tuiles strong{display:block;font:600 18px/1.3 'JetBrains Mono',monospace;color:var(--chalk)}
 .ready-tuiles em{display:block;font-size:12px;font-style:normal;color:var(--sage)}
 #resultBanner.sprint .result-card{padding:12px 16px;max-width:360px}

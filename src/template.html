@@ -634,7 +634,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;
    centre, souligne, sans fleche. */
 .home-stats-lien{margin:8px 0 0;text-align:center}
 .home-stats-lien .linkbtn{font-size:var(--t3)}
-.strip .stat{background-color:var(--slate);border:1px solid var(--rule);border-radius:var(--r);padding:14px 10px;text-align:center}
+.strip .stat{background-color:var(--slate);border:1px solid transparent;border-radius:var(--r);padding:14px 10px;text-align:center}
 .strip .stat b{display:block;font-family:var(--mono);font-size:var(--t7);font-weight:600;line-height:1.2}
 /* 2026-12-07, lot 11 (planche 43). WAVE signalait des textes trop petits. Choix d Alexandre : aucun texte sous 11 points (--t1), partout pareil ; seules les coordonnees de l echiquier (.sq .co) gardent leur taille. Un mot trop long pour sa case se coupe (trait d union discret dans la traduction, overflow-wrap en dernier recours) au lieu de rapetisser. */
 .strip .stat span{display:block;font-size:var(--t1);overflow-wrap:anywhere;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
@@ -1730,13 +1730,14 @@ div.corr-item:hover{border-color:var(--rule)}
    qui creaient un decalage residuel quand le groupe passait a la ligne --
    voir le commentaire dans le HTML, juste au-dessus de cette rangee. */
 .theme-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:10px}
-.theme{display:inline-block;font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(var(--brass-rgb),.4);padding:2px 8px;border-radius:999px}
+/* 10/12 (choix d'Alexandre) : une information n'a plus de bord, pour ne pas ressembler a un bouton. */
+.theme{display:inline-block;font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);border:1px solid transparent;padding:2px 6px 2px 0;border-radius:999px}
 /* Identifiant court de l'exercice : discret (mono, couleur sourde, pas de
    pastille) pour ne pas rivaliser avec le thème, mais toujours visible, y
    compris pendant Chang Sprint puisqu'il ne revele rien de la solution.
    user-select:all : un clic-glisser partiel selectionne le code entier,
    plus simple a copier tel quel pour un signalement. */
-.excode{display:inline-block;font-family:var(--mono);font-size:var(--t1);color:var(--sage);border:1px solid var(--rule);padding:2px 8px;border-radius:999px;user-select:all}
+.excode{display:inline-block;font-family:var(--mono);font-size:var(--t1);color:var(--sage);border:1px solid transparent;padding:2px 6px 2px 0;border-radius:999px;user-select:all}
 .excode-wrap{display:inline-flex;align-items:center}
 /* Sans code, pas de pastille (2026-12-07, Alexandre) : une position tiree
    d'une partie (coach.js) n'a pas de numero, et la pastille vide trainait
@@ -1825,7 +1826,7 @@ header>*{min-width:0}
 @media(max-width:520px){.stats.stats-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats .stat{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s1)}
 .stats .stat span{margin-top:auto}
-.stat{background-color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:9px 6px;text-align:center}
+.stat{background-color:var(--ink);border:1px solid transparent;border-radius:var(--r);padding:9px 6px;text-align:center}
 .stat b{display:block;font-family:var(--mono);font-size:var(--t6);font-weight:600;line-height:1.2}
 .stat span{font-size:var(--t1);letter-spacing:.09em;text-transform:uppercase;color:var(--sage)}
 /* Badges (gamification) : grille de pastilles, grisees tant que non
@@ -2786,7 +2787,7 @@ html.menu-ouvert{overflow:hidden}
 /* Langue de la page : une coche laiton (2026-11-15, demande d'Alexandre). */
 .tiroir .langmenu a[aria-current="true"]::after{content:"";flex:none;width:5px;height:10px;margin:-3px 4px 0 0;border-right:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(45deg)}
 .menu-tuiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);padding-top:8px}
-.menu-tuile{display:flex;flex-direction:column;gap:var(--s1);padding:14px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}
+.menu-tuile{display:flex;flex-direction:column;gap:var(--s1);padding:14px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid transparent}
 .menu-tuile{container-type:inline-size;min-width:0}
 /* 27/11 : un chiffre long (« 114/286 ») retrecit pour tenir dans sa case.
    --n = nombre de signes (tuileChiffre, menu.js) ; un signe de JetBrains Mono
@@ -2868,7 +2869,7 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 .erreurs-ronds{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
 .erreurs-rond{flex:0 1 92px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .erreurs-rond-n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-family:var(--mono);font-weight:700;font-size:20px;line-height:1;background-color:var(--raise);color:var(--chalk);border:2px solid var(--survol)}
-.erreurs-rond.maintenant .erreurs-rond-n{background-color:var(--brass);color:var(--on-brass);border-color:var(--brass)}
+.erreurs-rond.maintenant .erreurs-rond-n{background-color:var(--raise);color:var(--brass);border-color:var(--brass)}
 .erreurs-rond.sues .erreurs-rond-n{color:var(--brass)}
 .erreurs-rond-nom{font-size:12.5px;line-height:1.25;color:var(--sage);overflow-wrap:break-word;max-width:100%}
 .erreurs-carte .btn{display:block;width:100%;max-width:280px;margin:0 auto 16px;padding:11px 14px;font-size:var(--t4)}
@@ -2908,7 +2909,7 @@ html[data-mouvement="calme"] .tiroir-panneau,html[data-mouvement="calme"] .tiroi
 .signaler-boutons{display:flex;gap:var(--s2);justify-content:center;margin-top:8px}
 .signaler-boutons .btn{flex:0 1 auto;width:auto}
 .signaler-merci{margin:6px 0 0;font-size:var(--t3);color:var(--sage);text-align:center}
-.objectif{display:flex;align-items:center;gap:var(--s3);margin:0 0 12px;padding:10px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid var(--rule)}
+.objectif{display:flex;align-items:center;gap:var(--s3);margin:0 0 12px;padding:10px 12px;border-radius:var(--r);background-color:var(--ink);border:1px solid transparent}
 .obj-anneau{flex:none;width:40px;height:40px;transform:rotate(-90deg)}
 .obj-fond{fill:none;stroke:var(--raise);stroke-width:4}
 .obj-plein{fill:none;stroke:var(--brass);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--obj,100);transition:stroke-dashoffset var(--duree-longue) var(--courbe-sortie),stroke var(--duree-moyenne)}

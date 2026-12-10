@@ -16,7 +16,7 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612100536-12fe69cafd";
+const CACHE="chang64-202612100623-6de1b7eb83";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux
@@ -79,7 +79,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.0c63dd4442.js","/prog/app-fonctions-ecrans.fff5893e33.js","/prog/app-fonctions-membres.9bef00d0ac.js","/prog/app-demarrage.751d7e103a.js","/prog/lecons.fd52c6b8fe.js","/prog/lot-coach.c6828ac8cf.js","/prog/lot-compte.f104944fb4.js","/prog/lot-tournoi.2a71c51448.js","/prog/lot-ouvertures.5fa48acd6d.js"];
+const PROG=["/prog/app-fonctions-socle.0c63dd4442.js","/prog/app-fonctions-ecrans.fff5893e33.js","/prog/app-fonctions-membres.9bef00d0ac.js","/prog/app-demarrage.26fe599109.js","/prog/lecons.fd52c6b8fe.js","/prog/lot-coach.c6828ac8cf.js","/prog/lot-compte.f104944fb4.js","/prog/lot-tournoi.2a71c51448.js","/prog/lot-ouvertures.5fa48acd6d.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));

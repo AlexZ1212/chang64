@@ -238,7 +238,9 @@ function chiffres(donnees) {
     resolus: n(p.solved, 0, 1e7, 0),
     serie: n(p.days, 0, 5000, 0),
     badges: Array.isArray(p.badges) ? Math.min(1000, new Set(p.badges.filter(x => typeof x === "string")).size) : 0,
-    sprint: n(p.rushBest, 0, 500, 0)
+    sprint: n(p.rushBest, 0, 500, 0),
+    /* Record aux Coordonnees (2026-12-09) : ecrit a part, par coordEcrire. */
+    coord: n(p.coordBest, 0, 500, 0)
   };
 }
 /* Elo contre l'ordinateur (2026-11-21) : calcule dans le navigateur, donc
@@ -653,6 +655,7 @@ async function rCreer(d, env, now, request) {
     if (/UNIQUE/i.test(String(e && e.message))) return erreur("pseudo", 409, { raison: "pris" });
     throw e;
   }
+  await coordEcrire(env, ligne.id, c.coord);
   await creationsNoter(env, now);
   const jeton = await sessionOuvrir(env, ligne.id, now);
   const rep = json({ pseudo: v.pseudo, secours, version: ligne.version }, 201, cookiePoser(jeton));
@@ -765,6 +768,7 @@ async function rSynchroEcrire(s, d, env, now) {
     "WHERE id = ?1 AND version = ?2 RETURNING version"
   ).bind(s.id, d.version, texte, c.note, c.resolus, c.serie, c.badges, c.sprint, sem, DELTA_SEMAINE_MAX).first();
   if (r) {
+    await coordEcrire(env, s.id, c.coord);
     try { await liguesSuivre(env, s.id, now); } catch (e) {}
     /* Classes (2026-11-30) : le releve que voit l'enseignant est refait ; rien
        n'est ecrit pour qui n'est dans aucune classe. */
@@ -819,6 +823,7 @@ async function rExporter(s, env) {
       const f = await directFamillesLire(env, s.id), un = x => ({ gagnees: x[0], nulles: x[1], perdues: x[2] });
       return f ? { par_cadence: { blitz: un(f.b), rapide: un(f.r), classique: un(f.c), correspondance: un(f.k) } } : {};
     })()),
+    record_coordonnees: await (async () => { const x = await coordLire(env, s.id); return x ? x.v : 0; })(),
     duels_d_exercices: await (async () => { const x = await duelsLire(env, s.id); return x ? { gagnes: x.v, nuls: x.n, perdus: x.d } : null; })(),
     elo_entre_membres: await (async () => {
       const f = await eloFamillesLire(env, s.id), un = x => (x ? { elo: x.r, parties_comptees: x.n } : null);
@@ -1537,6 +1542,24 @@ async function directFamillesLire(env, id) {
 }
 /* Duels d'un compte et son rang parmi les fiches publiques, ou null si la
    base n'a pas encore les colonnes duel_v, duel_n, duel_d (2026-11-27). */
+/* Record aux Coordonnees (2026-12-09, demande d'Alexandre) : colonne coord,
+   ajoutee apres les autres. Il s'ecrit et se lit a part, et chaque fonction
+   ne fait rien tant que la base n'a pas la colonne : la fiche montre alors
+   0 sans rang, et le tableau est vide. Comme le Sprint, le chiffre vient du
+   navigateur, borne, pas verifie. La condition « coord <> ?2 » evite
+   d'ecrire la ligne quand le record n'a pas bouge. */
+async function coordEcrire(env, id, v) {
+  try { await env.DB.prepare("UPDATE comptes SET coord = ?2 WHERE id = ?1 AND coord <> ?2").bind(id, v).run(); } catch (e) {}
+}
+async function coordLire(env, id) {
+  try {
+    const l = await env.DB.prepare("SELECT coord FROM comptes WHERE id = ?1").bind(id).first();
+    if (!l) return null;
+    const g = await avecPrive("SELECT " + rangDevant("prive = 0 AND coord > 0 AND coord > ?1") + " AS c", "SELECT " + rangDevant("coord > 0 AND coord > ?1") + " AS c",
+      sql => env.DB.prepare(sql).bind(l.coord).first());
+    return { v: l.coord, rang: l.coord > 0 ? Math.min(g.c, RANG_MAX) + 1 : null };
+  } catch (e) { return null; }
+}
 async function duelsLire(env, id) {
   try {
     const l = await env.DB.prepare("SELECT duel_v, duel_n, duel_d FROM comptes WHERE id = ?1").bind(id).first();
@@ -1587,16 +1610,18 @@ async function rProfil(request, env, now, waitUntil) {
   const g = await avecPrive(PROFIL_RANGS_PUBLICS, PROFIL_RANGS,
     sql => env.DB.prepare(sql).bind(semaine, s, c.note, c.resolus, c.serie, c.badges, c.sprint, c.direct_v).first());
   const rang = (dedans, devant) => dedans ? Math.min(devant, RANG_MAX) + 1 : null;
-  const ef = await eloFamillesLire(env, c.id), df = await directFamillesLire(env, c.id), du = await duelsLire(env, c.id);
+  const ef = await eloFamillesLire(env, c.id), df = await directFamillesLire(env, c.id), du = await duelsLire(env, c.id), co = await coordLire(env, c.id);
   const rep = json({
     p: c.pseudo, depuis: new Date(c.cree).toISOString().slice(0, 7),
     s, n: c.note, r: c.resolus, j: c.serie, b: c.badges, k: c.sprint, d: c.direct_v,
     /* Parties en direct : gagnees, nulles, perdues, comptees par le serveur des
        parties ; f : les memes par famille de cadences (depuis le 2026-11-23). */
     dir: Object.assign({ v: c.direct_v, n: c.direct_n, d: c.direct_d }, df ? { f: df } : {}),
-    rangs: { s: rang(s > 0, g.s), n: rang(c.resolus >= 10, g.n), r: rang(c.resolus > 0, g.r), j: rang(c.serie > 0, g.j), b: rang(c.badges > 0, g.b), k: rang(c.sprint > 0, g.k), d: rang(c.direct_v > 0, g.d), u: du ? du.rang : null },
+    rangs: { s: rang(s > 0, g.s), n: rang(c.resolus >= 10, g.n), r: rang(c.resolus > 0, g.r), j: rang(c.serie > 0, g.j), b: rang(c.badges > 0, g.b), k: rang(c.sprint > 0, g.k), d: rang(c.direct_v > 0, g.d), u: du ? du.rang : null, c: co ? co.rang : null },
     /* Duels d'exercices entre membres (2026-11-27) : u, gagnes ; du, le detail. */
     u: du ? du.v : 0, du: du ? { v: du.v, n: du.n, d: du.d } : null,
+    /* Record aux Coordonnees (2026-12-09). */
+    c: co ? co.v : 0,
     /* Elo contre l'ordinateur : declare par le navigateur du joueur, non verifie. */
     eo,
     /* Elo entre membres : calcule par le serveur des parties, donc verifie. */

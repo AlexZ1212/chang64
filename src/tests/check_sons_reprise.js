@@ -132,6 +132,17 @@ function fauxSon(w, iphone) {
   T("jamais deux contextes en moins de trois secondes", w.__ctx.length === 12);
   w.eval("sonOn=false"); sonner(w);
   T("sons coupes dans les Preferences : rien ne sonne", dernier(w).sons === 0);
+  /* Son coupe (9/12, piste des blocages de la web app sur iPhone) : le site
+     ne touche plus du tout au son de l'appareil. */
+  const avant = w.__ctx.length, vieux = dernier(w);
+  avancer(w, 4000); geste(w, "touchend");
+  T("son coupe : le contexte qui tournait est ferme au geste suivant", vieux.ferme === true && w.__ctx.length === avant);
+  for (let i = 0; i < 4; i++) { d.dispatchEvent(new w.Event("visibilitychange")); w.dispatchEvent(new w.Event("pageshow")); w.dispatchEvent(new w.Event("focus")); avancer(w, 4000); geste(w, "touchend"); geste(w, "click"); geste(w); }
+  T("son coupe : retours dans l'appli et gestes ne creent ni ne relancent aucun contexte", w.__ctx.length === avant, w.__ctx.length + " " + avant);
+  w.eval("sonOn=true;SON.reveiller();SON.coup(null,0)");
+  T("son remis : un contexte neuf, et le son de confirmation sonne", w.__ctx.length === avant + 1 && dernier(w).sons > 0, w.__ctx.length + " " + dernier(w).sons);
+  w.eval("sonOn=false;SON.couper()");
+  T("son recoupe depuis les Preferences : contexte ferme tout de suite", dernier(w).ferme === true);
   w.close();
 
   await pause(50);

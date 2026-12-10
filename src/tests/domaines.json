@@ -36,7 +36,7 @@
       "tests": [
         "check_sante_du_site", "check_poids_script", "check_textes_legaux", "check_noms_ouvertures_partie", "check_csp", "check_service_worker", "check_sw_reseau_dabord", "check_hors_ligne_provision",
         "check_source_compacte", "check_structure_et_stockage", "check_non_regression",
-        "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "check_lots", "uitest"
+        "check_domaines_tests", "check_aiguillage", "check_cliquet_enveloppes", "check_lots", "uitest", "check_retour_webapp"
       ],
       "sources": [
         "src/run_tests.js", "src/tests/domaines.json", "src/tests/cliquet_enveloppes.json",
@@ -60,7 +60,7 @@
         "check_placement_blocs", "check_preferences_dynamiques", "check_pret_retour",
         "check_reglages_partie", "check_reglages_rapides", "check_retour_navigateur",
         "check_sons_reprise", "check_ux_suite", "check_verrouillage_partie",
-        "uitest3", "uitest4", "uitest6", "uitest8"
+        "uitest3", "uitest4", "uitest6", "uitest8", "check_analyse_ferme_fin"
       ],
       "sources": [
         "src/sansvoir.js",
@@ -143,7 +143,7 @@
         "check_chemin_progression", "check_entrainement", "check_fin_de_boss",
         "check_lecon_pat", "check_liens_pages", "check_liens_pedagogiques",
         "check_noms_badges_cartes", "check_onglet_apprendre", "check_parcours_debut",
-        "check_test_placement"
+        "check_test_placement", "check_suite_autre_mat"
       ],
       "sources": [
         "src/apprendre.js", "src/chemin/**", "src/chemin_build.js", "src/chemin_aussi.js", "src/chemin_sections.js", "src/lecons.js"
@@ -188,7 +188,7 @@
         "check_base_lots", "check_classes_ecrans", "check_code_progression", "check_compte_defense", "check_compte_securite", "check_compte_serveur",
         "check_compte_synchro", "check_connecte_ou_non", "check_duels_serveur",
         "check_erreurs_signaler", "check_fiche_privee", "check_groupes_serveur", "check_ligues", "check_lot_compte",
-        "check_tournois_serveur"
+        "check_tournois_serveur", "check_fiche_en_haut"
       ],
       "sources": [
         "src/classes_ecrans.js", "src/compte.js", "src/compte_ecrans.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",
@@ -202,12 +202,12 @@
       "tests": [
         "check_ajustements_2411", "check_badges_membres", "check_medailles_anneau", "check_medailles_vide", "check_correctifs_2711",
         "check_defi_apercu", "check_petits_defauts", "check_petits_points_2811",
-        "check_sprint_apparence", "check_statistiques", "check_stats_cadences", "check_stats_ordi_cadences"
+        "check_sprint_apparence", "check_statistiques", "check_stats_cadences", "check_stats_ordi_cadences", "check_marque_entrainement"
       ],
       "sources": [
         "src/badges.js", "src/badges-catalogue.js", "src/badges-medailles.json",
         "src/badges_build.js", "src/badges_membres.js", "src/badges-textes/**",
-        "src/defis.js", "src/sprint.js", "src/defi_build.js", "src/menu.js", "src/objectif.js", "src/bilan.js",
+        "src/defis.js", "src/sprint.js", "src/coord_bandeau.js", "src/defi_build.js", "src/menu.js", "src/objectif.js", "src/bilan.js",
         "src/nouveautes.json", "src/pictos_build.js"
       ]
     },

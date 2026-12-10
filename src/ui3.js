@@ -1458,7 +1458,7 @@ function renderPrefs(){
       b.textContent=lab[v];
       /* En les activant, on fait entendre un coup : le reglage se verifie
          a l'oreille. Le clic a deja reveille le contexte audio. */
-      b.onclick=()=>{sonOn=(v==="on");savePrefs();renderPrefs();if(sonOn)SON.coup(null,0);};
+      b.onclick=()=>{sonOn=(v==="on");savePrefs();renderPrefs();if(sonOn){SON.reveiller();SON.coup(null,0);}else SON.couper();};
       segS.appendChild(b);
     }
   }

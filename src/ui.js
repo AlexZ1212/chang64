@@ -1181,7 +1181,17 @@ const SON=(function(){
     creer();
     return !!ctx;
   }
+  /* Son coupe (2026-12-09, piste des blocages de la web app sur iPhone
+     apres quelques minutes ailleurs, essai demande par Alexandre) : le site
+     ne cree, ne relance ni ne refait plus aucun contexte audio, et ferme
+     celui qui tournait. Le son de l'iPhone n'est plus touche du tout. */
+  function couper(){
+    const vieux=ctx;
+    ctx=null;sortie=null;bruit=null;douteux=false;refReel=0;relanceReel=0;
+    if(vieux)try{const p=vieux.close();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
   function reveiller(e){
+    if(!sonOn){if(ctx)couper();return;}
     try{
       if(!ctx||ctx.state==="closed"){ctx=null;creer();if(!ctx)return;}
       /* Sur iPhone, seuls touchend, click et une touche comptent comme un
@@ -1216,6 +1226,7 @@ const SON=(function(){
   /* Retour sur la page (autre onglet, autre appli) : le prochain appui
      relance le son, mais on tente aussi tout de suite. */
   function retour(){
+    if(!sonOn)return;
     refReel=0;douteux=true;
     if(ctx&&ctx.state!=="running"&&ctx.state!=="closed")try{ctx.resume().catch(()=>{});}catch(e){}
   }
@@ -1268,7 +1279,7 @@ const SON=(function(){
     draw:[[523.25,0],[523.25,0.2]]
   };
   return {
-    reveiller,
+    reveiller,couper,
     /* etat : 0 rien, 1 echec, 2 mat */
     coup(mv,etat){
       if(!pret())return;

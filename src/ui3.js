@@ -1688,51 +1688,22 @@ if($("editFenLoad"))$("editFenLoad").onclick=()=>{
 /* pendingStartFen : consomme par newGame() (ui.js) pour demarrer une partie
    depuis cette position plutot que depuis le depart standard, sans changer
    la signature de newGame() (appelee sans argument partout ailleurs). */
-/* La force de l'ordinateur, choisie depuis Analyser (27/11) : les cinq
-   boutons de Contre l'ordinateur recopies (noms traduits, Elo), lies au meme
-   botLevel ; « S'adapter a mon niveau » se regle dans Contre l'ordinateur. */
-function editForceSync(){
-  const r=$("editLevel");if(!r)return;
-  for(const b of r.children)b.setAttribute("aria-pressed",String(botLevel!==NIVEAU_MESURE&&+b.dataset.v===botLevel));
-  /* La force choisie reste visible dans la rangee, comme dans Contre l'ordinateur. */
-  const actif=r.querySelector('[aria-pressed="true"]');
-  if(actif&&r.clientWidth&&(actif.offsetLeft<r.scrollLeft||actif.offsetLeft+actif.offsetWidth>r.scrollLeft+r.clientWidth))
-    r.scrollLeft=Math.max(0,actif.offsetLeft-(r.clientWidth-actif.offsetWidth)/2);
-  if(typeof defileMaj==="function"&&r.parentNode)defileMaj(r.parentNode);
-}
-function editForceRemplir(){
-  const r=$("editLevel"),src=$("segLevel");if(!r||!src)return;
-  poserHtml(r,src.innerHTML);
-  for(const b of r.children){b.type="button";b.setAttribute("aria-pressed","false");}
-  editForceSync();
-  if(typeof defileBrancher==="function")defileBrancher(r);
-}
-if($("editLevel")){
-  editForceRemplir();
-  $("editLevel").addEventListener("click",e=>{
-    const b=e.target.closest("button");if(!b)return;
-    botLevel=+b.dataset.v;eloPartieFixe=null;
-    if(typeof syncForce==="function")syncForce();
-    editForceSync();
-  });
-  /* Un changement fait dans Contre l'ordinateur se retrouve ici. */
-  const av=syncForce;syncForce=function(){const r=av.apply(this,arguments);editForceSync();return r;};
-}
+/* « Jouer contre l'ordinateur depuis ici » (12/12, choix A d'Alexandre) :
+   l'ecran d'avant-partie de Jouer, ta position sur l'echiquier. Tu y
+   choisis ta couleur et la force ; la partie se joue sans pendule (ui.js,
+   positionAttente). Remplace la ligne « Force de l'ordinateur » du 27/11. */
 if($("editPlay"))$("editPlay").onclick=()=>{
   if(game.kingSq[W]<0||game.kingSq[B]<0)return;
-  pendingStartFen=game.fen();
-  pendingNoClock=true;
-  myColor=editTurnVal==="b"?B:W;
-  colorMode=myColor===W?"w":"b";
-  skipReady=true;
-  setMode("play",{fresh:true});
-  /* La partie nait depuis l'editeur : on reste visuellement sur l'onglet
+  positionAttente=game.fen();
+  setMode("play",{position:true});
+  /* La position vient de l'editeur : on reste visuellement sur l'onglet
      Analyser plutot que de faire sauter la barre sur "Jouer" -- seule la
      surbrillance change, le contenu affiche est bien celui du mode Jouer. */
   const tp=$("tab-play"),te=$("tab-edit");
   markTab(tp,false);
   markTab($("tab-jouer"),false);
   markTab(te,true);
+  if(typeof goTop==="function")goTop();
 };
 
 /* L'editeur de position (2026-11-28, registre des ecrans, aiguillage.js).
@@ -1768,7 +1739,6 @@ ecranDeclarer("edit",{onglets:["tab-edit"],blocs:["pane-edit","editIntro"],plate
   editGame=null;
   editSyncTurnSeg();
   editRefresh();
-  if(typeof editForceSync==="function")requestAnimationFrame(editForceSync);
 }});
 if($("tab-edit"))$("tab-edit").onclick=()=>{setMode("analyser");goTop();};
 

@@ -1928,5 +1928,8 @@ module.exports = {
 "See the summary →":"Ver el resumen →",
 /* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
 "Elo by time control":"Elo por ritmo de juego",
-"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rápidas y Clásicas tienen cada una su propio Elo. Rápidas, que también cuenta las partidas sin reloj, es tu Elo principal: lo usan las cifras de arriba, tus insignias y tu ficha. Blitz y Clásicas parten de él."
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rápidas y Clásicas tienen cada una su propio Elo. Rápidas, que también cuenta las partidas sin reloj, es tu Elo principal: lo usan las cifras de arriba, tus insignias y tu ficha. Blitz y Clásicas parten de él.",
+/* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
+"From your position":"Desde tu posición",
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Tu posición se queda en el tablero. Elige tu color y la fuerza de la computadora. Sin reloj."
 };

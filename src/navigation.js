@@ -142,6 +142,9 @@ function navRetourCible() {
       const pane = $(mode === "play" ? "pane-play" : "pane-friend");
       const panel = mode === "play" ? $("settingsPanel") : pane && [...pane.querySelectorAll(".panel")].find(x => !x.classList.contains("hide") && x.offsetParent !== null);
       if (!panel || panel.classList.contains("hide")) return null;
+      /* Venue de l'editeur de position (12/12) : « ‹ Analyser » y ramene, la position intacte. */
+      if (mode === "play" && typeof positionAttente !== "undefined" && positionAttente)
+        return { libelle: t("Analyse"), lieu: panel, aller: () => { setMode("edit"); if (typeof goTop === "function") goTop(); } };
       return { libelle: t("Play"), lieu: panel, aller: () => { setMode("jouer"); if (typeof goTop === "function") goTop(); } };
     }
   } catch (e) {}

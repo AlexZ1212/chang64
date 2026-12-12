@@ -476,6 +476,19 @@ let pendingStartFen=null;
    en cours (un chrono frais de 10 minutes sur une fin de partie a trois
    coups, par exemple). */
 let pendingNoClock=false;
+/* Position venue de l'editeur (12/12, choix A d'Alexandre) : « Jouer contre
+   l'ordinateur depuis ici » ouvre l'ecran d'avant-partie de Jouer avec cette
+   position sur l'echiquier. Tu y choisis ta couleur et la force ; « Lancer la
+   partie » la passe a pendingStartFen, sans pendule. Oubliee des qu'on ouvre
+   Jouer autrement. */
+let positionAttente=null;
+function positionHabiller(){
+  const on=!!positionAttente,p=$("settingsPanel");
+  if(p)p.classList.toggle("depuis-position",on);
+  const ti=$("ordiTitre"),so=$("ordiSous");
+  if(ti)ti.textContent=on?t("From your position"):t("Against the computer");
+  if(so)so.textContent=on?t("Your position stays on the board. Choose your colour and the computer's strength. No clock."):t("Five levels, from a gentle opponent to an engine that forgives nothing.");
+}
 /* Animation des deplacements : activee par defaut, desactivable dans les
    preferences. Le reglage est relu au demarrage depuis le stockage local. */
 let animOn=true;
@@ -1501,7 +1514,7 @@ function majLayoutSolo(){
 function updatePlayBoardVisibility(){
   const bw=document.querySelector(".board-wrap");
   if(!bw)return;
-  const hide=mode==="play"&&!gameStarted&&!(typeof pendingPlaySave!=="undefined"&&pendingPlaySave);
+  const hide=mode==="play"&&!gameStarted&&!positionAttente&&!(typeof pendingPlaySave!=="undefined"&&pendingPlaySave);
   bw.classList.toggle("hide",hide);
   if(mode==="play"){ const bt=$("boardTools"); if(bt)bt.classList.toggle("hide",hide); }
   majLayoutSolo();
@@ -1979,12 +1992,13 @@ function setupGame(){
   if(typeof isReviewGame!=="undefined")isReviewGame=false;
   if(typeof clearAnalysis==="function")clearAnalysis();
   if(typeof gameStartFen!=="undefined")gameStartFen=null;
-  game=new Game();sanList=[];lastMove=null;selected=-1;marks={};busy=false;
+  game=positionAttente?new Game(positionAttente):new Game();sanList=[];lastMove=null;selected=-1;marks={};busy=false;
   reviewGame=null;reviewLast=null;
   flipped=myColor===B;
   clock={enabled:false,w:0,b:0,inc:0,active:null,last:0,flagged:null};
   clockHist=[];
   mainGame=null;
+  positionHabiller();
   refreshGame();
   const s=$("status");s.className="status";
 }
@@ -2023,7 +2037,9 @@ function newGame(){
   pendingNoClock=false;
   const s=$("status");s.className="status";
   const tcTxt=cat==="none"?t("No clock"):tcLabel(cat,item)+" "+t(cat.charAt(0).toUpperCase()+cat.slice(1));
-  s.textContent=myColor===W?t("New game, {tc}. You start.",{tc:tcTxt}):t("New game, {tc}. The computer opens.",{tc:tcTxt});
+  /* Le trait, pas la couleur : depuis une position de l'editeur, les Noirs
+     peuvent avoir le trait (12/12). */
+  s.textContent=game.turn===myColor?t("New game, {tc}. You start.",{tc:tcTxt}):t("New game, {tc}. The computer opens.",{tc:tcTxt});
   mainGame=null;
   refreshGame();
   if(typeof focusBoard==="function")focusBoard();
@@ -2044,7 +2060,7 @@ function newGame(){
   awaitingStart=false;
   skipReady=false;
   SON.debut();
-  if(myColor===B){$("status").textContent=t("The computer is thinking…");lancerOrdi();}
+  if(game.turn!==myColor){$("status").textContent=t("The computer is thinking…");lancerOrdi();}
 }
 let resignTimer=null;
 function disarmResign(){
@@ -3897,7 +3913,9 @@ ecranDeclarer("home",{blocs:["pane-home"],commun:true,ouvrir(){renderProgress();
 ecranDeclarer("play",{onglets:["tab-play","tab-jouer"],blocs:["pane-play"],plateau:true,commun:true,ouvrir(opts){
   /* Partie importee (Analyser, « Charger une partie ») : elle se pose elle-meme
      (ui2.js) ; ni reprise de la partie sauvegardee, ni nouvelle partie. */
+  if(!(opts&&opts.position)&&positionAttente){positionAttente=null;positionHabiller();}
   if(opts&&opts.revue){}
+  else if(opts&&opts.position)setupGame();
   else if(opts.fresh)newGame();
   else if(mainGame&&mainStarted){game=mainGame;sanList=mainSan;lastMove=mainLast;gameStarted=true;flipped=mainFlipped;selected=-1;marks={};refreshGame();
       /* Coup de l'ordinateur interrompu par le changement d'onglet (lancerOrdi). */
@@ -4007,7 +4025,13 @@ if($("adapteNiveau"))$("adapteNiveau").addEventListener("click",()=>{
   if(typeof renderClocks==="function")renderClocks();
 });
 syncForce();
-$("btnNew").onclick=()=>{if(gameStarted)setupGame();else newGame();};
+$("btnNew").onclick=()=>{
+  if(gameStarted){setupGame();return;}
+  /* Depuis une position de l'editeur : elle part, sans pendule (avant
+     newGame, dont les enveloppes lisent pendingStartFen). */
+  if(positionAttente){pendingStartFen=positionAttente;pendingNoClock=true;positionAttente=null;positionHabiller();}
+  newGame();
+};
 /* Depuis la revue : revenir aux reglages, ou rejouer tout de suite avec les memes. */
 if($("btnRevueNouvelle"))$("btnRevueNouvelle").onclick=()=>{
   setupGame();

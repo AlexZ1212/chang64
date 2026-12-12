@@ -1926,5 +1926,8 @@ module.exports = {
 "See the summary →":"Lihat ringkasan →",
 /* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
 "Elo by time control":"Elo per kontrol waktu",
-"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid, dan Klasik masing-masing punya Elo sendiri. Rapid, yang juga menghitung partai tanpa jam, adalah Elo utamamu: angka di atas, lencanamu, dan profilmu memakainya. Blitz dan Klasik dimulai darinya."
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid, dan Klasik masing-masing punya Elo sendiri. Rapid, yang juga menghitung partai tanpa jam, adalah Elo utamamu: angka di atas, lencanamu, dan profilmu memakainya. Blitz dan Klasik dimulai darinya.",
+/* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
+"From your position":"Dari posisimu",
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Posisimu tetap di papan. Pilih warnamu dan kekuatan komputer. Tanpa jam."
 };

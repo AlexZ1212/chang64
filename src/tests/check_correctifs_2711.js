@@ -201,17 +201,38 @@ const LANGUES = ["fr", "en", "es", "pt", "de", "ru", "it", "tr", "pl", "id"];
     ev("setMode('home')");
   }
 
-  console.log("--- 10. Force de l'ordinateur depuis Analyser ---");
+  console.log("--- 10. Depuis une position : l'ecran d'avant-partie de Jouer (12/12, choix A) ---");
   {
-    const r = $("editLevel");
-    T("cinq forces, avec leur Elo, au-dessus de « Jouer contre l'ordinateur depuis ici »", r && r.children.length === 5 && !!r.closest(".btnrow") && (r.closest(".edit-force").compareDocumentPosition($("editPlay")) & w.Node.DOCUMENT_POSITION_FOLLOWING));
-    T("le titre est traduit", net(d.querySelector(".edit-force-titre").textContent) === "Force de l'ordinateur");
+    T("plus de ligne de force dans l'editeur", !$("editLevel") && !d.querySelector(".edit-force"));
+    const fen = "4k3/8/8/8/8/8/4P3/4K3 b - - 0 1";
     ev("setMode('edit')");
-    r.querySelector('[data-v="6"]').click();
-    T("choisir « Tout doux » ici le choisit pour la partie", ev("botLevel") === 6 && $("segLevel").querySelector('[data-v="6"]').getAttribute("aria-pressed") === "true");
-    $("segLevel").querySelector('[data-v="3"]').click();
-    T("et un choix fait dans Contre l'ordinateur se retrouve ici", r.querySelector('[data-v="3"]').getAttribute("aria-pressed") === "true");
-    T("« Jouer contre l'ordinateur depuis ici » joue a cette force", (ev("(function(){game=new Game();editTurnVal='w';$('editPlay').click();return botLevel})()")) === 3);
+    ev("game=new Game(" + JSON.stringify(fen) + ");editTurnVal='b'");
+    $("editPlay").click();
+    T("l'ecran d'avant-partie s'ouvre, partie pas lancee", ev("mode") === "play" && ev("gameStarted") === false && !$("settingsPanel").classList.contains("hide"));
+    T("ta position est sur l'echiquier, visible", ev("game.fen()") === fen && !d.querySelector(".board-wrap").classList.contains("hide"));
+    T("titre et phrase de l'ecran traduits", net($("ordiTitre").textContent) === "Depuis ta position" && /Sans pendule.$/.test(net($("ordiSous").textContent)));
+    T("pas de choix de cadence", w.getComputedStyle(d.querySelector("#settingsPanel .field-cadence")).display === "none");
+    T("couleur et force restent au choix", w.getComputedStyle($("segColor")).display !== "none" && w.getComputedStyle($("segLevel")).display !== "none");
+    $("segColor").querySelector('[data-v="w"]').click();
+    T("changer de couleur garde la position", ev("game.fen()") === fen && ev("myColor") === ev("W"));
+    $("segLevel").querySelector('[data-v="6"]').click();
+    $("btnNew").click();
+    T("« Lancer la partie » part de la position, sans pendule", ev("gameStarted") === true && ev("gameStartFen") === fen && ev("clock.enabled") === false);
+    T("les Noirs ont le trait et tu as les Blancs : l'ordinateur commence", /ordinateur/.test(net($("status").textContent)) && ev("busy") === true, $("status").textContent);
+    T("a la force choisie", ev("eloPartieFixe") === ev("eloSouhaite()") && ev("botLevel") === 6);
+    ev("setMode('home')");
+    ev("setMode('play')");
+    T("ouvrir Jouer autrement oublie la position", ev("positionAttente") === null && net($("ordiTitre").textContent) === "Contre l'ordinateur");
+    ev("setupGame()");
+    T("nouvelle partie normale : depart standard", ev("game.fen()") === ev("new Game().fen()"));
+    ev("setMode('edit')");
+    ev("game=new Game(" + JSON.stringify(fen) + ");editTurnVal='b'");
+    $("editPlay").click();
+    ev("typeof navRetourMaj==='function'&&navRetourMaj()");
+    const rt = $("retourEcran");
+    T("« ‹ Analyser » en haut du bloc", rt && !rt.hidden && net(rt.textContent) === "‹ Analyser", rt && rt.textContent);
+    if (rt) rt.click();
+    T("et il ramene a l'editeur, la position intacte", ev("mode") === "edit" && ev("game.fen()") === fen);
     ev("setMode('home')");
   }
 

@@ -1926,5 +1926,8 @@ module.exports = {
 "See the summary →":"Özete git →",
 /* Un Elo par cadence contre l'ordinateur (2026-12-08, decisions d'Alexandre). */
 "Elo by time control":"Tempoya göre Elo",
-"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid ve Klasik'in her birinin kendi Elo'su var. Saatsiz oyunları da sayan Rapid, ana Elo'ndur: yukarıdaki sayılar, rozetlerin ve profilin onu kullanır. Blitz ve Klasik ondan başlar."
+"Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid ve Klasik'in her birinin kendi Elo'su var. Saatsiz oyunları da sayan Rapid, ana Elo'ndur: yukarıdaki sayılar, rozetlerin ve profilin onu kullanır. Blitz ve Klasik ondan başlar.",
+/* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
+"From your position":"Kendi pozisyonundan",
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Pozisyonun tahtada kalır. Rengini ve bilgisayarın gücünü seç. Saatsiz."
 };

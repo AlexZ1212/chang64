@@ -7,7 +7,7 @@
   "Quand une fonction migre : l ajouter a migrees et a points, puis resserrer."
  ],
  "depart": 149,
- "total": 78,
+ "total": 77,
  "migrees": [
   "setMode",
   "finishPuzzle",
@@ -110,7 +110,6 @@
   "setupGame": 1,
   "shareButtons": 1,
   "showCode": 1,
-  "syncForce": 1,
   "toggleFlip": 1,
   "undoGame": 1,
   "window.storage.set": 1

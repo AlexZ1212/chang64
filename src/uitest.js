@@ -3,7 +3,21 @@ const { JSDOM } = require("jsdom");
 
 const html = fs.readFileSync(require("path").join(__dirname,"site-index.html"), "utf8");
 const errors = [];
-const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true });
+/* Ajoute le 12/12 : la banque d'exercices se charge par fetch, et jsdom n'a
+   pas de reseau. Sans ce stub, exQuest restait sur "Loading…" et la boucle
+   "5 exercices enchaines" tombait sur un enonce vide (faux negatif). Meme
+   mecanique que uitest6.js et uitest7.js : les fichiers sont servis depuis
+   le disque, comme le ferait Cloudflare. */
+const SITE = require("path").join(__dirname, "site");
+const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://chang64.com/",
+  beforeParse(w) {
+    w.fetch = u => {
+      const p = SITE + String(u).replace(/^https?:\/\/[^/]+/, "");
+      return fs.existsSync(p)
+        ? Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, "utf8"))) })
+        : Promise.resolve({ ok: false, status: 404 });
+    };
+  } });
 const w = dom.window;
 w.addEventListener("error", e => errors.push("window error: " + e.message));
 const origErr = console.error;

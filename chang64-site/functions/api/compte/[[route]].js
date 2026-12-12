@@ -1016,8 +1016,16 @@ async function rLienConnexion(d, env, now) {
    Limites, pour qu'on ne puisse pas inonder quelqu'un : 20 envois par jour,
    3 defis en attente vers un meme membre, 30 en attente dans une boite.
    Le destinataire peut effacer un defi recu, l'auteur un defi envoye. */
-const defiExos = x => typeof x === "string" && /^[0-9a-z]{20}$/.test(x);
-const defiScore = x => typeof x === "string" && /^[012]{5}$/.test(x);
+/* Duel de Sprint et de Coordonnees (2026-12-12, duel_jeux.js), dans la meme
+   table, sans colonne nouvelle :
+   - exos : « s » + les exercices du Sprint (4 caracteres chacun, 120 au plus),
+     ou « c » + une graine de 6 caracteres + w ou b (la vue des Coordonnees) ;
+   - r : « reussites-erreurs » (par exemple 14-1) ; t : 0.
+   Le plus de reussites gagne ; a egalite, le moins d'erreurs. */
+const defiExos = x => typeof x === "string" && (/^[0-9a-z]{20}$/.test(x) || /^s(?:[0-9a-z]{4}){1,150}$/.test(x) || /^c[0-9a-z]{6}[wb]$/.test(x));
+const defiJeu = exos => String(exos).length !== 20;
+const defiScoreJeu = x => typeof x === "string" && /^[0-9]{1,3}-[0-9]{1,3}$/.test(x);
+const defiScore = (x, jeu) => jeu ? defiScoreJeu(x) : typeof x === "string" && /^[012]{5}$/.test(x);
 const defiTemps = x => Number.isInteger(x) && x >= 0 && x <= 35999;
 async function rDefis(s, env) {
   const lire = async (moi, autre) => (await env.DB.prepare(
@@ -1048,7 +1056,7 @@ async function rDefiDebloquer(s, d, env) {
   return json({ ok: true });
 }
 async function rDefiEnvoyer(s, d, env, now) {
-  if (!defiExos(d.exos) || !defiScore(d.r) || !defiTemps(d.t)) return erreur("requete", 400);
+  if (!defiExos(d.exos) || !defiScore(d.r, defiJeu(d.exos)) || !defiTemps(d.t)) return erreur("requete", 400);
   const c = await compteParPseudo(env, d.a);
   if (!c) return erreur("membre", 404);
   if (c.id === s.id) return erreur("soi", 400);
@@ -1082,6 +1090,11 @@ const duelTrouves = r => (String(r).match(/[12]/g) || []).length;
 function duelComparer(a, b) {
   return (duelPremiers(a.r) - duelPremiers(b.r)) || (duelTrouves(a.r) - duelTrouves(b.r)) || (b.t - a.t);
 }
+/* Sprint et Coordonnees : « reussites-erreurs ». */
+function duelJeuComparer(a, b) {
+  const [na, ea] = String(a).split("-").map(Number), [nb, eb] = String(b).split("-").map(Number);
+  return (na - nb) || (eb - ea);
+}
 async function duelCompter(env, auteur, destinataire, c) {
   const col = x => (x > 0 ? "duel_v" : x < 0 ? "duel_d" : "duel_n");
   try {
@@ -1092,13 +1105,15 @@ async function duelCompter(env, auteur, destinataire, c) {
   } catch (e) {}
 }
 async function rDefiRepondre(s, d, env, now) {
-  if (!Number.isInteger(d.id) || !defiScore(d.r) || !defiTemps(d.t)) return erreur("requete", 400);
-  /* Seul le destinataire repond, et une seule fois. */
+  const jeu = defiScoreJeu(d.r);
+  if (!Number.isInteger(d.id) || !defiScore(d.r, jeu) || !defiTemps(d.t)) return erreur("requete", 400);
+  /* Seul le destinataire repond, et une seule fois, avec un score du meme
+     type que le duel (exos de 20 caracteres : duel d'exercices). */
   const r = await env.DB.prepare(
-    "UPDATE defis SET r2 = ?3, t2 = ?4, repondu = ?5 WHERE id = ?1 AND a = ?2 AND r2 IS NULL RETURNING id, de, r1, t1"
-  ).bind(d.id, s.id, d.r, d.t, now).first();
+    "UPDATE defis SET r2 = ?3, t2 = ?4, repondu = ?5 WHERE id = ?1 AND a = ?2 AND r2 IS NULL AND (length(exos) = 20) = ?6 RETURNING id, de, r1, t1"
+  ).bind(d.id, s.id, d.r, d.t, now, jeu ? 0 : 1).first();
   if (!r) return erreur("defi", 404);
-  await duelCompter(env, r.de, s.id, duelComparer({ r: r.r1, t: r.t1 }, { r: d.r, t: d.t }));
+  await duelCompter(env, r.de, s.id, jeu ? duelJeuComparer(r.r1, d.r) : duelComparer({ r: r.r1, t: r.t1 }, { r: d.r, t: d.t }));
   return json({ ok: true });
 }
 async function rDefiSupprimer(s, d, env) {

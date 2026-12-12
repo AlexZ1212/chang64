@@ -44,6 +44,9 @@ new_sqlite_classes = ["Partie"]
 # ce Worker n'ecrit que la table invitations et, a la fin d'une partie, les
 # trois compteurs direct_v, direct_n, direct_d des deux joueurs, ainsi que leur
 # Elo entre membres (colonnes elo et elo_n, 2026-11-21).
+# Depuis le 2026-12-03 il ecrit aussi, a la fin d'une partie classee en direct,
+# une ligne dans la table parties_gardees (gardee 30 jours, effacee par le
+# passage de chaque heure) ; sans la table, rien n'est garde.
 [[d1_databases]]
 binding = "DB"
 database_name = "chang64-difficulte"

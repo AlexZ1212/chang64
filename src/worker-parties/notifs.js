@@ -227,6 +227,41 @@ const TEXTES = {
     fin: ["Permainan selesai", "Permainanmu melawan {adv} sudah selesai. Yuk, lihat hasilnya."],
     tournoi: [["Turnamen Sabtu", "Turnamen Minggu"], "Turnamen dimulai 10 menit lagi. Kamu sudah bisa masuk."] }
 };
+/* Avis entre membres (2026-12-12, choix A d'Alexandre) : defi (un membre te
+   lance un duel : d'exercices e, de Chang Sprint s, de Coordonnees c),
+   defiFini (le membre que tu as defie a joue), direct (une invitation a une
+   partie en direct). Noms des modes : ceux de l'application (langues/<l>/app.js). */
+const TEXTES_MEMBRES = {
+  en: { defi: ["{adv} challenges you", { e: "A puzzle duel: play the same puzzles and beat the score.", s: "A Chang Sprint duel: play the same run and beat the score.", c: "A Coordinates duel: play the same run and beat the score." }],
+    defiFini: ["{adv} took up your challenge", "Come and see who won."], direct: ["{adv} invites you", "A live game, right now."] },
+  fr: { defi: ["{adv} te défie", { e: "Un duel d'exercices : joue les mêmes et bats son score.", s: "Un duel de Chang Sprint : joue la même série et bats son score.", c: "Un duel de Coordonnées : joue la même série et bats son score." }],
+    defiFini: ["{adv} a relevé ton défi", "Viens voir qui a gagné."], direct: ["{adv} t'invite", "Une partie en direct, tout de suite."] },
+  es: { defi: ["{adv} te reta", { e: "Un duelo de ejercicios: juega los mismos y supera su puntuación.", s: "Un duelo de Chang Sprint: juega la misma serie y supera su puntuación.", c: "Un duelo de Coordenadas: juega la misma serie y supera su puntuación." }],
+    defiFini: ["{adv} aceptó tu reto", "Ven a ver quién ganó."], direct: ["{adv} te invita", "Una partida en vivo, ahora mismo."] },
+  pt: { defi: ["{adv} desafia você", { e: "Um duelo de exercícios: jogue os mesmos e supere a pontuação.", s: "Um duelo de Chang Sprint: jogue a mesma série e supere a pontuação.", c: "Um duelo de Coordenadas: jogue a mesma série e supere a pontuação." }],
+    defiFini: ["{adv} aceitou seu desafio", "Venha ver quem ganhou."], direct: ["{adv} convida você", "Uma partida ao vivo, agora mesmo."] },
+  de: { defi: ["{adv} fordert dich heraus", { e: "Ein Aufgaben-Duell: Löse dieselben Aufgaben und übertriff das Ergebnis.", s: "Ein Chang-Sprint-Duell: Spiel dieselbe Serie und übertriff das Ergebnis.", c: "Ein Koordinaten-Duell: Spiel dieselbe Serie und übertriff das Ergebnis." }],
+    defiFini: ["{adv} hat deine Herausforderung angenommen", "Sieh nach, wer gewonnen hat."], direct: ["{adv} lädt dich ein", "Eine Live-Partie, jetzt sofort."] },
+  ru: { defi: ["{adv} вызывает тебя", { e: "Дуэль задач: реши те же задачи и превзойди результат.", s: "Дуэль Chang Sprint: пройди ту же серию и превзойди результат.", c: "Дуэль «Координаты»: пройди ту же серию и превзойди результат." }],
+    defiFini: ["{adv} принял твой вызов", "Посмотри, кто победил."], direct: ["{adv} приглашает тебя", "Партия вживую, прямо сейчас."] },
+  it: { defi: ["{adv} ti sfida", { e: "Un duello di esercizi: gioca gli stessi e batti il punteggio.", s: "Un duello di Chang Sprint: gioca la stessa serie e batti il punteggio.", c: "Un duello di Coordinate: gioca la stessa serie e batti il punteggio." }],
+    defiFini: ["{adv} ha accettato la tua sfida", "Vieni a vedere chi ha vinto."], direct: ["{adv} ti invita", "Una partita dal vivo, subito."] },
+  tr: { defi: ["{adv} sana meydan okuyor", { e: "Bir bulmaca düellosu: aynı bulmacaları çöz ve skoru geç.", s: "Bir Chang Sprint düellosu: aynı seriyi oyna ve skoru geç.", c: "Bir Koordinatlar düellosu: aynı seriyi oyna ve skoru geç." }],
+    defiFini: ["{adv} meydan okumanı kabul etti", "Gel, kimin kazandığına bak."], direct: ["{adv} seni davet ediyor", "Canlı bir oyun, hemen şimdi."] },
+  pl: { defi: ["{adv} rzuca ci wyzwanie", { e: "Pojedynek na zadania: rozwiąż te same i pobij wynik.", s: "Pojedynek w Chang Sprint: zagraj tę samą serię i pobij wynik.", c: "Pojedynek we Współrzędnych: zagraj tę samą serię i pobij wynik." }],
+    defiFini: ["{adv} przyjął twoje wyzwanie", "Zobacz, kto wygrał."], direct: ["{adv} cię zaprasza", "Partia na żywo, od razu."] },
+  id: { defi: ["{adv} menantangmu", { e: "Duel teka-teki: mainkan yang sama dan kalahkan skornya.", s: "Duel Chang Sprint: mainkan seri yang sama dan kalahkan skornya.", c: "Duel Koordinat: mainkan seri yang sama dan kalahkan skornya." }],
+    defiFini: ["{adv} menerima tantanganmu", "Yuk, lihat siapa yang menang."], direct: ["{adv} mengundangmu", "Permainan langsung, sekarang juga."] }
+};
+/* Le genre d'un duel d'apres sa serie (table defis, colonne exos) : 20 signes
+   pour un duel d'exercices, « s... » pour le Chang Sprint, « c... » pour les
+   Coordonnees (duel_jeux.js). */
+export function sorteDefi(exos) {
+  const x = String(exos || "");
+  return x[0] === "s" ? "s" : x[0] === "c" ? "c" : "e";
+}
+/* Les avis qui suivent l'interrupteur « Defis et invitations » (colonne defis). */
+export const GENRES_MEMBRES = ["defi", "defiFini", "direct"];
 /* Le titre et le corps d'un avis. d : { adv, cad, h? }. */
 export function composer(langue, genre, d) {
   const T = TEXTES[langue] || TEXTES.en;
@@ -237,6 +272,10 @@ export function composer(langue, genre, d) {
   if (genre === "invite" || genre === "fin") return { t: mettre(T[genre][0]), c: mettre(T[genre][1]) };
   if (genre === "rappel") return { t: mettre(T.rappel), c: mettre(T.attend) };
   if (genre === "tournoi") return { t: T.tournoi[0][d.dimanche ? 1 : 0], c: T.tournoi[1] };
+  if (GENRES_MEMBRES.includes(genre)) {
+    const M = (TEXTES_MEMBRES[langue] || TEXTES_MEMBRES.en)[genre];
+    return { t: mettre(M[0]), c: genre === "defi" ? M[1][d.sorte] || M[1].e : mettre(M[1]) };
+  }
   return { t: T.atoi, c: mettre(T[genre] || T.attend) };
 }
 
@@ -281,6 +320,17 @@ export async function jourPresent(env, now) {
   try { await env.DB.prepare("SELECT jour FROM abonnements LIMIT 1").first(); jourVu = true; } catch (e) {}
   return jourVu;
 }
+/* Avis entre membres (2026-12-12) : la colonne abonnements.defis existe-t-elle ?
+   Ajoutee a la main ; sans elle, aucun avis de defi ni d'invitation en direct,
+   et le reste marche comme avant. */
+let defisVu = false, defisRegarde = 0;
+export async function defisPresent(env, now) {
+  if (defisVu) return true;
+  if (now - defisRegarde < 600e3) return false;
+  defisRegarde = now;
+  try { await env.DB.prepare("SELECT defis FROM abonnements LIMIT 1").first(); defisVu = true; } catch (e) {}
+  return defisVu;
+}
 /* La cle publique a donner a la page, ou null tant que tout n'est pas en place. */
 export async function cleSiPret(env, now) {
   try { return pret(env) && await tablePresente(env, now) ? propre(env.VAPID_PUBLIQUE) : null; } catch (e) { return null; }
@@ -288,22 +338,28 @@ export async function cleSiPret(env, now) {
 /* Les appareils d'un membre. Un abonnement ne vaut que tant que la session
    qui l'a pris existe : se deconnecter d'un appareil suffit a ne plus y
    recevoir les avis du compte. */
-async function appareils(env, compte) {
+/* col : l'interrupteur qui decide, corr (la correspondance) ou defis (defis et
+   invitations en direct, 2026-12-12). */
+async function appareils(env, compte, col) {
   return (await env.DB.prepare(
     "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau FROM abonnements a JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id " +
-    "WHERE a.compte_id = ?1 AND a.corr = 1 ORDER BY a.cree DESC LIMIT ?2"
+    "WHERE a.compte_id = ?1 AND a." + (col === "defis" ? "defis" : "corr") + " = 1 ORDER BY a.cree DESC LIMIT ?2"
   ).bind(compte, APPAREILS_MAX).all()).results || [];
 }
 async function pousser(env, a, genre, d, now) {
   const texte = composer(a.langue, genre, d);
   const reste = d.ech ? Math.max(3600, Math.floor((d.ech - now) / 1000)) : 86400;
+  const membres = genre === "defi" || genre === "defiFini";
   const etat = await envoyer(env, a, { t: texte.t, c: texte.c, id: d.partie || "", g: genre, l: LANGUES.includes(a.langue) ? a.langue : "en" }, {
-    now, sujet: (genre === "invite" ? "i" : "p") + (d.partie || ""),
-    ttl: genre === "rappel" ? Math.min(reste, 6 * 3600) : genre === "fin" ? 2 * 86400 : Math.min(reste, 86400),
+    now, sujet: membres ? "d" + (d.defi || "") : (genre === "invite" || genre === "direct" ? "i" : "p") + (d.partie || ""),
+    /* Un defi attend des jours : l'avis vit deux jours. Une invitation en
+       direct ne vaut que le temps qu'elle reste ouverte (ech). */
+    ttl: genre === "rappel" ? Math.min(reste, 6 * 3600) : genre === "fin" || membres ? 2 * 86400 :
+      genre === "direct" ? Math.max(60, Math.floor(((d.ech || now) - now) / 1000)) : Math.min(reste, 86400),
     /* Apple ne livre tout de suite que l urgence high : en normal, un iPhone
        verrouille garde l avis pour plus tard (essai reel du 29/11). La fin
        d une partie peut attendre. */
-    urgence: genre === "fin" ? "normal" : "high"
+    urgence: genre === "fin" || genre === "defiFini" ? "normal" : "high"
   });
   if (etat === "parti") { try { await env.DB.prepare("DELETE FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).run(); } catch (e) {} }
   return etat === "ok" ? 1 : 0;
@@ -311,12 +367,16 @@ async function pousser(env, a, genre, d, now) {
 /* Previent un membre tout de suite, sur chacun de ses appareils ou il ne
    fait pas nuit (les autres seront servis le matin par rattraper). Ne leve
    jamais d'erreur : une panne ici ne doit pas toucher la partie.
-   genre : tour | debut | invite | fin ; d : { adv, cad, partie, ech? }. */
+   genre : tour | debut | invite | fin ; d : { adv, cad, partie, ech? }.
+   Entre membres (2026-12-12) : defi | defiFini ({ adv, sorte, defi }) et
+   direct ({ adv, partie, ech }), seulement sur les appareils qui les veulent. */
 export async function prevenir(env, compte, genre, d, now) {
   try {
     if (!compte || !env || !env.DB || !pret(env)) return 0;
+    const membres = GENRES_MEMBRES.includes(genre);
+    if (membres && !(await defisPresent(env, now))) return 0;
     let n = 0;
-    const liste = await appareils(env, compte);
+    const liste = await appareils(env, compte, membres ? "defis" : "corr");
     try { console.log("notif", genre, "appareils", liste.length); } catch (x) {}
     for (const a of liste) {
       if (nuit(now, a.fuseau)) continue;
@@ -344,6 +404,14 @@ export function aRattraper(x, dernier, now) {
     if (apresLaNuit(x.ech - CORR_GARDE)) out.push({ genre: "fin", adv });
   }
   return out.filter(e => e.adv);
+}
+/* Le meme calcul pour un defi (2026-12-12). Fonction pure.
+   x : { fuseau, recu (1 : il m'est lance, 0 : il a ete releve), cree, repondu }. */
+export function defiARattraper(x, dernier, now) {
+  const t = x.recu ? x.cree : x.repondu;
+  if (!t || !nuit(t, x.fuseau)) return [];
+  const r = reveil(t, x.fuseau);
+  return r > dernier && r <= now ? [{ genre: x.recu ? "defi" : "defiFini" }] : [];
 }
 /* Le balayage de chaque heure : les avis de la nuit, a 8 h, et les rappels.
    Une lecture de la base, aucune ecriture (sauf un abonnement disparu, qu'on
@@ -383,6 +451,29 @@ export async function rattraper(env, dernier, now) {
         n += await pousser(env, x, e.genre, { adv: e.adv, cad: x.cad, partie: x.partie, h: e.h, ech: e.genre === "fin" ? 0 : x.ech }, now);
       }
     }
+    /* Les defis de la nuit (2026-12-12) : un defi recu ou un defi releve
+       pendant la nuit de l'appareil part a 8 h, un seul de chaque sorte par
+       appareil et par matin. Ceux du jour sont partis tout de suite (route
+       notifs, avis). */
+    if (await defisPresent(env, now)) {
+      const dl = (await env.DB.prepare(
+        "SELECT a.endpoint, a.p256dh, a.auth, a.langue, a.fuseau, d.id, d.exos, d.cree, d.repondu, CASE WHEN a.compte_id = d.a THEN 1 ELSE 0 END AS recu, c.pseudo AS adv " +
+        "FROM defis d JOIN abonnements a ON (a.compte_id = d.a AND d.r2 IS NULL AND d.cree > ?1) OR (a.compte_id = d.de AND d.repondu > ?1) " +
+        "JOIN jetons j ON j.hash = a.jeton AND j.compte_id = a.compte_id JOIN comptes c ON c.id = (CASE WHEN a.compte_id = d.a THEN d.de ELSE d.a END) " +
+        "WHERE a.defis = 1 ORDER BY d.id LIMIT 400"
+      ).bind(debut).all()).results || [];
+      const servis = new Set();
+      for (const x of dl) {
+        for (const e of defiARattraper(x, dernier, now)) {
+          if (envois >= ENVOIS_PAR_BALAYAGE) return n;
+          const cle = x.endpoint + "|" + e.genre;
+          if (servis.has(cle)) continue;
+          servis.add(cle);
+          envois++;
+          n += await pousser(env, x, e.genre, { adv: x.adv, sorte: sorteDefi(x.exos), defi: x.id }, now);
+        }
+      }
+    }
     return n;
   } catch (e) { return 0; }
 }
@@ -393,6 +484,8 @@ export async function rattraper(env, dernier, now) {
         rappel des tournois ; 1 si absent, comme avant le 01/12)
         (jour : 1 = le rappel de l'exercice du jour sur cet appareil, 0 = non ;
         absent, il reste comme il etait)
+        (defis : 1 = les defis et les invitations en direct sur cet appareil,
+        0 = non ; absent, il reste comme il etait ; 2026-12-12)
    POST { retirer: endpoint }                                    il ne le veut plus
    POST { rappel: 0 a 3 }   le rappel des tournois du compte (1 samedi,
         2 dimanche, 3 les deux, 0 aucun). Une ligne par membre, aucun texte.
@@ -427,15 +520,21 @@ export async function notifsEcrire(env, s, d, now) {
        (1) ou non (0). Sans la colonne, on ne peut pas le promettre. */
     const avecJour = await jourPresent(env, now);
     if (a.jour === 1 && !avecJour) return { erreur: "indisponible", statut: 503 };
+    /* Defis et invitations en direct (2026-12-12) : meme regle, colonne defis. */
+    const avecDefis = await defisPresent(env, now);
+    if (a.defis === 1 && !avecDefis) return { erreur: "indisponible", statut: 503 };
+    const plus = [].concat(avecJour ? ["jour"] : [], avecDefis ? ["defis"] : []);
     /* Rien n'a change depuis la derniere visite : aucune ecriture. */
-    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau, corr" + (avecJour ? ", jour" : "") + " FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
-    /* Une page d'avant le 06/12 ne dit rien du rappel : il reste comme il etait. */
-    const jour = a.jour === 1 ? 1 : a.jour === 0 ? 0 : deja && deja.compte_id === s.id && deja.jour === 1 ? 1 : 0;
-    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau && deja.corr === corr && (!avecJour || deja.jour === jour)) return { ok: true };
+    const deja = await env.DB.prepare("SELECT compte_id, jeton, p256dh, auth, langue, fuseau, corr" + plus.map(c => ", " + c).join("") + " FROM abonnements WHERE endpoint = ?1").bind(a.endpoint).first();
+    /* Une page d'avant le 06/12 (ou le 12/12) ne dit rien du rappel (ou des
+       defis) : il reste comme il etait. */
+    const garde = (v, col) => v === 1 ? 1 : v === 0 ? 0 : deja && deja.compte_id === s.id && deja[col] === 1 ? 1 : 0;
+    const vals = { jour: garde(a.jour, "jour"), defis: garde(a.defis, "defis") };
+    if (deja && deja.compte_id === s.id && deja.jeton === s.jeton && deja.p256dh === a.p256dh && deja.auth === a.auth && deja.langue === langue && deja.fuseau === fuseau && deja.corr === corr && plus.every(c => deja[c] === vals[c])) return { ok: true };
     await env.DB.prepare(
-      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree, corr" + (avecJour ? ", jour" : "") + ") VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9" + (avecJour ? ", ?10" : "") + ") " +
-      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8, corr = ?9" + (avecJour ? ", jour = ?10" : "")
-    ).bind(...[a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now, corr].concat(avecJour ? [jour] : [])).run();
+      "INSERT INTO abonnements (endpoint, compte_id, jeton, p256dh, auth, langue, fuseau, cree, corr" + plus.map(c => ", " + c).join("") + ") VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9" + plus.map((c, i) => ", ?" + (10 + i)).join("") + ") " +
+      "ON CONFLICT(endpoint) DO UPDATE SET compte_id = ?2, jeton = ?3, p256dh = ?4, auth = ?5, langue = ?6, fuseau = ?7, cree = ?8, corr = ?9" + plus.map((c, i) => ", " + c + " = ?" + (10 + i)).join("")
+    ).bind(...[a.endpoint, s.id, s.jeton, a.p256dh, a.auth, langue, fuseau, now, corr].concat(plus.map(c => vals[c]))).run();
     /* Cinq appareils au plus par membre : les plus anciens laissent la place. */
     if (!deja || deja.compte_id !== s.id) {
       await env.DB.prepare("DELETE FROM abonnements WHERE compte_id = ?1 AND endpoint NOT IN (SELECT endpoint FROM abonnements WHERE compte_id = ?1 ORDER BY cree DESC LIMIT ?2)").bind(s.id, APPAREILS_MAX).run();
@@ -480,5 +579,5 @@ export async function rappelEnvoyer(env, a, t, now) {
 }
 
 /* Pour les tests : repartir d'un serveur qui n'a encore rien vu. */
-export function _oublier() { tableVue = false; tableRegardee = 0; jourVu = false; jourRegarde = 0; jetons.clear(); }
+export function _oublier() { tableVue = false; tableRegardee = 0; jourVu = false; jourRegarde = 0; defisVu = false; defisRegarde = 0; jetons.clear(); }
 export const _essai = { TEXTES, DELAIS, APPAREILS_MAX, ENVOIS_PAR_BALAYAGE, minutes };

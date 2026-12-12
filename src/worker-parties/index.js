@@ -90,7 +90,7 @@
  *   {t:"erreur", e:"limite"|"coup"}.
  */
 import moteur from "../engine.js";
-import { prevenir, rattraper, cleSiPret, notifsEcrire, jourPresent, sorteDefi } from "./notifs.js";
+import { prevenir, rattraper, cleSiPret, notifsEcrire, jourPresent, sorteDefi, defisPresent } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
@@ -547,6 +547,8 @@ async function repondre(request, env, ctx) {
     if (cle) rep.push = cle;
     /* Le rappel de l'exercice du jour peut etre propose (colonne en place). */
     if (cle && await jourPresent(env, now)) rep.pushJour = 1;
+    /* Les defis et invitations en direct peuvent etre proposes (2026-12-12). */
+    if (cle && await defisPresent(env, now)) rep.pushDefis = 1;
     return json(rep);
   }
 

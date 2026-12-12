@@ -1954,5 +1954,15 @@ module.exports = {
 "Score to beat: {n}":"Нужно побить: {n}",
 "Challenge a friend":"Вызвать друга",
 "{n} mistake":"{n} ошибка",
-"{n} mistakes":{"one":"{n} ошибка","few":"{n} ошибки","many":"{n} ошибок","other":"{n} ошибки"}
+"{n} mistakes":{"one":"{n} ошибка","few":"{n} ошибки","many":"{n} ошибок","other":"{n} ошибки"},
+/* Notifications par type, defis notifies, liste « A faire » (2026-12-12, notifs_reglages.js). */
+"Notifications":"Уведомления",
+"When it's my turn in a correspondence game":"Когда мой ход в партии по переписке",
+"Duels and live invitations from members":"Вызовы и приглашения на живые партии",
+"Weekend tournaments":"Турниры выходных",
+"To do":"Ждёт тебя",
+"To do: {n}":"Ждёт тебя: {n}",
+"{name} challenges you":"{name} вызывает тебя",
+"{name} took up your challenge":"{name} принял твой вызов",
+"Notify me when they answer":"Сообщить мне об ответе"
 };

@@ -79,6 +79,7 @@ function morceaux() {
     /* Notifications de la correspondance (2026-11-28) : l'interrupteur et la carte. */
     ["notifs", fs.readFileSync(path.join(__dirname, "notifs.js"), "utf8")],
     ["rappel_jour", fs.readFileSync(path.join(__dirname, "rappel_jour.js"), "utf8")],
+    ["notifs_reglages", fs.readFileSync(path.join(__dirname, "notifs_reglages.js"), "utf8")],
     /* Le rythme des invitations (2026-11-29, lot 5A) : apres direct_ecran et corr. */
     ["guet", fs.readFileSync(path.join(__dirname, "guet.js"), "utf8")],
     /* Coups prepares a l'avance et fleches au clic droit (2026-11-21). */

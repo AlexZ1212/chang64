@@ -1954,5 +1954,15 @@ module.exports = {
 "Score to beat: {n}":"Puntuación a superar: {n}",
 "Challenge a friend":"Retar a un amigo",
 "{n} mistake":"{n} error",
-"{n} mistakes":"{n} errores"
+"{n} mistakes":"{n} errores",
+/* Notifications par type, defis notifies, liste « A faire » (2026-12-12, notifs_reglages.js). */
+"Notifications":"Notificaciones",
+"When it's my turn in a correspondence game":"Cuando me toca en una partida por correspondencia",
+"Duels and live invitations from members":"Retos e invitaciones en vivo de los miembros",
+"Weekend tournaments":"Torneos del fin de semana",
+"To do":"Pendiente",
+"To do: {n}":"Pendiente: {n}",
+"{name} challenges you":"{name} te reta",
+"{name} took up your challenge":"{name} aceptó tu reto",
+"Notify me when they answer":"Avisarme cuando responda"
 };

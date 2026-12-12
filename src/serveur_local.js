@@ -47,6 +47,16 @@ if (require.main === module) {
     Date.now = () => vrai() + ecart;
   }
   const env = { DB: fausseD1(), TOURNOIS: process.env.TOURNOIS || "1" };
+  /* Notifications d'essai (2026-12-12) : CHANG64_VAPID=essai tire des cles
+     VAPID en memoire, le temps du banc d'essai, pour que la page montre
+     interrupteurs et reglages. Rien ne part : chaque envoi est seulement
+     ecrit dans la console. */
+  if (process.env.CHANG64_VAPID === "essai") {
+    const k = require("crypto").generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey.export({ format: "jwk" });
+    env.VAPID_PUBLIQUE = Buffer.concat([Buffer.from([4]), Buffer.from(k.x, "base64url"), Buffer.from(k.y, "base64url")]).toString("base64url");
+    env.VAPID_PRIVEE = k.d;
+    env.NOTIFS_ENVOI = async url => { console.log("notification (essai) vers", new URL(url).host); return new Response(null, { status: 201 }); };
+  }
   /* Parties en direct (2026-11-19) : le Worker a part (worker-parties/) tourne
      ici dans le meme processus, sur un faux Cloudflare. Ses WebSockets sont
      servis a la main (pas de paquet en plus) : texte seulement, messages courts. */

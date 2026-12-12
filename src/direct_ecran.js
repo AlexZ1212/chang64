@@ -671,6 +671,7 @@ async function directGuetter() {
   directGuet = Date.now();
   const nouvelles = await directNouvelles(), liste = nouvelles.liste;
   if (nouvelles.ok && typeof corrRecu === "function") corrRecu(nouvelles.corr);
+  if (nouvelles.ok && typeof notifsDefisServeur === "function") notifsDefisServeur(nouvelles.pushDefis);
   if (nouvelles.ok && typeof notifsCle === "function") notifsCle(nouvelles.push);
   if (nouvelles.ok && typeof rjServeur === "function") rjServeur(nouvelles.pushJour);
   if (occupe()) return;

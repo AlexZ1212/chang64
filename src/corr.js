@@ -53,6 +53,7 @@ async function corrActualiser() {
   if (!(typeof estMembre === "function" && estMembre())) { corrRecu([]); return; }
   const n = await directNouvelles();
   if (n.ok) corrRecu(n.corr);
+  if (n.ok && typeof notifsDefisServeur === "function") notifsDefisServeur(n.pushDefis);
   if (n.ok && typeof notifsCle === "function") notifsCle(n.push);
   if (n.ok && typeof rjServeur === "function") rjServeur(n.pushJour);
 }
@@ -131,7 +132,10 @@ function corrEnPartie() {
 function corrCarre() {
   const b = $("carreParties"); if (!b) return;
   const p = typeof navPartie === "function" ? navPartie() : "", partie = !!p && mode !== p;
-  const n = partie ? 0 : (typeof corrNombre === "function" ? corrNombre() : 0);
+  /* 2026-12-12 : il compte aussi les defis a relever et les reponses pas
+     encore vues (notifs_reglages.js), et un appui ouvre la liste « A faire ». */
+  const nd = typeof nrNombreDefis === "function" ? nrNombreDefis() : 0;
+  const n = partie ? 0 : (typeof corrNombre === "function" ? corrNombre() : 0) + nd;
   const montrer = partie || (n > 0 && !corrEnPartie() && mode !== "jouer");
   const etat = partie ? "partie-" + p : "";
   if (b.hidden === !montrer && b.dataset.n === String(n) && (b.dataset.etat || "") === etat) return;
@@ -139,7 +143,8 @@ function corrCarre() {
   const nb = $("carreNombre"); if (nb) { nb.textContent = partie ? "" : n > 9 ? "9+" : n ? String(n) : ""; nb.classList.toggle("point", partie); }
   const c = $("carreDessin");
   if (c && typeof PICTOS !== "undefined") { const nom = p === "play" && partie ? "ordinateur" : "ami"; if (c.dataset.nom !== nom && PICTOS[nom]) { poserHtml(c, '<svg viewBox="-24 -24 48 48" focusable="false">' + PICTOS[nom] + "</svg>"); c.dataset.nom = nom; } }
-  b.setAttribute("aria-label", partie ? t("Game in progress: back to the game") : t(n === 1 ? "{n} game is waiting for you" : "{n} games are waiting for you", { n }));
+  b.setAttribute("aria-label", partie ? t("Game in progress: back to the game") : nd ? t("To do: {n}", { n }) : t(n === 1 ? "{n} game is waiting for you" : "{n} games are waiting for you", { n }));
+  if (!montrer && typeof nrListeFermer === "function") nrListeFermer();
 }
 function corrRendre() {
   const n = corrNombre();
@@ -193,7 +198,7 @@ if (typeof DIRECT_OUVERT !== "undefined" && DIRECT_OUVERT && document.getElement
   });
   /* Le carre : un appui mene a la liste ; il suit l'ecran et la partie en cours. */
   if ($("carreParties")) {
-    $("carreParties").addEventListener("click", () => { setMode("jouer"); if (typeof goTop === "function") goTop(); });
+    $("carreParties").addEventListener("click", () => { if (typeof nrCarreTouche === "function" && nrCarreTouche()) return; setMode("jouer"); if (typeof goTop === "function") goTop(); });
     setInterval(corrCarre, 1000);
   }
   /* Le temps restant avance tout seul, une fois par minute. */

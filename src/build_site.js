@@ -676,7 +676,7 @@ const GROUPES_PROGRAMME = [
   ["fonctions-socle", ["aiguillage", "lots", "engine", "pieces", "ui", "ui2"]],
   ["fonctions-ecrans", ["ui3", "badges", "menu", "objectif", "defis", "sprint", "coord_bandeau", "bilan", "duel", "duel_jeux", "themes", "webapp", "finales_jouables", "provision", "resultats_lot"]],
   ["fonctions-membres", ["compte", "elo", "direct", "direct_ecran", "corr", "notifs", "rappel_jour", "guet", "premove", "badges_membres",
-    "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "ouvertures", "signaler", "navigation", "reglages_rapides", "sansvoir"]]
+    "pictos", "jouer", "tournoi", "apprendre", "chemin_sections", "chemin_aussi", "parties", "analyser_erreurs", "ouvertures", "signaler", "navigation", "reglages_rapides", "sansvoir", "notifs_reglages"]]
 ];
 const PROGRAMME = PROG.decouper(UNITES_PROGRAMME.map(([n, c]) => [n, c.split("__NF__").join(NF).split("__NL__").join(NL).split("__NP__").join(NP)]), GROUPES_PROGRAMME);
 for (const [nom, code] of [["lecons", lecons]])
@@ -2691,7 +2691,8 @@ self.addEventListener("notificationclick",e=>{
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
   /* Rappel des tournois (2026-12-01) : l'arene. */
   /* Rappel de l'exercice du jour (2026-12-06) : l'exercice du jour. */
-  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Defis entre membres (2026-12-12) : les duels ; invitation en direct : la liste. */
+  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":d.g==="defi"||d.g==="defiFini"?"#defis-membres":id&&d.g!=="invite"&&d.g!=="direct"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

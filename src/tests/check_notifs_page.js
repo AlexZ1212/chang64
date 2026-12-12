@@ -430,7 +430,7 @@ const MEMBRE = "cp={pseudo:'Anna',cle:'anna',version:1,dev:'x',n:0,sync:0};";
     const prog = require("./outils/page_langue.js");
     T("notifs.js voyage dans le fichier des fonctions des membres", /function notifsRendre\(/.test(prog.fichierProg("app-fonctions-membres")) && /notifsBascule/.test(prog.fichierProg("app-demarrage")));
     const corr = fs.readFileSync(path.join(__dirname, "..", "corr.js"), "utf8");
-    T("corr.js ne porte que de petits appels vers notifs.js", (corr.match(/notifs[A-Z]\w+/g) || []).length <= 4 && !/PushManager|Notification\./.test(corr));
+    T("corr.js ne porte que de petits appels vers notifs.js", (corr.match(/notifs[A-Z]\w+/g) || []).length <= 6 /* 2026-12-12 : + notifsDefisServeur (deux mentions) */ && !/PushManager|Notification\./.test(corr));
   }
 
   console.log("\n=== " + ok + " OK, " + ko + " FAIL ===");

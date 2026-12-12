@@ -116,7 +116,7 @@ function djRepondreMembre(serie,adv,moi){
   const envoyer=async()=>{
     const r=await cpApi("POST","defi-repondre",{id:adv.membre,r:djScoreTexte(moi),t:0});
     const m=$("djRepMsg");if(!m)return;
-    if(r.s===200){m.textContent=t("Your answer has been sent to {name}.",{name:adv.nom});if(typeof cpdT!=="undefined")cpdT=0;if(typeof cpdCharger==="function")cpdCharger(true);return;}
+    if(r.s===200){m.textContent=t("Your answer has been sent to {name}.",{name:adv.nom});if(typeof notifsAvis==="function")notifsAvis("defiFini",adv.membre);if(typeof cpdT!=="undefined")cpdT=0;if(typeof cpdCharger==="function")cpdCharger(true);return;}
     if(r.s===404){m.textContent="";return;}
     poserHtml(m,echapper(t("Your answer could not be sent. Check your network."))+' <button type="button" class="linkbtn cp-lien" id="djReessayer">'+echapper(t("Try again"))+"</button>");
     const b=$("djReessayer");if(b)b.onclick=()=>{m.textContent=t("Syncing…");envoyer();};

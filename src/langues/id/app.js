@@ -1952,5 +1952,15 @@ module.exports = {
 "Score to beat: {n}":"Skor yang harus dikalahkan: {n}",
 "Challenge a friend":"Tantang teman",
 "{n} mistake":"{n} kesalahan",
-"{n} mistakes":"{n} kesalahan"
+"{n} mistakes":"{n} kesalahan",
+/* Notifications par type, defis notifies, liste « A faire » (2026-12-12, notifs_reglages.js). */
+"Notifications":"Notifikasi",
+"When it's my turn in a correspondence game":"Saat giliranku di permainan korespondensi",
+"Duels and live invitations from members":"Tantangan dan undangan langsung dari anggota",
+"Weekend tournaments":"Turnamen akhir pekan",
+"To do":"Menunggumu",
+"To do: {n}":"Menunggumu: {n}",
+"{name} challenges you":"{name} menantangmu",
+"{name} took up your challenge":"{name} menerima tantanganmu",
+"Notify me when they answer":"Beri tahu aku saat dia menjawab"
 };

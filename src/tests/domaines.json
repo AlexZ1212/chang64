@@ -175,7 +175,7 @@
         "check_recherche_membre", "check_tes_parties", "check_tournois_arene", "check_tournoi_classe_arene", "check_tournoi_classe_ecrans", "check_tournois_ecrans", "check_mes_tournois", "check_rappel_tournois", "check_rappel_jour"
       ],
       "sources": [
-        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/rappel_jour.js", "src/duel.js", "src/elo.js",
+        "src/direct.js", "src/direct_ecran.js", "src/corr.js", "src/parties.js", "src/notifs.js", "src/rappel_jour.js", "src/notifs_reglages.js", "src/duel.js", "src/elo.js",
         "src/worker-parties/**", "src/functions/api/classement.js",
         "src/functions/api/compte/**", "src/functions/api/groupe/regles.js", "src/functions/api/tournoi/regles.js", "src/badges_membres.js",
         "src/guet.js", "src/resultats_lot.js", "src/functions/api/resultat.js", "src/tournoi.js", "src/tournoi_ecrans.js", "src/mes_tournois.js"

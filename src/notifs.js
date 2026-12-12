@@ -108,7 +108,11 @@ async function notifsEnvoyer(sub, corr) {
   const j = sub.toJSON ? sub.toJSON() : {};
   if (!j.endpoint || !j.keys) return false;
   if (corr === undefined) corr = notifsChoix().v === "oui" ? 1 : 0;
-  const r = await directPoster("notifs", { abonner: { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau(), corr: corr, jour: notifsChoix().ej ? 1 : 0 } });
+  const a = { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, langue: LANG, fuseau: notifsFuseau(), corr: corr, jour: notifsChoix().ej ? 1 : 0 };
+  /* Defis et invitations en direct (2026-12-12, notifs_reglages.js). */
+  const df = typeof notifsDefisChamp === "function" ? notifsDefisChamp() : undefined;
+  if (df !== undefined) a.defis = df;
+  const r = await directPoster("notifs", { abonner: a });
   return !!(r && r.ok);
 }
 /* Le membre le demande : c'est ici, et seulement ici, que le navigateur pose
@@ -140,7 +144,7 @@ async function notifsCouper() {
   try {
     const sub = await notifsAbonnement(false);
     /* L'appareil sert encore au rappel des tournois ou a celui de l'exercice du jour : il reste abonne, sans les avis de la correspondance. */
-    if (sub && (notifsChoix().rt || notifsChoix().ej)) await notifsEnvoyer(sub, 0);
+    if (sub && (notifsChoix().rt || notifsChoix().ej || (typeof notifsBesoinAutre === "function" && notifsBesoinAutre("corr")))) await notifsEnvoyer(sub, 0);
     else if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
   } catch (e) {}
   const o = notifsChoix();
@@ -156,7 +160,7 @@ async function notifsCouper() {
    la page ne peut pas le savoir, elle redit donc l'abonnement une fois par
    chargement). Le serveur n'ecrit que si quelque chose a change. */
 async function notifsSuivre() {
-  if (notifsSuivi || notifsOccupe || !(notifsAllumees() || notifsRappelAllume() || (typeof rjAllume === "function" && rjAllume()))) return;
+  if (notifsSuivi || notifsOccupe || !(notifsAllumees() || notifsRappelAllume() || (typeof rjAllume === "function" && rjAllume()) || (typeof notifsDefisAllume === "function" && notifsDefisAllume()))) return;
   notifsSuivi = true;
   try {
     const sub = await notifsAbonnement(true);
@@ -191,7 +195,7 @@ async function notifsRappelAppareil(oui) {
       }
     } else {
       const o = notifsChoix(); o.rt = 0; notifsGarder(o);
-      if (o.v !== "oui" && !o.ej) {
+      if (o.v !== "oui" && !o.ej && !(typeof notifsBesoinAutre === "function" && notifsBesoinAutre("rt"))) {
         const sub = await notifsAbonnement(false);
         if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
       }
@@ -226,6 +230,8 @@ function notifsRendre() {
   notifsCarte();
   /* Le rappel de l'exercice du jour suit les memes cas (rappel_jour.js). */
   if (typeof rjRendre === "function") rjRendre();
+  /* Les reglages des Preferences aussi (notifs_reglages.js). */
+  if (typeof nrPrefsRendre === "function") nrPrefsRendre();
 }
 /* Notifications refusees : la marche a suivre pour cet appareil, repliee
    sous « Comment faire » (chemins relus le 29/11 dans l'aide d'Apple et de
@@ -301,6 +307,10 @@ function notifsToucher(d) {
   if (d.g === "tournoi") { if (typeof tnAllerAuTournoi === "function") tnAllerAuTournoi(); return; }
   /* Le rappel de l'exercice du jour : l'exercice du jour. */
   if (d.g === "jour") { try { setMode("puzzles", { daily: true }); if (typeof goTop === "function") goTop(); } catch (x) {} return; }
+  /* Un defi lance ou releve (2026-12-12) : les duels entre membres. */
+  if (d.g === "defi" || d.g === "defiFini") { try { if (typeof cpdCharger === "function") cpdCharger(true); menuOuvrir(); menuVue("defisMembres"); } catch (x) {} return; }
+  /* Une invitation en direct : l'onglet Jouer, ou l'invitation s'affiche. */
+  if (d.g === "direct") { try { setMode("jouer"); if (typeof directGuetter === "function") directGuetter(); if (typeof goTop === "function") goTop(); } catch (x) {} return; }
   try {
     if (typeof corrEnPartie === "function" && corrEnPartie()) { if (typeof corrActualiser === "function") corrActualiser(); return; }
     if (typeof d.id === "string" && /^[a-z2-9]{12}$/.test(d.id) && d.g !== "invite" && typeof corrOuvrir === "function") corrOuvrir(d.id);

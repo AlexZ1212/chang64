@@ -2,6 +2,49 @@
  {
   "d": "2026-12-12",
   "en": [
+   "Notified of duels",
+   "When a member challenges you to a duel, or takes up yours, you get a notification. A live game invitation too. In Preferences, choose what you want to be notified of, one switch at a time. The square at the bottom right lists everything waiting for you: games, invitations and duels."
+  ],
+  "fr": [
+   "Prévenu des défis",
+   "Quand un membre te lance un duel, ou relève le tien, tu reçois une notification. Une invitation à une partie en direct aussi. Dans les Préférences, tu choisis de quoi être prévenu, un interrupteur par sorte. Le carré en bas à droite liste tout ce qui t’attend : parties, invitations et défis."
+  ],
+  "es": [
+   "Avisos de los retos",
+   "Cuando un miembro te reta a un duelo, o acepta el tuyo, recibes una notificación. Una invitación a una partida en vivo, también. En Preferencias, eliges de qué quieres recibir avisos, un interruptor para cada tipo. El cuadro de abajo a la derecha muestra todo lo que te espera: partidas, invitaciones y retos."
+  ],
+  "pt": [
+   "Avisos dos desafios",
+   "Quando um membro desafia você para um duelo, ou aceita o seu, você recebe uma notificação. Um convite para uma partida ao vivo também. Em Preferências, você escolhe do que quer ser avisado, um botão para cada tipo. O quadrado no canto inferior direito mostra tudo o que espera por você: partidas, convites e desafios."
+  ],
+  "de": [
+   "Benachrichtigt bei Duellen",
+   "Wenn dich ein Mitglied zu einem Duell herausfordert oder deins annimmt, bekommst du eine Benachrichtigung. Bei einer Einladung zu einer Live-Partie auch. In den Einstellungen wählst du, wobei du benachrichtigt wirst, ein Schalter pro Art. Das Quadrat unten rechts zeigt alles, was auf dich wartet: Partien, Einladungen und Duelle."
+  ],
+  "ru": [
+   "Уведомления о вызовах",
+   "Когда участник вызывает тебя на дуэль или принимает твой вызов, приходит уведомление. Приглашение на живую партию тоже. В настройках выбери, о чём сообщать, по переключателю на каждый вид. Квадрат внизу справа показывает всё, что тебя ждёт: партии, приглашения и вызовы."
+  ],
+  "it": [
+   "Avvisi delle sfide",
+   "Quando un membro ti sfida a duello, o accetta la tua sfida, ricevi una notifica. Anche per un invito a una partita dal vivo. Nelle Preferenze scegli di cosa essere avvisato, un interruttore per tipo. Il quadrato in basso a destra elenca tutto ciò che ti aspetta: partite, inviti e sfide."
+  ],
+  "tr": [
+   "Düello bildirimleri",
+   "Bir üye seni düelloya davet ettiğinde ya da seninkini kabul ettiğinde bildirim alırsın. Canlı oyun davetinde de. Tercihler'de hangi bildirimleri istediğini seçersin, her tür için bir anahtar. Sağ alttaki kare seni bekleyen her şeyi gösterir: oyunlar, davetler ve düellolar."
+  ],
+  "pl": [
+   "Powiadomienia o wyzwaniach",
+   "Gdy członek wyzywa cię na pojedynek albo przyjmuje twoje wyzwanie, dostajesz powiadomienie. Przy zaproszeniu na partię na żywo też. W Preferencjach wybierasz, o czym chcesz być powiadamiany, jeden przełącznik na każdy rodzaj. Kwadrat w prawym dolnym rogu pokazuje wszystko, co na ciebie czeka: partie, zaproszenia i wyzwania."
+  ],
+  "id": [
+   "Notifikasi tantangan",
+   "Saat anggota menantangmu duel, atau menerima tantanganmu, kamu mendapat notifikasi. Undangan permainan langsung juga. Di Preferensi, pilih notifikasi yang kamu mau, satu sakelar untuk tiap jenis. Kotak di kanan bawah menampilkan semua yang menunggumu: permainan, undangan, dan tantangan."
+  ]
+ },
+ {
+  "d": "2026-12-12",
+  "en": [
    "Sprint and Coordinates duels",
    "At the end of a Chang Sprint or of Coordinates, “Challenge a friend” sends the same series, in the same order. Your friend tries to beat your score: most found wins, and if you are level, fewer mistakes wins. Send it by link, or to a member if you have an account."
   ],

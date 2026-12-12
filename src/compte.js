@@ -842,6 +842,7 @@ function cpaPoint(){
   const n=cpaDemandes().length,d=$("menuAmisDetail"),p=$("btnMenuPoint");
   if(d)d.textContent=n?String(n):"";
   if(p&&n)p.hidden=false;
+  if(typeof corrCarre==="function")corrCarre();
 }
 setTimeout(()=>{if(cp)cpaCharger();},6000);
 /* ---------- Defis entre membres ---------- */

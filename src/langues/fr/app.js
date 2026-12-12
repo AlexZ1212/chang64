@@ -1805,5 +1805,15 @@ module.exports = {
 "Score to beat: {n}":"Score à battre : {n}",
 "Challenge a friend":"Défier un ami",
 "{n} mistake":"{n} erreur",
-"{n} mistakes":{"one":"{n} erreur","other":"{n} erreurs"}
+"{n} mistakes":{"one":"{n} erreur","other":"{n} erreurs"},
+/* Notifications par type, defis notifies, liste « A faire » (2026-12-12, notifs_reglages.js). */
+"Notifications":"Notifications",
+"When it's my turn in a correspondence game":"Quand c'est à moi de jouer par correspondance",
+"Duels and live invitations from members":"Défis et invitations en direct des membres",
+"Weekend tournaments":"Tournois du week-end",
+"To do":"À faire",
+"To do: {n}":"À faire : {n}",
+"{name} challenges you":"{name} te défie",
+"{name} took up your challenge":"{name} a relevé ton défi",
+"Notify me when they answer":"Me prévenir de sa réponse"
 };

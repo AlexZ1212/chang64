@@ -71,7 +71,7 @@ async function rjCouper() {
   const o = notifsChoix(); o.ej = 0; o.ejc = 1; notifsGarder(o);
   try {
     const sub = await notifsAbonnement(false);
-    if (sub && (o.v === "oui" || o.rt)) await notifsEnvoyer(sub);
+    if (sub && (o.v === "oui" || o.rt || (typeof notifsBesoinAutre === "function" && notifsBesoinAutre("ej")))) await notifsEnvoyer(sub);
     else if (sub) { await directPoster("notifs", { retirer: sub.endpoint }); try { await sub.unsubscribe(); } catch (e) {} }
   } catch (e) {}
   rjOccupe = false;
@@ -100,6 +100,7 @@ function rjRendre() {
     else { $("rjAideTitre").textContent = t("How to fix it"); $("rjAideTexte").textContent = t(notifsAideEtapes()) + " " + t("Then come back here and turn the switch on."); }
   }
   rjCarte();
+  if (typeof nrPrefsRendre === "function") nrPrefsRendre();
 }
 
 /* ---------- La carte, une fois, apres un exercice du jour reussi ---------- */

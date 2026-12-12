@@ -1952,5 +1952,15 @@ module.exports = {
 "Score to beat: {n}":"Geçilecek skor: {n}",
 "Challenge a friend":"Bir arkadaşına meydan oku",
 "{n} mistake":"{n} hata",
-"{n} mistakes":"{n} hata"
+"{n} mistakes":"{n} hata",
+/* Notifications par type, defis notifies, liste « A faire » (2026-12-12, notifs_reglages.js). */
+"Notifications":"Bildirimler",
+"When it's my turn in a correspondence game":"Yazışmalı oyunda sıra bende olduğunda",
+"Duels and live invitations from members":"Üyelerden düellolar ve canlı davetler",
+"Weekend tournaments":"Hafta sonu turnuvaları",
+"To do":"Seni bekleyenler",
+"To do: {n}":"Seni bekleyenler: {n}",
+"{name} challenges you":"{name} sana meydan okuyor",
+"{name} took up your challenge":"{name} meydan okumanı kabul etti",
+"Notify me when they answer":"Cevap verince bana haber ver"
 };

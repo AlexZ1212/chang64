@@ -960,7 +960,7 @@ async function cpdRepondre(ids,adv,moi){
   const envoyer=async()=>{
     const r=await cpApi("POST","defi-repondre",{id:adv.membre,r:moi.r,t:moi.t});
     const m=$("cpdRepMsg");if(!m)return;
-    if(r.s===200){m.textContent=t("Your answer has been sent to {name}.",{name:adv.n});cpdT=0;cpdCharger(true);return;}
+    if(r.s===200){m.textContent=t("Your answer has been sent to {name}.",{name:adv.n});if(typeof notifsAvis==="function")notifsAvis("defiFini",adv.membre);cpdT=0;cpdCharger(true);return;}
     /* Deja repondu ou defi retire : rien a renvoyer. */
     if(r.s===404){m.textContent="";cpdT=0;return;}
     poserHtml(m,echapper(t("Your answer could not be sent. Check your network."))+' <button type="button" class="linkbtn cp-lien" id="cpdReessayer">'+cpE("Try again")+"</button>");
@@ -998,7 +998,7 @@ document.addEventListener("click",async e=>{
     env.disabled=true;msg.textContent=t("Syncing…");
     const r=await cpApi("POST","defi-envoyer",{a:v.pseudo,exos:cpdEnvoi.exos,r:cpdEnvoi.r,t:cpdEnvoi.t});
     env.disabled=false;
-    if(r.s===201){msg.textContent=t("Duel invitation sent to {name}.",{name:r.j.a||v.pseudo});env.disabled=true;cpdT=0;cpBadge("mb_defi");return;}
+    if(r.s===201){msg.textContent=t("Duel invitation sent to {name}.",{name:r.j.a||v.pseudo});if(typeof notifsAvis==="function")notifsAvis("defi",r.j.id);if(typeof nrApresDefi==="function")nrApresDefi(msg);env.disabled=true;cpdT=0;cpBadge("mb_defi");return;}
     msg.textContent=r.s===404?t("No member has this username."):r.s===400&&r.j.erreur==="soi"?t("You cannot invite yourself."):r.s===429&&r.j.erreur==="trop"?t("Too many duels waiting. Try again later."):cpErreur(r);
   }
 });

@@ -102,14 +102,14 @@ async function directInvitations() {
     const liste = d && Array.isArray(d.liste) ? d.liste : [];
     if (d && Array.isArray(d.corr)) liste.corr = d.corr;
     /* Notifications (2026-11-28) : la cle publique du site, quand elles sont en place. */
-    if (d && Array.isArray(d.corr)) { liste.push_cle = typeof d.push === "string" ? d.push : ""; liste.push_jour = d.pushJour ? 1 : 0; }
+    if (d && Array.isArray(d.corr)) { liste.push_cle = typeof d.push === "string" ? d.push : ""; liste.push_jour = d.pushJour ? 1 : 0; liste.push_defis = d.pushDefis ? 1 : 0; }
     return liste;
   } catch (e) { return []; }
 }
 /* Invitations du direct ET parties par correspondance, en une seule requete. */
 async function directNouvelles() {
   const liste = await directInvitations();
-  return { liste, corr: liste && liste.corr || [], ok: !!(liste && liste.corr), push: liste && liste.push_cle || "", pushJour: !!(liste && liste.push_jour) };
+  return { liste, corr: liste && liste.corr || [], ok: !!(liste && liste.corr), push: liste && liste.push_cle || "", pushJour: !!(liste && liste.push_jour), pushDefis: !!(liste && liste.push_defis) };
 }
 async function directPoster(route, corps) {
   try {

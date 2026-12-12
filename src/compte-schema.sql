@@ -433,7 +433,13 @@ CREATE TABLE IF NOT EXISTS abonnements (
   -- 1 = un avis a 19 h, heure de l appareil, si l exercice du jour n est pas
   -- fait ; 0 = non. A ajouter en production, apres l accord d Alexandre, par :
   --   ALTER TABLE abonnements ADD COLUMN jour INTEGER NOT NULL DEFAULT 0;
-  jour INTEGER NOT NULL DEFAULT 0
+  jour INTEGER NOT NULL DEFAULT 0,
+  -- Les defis entre membres et les invitations en direct, voulus sur cet
+  -- appareil (2026-12-12) : 1 = un avis quand un membre lance un duel, quand
+  -- il releve le tien, quand il t invite a une partie en direct ; 0 = non. A
+  -- ajouter en production, apres l accord d Alexandre, par :
+  --   ALTER TABLE abonnements ADD COLUMN defis INTEGER NOT NULL DEFAULT 0;
+  defis INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS abonnements_compte ON abonnements (compte_id);
 

@@ -90,7 +90,7 @@
  *   {t:"erreur", e:"limite"|"coup"}.
  */
 import moteur from "../engine.js";
-import { prevenir, rattraper, cleSiPret, notifsEcrire, jourPresent } from "./notifs.js";
+import { prevenir, rattraper, cleSiPret, notifsEcrire, jourPresent, sorteDefi } from "./notifs.js";
 /* Classes (2026-11-30) : qui est protege, qui compte comme un ami. Les memes
    regles que le serveur du compte, lues dans le meme fichier. */
 import { protege, lies, horsDeSaClasse } from "../functions/api/groupe/regles.js";
@@ -420,6 +420,18 @@ async function repondre(request, env, ctx) {
           await prevenir(env, adv.id, "invite", { adv: s.pseudo, cad: d.cad, partie: id, ech: now + CORR_ATTENTE }, now);
         } catch (e) {}
       })());
+    } else if (adv) {
+      /* Invitation a une partie en direct (2026-12-12, choix A d'Alexandre) :
+         l'invite est prevenu s'il veut les defis et invitations sur son
+         appareil. L'avis ne vit que le temps de l'invitation (GARDE) ; un
+         meme membre ne fait sonner qu'une fois en dix minutes. */
+      await apres((async () => {
+        try {
+          if (!(await cleSiPret(env, now))) return;
+          if ((await objet("membre-" + s.id).fetch("https://partie/avis?k=v" + adv.id + "&m=10")).status !== 204) return;
+          await prevenir(env, adv.id, "direct", { adv: s.pseudo, cad: d.cad, partie: id, ech: now + GARDE }, now);
+        } catch (e) {}
+      })());
     }
     return json(adv ? { id, adv: adv.pseudo } : { id });
   }
@@ -547,6 +559,33 @@ async function repondre(request, env, ctx) {
     try { d = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) {}
     /* Le rappel des tournois (2026-12-01) : rien tant que l interrupteur TOURNOIS est eteint pour ce membre. */
     if (d && typeof d === "object" && d.rappel !== undefined && !ouvertA(env, s.pseudo)) return erreur("ferme", 404);
+    /* Avis entre membres (2026-12-12) : la page vient d'envoyer un defi
+       (avis "defi") ou de relever celui qu'on lui a lance (avis "defiFini") ;
+       le serveur du compte (functions/api/compte, table defis) n'a pas de
+       lien vers celui-ci, c'est donc la page qui sonne. Le serveur relit la
+       ligne : seul l'auteur annonce son defi et seul le destinataire sa
+       reponse, dans les dix minutes. Un meme membre ne fait sonner un autre
+       qu'une fois toutes les trois heures, et une reponse une seule fois. */
+    if (d && typeof d === "object" && (d.avis === "defi" || d.avis === "defiFini")) {
+      if (!Number.isInteger(d.id) || d.id <= 0) return erreur("requete", 400);
+      const fini = d.avis === "defiFini";
+      let x = null;
+      try {
+        x = await env.DB.prepare("SELECT id, de, a, exos, cree, repondu, r2 FROM defis WHERE id = ?1 AND " + (fini ? "a" : "de") + " = ?2").bind(d.id, s.id).first();
+      } catch (e) {}
+      const quand = x ? (fini ? x.repondu : x.cree) : 0;
+      if (!x || !quand || now - quand > 10 * 60e3 || (fini ? x.r2 === null : x.r2 !== null)) return erreur("defi", 404);
+      const pour = fini ? x.de : x.a;
+      apres((async () => {
+        try {
+          if (!(await cleSiPret(env, now))) return;
+          const cle = fini ? "f" + x.id : "d" + pour;
+          if ((await objet("membre-" + s.id).fetch("https://partie/avis?k=" + cle + "&m=" + (fini ? 1440 : 180))).status !== 204) return;
+          await prevenir(env, pour, d.avis, { adv: s.pseudo, sorte: sorteDefi(x.exos), defi: x.id }, now);
+        } catch (e) {}
+      })());
+      return json({ ok: true });
+    }
     const r = await notifsEcrire(env, s, d, now);
     return r.ok ? json({ ok: true }) : erreur(r.erreur, r.statut);
   }
@@ -1098,6 +1137,18 @@ export class Partie {
 
     /* Objet d'un membre : une invitation par correspondance vers un meme
        membre ne le fait prevenir qu'une fois toutes les trois heures. */
+    /* Le meme garde-fou, pour les autres avis (2026-12-12) : une cle (k) ne
+       fait sonner qu'une fois en m minutes. */
+    if (url.pathname === "/avis") {
+      const k = String(url.searchParams.get("k") || "").slice(0, 24), m = Math.min(1440, Math.max(1, +url.searchParams.get("m") || 180));
+      if (!/^[a-z][0-9]{1,12}$/.test(k)) return new Response(null, { status: 400 });
+      const vus = (await this.ctx.storage.get("av")) || {};
+      for (const c of Object.keys(vus)) if (vus[c] < now) delete vus[c];
+      if (vus[k]) return new Response(null, { status: 429 });
+      vus[k] = now + m * 60e3;
+      await this.ctx.storage.put("av", vus);
+      return new Response(null, { status: 204 });
+    }
     if (url.pathname === "/avis-invite") {
       const a = String(+url.searchParams.get("a") || 0);
       const vus = (await this.ctx.storage.get("ai")) || {};

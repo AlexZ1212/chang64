@@ -195,7 +195,7 @@ function dechiffrer(a, corps) {
   /* ===== 8. Le compte, le schema, le service worker ===== */
   const compte = lire("functions/api/compte/[[route]].js");
   T("export du compte : le rappel de chaque appareil, avec repli sans la colonne", /rappel_de_l_exercice_du_jour: x\.jour === 1/.test(compte) && /SELECT endpoint, langue, fuseau, cree, corr, jour FROM abonnements/.test(compte) && /catch \(e\) \{ try \{ notifs = \(await env\.DB\.prepare\("SELECT endpoint, langue, fuseau, cree, corr FROM abonnements/.test(compte));
-  T("schema : la colonne jour, a 0 par defaut", /jour INTEGER NOT NULL DEFAULT 0\n\);/.test(lire("compte-schema.sql")) && /ALTER TABLE abonnements ADD COLUMN jour INTEGER NOT NULL DEFAULT 0;/.test(lire("compte-schema.sql")));
+  T("schema : la colonne jour, a 0 par defaut", /jour INTEGER NOT NULL DEFAULT 0,?\n/.test(lire("compte-schema.sql")) && /ALTER TABLE abonnements ADD COLUMN jour INTEGER NOT NULL DEFAULT 0;/.test(lire("compte-schema.sql")));
   const build = lire("build_site.js");
   T("service worker : la notification du jour ouvre #daily, sous sa propre etiquette", /d\.g==="jour"\?"#daily"/.test(build) && /d\.g==="jour"\?"jour":"parties"/.test(build));
   T("le fichier de la page est dans le programme, apres notifs.js", /"notifs", "rappel_jour", "guet"/.test(build) && /\["rappel_jour", fs\.readFileSync/.test(lire("badges_build.js")));

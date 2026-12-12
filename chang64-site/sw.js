@@ -16,7 +16,7 @@
    une page gardee ici cite ses fichiers /prog/, et deux publications faites
    dans la meme minute ne doivent pas garder une page d'une version dont les
    fichiers ont ete retires depuis (voir PROG_CACHE). */
-const CACHE="chang64-202612120910-0bbc60c908";
+const CACHE="chang64-202612121249-5ad22b939b";
 /* La banque d'exercices (2026-12-05) : son nom suit l'empreinte de ses seuls
    fichiers, jamais celle des textes. Une banque neuve repart d'un cache
    vide : un ancien index de niveau ne se melange jamais a de nouveaux
@@ -79,7 +79,7 @@ const CORE=["/","/manifest.webmanifest","/favicon.svg","/favicon.ico","/icon-192
    une page deja ouverte ou servie juste avant la mise a jour : elle ne doit
    jamais recevoir un fichier neuf melange a ses anciens, ni un trou. */
 const PROG_CACHE="chang64-prog";
-const PROG=["/prog/app-fonctions-socle.e82d6c86fb.js","/prog/app-fonctions-ecrans.e0a4532e24.js","/prog/app-fonctions-membres.768d56ea6f.js","/prog/app-demarrage.51df0095e4.js","/prog/lecons.fd52c6b8fe.js","/prog/lot-coach.c6828ac8cf.js","/prog/lot-compte.df7fe2e75a.js","/prog/lot-tournoi.2a71c51448.js","/prog/lot-ouvertures.5fa48acd6d.js"];
+const PROG=["/prog/app-fonctions-socle.e82d6c86fb.js","/prog/app-fonctions-ecrans.27e57771e4.js","/prog/app-fonctions-membres.108cfeb8c4.js","/prog/app-demarrage.3d0baf1f8e.js","/prog/lecons.fd52c6b8fe.js","/prog/lot-coach.c6828ac8cf.js","/prog/lot-compte.fb6423c0a7.js","/prog/lot-tournoi.2a71c51448.js","/prog/lot-ouvertures.5fa48acd6d.js"];
 const PROG_LISTE="/prog/liste-precedente";
 self.addEventListener("install",e=>{
   e.waitUntil(Promise.all([caches.open(CACHE).then(c=>c.addAll(CORE)),caches.open(PROG_CACHE).then(c=>c.addAll(PROG))]).then(()=>self.skipWaiting()).catch(()=>{}));
@@ -248,7 +248,8 @@ self.addEventListener("notificationclick",e=>{
   const base=LANGUES_APP.includes(d.l)&&d.l!=="en"?"/"+d.l+"/":"/";
   /* Rappel des tournois (2026-12-01) : l'arene. */
   /* Rappel de l'exercice du jour (2026-12-06) : l'exercice du jour. */
-  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":id&&d.g!=="invite"?"#partie="+id:"#parties");
+  /* Defis entre membres (2026-12-12) : les duels ; invitation en direct : la liste. */
+  const url=base+(d.g==="jour"?"#daily":d.g==="tournoi"?"#tournoi":d.g==="defi"||d.g==="defiFini"?"#defis-membres":id&&d.g!=="invite"&&d.g!=="direct"?"#partie="+id:"#parties");
   const accueil=u=>{try{const p=new URL(u).pathname;return p==="/"||LANGUES_APP.some(x=>p==="/"+x+"/");}catch(x){return false;}};
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
     const app=cs.filter(c=>accueil(c.url));

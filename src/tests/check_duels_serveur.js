@@ -70,6 +70,31 @@ const { fausseD1 } = require("../serveur_local.js");
   T("une fiche privee ne compte pas dans le rang des autres", f.rangs.u === 1, JSON.stringify(f.rangs));
   T("l'export du compte porte ses duels", JSON.stringify((await appel("GET", "exporter", undefined, { cookie: B.c })).j.duels_d_exercices) === '{"gagnes":2,"nuls":1,"perdus":0}');
 
+  console.log("\nDuels de Sprint et de Coordonnees (2026-12-12)");
+  env.DB.brut.exec("UPDATE comptes SET prive = 0");
+  const SPRINT = "s" + "0001000200030004".repeat(30), COORD = "c00ab12b";
+  const jeu = async (de, a, exos, r1, r2) => {
+    const e = await appel("POST", "defi-envoyer", { a: a.p, exos, r: r1, t: 0 }, { cookie: de.c });
+    if (e.s !== 201) return "envoi " + e.s;
+    return (await appel("POST", "defi-repondre", { id: e.j.id, r: r2, t: 0 }, { cookie: a.c })).s;
+  };
+  const avant = [compte("Boris"), compte("Chloe")].map(x => JSON.stringify(x));
+  T("Sprint de 120 exercices : envoye et releve", await jeu(B, C, SPRINT, "12-2", "14-1") === 200);
+  T("le plus de reussites gagne (Chloe)", compte("Chloe").v === 1 && compte("Boris").d === 1, JSON.stringify([compte("Boris"), compte("Chloe")]) + " avant " + avant);
+  T("Coordonnees : a egalite de cases, le moins d'erreurs gagne (Boris)", await jeu(C, B, COORD, "18-3", "18-1") === 200 && compte("Boris").v === 3 && compte("Chloe").d === 3);
+  T("meme reussites, memes erreurs : nul", await jeu(B, C, COORD, "9-0", "9-0") === 200 && compte("Boris").n === 2 && compte("Chloe").n === 2);
+  const refus = async (exos, r) => (await appel("POST", "defi-envoyer", { a: "Chloe", exos, r, t: 0 }, { cookie: B.c })).s;
+  T("refuse : un score d'exercices pour un Sprint", await refus(SPRINT, "22222") === 400);
+  T("refuse : un score de Sprint pour un duel d'exercices", await refus(EXOS, "12-2") === 400);
+  T("refuse : Sprint trop long, graine mal formee, vue inconnue", await refus("s" + "0001".repeat(151), "1-0") === 400 && await refus("c00ab1b", "1-0") === 400 && await refus("c00ab12x", "1-0") === 400);
+  T("refuse : repondre a un Sprint avec un score d'exercices", await (async () => {
+    const e = await appel("POST", "defi-envoyer", { a: "Chloe", exos: SPRINT, r: "5-3", t: 0 }, { cookie: B.c });
+    const r = await appel("POST", "defi-repondre", { id: e.j.id, r: "22222", t: 0 }, { cookie: C.c });
+    const r2 = await appel("POST", "defi-repondre", { id: e.j.id, r: "6-0", t: 0 }, { cookie: C.c });
+    return r.s === 404 && r2.s === 200;
+  })());
+  T("la liste rend la serie et les scores tels quels", (await appel("GET", "defis", undefined, { cookie: C.c })).j.recus.some(x => x.exos === COORD || x.exos === SPRINT));
+
   console.log("\nSans les colonnes (base d'avant l'ALTER TABLE)");
   env = { DB: fausseD1() };
   /* Une base aussi ancienne n'a pas non plus les index du lot A (2026-11-28), qui portent sur ces colonnes. */

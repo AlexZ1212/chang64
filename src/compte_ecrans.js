@@ -854,6 +854,16 @@ if(typeof abonner==="function")abonner("menu:fermer","compte_fiche",{avant(){cpp
 function cpdJoueur(x,k){return {r:x["r"+k],t:x["t"+k]};}
 /* Une ligne de resultat : moi et l'autre, le gagnant encadre. */
 function cpdResultat(x,recu){
+  /* Duel de Sprint ou de Coordonnees (duel_jeux.js, 2026-12-12). */
+  const dj=typeof djSerie==="function"&&djSerie(x.exos);
+  if(dj){
+    const moi=djScoreLire(x["r"+(recu?2:1)]),autre=djScoreLire(x["r"+(recu?1:2)]);
+    if(!moi||!autre)return "";
+    const c=djComparer(moi,autre);
+    if(c>0)cpBadge("mb_defi_gagne");
+    return '<p class="cpd-titre">'+echapper(c>0?t("You win!"):c<0?t("{name} wins!",{name:x.p}):t("Perfect tie!"))+"</p>"+
+      '<p class="cp-note">'+echapper(djEntete(dj.k))+"</p>"+djTableau(t("You"),moi,x.p,autre);
+  }
   const moi=cpdJoueur(x,recu?2:1),autre=cpdJoueur(x,recu?1:2),c=duelComparer(moi,autre);
   /* Defi gagne contre un membre : le resultat est souvent decouvert ici, quand l'autre a repondu. */
   if(c>0&&typeof x.r1==="string"&&typeof x.r2==="string")cpBadge("mb_defi_gagne");
@@ -875,9 +885,16 @@ async function cpdVue(){
   const finis=cpListe(l.recus).filter(x=>x.r2!==null).map(x=>[x,true]).concat(cpListe(l.envoyes).filter(x=>x.r2!==null).map(x=>[x,false]))
     .sort((a,b)=>cpNombre(b[0].repondu)-cpNombre(a[0].repondu)).slice(0,20);
   let h="";
+  /* Un duel de Sprint ou de Coordonnees (duel_jeux.js) dit son nom et son score a battre. */
+  const cpdAnnonce=x=>{
+    const dj=typeof djSerie==="function"&&djSerie(x.exos),s=dj&&djScoreLire(x.r1);
+    if(dj&&s)return '<p class="cpd-titre">'+echapper(dj.k==="s"?t("{name} challenges you to a Sprint",{name:x.p}):t("{name} challenges you at Coordinates",{name:x.p}))+"</p>"+
+      '<p class="cp-note">'+echapper(t("Score to beat: {n}",{n:s.n})+" | "+djErreurs(s.e))+"</p>";
+    return '<p class="cpd-titre">'+echapper(t("{name} invites you to a puzzle duel",{name:x.p}))+"</p>"+
+      '<p class="cp-note">'+echapper(t("Score to beat: {n}/{total}",{n:duelPremiers(x.r1),total:DUEL_N}))+" "+duelPoints(x.r1)+" "+duelTemps(x.t1)+"</p>";
+  };
   if(aRelever.length)h+='<p class="tiroir-section">'+cpE("To play")+"</p>"+aRelever.map(x=>
-    '<div class="cpd-carte"><p class="cpd-titre">'+echapper(t("{name} invites you to a puzzle duel",{name:x.p}))+"</p>"+
-    '<p class="cp-note">'+echapper(t("Score to beat: {n}/{total}",{n:duelPremiers(x.r1),total:DUEL_N}))+" "+duelPoints(x.r1)+" "+duelTemps(x.t1)+"</p>"+
+    '<div class="cpd-carte">'+cpdAnnonce(x)+
     '<div class="cpd-boutons"><button type="button" class="btn primary" data-cpd-relever="'+x.id+'">'+cpE("Play the duel")+'</button><button type="button" class="btn" data-cpd-supprimer="'+x.id+'">'+cpE("Decline")+"</button></div>"+
     '<button type="button" class="linkbtn cp-lien cpd-bloquer" data-cpd-bloquer="'+x.id+'">'+cpE("Stop receiving duels from this player")+"</button></div>").join("");
   if(finis.length)h+='<p class="tiroir-section">'+cpE("Results")+"</p>"+finis.map(([x,recu])=>
@@ -921,7 +938,9 @@ if(typeof abonner==="function")abonner("duel:cree","compte_duels",e=>{
   const ids=e.args[0],moi=e.args[1];
   const fermer=document.querySelector("#duelContenu .duel-fermer");
   if(cp&&fermer){
-    cpdEnvoi={ids:ids,moi:moi};
+    /* Duel d'exercices : cinq exercices ; duel de Sprint ou de Coordonnees
+       (duel_jeux.js) : sa serie et son score « reussites-erreurs ». */
+    cpdEnvoi=Array.isArray(ids)?{exos:duelEnc(ids),r:moi.r,t:moi.t}:{exos:ids.code,r:djScoreTexte(moi),t:0};
     fermer.insertAdjacentHTML("beforebegin",'<div class="duel-membre"><label class="duel-nom" for="duelMembre"><span>'+cpE("Or send it to a member")+"</span>"+
       '<input type="text" id="duelMembre" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+cpE("Username")+'" value="'+echapper(cpdRevanche)+'" aria-describedby="duelTrouves"></label>'+
       '<div class="tc-chips membres-trouves" id="duelTrouves" data-pour="duelMembre" aria-live="polite"></div>'+
@@ -962,6 +981,8 @@ document.addEventListener("click",async e=>{
   if(rel){
     const x=cpListe(cpdListe&&cpdListe.recus).find(y=>String(y.id)===rel.dataset.cpdRelever),ids=x&&duelDec(x.exos);
     if(x&&ids){menuFermer();duelDemarrer(ids,{r:x.r1,t:x.t1,n:x.p,membre:x.id});}
+    const dj=x&&!ids&&typeof djSerie==="function"&&djSerie(x.exos),s=dj&&djScoreLire(x.r1);
+    if(dj&&s){menuFermer();djJouer(dj,{n:s.n,e:s.e,nom:x.p,membre:x.id});}
     return;
   }
   const blo=e.target.closest("[data-cpd-bloquer]");
@@ -975,7 +996,7 @@ document.addEventListener("click",async e=>{
     const msg=$("duelMembreMsg"),v=pseudoValider(($("duelMembre")||{}).value||"");
     if(!v.ok){msg.textContent=t("No member has this username.");return;}
     env.disabled=true;msg.textContent=t("Syncing…");
-    const r=await cpApi("POST","defi-envoyer",{a:v.pseudo,exos:duelEnc(cpdEnvoi.ids),r:cpdEnvoi.moi.r,t:cpdEnvoi.moi.t});
+    const r=await cpApi("POST","defi-envoyer",{a:v.pseudo,exos:cpdEnvoi.exos,r:cpdEnvoi.r,t:cpdEnvoi.t});
     env.disabled=false;
     if(r.s===201){msg.textContent=t("Duel invitation sent to {name}.",{name:r.j.a||v.pseudo});env.disabled=true;cpdT=0;cpBadge("mb_defi");return;}
     msg.textContent=r.s===404?t("No member has this username."):r.s===400&&r.j.erreur==="soi"?t("You cannot invite yourself."):r.s===429&&r.j.erreur==="trop"?t("Too many duels waiting. Try again later."):cpErreur(r);

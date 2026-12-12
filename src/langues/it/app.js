@@ -1929,5 +1929,28 @@ module.exports = {
 "Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid e Classica hanno ciascuna il proprio Elo. Il Rapid, che conta anche le partite senza orologio, è il tuo Elo principale: lo usano i numeri qui sopra, le tue medaglie e la tua scheda. Blitz e Classica partono da lì.",
 /* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
 "From your position":"Dalla tua posizione",
-"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"La tua posizione resta sulla scacchiera. Scegli il tuo colore e la forza del computer. Senza orologio."
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"La tua posizione resta sulla scacchiera. Scegli il tuo colore e la forza del computer. Senza orologio.",
+/* Duel de Sprint et de Coordonnees (2026-12-12, choix A d'Alexandre). */
+"Sprint duel":"Duello di Sprint",
+"Coordinates duel":"Duello di Coordinate",
+"I played your chang64 duel, here is my result:":"Ho giocato il tuo duello su chang64, ecco il mio risultato:",
+"Squares found":"Case trovate",
+"Three minutes, three lives. Most puzzles solved wins. If you are level, fewer mistakes wins.":"Tre minuti, tre vite. Vince chi risolve più esercizi. In caso di parità, chi ha fatto meno errori.",
+"Thirty seconds. Most squares found wins. If you are level, fewer mistakes wins.":"Trenta secondi. Vince chi trova più case. In caso di parità, chi ha fatto meno errori.",
+"Send the link: your friend plays the same puzzles, in the same order, and tries to beat you.":"Invia il link: il tuo amico gioca gli stessi esercizi, nello stesso ordine, e prova a fare meglio.",
+"Send the link: your friend gets the same squares, in the same order, and tries to beat you.":"Invia il link: il tuo amico riceve le stesse case, nello stesso ordine, e prova a fare meglio.",
+"A Sprint duel on chang64: {n} puzzles in three minutes, can you beat me?":"Un duello di Sprint su chang64: {n} esercizi in tre minuti, riesci a battermi?",
+"A Coordinates duel on chang64: {n} squares in thirty seconds, can you beat me?":"Un duello di Coordinate su chang64: {n} case in trenta secondi, riesci a battermi?",
+"{name} challenges you to a Sprint":"{name} ti sfida allo Sprint",
+"A friend challenges you to a Sprint":"Un amico ti sfida allo Sprint",
+"{name} challenges you at Coordinates":"{name} ti sfida alle Coordinate",
+"A friend challenges you at Coordinates":"Un amico ti sfida alle Coordinate",
+"The same puzzles, in the same order, for both of you. The score to beat:":"Gli stessi esercizi, nello stesso ordine, per tutti e due. Il punteggio da battere:",
+"The same squares, in the same order, seen from Black's side. The score to beat:":"Le stesse case, nello stesso ordine, viste dal lato del Nero. Il punteggio da battere:",
+"The same squares, in the same order, seen from White's side. The score to beat:":"Le stesse case, nello stesso ordine, viste dal lato del Bianco. Il punteggio da battere:",
+"To beat":"Da battere",
+"Score to beat: {n}":"Punteggio da battere: {n}",
+"Challenge a friend":"Sfida un amico",
+"{n} mistake":"{n} errore",
+"{n} mistakes":"{n} errori"
 };

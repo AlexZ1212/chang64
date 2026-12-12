@@ -1929,5 +1929,28 @@ module.exports = {
 "Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid ve Klasik'in her birinin kendi Elo'su var. Saatsiz oyunları da sayan Rapid, ana Elo'ndur: yukarıdaki sayılar, rozetlerin ve profilin onu kullanır. Blitz ve Klasik ondan başlar.",
 /* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
 "From your position":"Kendi pozisyonundan",
-"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Pozisyonun tahtada kalır. Rengini ve bilgisayarın gücünü seç. Saatsiz."
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Pozisyonun tahtada kalır. Rengini ve bilgisayarın gücünü seç. Saatsiz.",
+/* Duel de Sprint et de Coordonnees (2026-12-12, choix A d'Alexandre). */
+"Sprint duel":"Sprint düellosu",
+"Coordinates duel":"Koordinat düellosu",
+"I played your chang64 duel, here is my result:":"chang64'teki düellonu oynadım, işte sonucum:",
+"Squares found":"Bulunan kareler",
+"Three minutes, three lives. Most puzzles solved wins. If you are level, fewer mistakes wins.":"Üç dakika, üç can. En çok bulmaca çözen kazanır. Eşitlikte daha az hata yapan kazanır.",
+"Thirty seconds. Most squares found wins. If you are level, fewer mistakes wins.":"Otuz saniye. En çok kare bulan kazanır. Eşitlikte daha az hata yapan kazanır.",
+"Send the link: your friend plays the same puzzles, in the same order, and tries to beat you.":"Bağlantıyı gönder: arkadaşın aynı bulmacaları aynı sırayla çözer ve seni geçmeye çalışır.",
+"Send the link: your friend gets the same squares, in the same order, and tries to beat you.":"Bağlantıyı gönder: arkadaşın aynı kareleri aynı sırayla alır ve seni geçmeye çalışır.",
+"A Sprint duel on chang64: {n} puzzles in three minutes, can you beat me?":"chang64'te bir Sprint düellosu: üç dakikada {n} bulmaca, beni geçebilir misin?",
+"A Coordinates duel on chang64: {n} squares in thirty seconds, can you beat me?":"chang64'te bir Koordinat düellosu: otuz saniyede {n} kare, beni geçebilir misin?",
+"{name} challenges you to a Sprint":"{name} seni Sprint'e davet ediyor",
+"A friend challenges you to a Sprint":"Bir arkadaşın seni Sprint'e davet ediyor",
+"{name} challenges you at Coordinates":"{name} seni Koordinatlar'a davet ediyor",
+"A friend challenges you at Coordinates":"Bir arkadaşın seni Koordinatlar'a davet ediyor",
+"The same puzzles, in the same order, for both of you. The score to beat:":"Aynı bulmacalar, aynı sırayla, ikiniz için de. Geçilecek skor:",
+"The same squares, in the same order, seen from Black's side. The score to beat:":"Aynı kareler, aynı sırayla, siyahların tarafından bakılarak. Geçilecek skor:",
+"The same squares, in the same order, seen from White's side. The score to beat:":"Aynı kareler, aynı sırayla, beyazların tarafından bakılarak. Geçilecek skor:",
+"To beat":"Geçilecek",
+"Score to beat: {n}":"Geçilecek skor: {n}",
+"Challenge a friend":"Bir arkadaşına meydan oku",
+"{n} mistake":"{n} hata",
+"{n} mistakes":"{n} hata"
 };

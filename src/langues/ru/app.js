@@ -1931,5 +1931,28 @@ module.exports = {
 "Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"У блица, рапида и классики своё Эло. Рапид, который учитывает и партии без часов, — твоё основное Эло: его показывают числа выше, значки и твоя карточка. Блиц и классика начинают с него.",
 /* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
 "From your position":"С твоей позиции",
-"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Твоя позиция остаётся на доске. Выбери свой цвет и силу компьютера. Без часов."
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Твоя позиция остаётся на доске. Выбери свой цвет и силу компьютера. Без часов.",
+/* Duel de Sprint et de Coordonnees (2026-12-12, choix A d'Alexandre). */
+"Sprint duel":"Дуэль в Спринте",
+"Coordinates duel":"Дуэль в Координатах",
+"I played your chang64 duel, here is my result:":"Я сыграл твою дуэль на chang64, вот мой результат:",
+"Squares found":"Найдено полей",
+"Three minutes, three lives. Most puzzles solved wins. If you are level, fewer mistakes wins.":"Три минуты, три жизни. Побеждает тот, кто решит больше задач. При равенстве — тот, кто ошибся меньше.",
+"Thirty seconds. Most squares found wins. If you are level, fewer mistakes wins.":"Тридцать секунд. Побеждает тот, кто найдёт больше полей. При равенстве — тот, кто ошибся меньше.",
+"Send the link: your friend plays the same puzzles, in the same order, and tries to beat you.":"Отправь ссылку: твой друг решает те же задачи в том же порядке и пытается тебя обойти.",
+"Send the link: your friend gets the same squares, in the same order, and tries to beat you.":"Отправь ссылку: твой друг получает те же поля в том же порядке и пытается тебя обойти.",
+"A Sprint duel on chang64: {n} puzzles in three minutes, can you beat me?":"Дуэль в Спринте на chang64: {n} задач за три минуты, сможешь лучше?",
+"A Coordinates duel on chang64: {n} squares in thirty seconds, can you beat me?":"Дуэль в Координатах на chang64: {n} полей за тридцать секунд, сможешь лучше?",
+"{name} challenges you to a Sprint":"{name} вызывает тебя на Спринт",
+"A friend challenges you to a Sprint":"Друг вызывает тебя на Спринт",
+"{name} challenges you at Coordinates":"{name} вызывает тебя на Координаты",
+"A friend challenges you at Coordinates":"Друг вызывает тебя на Координаты",
+"The same puzzles, in the same order, for both of you. The score to beat:":"Те же задачи в том же порядке для тебя и твоего друга. Результат, который нужно побить:",
+"The same squares, in the same order, seen from Black's side. The score to beat:":"Те же поля в том же порядке, со стороны чёрных. Результат, который нужно побить:",
+"The same squares, in the same order, seen from White's side. The score to beat:":"Те же поля в том же порядке, со стороны белых. Результат, который нужно побить:",
+"To beat":"Нужно побить",
+"Score to beat: {n}":"Нужно побить: {n}",
+"Challenge a friend":"Вызвать друга",
+"{n} mistake":"{n} ошибка",
+"{n} mistakes":{"one":"{n} ошибка","few":"{n} ошибки","many":"{n} ошибок","other":"{n} ошибки"}
 };

@@ -276,11 +276,25 @@ function playEndgame(m){
    15. COORDINATE TRAINER
    ========================================================== */
 let coord=null;
+/* Les cases viennent d'une graine (2026-12-12) : la meme graine donne les
+   memes cases dans le meme ordre, pour le duel de Coordonnees (duel_jeux.js).
+   Graine : 6 caracteres en base 36 ; tirage : mulberry32. */
+function coordGraine(){return Math.floor(Math.random()*2176782336).toString(36).padStart(6,"0");}
+function coordAlea(graine){
+  let a=parseInt(graine,36)>>>0;
+  return function(){a=(a+0x6D2B79F5)>>>0;let x=a;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296;};
+}
 function coordSquareName(){
-  return "abcdefgh"[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8));
+  const h=coord&&coord.alea?coord.alea:Math.random;
+  const f=h(),r=h();
+  return "abcdefgh"[Math.floor(f*8)]+(1+Math.floor(r*8));
 }
 function startCoord(){
-  coord={score:0,misses:0,endsAt:Date.now()+30000,target:coordSquareName()};
+  /* Duel de Coordonnees : la graine de l'autre joueur (duel_jeux.js). */
+  const dj=typeof duelJeuCoord==="function"?duelJeuCoord():null;
+  const graine=dj?dj.serie.graine:coordGraine();
+  coord={score:0,misses:0,endsAt:Date.now()+30000,graine:graine,alea:coordAlea(graine),duel:dj};
+  coord.target=coordSquareName();
   game=new Game("8/8/8/8/8/8/8/8 w - - 0 1");
   flipped=$("coordSide").children[1].getAttribute("aria-pressed")==="true";
   selected=-1;marks={};lastMove=null;legalCache=[];
@@ -309,7 +323,9 @@ function stopCoord(){
   if(!coord)return;
   clearInterval(coord.timer);
   const s=coord.score;
-  prog.coordBest=Math.max(prog.coordBest||0,s);
+  /* Un duel ne change pas le record (duel_jeux.js, decision d'Alexandre). */
+  const duelC=coord.duel,erreursC=coord.misses,graineC=coord.graine,vueC=flipped?"b":"w";
+  if(!duelC)prog.coordBest=Math.max(prog.coordBest||0,s);
   if(typeof checkBadges==="function")checkBadges();
   coord=null;
   $("coordHud").classList.add("hide");
@@ -317,6 +333,11 @@ function stopCoord(){
   if(eg&&eg.g){game=eg.g;legalCache=game.moves();selected=-1;marks={};}
   render();
   $("btnCoord").textContent=t("Start 30 seconds");
+  if(duelC&&typeof duelJeuFini==="function"){
+    saveProg();
+    duelJeuFini(duelC,{n:s,e:erreursC});
+    return;
+  }
   if(typeof showFin==="function"){
     const record=s>=(prog.coordBest||0)&&s>0;
     showFin(
@@ -325,6 +346,8 @@ function stopCoord(){
             :t("Score: {score}. Your best is {best}.",{score:s,best:prog.coordBest||0}),
       t("Play again"),
       ()=>startCoord(),true);
+    /* « Defier un ami » : ces cases, ce score (duel_jeux.js). */
+    if(typeof duelJeuNoter==="function")duelJeuNoter("c",{graine:graineC,vue:vueC,n:s,e:erreursC});
   }
   saveProg();
   $("coordBest").textContent=prog.coordBest;

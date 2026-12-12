@@ -56,6 +56,8 @@ function morceaux() {
     ["coord_bandeau", fs.readFileSync(path.join(__dirname, "coord_bandeau.js"), "utf8")],   /* Coordonnees, le bandeau du Sprint (2026-12-09) */
     ["bilan", fs.readFileSync(path.join(__dirname, "bilan.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
     ["duel", fs.readFileSync(path.join(__dirname, "duel.js"), "utf8").replace("__ELEPHANT_SIGNE__", fs.readFileSync(path.join(__dirname, "ds/signe.svg"), "utf8").match(/ d="([^"]+)"/)[1])],
+    /* Duel de Sprint et de Coordonnees (2026-12-12), apres le duel d'exercices dont il reprend la fenetre. */
+    ["duel_jeux", fs.readFileSync(path.join(__dirname, "duel_jeux.js"), "utf8")],
     ["themes", fs.readFileSync(path.join(__dirname, "themes.js"), "utf8")],
     ["webapp", fs.readFileSync(path.join(__dirname, "webapp.js"), "utf8")],
     /* Finales a jouer jusqu'au bout (2026-12-06) : Resoudre > Finales, textes dans data/finales-<langue>.json. */

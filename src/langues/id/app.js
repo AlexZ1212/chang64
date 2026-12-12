@@ -1929,5 +1929,28 @@ module.exports = {
 "Blitz, Rapid and Classical each have their own Elo. Rapid, which also counts games without a clock, is your main Elo: the figures above, your badges and your profile use it. Blitz and Classical start from it.":"Blitz, Rapid, dan Klasik masing-masing punya Elo sendiri. Rapid, yang juga menghitung partai tanpa jam, adalah Elo utamamu: angka di atas, lencanamu, dan profilmu memakainya. Blitz dan Klasik dimulai darinya.",
 /* Jouer depuis une position de l'editeur (2026-12-12, choix A d'Alexandre). */
 "From your position":"Dari posisimu",
-"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Posisimu tetap di papan. Pilih warnamu dan kekuatan komputer. Tanpa jam."
+"Your position stays on the board. Choose your colour and the computer's strength. No clock.":"Posisimu tetap di papan. Pilih warnamu dan kekuatan komputer. Tanpa jam.",
+/* Duel de Sprint et de Coordonnees (2026-12-12, choix A d'Alexandre). */
+"Sprint duel":"Duel Sprint",
+"Coordinates duel":"Duel Koordinat",
+"I played your chang64 duel, here is my result:":"Aku sudah memainkan duelmu di chang64, ini hasilku:",
+"Squares found":"Petak ditemukan",
+"Three minutes, three lives. Most puzzles solved wins. If you are level, fewer mistakes wins.":"Tiga menit, tiga nyawa. Yang memecahkan teka-teki terbanyak menang. Jika seri, yang paling sedikit salah menang.",
+"Thirty seconds. Most squares found wins. If you are level, fewer mistakes wins.":"Tiga puluh detik. Yang menemukan petak terbanyak menang. Jika seri, yang paling sedikit salah menang.",
+"Send the link: your friend plays the same puzzles, in the same order, and tries to beat you.":"Kirim tautannya: temanmu memainkan teka-teki yang sama, dengan urutan yang sama, dan mencoba mengalahkanmu.",
+"Send the link: your friend gets the same squares, in the same order, and tries to beat you.":"Kirim tautannya: temanmu mendapat petak yang sama, dengan urutan yang sama, dan mencoba mengalahkanmu.",
+"A Sprint duel on chang64: {n} puzzles in three minutes, can you beat me?":"Duel Sprint di chang64: {n} teka-teki dalam tiga menit, bisa mengalahkanku?",
+"A Coordinates duel on chang64: {n} squares in thirty seconds, can you beat me?":"Duel Koordinat di chang64: {n} petak dalam tiga puluh detik, bisa mengalahkanku?",
+"{name} challenges you to a Sprint":"{name} menantangmu di Sprint",
+"A friend challenges you to a Sprint":"Seorang teman menantangmu di Sprint",
+"{name} challenges you at Coordinates":"{name} menantangmu di Koordinat",
+"A friend challenges you at Coordinates":"Seorang teman menantangmu di Koordinat",
+"The same puzzles, in the same order, for both of you. The score to beat:":"Teka-teki yang sama, dengan urutan yang sama, untuk kalian berdua. Skor yang harus dikalahkan:",
+"The same squares, in the same order, seen from Black's side. The score to beat:":"Petak yang sama, dengan urutan yang sama, dilihat dari sisi hitam. Skor yang harus dikalahkan:",
+"The same squares, in the same order, seen from White's side. The score to beat:":"Petak yang sama, dengan urutan yang sama, dilihat dari sisi putih. Skor yang harus dikalahkan:",
+"To beat":"Dikalahkan",
+"Score to beat: {n}":"Skor yang harus dikalahkan: {n}",
+"Challenge a friend":"Tantang teman",
+"{n} mistake":"{n} kesalahan",
+"{n} mistakes":"{n} kesalahan"
 };

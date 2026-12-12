@@ -1,5 +1,91 @@
 [
  {
+  "d": "2026-12-12",
+  "en": [
+   "Sprint and Coordinates duels",
+   "At the end of a Chang Sprint or of Coordinates, “Challenge a friend” sends the same series, in the same order. Your friend tries to beat your score: most found wins, and if you are level, fewer mistakes wins. Send it by link, or to a member if you have an account."
+  ],
+  "fr": [
+   "Duels de Sprint et de Coordonnées",
+   "À la fin d’un Chang Sprint ou des Coordonnées, « Défier un ami » envoie la même série, dans le même ordre. Ton ami tente de battre ton score : le plus de réussites l’emporte, et à égalité, celui qui a fait le moins d’erreurs. Par lien, ou à un membre si tu as un compte."
+  ],
+  "es": [
+   "Duelos de Sprint y de Coordenadas",
+   "Al final de un Chang Sprint o de las Coordenadas, «Retar a un amigo» envía la misma serie, en el mismo orden. Tu amigo intenta superar tu puntuación: gana quien acierta más y, en caso de empate, quien cometió menos errores. Por enlace, o a un miembro si tienes una cuenta."
+  ],
+  "pt": [
+   "Duelos de Sprint e de Coordenadas",
+   "No fim de um Chang Sprint ou das Coordenadas, “Desafiar um amigo” envia a mesma série, na mesma ordem. Seu amigo tenta bater seu placar: vence quem acerta mais e, em caso de empate, quem errou menos. Por link, ou para um membro se você tiver uma conta."
+  ],
+  "de": [
+   "Sprint- und Koordinaten-Duelle",
+   "Am Ende eines Chang Sprints oder der Koordinaten schickt „Freund herausfordern“ dieselbe Serie in derselben Reihenfolge. Dein Freund versucht, dein Ergebnis zu schlagen: Wer mehr schafft, gewinnt, bei Gleichstand gewinnt, wer weniger Fehler gemacht hat. Per Link oder an ein Mitglied, wenn du ein Konto hast."
+  ],
+  "ru": [
+   "Дуэли в Спринте и Координатах",
+   "В конце Chang Sprint или Координат кнопка «Вызвать друга» отправляет ту же серию в том же порядке. Твой друг пытается побить твой результат: побеждает тот, у кого больше верных ответов, а при равенстве — тот, кто ошибся меньше. По ссылке или участнику, если у тебя есть аккаунт."
+  ],
+  "it": [
+   "Duelli di Sprint e di Coordinate",
+   "Alla fine di un Chang Sprint o delle Coordinate, «Sfida un amico» invia la stessa serie, nello stesso ordine. Il tuo amico prova a battere il tuo punteggio: vince chi ne trova di più e, in caso di parità, chi ha fatto meno errori. Con un link, o a un membro se hai un account."
+  ],
+  "tr": [
+   "Sprint ve Koordinat düelloları",
+   "Bir Chang Sprint'in ya da Koordinatlar'ın sonunda «Bir arkadaşına meydan oku» aynı seriyi aynı sırayla gönderir. Arkadaşın skorunu geçmeye çalışır: en çok doğru yapan kazanır, eşitlikte daha az hata yapan kazanır. Bağlantıyla ya da hesabın varsa bir üyeye."
+  ],
+  "pl": [
+   "Pojedynki w Sprincie i we Współrzędnych",
+   "Na koniec Chang Sprintu lub Współrzędnych przycisk „Wyzwij przyjaciela” wysyła tę samą serię, w tej samej kolejności. Twój przyjaciel próbuje pobić twój wynik: wygrywa ten, kto trafi więcej, a przy remisie ten, kto popełnił mniej błędów. Przez link albo do członka, jeśli masz konto."
+  ],
+  "id": [
+   "Duel Sprint dan Koordinat",
+   "Di akhir Chang Sprint atau Koordinat, “Tantang teman” mengirim seri yang sama, dengan urutan yang sama. Temanmu mencoba mengalahkan skormu: yang benar paling banyak menang, dan jika seri, yang paling sedikit salah menang. Lewat tautan, atau ke anggota jika kamu punya akun."
+  ]
+ },
+ {
+  "d": "2026-12-12",
+  "en": [
+   "Play from your position, with your colour",
+   "In Analyse, “Play against the computer from here” now opens the screen before a game: your position stays on the board, and you choose your colour and the computer's strength. The game is played without a clock."
+  ],
+  "fr": [
+   "Jouer depuis ta position, avec ta couleur",
+   "Dans Analyser, « Jouer contre l’ordinateur depuis ici » ouvre maintenant l’écran d’avant-partie : ta position reste sur l’échiquier, et tu choisis ta couleur et la force de l’ordinateur. La partie se joue sans pendule."
+  ],
+  "es": [
+   "Juega desde tu posición, con tu color",
+   "En Analizar, «Jugar contra la computadora desde aquí» ahora abre la pantalla previa a la partida: tu posición se queda en el tablero y eliges tu color y la fuerza de la computadora. La partida se juega sin reloj."
+  ],
+  "pt": [
+   "Jogue a partir da sua posição, com sua cor",
+   "Em Analisar, “Jogar contra o computador a partir daqui” agora abre a tela antes da partida: sua posição fica no tabuleiro, e você escolhe sua cor e a força do computador. A partida é jogada sem relógio."
+  ],
+  "de": [
+   "Von deiner Stellung aus spielen, mit deiner Farbe",
+   "In Analysieren öffnet „Von hier aus gegen den Computer spielen“ jetzt den Bildschirm vor der Partie: Deine Stellung bleibt auf dem Brett, und du wählst deine Farbe und die Stärke des Computers. Die Partie wird ohne Uhr gespielt."
+  ],
+  "ru": [
+   "Играй со своей позиции своим цветом",
+   "В разделе «Анализ» кнопка «Играть с компьютером отсюда» теперь открывает экран перед партией: твоя позиция остаётся на доске, а ты выбираешь свой цвет и силу компьютера. Партия идёт без часов."
+  ],
+  "it": [
+   "Gioca dalla tua posizione, con il tuo colore",
+   "In Analizza, «Gioca contro il computer da qui» ora apre la schermata prima della partita: la tua posizione resta sulla scacchiera, e scegli il tuo colore e la forza del computer. La partita si gioca senza orologio."
+  ],
+  "tr": [
+   "Kendi pozisyonundan, kendi renginle oyna",
+   "Analiz et bölümünde «Buradan bilgisayara karşı oyna» artık oyun öncesi ekranını açar: pozisyonun tahtada kalır, rengini ve bilgisayarın gücünü seçersin. Oyun saatsiz oynanır."
+  ],
+  "pl": [
+   "Graj od swojej pozycji, swoim kolorem",
+   "W zakładce Analizuj przycisk „Graj stąd z komputerem” otwiera teraz ekran przed partią: twoja pozycja zostaje na szachownicy, a ty wybierasz swój kolor i siłę komputera. Partia toczy się bez zegara."
+  ],
+  "id": [
+   "Main dari posisimu, dengan warnamu",
+   "Di Analisis, “Main melawan komputer dari sini” sekarang membuka layar sebelum permainan: posisimu tetap di papan, dan kamu memilih warnamu dan kekuatan komputer. Permainan dimainkan tanpa jam."
+  ]
+ },
+ {
   "d": "2026-12-09",
   "en": [
    "Your Coordinates record on your profile",

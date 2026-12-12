@@ -45,7 +45,7 @@ html[data-mouvement="calme"] #rushFil{display:none}
 #resultBanner.sprint #resultSub{margin-bottom:6px;font-size:13px}
 #resultBanner.sprint .rushHistory,#resultBanner.sprint #rushHistoryNote{display:none}
 #resultBanner.sprint #resultSub{margin-bottom:12px;font-size:13px}
-#resultBanner.sprint .result-actions{flex-direction:row}
+#resultBanner.sprint .result-actions{flex-direction:row;flex-wrap:wrap}
 #resultBanner.sprint .result-actions .btn{width:auto;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 4px;line-height:1.15;white-space:nowrap}
 #resultBanner.sprint #resultClose{margin-top:6px}
 .reviewing-rush .reviewNav{justify-content:center}
@@ -159,6 +159,8 @@ function sprintDepart(){
   if(p&&src)poserHtml(p,src.innerHTML);
   $("readySprint").classList.remove("hide");
   $("readyRecord").textContent=prog.rushBest||0;
+  /* Le duel de Sprint y met « A battre » (duel_jeux.js) : on remet « Record ». */
+  { const mot=$("readyRecord").nextElementSibling; if(mot)mot.textContent=t("Best"); }
   if(!rush){
     $("rushTime").textContent="3:00";
     $("rushTime").classList.remove("urgent");

@@ -758,6 +758,8 @@ function showFin(titre,sousTitre,libelleRejouer,action,sideChoice){
      n'a de sens que pour rushEnd(), qui la remplit juste apres cet appel. */
   effacerBilanSprint();
   $("resultNew").textContent=libelleRejouer;
+  /* « Defier un ami » (duel_jeux.js) : seulement si rushEnd ou stopCoord le remontrent juste apres. */
+  { const dj=$("resultDefier"); if(dj)dj.classList.add("hide"); }
   /* "Revoir la partie" n'a pas de sens pour une epreuve. */
   const an=$("resultAnalyse"); if(an)an.classList.toggle("hide",!!action);
   $("resultClose").textContent=t("Close");
@@ -2885,6 +2887,9 @@ function startRush(){
       if(lot.length){file.push(lot.shift());reste=true;}
     }
   }
+  /* Duel de Sprint (duel_jeux.js, 2026-12-12) : la serie de l'autre joueur,
+     dans son ordre ; et, pour toute partie, les exercices a proposer en duel. */
+  if(typeof duelJeuSprint==="function")duelJeuSprint(rush,file);
   rush.queue=file;
   $("rushBar").classList.remove("hide");
   document.body.classList.add("rush-on");
@@ -2911,7 +2916,9 @@ function rushEnd(why){
   if(!rush)return;
   clearInterval(rush.timer);
   const score=rush.score;
-  const best=score>prog.rushBest;
+  /* Un duel ne change pas le record (duel_jeux.js, decision d'Alexandre). */
+  const duelS=rush.duel||null,erreursS=rush.strikes,idsS=rush.ids||null;
+  const best=!duelS&&score>prog.rushBest;
   if(best)prog.rushBest=score;
   /* Badge de score (2026-09-03) : verifie sur prog.rushBest, pas sur
      "score" directement -- meme si ce n'est pas un nouveau record, le
@@ -2927,6 +2934,13 @@ function rushEnd(why){
   if(typeof rushRestore==="function")rushRestore();
   if(typeof desarmerRush==="function")desarmerRush();
   saveProg();renderExtraStats();
+  if(duelS&&typeof duelJeuFini==="function"){
+    renderRushHistory(lastRushHistory);
+    const st=$("exStatus");st.className="status";st.textContent=why;
+    puzzleDone=true;majBoutonSuivant();
+    duelJeuFini(duelS,{n:score,e:erreursS});
+    return;
+  }
   /* Bandeau de fin : le score, le record eventuel, et de quoi relancer ou
      clore sans chercher. Garde aussi de quoi le rouvrir depuis
      btnRushSummary, pour revenir au bilan complet (reussis+rates) apres
@@ -2946,6 +2960,8 @@ function rushEnd(why){
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
   sprintFin(lastRushSummary);
+  /* « Defier un ami » : ces exercices, ce score (duel_jeux.js). */
+  if(typeof duelJeuNoter==="function")duelJeuNoter("s",idsS&&idsS.length?{ids:idsS,n:score,e:erreursS}:null);
   const st=$("exStatus");st.className="status "+(best?"win":"");
   st.textContent=best?t("{why} Score: {score}, a new personal best.",{why:why,score:score}):t("{why} Score: {score} (best: {best}).",{why:why,score:score,best:prog.rushBest});
   puzzleDone=true;majBoutonSuivant();
@@ -3120,6 +3136,7 @@ if($("btnRushSummary"))$("btnRushSummary").onclick=()=>{
   finWasRushSprint=true;
   renderRushHistory(lastRushHistory);
   sprintFin(lastRushSummary);
+  if(typeof duelJeuNoter==="function"&&typeof djDernier!=="undefined")duelJeuNoter("s",djDernier.s);
 };
 /* Meme action que "Play again" dans le bandeau de fin (voir rushEnd) :
    relance directement, sans repasser par le menu Resoudre ni l'ecran

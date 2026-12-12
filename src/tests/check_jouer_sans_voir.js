@@ -60,6 +60,11 @@ const propre = s => String(s || "").replace(/[  ]/g, " ").trim();
   console.log("Le reglage");
   w.eval("setMode('prefs')"); await pause(100);
   T("« Jouer sans voir l'échiquier » est dans Accessibilite", propre($("prefsSansVoirLabel").textContent) === "Jouer sans voir l'échiquier" && $("segSansVoir").querySelectorAll("[role=radio]").length === 2 && $("segSansVoir").querySelector('[data-v="off"]').getAttribute("aria-checked") === "true");
+  { /* Les commandes listees a cote de l interrupteur (2026-12-12). */
+    const z = $("prefsSansVoirTouches"), dt = z ? [...z.querySelectorAll("dt")].map(e => propre(e.textContent)) : [];
+    T("les commandes sont listees dans Accessibilite, dans la langue de la page", dt.length === 6 && dt[1] === "pièces (p)" && dt[2] === "pendule (t)" && dt[4] === "aide (a)" && /^À taper dans le champ/.test(propre(z.querySelector(".note").textContent)), dt.join(" | "));
+    T("sans pieces dessinees a la place des lettres", !!z && !z.querySelector(".fig") && dt[0] === "e4, Cf3, O-O", dt[0]);
+  }
   T("Accessibilite commence par lui", $("prefsSansVoirLabel").closest(".field").previousElementSibling.id === "prefsA11yIntro");
   w.eval("prefAnnounce='off'");
   $("segSansVoir").querySelector('[data-v="on"]').click(); await pause(50);

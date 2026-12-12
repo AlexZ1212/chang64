@@ -412,6 +412,17 @@ function svTextes() {
   set("svReponse", svDernier || t("Type {help} for the commands.", { help: SV_COMMANDES[svLangue()].a[0] }));
   set("prefsSansVoirLabel", t("Play without seeing the board"));
   set("prefsSansVoirNote", t("A field under the board to type your moves and ask where the pieces are or how much time is left. Moves are read aloud by your screen reader."));
+  /* Les commandes, dans la langue de la page (2026-12-12, demande
+     d Alexandre du 6/12) : le mot, puis sa lettre, comme dans l aide. */
+  const tou = $("prefsSansVoirTouches");
+  if (tou) {
+    const C = SV_COMMANDES[svLangue()], e = s => echapper(s);
+    const mot = k => C[k][0] + " (" + (C[k].filter(x => x.length === 1)[0] || "?") + ")";
+    const lignes = [["e4, " + L[4] + "f3, O-O", t("a move")], [mot("p"), t("the pieces")], [mot("t"), t("the clock")],
+      [mot("d"), t("the last move")], [mot("a"), t("this help")], ["e4?", t("what is on a square")]];
+    poserHtml(tou, '<p class="note">' + e(t("To type in the field under the board:")) + "</p><dl data-sans-figurines>" +
+      lignes.map(l => "<dt>" + e(l[0]) + "</dt><dd>" + e(l[1]) + "</dd>").join("") + "</dl>");
+  }
   const seg = $("segSansVoir");
   if (seg) {
     poserHtml(seg, "");

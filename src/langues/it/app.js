@@ -1962,5 +1962,13 @@ module.exports = {
 "To do: {n}":"Da fare: {n}",
 "{name} challenges you":"{name} ti sfida",
 "{name} took up your challenge":"{name} ha accettato la tua sfida",
-"Notify me when they answer":"Avvisami quando risponde"
+"Notify me when they answer":"Avvisami quando risponde",
+/* Jouer sans voir : les commandes dans les Preferences (2026-12-12). */
+"To type in the field under the board:":"Da scrivere nel campo sotto la scacchiera:",
+"a move":"una mossa",
+"the pieces":"i pezzi",
+"the clock":"l'orologio",
+"the last move":"l'ultima mossa",
+"this help":"questo aiuto",
+"what is on a square":"cosa c'è su una casa"
 };

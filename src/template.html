@@ -1317,6 +1317,13 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
 .nr-corps{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
 .nr-corps::-webkit-scrollbar{display:none}
 .nr-item{width:100%;text-align:left}
+/* Jouer sans voir : les commandes, en deux colonnes (ce qu on tape | ce
+   qu on obtient), sans ponctuation a gerer d une langue a l autre. */
+.sv-touches{margin-top:12px}
+.sv-touches .note{margin:0 0 6px}
+.sv-touches dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:var(--t3);line-height:1.45}
+.sv-touches dt{font-family:"JetBrains Mono",monospace;color:var(--chalk);white-space:nowrap}
+.sv-touches dd{margin:0;color:var(--sage)}
 /* Les reglages des notifications dans les Preferences. */
 .nr-bascules{display:flex;flex-direction:column;gap:8px}
 .nr-lien{margin-top:10px;padding-left:0}
@@ -5069,6 +5076,9 @@ html[data-mouvement="calme"] .btn.reflet::after{display:none}
         <div class="eyebrow" id="prefsSansVoirLabel">Play without seeing the board</div>
         <p class="note" id="prefsSansVoirNote" style="margin-top:0;margin-bottom:8px"></p>
         <div class="seg" id="segSansVoir" role="radiogroup" aria-labelledby="prefsSansVoirLabel"></div>
+        <!-- Les touches a taper (2026-12-12, demande d Alexandre du 6/12) :
+             remplies par svTextes() dans la langue de la page. -->
+        <div class="sv-touches" id="prefsSansVoirTouches"></div>
       </div>
 
       <div class="field">

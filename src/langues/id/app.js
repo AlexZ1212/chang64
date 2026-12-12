@@ -1962,5 +1962,13 @@ module.exports = {
 "To do: {n}":"Menunggumu: {n}",
 "{name} challenges you":"{name} menantangmu",
 "{name} took up your challenge":"{name} menerima tantanganmu",
-"Notify me when they answer":"Beri tahu aku saat dia menjawab"
+"Notify me when they answer":"Beri tahu aku saat dia menjawab",
+/* Jouer sans voir : les commandes dans les Preferences (2026-12-12). */
+"To type in the field under the board:":"Ketik di kolom di bawah papan:",
+"a move":"langkah",
+"the pieces":"bidak",
+"the clock":"jam",
+"the last move":"langkah terakhir",
+"this help":"bantuan ini",
+"what is on a square":"apa yang ada di suatu petak"
 };

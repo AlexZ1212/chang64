@@ -2,6 +2,49 @@
  {
   "d": "2026-12-12",
   "en": [
+   "Commands of “Play without seeing the board”",
+   "In Preferences, under Accessibility, the commands of “Play without seeing the board” are now listed next to the switch: a move, the pieces, the clock, the last move, the help, and what is on a square. They are given in the language of the page."
+  ],
+  "fr": [
+   "Commandes de « Jouer sans voir l’échiquier »",
+   "Dans les Préférences, rubrique Accessibilité, les commandes de « Jouer sans voir l’échiquier » sont maintenant listées à côté de l’interrupteur : un coup, les pièces, la pendule, le dernier coup, l’aide, et ce qu’il y a sur une case. Elles sont données dans la langue de la page."
+  ],
+  "es": [
+   "Comandos de «Jugar sin ver el tablero»",
+   "En Preferencias, en Accesibilidad, los comandos de «Jugar sin ver el tablero» ahora aparecen junto al interruptor: una jugada, las piezas, el reloj, la última jugada, la ayuda y qué hay en una casilla. Se muestran en el idioma de la página."
+  ],
+  "pt": [
+   "Comandos de “Jogar sem ver o tabuleiro”",
+   "Em Preferências, em Acessibilidade, os comandos de “Jogar sem ver o tabuleiro” agora aparecem ao lado do botão: um lance, as peças, o relógio, o último lance, a ajuda e o que há em uma casa. Eles aparecem no idioma da página."
+  ],
+  "de": [
+   "Befehle von „Spielen, ohne das Brett zu sehen“",
+   "In den Einstellungen stehen unter Barrierefreiheit jetzt die Befehle von „Spielen, ohne das Brett zu sehen“ neben dem Schalter: ein Zug, die Figuren, die Uhr, der letzte Zug, die Hilfe und was auf einem Feld steht. Sie erscheinen in der Sprache der Seite."
+  ],
+  "ru": [
+   "Команды режима «Играть, не видя доски»",
+   "В настройках, в разделе «Доступность», рядом с переключателем теперь перечислены команды режима «Играть, не видя доски»: ход, фигуры, часы, последний ход, справка и что стоит на поле. Они даны на языке страницы."
+  ],
+  "it": [
+   "Comandi di «Giocare senza vedere la scacchiera»",
+   "Nelle Preferenze, alla voce Accessibilità, i comandi di «Giocare senza vedere la scacchiera» sono ora elencati accanto all'interruttore: una mossa, i pezzi, l'orologio, l'ultima mossa, l'aiuto e cosa c'è su una casa. Sono nella lingua della pagina."
+  ],
+  "tr": [
+   "“Tahtayı görmeden oyna” komutları",
+   "Tercihler'de, Erişilebilirlik bölümünde, “Tahtayı görmeden oyna” komutları artık anahtarın yanında listeleniyor: bir hamle, taşlar, saat, son hamle, yardım ve bir karede ne olduğu. Sayfanın dilinde verilir."
+  ],
+  "pl": [
+   "Polecenia trybu „Graj bez patrzenia na szachownicę”",
+   "W Preferencjach, w sekcji Dostępność, obok przełącznika są teraz wypisane polecenia trybu „Graj bez patrzenia na szachownicę”: ruch, bierki, zegar, ostatni ruch, pomoc i co stoi na polu. Są podane w języku strony."
+  ],
+  "id": [
+   "Perintah “Bermain tanpa melihat papan”",
+   "Di Preferensi, bagian Aksesibilitas, perintah “Bermain tanpa melihat papan” kini tercantum di samping sakelar: langkah, bidak, jam, langkah terakhir, bantuan, dan apa yang ada di suatu petak. Perintah ditampilkan dalam bahasa halaman."
+  ]
+ },
+ {
+  "d": "2026-12-12",
+  "en": [
    "Notified of duels",
    "When a member challenges you to a duel, or takes up yours, you get a notification. A live game invitation too. In Preferences, choose what you want to be notified of, one switch at a time. The square at the bottom right lists everything waiting for you: games, invitations and duels."
   ],

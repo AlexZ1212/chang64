@@ -1962,5 +1962,13 @@ module.exports = {
 "To do: {n}":"Seni bekleyenler: {n}",
 "{name} challenges you":"{name} sana meydan okuyor",
 "{name} took up your challenge":"{name} meydan okumanı kabul etti",
-"Notify me when they answer":"Cevap verince bana haber ver"
+"Notify me when they answer":"Cevap verince bana haber ver",
+/* Jouer sans voir : les commandes dans les Preferences (2026-12-12). */
+"To type in the field under the board:":"Tahtanın altındaki alana yazılacaklar:",
+"a move":"bir hamle",
+"the pieces":"taşlar",
+"the clock":"saat",
+"the last move":"son hamle",
+"this help":"bu yardım",
+"what is on a square":"bir karede ne olduğu"
 };

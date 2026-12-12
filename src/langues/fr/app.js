@@ -1815,5 +1815,13 @@ module.exports = {
 "To do: {n}":"À faire : {n}",
 "{name} challenges you":"{name} te défie",
 "{name} took up your challenge":"{name} a relevé ton défi",
-"Notify me when they answer":"Me prévenir de sa réponse"
+"Notify me when they answer":"Me prévenir de sa réponse",
+/* Jouer sans voir : les commandes dans les Preferences (2026-12-12). */
+"To type in the field under the board:":"À taper dans le champ sous l'échiquier :",
+"a move":"un coup",
+"the pieces":"les pièces",
+"the clock":"la pendule",
+"the last move":"le dernier coup",
+"this help":"cette aide",
+"what is on a square":"ce qu'il y a sur une case"
 };

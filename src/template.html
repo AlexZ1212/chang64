@@ -1223,7 +1223,6 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
    le nom de l'ecran parent, en laiton. Jamais pendant une partie. */
 .retour-ecran{display:flex;align-items:center;gap:2px;min-height:36px;margin:-6px 0 6px -2px;padding:4px 8px 4px 2px;background:none;border:0;border-radius:var(--r-s);color:var(--brass);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .retour-ecran[hidden]{display:none}
-.retour-ecran:hover{text-decoration:underline}
 .retour-ecran:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .retour-jeu .linkbtn{padding-left:0}
 .retour-jeu .linkbtn::before{content:"\2190\00a0"}
@@ -1250,7 +1249,6 @@ button.ap-carte:focus-visible,.ap-chap:focus-visible,.ap-fiches a:focus-visible{
 /* Meme allure que les autres liens a fleche : couleur du theme, gras, souligne
    au survol. La zone a toucher deborde de 10 en haut et en bas, sans bouger le texte. */
 #solveMenu .solve-revoir .linkbtn{display:inline-block;margin:-10px 0;padding:10px 0;text-align:left;color:var(--brass);font-size:var(--t3);font-weight:600;text-decoration:none}
-#solveMenu .solve-revoir .linkbtn:hover{text-decoration:underline}
 #solveMenu .solveCard b{font-family:var(--serif);font-size:var(--t6);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:0}
 #solveMenu .solveCard-desc{font-size:13.5px;line-height:1.5;margin-top:6px}
 #solveMenu .solveCard .picto{width:56px;height:56px}
@@ -2205,7 +2203,6 @@ header>*{min-width:0}
 /* « Conseil suivant → » (2026-12-08, choix C d'Alexandre) : meme allure que
    « Voir mes parties → » (.jouer-go). La zone a toucher deborde de 10 en bas. */
 .plyinfo .coach-suivant{display:block;width:fit-content;margin:0 0 -10px;padding:10px 0;background:none;border:0;font:inherit;font-size:var(--t3);font-weight:600;line-height:1.55;color:var(--brass);text-align:left;cursor:pointer}
-.plyinfo .coach-suivant:hover{text-decoration:underline}
 .plyinfo .coach-suivant:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .coach-bloc{margin-top:16px}
 .coach-bloc .note{margin:4px 0 0}
@@ -3114,7 +3111,9 @@ html[data-mouvement="calme"] .objv-jours span,html[data-mouvement="calme"] .objv
 html[data-mouvement="calme"] .bilan-joue .duel-points i,html[data-mouvement="calme"] .bilan-joue .duel-ligne{animation:none}
 
 /* Lien vers la page d'une ouverture ou d'un piege (badges Ouvertures, 15/11). */
-.bx-lien{display:table;position:relative;margin:16px auto 0;font-size:13.5px;font-weight:600;color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.bx-lien{display:table;position:relative;margin:16px auto 0;font-size:13.5px;font-weight:600;color:var(--brass);text-decoration:none}
+/* 12/12 (remarque d Alexandre) : les liens cuivre a fleche ne sont soulignes
+   nulle part, ni au survol (Erreurs a revoir, Retour, Conseil suivant, Bravo). */
 .bx-lien.hide{display:none}
 
 /* Themes (2026-11-15, themes.js) : apercus des Preferences et annonce Bravo.

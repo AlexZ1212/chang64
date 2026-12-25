@@ -274,6 +274,8 @@ function cpFusionProg(l,d,b,distantRecent){
         ok:[0,1,2].map(i=>!!(cpListe(dl.ok)[i]||cpListe(dd.ok)[i])),jours:cpUnion(dl.jours,dd.jours),objJours:cpUnion(dl.objJours,dd.objJours),
         /* Jours de l'exercice du jour et finales deja comptees : sans eux, une synchronisation les oubliait (2026-11-18). */
         jourJours:cpUnion(dl.jourJours,dd.jourJours),fin:cpUnion(dl.fin,dd.fin)};
+      /* La liste des defis (la meme des deux cotes, tiree du lundi) : sans elle la fiche ne la montre plus (2026-12-25). */
+      if(dl.lundi===dd.lundi&&(Array.isArray(dl.l)||Array.isArray(dd.l)))c.defis.l=Array.isArray(dl.l)?dl.l:dd.l;
     }
     o.bx={f:Object.assign({},cpObjet(xl.f),cpObjet(xd.f)),j:Object.assign({},cpObjet(xl.j),cpObjet(xd.j)),c:c};
   }

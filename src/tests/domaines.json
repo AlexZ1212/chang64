@@ -188,7 +188,7 @@
         "check_base_lots", "check_classes_ecrans", "check_code_progression", "check_compte_defense", "check_compte_securite", "check_compte_serveur",
         "check_compte_synchro", "check_connecte_ou_non", "check_duels_serveur",
         "check_erreurs_signaler", "check_fiche_privee", "check_groupes_serveur", "check_ligues", "check_lot_compte",
-        "check_tournois_serveur", "check_fiche_en_haut"
+        "check_tournois_serveur", "check_fiche_en_haut", "check_fiche_auj"
       ],
       "sources": [
         "src/classes_ecrans.js", "src/compte.js", "src/compte_ecrans.js", "src/compte-pages.json", "src/compte-schema.sql", "src/serveur_local.js",

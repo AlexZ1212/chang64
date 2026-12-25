@@ -52,6 +52,10 @@ function defiListe(lundi){
 function defiEtat(){
   const c=bxEtat().c,lundi=defiLundi();
   if(!c.defis||c.defis.lundi!==lundi)c.defis={lundi:lundi,p:[0,0,0],ok:[false,false,false],jours:[],objJours:[]};
+  /* La liste des trois defis, gardee pour la fiche publique (widget iPhone,
+     2026-12-25) : le motif depend de THEME_COUNTS, le serveur ne peut pas la
+     recalculer. */
+  if(!Array.isArray(c.defis.l))c.defis.l=defiListe(lundi).map(d=>d.theme?{type:d.type,cible:d.cible,theme:d.theme}:{type:d.type,cible:d.cible});
   if(typeof c.defisFaits!=="number")c.defisFaits=0;
   if(typeof c.semParfaites!=="number")c.semParfaites=0;
   return c;

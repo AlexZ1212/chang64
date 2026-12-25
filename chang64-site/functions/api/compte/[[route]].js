@@ -1590,12 +1590,37 @@ async function duelsLire(env, id) {
    maintenant elle-meme les deux morceaux (2026-11-28, lot A) : le serveur ne
    recoit et ne decode plus que quelques lignes. Une progression illisible
    rend une fiche sans badges, comme avant. */
+/* Sa journee, pour le widget iPhone (2026-12-25) : dernier exercice du jour
+   reussi, objectif du jour, defis de la semaine. Tout est assaini : dates
+   AAAA-MM-JJ (cles locales, comme bxCle) sinon "", nombres bornes, types de
+   defi connus, motif fait de lettres, d'espaces et de tirets. */
+const AUJ_TYPES = ["resoudre", "jour", "objectif", "jours", "motif", "sansfaute", "sprint", "coord", "victoire", "finale"];
+function ficheAujourdhui(l, lire) {
+  const jourOk = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+  const borne = v => Math.max(0, Math.min(1000, v | 0));
+  const df = lire(l.df);
+  return {
+    ld: jourOk(l.ld),
+    /* Objectif absent ou illisible : 3, comme objEtat() dans la page. */
+    obj: { c: (l.oc | 0) >= 1 ? Math.min(100, l.oc | 0) : 3, j: jourOk(l.oj), n: borne(l.onb) },
+    defis: df && typeof df === "object" && !Array.isArray(df) ? {
+      lundi: jourOk(df.lundi),
+      p: (Array.isArray(df.p) ? df.p : []).slice(0, 3).map(borne),
+      ok: (Array.isArray(df.ok) ? df.ok : []).slice(0, 3).map(Boolean),
+      l: (Array.isArray(df.l) ? df.l : []).slice(0, 3).filter(d => d && typeof d === "object" && AUJ_TYPES.includes(d.type))
+        .map(d => ({ type: d.type, cible: Math.max(1, Math.min(100, d.cible | 0)), ...(typeof d.theme === "string" && /^[A-Za-z -]{2,30}$/.test(d.theme) ? { theme: d.theme } : {}) }))
+    } : null
+  };
+}
 async function progressionFiche(env, id) {
   const lire = x => { if (typeof x !== "string") return null; try { return JSON.parse(x); } catch (e) { return null; } };
   try {
-    const l = await env.DB.prepare("SELECT json_extract(donnees, '$.progress.badges') AS b, json_extract(donnees, '$.progress.eloOrdi') AS e FROM comptes WHERE id = ?1 AND donnees IS NOT NULL").bind(id).first();
-    return { badges: l ? lire(l.b) : null, elo: l ? lire(l.e) : null };
-  } catch (e) { return { badges: null, elo: null }; }
+    const l = await env.DB.prepare("SELECT json_extract(donnees, '$.progress.badges') AS b, json_extract(donnees, '$.progress.eloOrdi') AS e, " +
+      "json_extract(donnees, '$.progress.lastDay') AS ld, json_extract(donnees, '$.progress.bx.c.objectif') AS oc, " +
+      "json_extract(donnees, '$.progress.bx.c.jour') AS oj, json_extract(donnees, '$.progress.bx.c.jourN') AS onb, " +
+      "json_extract(donnees, '$.progress.bx.c.defis') AS df FROM comptes WHERE id = ?1 AND donnees IS NOT NULL").bind(id).first();
+    return { badges: l ? lire(l.b) : null, elo: l ? lire(l.e) : null, auj: l ? ficheAujourdhui(l, lire) : null };
+  } catch (e) { return { badges: null, elo: null, auj: null }; }
 }
 async function rProfil(request, env, now, waitUntil) {
   const v = pseudoValider(new URL(request.url).searchParams.get("p") || "");
@@ -1614,9 +1639,10 @@ async function rProfil(request, env, now, waitUntil) {
     if (!moi || (moi.id !== c.id && !(await procheDe(env, c.id, moi.id)))) return erreur("prive", 403);
     secrete = true;
   }
-  let bl = [], eo = null;
+  let bl = [], eo = null, auj = null;
   {
     const pf = await progressionFiche(env, c.id), e = eloOrdiPropre(pf.elo);
+    auj = pf.auj;
     if (e) eo = { r: e.r, n: e.n };
     if (Array.isArray(pf.badges)) bl = Array.from(new Set(pf.badges.filter(x => typeof x === "string" && /^[a-z0-9_]{2,40}$/.test(x)))).slice(-400);
   }
@@ -1639,6 +1665,8 @@ async function rProfil(request, env, now, waitUntil) {
     c: co ? co.v : 0,
     /* Elo contre l'ordinateur : declare par le navigateur du joueur, non verifie. */
     eo,
+    /* Sa journee (widget iPhone, 2026-12-25) : null sans progression enregistree. */
+    auj,
     /* Elo entre membres : calcule par le serveur des parties, donc verifie. */
     em: ef ? ef.r : null,
     /* Depuis l'Elo par famille : les quatre. em reste le Rapide, pour une
